@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795899111;
-	b=a1Gwn125HCuRFtygu8Wyquuw71OEbw0HZadaTka8LacJJYTCfQ5bD8w38uKlfJ8oOBIc
-	 H7O5D/BrKEURmzmWyO4IMCaVSNEQeFRmp+ebkHAAUnzSXa0T8Ctgz5IDr98N0DLUXnLuu
-	 iAgnHGxBny0UBrb4dWFt5OAzTA1ppDuA0Ys0/IhlzG4aBTlYsEqc71PZb/Yad9+hG2wdd
-	 ZbRSMrZNulM/cyVHq5g6POevZYxSMp/jdhVkMoptHWjQNoUIPXXyTXRn0yGi1aMh9Vf+D
-	 XjY3qIa0igyQ9I0UGOIRuCUNfThNhR2bfeKQsZgn0zKoyVdSN/YoCHNp28dJ4jJ9iAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899111;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uK+e7Q4c8V0gGnPTlwcgvhu3DGva2s4iFG8xHd6RmFg=;
-	b=2W0Wb4DR/g00waMQq6zygUeTen48AGjWcX0GRuU+Y9qlYUClE9M7XhUPhtjkhjqjOu8f
-	 nRV6mfz2oTIA70fGXoQEmYEQUcpkfQtyuSt9/VkfZxTtbngTqNfYhJ0TQmw0HbFvqIcW+
-	 sqIhgX4s2qQ1SIuZsjSe2VzwN3esH2r8vK8xNhe6sJfSWzVkTGH+MRdel2bpWzj6qvFnf
-	 i8RqnWO7I4M3JJP01aOr3w0AIlZf5ti3gYioNQXQdUgYDFo/CiHKYCAsRs8/kbPDEM3tw
-	 0YR+1nPudy/4GWja87pZYokMz9A1zZZq77/kpJhSvE0lcUJyuKEUO8G9a9emqi2UGOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOut6iXX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BDD606A31C;
-	Sat, 28 Nov 2026 20:51:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOut6iXX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795899110;
-	b=KbmTyL46kslpUvKxOs7XFSHXjNdHcJz2f+vDa4ktNIRf0suoTHgOIj5hDDMuEF3pp1NT
-	 c1hdElMUUnAvorQUBHYu30BVyQ0X03NnGISXfzrgHb9SMPZiwjRW5z5g3bbhuF+HeIeBu
-	 40Pw64MY/t4r2vWl5m+//ClVd6BI1vtEWaVGYnIih9j+uxHReh/0cYgTXVrSeAHiFvO9u
-	 9ehCbQvzsFfuRgk1gwrgz2kXXLULVnvZxcVO49OdE043MsldsMRTjEBWiIuNE8EKohDYW
-	 z+/zSMH7yH0NoIxYTDHPStGXmQPnl+I1OclJYB1Bu6dv8CaiMNlpFq6+M9mMh0BIrRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795899110;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uK+e7Q4c8V0gGnPTlwcgvhu3DGva2s4iFG8xHd6RmFg=;
-	b=kFbFtVIcUwFutD+ecraMoU72/7h7kEeZrOy9rfgKx4/TXnmi/jhk5SaypawelS2/ilmB
-	 TZENWXnjJH87iJeX0XJjRBf1fcLSL9gxND922/3gfSitd98eSWqHeAyZftZD/yGB/GWdp
-	 WRYFV+dB0s1bezUZcT0uxsHCSgmjTd/s+5LJCgCMUzKlCwrTOG7DUcmZP1DQndDLFRf3c
-	 KNMIWtfguti0BVQnK7T8oqA55qmC7qbpu8PeHTUMT1VvJQ9kyi4GS+0BfC7npdIEZ2SiT
-	 x5GN9F1uwSkT/jBwRgPiEAPPlAuFASTrv/buQDqmblnKsk2XkxdVxyc8gPQhMlJDHNg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795899866;
+	b=AlnpQJkXkmZP395fck4oPyABky41Jzkm2RGAN6hZLYGqya2TaOMFEno4yqc/QNOoTmW+
+	 Nf+u0pVVmTqjNyl12m3KBBwPRRIzxhwbTYgqzXFAm7seh5CKvn85scV8AmbrXvoPcSzZd
+	 d1j0ITjP6sx1dL9y2vYhbTAFpS+cZj1SbYiNfgvcS7e3yzFfyKUBSujsrSZkoWQLz9Aj5
+	 08jXxB5DiJnNLKV1DTNUqCynWvoJ0JGf/GgPFHfZ+OlRmBDcsJKTWxpRhox+4V+kdRELR
+	 4dYkPZMBbZbDg4HBOc6CA+0I6PJbW4YjRVs2c7rcQ6RS29GAnaCuTNoitrrUiYmJZtg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795899866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=S9Ms0l79imZKcuTRfogFcIU7gyWOR7wMiiuL4Jqqf5I=;
+	b=fB7VvuNSRlUsZXfzYHHb48JiSiF4QT46vL2KNR+TvOEZMDSr5jmhqjNwv3wd9mGYXriE
+	 HVt/5q6a/jzyPlbKd95I1sTIayUD1XR/IEi+naYDu+O2/jN/2IclOJ6remtqln7YYd22/
+	 SYtWzt2V9hoIPoZZST2goVafBfdS7YmMUFvzVlJ0O/NH0sb3vh/FaEuWh1kZyoVjS7dZa
+	 ZM07rGoQqkg14qDdsKqXd+QgdLeqdg9DmovCGOcm96UhIDN61g79kmA6bNd0mh+HVP/Tr
+	 iQbprJFdQV87xXX6wLiFK7gDu/DTlB2vIO4MZhjCP23DescUvbLxPKymNSQJu+FxRQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PA4f3+fy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D45F1F000C1;
-	Sat, 28 Nov 2026 20:51:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795899110;
-	bh=uK+e7Q4c8V0gGnPTlwcgvhu3DGva2s4iFG8xHd6RmFg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UOut6iXXW8jYU5hYkGZccEPnBlzFliSr3H3WhafM3lQwF2Vj0KPwhz3HrFbl21eUd
-	 FbqC1UL/NvjvhCl1/G+0YozO8bVZiVukUMdydLDT/vBOIPzDjqP4J7LuICEh7rMceL
-	 oRAfkJOq7KyM/XvsND7FxTxOysBKuzBi8CSHwuwMXCPSQ06LOpjmoI0xBK/j+ag0dj
-	 AIC0C7ALDfi5eQhmJbM1vjWJb14mg0hCrrrRDEsai14sE4kNrek0CHGq+O6sHavcz1
-	 29FLClmKNtrtSvqNnuefQ9U1c+lv6FSSMfFS45nYqSZGkpirmfRtuQiKM9cyECHJg5
-	 GXwHF3Gog85oQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 904734E222;
-	Sat, 28 Nov 2026 20:51:49 +0000 (UTC)
-From: Wesley Atwell via B4 Relay <devnull+atwellwea.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 13:51:50 -0700
-Subject: [PATCH] btrfs: count failed RAID1 scrub repair writes as
- uncorrectable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7A5606A31C
+	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 21:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D7A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PA4f3+fy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8339686f8f.1
+        for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 13:04:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795899864; x=1796504664; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S9Ms0l79imZKcuTRfogFcIU7gyWOR7wMiiuL4Jqqf5I=;
+        b=PA4f3+fyBIlx0+Mw0zptEbXOJpuLZ/V42rfLIdXWkgiVZUrWnZvH3fkDEAR60+BSJ5
+         mWizRyaBGmS9vWjk1crSGBOgMe8sOVmkWUOz9ICQLTZZ5hcysqhMl1b3siTcpLxcbBXL
+         zN9vVhvGsiEPEVr1rhZVvCB25zZA6DrdnPB/1nsvIzPnegFA8elXgTvAPJJTTA4eq1tk
+         s0nLlvrh2XLAMBbEB1RkkgFZzu48sSj6VbqgFhNEEC5vJRwMMpbZZjZWQLnTwyBxCRqf
+         BdmE3xkC4ZigSvtrbWaPMg52z5fI6zb39zh2kcXaomvj43Wozz9QyowpCkMFl9JwHyHs
+         BEmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795899864; x=1796504664;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S9Ms0l79imZKcuTRfogFcIU7gyWOR7wMiiuL4Jqqf5I=;
+        b=SDk+IpQeTWGGwIYaIkTm4HFw7cWUXtJWU/4yK7r3rvBz0u0tEkYoPbocOvtwPfDIDX
+         hzIjxp7MBtbZQFXjWO1e+Z2maZPrgqdfnc30DoI0MrlhZF22XAGkA5+S8Klyf3KQzB5N
+         4MaBil1aHuOznwSI2yVJ5coJGQI3ghkJZ57H5jXdWkvFi+bYwuyDsmNu7uLgggByNysz
+         EvqcsinH3mcP8grUWeCKlj1KqQlpALLgS7wn6YrLxLqKhr1CW0zV/16JdQm9AaDVzivl
+         Hrhhfllg6VtSMJgV1TR9iKOzpNisN6iFXtoTPwQsf6rWK4KVZfo5Xztk9UnJNxCNuPYl
+         KpZw==
+X-Gm-Message-State: APuU4Z8cPOqhb3FNvP76KRVWqy+KTOLxcBM4R3iOpfBXg2LM7LDvv6l5
+	8LtZH8qDorFC04igcaU1MG6BRMYC8CxNY5cqJuMk5ZkYt5G8K2nezvrQK85jwbLPcA==
+X-Gm-Gg: AZFdTZdNIrnf0/I34zigsmJAXnikSGxILjK9P3n5MMVZ1a3mExmFFV1Us752OydQTAv
+	E+qc6avWlQLqG6DDcLlfUuse9UHGtgFYLS60TSUxLLrN72dFhGw4c5ZPGjXx2AnFZnmGJUhQG6k
+	fVuuJPtvccW8tIgCf6LNbyOSP2HRd2gXZsZ+P2Mcpy7Vyd1j/Rab4Ktb/7X//h6wget5E8w8X05
+	wvYJRehjebapUVb3/JYbWpcs6wLyJYu4wj0Oo2G+9w2J4Po/clvJ205Li+0t2ehHtDNLzJKwoK0
+	/Qck8cFQyV4Kvua2po5MEOtwvhDb7o+poY+uF0gpM06CDZWZ8Hjj1GZoXLSAEk2ExBrZhxzwcHy
+	HyOV2+CFN76TD+R25bz9uRhSEAd82lWnYt8oiVh1fLRKG327DslE/O5VTQTjHVir5Eh1CBgNCNG
+	fSbHPoFw6b1yzm4ldcMnB8poYFBvxz/sfMDZnFa5cn27KY7g8Jtfh/uqeCmNVaTheB4rZyqkAEV
+	IyeMCN28LwZ0ZwaYc97x6P09rBP4stWU9EQmEfB8rdeLzkGa7Bzjeszi0r6QoGcckBFQ1LpWa2a
+	43MYukUrVPKubw==
+X-Received: by 2002:a05:6000:4541:b0:48e:6264:c373 with SMTP id ffacd0b85a97d-4abb400bd81mr35926765f8f.14.1795899864241;
+        Sat, 28 Nov 2026 13:04:24 -0800 (PST)
+Received: from kali ([39.45.45.41])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm33375322f8f.43.2026.11.28.13.04.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 13:04:23 -0800 (PST)
+From: Muhammad Umer <mumer.mobi@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: dsterba@suse.com,
+	mason@kernel.org,
+	fdmanana@suse.com,
+	wqu@suse.com,
+	Muhammad Umer <mumer.mobi@gmail.com>
+Subject: [PATCH] btrfs: don't count skipped extent maps towards the fast fsync limit
+Date: Sat, 28 Nov 2026 16:04:07 -0500
+Message-ID: <20261128210407.26387-1-mumer.mobi@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,123 +95,91 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/03NQQrCMBBA0auEWWcgCdJqriIuJsnEDkgqk1qF0
- rtLXbn+8P4GnVW4QzQbKK/SZW4QjbcG8kTtzigFooHgwuB9OGNatHbsWV8J3yoLI6vOisorPaT
- QwgWzc+THIVxKGMEaeCpX+fwu15s1kKgzJqWWp8P+J/0pVTw67PsXhgIBhJ0AAAA=
-X-Change-ID: 20261128-btrfs-scrub-write-error-revalidated-c00a17629d27
-To: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>, 
- Chris Mason <mason@kernel.org>
-Cc: linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Wesley Atwell <atwellwea@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795899109; l=4128;
- i=atwellwea@gmail.com; s=20261127; h=from:subject:message-id;
- bh=dlY6Hgy4Y/2HK0M1uDDAUTBohfq3S/cIXhDMd7g5OCs=;
- b=fsC7Ak+TCqg3MbmCSXRyY9IuSyt7dKu8JNHQeyNArnqRisGnRzxQm+d1EnfP9RsRxkm9uy3mH
- m+hID/xlR3kA+H9hRdqrjm4zSOAGRV1t+E7GfOyGZlwqjc1nRPrNHqY
-X-Developer-Key: i=atwellwea@gmail.com; a=ed25519;
- pk=Buny5Y3000rYoA3OYcxvjG5W3dpuSWh28lf8IVDjANo=
-X-Endpoint-Received: by B4 Relay for atwellwea@gmail.com/20261127 with
- auth_id=1671
-X-Original-From: Wesley Atwell <atwellwea@gmail.com>
-Reply-To: atwellwea@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Wesley Atwell <atwellwea@gmail.com>
+Commit 4ef2c403d24c ("btrfs: increment extent count once when logging
+extents during fast fsync") dropped the second increment of num and
+halved the limit to 16K. That keeps the limit for extent maps that get
+logged, but the remaining increment happens before the generation check,
+so extent maps from past transactions, which are skipped, now count
+against a limit half the size.
 
-When scrub reads a damaged sector from one RAID1 mirror, it can recover
-that sector from the other mirror and attempt to write it back. If the
-repair write fails, scrub currently reports the sector as corrected:
-the final read-error bitmap is clear, while the separate write-error
-bitmap is ignored by the ordinary stripe reporter.
+Those extent maps stay on modified_extents until the next fsync, so a
+file with more than 16K extent maps written since its last fsync, in
+previous transactions, now gets -EFBIG and a full transaction commit on
+fsync. Before that commit the same happened only above 32K.
 
-In a QEMU guest on the Btrfs for-next tree, btrfs scrub start -B on a
-local RAID1 filesystem returned success and reported 16 corrected,
-zero uncorrectable sectors after targeted read and repair-write EIO.
-The damaged mirror sector remained unchanged on disk, even though the
-file was still readable from its good copy. A healthy scrub reported no
-errors, and a writable-repair control restored the damaged sector.
+Move the check after the skips, so only extent maps we are going to log
+count.
 
-Include failed repair writes in the reporter's final error bitmap and
-clear the write-error bitmap when a scrub stripe is reused. With the
-same failed-write workload, scrub now exits 3, reports 16
-uncorrectable and zero corrected sectors, and no longer logs those
-sectors as fixed up. The healthy and successful-repair controls still
-pass. This change addresses the tested mirror-based reporting path;
-RAID56 parity scrub aggregates errors separately.
+Reproducer: write a file densely and fsync it, overwrite N 4K blocks at
+an 8K stride, sync, then overwrite one block and fsync. Transaction
+commits during the last fsync:
 
-OpenAI Codex identified the reporting omission, drafted this change
-and changelog, and prepared the QEMU scrub workload. The task asked it
-to find software-only crypto and filesystem defects, prove a failure
-during a legitimate Linux workload on an unmodified kernel, and fix
-only findings that passed the real-user evidence gate. The unmodified
-and changed kernels were tested on the Btrfs for-next base with healthy,
-failed-write and successful-repair cases; an independent review checked
-the source paths and raw on-disk result.
+  N        v6.18   v7.4-rc3   v7.4-rc3 + this patch
+  15000    0       0          0
+  18000    0       1          0
+  31000    0       1          0
+  34000    1       1          0
 
-Fixes: 0096580713ff ("btrfs: scrub: introduce error reporting functionality for scrub_stripe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+Fixes: 4ef2c403d24c ("btrfs: increment extent count once when logging extents during fast fsync")
+Signed-off-by: Muhammad Umer <mumer.mobi@gmail.com>
 ---
-The patch makes ordinary mirror scrub accounting include sectors whose
-repair writes fail after a successful read from another mirror.
+Also tested on 7.2.15 with 4ef2c403d24c backported: commits during the
+final fsync were 0/0/1/1/1/1 for N = 8000, 15000, 18000, 25000, 31000,
+34000 without this patch, and 0 at every size with it.
 
-The task asked Codex to investigate filesystem defects, prove real-user
-impact on an unmodified kernel, and fix only findings that passed that gate.
----
- fs/btrfs/scrub.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+With this patch extent maps from past transactions don't count at all,
+so N = 34000 no longer commits either (v6.18 did). Happy to keep them
+counted against the old 32K limit instead if that is preferred.
 
-diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index c8da03e14094..b6dc7b5ec763 100644
---- a/fs/btrfs/scrub.c
-+++ b/fs/btrfs/scrub.c
-@@ -1023,7 +1023,9 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
- 	struct btrfs_fs_info *fs_info = sctx->fs_info;
- 	struct btrfs_device *dev = NULL;
- 	const unsigned long extent_bitmap = scrub_bitmap_read_has_extent(stripe);
--	const unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
-+	unsigned long error_bitmap;
-+	unsigned long read_error_bitmap;
-+	unsigned long flags;
- 	u64 physical = 0;
- 	int nr_data_sectors = 0;
- 	int nr_meta_sectors = 0;
-@@ -1063,6 +1065,12 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
- 	}
+Reproducer: https://github.com/mumer2834/btrfs-fsync-efbig-repro
+
+ fs/btrfs/tree-log.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index 62d94d1a0..f69d25692 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -5344,11 +5344,21 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
  
- skip:
-+	read_error_bitmap = scrub_bitmap_read_error(stripe);
-+	spin_lock_irqsave(&stripe->write_error_lock, flags);
-+	bitmap_or(&error_bitmap, &read_error_bitmap, &stripe->write_error_bitmap,
-+		  stripe->nr_sectors);
-+	spin_unlock_irqrestore(&stripe->write_error_lock, flags);
+ 	list_for_each_entry_safe(em, n, &tree->modified_extents, list) {
+ 		list_del_init(&em->list);
 +
- 	for_each_set_bit(sector_nr, &extent_bitmap, stripe->nr_sectors) {
- 		const u64 sector_logical = stripe->logical +
- 					   ((u64)sector_nr << fs_info->sectorsize_bits);
-@@ -1796,6 +1804,12 @@ static int scrub_find_fill_first_stripe(struct btrfs_block_group *bg,
++		if (em->generation < trans->transid)
++			continue;
++
++		/* We log prealloc extents beyond eof later. */
++		if ((em->flags & EXTENT_FLAG_PREALLOC) &&
++		    em->start >= i_size_read(&inode->vfs_inode))
++			continue;
++
+ 		/*
+ 		 * Just an arbitrary number, this can be really CPU intensive
+ 		 * once we start getting a lot of extents, and really once we
+ 		 * have a bunch of extents we just want to commit since it will
+-		 * be faster.
++		 * be faster.  Only count extents we are going to log, extent
++		 * maps from past transactions are skipped above at no cost.
+ 		 */
+ 		if (++num > SZ_16K) {
+ 			list_del_init(&tree->modified_extents);
+@@ -5356,14 +5366,6 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
+ 			goto process;
+ 		}
  
- static void scrub_reset_stripe(struct scrub_stripe *stripe)
- {
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&stripe->write_error_lock, flags);
-+	stripe->write_error_bitmap = 0;
-+	spin_unlock_irqrestore(&stripe->write_error_lock, flags);
-+
- 	scrub_stripe_reset_bitmaps(stripe);
- 
- 	stripe->nr_meta_extents = 0;
-
----
-base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
-change-id: 20261128-btrfs-scrub-write-error-revalidated-c00a17629d27
-
-Best regards,
+-		if (em->generation < trans->transid)
+-			continue;
+-
+-		/* We log prealloc extents beyond eof later. */
+-		if ((em->flags & EXTENT_FLAG_PREALLOC) &&
+-		    em->start >= i_size_read(&inode->vfs_inode))
+-			continue;
+-
+ 		/* Need a ref to keep it from getting evicted from cache */
+ 		refcount_inc(&em->refs);
+ 		em->flags |= EXTENT_FLAG_LOGGING;
 -- 
-Wesley Atwell <atwellwea@gmail.com>
-
+2.53.0
 

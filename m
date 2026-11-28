@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905997;
-	b=u4beTF69LjBpaT+MlZ+YxeWFKdrBQFNibGzVL4aqxwBAnSpPywh7eAQKRHjDh7yNHFjP
-	 uwKLPg+aufjwX2V0po9D22ot19HoOjngAlQLF8oS9FA8GiseZCsd6nhx25tia2qYKgaaZ
-	 bOZAfODX1XJ/vZYmMPYE0FjIDkaq/vbGUz92dTA9Qie7WOFoKEu15cfMACulkqubaFK8a
-	 PtxrdSTZ6CDod8/kq8SJYeRDWTerHIms455scCgp9+tzPP8zUJfQpZVXt/OPJl6uUkOMs
-	 8DAx28a6emBk7hao/wnj4faj1vhf55VTsVYKWglSE+FghAQ6x4x0G9eaqJdioZF80Tg==
+	t=1795905998;
+	b=wZYc7HPBPn/WVHyW7lsyeqspweuvKGxgLfWXvrbsQ1wQoozhEjtwHwaBG4PNvLzyngWz
+	 JNWHpqgicEs6KLJhSI6YmCCYHOPQtH4AIi2vLL5u3CfjgLCjEXqgvGH8vx4fHDDcnDsRY
+	 2bPDtu5xnRJFIOlDFa9G8vtFabmYjDfKP96ea6Oi2xWkzEU9rIwaa4qMUBQDuCvICshzg
+	 9TVF6QDGstQIzMyOn6DP0UGvJ4owVzPHyNNepnbMG5GZQQ5Y6A/U9Oev7ZbBOFS8k4ZwE
+	 VkncRhsffQKOwldctye8zOhdUz21kOclAPpZyIU8vsU2mMi+4Asl1J5WnB3ImLJCrOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905998;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=/IdIdkSqTXicZGtZ0Z533SjqLJ0B0vttTcqcBpC/sj4=;
-	b=2cUEtu+W6wz0w3QvriWJD6+UezzaEf+vVqNjJRacK/S3sEmNoSpuPF08Fy5w78cXFbGm
-	 Z1VW9WVQ4DPZbq5S6lBtqTchJsL22A9T2FQVA3d6EcwtQ23Pdj7aWJbeGWuCqQ0WlhQF7
-	 66JpksKtjHHciKN4G4GS/J+F9atfXNvsxtYvkSmbrXmA+TnJz4gDbNYZzgIB3K2eHf3xa
-	 R4c1OoaHGVcm2ZjTWY8ga4V2i8paSRwxE9b2mbtJgUfhaeuAB8TSQzwKaBOYyEEKy0gCm
-	 zFXntBC8Mx3A2LJSyBD+Rz63yu54iOdTKEnHv5p5p4hBmiigoJyfGy8zSMsWFSDOfdw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=6tIGvftYw80Ro+DvNbty5Wm39r4TI6YfLahDJm1jl2g=;
+	b=p0+8RUcRRDs+I3KRolaEc3/4htLQBU+tVnkPBTw5F8GgVCFjxVHp2+0yapKrqXUsxpUF
+	 JlPZuw2DDLRujjg76e7tEALkqprSkG3lGdhhCn1HOuA4GT6cwGSrZ/T70T4wryyO09Agt
+	 foBKHdC08enKyLBPrqQrTsLwmBR2xkCrtVKAFZu9PgMuvtc6hK9KXkD4gzrpEvmFxZxtc
+	 dRvjBgPGJGONX33chRc45RUqwB1RtFUA2TWoQHA0D6wpenhIqp2LVvrbcuIc3TMgoTWRi
+	 tNsPWFkxbRVMrER+xOqbERObjwxDeo0Hr2LmkTlv+hRE9e1wMq+ika8I5B99m8rD9Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dZZW79d+;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dZZW79d+;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6s7c5qY;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6s7c5qY;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5769606A32A
-	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 22:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5769606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53255606A323
+	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 22:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53255606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dZZW79d+;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dZZW79d+
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6s7c5qY;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6s7c5qY
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AAE011F791
-	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 22:46:28 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A138F1F793;
+	Sat, 28 Nov 2026 22:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1795905988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1795905990; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/IdIdkSqTXicZGtZ0Z533SjqLJ0B0vttTcqcBpC/sj4=;
-	b=dZZW79d+zCEGcm+Ep5QZqip4j6fxuuIBW7WDEQ7qHfpircyUsgJDiESeu1aBynjrV4pNT6
-	9VlliR9sefbYgmCDMyHdq0uqravi2U45HCJXGSSBCfvNXuuz/Nfpr7xILgJBdAzpJJMfQX
-	guyBl3CAH4wPhL5OMJiQ6ZfD5jA/lKc=
+	bh=6tIGvftYw80Ro+DvNbty5Wm39r4TI6YfLahDJm1jl2g=;
+	b=n6s7c5qYjq7kPxo/O2rZLzaGQU9LZ2pURfX3HkfeX4otocgWb0WPWUz6LT8gEHOQdqzDri
+	qtKFailvHT++XCGePuJUbqfqk1B+6IZTPClfyvw/Vv7KIZMqG5H1dBHL4x8LaCwFyLBmus
+	KEgULEyCpeQW/hLPDn10ERHXC+hoJ7Q=
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1795905988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1795905990; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/IdIdkSqTXicZGtZ0Z533SjqLJ0B0vttTcqcBpC/sj4=;
-	b=dZZW79d+zCEGcm+Ep5QZqip4j6fxuuIBW7WDEQ7qHfpircyUsgJDiESeu1aBynjrV4pNT6
-	9VlliR9sefbYgmCDMyHdq0uqravi2U45HCJXGSSBCfvNXuuz/Nfpr7xILgJBdAzpJJMfQX
-	guyBl3CAH4wPhL5OMJiQ6ZfD5jA/lKc=
+	bh=6tIGvftYw80Ro+DvNbty5Wm39r4TI6YfLahDJm1jl2g=;
+	b=n6s7c5qYjq7kPxo/O2rZLzaGQU9LZ2pURfX3HkfeX4otocgWb0WPWUz6LT8gEHOQdqzDri
+	qtKFailvHT++XCGePuJUbqfqk1B+6IZTPClfyvw/Vv7KIZMqG5H1dBHL4x8LaCwFyLBmus
+	KEgULEyCpeQW/hLPDn10ERHXC+hoJ7Q=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 942A813485
-	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 22:46:27 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3A86013485;
+	Sat, 28 Nov 2026 22:46:28 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xu9MEMFZC2teUQAAD6G6ig:T2
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Sat, 28 Nov 2026 22:46:27 +0000
+	id xu9MEMFZC2teUQAAD6G6ig:T3
+	(envelope-from <wqu@suse.com>); Sat, 28 Nov 2026 22:46:28 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 1/2] btrfs: scrub: reset write_error_bitmap for a new stripe
-Date: Sun, 29 Nov 2026 09:16:06 +1030
-Message-ID: <29304e3f381a1c9879cfe1eb9c605f0378b73d0c.1795905947.git.wqu@suse.com>
+Cc: Wesley Atwell <atwellwea@gmail.com>
+Subject: [PATCH 2/2] btrfs: scrub: report read-only and failed write correctly
+Date: Sun, 29 Nov 2026 09:16:07 +1030
+Message-ID: <273c73599265203d74dda885dec9f5645609dd97.1795905947.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1795905947.git.wqu@suse.com>
 References: <cover.1795905947.git.wqu@suse.com>
@@ -91,56 +91,178 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
 X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.998];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	ARC_NA(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[gmail.com];
 	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-The member scrub_stripe::write_error_bitmap is set when a writeback
-error happened.
-But it never get cleared when we move to a new stripe.
-Thankfully this only affects zoned write failure for now.
+As long as there is a good copy, scrub will report a corrupted block as
+repaired. But this can be wrong in the following cases:
 
-Clear it to avoid inheriting the previous write error.
+- Read-only scrub
+  The corruption is repairable but no write is submitted, so the
+  corruption is still there.
 
-Fixes: 058e09e6fe7c ("btrfs: scrub: introduce a writeback helper for scrub_stripe")
+- Write failure
+  Write is submitted but failed, so the corruption is still there.
+
+Fix the mismatch and strictly follow the UABI by:
+
+- Add is_sector_corrected() helper to report the repairbility
+  This also changes the error message, now we put the repairbility
+  report at the end.
+
+  This will affect scripts parsing the kernel dmesg for scrub errors,
+  but those messages can be rate limited in the first place, so it's not
+  a reliable tool for monitoring.
+
+  Please note that, for zoned btrfs the corrupted block will be reported
+  as "fixed up", as long as there is a good copy, no matter if the
+  relocation succeeded or not.
+  This is the existing behavior, this patch is not making it worse or
+  better.
+
+- Treat read-only and failed write as uncorrectable errors
+  The UABI only mentioned write failure. So read-only scrub behavior is
+  undefined.
+  Here I treat read-only the same as write failure.
+
+The current limit is that btrfs_scrub_progress has no way to tell if a
+block can be repairable but not repaired.
+
+In the long run we should expand btrfs_scrub_progress, but that will be
+a UABI change, and require a dedicated series.
+
+Reported-by: Wesley Atwell <atwellwea@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com/
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/scrub.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/btrfs/scrub.c | 60 +++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 44 insertions(+), 16 deletions(-)
 
 diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index c8da03e14094..9ce22c069a96 100644
+index 9ce22c069a96..5c633d7c8e1e 100644
 --- a/fs/btrfs/scrub.c
 +++ b/fs/btrfs/scrub.c
-@@ -1662,6 +1662,7 @@ static void scrub_stripe_reset_bitmaps(struct scrub_stripe *stripe)
- {
- 	ASSERT(stripe->nr_sectors);
- 	bitmap_zero(stripe->bitmaps, scrub_bitmap_nr_last * stripe->nr_sectors);
-+	stripe->write_error_bitmap = 0;
+@@ -1014,6 +1014,23 @@ static void scrub_stripe_submit_repair_read(struct scrub_stripe *stripe,
+ 		scrub_stripe_put_io(stripe);
  }
  
- /*
++static bool is_sector_corrected(const struct scrub_ctx *sctx,
++				const struct scrub_stripe *stripe,
++				unsigned int sector_nr,
++				const char **desc_ret)
++{
++	if (sctx->readonly) {
++		*desc_ret = "repairable but read-only scrub";
++		return false;
++	}
++	if (test_bit(sector_nr, &stripe->write_error_bitmap)) {
++		*desc_ret = "repairable but write failed";
++		return false;
++	}
++	*desc_ret = "fixed up";
++	return true;
++}
++
+ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+ 				       struct scrub_stripe *stripe,
+ 				       const struct scrub_error_records *errors)
+@@ -1023,7 +1040,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+ 	struct btrfs_fs_info *fs_info = sctx->fs_info;
+ 	struct btrfs_device *dev = NULL;
+ 	const unsigned long extent_bitmap = scrub_bitmap_read_has_extent(stripe);
+-	const unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
++	unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
+ 	u64 physical = 0;
+ 	int nr_data_sectors = 0;
+ 	int nr_meta_sectors = 0;
+@@ -1068,7 +1085,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+ 					   ((u64)sector_nr << fs_info->sectorsize_bits);
+ 		const u64 sector_physical = physical +
+ 					   ((u64)sector_nr << fs_info->sectorsize_bits);
+-		bool repaired = false;
++		bool has_good_copy = false;
+ 
+ 		if (scrub_bitmap_test_bit_is_metadata(stripe, sector_nr)) {
+ 			nr_meta_sectors++;
+@@ -1079,30 +1096,41 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+ 		}
+ 
+ 		if (test_bit(sector_nr, &errors->init_error_bitmap) &&
+-		    !test_bit(sector_nr, &error_bitmap)) {
+-			nr_repaired_sectors++;
+-			repaired = true;
+-		}
++		    !test_bit(sector_nr, &error_bitmap))
++			has_good_copy = true;
+ 
+ 		/* Good sector from the beginning, nothing need to be done. */
+ 		if (!test_bit(sector_nr, &errors->init_error_bitmap))
+ 			continue;
+ 
+ 		/*
+-		 * Report error for the corrupted sectors.  If repaired, just
+-		 * output the message of repaired message.
++		 * Report error for the corrupted sectors.  If repairable, just
++		 * output the message.
+ 		 */
+-		if (repaired) {
+-			if (dev) {
++		if (has_good_copy) {
++			const char *desc;
++			const bool corrected = is_sector_corrected(sctx, stripe,
++								   sector_nr, &desc);
++
++			if (dev)
+ 				btrfs_err_rl(fs_info,
+-		"scrub: fixed up error at logical %llu on dev %s physical %llu",
++		"scrub: error at logical %llu on dev %s physical %llu, %s",
+ 					    sector_logical, btrfs_dev_name(dev),
+-					    sector_physical);
+-			} else {
++					    sector_physical, desc);
++			else
+ 				btrfs_err_rl(fs_info,
+-			   "scrub: fixed up error at logical %llu on mirror %u",
+-					    sector_logical, stripe->mirror_num);
+-			}
++		"scrub: error at logical %llu on mirror %u, %s",
++					    sector_logical, stripe->mirror_num,
++					    desc);
++
++			/*
++			 * If not repaired, the block should be reported as
++			 * uncorrectable.
++			 */
++			if (!corrected)
++				set_bit(sector_nr, &error_bitmap);
++			else
++				nr_repaired_sectors++;
+ 			continue;
+ 		}
+ 
 -- 
 2.56.1
 

@@ -1,34 +1,34 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959802;
-	b=fKTer3IpnDFo9bsox0hSBpZo7+vwX7IMpfqG1hjy3juyPySlULGoyieeH9yNENePg3zI
-	 Vp1VWr759NiJ/JCA3qs3fBNnX/z/6RuuFmUmzrqdntsagHVSqKDfyEj+J+Zi2JXjzLWUo
-	 jb+qkBZcd06oaXDIjQUrVblaWgr1JCH0MwFYykhNXnSqtKgSHJqeNdLgUdx86dd7citk2
-	 ECmyhk7v6uxs8BYV4wW21jkIAQp2p+pa+9DuJcAlwf8yuPGAf9jJ2NIkw3TfmsSTvdrV3
-	 +oYY/yy4P9V7WpHZLBeZwBdaCVoVhbUL10pxIXeWUDtjCxbZSwkqok/rzXZms0dBepQ==
+	t=1795959805;
+	b=S5gsQpoJh+FTpY+wGd1+GgRCiYAV8NAy9HRuwAdInKzCtRydFCzyma5Rr2BbePMvAdK4
+	 WmBoVpqQsNTokUXnKOwMflqIPJrCvML1qO4seIl6AhJOILgViMz+2s7jh2nFxJPWZBPno
+	 qSTqaaL/umvmPcL2fE+AtlCMAldWEUmUYODAF0jv/25eJ0kdZOLfZYnmtMKkj+DQt4uRk
+	 PePr6OIAoGoYLXoGVpcYlqxkSsMX0gli4ztCQvfT/CVli7lS/GMdE7wAc59iPZ9NkWcZB
+	 FFQZWI0T9/Xj+zxKC35nLGvzX6fgnOXWuP1eXh2KMA0SzuC1FoGs1tG4BByhfTSGSvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959805;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M7ggJSm0UbvIIrnQhP2IoeFwwb9ojndaoqaM/Snpc2o=;
-	b=AWjcJ3w+dygE0NTzwsR5DPpXYBLYrmPbkpRq1aqLXTiT6xmLSoPalAUKHhKI3mNFF5gN
-	 SQp8+d8pkIFbvo3rLV1uajBA051y0kphEFktt7lb126CnuMI7wctVwr7/YORIKJzkb0TD
-	 FlWyptXPNk+cVAGHi5DYbeKaX8inw2tXyb6BB/oRf2Bb6yI7PR9++0sIjZHYXVTbjj/7F
-	 vRyxguAIUpv+UYrWwIhwr4b8gcYVfjC3uFP7EO6notfUTA94raqPYQe85lHuloDGTIre0
-	 UXfycHm5A5FRTREp5yE8T9ZOQrfS9puJPtfWE8yugMGYivtoZd3nWXAnrIfPvqFfwZQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KyUgIZAHQ/sEyZyYbbW08dc46JBeWDg1iJiUdk0f3Jw=;
+	b=i/oK+p/YesdU/wvl/6gTwtWCZP/wNK4HMRquUmOqnSm+G393ScN8qC0IoCEOVr+L4Rih
+	 bc9votQbPHz4aB8/L1V7lgec5620/bEjplqLL6WP/cb7viUHDeJeHP1LlSpvzLzb9UaZa
+	 BmbEKeeOG7iX4/GrKxRD6Fe42lqB7fY03TU2sGQ29bPNX1xYrNLM2Xig+ufjX/rTDE3bW
+	 o4HWVtJFJDwik2/hcVEpcmk0vc5a2kJ9C2Lwd70IsB0uB4kmb1xY0ZglD5jlmitxpqfYG
+	 nKpE3PemeXYxks6NkLJrPhi6YqJYTwVUDsVSlFB2ZAAG3yX43BYPzTpMrV85u4CQ9Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=iodev.co.uk;
 	spf=pass smtp.mailfrom=iodev.co.uk;
 	arc=none smtp.remote-ip=46.30.189.100
 Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C174C606A323;
-	Sun, 29 Nov 2026 13:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C174C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19B99606A323;
+	Sun, 29 Nov 2026 13:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B99606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
 Received: from localhost (unknown [79.116.217.174])
-	by iodev.co.uk (Postfix) with ESMTPSA id 789155F0BBA;
-	Sun, 29 Nov 2026 14:43:18 +0100 (CET)
+	by iodev.co.uk (Postfix) with ESMTPSA id 613A35F0BBC;
+	Sun, 29 Nov 2026 14:43:24 +0100 (CET)
 From: Ismael Luceno <ismael@iodev.co.uk>
 To: fstests@vger.kernel.org
 Cc: Ismael Luceno <ismael@iodev.co.uk>,
@@ -38,10 +38,12 @@ Cc: Ismael Luceno <ismael@iodev.co.uk>,
 	David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
 	Qu Wenruo <wqu@suse.com>
-Subject: [PATCH 0/3] btrfs: test that balance frees dead bytes of data extents
-Date: Sun, 29 Nov 2026 14:43:03 +0100
-Message-ID: <20261129134315.11987-1-ismael@iodev.co.uk>
+Subject: [PATCH 1/3] btrfs/361: balance frees dead bytes of a partly overwritten extent
+Date: Sun, 29 Nov 2026 14:43:04 +0100
+Message-ID: <20261129134315.11987-2-ismael@iodev.co.uk>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261129134315.11987-1-ismael@iodev.co.uk>
+References: <20261129134315.11987-1-ismael@iodev.co.uk>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -53,56 +55,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These three tests check that a data balance frees the bytes of a data
-extent that no file references. Each test runs on a fresh filesystem and
-passes only if no data remains allocated beyond the file size after the
-balance, and the file content is unchanged.
+A data balance copies every data extent whole, so bytes of an extent that
+no file references are copied along and stay allocated. Check that a
+balance of a 64 MiB extent with 16 dead 1 MiB holes leaves no data
+allocated beyond the file size, and that the file content is unchanged.
+The test first checks that the holes are at least 15 MiB of dead space.
 
-  btrfs/361: one 64 MiB extent with 16 dead 1 MiB holes. The test first
-             checks that at least 15 MiB of the holes are dead space.
-  btrfs/362: a 256 MiB file with 600 random 4 KiB overwrites at fixed
-             offsets.
-  btrfs/363: a chunked 64 MiB file, balanced, then the first 80% rewritten
-             and balanced again. The second balance must free the space the
-             first balance kept.
+The test needs a kernel that relocates only the referenced bytes of a data
+extent. On kernels without that, the 16 MiB of dead space stays allocated.
 
-The tests describe the behaviour of the kernel series "btrfs: trim unused
-space when relocating data extents" (6 patches). Without that series, the
-dead bytes stay allocated and the tests fail. Measured on the pre-series
-kernel (base f2805cb) and the series, in a QEMU/KVM guest with a 20 GiB
-test disk and a 20 GiB scratch disk:
-
-  btrfs/361: base leaves 16 MiB beyond the file size; series leaves 0.
-  btrfs/362: base leaves 2.33 MiB beyond the file size; series leaves 0.
-  btrfs/363: base leaves 8 MiB after the second balance; series leaves 0.
-
-The check is exact: the balance must leave zero bytes beyond the file size.
-
-Each test is self-contained.
-
-Full btrfs group (tests/btrfs, 363 tests, QEMU/KVM guest, 4 vCPUs, 20 GiB
-test and scratch disks), pre-series f2805cb against the earlier nine-patch
-series b34fa21:
-
-Ismael Luceno (3):
-  btrfs/361: balance frees dead bytes of a partly overwritten extent
-  btrfs/362: balance frees dead bytes after random overwrites
-  btrfs/363: second balance frees space pinned by a balance
-
+---
  tests/btrfs/361     | 93 +++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/361.out | 2 +
- tests/btrfs/362     | 89 +++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/362.out | 2 +
- tests/btrfs/363     | 85 +++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/363.out | 2 +
- 6 files changed, 273 insertions(+)
+ tests/btrfs/361.out |  2 +
+ 2 files changed, 95 insertions(+)
  create mode 100755 tests/btrfs/361
  create mode 100644 tests/btrfs/361.out
- create mode 100755 tests/btrfs/362
- create mode 100644 tests/btrfs/362.out
- create mode 100755 tests/btrfs/363
- create mode 100644 tests/btrfs/363.out
 
+diff --git a/tests/btrfs/361 b/tests/btrfs/361
+new file mode 100755
+index 0000000..2d8fe5d
+--- /dev/null
++++ b/tests/btrfs/361
+@@ -0,0 +1,93 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# FS QA Test No. btrfs/361
++#
++# A data balance (relocation) of a partly overwritten extent should copy only
++# the bytes the file still references and free the dead bytes.
++#
++# One 64 MiB extent with 16 dead 1 MiB holes. Before the balance the holes
++# must be dead space (at least 15 MiB). After the balance no data may remain
++# allocated beyond the file size, and the file content must not change.
++#
++. ./common/preamble
++_begin_fstest auto balance
++. ./common/filter
++
++_require_scratch_size $((3 * 1024 * 1024))
++
++MB=$((1024 * 1024))
++
++# Data used is the "Data used" value of "btrfs filesystem df -b". The test file
++# is the only file on the filesystem, so data used beyond its size is dead
++# space that a balance should have freed.
++_scratch_used()
++{
++	$BTRFS_UTIL_PROG filesystem df -b $SCRATCH_MNT | \
++		$AWK_PROG '/^Data/ { sub(/.*used=/, ""); print $1 }'
++}
++
++# bytes of data used beyond the file size
++_dead_bytes()
++{
++	local size=$(stat -c %s $1)
++	echo $(( $(_scratch_used) - size ))
++}
++
++_balance()
++{
++	_run_btrfs_balance_start $SCRATCH_MNT >> $seqres.full 2>&1 || \
++		_fail "balance failed"
++	sync
++}
++
++# 32 chunks of 2 MiB, each synced so it becomes its own extent. 1 MiB in the
++# middle of each chunk is then overwritten: the live ends of neighbouring
++# chunks touch, so a balance can merge them.
++_chunked_layout()
++{
++	local f=$1 i
++	: > $f
++	for i in $(seq 0 31); do
++		dd if=/dev/urandom of=$f bs=2M seek=$i count=1 conv=notrunc \
++			>> $seqres.full 2>&1
++		sync
++	done
++	for i in $(seq 0 31); do
++		dd if=/dev/urandom of=$f bs=512k seek=$((i * 4 + 1)) count=2 \
++			conv=notrunc >> $seqres.full 2>&1
++	done
++	sync
++}
++
++_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
++_scratch_mount
++
++f=$SCRATCH_MNT/holes
++dd if=/dev/urandom of=$f bs=1M count=64 >> $seqres.full 2>&1
++sync
++for i in $(seq 0 15); do
++	dd if=/dev/urandom of=$f bs=1M seek=$((i * 4 + 1)) count=1 \
++		conv=notrunc >> $seqres.full 2>&1
++done
++sync
++md5sum $f > $tmp.before
++
++dead=$(_dead_bytes $f)
++echo "dead bytes before balance: $dead" >> $seqres.full
++[ $dead -ge $((15 * MB)) ] || \
++	_fail "setup error: $dead dead bytes before balance, expected 16 MiB"
++
++_balance
++md5sum -c --quiet $tmp.before >/dev/null || _fail "content changed by balance"
++dead=$(_dead_bytes $f)
++echo "dead bytes after balance: $dead" >> $seqres.full
++[ $dead -eq 0 ] || \
++	_fail "$dead bytes allocated beyond file size after balance, expected 0"
++
++_scratch_unmount
++_check_scratch_fs
++
++echo "Silence is golden"
++status=0
++exit
+diff --git a/tests/btrfs/361.out b/tests/btrfs/361.out
+new file mode 100644
+index 0000000..bd93aad
+--- /dev/null
++++ b/tests/btrfs/361.out
+@@ -0,0 +1,2 @@
++QA output created by 361
++Silence is golden
 -- 
 2.56.0
 

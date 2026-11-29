@@ -1,34 +1,34 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959805;
-	b=S5gsQpoJh+FTpY+wGd1+GgRCiYAV8NAy9HRuwAdInKzCtRydFCzyma5Rr2BbePMvAdK4
-	 WmBoVpqQsNTokUXnKOwMflqIPJrCvML1qO4seIl6AhJOILgViMz+2s7jh2nFxJPWZBPno
-	 qSTqaaL/umvmPcL2fE+AtlCMAldWEUmUYODAF0jv/25eJ0kdZOLfZYnmtMKkj+DQt4uRk
-	 PePr6OIAoGoYLXoGVpcYlqxkSsMX0gli4ztCQvfT/CVli7lS/GMdE7wAc59iPZ9NkWcZB
-	 FFQZWI0T9/Xj+zxKC35nLGvzX6fgnOXWuP1eXh2KMA0SzuC1FoGs1tG4BByhfTSGSvQ==
+	t=1795959819;
+	b=DutPWCy6F0kua7rbsRl+W1y0EQL/3ufS5Dc22Wun6pTzqZN6rtKJ6IwisxfUYZIfJH2H
+	 6yWPaL52rvM++sH+N2my0SSttegUiXV5CJsA7f7W+LpkQXYgn6XckinvmVjxcfF7LY+PN
+	 eEm7Bk1lLkF/6s/LVARgFIkp4fC7FbV0u3Nkk+uhGo4W60KNmD73Yz0Fwmsqt0iihy8Bt
+	 oZ0BG5VD0k4doGKcYnARIw5+0oGJZxKFPNruoAA7VQWZpVO4LolMCuZCz28K5W4w9joZX
+	 mSNI9nI4gxJebAMFxw/GmAouhlvbG0cIqhj29gX5kcbEVEYe8ogqC2LKb9grxxjQwNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959819;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KyUgIZAHQ/sEyZyYbbW08dc46JBeWDg1iJiUdk0f3Jw=;
-	b=i/oK+p/YesdU/wvl/6gTwtWCZP/wNK4HMRquUmOqnSm+G393ScN8qC0IoCEOVr+L4Rih
-	 bc9votQbPHz4aB8/L1V7lgec5620/bEjplqLL6WP/cb7viUHDeJeHP1LlSpvzLzb9UaZa
-	 BmbEKeeOG7iX4/GrKxRD6Fe42lqB7fY03TU2sGQ29bPNX1xYrNLM2Xig+ufjX/rTDE3bW
-	 o4HWVtJFJDwik2/hcVEpcmk0vc5a2kJ9C2Lwd70IsB0uB4kmb1xY0ZglD5jlmitxpqfYG
-	 nKpE3PemeXYxks6NkLJrPhi6YqJYTwVUDsVSlFB2ZAAG3yX43BYPzTpMrV85u4CQ9Qg==
+	bh=5j+dDenUkpPGLscXQwEBANY7TRxi7pL9/rfzdcI/JMU=;
+	b=u6QT7XPHQgq5oA0dQnOcyaWmESl0kS1hBZdxjDyzaW852bJ7ClSA1PvPivQBb8+UnwtM
+	 aZ302peJAGRpbxM2muyIL4gi0qQKaVl4ZEi2zkwgVOZDV0yC6bm/u2pMm1mmtgMeUQHU0
+	 7Qi58O4pE3+FMef2jtiL5eZTEQjHfSh7AW7sn8MDgZVT+7fRXJey7LIxYRMjsUZXvJqUm
+	 o255nvZU7WRLate6fzZ/q7Kkbdh/JqL7WvIOyxirGkwm9Punm/CVnNkw3qt4pM6I43tL/
+	 AapjLg5TU7PUdx8WSI1vwaHpsZfutrHtGK3/HABFseFdzuywtV+2Fzqn26HKXcqQhbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=iodev.co.uk;
 	spf=pass smtp.mailfrom=iodev.co.uk;
 	arc=none smtp.remote-ip=46.30.189.100
 Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19B99606A323;
-	Sun, 29 Nov 2026 13:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B99606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6391A606A31C;
+	Sun, 29 Nov 2026 13:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6391A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
 Received: from localhost (unknown [79.116.217.174])
-	by iodev.co.uk (Postfix) with ESMTPSA id 613A35F0BBC;
-	Sun, 29 Nov 2026 14:43:24 +0100 (CET)
+	by iodev.co.uk (Postfix) with ESMTPSA id 1C4705F0BC2;
+	Sun, 29 Nov 2026 14:43:36 +0100 (CET)
 From: Ismael Luceno <ismael@iodev.co.uk>
 To: fstests@vger.kernel.org
 Cc: Ismael Luceno <ismael@iodev.co.uk>,
@@ -38,9 +38,9 @@ Cc: Ismael Luceno <ismael@iodev.co.uk>,
 	David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
 	Qu Wenruo <wqu@suse.com>
-Subject: [PATCH 1/3] btrfs/361: balance frees dead bytes of a partly overwritten extent
-Date: Sun, 29 Nov 2026 14:43:04 +0100
-Message-ID: <20261129134315.11987-2-ismael@iodev.co.uk>
+Subject: [PATCH 3/3] btrfs/363: second balance frees space pinned by a balance
+Date: Sun, 29 Nov 2026 14:43:06 +0100
+Message-ID: <20261129134315.11987-4-ismael@iodev.co.uk>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129134315.11987-1-ismael@iodev.co.uk>
 References: <20261129134315.11987-1-ismael@iodev.co.uk>
@@ -55,39 +55,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A data balance copies every data extent whole, so bytes of an extent that
-no file references are copied along and stay allocated. Check that a
-balance of a 64 MiB extent with 16 dead 1 MiB holes leaves no data
-allocated beyond the file size, and that the file content is unchanged.
-The test first checks that the holes are at least 15 MiB of dead space.
+A large extent holds its dead bytes until its last referencing file extent
+is gone. Write a chunked 64 MiB file that leaves dead bytes in every chunk,
+balance it, rewrite the first 80% of the file, and balance again. Check
+that no data remains allocated beyond the file size after the second
+balance and that the content is unchanged.
 
 The test needs a kernel that relocates only the referenced bytes of a data
-extent. On kernels without that, the 16 MiB of dead space stays allocated.
+extent. On kernels without that, the space pinned by the first balance is
+still allocated after the second.
 
 ---
- tests/btrfs/361     | 93 +++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/361.out |  2 +
- 2 files changed, 95 insertions(+)
- create mode 100755 tests/btrfs/361
- create mode 100644 tests/btrfs/361.out
+ tests/btrfs/363     | 85 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/363.out |  2 ++
+ 2 files changed, 87 insertions(+)
+ create mode 100755 tests/btrfs/363
+ create mode 100644 tests/btrfs/363.out
 
-diff --git a/tests/btrfs/361 b/tests/btrfs/361
+diff --git a/tests/btrfs/363 b/tests/btrfs/363
 new file mode 100755
-index 0000000..2d8fe5d
+index 0000000..14d499e
 --- /dev/null
-+++ b/tests/btrfs/361
-@@ -0,0 +1,93 @@
++++ b/tests/btrfs/363
+@@ -0,0 +1,85 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# FS QA Test No. btrfs/361
++# FS QA Test No. btrfs/363
 +#
-+# A data balance (relocation) of a partly overwritten extent should copy only
-+# the bytes the file still references and free the dead bytes.
-+#
-+# One 64 MiB extent with 16 dead 1 MiB holes. Before the balance the holes
-+# must be dead space (at least 15 MiB). After the balance no data may remain
-+# allocated beyond the file size, and the file content must not change.
++# Space that a balance does not free is held by the file until a later
++# balance. A chunked layout is balanced, then the first 80% of the file is
++# rewritten and balanced again. After the second balance no data beyond
++# the file size may remain allocated, and the file content must not change
++# across that balance.
 +#
 +. ./common/preamble
 +_begin_fstest auto balance
@@ -142,27 +142,20 @@ index 0000000..2d8fe5d
 +_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
 +_scratch_mount
 +
-+f=$SCRATCH_MNT/holes
-+dd if=/dev/urandom of=$f bs=1M count=64 >> $seqres.full 2>&1
-+sync
-+for i in $(seq 0 15); do
-+	dd if=/dev/urandom of=$f bs=1M seek=$((i * 4 + 1)) count=1 \
-+		conv=notrunc >> $seqres.full 2>&1
-+done
++f=$SCRATCH_MNT/pinned
++_chunked_layout $f
++_balance
++dd if=/dev/urandom of=$f bs=1M count=51 conv=notrunc >> $seqres.full 2>&1
 +sync
 +md5sum $f > $tmp.before
-+
-+dead=$(_dead_bytes $f)
-+echo "dead bytes before balance: $dead" >> $seqres.full
-+[ $dead -ge $((15 * MB)) ] || \
-+	_fail "setup error: $dead dead bytes before balance, expected 16 MiB"
++echo "dead bytes before second balance: $(_dead_bytes $f)" >> $seqres.full
 +
 +_balance
 +md5sum -c --quiet $tmp.before >/dev/null || _fail "content changed by balance"
 +dead=$(_dead_bytes $f)
-+echo "dead bytes after balance: $dead" >> $seqres.full
++echo "dead bytes after second balance: $dead" >> $seqres.full
 +[ $dead -eq 0 ] || \
-+	_fail "$dead bytes allocated beyond file size after balance, expected 0"
++	_fail "$dead bytes allocated beyond file size after second balance, expected 0"
 +
 +_scratch_unmount
 +_check_scratch_fs
@@ -170,13 +163,13 @@ index 0000000..2d8fe5d
 +echo "Silence is golden"
 +status=0
 +exit
-diff --git a/tests/btrfs/361.out b/tests/btrfs/361.out
+diff --git a/tests/btrfs/363.out b/tests/btrfs/363.out
 new file mode 100644
-index 0000000..bd93aad
+index 0000000..d03d2dc
 --- /dev/null
-+++ b/tests/btrfs/361.out
++++ b/tests/btrfs/363.out
 @@ -0,0 +1,2 @@
-+QA output created by 361
++QA output created by 363
 +Silence is golden
 -- 
 2.56.0

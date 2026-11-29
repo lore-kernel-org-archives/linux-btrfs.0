@@ -1,34 +1,34 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795959627;
-	b=EGdU4WFeTea4Zq7vraM0193oOY1yQtHsvLUcn9NTTrCky7vZAw9IZN5jWjd9rbLQBiVH
-	 Ve40cHjHQ6FBINSUlKBEtlRkt2M+cCmGwVTpxrImP5CC8h4nVVPAwUBcJEN7aCQd9BJAR
-	 J0OBuTOWAhZZZX8IhhRbpN6s/otV18vSTfh6r6Ta3QFb2f6WRb7kDdSXo+yGGEQKP4ogO
-	 jdCXktmNelZ0X4hX7+ryH79FhxAM++5ReXLUvxWymATGqCzRQPhYB3WZewuG1Ze+8wVJp
-	 Cv/EzRxZYYpBm9VpCsJof0PYzj/Ld/gdQ3Rb0uMo6lorLU9EV7juNipuMvm9opo8/UQ==
+	b=3huXd54Y+PkXClniP2ig6uIX4lMLtMw9DivPXWUwxAETlwUJPAg0iA0t9Df7XywspGXK
+	 vVzkUXUF3ocNlh9ismZOjhXZu+ETJcKHTGy3P2DXzB/mz7qH+IAIDBGvG0LAOAtFWbhAN
+	 bt4IKzEafwSujIssrbQfQKgdMBZTSF3ofcRYzkPA2jkolUpLExLEL0kZLqIV24d9/sIpe
+	 eVyrrror6yRZuTgJ1pDbNO3hbgldi95tONUUkIJjGTrFDo3z2CQ+PdjEYtAQoaoUH+5v6
+	 WNfE0FJK/l4afzuLAZzJriGbkHwX1jW6D1/zSccUCh8Ohi62/pNFhxfKiJrlenSXJgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795959627;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8gf28RLR2hFROZRZoUNAN5GGPvlrxZXbp87JwCoNJXs=;
-	b=V2WFXuQpPh8/8ZKSQNbStxKlTesxK8EK50E3n9vDixeflIoqNcHNbChMLoJc09mROqCe
-	 ZgWnSsyHAQvm/elGgvNq5goAkrLiO7DLnVUOP59Bc/0/PU2wZDpIDD2L7Vn+1B1jJ2smV
-	 MwMYhFkEbIzZZx1fiexGlKa4R0ay4TZEngse9U+pElLkRpv2ukVHD3dzKKItPEqCo7lEe
-	 VuxHP7V2hM73SOiTf6rBvSXvUgwXWqGLB23BKvMfG2lH8BidHmMRAC8P5SXvcHM8mES6K
-	 FaFG9gcew06sGO1A/4zxIhaFtIRcNENNmlspUmP4YeOJaEq17a7kUiBaVEIwY4yxbAA==
+	bh=ZLtVYNGSAS5M2ggivB1etaoT7Uj/nJ+FcFVrAfud7H0=;
+	b=0M4apuevCfrgYP/QRPW6cvzrq5x3td+tD1nrrtsVhLnjrB+CRthVUerIGrPwETdMPFzi
+	 +UCjo0/T/zcjTUNG9TDv9IF9KZ0WUemHC0exXunRW57ePlabf/Lm2FmVrO6xLjC1lckrT
+	 Woi53zN7QLfwC1QjlHOh8Fnh7MbDNLy6jNPKWenu1Vli73sp+IXRBvdiEGfLAiNAuIuIh
+	 dAxj6wneeA6pzBz/UTkmON6VhPqpjCchemGUW2UP8NC3dRcJaa7eaifnWliP0Q2BEWCBJ
+	 DYwqNxb/WRA135lVivnHcNmvfv5YwsVP7lVJ2XTHseP5F/+fi4xoilIOBzInVzvEyaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=iodev.co.uk;
 	spf=pass smtp.mailfrom=iodev.co.uk;
 	arc=none smtp.remote-ip=46.30.189.100
 Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECE62606A331;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBFB2606A32F;
 	Sun, 29 Nov 2026 13:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE62606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFB2606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
 Received: from localhost (unknown [79.116.217.174])
-	by iodev.co.uk (Postfix) with ESMTPSA id ECAF75F0B99;
-	Sun, 29 Nov 2026 14:31:36 +0100 (CET)
+	by iodev.co.uk (Postfix) with ESMTPSA id 13A7E5F0BA0;
+	Sun, 29 Nov 2026 14:31:49 +0100 (CET)
 From: Ismael Luceno <ismael@iodev.co.uk>
 To: linux-btrfs@vger.kernel.org,
 	David Sterba <dsterba@suse.com>,
@@ -38,9 +38,9 @@ Cc: Ismael Luceno <ismael@iodev.co.uk>,
 	Qu Wenruo <wqu@suse.com>,
 	Anand Jain <asj@kernel.org>,
 	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH 2/6] btrfs: allow NOCOW writeback into data relocation extents
-Date: Sun, 29 Nov 2026 14:31:15 +0100
-Message-ID: <20261129133125.3293-3-ismael@iodev.co.uk>
+Subject: [PATCH 4/6] btrfs: scan the running transaction for data extent references
+Date: Sun, 29 Nov 2026 14:31:17 +0100
+Message-ID: <20261129133125.3293-5-ismael@iodev.co.uk>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
 References: <20261129133125.3293-1-ismael@iodev.co.uk>
@@ -55,50 +55,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-can_nocow_file_extent() refuses NOCOW when another inode references the
-same disk extent, because a NOCOW write would then change data the other
-reference sees. Data relocation writes its destination extents with NOCOW
-into preallocated space, and a compacted destination is referenced by
-several file extents of the data reloc inode on purpose: one per copied
-segment.
+The reference scan of a data extent walks the trees without a transaction
+handle, so the backref walk reads the commit root. A reference made by
+the running transaction, such as a reflink made during balance, is not
+in the commit root, so the scan misses it, while the extent item already
+counts it.
 
-Those references can't be seen by anything else before the update stage
-remaps them, so the cross reference check only refuses the write. Skip it
-for the data reloc root.
+Run the scan under a joined transaction, so the walk sees the running
+transaction and its pending delayed refs. The transaction is not flushed:
+the walk accounts for pending refs itself.
 
 Signed-off-by: Ismael Luceno <ismael@iodev.co.uk>
 ---
- fs/btrfs/inode.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ fs/btrfs/relocation.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 7592588fec64c..90886e5e31f16 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -1833,10 +1833,19 @@ static int can_nocow_file_extent(struct btrfs_path *path,
- 	 */
- 	btrfs_release_path(path);
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index a9da7a6468fa5..75300c21fe06e 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -3255,19 +3255,31 @@ static int collect_extent_segments(struct reloc_control *rc,
+ {
+ 	struct btrfs_fs_info *fs_info = rc->extent_root->fs_info;
+ 	struct btrfs_backref_walk_ctx ctx = { 0 };
++	struct btrfs_trans_handle *trans;
+ 	struct ulist_iterator leaf_uiter;
+ 	struct ulist_node *ref_node;
+ 	const u64 bytenr = extent_key->objectid;
+ 	const u64 num_bytes = extent_key->offset;
+ 	int ret;
  
--	ret = btrfs_cross_ref_exist(inode, key->offset - args->file_extent.offset,
--				    args->file_extent.disk_bytenr, path);
--	if (ret != 0)
--		goto out;
 +	/*
-+	 * The data relocation inode's destination extents are private to it
-+	 * until the update stage, and a compacted extent is referenced by
-+	 * several of its file extents on purpose, so they can't be cross
-+	 * referenced by anything else. Checking them would only refuse NOCOW.
++	 * Walk the running transaction, delayed refs included, so the scan sees
++	 * the references made by it. They are not flushed.
 +	 */
-+	if (!btrfs_is_data_reloc_root(inode->root)) {
-+		ret = btrfs_cross_ref_exist(inode,
-+					    key->offset - args->file_extent.offset,
-+					    args->file_extent.disk_bytenr, path);
-+		if (ret != 0)
-+			goto out;
++	trans = btrfs_join_transaction(rc->extent_root);
++	if (IS_ERR(trans))
++		return PTR_ERR(trans);
++
+ 	ctx.bytenr = bytenr;
+ 	ctx.skip_inode_ref_list = true;
+ 	ctx.fs_info = fs_info;
++	ctx.trans = trans;
+ 
+ 	ret = btrfs_find_all_leafs(&ctx);
+-	if (ret < 0)
++	if (ret < 0) {
++		btrfs_end_transaction(trans);
+ 		return ret;
 +	}
  
- 	if (args->free_path) {
- 		/*
+ 	ULIST_ITER_INIT(&leaf_uiter);
+ 	while ((ref_node = ulist_next(ctx.refs, &leaf_uiter))) {
+@@ -3315,6 +3327,7 @@ static int collect_extent_segments(struct reloc_control *rc,
+ 			break;
+ 	}
+ 	ulist_free(ctx.refs);
++	btrfs_end_transaction(trans);
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.56.0
 

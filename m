@@ -1,83 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976413;
-	b=nWw532db+pe30XMolhL8nlp71y5Uj3K+GSQVKp7K2+xSkmMXe4SH1FVj9SnLKJLPCkLT
-	 dQdW/i+JQnrARv9EASAR9YCqd9pdr11KLDE921+NHBQTmH9GqpUampyjGECiUokomvXNI
-	 MgTw6xYKx4GjU6h3jR1etsnMh2tbTiItpa2HdEtEvduKa2B5dt19oyuZ3C7s+39GFy70R
-	 c6XW2LTHsUxiXU3ZkDUALGtwECZtzsjzx7LFLnlTWBMkFaZJjWQJLU9nR7JGkqLHWyEpR
-	 oR1mlXE7+LNDY7MuCMbQNtUAiqjAcppPhCWWWmLC7Y0pMnRwilDn0AVgmOreJNZ/Kdg==
+	t=1795986044;
+	b=dVF9+urAvgWLVaOVKQLtVBSIYTXTT33aJ2Qhs6DAEaG4Ab6dZdlp0ny3JikwRwCJTdoQ
+	 24c9VWZtqYPsZraU2yq0fORbm0Bd+eWLyinALQhbU8TCc+iKOxu2sv0s9YvC1TJW0/3x5
+	 CyhQyGc5i1V7VNOO50RQ7g+r5aTWZ42Sy6MQdFuvjQztoXQhkA6T6hjRWdftSowYkMdRG
+	 2RZCdVeJtszwCQgcBrQjjYyUa3Ws0rCwI8iFLvCuzbim3ehpsIMpOnpEDtf/SYOr4S8Aq
+	 Xpc85DFvuFVf281ybNA0xLr7+kLD4J1InVMltu8guZNjezYZF8p7MHlAlFrmEYerozg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
-	 References:In-Reply-To;
-	bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-	b=0Q3XA2w1XK4/yx1IUujJlEvKFa3ze7Pb0A3N8I2DFVbiU8H95gN5pqxTPbBxoEipLDug
-	 PauvIEwls58B7mFKBW8E3xBXP9OnBxf95ccashlsFaePvK/dxAL/dzTLX4CHGBfeyYt4S
-	 MYXbWO3ZU8GQDv3vVgKXNvtvO2o08bJq8dELJRpm//y2Pn0LCEjKMFiVh1JdnU9uq8mWl
-	 v0C6o3v2J4jLCMd1GB0n6c8kQQbJ4UFVhcYn0bFl6E7Mwvo1lA+XXpOyMmJ/d2XGyQcOw
-	 DIBqqBOmNPSAfHB56lyI1IB34mN/0m67ysZAKo+mLLr0zQs7uaMQoiLdgf/du8dm2mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986044;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=0DIApQ8zQO+2U83ynsWGKf1vQUO976CGqgkKACjYmOQ=;
+	b=ki18chD0E8O4VBo4zIslGeZcdpRGTQhs7bgqh7b6D3VB9ocpDvhMFAAwStGAEQsqSpKc
+	 HQ/tGf6tXjNvf1peRte4eMwtZcwpXq4ru58BGxD11TlXDCt1JIOx+D7fMeejSUBLK/hEG
+	 z2r6wi2FSq/AHVe3/zipqvnIlQ9qLoX1qNx9/5//q08/1sUrIf85Bnmdsz48W/cIJDBDn
+	 Rw4wHrs21T3JONprxqD60Sr4iFNmimNyu5qaqZ3pM9JeVVq+Rv88gO8e/cmqHZofwNzXn
+	 ZVGPlhneF+wHKD1MuTzG4swsue9ZSN5Uol+XhcaY9kPWTwGEWbYzA4VikjTdf9noIJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrNJ5hqj;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=toG54xSU;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3FD606A32F
-	for <linux-btrfs@vger.kernel.org>; Sun, 29 Nov 2026 18:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3FD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E5E606A31C
+	for <linux-btrfs@vger.kernel.org>; Sun, 29 Nov 2026 21:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E5E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrNJ5hqj
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-497614c95f0so5421382f8f.1
-        for <linux-btrfs@vger.kernel.org>; Sun, 29 Nov 2026 10:20:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795976412; x=1796581212; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-        b=ZrNJ5hqjMuehnHAEJZagCTCbODXJ3psRNqRrKDEJj02FgxUopOaK/ynh6lTCbuQ1hY
-         DzyImEbxVKIP7sMVVhmO9MGLdi+tVEtgvn8dXduhcgNUkLGX9jCHVDwGLSQKqVD+LlOL
-         7cEJKC0JTfcW1Pic7TsGOUinEnY4EygWBSIsdh+cnoIAti2NgMd4ODA27Oo8ce1B1ODE
-         9gL33lvTgNDD0oS0Z7YTXoI00tc9pLx9E6Mv13VpmMWLu5dhzvHXyRU0tJc7Ry8VGR31
-         gIQi6Fa1uD037OhkZAWEph2aN8CSw9ix6xQqsNTRPH1gecBjWLwWE27k+Fe0X4Bb4zpb
-         71sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795976412; x=1796581212;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-        b=BuR7RmogUQAoQtvbNQgkfHYxoTde+heC63SKSK2ubtTgYrw6GAF1eFRTsguRp9xU+a
-         mLRz3OyoLBr1d4/5akwmHTrUkQflKhzqoiYgtA/ECXy7itLAYyN4rSJuetJTvulPUHDW
-         pum62z238WzBRAyTcoXE8lF8S0Q0B77fGK0/Kigdybetdc3NYW7t0y/APpB8w5mn2h6s
-         ihoSatWLfdtf6MvEazKj/7dFyJ9CbrcoNeKfYdzkJNLvIQRSs+VC3fJT0Jf7PCANbDLW
-         dHZwh1xk4tOl0PU8MkFEV1O/5G+wv+UH8S/kfa1NHUHxmoKEVYDeWn9/BTt8MVS8G2iE
-         4l/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEvx/GJL16LoYaNjFGfRjkOw/Kg9fQuqYgGTFqDQ2TqEUtwZD6uc37hAbFEAvoVyJ7Nd3pDe+5Ly5xI7g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cp+zbROrZFOhVDP7gFh2v28/asQTF45yfB54wZ8XhpR3CPOV6
-	kkMs1bso27+G+6IfMqLyvBx1M6WLvwDB2deOTj5wjtEfFCavsULCUcGl
-X-Gm-Gg: AZFdTZcw5hgsqFSvOzrxAeFKYpcMgguBfchRpLC9wOp9CkAmHImYglLog+XJPhQAEYa
-	NZQ4eto7dAxmQeO48jOU4fOyLXdIqS9+XpcG6TJzQ54OlyjMGuXipvwF13K9X+BWL+JHSdv66FT
-	fqEhh6dztqeTcUObbKomdsKLjIOLTg8fyhoDIQUJz00UVIQ4Tnk4kpaR9JoBwWrguKP9FhH1jK3
-	EhZWSOEsXIM6r46Hvx9SCcZXOdkVELU8UufRkg+InnSYOnibPd/IS0M8Hz3jA4d+KTHK/Cf4x1k
-	im+jxms95G8RwtY9bED6x4cvpRSS9W+ZEfToBiVKJ9W221euhnVOVtXTZJAdqnlA1EoIrHvsJwe
-	0ZtJAaMiqnmehR8N66GJvpcm3MyG4My+oA3AkuH+4rHX8Qmx8BaZ/Xc0mIgx9SZ8KA6IkRsvfx8
-	VIKW7y6f5lMMWo3dgtQwEWIKaGyLBu3cINY2Vv/1EXgTE+wLblfK+bDHUscEqaxjzHMvl1BoHdX
-	ZiwNf4HoG7DKHo3MLgpW9YwUKkbsgqFTujyhRTVFdYZIk2hYrsDKvaNJZIX8vClii7YuiMZeQ03
-	hmQgrsp6JkpT8Y8xvn5njT0OKQ==
-X-Received: by 2002:a05:600c:154e:b0:4a3:59ee:86b with SMTP id 5b1f17b1804b1-4bb887c3b63mr646170455e9.4.1795976411684;
-        Sun, 29 Nov 2026 10:20:11 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm885774235e9.5.2026.11.29.10.20.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 10:20:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=toG54xSU
+DKIM2-Signature:  i=1; m=1; t=1795986041;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:J/Zo+DWZH+1wnZNh/3U2TpE+uO1r
+   6J16sUUbBUDrINQJ4Omf5UUXPg9tUEADvwyJx/DQYbPvUrMTj/rJTMjd/plFyyGnTU9GvhTWnKs
+   eMZrNQKgFAvN0nynOC6/+rSVJtxevRJci0SYjDttJ9OP6vDSERnpdk3N/vYSnsIXpJ8ZN6O6iCf
+   wfsvQIrNv5UT/A9B5uHAbs4LwfkpenLEKU0How2iGDdG50zk/ASrr0v/B/iEQ9cQvIXros1U978
+   TXRARMA0byqBstJHCx+yVS070q5fWN02vblMqGknu8lf+qe7Ue/tC09BVojfm3Ayq8X1umh2hbk
+   Dnn4jb3uYe4f6g==;
+Message-Instance:  m=1;
+ h=sha256:
+   ync1k3MY8PuPCYf3i0P1PcnApOFOhiqGNC6ia1ZJwuc=:
+   h3ptACT2qByRf0tTkuht+SYTc317UlSg2qrpfOqrUTY=,
+  sha512:
+   KAg0SkwwYUn1DdIfwheA9ZIsFL4Q5t3NqLbM8BnNGn1CprKitxjgjTk84p2o7Kg8git00L51kwrLVSq2fzXa6w==:
+   q1BtOvPxOqKaBE85gGwrH4+f+jJ6FsVZY+21+fm8HQiM1tNc/tQ3gqaxRuGdGgPEpWKWzb0oIZqdQdKUvQhqlQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1795986022; x=1796590822; i=quwenruo.btrfs@gmx.com;
+	bh=0DIApQ8zQO+2U83ynsWGKf1vQUO976CGqgkKACjYmOQ=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=toG54xSU/tSiCrRMt4S23v21OKN8paAxOGaJ9wcDjVStP0yY3kAdBVyBEO+F3UZc
+	 V+OoAcRInzbNtEEB/czlrjOFYP//Zbs+trwXV+4BoNnKoUBOkkDZ0j+VDJ29jSep/
+	 0x5mcQBm21Tn9Dui421yK9/JsIt4R95WfiDJpOeQiTodAf8/m36SrcLXT72q1ZqcP
+	 heF9bCVv5KKgUdrYJRVloZ3zG/nK3mQvSaPgXjnd043+bIuhBQ1TIvNFR2gZF5Zza
+	 CGfSJKuz//SK1fyna9vjl50Uhrc82Npv8axGuLkruLGcHR7Sz3cskjuY3h9MrCZVH
+	 rEl5O5aJQq1CXjDOwA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1N63RQ-1yZWhh3o9Q-010ELr; Sun, 29
+ Nov 2026 22:00:22 +0100
+Message-ID: <945b0a58-b806-4f97-a685-70387235b9c8@gmx.com>
+Date: Mon, 30 Nov 2026 07:30:17 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -86,229 +80,249 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 19:20:02 +0100
-Message-Id: <DN7WI1DL7U19.G3OYMUYQGEL0@gmail.com>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
-In-Reply-To: <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
-
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] btrfs: trim unused space when relocating data extents
+To: Ismael Luceno <ismael@iodev.co.uk>, linux-btrfs@vger.kernel.org,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Qu Wenruo <wqu@suse.com>,
+ Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>
+References: <20261129133125.3293-1-ismael@iodev.co.uk>
+Content-Language: en-US
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+X-Provags-ID: V03:K1:TCiyjnXTIr+k69604cVh7yCH22Q4iuhPUhMFwA717agmSr4pYnm
+ slTdWTZ+MNYaN185Yy+dwUVrBUYu9E2nLSR9e4kwmgc8RH3zith88srXB7NyVbWGRVRuHkU
+ DxxBcUd74vmg1NHy3EcEajjGUKDU8C2nc7qMr/m2ZtnZHqyU5vvp+M/6NHn0HnUJ+EwxfzM
+ ckZoD+xPbqJvRR8pwpWEw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:QD3V/r67atI=;ptv8xc/WzoFvCNEe79Vjk8f7B+h
+ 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
+ KSzvA6Dqbnol9v89L4Rmaz5MmesWXU/wuD
 
-On Sun Nov 29, 2026 at 11:11 AM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->
-> "vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
->
-> This is not the best description of this change.
->
-> A better description would be
->
-> "vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->
-> Which is exactly the behavior change that I asked you to spell out.
-> You spelled it out in the cover letter, but not here.
 
-Hmm ok yeah now I understand what you mean.
-I should make the commit more about "let userspace know we have these
-too" instead of just a "add missing flags".
 
-> The commit message should also mention FS_IOC_FSGETXATTR
-> but for brevity the subject above is enough.
+=E5=9C=A8 2026/11/30 00:01, Ismael Luceno =E5=86=99=E9=81=93:
+> A data balance copies every data extent whole, including bytes that no
+> file references. Those dead bytes stay allocated, and an overwritten
+> file keeps its old extents until every reference to them is gone.
+>=20
+> This series copies only the referenced bytes. For each old extent, the
+> referenced ranges are collected and laid out in one new allocation, and
+> each file extent is remapped to its own range. Dead bytes are not copied=
+,
+> so they are freed with the old block group.
 
-what about this?
+Won't this introduce extra backref walk during relocation?
+That can be very expensive for heavily shared data extents, meanwhile=20
+may even not result any space saving.
 
-"vfs: fileattr: advertise COMPR/ENCRYPT xflags on get"
 
-and the masks patch could become:
+Despite the above backref overhead, the idea of removing bookend extents=
+=20
+at relocation time is pretty clever.
+This solution avoids the heavy backref tax at extent truncation time.
 
-"vfs: fileattr: add xflags masks to internal and user API"
 
-> The commit message should also mention FS_IOC_FSGETXATTR
-(And I'll add this to the description)
-
->> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> _masks API upgrade for fs/ntfs ([1] and newer versions).
->>
->> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
->> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-write
->> for some filesystems and read-only for others, to avoid breaking
->> existing filesystems.
->
-> This sentence is very hard to understand, because it is missing some
-> important information.
-> The CASEFOLD flag (and now COMPR) is only read-write via the legacy
-> SETFLAGS ioctl and read-only via the xflag apis.
-> Also in your documentation patch, you list them as RO/RW which does not
-> fully convey this meaning.
-> Don't forget why you started this patch set - BTIME is also going to be R=
-O
-> on some fs and RW on others, but in a very different category than those =
-two.
->
->>
->> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
->> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
->> all filesystems.
->
-> ... in all the uapi flavors.
-
-Hmm, yes, but I should mention both "uapi flavors" and "filesystems",
-since casefold can be toggled only with SETFLAGS, but not on all
-filesystems, while saying that ENCRYPT is read-only for all uapi
-flavours doesn't mean that no filesystems supports setting it (well, in
-this case that's true, but in general there could be a filesystem that
-decides to expose a FS-specific ioctl to enable/disable
-FS_XFLAG_ENCRYPT and that reports FS_XFLAG_ENCRYPT in fileattr_get).
-
-Anyway, I'll change the message to be more easily readable and mention
-these cases.
-
->>
->> Also update vfs fileattr_fill_* helpers to convert these two flags as
->> well.
->
-> That's backwards. It's not the "Also" it's the main dish, as my comment
-> about the patch subject implies.
-> There is no "Also" in this patch - it does one thing.
-Fair, will change that.
-
->>
->> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.co=
-m/ [1]
->> Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.11
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c           | 8 ++++++++
->>  include/linux/fileattr.h | 7 ++++---
->>  include/uapi/linux/fs.h  | 2 ++
->>  3 files changed, 14 insertions(+), 3 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 5d3834f4405b..314d779e41d6 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 =
-xflags)
->>                 fa->flags |=3D FS_VERITY_FL;
->>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
->>                 fa->flags |=3D FS_CASEFOLD_FL;
->> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
->> +               fa->flags |=3D FS_COMPR_FL;
->> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
->> +               fa->flags |=3D FS_ENCRYPT_FL;
->>  }
->>  EXPORT_SYMBOL(fileattr_fill_xflags);
->>
->> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
-lags)
->>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
->>         if (fa->flags & FS_CASEFOLD_FL)
->>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
->> +       if (fa->flags & FS_COMPR_FL)
->> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
->> +       if (fa->flags & FS_ENCRYPT_FL)
->> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
->>  }
->>  EXPORT_SYMBOL(fileattr_fill_flags);
->>
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index fb158269b4ea..9a8de4190133 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -12,17 +12,18 @@
->>  #define FS_COMMON_FL \
->>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
->> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
->> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
->>
->>  #define FS_XFLAG_COMMON \
->>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
->> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
->> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
->>
->>  /* Read-only inode flags */
->>  #define FS_XFLAG_RDONLY_MASK \
->>         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
->> -        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
->> +        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING | FS_XFLAG_ENCRY=
-PT | \
->> +        FS_XFLAG_COMPR)
->>
->
-> The addition of FS_XFLAG_CASEFOLD in FS_XFLAG_RDONLY_MASK and not
-> in FS_XFLAG_COMMON left the code in a very fragile undocumented state whi=
-ch
-> took me personally a lot of time to figure out.
->
-> Let's please document the meaning of these macros better.
-> I propose something like:
->
-> /*
->  * FS_COMMON_FL/FS_XFLAG_COMMON are preserved through RMW
->  * cycle via either uapi flavor.
->  * They may NOT include flags which are read-write via one api flavor and
->  * read-only in another (e.g. CASEFOLD, COMPR).
->  */
-> #define FS_XFLAG_COMMON \
-> ...
->
-> /*
->  * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
->  * The respective flags may be read-write via the FS_IOC_SETFLAGS ioctl.
-> */
-> #define FS_XFLAG_RDONLY_MASK \
-
-Yes I agree, I'll add these to v4.
+But sashiko is already reporting 9 high level problems and 11 medium=20
+level bugs, I think you would like to get them addressed.
 
 Thanks,
-koraynilay
+Qu
 
-> Thanks,
-> Amir.
+>=20
+> Patches 2-6 support this change: a helper that preallocates one allocati=
+on
+> for several file extents, NOCOW writeback into relocation extents, a sca=
+n
+> of the running transaction for references, a retry for references that
+> survive the update stage, and a group length derived from its members.
+>=20
+> Testing
+>=20
+> Measured in QEMU guests, one run per kernel. Base is f2805cb. Series is
+> this six-patch series. Every run passed btrfs check. Timings are not
+> reported, because they varied more between runs than between kernels.
+>=20
+> - Holes: a 64 MiB extent with 16 dead 1 MiB holes, then a balance. Data
+>    used 80 MiB -> 64 MiB (base -> series). Extents stay at 33.
+> - Random overwrites: a 256 MiB file with 600 random 4 KiB overwrites, th=
+en
+>    a balance. Data used 258.32 MiB -> 258.32 MiB (base) and 258.32 MiB -=
+>
+>    256.00 MiB (series).
+> - Read: a 64 MiB file written as 32 2 MiB chunks with 1 MiB overwritten =
+in
+>    the middle of each, then a direct sequential read. Device read reques=
+ts
+>    136 -> 136 (base) and 136 -> 134 (series).
+> - Overhead: the same layout, a balance, then a rewrite of the first 80%.
+>    Whole extent bytes are the distinct on-disk extents the file referenc=
+es,
+>    at full size. Overhead is whole minus referenced (64 MiB).
+>=20
+>    Base: whole 96 -> 96 -> 72 MiB; overhead 32 -> 32 -> 8 MiB (write,
+>          balance, rewrite)
+>    Series: whole 96 -> 64 -> 65 MiB; overhead 32 -> 0 -> 1 MiB
+>=20
+>    Metadata after the balance: base 288 KiB, series 240 KiB.
+>=20
+> - xfstests: the existing trim test passes on the series. The new tests i=
+n
+>    the xfstests series (btrfs/361-363) pass on the series with zero byte=
+s
+>    left beyond the file size, and fail on base with 16 MiB, 2.33 MiB and=
+ 8
+>    MiB left.
+>=20
+> The three tests are sent to fstests@vger.kernel.org as a separate series=
+,
+> submitted together with this one:
+> "[PATCH 0/3] btrfs: test that balance frees dead bytes of data extents".
+>=20
+> Ismael Luceno (6):
+>    btrfs: add prealloc helper for sharing one allocation
+>    btrfs: allow NOCOW writeback into data relocation extents
+>    btrfs: relocate only referenced bytes of a data extent
+>    btrfs: scan the running transaction for data extent references
+>    btrfs: retry a block group that references survive the update stage
+>    btrfs: derive relocation group length from its members
+>=20
+>   fs/btrfs/btrfs_inode.h | 14 ++
+>   fs/btrfs/inode.c       | 182 ++++++++++++++-
+>   fs/btrfs/relocation.c  | 505 ++++++++++++++++++++++++++++++++++-------
+>   3 files changed, 613 insertions(+), 88 deletions(-)
+>=20
 
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawxs0gAKCRDmj22qf5IG
-XE1dAP9HI0MZWGxSqaDITJoPjScqEK8WFXh1aLfDEqxdIdw5nAD/eYQvju2L0qJy
-7AOHwpAAlgClZZAtiXgEz6WmiPLzhQI=
-=NtbT
------END PGP SIGNATURE-----
-
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183--

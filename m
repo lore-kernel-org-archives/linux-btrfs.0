@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997200;
-	b=xzmaOK+kn6Wwbgu9Hv5eVpJinUU2Aq5ZAI7A8mD/EakUv7zit+UShWTw3PMnXZtmYHEL
-	 DBEqmJfGgg8tMXVHwtocg926vJM+ncsxwGZD408w5V53jE73BuF4vOzRWliMDrBKJaGXZ
-	 XF7nNFmIDhx2ZODzFU9hesgRIIoAqeCIB+2TM2e8ShWdQ01G/L82kKiLkSapDTpnhbwv4
-	 5NsWAT2j+Omv8l7HTdhNME1qDyKgKS1bb2D8sLVg942EMJj0CowXakh0NmdPIhlQPAdfw
-	 EgqJMVtEMN37NP5kbH5foWEJniyYTaysjkir71VM8rnospg+NjCT45CjuLXQXt15lNQ==
+	t=1796001611;
+	b=DUhvC2P2KkEV3FjH8gfyCsi4MGnuMvw0e7nlfRsIr6y9AT+YM3//3RDmOzGkQgZRIkvN
+	 8nRD6WN+N0DIS/dRyLFnoTzJ+b++QX0HKSBATVOv/Ro0DNbukcjKp4K0a+PHwxpjGsX2E
+	 SxIeBxNgl3dkw9Ai68tNkK6Ye+RwhZ4cYG+Fped+6fMHYKYT0riIyCc9KEbRWX82nrS1F
+	 bOXDgRZRUeMzYS9eF/9EoMhE/OVrMyqeC3M0dNe33HfEbS1nJjctZ7j+Jipl6VuwggE+J
+	 0yjmOD6kIHpdw2MMPOWa5i345PZz04jLWPMIW6RU/JOKcXckF/mtannUEX5MfpFMqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997200;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=86a9qKKvYu1A6sej2+g6VzIrvqC+Y1rvG2e70NWJ6C4=;
-	b=CFX7J7cQ8XFPFlmeHVgTMRJpJIVzBPl/m1ASGMywlg2NpuWyYIkJW9IY07YzhPkZk94E
-	 GpY8kb1Snoo+jDWAkycqPm3VmaWmOtIguqMFs0UUKzCUhaaXfGa97x3z93Vxv79oHu1pc
-	 C47PJHr6cCvVBEr1amwkmsLmTtWGfA/OeLYBk8iC03IEicGc3cwsUTTJmeUNrzU/qEnoV
-	 6Dq0yiuZRDOYhW27NwOxl4vYjt8mfHfuxNRcqr9h6Wuc+S4kPFNfQTEFzviDYaZWmh9+P
-	 MaYwpo9jd0kKe6J9ZrsWVmcImeoaWWvSKzU9EfNrvME6Vq8IHXSUtwJY0R3apwxGFIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001611;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1PaIATFHZQyVC6R3pxPqtSV8j0TUKUcpANgKC6rdCak=;
+	b=ZhOVUCCbEtLx7dlzFqk4ZBhqPm26j8NAk/91YA8gQ2tUoWqhyAsiHdRIGkQqrJ1LFBGb
+	 Cfr9iDEHi203bTVkqqfpTqk73666QjT3j38vvP9yK06A/HPXRLJIDckvY5mMTzQfERUDm
+	 boHmV0OwLkxV69EveGpiCe0ZSXoMeVL7SHiECnmxUD9H+KaxsuqfR91L4TwDkPNLfdg3Y
+	 o472zLsXlzIy2H0zRxyxFe6rLkWrvxqkmLONWgooTPAq3W0OOMTmx5pyglKYpa0NTIpFI
+	 7/eSlH+JdtqXLjq9c4VUCLgu5jzjLT3WH+CEj35g/XOLz7Wbz4eCnl56KsvaiChX2ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="LM3Sg/co";
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4045606A325
-	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 00:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4045606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=LM3Sg/co
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1795997197; x=1796256397;
-	bh=86a9qKKvYu1A6sej2+g6VzIrvqC+Y1rvG2e70NWJ6C4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=LM3Sg/coCiUj1aajjGTKeY2NpeukXJ68t9iLe3OrsNH3m48ND/5vqcicrasivnzEw
-	 PHa9XyaqqYAUKdr0bNlm7bIm0Qu8fPa6IhrF3pKAEpk2Oaofe9TjOZwaUb8AA3tG/H
-	 Z+/3rwTiTlcE350c6Prcxg+JULQfqZxgIz2gB9JSCkLNUMOAgVo98AgR3DXvzvkEeL
-	 4dYHSXTZv+j8lIVxoT3CG0v4Fxitu9DqbzVL8P3W5mPIikTqGYRSekMWvDYy+T0PJA
-	 hrUMWbvtAyHC82vIHSriQS4M2GyKbK+fX2aTvxtZQEZ7Afe5XC+xh4q1RYKkrfatWU
-	 REjQGlVfgihtw==
-Date: Mon, 30 Nov 2026 00:06:35 +0000
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, Qu Wenruo <wqu@suse.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] btrfs: zoned: finish raid stripe tree zones once all data is written
-Message-ID: <epHLcsBMlQauxsclwbTlq0J4rF_4zhEsn7dqrjXQVdTpggSAPEBOdQucrknlkJjbNbGRpQ1ZNdFdXFZ-1NIQOQPOSrw-0YnhXIB1Z-YGRno=@raidlab.org>
-In-Reply-To: <14601324-079c-4e79-81d1-1d0a59d8bd6f@wdc.com>
-References: <20261122034826.2333981-1-mc@raidlab.org> <20261122034826.2333981-3-mc@raidlab.org> <14601324-079c-4e79-81d1-1d0a59d8bd6f@wdc.com>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: cf2a263729839827b22ea803e92edcb11bf83e2f
+	dmarc=pass header.from=iodev.co.uk;
+	spf=pass smtp.mailfrom=iodev.co.uk;
+	arc=none smtp.remote-ip=46.30.189.100
+Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B51B4606A31C;
+	Mon, 30 Nov 2026 01:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51B4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
+Received: from pirotess (unknown [79.116.217.174])
+	by iodev.co.uk (Postfix) with ESMTPSA id 1C1D15F1081;
+	Mon, 30 Nov 2026 02:20:05 +0100 (CET)
+Date: Mon, 30 Nov 2026 02:20:02 +0100
+From: Ismael Luceno <ismael@iodev.co.uk>
+To: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris
+ Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Qu Wenruo
+ <wqu@suse.com>, Anand Jain <asj@kernel.org>, Filipe Manana
+ <fdmanana@suse.com>
+Subject: Re: [PATCH 0/6] btrfs: trim unused space when relocating data
+ extents
+Message-ID: <20261130022002.541bd6d5@pirotess>
+In-Reply-To: <945b0a58-b806-4f97-a685-70387235b9c8@gmx.com>
+References: <20261129133125.3293-1-ismael@iodev.co.uk>
+	<945b0a58-b806-4f97-a685-70387235b9c8@gmx.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,21 +51,34 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Johannes,
+On Mon, 30 Nov 2026 07:30:17 +1030
+Qu Wenruo <quwenruo.btrfs@gmx.com> wrote:
+> =E5=9C=A8 2026/11/30 00:01, Ismael Luceno =E5=86=99=E9=81=93:
+> > A data balance copies every data extent whole, including bytes that
+> > no file references. Those dead bytes stay allocated, and an
+> > overwritten file keeps its old extents until every reference to
+> > them is gone.
+> >=20
+> > This series copies only the referenced bytes. For each old extent,
+> > the referenced ranges are collected and laid out in one new
+> > allocation, and each file extent is remapped to its own range. Dead
+> > bytes are not copied, so they are freed with the old block group. =20
+>=20
+> Won't this introduce extra backref walk during relocation?
+> That can be very expensive for heavily shared data extents, meanwhile=20
+> may even not result any space saving.
 
-Johannes Thumshirn <johannes.thumshirn@wdc.com> wrote:
+The data copy seems to always dominate, I couldn't measure any
+meaningful difference.
 
-> Not a huge fan of another field in btrfs_block_group for a niche case.
-> Can we solve it differently?
+I'm looking into how to optimise this, though.
 
-I sent a v2 [1] that fixes this without another field.
+> But sashiko is already reporting 9 high level problems and 11 medium=20
+> level bugs, I think you would like to get them addressed.
 
-v2 also adds 2/3: unmount now waits for zone_finish_work.
+I'll look at it and make a new submission.
 
-[1] https://lore.kernel.org/linux-btrfs/20261129235226.459661-1-mc@raidlab.=
-org/
-
-Miroslav
+Thanks!

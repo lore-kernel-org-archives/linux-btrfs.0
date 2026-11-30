@@ -1,58 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022563;
-	b=tNpcAS1ggp49+6zwACPGxwXIhggI7e0CG9GSEYG5bUGcSgHF2XS1Fb9Q0jt5yfVq3SVa
-	 rFbrpeTM8JtjLjRToGk8pJ3h9LtrLcZlil5bqVqRkaFDqRmOr7HU3yxWa8P4oge20yLit
-	 WnWDLu3ylUWInJitgvqt1qtC97s+O9DrrYsDPn26GSZHAGBZc1oVn8P4lJku0HDhNvvGi
-	 dGkNnQAreKrEzjTkY+GWBpZYA3gcYHXyV6PA7r43T47d1fD5H6LuGapsLnw4QzBF79eFm
-	 i1MBvdwXpbM7XHxxG/x6CVfs2wRHafb6vtRJH8tSLLMTgGppy/3evsyu2ch3JxFrSlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022563;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:X-Original-From:In-Reply-To:Date:Message-Id:
-	 X-Lms-Return-Path:From:Mime-Version:References:Received:To:Cc:
-	 Subject;
-	bh=FDa0iIajRSlWKKFLZ/eDw04dnLUJ6PIl5SoRY3L/YvA=;
-	b=JAmXZFMll3Do6WJh+I23N4pdMPQyCosuXE3IDFp6PWBvhGQmYl88YHEREUtOVwVo+cvs
-	 ujdYX9sK7rMrow+eKmLXgh7rz2xB7sdcEe5YiuuHGZuJpe0w4TT5CVdCWNG6yputlXhk5
-	 aByY7SDwk6I2dNh+egLuTjRbyJLnaS9cWRST1tNJSJRfK513+rsGnqdkTzmPX802Xsuq6
-	 UjI7EnIT8WwcAfqubxC9snRRZtpv/KfbCagm2Kbla4s1g3LwkzXzZtlO+LWJjouYCvI4M
-	 0tK2bmn2/QOWHMrZmSPthfol7/lymR1+k15AXUd0yGNIxsn9Euj6KQ4Zg2UIq6YtaTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HcRQVvF8;
-	arc=none smtp.remote-ip=209.127.231.53
-Received: from va-2-53.ptr.blmpb.com (va-2-53.ptr.blmpb.com [209.127.231.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796027631;
+	b=VeUzfxcjcymSl+mFT1vh1lExWq0/n2qTQmxV6tNl3hWHe1VN2i0TEQGG3lxYOjfk7EHs
+	 FQzduXXDug0VbgQv+jMdCLaGhSLla12Fs1Th8tfvBUirpEaBjs2358VqUM3+cc4ZCbApZ
+	 r4M6o0kAmUqfPrpdgcgeynRuf+c7Y4Fw1z9NQgwVFH5hCJtxj3rlNIaemb9RHh00ye6jF
+	 CbMIudwzBalbEA+paO7plYZyVxppFaKka8911if98zewtalNCyT60srxzIsPHN711hihu
+	 lCcY7hYWvrRBo+RBq8BV0QHACUPZAPiaQ8j3AYWsyr7pZrQcOLsRnxgSg2/bnV95kUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027631;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:WDCIPOUTBOUND:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=r5wA2ctAsXbHRcnipsc7RI4Y3XwpYz2lGtOj/WHjJSU=;
+	b=pF/1CW0o6VaRSr15KLleZgtvoy5B9BDbao4KS9fJiwLThURVhSWN68DELKoREKUwPfPt
+	 VUoQHb53042Lirqu1TXbQkMdOyH8mYbDDW1CmzcCPCWTRHB5OYOCJAWpZiZIsr6jIeW3a
+	 dOAgz0HGSO8WBSd0+OWDJpa/2/GK04SIItwDOd37hGaNZsb7qbdOYkOLCoo8hzYIBR1tu
+	 QNr89W6qANi89WXJpqDpEjhCenneBGOZiANwdLolWcOZdY7Z3P0Qj9tqX1ySvmkrjQSeV
+	 DRsIePfJLBCDd6TXh9PEho2e1F4EGkfTS54myZOg3uObHfvIqWJb9udOhsNjGN6g4WQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=B7Xy0cIh;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=rCp+a+g7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
+Received: from esa2.hgst.iphmx.com (esa2.hgst.iphmx.com [68.232.143.124])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D47606A31C
-	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 07:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D47606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F851606A31C
+	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 08:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F851606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HcRQVvF8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796022556;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=FDa0iIajRSlWKKFLZ/eDw04dnLUJ6PIl5SoRY3L/YvA=;
- b=HcRQVvF8E/pvysyA8hAPxHdEXInEbyKLAG1o7O+TPbX0nBJPl0n8sJq8D19OAAEyhKURZH
- gjUnxWoyoqGbJb38GPDqrqC67Ya3zhSF4ZVgFuLqqJfmPpvV3aTCybeamTdK5p617C86yp
- V4e1iAxfGZW1DFaZOcndreUPUkwl9qdcD+WIIg37SRmbiLnv6KO2F6vU+vurkCpSgYPl1/
- cqWkM6+L5fV21ab3TQCQQzqJFgp1mSN4TIwGvqoLM0rahf7BD/jmQovgYQ1chgxeaRU153
- q8rVmFZPAjd0Hu7TnvDLoAahdK7Yb6bluFFuK2GkMmDc30EToDr8xViOipAszw==
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=B7Xy0cIh;
+	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=rCp+a+g7
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1796027639; x=1827563639;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=0dEFtCeuJ30HHpIjZb8fuszbWIA+LenzyzO1y6LyPOs=;
+  b=B7Xy0cIh8WG0FsfZoFvBIAwfYiTU9Gjng1PEIMM3T7Dbh7GRy/LVQoVM
+   kb9O/50ZhxEIILp9uvrKaKg9t7sLonsuKVWsEBR2Q0KzooJqJ36PomfOb
+   qnqjdjkY/o/Rr/Ai3YavExBquhwOCFTbiPFy3FEqAbbjCZo6GaetpGlk3
+   bcfGPiImllTxUfOcmJIl2LowmoFlapKC44FL8f+RqOQ0gyFNVDHKMwq8H
+   WuOvKG3RVYb+kVHQAeJIdGqVKTYKCds4lptr8jAEe4o3YkvE+t0NtZAcF
+   iCR7uDOSFO28pL1/w3Lod3U9WBZw0/nK8RbIL+sAQ49EqI5Q8TVryN+X7
+   w==;
+X-CSE-ConnectionGUID: RUYznc5cSPSxDsNPgsW11Q==
+X-CSE-MsgGUID: hemrc0GETweBPuxOQtQOOg==
+X-IronPort-AV: E=Sophos;i="6.27,242,1786982400"; 
+   d="scan'208";a="163068461"
+Received: from mail-westus2azon11010065.outbound.protection.outlook.com (HELO CO1PR03CU002.outbound.protection.outlook.com) ([52.101.46.65])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 16:33:52 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jSdWZ8BTmGhQmzmyL7ncHSL+QXCL85KcQeRAjMxDMO+JbdfrXx00STt6G8IasIXWf+mX8P1766pLfwiYuf2QKXaSAjE8GLgdGI0qOgBn3clDhKrF7qFnXIhTaUq4V02Mt5Ns6jaZ353uGLWygESJ+f5RSEg4fiQ+ndV5edJhMevCFxs3qvFk9f/mqhmi+9uUThDCeLzFzI1Dc/SktMZaO7WaG0AHp1VlwOriLljOaxmqicJOrXad/R8TMjxU4KpPmxlFQvsr9M6dq5kcg1yV7RF+xx6mW1cDsu+3MRmEgIZyG54joCDPNL6C5VXuylzWrkERUSM6s/2bEDKO09GPQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=r5wA2ctAsXbHRcnipsc7RI4Y3XwpYz2lGtOj/WHjJSU=;
+ b=PioyByyP5cJotwpDuf8nIXfhh3l9Au26YGgibtzng+KHr7j7kx0qzJW5ljC4zkLOCeQ38+wOiT3EvCvPyyC5lPK9ZcUb47XFeE7/Hws0I9JpCRMGKLr48y3w9LcjjaTtVxKnH+zHKnveaT6kUNHoL33SwunhSo6f/0+4+A8oysVfqf+xGlp11Di8nYCf8JGY+7dopJrxOSFp1HkD931j02EVLFY6EEwj3s7PrdCRlZc/tj6fbe5aYWCR0EeMKFniLb1IBOt8ObU1F3HcwRlezOHRQaW4PHCsN8uGa0WcdoUxtgzww1lnkZnT5kSt3m/PZ8lhWPjIj+b8njOAASgVhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=r5wA2ctAsXbHRcnipsc7RI4Y3XwpYz2lGtOj/WHjJSU=;
+ b=rCp+a+g7UmeB1tYzyAJ69C9E1aLLl7p6oaNirLvIh25qOvM9lv5t0UtDsM3rczZ3R634wDX8Q56gI6ODvdqZb6jsqJY8vmXCtHNQe9nsRejFB7kqiJwV3Oc6O84G4QMNDs+9foKIUhDmmsRgC6JUbo3Z7pYXqIWlLZ2pOsHD5aE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
+ by PH8PR04MB994420.namprd04.prod.outlook.com (2603:10b6:510:70a::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 08:33:41 +0000
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 08:33:40 +0000
+Message-ID: <c48dbeb5-7f3e-41b8-a496-ec69b5374982@wdc.com>
+Date: Mon, 30 Nov 2026 09:33:35 +0100
 User-Agent: Mozilla Thunderbird
-X-Original-From: Dongjiang Zhu <zhudongjiang@fygo.io>
-In-Reply-To: <CAD=K2o9Pr8xBH_+ZYZM6vxCzaA_TVjHCd+oSLw+YsQ+qP5vHzw@mail.gmail.com>
-Date: Mon, 30 Nov 2026 15:09:08 +0800
-Message-Id: <5d809bb5-9808-4313-8a16-fd9e3bb5ec8d@fygo.io>
-X-Lms-Return-Path: <lba+26b0d211c+463ce4+vger.kernel.org+zhudongjiang@fygo.io>
-From: "Dongjiang Zhu" <zhudongjiang@fygo.io>
+Subject: Re: [PATCH v2 3/5] btrfs: zoned: allocate a new block-group per file
+To: Damien Le Moal <dlemoal@kernel.org>, linux-btrfs@vger.kernel.org
+Cc: Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
+ Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>,
+ Josef Bacik <josef@toxicpanda.com>, Christoph Hellwig <hch@lst.de>,
+ Hans Holmberg <Hans.Holmberg@wdc.com>,
+ Wilfred Mallawa <wilfred.opensource@gmail.com>, Qu Wenruo <wqu@suse.com>
+References: <20261127150601.803290-1-johannes.thumshirn@wdc.com>
+ <20261127150601.803290-4-johannes.thumshirn@wdc.com>
+ <1a5f6d0d-b5d7-40a2-ab5c-48e53e90b5b7@kernel.org>
+Content-Language: en-GB
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+In-Reply-To: <1a5f6d0d-b5d7-40a2-ab5c-48e53e90b5b7@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR3P281CA0024.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:1c::15) To SA6PR04MB9447.namprd04.prod.outlook.com
+ (2603:10b6:806:436::21)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -61,129 +126,144 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1795600611.git.zhudongjiang@fygo.io> <CAD=K2o9Pr8xBH_+ZYZM6vxCzaA_TVjHCd+oSLw+YsQ+qP5vHzw@mail.gmail.com>
-Received: from [192.168.8.64] ([183.34.162.226]) by smtp.larksuite.com with ESMTPS; Mon, 30 Nov 2026 07:09:15 +0000
-To: "Jochen Philipp" <a2jphilipp@gmail.com>
-Cc: <linux-btrfs@vger.kernel.org>, <johannes.thumshirn@wdc.com>, 
-	<naohiro.aota@wdc.com>
-Subject: Re: [PATCH v4 0/4] btrfs: zoned: fix active-zone accounting and transitions
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|PH8PR04MB994420:EE_
+X-MS-Office365-Filtering-Correlation-Id: 96f3313f-8406-43d1-2021-08df4ebca2ec
+X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|19092799006|10067099003|56012099006|261026121527099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+ wXm8jI0AjCK+0e7QBc7TT7hlV8xZzIH80M5bCoE7B+t5GCwJudczU8j+yFJO9mZMHi/P6Y678c3TLSzJO/kb/1Qe4Lz7NFkVsov0fOaqE22V/6LCGm1G/qHe6u2V+HtsSQ4OJRaXzyZ9tb7U0+heVQ2crV/PHPy9qHPCDLBjynwFniMzOSQF7+j7GZWzy2ygt+q2epKUpPyNO2b0yp9CZv9aj0TKApP0Vg8DGqe4tJwsJDG6tHEqc72XXJnUDMI1lU/wnYJQ3cR/1Q/3lAjkHNTcQ/YPWHVZAUzkMR7blGZpbznqraag9AtRr1UaKimaTt8RpCVTZ/Hkqk/8eJjo59RE2qArCwPH8cqIVlqwkZ50GJUJH9xP2bsCo2iA2JJMuTUPNljXAckjd5fY55gCBxdDxVpH88Db+3gctIN2HlY1b7rfHkGDYJ7Ts2WtJWsGhwL0ryowuq4XJLCITuAsn+otoAc6e5fos7N4ouzquYYO66hesy7py9swjhJz0GiJLvYqGBrbh/wG5Pi/6yVWZeiXJKwoSWZZvj/mv11L/C6kKb3Kjcwsn53QjozFP1SGbmQhAVVJgmjU44HFWs5OWIwzKl+V8quK0l0zmUeAk9hxeNOmyR6ldfKImPIY+a/iUbXBmHqtT7aW235VA/O+IuaqFQmPfRVH1KVEr+WG7c8=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(19092799006)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?eEVkVW1VdXdHTU15L2lSVTlUbFN5Z09kdXo3UWhsS3VrK1RWU3FMNHRQcFFM?=
+ =?utf-8?B?SHc3VjBlOTZrdkZ3NGFpZGVQemp4T0lsYlN4RlZwdkNLWXpSMlRtcHBjaEdm?=
+ =?utf-8?B?L3VJbzJ5ZmFFM3NaeUFGUGdpUFp6c1pYRktITVpHVkYrSXZmT1F0eXNmSFA0?=
+ =?utf-8?B?eG5ibTdKRUZzY0g4aCtQell0ckVMMW1xOUoxbHpkRCtXNVZFa2tReHdZanZE?=
+ =?utf-8?B?NiszWFBQQ1dlOFNCZkJNTUQzV0JobGJXcmpiVkdDRXQ2WGZQVDNIRGdLbWVs?=
+ =?utf-8?B?Uk9IR21WK0lXTmQrVnczanRTN2F2djQ4RXlCQ3A4SXdST3B0VWJtaklrcnp6?=
+ =?utf-8?B?Y0ZmMFpIUnF2Z3N0V0V4MWRWdlpidXFZQ1lEYlJjMWVKNGdXYXdVYXYyVFRt?=
+ =?utf-8?B?UnJqcTNKUGJjWDFqaXpmRUhVT1h3ekZwTFVXQzg1NmUrQ0RoUWtFNE9zRXFk?=
+ =?utf-8?B?aUxFQ1BDWmJsd013YVdLZ21nMnhFazhFaXFmYmoycDIzM1dWb0FFaDZ1Rjlw?=
+ =?utf-8?B?S1B1WXpoMm5TTlhtTHZEbXNPYXhDL1F6RHNWZFgrV3N3dEQyYTNNRHVBUDJ6?=
+ =?utf-8?B?ejFjODFwQWZ5K3BJSXovWk1RYVVDQytHc3NGRVcxdGdMQzR5cXRPdmtCcGtm?=
+ =?utf-8?B?Sk1tdDVDM09vRjNEaUpaSHJnV0tYM0ZsV1EwamkvKzhlYTBSSXN4eDJXUUgz?=
+ =?utf-8?B?L3ZyNnlQMWM0QVJmamlnR2hucTlMSGNxQi9STEVrTkd5U3l3OGFWQjhjMG01?=
+ =?utf-8?B?aUNhWWZDUlJFaU9rSTZnWVlJd0dpdUFmVnlRZDJNemJlZkk4d3RjVEk3MnYw?=
+ =?utf-8?B?RjB5K3hQNHRtWVlYUW52cEpLZW1jbGUvdlVlaENJMXdoZG1tdzJkTXgxS0Qz?=
+ =?utf-8?B?SGFOTlVGSThOcHpMbnRmb0pLN0d3YWtKZFI4UkxMNWx6OGJEcGlLTFl3bkdk?=
+ =?utf-8?B?UVJ3THV5SFBoQmNTVHpzclZWTW1Od0U3TEdUUXluTlFQK2d0N0RkTW05R2F0?=
+ =?utf-8?B?TkducmtlTTJHRW5PcW5WOXFRN2grZElQSXNTaXlyOEgyN1I5MVo2SDhKMkRl?=
+ =?utf-8?B?UlNzdUkzNWxPOEZjOWNrbmJTN0xheStlYytzR3pNWGYzQUE2dXpXbTV3c1BP?=
+ =?utf-8?B?cFRDelhnQkZDMUVjaStZc1lXYzBkdjNHVUlsS29aWFFENEFXNDdnZFBOMWRw?=
+ =?utf-8?B?YXZGbWhINC9SbEpCY0N5cUtHdkpMQ1JFTGhDZmVLWndpOUZtTVovejVBSUMv?=
+ =?utf-8?B?QnBVamEzR3JXRmdWMHlPRlh0U0JaVElCRzErZU5qRkxCYUJ0OVRqT3R4eXZw?=
+ =?utf-8?B?Z3NpU0R6UkM5V2tmK2dvL3JvbkpGTjdSL0lFY0V6VTJGYUJsWGRKUlp0WUlB?=
+ =?utf-8?B?UFhreGo1aEFSdlJrTjhSK2tpbEhIUUF5K0NWWllDVHJWaDlYWk1FUlJZVFps?=
+ =?utf-8?B?cjJIWkRVZTR6enV1NDN1ajQ2T3ZyTW9ldmh5OEtWN0MzT0dKU0oyNG5udWx6?=
+ =?utf-8?B?NUJCZ0NzNGZyb1ZlZ1dpb2NIclZvYmpMVjBrcjRiMkZJdk1lRndUTFRGTVlw?=
+ =?utf-8?B?Q3FvekcvZ01XV2tXamNvcnNQdEFGWlg3MHV1VklpUW5VQ0tQVVhETkNnTC9Q?=
+ =?utf-8?B?ejNBVGJCRy9pNDYzbUZKOGU2Tml4VnpEdmxkWUdSOWpZSmdLcW1QeUl3eFUw?=
+ =?utf-8?B?aDBjeFhpa2QyWEhoRlo0WGs3SzFCZjBoL3N0T3JJdlRuL3VkZHdiNU9TWHF5?=
+ =?utf-8?B?RlI5RW9LQWNMZDFKTXFpckFnYzI3VVk2U05NeU9oMW1CTVp5Q2hwYXZVU0x4?=
+ =?utf-8?B?LzczaVdvUmNGQXltRWtBdHZmQXRuNU1vTnQydTE0azRsK0xYbTczeSthYjc0?=
+ =?utf-8?B?dldpdjAwOXZBZHVWMFRoS2pvSUFyNEMraEl2bGVHbkEwZmN5Sms5WGxiZ2J6?=
+ =?utf-8?B?QVpHdnI3eWExZnJKTFNaSVlhVkpvbWx6RlhpQjBsdTJKQmt2N1JqaVpuMW91?=
+ =?utf-8?B?UlNIbFNaelhaM3ZVS0luRDgvajRLZUZMeFBYZlFua1pQeDJCSnF5MGpGYVZx?=
+ =?utf-8?B?TG92S3gwNW54UW9ZWUtMU2ttenczemZrREpFV1lNS2FobXBBUGRMOENpYW1U?=
+ =?utf-8?B?OEhuME5HcGM2OXkxQjZMdGF2YWxIdXZRYlEyMThmeXE4VUdOYVR4YklTV0Q0?=
+ =?utf-8?B?L0swdW83NDAxQjJNR1hwYUdNWEMvMm5TNGdRcysxOWh5VitNVE9YaGI2N3Yv?=
+ =?utf-8?B?dzNGVjd3Qk1LanEwa3JheDBydFVZYk5LeC9uREJ3eXMwN2dIeTBnQzRtSG9v?=
+ =?utf-8?B?NFZocVhKS0tURFV2Z3FPTVV2N2d3WDhJYUxPT0I1THAzUlhhMEZaZk1LbllL?=
+ =?utf-8?Q?8Lre34Na6OPHC8hSdkUuDQR5uQFhdBdrUcdpT8hWKH45N?=
+X-MS-Exchange-AntiSpam-MessageData-1: AqzoZUWa9ddnYKIqu8igrupzCXwxjTRNIEM=
+X-Exchange-RoutingPolicyChecked:
+	KADBf1lDb/V0SC5N7N/j78dY346dCxZgzi+pdERSa/pa3fEglEtFFvUjsE/8bFbUK00fZzxLmbkYkw16c1rRtWawna4mDMqhoeOgq4RF7eX9klkvLvqJAFI393RU/lO+xlN2R1MtR5YBb4G5+R4ZwU5dahnEYh2G1iWQq40iKjXHeFcp0Y2WtNxkuNvHAhNDrnXggkiBFYOinJKOXPMJD/UmlmRIS7/afEGZkBnfooAKluHKIaiiE2EPckBU8344/Ur/teQz0DSXeHUBxpY6wdM77S/3M3TzoPuIk7PgFZe2dNLm1Gqpx82oOKG0ZDWBGin+lpOJRtyn2SJ/hSsSZA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	25B7LkINcCUBavRXtyl2RoK6RC4IfPp+g+qh44poOMtjuWowZm1zKAedjG+N7bicuISbh/j39OMXvTmD6qL637AvW/hW2XTsa3wlliSf6blrLF6GzO7Bl/1Ho607bYPODxGiNic2KGWb3WSUhuDSTrL+N3hok99bdwjUOTUQ7N9/PIrXxCryHG8SDKOfnRGgdFBBd9w+nYzTjpVlkn9blpUm+zz6BcvUEEeEraKEWaVPPnzLEg14cYdUCvXExOQvmBsFZZpVz9RM6X4LHqtQbIl/+rGd2YkY31hCn+s3uUcVo3E/2LNksVmFgptuAHjv7CiDApxGB7fmiDEGb6IahkVPJ2PSvf0KthC2BNqxZzamErm0osnK4h/J0eTBWaPyFqSPW4wgeHuo0uRmp80fB6TeTWKvRCXIBD3TCcXmzfrm9fk28vE5t0bhGCwA8yEchOsixUuvlfxW8H3ZUUGnMAPf4i8wd1+9wKgXqlhlKA49uFWgcY6Dib/7bvbUVI9tK+8zc3dJoLBQbcWhSh3snWQCKEmD80u12myUnIM4t8MqdZsOD0Q4Tbrnjhk77W3r2uSIEnu/DZ0GpVTsrM1UAO5QKVllaQb45c+mIf+sdYNILoWwBBOCTbvEjXDMyN+8
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96f3313f-8406-43d1-2021-08df4ebca2ec
+X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:33:40.6656
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YCSn6854pI2rjfe8BGsfSRZx2PZpjmWB1QbivEahGTrGBtyFEXSUBe2UlG/9WRSRO/mkz739Rb1jK9F4tz9C/9ui4ZJCFFDGBQnHODSXCdU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR04MB994420
 
-Hi Jochen,
+On 30.11.26 05:57, Damien Le Moal wrote:
+> On 11/28/26 00:05, Johannes Thumshirn wrote:
+>> On zoned filesystems all data writers share the first active block-group
+>> with free space, so extents of parallel writers interleave. This is
+>> causing high fragmentation in the filesystem, that also potentially
+>> increases the need for garbage collection.
+>>
+>> If the allocation hint doesn't hit an active block-group with enough
+>> space, e.g. for a new file or after its block-group filled up, and an
+>> active zone can be spared, allocate from an empty block-group instead.
+>> If no zone can be spared, spread allocations round-robin over the active
+>> block-groups. Never finish a zone for this.
+>>
+>> On an expample null_blk device with 64M zones, max 12 active zones this
+>> results in:
+>>
+>> Test                          files/zone   extents/file
+>> 5 parallel O_DIRECT writers   5.0 -> 1.09  966 -> 74
+>> 4 files appended round-robin  4.0 -> 1.0   192 -> 3
+>>
+>> Buffered parallel writers improve less (4.45 -> 3.09 files per zone):
+>> block-groups with a leftover smaller than the next allocation keep their
+>> active zone.
+>>
+>> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+> 
+> Looks good, modulo the nit below.
+> With that corrected,
+> 
+> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+> 
+>> +	if (ffe_ctl->want_new_bg) {
+>> +		if (btrfs_can_spare_active_zone(fs_info, ffe_ctl->flags))
+>> +			return 0;
+>> +		else
+> 
+> Drop the else please.
+> 
+>> +			return 1;
+>> +	}
+>> +
+> 
+> 
 
-Thank you very much for offering to do more testing.
+I've changed it to:
 
-I suspect the issue you encountered is the race addressed by
-patch 4. Would you be willing to test the standalone diff below?
+diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
+index 26f159b293f6..d80b28eef385 100644
+--- a/fs/btrfs/extent-tree.c
++++ b/fs/btrfs/extent-tree.c
+@@ -4266,12 +4266,8 @@ static int can_allocate_chunk_zoned(struct 
+btrfs_fs_info *fs_info,
+         if (!(ffe_ctl->flags & BTRFS_BLOCK_GROUP_DATA))
+                 return 0;
 
-Some of Johannes's recent zoned work overlaps with patches 1 and 2
-and may address the same issues. I may therefore submit patches 3
-and 4 separately, as they address independent problems.
+-       if (ffe_ctl->want_new_bg) {
+-               if (btrfs_can_spare_active_zone(fs_info, ffe_ctl->flags))
+-                       return 0;
+-               else
+-                       return 1;
+-       }
++       if (ffe_ctl->want_new_bg)
++               return !btrfs_can_spare_active_zone(fs_info, 
+ffe_ctl->flags);
 
-The diff is based on btrfs for-next at 80bef0a:
-https://github.com/btrfs/linux/tree/for-next
-
-I've checked that it builds.
-
-Thanks,
-Dongjiang
-
-
---------------------- git diff -----------------------------
-
-diff --git a/fs/btrfs/block-group.h b/fs/btrfs/block-group.h
-index d567ed822e55..31aca6424d54 100644
---- a/fs/btrfs/block-group.h
-+++ b/fs/btrfs/block-group.h
-@@ -88,6 +88,7 @@ enum btrfs_block_group_flags {
-        BLOCK_GROUP_FLAG_NEW,
-        BLOCK_GROUP_FLAG_FULLY_REMAPPED,
-        BLOCK_GROUP_FLAG_STRIPE_REMOVAL_PENDING,
-+       BLOCK_GROUP_FLAG_ZONE_FINISHING,
- };
-
- enum btrfs_caching_type {
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 0277b2a48a73..1eabd2a9b882 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2574,6 +2574,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                        (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM));
-        struct btrfs_dev_replace *dev_replace = &fs_info->dev_replace;
-        enum btrfs_raid_types index;
-+       bool bg_ro = false;
-        bool zones_full;
-        int failed = 0;
-        int ret = 0;
-@@ -2585,6 +2586,11 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                return 0;
-        }
-
-+       if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags)) {
-+               spin_unlock(&block_group->lock);
-+               goto wait_finish;
-+       }
-+
-        /* Check if we have unwritten allocated space */
-        if (is_metadata &&
-            block_group->start + block_group->alloc_offset > block_group->meta_write_pointer) {
-@@ -2609,6 +2615,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                ret = btrfs_inc_block_group_ro(block_group, false);
-                if (ret)
-                        return ret;
-+               bg_ro = true;
-
-                /* Ensure all writes in this block group finish */
-                btrfs_wait_block_group_reservations(block_group);
-@@ -2632,6 +2639,12 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                        return 0;
-                }
-
-+               if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
-+                            &block_group->runtime_flags)) {
-+                       spin_unlock(&block_group->lock);
-+                       goto wait_finish;
-+               }
-+
-                if (block_group->reserved ||
-                    test_bit(BLOCK_GROUP_FLAG_ZONED_DATA_RELOC,
-                             &block_group->runtime_flags)) {
-@@ -2641,7 +2654,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                }
-        }
-
--       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
-+       set_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags);
-        /*
-         * If the block group is allocated up to the zone capacity,
-         * everything is written and the zones should be full already. A
-@@ -2700,8 +2713,13 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-                btrfs_dec_block_group_ro(block_group);
-
-        spin_lock(&fs_info->zone_active_bgs_lock);
-+       spin_lock(&block_group->lock);
-+       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
-        ASSERT(!list_empty(&block_group->active_bg_list));
-        list_del_init(&block_group->active_bg_list);
-+       clear_and_wake_up_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
-+                             &block_group->runtime_flags);
-+       spin_unlock(&block_group->lock);
-        spin_unlock(&fs_info->zone_active_bgs_lock);
-
-        /* For active_bg_list */
-@@ -2710,6 +2728,15 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
-        clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
-
-        return ret;
-+
-+wait_finish:
-+       wait_on_bit_io(&block_group->runtime_flags,
-+                      BLOCK_GROUP_FLAG_ZONE_FINISHING,
-+                      TASK_UNINTERRUPTIBLE);
-+       if (bg_ro)
-+               btrfs_dec_block_group_ro(block_group);
-+
-+       return 0;
- }
-
- int btrfs_zone_finish(struct btrfs_block_group *block_group)
+         /* If we can activate new zone, just allocate a chunk and use it */
+         if (btrfs_can_activate_zone(fs_info->fs_devices, ffe_ctl->flags))

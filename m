@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014563;
-	b=CArb/JIRgTAK7eUO2D8AfByNjsZjMfzFC7gquBDeVSRBYZyJoP4uKsQeJOD0glLAXUe5
-	 gDNrXJtjjzvUMDK0W4CGe7EEf7c12rt5TCLTH2ebImOdXRdiMGLwy+Xecu/1hz+u+WrXu
-	 nswyClh8qRXMv5NTxESL7GUEcBMfuDemraPDxPpy/Ge2flHP6WoYGtDHeQjajj/jIh+V8
-	 TZ2tWHSWFLrzzKC8roeMBd6vlyd6VtuiTrMvf6XQmRToaNPdIrC/P0Bhp+47SKSXKNMi/
-	 d+YcpqVzp1HyYuLQ0iGvsmtrPYiEHS35kMFq8LpDg3Blyg92vv98P1fRg0Z/yFscFBg==
+	t=1796014680;
+	b=0Gg/6X2NRteQw9Gtnf1578m8ACHzKDbLAkCB4Mch/KP1T9ifyIOfSnHloszizENas+mk
+	 qOUxGyh1qKmlFeuP4H3hPAQC90YljmLNV6qLbz6X09e37hoDtWvaAAqsAEwdsiQQQHmpJ
+	 5qLl+8iOoHQKOC/3myl30sRskjZFULe96gyfdhSJyt1ucbqmkajpIiRtSjDb0KyvgkgVC
+	 OSvNgCyAdETvelFaKauSgVUMklnuRnd3VwKsjjmi6AczRG5kKbZXGhg43pe4YywQ5H4OQ
+	 a3xKSCNNniDRC2u9uGlOCQq3phDtvfrVyzj3TTnpT7DrhWWwSU+pVPGRpF5RMHugtIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014680;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ncsv3xBD+huGyXfMw47QhZVqxBB0fB54BGMY2n9CP9k=;
-	b=ua+il9mCEzyh7J/8/3qOx3Q76QBhPyygiVRH488sfBtvOxiwcQvk9ZRt1HkMCHf7bmXR
-	 ougENVHa5tbnGP6ZQ8klOUxy35MLeZriHgL6x8VI2NK+9MYv87GTz5PzodojmiWH2UmUW
-	 gjd1kKcMRT5PiZA4kOIndiUrM9J8dSaxbf2UFK/JFeolzipx7wPd4d25uDWdylHcCho16
-	 bBHw0jeeibiKSN+84Ik5tuZKQlKy6g4ypy06NQm31c/MAlqOc0kFlsNytBkErdEwjlnKE
-	 5n31YsVQHkNRog0PzEe/pxz2o/6JNblw8122S04f1BkmxO5lVRCpNNnFaRSlxYH1Pow==
+	bh=3ALtUFQqav8re3a7BmbJ5C+5Au9tSI8FmoXDPwVs1pc=;
+	b=fL9QKPv0X0gRXXN2t3GiaYBLMrur1XmzzfcPIH0i9uCT/AW5QSF5Ktga1O6yxB0nEu6K
+	 omb0SVCFUklaisANkAJOEXG2uo8/9qr5MqiId8k58+FSP891fWxaBsFvOdwAF54IdBDRT
+	 ESD6/H1EidCUBBoHZGoVXnEYZhZd7afPiPjEJrhRnDNvHqkvbvDj9i3irmFHr3kBGGIdo
+	 SE8KWBgqoLcpgb+7EgEtc3tFXl4bY4WI+MofY7XL3B6o7ZjjVEyTTwMahDSWUw8ajlUkg
+	 h969PjijgVaaeYsz+1k3qiILL5PEmtimYkbUiMkI0pJzQ0+Bca7kId3Uxr6rE/RtVOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iujj5pv/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6mvRCLg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B670606A31C
-	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 04:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96625606A31C
+	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 04:58:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iujj5pv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51CB71F000C1;
-	Mon, 30 Nov 2026 04:56:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6mvRCLg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06E251F0089B;
+	Mon, 30 Nov 2026 04:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014562;
-	bh=ncsv3xBD+huGyXfMw47QhZVqxBB0fB54BGMY2n9CP9k=;
+	s=k20260515; t=1796014680;
+	bh=3ALtUFQqav8re3a7BmbJ5C+5Au9tSI8FmoXDPwVs1pc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Iujj5pv/tc3Qun/XQeeS7G8bRVYdqznyz4xA7tlfCCw8OSKaqjQGFWwiw3sXGZNvZ
-	 QyDyYqyUOGbIM/vod6gMDD+dAVLryP3Hc6GNuEuZCANmuhj19a7VMgZzSFtZAIP6CT
-	 uJpnSzoQUb7Epi6JTcwfgrpV/at7BZmqv4R+TTlko0W4+yADe3eYJO+kgPMSS2b5y2
-	 DG70H2zqgUUdFTIEiNWMnpyTNMX1oKQivRKG2OeRr/Csb6qt1wfrReXkuN2fPDPVeR
-	 ZEVTb6/dTMRBhnnFsotiV7eqz+rI2bT62t4Y42UgeD00qTosORTCtEAZ3CnINy76mD
-	 obpyzsXqUXLsQ==
-Message-ID: <f098cc03-01c1-4756-90e0-38804c72b5bc@kernel.org>
-Date: Mon, 30 Nov 2026 13:55:59 +0900
+	b=i6mvRCLg7jIbBzZdz/kPZGYNtDV390SGGfF7gwHBEfJ6d/68eKhUVl0KDAHCatxht
+	 0dQUQUArXnrDD8N/jV3GjtIhvOO1oDyFg1VBVzhEKPuyarf1zkjl1u9y8OIsfbQiv/
+	 5RwOexkYIycGFxLith1jYJ51k1lrxDYJpmuK0RsaKzUfsKn05M+qXNdI+XBRlgM8uw
+	 2VIrEuo0p74AZJspwwjQ7kfcdSeXvV5nFponZogwDEKG7vuOnlbBClKX84l4KHFOIE
+	 k+72X5SB1lTkQNGHNhr09KMcZ3vk2PyQj1rKJz86yrGGYxY95i+Dt0Nrm8KBQxzqld
+	 vQPsIjtK7vgJA==
+Message-ID: <1a5f6d0d-b5d7-40a2-ab5c-48e53e90b5b7@kernel.org>
+Date: Mon, 30 Nov 2026 13:57:57 +0900
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/5] btrfs: zoned: search for hinted block-group in
- prepare_allocation_zoned
+Subject: Re: [PATCH v2 3/5] btrfs: zoned: allocate a new block-group per file
 To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
  linux-btrfs@vger.kernel.org
 Cc: Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
@@ -62,28 +61,55 @@ Cc: Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
  Hans Holmberg <Hans.Holmberg@wdc.com>,
  Wilfred Mallawa <wilfred.opensource@gmail.com>, Qu Wenruo <wqu@suse.com>
 References: <20261127150601.803290-1-johannes.thumshirn@wdc.com>
- <20261127150601.803290-2-johannes.thumshirn@wdc.com>
+ <20261127150601.803290-4-johannes.thumshirn@wdc.com>
 From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
 Organization: Western Digital Research
-In-Reply-To: <20261127150601.803290-2-johannes.thumshirn@wdc.com>
+In-Reply-To: <20261127150601.803290-4-johannes.thumshirn@wdc.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/28/26 00:05, Johannes Thumshirn wrote:
-> When searching for a block-group to place to allocate data extents from,
-> honor the hint passed in if the hint falls within the range of an
-> already active block-group.
+> On zoned filesystems all data writers share the first active block-group
+> with free space, so extents of parallel writers interleave. This is
+> causing high fragmentation in the filesystem, that also potentially
+> increases the need for garbage collection.
 > 
-> If the hint doesn't fall into an active block-group or the hinted
-> block-group does not have enough available space left, fall back to an
-> avtive block-group that has enough space left for the allocation.
+> If the allocation hint doesn't hit an active block-group with enough
+> space, e.g. for a new file or after its block-group filled up, and an
+> active zone can be spared, allocate from an empty block-group instead.
+> If no zone can be spared, spread allocations round-robin over the active
+> block-groups. Never finish a zone for this.
+> 
+> On an expample null_blk device with 64M zones, max 12 active zones this
+> results in:
+> 
+> Test                          files/zone   extents/file
+> 5 parallel O_DIRECT writers   5.0 -> 1.09  966 -> 74
+> 4 files appended round-robin  4.0 -> 1.0   192 -> 3
+> 
+> Buffered parallel writers improve less (4.45 -> 3.09 files per zone):
+> block-groups with a leftover smaller than the next allocation keep their
+> active zone.
 > 
 > Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-Looks good to me.
+Looks good, modulo the nit below.
+With that corrected,
 
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+
+> +	if (ffe_ctl->want_new_bg) {
+> +		if (btrfs_can_spare_active_zone(fs_info, ffe_ctl->flags))
+> +			return 0;
+> +		else
+
+Drop the else please.
+
+> +			return 1;
+> +	}
+> +
+
 
 -- 
 Damien Le Moal

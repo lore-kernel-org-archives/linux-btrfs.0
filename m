@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796050867;
-	b=TeNEhDoM0dws0yzRWGiiBVfe925rUAO0fEwx3M04W0vkYlXyRYdoDUtWfXpHGuDWXDj6
-	 4QluI12vHgbOGigDZQM5dkoTJCVdSGFyOPVai4yl/CkelHLGR5BSZF4/+Tf1QClascsUf
-	 4o9qK3bS/k8LUCzdqVAuLNPYT2wfeOerDLOx6ivnYOd+d0OVKQHUuP4Xk6FGdUly3c501
-	 NkikoIYCk5c6y2v+dgElnDN12dIX1oD1l1z14I3ABtF9SKCyUOGvnfA/StRzDCy+4fL49
-	 fqwlvtITyv0R/ld8xgcWVmZyx7l9U8+7sTLdOXaOtQPbN3iFDvc8Zg1kun+sTJ//K6Q==
+	t=1796052308;
+	b=QJnVcVfb87nbNYxfR+tq62SMsstIjwLtceTyQRgi+EJFS5zSJR/QeeifJpuCoOfNNS6o
+	 CbuDHbQaRV7Lm1ZOHl7Aa2zdrftbuNuO2spgD8eJTa60NddUp7HUWs5YDUiq2vvSIEGsM
+	 15hfYJxhoQWIEVWMEnoiN0cLurnitZEdpv7pvWK6hz6GdsaVKPXeBerH2lT51okfkZVON
+	 s2RAe/9aVPs3qBCzH3za2OON2NuRG8BDHh8PMSqLrMPg4+VIhJJvqIvXdcc0p0NcDw88m
+	 GogDBIyctQzgYWxixptiVrKkR+w3sX+irJPmhA2Giis+qgDNZjG0j+oTPQtGI4tO5sw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Nli4nQdbwFm0OkDdBasl7ozWq2a9Z3F/O9OcqQ+Ylk8=;
-	b=bMA8yQCxTDwveRqJm7mOrMzJI2NLcq4umj6jnLCdzVRokK6Gya9V8LuoW4n4HpQAYCRp
-	 JS1I99+397syVvAeEVvEcrpJ+MUoOiK04h1u3GAZYgJOi9/N8aXGp5upID+ZuePFDEPj/
-	 KlU7VhnOOZMVk97qhb8noJB+4xfBM6Il4NuuMB3VgTmm6WxTCcNNDFYx8EHyEXDzsPnAy
-	 8VuZVTXqGGAGdcifl6Bs2pz+dX+6qqmdzqqRcM3cGyPxPUI1dwGKZHzDns+IwxlDgOKSX
-	 j7WpPheGby6w3JUGDfvsjYOa6FIQDt3pFz+YWb1npPnbN6OhoWQSofgB0ShaCNjfYsg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+	b=NTpunqwBOHAMmpJ5n0kA8Zf2xEL/ZOeNj4ZFPrGwqL7M4zS6xWKZj/ZzlwV1HQ8DRQTi
+	 869uTQLGUQeVtru0X7EpmwNfHf1STI+qirmNODJKr4oIqe/67TjH355ytV1HsPHQeScTv
+	 CjOhvvioBFlIJWtq4ldchpAkaZRSCfc0kSVuoBBNiu9kKDiPSWBsibzV4lyw0+lVGOr13
+	 eVzsCVE06wetWMUZWdrHX7ImtQ390p7uG+Ds4qvl6TMcRMQVtFhFmOY8rhwNOeX5IA+IH
+	 Tlgbzk9vf4dWjrrM/X5pYRtW31+aC7i4ou5sO7aruLlfsFDe3QoQkDD/FyfgxEO7ySg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JizKryn1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KJ1/MqUh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F101606A325
-	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 15:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F101606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE72A606A32D
+	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 15:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE72A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JizKryn1
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae25dcbd81so101253771fa.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 07:01:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796050865; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ1/MqUh
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so13383527a12.2
+        for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 07:25:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052306; cv=none;
         d=google.com; s=arc-20260327;
-        b=nJc1s8AUG4+sXd7JjtTcyNoDEvhEQUrtz6734xWC/h8VqduVVojZ+Pknv4+BMUl/y7
-         POq8QHUtHRpphGJQe1KjgZVDtEq3C8/XN6a9mITFTMybLKykDKkQga+8qkIvr6HdVeKF
-         0xhZjg/CKoiud63ocFy43v0UgyNU2vxz976kbnbYFyMjsrt5fM8fvuG9or3e9NdpG1PS
-         /p5onIYaBpHEHRFsBv4hB/pTsSfb3p0QRWGjhfWpT2wur+bYqNIU9VEcDvuAsLiZU6YO
-         fI/3vj/RO7B/s1QQpo3OsIrqAu0tplPHdY9moGwpLpqfzH/TWhkrwllkQWXTfPstjIhb
-         l9SA==
+        b=m6IjJoC/ezT3bN8IBONqhDL/98RF2UouVPZglX9c0VAyEewHmm5a/OZfcWm4ItlJDI
+         gz7bCSIWxZQFpBfca87aSAuHmjv4vTx7QKDJJIFVNE1NJ0Fq6sPq0vndpw/Lt8QeMrWW
+         6m+Ii7GVYWUcVtfizved79/sAEgcPLZxvvE61upPogwQ6fxetnngThkO8T6ZPmAvaS84
+         6vuLT2Jab8VwcKCqu579JFXLsefCoNzeTzGEWTj8Ibr7ArZMZjsRzzYSZaaBwggW6mvn
+         Uyrfqs1vuxpSEPnte8NLtPnbeZMNsVuBb3XqU1V0uSRt/RSmoQFQjqz3FOw7AVdwsTnD
+         ZRCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Nli4nQdbwFm0OkDdBasl7ozWq2a9Z3F/O9OcqQ+Ylk8=;
-        fh=Jfbb/HfBgfNCB97rIHJWGEa7KLxuaN6aUwdohP+BqT0=;
-        b=Bu1BDqHtx/OciIPU+AEafzkXAHwbue2GTlTmDccUANrTTtgbYpIvXIiq9l3q7M1HB4
-         TiRnOmBrK6a9bl6QEHmBB1dOyssm10O8isNJ+cSJwaxWKAv7/sYxLlb/tVTUXOMQzh3x
-         Vbj8lWEFu/ZdMT9fiSRG1xm5xunoCTqKe13IxUJnb7S2wlK//dWGusyJmXdUzCUbSv1U
-         u7wiKzxSxxDzFE56AEUq3gvOLyNuL5v1ZegeVmjFoJNbOptYP3WrHjHtsAGQTT2rdw66
-         AbBBZaUOMV1wyh45+9Ss3ilb1uclct+TGMiIKgbd/PYhcRE5zDtHgpl0nc+cjrL/LQRE
-         W8HQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        fh=fFEdi2+L4PrS68BvoqQy3PuVlVV3EXw7MleZVrBYrOw=;
+        b=dFkn3bnRPvPPGuuvq5CV3qY+CygHMZu9rg3HqA0osBPvPVITPsUS5DBf7RYq5sPad+
+         2KtxuGrGUEcRe83OXLOAQ3sfQH3MhzIphTp8pB/x0bB6/BVW1aQaVLMJUMAiDFMg+yuk
+         w0cn3B8WO2cb8MUvrtQUsB24m8nkxwx5LLUTN4WcndKr+9jSvVK7ZkzaljpisUw358OV
+         8enSHrMG5L8BXtoUidsOJM/5nKZ6DTRghBjqkNtIG8rg0AC4Odvhwusao3Pc7sX5gvBR
+         7HhePokKSMPNGApBCIoqSmlC2sMCLcODKFripRqiTujwSxjE1iPFPQWjxAe9YkWCCGil
+         eR5Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796050865; x=1796655665; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nli4nQdbwFm0OkDdBasl7ozWq2a9Z3F/O9OcqQ+Ylk8=;
-        b=JizKryn1LAkJwQ3htTQ6s8jOgX99xELB63NUTNxElSEtaOEUmWN9Mv9HjzExyCjxiq
-         dGUsn7vs0vouZvDibImURwYaZEhMIj9YMKR/wE9aX+8GxnXwuyxB/Qxqh5B5E8LLWaZD
-         Ur+VHOKeDyD56/2Uo9M2oX4e1njUTpwOsJU/onO477E/1SsjfdAf/3c94dQuJSZMx3zv
-         FJQOEntXL+WuzXondl9cxEIRpo8TPmUxKEL6EVyxh0Cpqouoj53rt7e3rzCJhcBSskjY
-         RYJBhDYWy6yUDSYdDnW2MC5MdalSluaM/bVQlEnaVqsPkWxXbvtT5SkHU+w//zm8JeGh
-         anrA==
+        d=gmail.com; s=20260707; t=1796052306; x=1796657106; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=KJ1/MqUhvkaBlzn169apsPP8k+xofonOrMt+oB2QHyjmUbSkGNhpIJNE5EjdmNXsyu
+         SxKZ0uTXBG1953YcOq46UY4upAq7R+z/fsXUl/LLavbTh58m+JeTmvrJBx3nUKtYAHVs
+         4/ia2XWB1ThjmhgCC+amnmgzwpixssvAt0lnG2prbUuIfBifV+DI0VmvdT8swFEFrUk2
+         mW1TvZ7EirYgPQ3bO6XsvM5GtbfcOd+W4Rprh3neXR56jSvfVGfGS/GY3T/LZXxR29+8
+         mnXGCPX2zU6nDZZHtwufgu7oGD6QSEKsg9Q5ek0q653IWdfB5RhqBC3E+x9D3h3fRVUS
+         zO5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050865; x=1796655665;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Nli4nQdbwFm0OkDdBasl7ozWq2a9Z3F/O9OcqQ+Ylk8=;
-        b=cq0K38sZAVL0pqFMa56tknhuipv+YEyOd74KH2xm0Fg6rmaqKq/NHX6cEfRxogAyFg
-         XcbcOKUahdaLAGIBfueSNOTC4HrsDMGqN5IEggcObXL2xVzC9dhvMN3Gw3d8dsAok9t+
-         zhLXapbpUnSWREh5CyLjZDsoOHrYqzn4knujWNfi/7fCOlMjixY8G0iCn1Te7hQ5ajcI
-         HrDej1tIFEPoTTNU3ngFknSKuC/Dj0lGawLFWPMI+ar/I2LkZJrz6nYqGVpKYfSHetbB
-         TsbxR8CvUyzWweIN/4H71Ui2J5nKQ6E/FLi4jF/kyzuo6FWwfDzV5ak0nfsraiLDys8i
-         eyZg==
-X-Gm-Message-State: APuU4Z8eo8NZpVuDZvBRlx4Zl1RKMGhonYoI20zrTqFY+v6P8YSvWmkJ
-	aCfwP2Io5J7Q62nfeHT87VLNWygUIUuqkZ/4TY4Ccg0pP3b7CGA2+I6bE/Lt50ugwOa5T+LwEWh
-	hagyTESrRm8T2nhkoPdglrBMQJUi3Pys=
-X-Gm-Gg: AZFdTZdYJK2CgfZs1G/E8wK5CZOJQ8ou7yZjwYVDiN5bQAtjXmpzCBQs18WuKpnti61
-	f5lEKCPRtQV9nCtpLH/kWIuYi7I+qHl+p3ZJf7VYhYnuyJS4sDP6Uy8zNIA8xq9XDUyFahoLCa1
-	NbKgryhSFvQ5bdPIQb2UUDAKHK5xxEB8ylN8BtvBealTtrrb0OMN4y0xXCOOVEQVfp8C3VJzTkP
-	6oYaLdpZQvWhsCbDbWZHJilJkw+CLNXx3i6JUbXBAwGYxo4xflz4HUvXl8kmE2Q7kqRSJUZr8BY
-	d6JtI61trPqr9V9RhwW1PrR0FictgzMnV4n/irs6y6HAMLcJMSb+bqvkjU/yVZ7h2qyahn4oS+c
-	ktM0TfTe6E+So6cVc/U7Ex8w9sft76yS8VYT7eDYwGUiwFcFL8CZwoVc7B4aY8E442p0Lnh8Nnl
-	S8JMzRH534r+mKX4RoQwaQ5yW7xZWWufL12E07z4nonEviyjyo+DRIiz4ypKwe21gEuI/qsOJzB
-	rNb0C11O2rmTa+2Tfuc3kBpziU+NgDzI3roekVGUIyNjMudSZD0FdBf+A==
-X-Received: by 2002:a05:6512:1042:b0:5bf:d6a4:a133 with SMTP id
- 2adb3069b0e04-5c1bc680388mr9860358e87.3.1796050863569; Mon, 30 Nov 2026
- 07:01:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796052306; x=1796657106;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=ylnzsTfz/H2+Q1tKNwXjqwS5MuADBvTFZXNj1Ba3sYGgmOup6y7L1iRIRvCM6PqHhn
+         0cCQ82y/CRk63EyYfGxhUhyi50Ta6v9XCYBygX9EA5jDZ0IOJs+5YbENejrl+ItuC3sz
+         0NlAgxTmUrH/TnpjkU4PkAAs99AJGPBV0RSjWhf5RcnFe6EBySc7p+JO1nc+HKfK3tkp
+         /nXSw5ixZB83IT3TsD+1/Z9FjwmslCMqYzPx0OPqCr8aGUTvRwzDbmIeuXugfiZEVPzr
+         ZWKlkl7GV4LzHz/1a+jX6ovC3nUp151TpMoPdf6j9K84/EhqJHGTFbybq3GAIt8R0ZrK
+         Xu3w==
+X-Forwarded-Encrypted: i=1; AL+hErHmozzjM64e9hP6qUOpIM6oAg1a2ljLTNthTaMB8TLd8XnxpAhoCYl31bCc0pPD8j+LCGozDgtXo/lxvw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+c6O8IrfrVKA1n5xpCbQvuUaW+wNLOU3WFLxmwfTvliIPwwzD
+	GZ6XqL0oMo5gG1jXq06Vm+PGzX3DzguIJoqLIK2Ho6cD26+9IB+bXK3oCLqoc5ZLo6SP6k8nx8p
+	xMRWPls5zuJhUu8/0Ezu1XFIAD4MmfwQ=
+X-Gm-Gg: AZFdTZf2hRabHdrjxErgK8qVpZ+ni9w9WxwCgmMQr3sNUQ8sFou4lo569xCTky3NMtp
+	MOD4vPiDP5WTQlyHzADmpwokleiuTKhiUV4b9ycmJHn3g1Yu5zDnj59DuUbc1SPLzVnXDRGT5HC
+	zwI/LXSjCDzHEnoVuSR4+lh13NTCPuDbleVCp0uZRlWPDVk4Eojn1llPmjAokVAX7iiqMfpiswy
+	IdIqSa/qSchm0aPjpWAJWRO9VTiucXkd3VCYLBcTu3uu8bSNo5JW70YFNfDwaXWPogQUgKxw1Hv
+	0ca73iSxOYcInlWLqQLE3uQHR2JSoqWV7pd5ZmW/bHh4/gofsYfvk6bOEoF85T52jmGZB/gHXhC
+	3G2mcfIAVXEsKjGt3EdnSX39sVX+ky8njz5uJaTfHDrt6mMWaCJpAEK/s79AZAmt9+ohaT2fsy0
+	6L
+X-Received: by 2002:a05:6402:51cd:b0:6bb:db98:d956 with SMTP id
+ 4fb4d7f45d1cf-6bbdb98db2amr3291586a12.37.1796052305986; Mon, 30 Nov 2026
+ 07:25:05 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -104,166 +105,92 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795600611.git.zhudongjiang@fygo.io> <CAD=K2o9Pr8xBH_+ZYZM6vxCzaA_TVjHCd+oSLw+YsQ+qP5vHzw@mail.gmail.com>
- <5d809bb5-9808-4313-8a16-fd9e3bb5ec8d@fygo.io>
-In-Reply-To: <5d809bb5-9808-4313-8a16-fd9e3bb5ec8d@fygo.io>
-From: Jochen Philipp <a2jphilipp@gmail.com>
-Date: Mon, 30 Nov 2026 16:00:52 +0100
-X-Gm-Features: Aa3M54rG8m-wOgECf7xr_vADnSD-hATGytrR7mC4s148pD9wsTLww1h4vVn2F6s
-Message-ID: <CAD=K2o_18N+S2ttq-rWBoxQ1Jww6LFro7Wrd7DoUtHaOBE15QA@mail.gmail.com>
-Subject: Re: [PATCH v4 0/4] btrfs: zoned: fix active-zone accounting and transitions
-To: Dongjiang Zhu <zhudongjiang@fygo.io>
-Cc: linux-btrfs@vger.kernel.org, johannes.thumshirn@wdc.com, 
-	naohiro.aota@wdc.com
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-6-koray.fra@gmail.com>
+ <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb> <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+In-Reply-To: <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 30 Nov 2026 16:24:54 +0100
+X-Gm-Features: Aa3M54pgzv4GzH0FXNAsv9j3r6DHDWg4UG9COmhzHJtvEppiwG9oVaHLAWVsEIA
+Message-ID: <CAOQ4uxj4=Wocz0Kv0tYhj3f9FdPqyt5ET0aXTqkebe-eWt9DJQ@mail.gmail.com>
+Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Andrey Albershteyn <aalbersh@redhat.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Dongjiang,
+On Mon, Nov 30, 2026 at 3:10=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Mon Nov 30, 2026 at 2:33 PM CET, Andrey Albershteyn wrote:
+> > On 2026-11-29 03:42:33, koraynilay wrote:
+> >> Add documentation for the fileattr API.
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  Documentation/filesystems/fileattr.rst | 530 ++++++++++++++++++++++++=
++
+> >>  Documentation/filesystems/index.rst    |   1 +
+> >>  Documentation/filesystems/vfs.rst      |  19 +-
+> >>  include/uapi/linux/fs.h                |  28 +-
+> >>  4 files changed, 568 insertions(+), 10 deletions(-)
+> >>  create mode 100644 Documentation/filesystems/fileattr.rst
+> >>
+> >> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/fi=
+lesystems/fileattr.rst
+> >> new file mode 100644
+> >> index 000000000000..9e3515dc4517
+> >> --- /dev/null
+> >> +++ b/Documentation/filesystems/fileattr.rst
+> >> @@ -0,0 +1,530 @@
+> >> +.. SPDX-License-Identifier: GPL-2.0
+> >> +
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +Fileattr API
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +Overview
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +The fileattr API provides a modern way (instead of the older
+> >> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query =
+and modify inode
+> >> +flags (like immutable and append-only).
+> >
+> > Note, there're man-pages for file_getattr()/file_setattr() merged
+> > for a next release [1] and [2]. The `struct file_attr` man page is
+> > already merged in 6.20 [3].
+>
+> Ah yes thanks, I was indeed modifying those files to add the masks.
+> (But I'll probably finish those after having the actual code and doc
+> finished)
+>
+> > I think it worth referencing these and maybe focus this doc more on
+> > internals?
+>
+> Yes, I'll update the doc to reference these.
+> Should I keep the doc with only stuff that isn't/won't be in the
+> manpages or have *some* things duplicated?
+>
 
-I tested your standalone patch 4 diff on btrfs for-next 80bef0a
-(7.4.0-rc5-p4+, untainted). Note: the diff came through with
-tabs converted to spaces, so I had to apply it with
-git apply --ignore-whitespace.
+You don't need to worry about duplication, only need to consider
+who this doc you are writing is for and then use common sense to know
+if this information is relevant (hint: all possible error codes are not).
 
-Results:
-- after reboot into this kernel and mount: 126 closed zones
-  (all previously open zones had become closed by the power cycle)
-- copied ~317 GB via rsync from a USB disk, no btrfs messages
-- afterwards: 5 closed + 121 implicitly open = 126 active zones,
-  i.e. it stayed below max_open_zones=128 and kept working
-- umount, btrfs check --readonly: no error found
-- mounted again, stays rw
+It is NOT for userspace programmers, it is for the kernel and filesystem
+developers. For fs developers wanting to convert an fs and for developers
+wanting to add some new flag/value etc.
 
-One correction to my earlier reports: I only counted closed
-zones back then, not open ones. So "closed zones dropped from 124
-to 5" most likely meant the zones went from closed to open again,
-not that they were finished. Sorry for the confusion.
-
-The fs is now at ~88% full, so I can't do many more large write
-tests on it.
-
-If it helps:
-Tested-by: Jochen Philipp <a2jphilipp@gmail.com>
-
-Thanks for your work on this
-Jochen
-
-Am Mo., 30. Nov. 2026 um 08:09 Uhr schrieb Dongjiang Zhu <zhudongjiang@fygo.io>:
->
-> Hi Jochen,
->
-> Thank you very much for offering to do more testing.
->
-> I suspect the issue you encountered is the race addressed by
-> patch 4. Would you be willing to test the standalone diff below?
->
-> Some of Johannes's recent zoned work overlaps with patches 1 and 2
-> and may address the same issues. I may therefore submit patches 3
-> and 4 separately, as they address independent problems.
->
-> The diff is based on btrfs for-next at 80bef0a:
-> https://github.com/btrfs/linux/tree/for-next
->
-> I've checked that it builds.
->
-> Thanks,
-> Dongjiang
->
->
-> --------------------- git diff -----------------------------
->
-> diff --git a/fs/btrfs/block-group.h b/fs/btrfs/block-group.h
-> index d567ed822e55..31aca6424d54 100644
-> --- a/fs/btrfs/block-group.h
-> +++ b/fs/btrfs/block-group.h
-> @@ -88,6 +88,7 @@ enum btrfs_block_group_flags {
->         BLOCK_GROUP_FLAG_NEW,
->         BLOCK_GROUP_FLAG_FULLY_REMAPPED,
->         BLOCK_GROUP_FLAG_STRIPE_REMOVAL_PENDING,
-> +       BLOCK_GROUP_FLAG_ZONE_FINISHING,
->  };
->
->  enum btrfs_caching_type {
-> diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-> index 0277b2a48a73..1eabd2a9b882 100644
-> --- a/fs/btrfs/zoned.c
-> +++ b/fs/btrfs/zoned.c
-> @@ -2574,6 +2574,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                         (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM));
->         struct btrfs_dev_replace *dev_replace = &fs_info->dev_replace;
->         enum btrfs_raid_types index;
-> +       bool bg_ro = false;
->         bool zones_full;
->         int failed = 0;
->         int ret = 0;
-> @@ -2585,6 +2586,11 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                 return 0;
->         }
->
-> +       if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags)) {
-> +               spin_unlock(&block_group->lock);
-> +               goto wait_finish;
-> +       }
-> +
->         /* Check if we have unwritten allocated space */
->         if (is_metadata &&
->             block_group->start + block_group->alloc_offset > block_group->meta_write_pointer) {
-> @@ -2609,6 +2615,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                 ret = btrfs_inc_block_group_ro(block_group, false);
->                 if (ret)
->                         return ret;
-> +               bg_ro = true;
->
->                 /* Ensure all writes in this block group finish */
->                 btrfs_wait_block_group_reservations(block_group);
-> @@ -2632,6 +2639,12 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                         return 0;
->                 }
->
-> +               if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
-> +                            &block_group->runtime_flags)) {
-> +                       spin_unlock(&block_group->lock);
-> +                       goto wait_finish;
-> +               }
-> +
->                 if (block_group->reserved ||
->                     test_bit(BLOCK_GROUP_FLAG_ZONED_DATA_RELOC,
->                              &block_group->runtime_flags)) {
-> @@ -2641,7 +2654,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                 }
->         }
->
-> -       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
-> +       set_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags);
->         /*
->          * If the block group is allocated up to the zone capacity,
->          * everything is written and the zones should be full already. A
-> @@ -2700,8 +2713,13 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->                 btrfs_dec_block_group_ro(block_group);
->
->         spin_lock(&fs_info->zone_active_bgs_lock);
-> +       spin_lock(&block_group->lock);
-> +       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
->         ASSERT(!list_empty(&block_group->active_bg_list));
->         list_del_init(&block_group->active_bg_list);
-> +       clear_and_wake_up_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
-> +                             &block_group->runtime_flags);
-> +       spin_unlock(&block_group->lock);
->         spin_unlock(&fs_info->zone_active_bgs_lock);
->
->         /* For active_bg_list */
-> @@ -2710,6 +2728,15 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
->         clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
->
->         return ret;
-> +
-> +wait_finish:
-> +       wait_on_bit_io(&block_group->runtime_flags,
-> +                      BLOCK_GROUP_FLAG_ZONE_FINISHING,
-> +                      TASK_UNINTERRUPTIBLE);
-> +       if (bg_ro)
-> +               btrfs_dec_block_group_ro(block_group);
-> +
-> +       return 0;
->  }
->
->  int btrfs_zone_finish(struct btrfs_block_group *block_group)
+Thanks,
+Amir.

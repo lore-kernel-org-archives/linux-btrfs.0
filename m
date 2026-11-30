@@ -1,43 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021541;
-	b=errJea+NGMA1z24laKKPkd1S0WdXIy+ggtga9M6afR7vzRfFw9RQSL3Lg2j29u+Z2IIC
-	 donAqPs0zvjxvGV9LqPvCv1Pok9+C4xjRHAbzfFSnXZ/KTO2Ef0VuIUF607VAl7LtTmqV
-	 azU99zrUACJvlfgZl6VMilfJcRiK+MLNlYKiVVc5ODjF/0tdHbtK/HOZhJqyjilieXY44
-	 G33zY7fPgKipjSOa30t1XEWQG+AUnXTRTj+dMVI6pYidi+hSEPBy8e/Or+1SLv0LJ4u0v
-	 lGLJyhOTxJzRiz2vHv8zoh/nea1dk+KM8Lz/MGNEfcWq5/PxXlhFjR9cHEQ4UuMLHBA==
+	t=1796022563;
+	b=tNpcAS1ggp49+6zwACPGxwXIhggI7e0CG9GSEYG5bUGcSgHF2XS1Fb9Q0jt5yfVq3SVa
+	 rFbrpeTM8JtjLjRToGk8pJ3h9LtrLcZlil5bqVqRkaFDqRmOr7HU3yxWa8P4oge20yLit
+	 WnWDLu3ylUWInJitgvqt1qtC97s+O9DrrYsDPn26GSZHAGBZc1oVn8P4lJku0HDhNvvGi
+	 dGkNnQAreKrEzjTkY+GWBpZYA3gcYHXyV6PA7r43T47d1fD5H6LuGapsLnw4QzBF79eFm
+	 i1MBvdwXpbM7XHxxG/x6CVfs2wRHafb6vtRJH8tSLLMTgGppy/3evsyu2ch3JxFrSlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021541;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dr+DNEijJuIzgM6OP0k0m3P6AgMLoN8cLyBbEW2DE8o=;
-	b=wrconXgW7q6CMwcNGbUg7+2KfZzg8EXdYL7kb78bYiLVxW+nAIYsY9QO69iLnA9ha5hL
-	 pOYnw1ePPgR/DfXg/qX1klCS2W6kegeU9KzBDnfz8bTTrDuuV9HF1DmeN8/sUfP7IIDgf
-	 C+1W3wOfYmxJ9L5sBzRuKqiV64j4wubi4ewa4d9RuAlxcU6J3+EsBCgHQvzFW+f5AUG5b
-	 FxC2mm3cy56fJbSBsnn6DGoEJmRoiBKPERgrZQfDVZmaUUbhEqCCV/+xICRcXPBjqLaOR
-	 OSTyGWuottgAGQyW1ZqbLOArm0AUkamZX5UAVk7zta5W/6ez3LcRWsvJO0NHrmM9CRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022563;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:X-Original-From:In-Reply-To:Date:Message-Id:
+	 X-Lms-Return-Path:From:Mime-Version:References:Received:To:Cc:
+	 Subject;
+	bh=FDa0iIajRSlWKKFLZ/eDw04dnLUJ6PIl5SoRY3L/YvA=;
+	b=JAmXZFMll3Do6WJh+I23N4pdMPQyCosuXE3IDFp6PWBvhGQmYl88YHEREUtOVwVo+cvs
+	 ujdYX9sK7rMrow+eKmLXgh7rz2xB7sdcEe5YiuuHGZuJpe0w4TT5CVdCWNG6yputlXhk5
+	 aByY7SDwk6I2dNh+egLuTjRbyJLnaS9cWRST1tNJSJRfK513+rsGnqdkTzmPX802Xsuq6
+	 UjI7EnIT8WwcAfqubxC9snRRZtpv/KfbCagm2Kbla4s1g3LwkzXzZtlO+LWJjouYCvI4M
+	 0tK2bmn2/QOWHMrZmSPthfol7/lymR1+k15AXUd0yGNIxsn9Euj6KQ4Zg2UIq6YtaTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=umail.furryterror.org;
-	spf=pass smtp.mailfrom=drax.hungrycats.org;
-	arc=none smtp.remote-ip=174.142.148.226
-Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B748606A31C;
-	Mon, 30 Nov 2026 06:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B748606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
-Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
-	id 90B2E1D202C9; Mon, 30 Nov 2026 01:52:13 -0500 (EST)
-Date: Mon, 30 Nov 2026 01:52:13 -0500
-From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
-To: Ismael Luceno <ismael@iodev.co.uk>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>, Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: Re: [PATCH 0/6] btrfs: trim unused space when relocating data extents
-Message-ID: <aw0dHePYufjzt2-_@hungrycats.org>
-References: <20261129133125.3293-1-ismael@iodev.co.uk>
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HcRQVvF8;
+	arc=none smtp.remote-ip=209.127.231.53
+Received: from va-2-53.ptr.blmpb.com (va-2-53.ptr.blmpb.com [209.127.231.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D47606A31C
+	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 07:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D47606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HcRQVvF8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796022556;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=FDa0iIajRSlWKKFLZ/eDw04dnLUJ6PIl5SoRY3L/YvA=;
+ b=HcRQVvF8E/pvysyA8hAPxHdEXInEbyKLAG1o7O+TPbX0nBJPl0n8sJq8D19OAAEyhKURZH
+ gjUnxWoyoqGbJb38GPDqrqC67Ya3zhSF4ZVgFuLqqJfmPpvV3aTCybeamTdK5p617C86yp
+ V4e1iAxfGZW1DFaZOcndreUPUkwl9qdcD+WIIg37SRmbiLnv6KO2F6vU+vurkCpSgYPl1/
+ cqWkM6+L5fV21ab3TQCQQzqJFgp1mSN4TIwGvqoLM0rahf7BD/jmQovgYQ1chgxeaRU153
+ q8rVmFZPAjd0Hu7TnvDLoAahdK7Yb6bluFFuK2GkMmDc30EToDr8xViOipAszw==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+X-Original-From: Dongjiang Zhu <zhudongjiang@fygo.io>
+In-Reply-To: <CAD=K2o9Pr8xBH_+ZYZM6vxCzaA_TVjHCd+oSLw+YsQ+qP5vHzw@mail.gmail.com>
+Date: Mon, 30 Nov 2026 15:09:08 +0800
+Message-Id: <5d809bb5-9808-4313-8a16-fd9e3bb5ec8d@fygo.io>
+X-Lms-Return-Path: <lba+26b0d211c+463ce4+vger.kernel.org+zhudongjiang@fygo.io>
+From: "Dongjiang Zhu" <zhudongjiang@fygo.io>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -46,121 +61,129 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
+Mime-Version: 1.0
+References: <cover.1795600611.git.zhudongjiang@fygo.io> <CAD=K2o9Pr8xBH_+ZYZM6vxCzaA_TVjHCd+oSLw+YsQ+qP5vHzw@mail.gmail.com>
+Received: from [192.168.8.64] ([183.34.162.226]) by smtp.larksuite.com with ESMTPS; Mon, 30 Nov 2026 07:09:15 +0000
+To: "Jochen Philipp" <a2jphilipp@gmail.com>
+Cc: <linux-btrfs@vger.kernel.org>, <johannes.thumshirn@wdc.com>, 
+	<naohiro.aota@wdc.com>
+Subject: Re: [PATCH v4 0/4] btrfs: zoned: fix active-zone accounting and transitions
 
-On Sun, Nov 29, 2026 at 02:31:13PM +0100, Ismael Luceno wrote:
-> A data balance copies every data extent whole, including bytes that no
-> file references. Those dead bytes stay allocated, and an overwritten
-> file keeps its old extents until every reference to them is gone.
-> 
-> This series copies only the referenced bytes. For each old extent, the
-> referenced ranges are collected and laid out in one new allocation, and
-> each file extent is remapped to its own range. Dead bytes are not copied,
-> so they are freed with the old block group.
+Hi Jochen,
 
-Patch 4 walks the running transaction to find new refs, which needs the
-tree mod log to be reliable, as in the LOGICAL_INO ioctl.  Even when
-it's working as designed, tree mod log is slow, and consumes increasing
-amounts of memory as long as it exists.  A patch in for-next adds a flag
-to LOGICAL_INO_V2 to allow users to opt out of using the tree mod log.
+Thank you very much for offering to do more testing.
 
-Using only commit roots avoids all the bugs and most of the performance
-issues associated with using the tree mod log--the missing tree mod log
-sequence in these patches (as Sashiko pointed out), and two pre-existing
-upstream that I know of.
+I suspect the issue you encountered is the race addressed by
+patch 4. Would you be willing to test the standalone diff below?
 
-Relocation already handles new reflinks using only the commit roots.
-It runs a loop which picks up new refs that were added during each
-UPDATE_DATA_PTRS pass.  Each pass starts with a commit, so all delayed
-refs in flight are committed, and can then be found in the commit root.
-This repeats until there are no refs left in the commit root.
+Some of Johannes's recent zoned work overlaps with patches 1 and 2
+and may address the same issues. I may therefore submit patches 3
+and 4 separately, as they address independent problems.
 
-The transaction handle in patch 4 is still needed, to keep a commit from
-switching the roots during the walk and the leaf scan, but it should not
-be passed to the backref walk.  relocate_block_group() already does this
-for add_data_references() in UPDATE_DATA_PTRS.
+The diff is based on btrfs for-next at 80bef0a:
+https://github.com/btrfs/linux/tree/for-next
 
-New reflinks can only be created from reachable blocks, so any new
-reflinks that appear should consist entirely of reachable blocks that
-were copied in the MOVE_DATA_EXTENTS phase.  Patch 3 already verifies
-that: get_new_location() returns -ENOENT if the range was not copied, and
-the CoW of the leaf aborts the transaction, before the loss of data can
-become permanent.  In theory, that situation will never happen.
+I've checked that it builds.
 
-In practice, there is a pre-existing bug that should show up when testing
-reflinks and balance, because the locks held by a reflink don't block the
-merge of reloc trees.
+Thanks,
+Dongjiang
 
-Reflinks are the only race between adding refs and balance I know of.
-Snapshot metadata page CoW holds more locks, and it and the other cases
-read the item and add the refs in a single transaction, or run during
-log tree replay at mount.
 
-btrfs_clone() copies a file extent item, and adds the new reference in a
-transaction started later.  If relocation merges the reloc tree in
-between, the last reference of the extent X is gone before the reflink
-adds its own:
+--------------------- git diff -----------------------------
 
-            Reflink                 |            Relocation
-------------------------------------+--------------------------------------
-btrfs_clone()                       |
-|- btrfs_search_slot()              |
-|- read_extent_buffer()             |
-|  Item points to extent X          |
-|- btrfs_release_path()             |
-|  No reference on X, no            |
-|  transaction handle               |
-|                                   | relocate_block_group()
-|                                   | |- merge_reloc_roots()
-|                                   | |  \- merge_reloc_root()
-|                                   | |     |- replace_path()
-|                                   | |     |  Source leaf replaced, the
-|                                   | |     |  old leaf pointing to X is
-|                                   | |     |  now in the reloc tree
-|                                   | |     |
-|                                   | |     \- invalidate_extent_cache()
-|                                   | |        Source range is not
-|                                   | |        locked, doesn't wait
-|                                   | |
-|                                   | |- btrfs_commit_current_transaction()
-|                                   | \- clean_dirty_subvols()
-|                                   |    \- btrfs_drop_snapshot()
-|                                   |       Reloc tree dropped, and the
-|                                   |       last reference of X with it
-|                                   |
-\- btrfs_replace_file_extents()     |
-   \- btrfs_insert_replace_extent() |
-      \- btrfs_inc_extent_ref()     |
-         X no longer exists.        |
-         Too late.                  |
+diff --git a/fs/btrfs/block-group.h b/fs/btrfs/block-group.h
+index d567ed822e55..31aca6424d54 100644
+--- a/fs/btrfs/block-group.h
++++ b/fs/btrfs/block-group.h
+@@ -88,6 +88,7 @@ enum btrfs_block_group_flags {
+        BLOCK_GROUP_FLAG_NEW,
+        BLOCK_GROUP_FLAG_FULLY_REMAPPED,
+        BLOCK_GROUP_FLAG_STRIPE_REMOVAL_PENDING,
++       BLOCK_GROUP_FLAG_ZONE_FINISHING,
+ };
 
-The reflink holds the i_mmap_lock of the source inode, but that only
-stops replace_file_extents(), not replace_path().
+ enum btrfs_caching_type {
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 0277b2a48a73..1eabd2a9b882 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2574,6 +2574,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                        (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM));
+        struct btrfs_dev_replace *dev_replace = &fs_info->dev_replace;
+        enum btrfs_raid_types index;
++       bool bg_ro = false;
+        bool zones_full;
+        int failed = 0;
+        int ret = 0;
+@@ -2585,6 +2586,11 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                return 0;
+        }
 
-Before commit 5d6f0e9890ed ("btrfs: stop locking the source extent range
-during reflink"), invalidate_extent_cache() waited for the source range.
++       if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags)) {
++               spin_unlock(&block_group->lock);
++               goto wait_finish;
++       }
++
+        /* Check if we have unwritten allocated space */
+        if (is_metadata &&
+            block_group->start + block_group->alloc_offset > block_group->meta_write_pointer) {
+@@ -2609,6 +2615,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                ret = btrfs_inc_block_group_ro(block_group, false);
+                if (ret)
+                        return ret;
++               bg_ro = true;
 
-> Patches 2-6 support this change: a helper that preallocates one allocation
-> for several file extents, NOCOW writeback into relocation extents, a scan
-> of the running transaction for references, a retry for references that
-> survive the update stage, and a group length derived from its members.
-> 
-> Testing
-> 
-> Measured in QEMU guests, one run per kernel. Base is f2805cb. Series is
-> this six-patch series. Every run passed btrfs check. Timings are not
-> reported, because they varied more between runs than between kernels.
-> 
-> - Holes: a 64 MiB extent with 16 dead 1 MiB holes, then a balance. Data
->   used 80 MiB -> 64 MiB (base -> series). Extents stay at 33.
-> - Random overwrites: a 256 MiB file with 600 random 4 KiB overwrites, then
->   a balance. Data used 258.32 MiB -> 258.32 MiB (base) and 258.32 MiB ->
->   256.00 MiB (series).
-> - Read: a 64 MiB file written as 32 2 MiB chunks with 1 MiB overwritten in
->   the middle of each, then a direct sequential read. Device read requests
->   136 -> 136 (base) and 136 -> 134 (series).
+                /* Ensure all writes in this block group finish */
+                btrfs_wait_block_group_reservations(block_group);
+@@ -2632,6 +2639,12 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                        return 0;
+                }
 
-Test cases for compression and reflinks would be good too.
++               if (test_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
++                            &block_group->runtime_flags)) {
++                       spin_unlock(&block_group->lock);
++                       goto wait_finish;
++               }
++
+                if (block_group->reserved ||
+                    test_bit(BLOCK_GROUP_FLAG_ZONED_DATA_RELOC,
+                             &block_group->runtime_flags)) {
+@@ -2641,7 +2654,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                }
+        }
+
+-       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
++       set_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING, &block_group->runtime_flags);
+        /*
+         * If the block group is allocated up to the zone capacity,
+         * everything is written and the zones should be full already. A
+@@ -2700,8 +2713,13 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+                btrfs_dec_block_group_ro(block_group);
+
+        spin_lock(&fs_info->zone_active_bgs_lock);
++       spin_lock(&block_group->lock);
++       clear_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags);
+        ASSERT(!list_empty(&block_group->active_bg_list));
+        list_del_init(&block_group->active_bg_list);
++       clear_and_wake_up_bit(BLOCK_GROUP_FLAG_ZONE_FINISHING,
++                             &block_group->runtime_flags);
++       spin_unlock(&block_group->lock);
+        spin_unlock(&fs_info->zone_active_bgs_lock);
+
+        /* For active_bg_list */
+@@ -2710,6 +2728,15 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+        clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
+
+        return ret;
++
++wait_finish:
++       wait_on_bit_io(&block_group->runtime_flags,
++                      BLOCK_GROUP_FLAG_ZONE_FINISHING,
++                      TASK_UNINTERRUPTIBLE);
++       if (bg_ro)
++               btrfs_dec_block_group_ro(block_group);
++
++       return 0;
+ }
+
+ int btrfs_zone_finish(struct btrfs_block_group *block_group)

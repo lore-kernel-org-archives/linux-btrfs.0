@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036645;
-	b=ozD1UMq7fw21SAFho1j7PVWNm9/yhW/psKGoBxY2pK9noiCE56789pwc7D+zGyWc/u6E
-	 Inhn6/Px82kkMag16jH27CRY4MSwuRERgG6JE1MFUtlJTcYzOZ2crIIySlqeGAFJShJKV
-	 nkdRqth0fHn4pDp9D4mNIV2ya6Qd6n2lR4ZP/wb9ee6Ai0VravjHJqaaX5rG4Lbbe5UYL
-	 VrvmCtUpwHqhnheezWI8EvdxiOYYpWOd/b6/SBM2HohYZZi1t5UNPWtXShUEUJr18bbDt
-	 QQXV0alQeuRfJEOoTJ2J1AEaMlN2aUkYRgqMNv6SeoGU9pRoyUqdLtogCYQNt11c9Dw==
+	t=1796036635;
+	b=y4/8CgtEWs/Mfz8twSZCw6gcJFFTASfAkuwdCme/uOv/vIx/xu4Ww9tbr+sjB3CSkhgS
+	 JYgciulPjjeuIeuTsS6MXzMlAwMrYGZgpVMjKYQMlfA7TylTJUQ32C/7CIX1hJjadcLC0
+	 UIcmj39YY0G7ENkeHq1TzEFJr6vcWSdf04dJmBNKHmgSt19S8RiPjUMZoYI5A+GvtOTvv
+	 jYrxRcZ/lpy6ry/iv5rHEzCbbA4HtGyVX7uOnFDP82/DVtteU4si4B4CRtbmI1unScmVt
+	 NLtqGqUgeek/ZWU6Ib5tu2PNkweC5bT+r7KfpLo4GmRSFobnC64tc5qhJbd+pVjuWug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/LDhiLd38xsZJ7uJorV0dZuUslkQYaTgUOfYs6UMpl0=;
-	b=aiOZ8gHJaEHIgY1nAJN+uZwejU/HYWvoE61wlZOu5QO7KpPJInHb4AGtPhs4J+HWs9mF
-	 DTcsZ67d6EIyI2RuKJeyzmjDuJmA9irmteQcB+WBlszUa2RgXdeAp0bjfca2GXMV3QI0f
-	 BLxnIbwko3eMzozNte+1c1NHTUYG12Xec/mRkj5VjPlvbqvKvsY3TlBa8+QsAEhu9RSsP
-	 XBqKW+i42+x0txjfEbFREyb3+YjdDSxCL3HqPSxowJ80ko7IdMx+mGba9H5j4bsTkD+RK
-	 Tmxb8IE0QGEwRlNeV0ROxiTzgFaXVGVLHvNtFEB0zp46ie/I4tkEXkChzrAVo7hKGCQ==
+	bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=;
+	b=fHWe3pQmPFdTDdlg+x6prvHFByy2rG21EDugTySSq5xvwLzGGQCE9okcM9e0XQTYTL+J
+	 jrDjf4skt8fulUqN5oJpNIpAAFlulmJFEfcIfm6ppJtgMUT0lMza2ROiUdfliewQI7+9H
+	 JWiBuHQZhtiDDkm/Upie9p107mukKgy/XKNP6TF0sQ4vM7NZG9PtoQJgg/O8GUOPgK6mk
+	 1HAXTmtHtWCUTW9CtYofgJbDY3peKiLYIm3MQxT7KoZ2GNMkpLliVNFnrssr4tAWVnLEe
+	 ue6RIVGWFTmQEwFNw7cwnUtrRfuAtTnQPz2kd+6TPDvCaueTzMLvVHZVygs1909p81g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E/VDbBkg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFbXIUm4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FC1606A31C;
-	Mon, 30 Nov 2026 11:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFEE606A320;
+	Mon, 30 Nov 2026 11:03:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E/VDbBkg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10C0E1F008A0;
-	Mon, 30 Nov 2026 11:04:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFbXIUm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2421F0093A;
+	Mon, 30 Nov 2026 11:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036644;
-	bh=/LDhiLd38xsZJ7uJorV0dZuUslkQYaTgUOfYs6UMpl0=;
+	s=k20260515; t=1796036635;
+	bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E/VDbBkgHCidNPeFAzsF3YijIGbNNiLJYXwf5uWKSxVacjJml3QvVYzEtXEOyZSJL
-	 NId8gWiCqgu2qLrAuJpsZkUfzVbWsoSNnBk51DEsSpmnKViwtRTPSGlBkPZ2A5r5g4
-	 JndYjAVWszP58WeYujCPvlXOw2ok/GAsQwhtqiFgoOpmTge/QtUDTeilCSBqaTu4SQ
-	 VrNnihXV5PgZxQWsZx9B8UdlEuAH1/+wAETYvW6XitS8esM9T4JBxCTR2bDC7avJ7y
-	 thqc0qEvGc6ROLC5am11GBnMC+rljHkvdfcgTlAI1HyVoQTJG99JsPEaiyLkstUbLT
-	 5IILxosVqDrlw==
+	b=AFbXIUm47dz1J96BnmyazOYF0jOWX6BDy5b4yX8MWi64heQf9Xdn2+8xbTOQed0If
+	 LouQuaGZRNWQTWnzWIpJc1Czja6sWaEN1XS7ljPBCj6FCG7P2FL0OszgzNHWGwX17Q
+	 gT/70I8FqAgA5x23KA+RotqTpjFbcTAJs83wCMDaBVA7EIO1pL/H0+sYA29ObPHO9H
+	 lSxbRTahF+koaJ3QnDxkiovSMyW4cg7bjQSwpPXGJAKcw4SUR8tskXdou6UG2Tu8pf
+	 klzrOSTHN1/4XHLhTYacUdZe5j4fN7cCNA+jHAqvsr5/+0Jui5udSk9zrMzIr+WXX2
+	 h1mmC43utdWDg==
 From: Anand Jain <asj@kernel.org>
 To: fstests@vger.kernel.org
 Cc: zlang@kernel.org,
@@ -47,9 +47,9 @@ Cc: zlang@kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: [PATCH v2 11/20] fstests: verify statfs f_fsid is derived from the filesystem UUID
-Date: Mon, 30 Nov 2026 19:03:13 +0800
-Message-ID: <20261130-f_fsid-v2-11-c11fd1a5eaeb@kernel.org>
+Subject: [PATCH v2 07/20] fstests: add SEMANAGE_PROG
+Date: Mon, 30 Nov 2026 19:03:09 +0800
+Message-ID: <20261130-f_fsid-v2-7-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
@@ -65,73 +65,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On btrfs and ext4, statfs f_fsid is computed from the filesystem UUID,
-so a filesystem created with a known UUID must always report the same
-f_fsid. Userspace relies on this, for example fanotify and file handle
-users that identify a filesystem across mounts.
-
-Guards against f_fsid changing across kernel versions, which would break
-userspace that relies on it.
+Define `SEMANAGE_PROG` for an upcoming test case that uses `semanage(8)`.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- tests/generic/902     | 38 ++++++++++++++++++++++++++++++++++++++
- tests/generic/902.out |  2 ++
- 2 files changed, 40 insertions(+)
+ common/config | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tests/generic/902 b/tests/generic/902
-new file mode 100644
-index 000000000000..44dd685a887b
---- /dev/null
-+++ b/tests/generic/902
-@@ -0,0 +1,38 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-+#
-+# FS QA Test No. 902
-+#
-+# Verify that statfs f_fsid is derived from the filesystem UUID.
-+# Create a filesystem with a fixed UUID, mount it, and check that f_fsid
-+# matches the expected value. Applies only to filesystems that derive
-+# f_fsid from the UUID (btrfs, ext4).
-+
-+. ./common/preamble
-+
-+_begin_fstest auto quick
-+
-+_require_scratch
-+_require_uuid_based_fsid
-+
-+_fixed_by_fs_commit btrfs 72de4807ba84 \
-+	"btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-+
-+_scratch_mkfs_uuid >> $seqres.full 2>&1 || _fail "mkfs failed"
-+
-+_scratch_mount
-+
-+blkid $SCRATCH_DEV >> $seqres.full
-+f_fsid=$(stat -f -c "%i" $SCRATCH_MNT)
-+expected=$(_scratch_expected_fsid)
-+
-+echo "f_fsid=$f_fsid expected=$expected" >> $seqres.full
-+
-+[[ $f_fsid == "$expected" ]] || _fail "f_fsid mismatch"
-+
-+_scratch_unmount
-+
-+echo "Silence is golden"
-+
-+_exit 0
-diff --git a/tests/generic/902.out b/tests/generic/902.out
-new file mode 100644
-index 000000000000..e20395365cb5
---- /dev/null
-+++ b/tests/generic/902.out
-@@ -0,0 +1,2 @@
-+QA output created by 902
-+Silence is golden
+diff --git a/common/config b/common/config
+index 76b43b8c6ad9..e8fecc168e5a 100644
+--- a/common/config
++++ b/common/config
+@@ -243,6 +243,7 @@ export PARTED_PROG="$(type -P parted)"
+ export XFS_PROPERTY_PROG="$(type -P xfs_property)"
+ export FSCRYPTCTL_PROG="$(type -P fscryptctl)"
+ export FSNOTIFYWAIT_PROG="$(type -P fsnotifywait)"
++export SEMANAGE_PROG="$(type -P semanage)"
+ 
+ # udev wait functions.
+ #
 
 -- 
 2.43.0

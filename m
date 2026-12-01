@@ -1,114 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141250;
-	b=hDTu1XYCwx+b+tGe9J4y8JVZxPWHb5S54OK/TgStKEmUd0jaKdumFEiNw6oGHErU68L/
-	 EVcxwhRBPY9e+tT/U6WC6baAulDJRKwaGRhMZLWisHARH75ziU5/5N72flD00YCQ9vsOb
-	 QSIqmVioojnkW2b5/IETATbrx/XjmHSxuocG4jt2cYpjObUqwm7JXwJF6w6QV9iaWYJfs
-	 SS6G7unBoRoNajt64ZyhwtD5ifnMiuRCz4Rqcl9W/D6kw5sThmCc73xGszEX7Bjbao22/
-	 6w2mJff/vanvpHaIRNtEIV4wCoyn7K9mm1SKTqQuKl4PPRC3lg8XnXHLdYOc3nHvN9w==
+	t=1796146896;
+	b=3mfsIy0YbM4PyAzm74ZJkohrwjCLsAU7HW2Vu6OQDshLMIUPZwNpnbif9JxSYa6SU4Oj
+	 GFA/hlhW2/Rt1DfQeOaPClYV5xnQSYJlfDFSvQufkoM0MQbm3zk04vOlPMHIA5BTsPzpH
+	 +A9+d8XqAtKiJwItmMLpkp44exMA0x0W+j3+MNFqlUZk0jwmoOhcEey8sOot0yRwMSYNH
+	 9FqOr5xyo9PRbCpgEB5vtJyRJ8uBidavMEGzYH19cA7mExZ0Zhimbnv9+9lLH/VEF0tQc
+	 e/TCjnxVOlzK47GfyRvNaLPMxLHzS6Ou2MDbWpA5pwPDJnwMRC3sUKYDcBBcZZb+5NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141250;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:User-Agent:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
-	b=uSZJ5jriqBXOCzBQHx0wUIZkIx5dZbX2aUkItnHqJEE2LRvzFVqxCbt3UgcpyezL1796
-	 YC6ED/bHGDYT7itLbTmBnZU/6uB2jVyOSsdNBxGx7DvqbC9k/UZZQ3cG1r+y19qq5PiFq
-	 7s0k0/6MHnarSzOq71P3XjpFuDp3/lA7Iq5wmT+A6QzmfuykXuptQn47frRIyHqhNvjSW
-	 bjA8AMYlOU7nEX2K+eBIa5ObY/YM3cW8lfrfSXhH4zQc6l3/3Td82SchxI6wVltA7ar1x
-	 ISlHY16h6oLSg4IxlTXvIDLR2DTWtbKvZCBw2p5ulpFVeRJVGqwvYvH6HIynRBElvRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146896;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=5kPfKEdHQ/ebffkcSc66mOsEcL5VkEJR0KAlu68t4Qc=;
+	b=FtrEW9HZY0tUFYKuQk+SCju0V1HKcWaD+r+k6YCk7IdgDlifX8YJxgOSvCyuUIEC+ivF
+	 98X/4ogTZ9zRb8Dvis+nRtTndcD1qozutXrwppa2sqboAJkLcn+8BWvMziRUp8ELAWTdi
+	 MolNlRwH0QGJiQ2AKMlvtgzHCnIOnqfhwrIHvqkIChW8pj4yBHa4nJuUJVlYcpZaW/g5+
+	 ta2Q1yq4GYvNfUBMu8aZbvwqUDyWlDATA0pkh7BVg68Xe1Cm2gtwIyRnYqkX2GgQcX7aK
+	 0dij56Pt1NEUyR3SPn8SKabNqyKNV5ZHJ47zx5bNTmbGFoMaQ2qG41+OSkyotJVp2WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="r6S/F+yH";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/4lh5nxG";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="r6S/F+yH";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/4lh5nxG";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7C6606A325
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 16:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7C6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6S/F+yH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/4lh5nxG;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6S/F+yH;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/4lh5nxG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6CD9222295;
-	Tue,  1 Dec 2026 16:07:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796141248;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
-	b=r6S/F+yH30FK1VlNpNK0Q1nzw84X5IOpRmV40qfCOBwFjltC51LV/2E7SafMsJ07dN4Zdn
-	DfdmeJZk+sfwF3zE6kkSAOi+1VqZP/RQwhQkouc4HwIgvaatOZjNwornOxGFLpcvHenIIv
-	sgMqQm/RcJarS6k7bTpUeaCW3tDzPkU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796141248;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
-	b=/4lh5nxG2wNtbgrphPXB1dbUrw8N5HbRPupV6gJQH74yC1DfBLLDxd8kJ/kK6Tzje3MOWn
-	tictwgumJsUvSUAQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796141248;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
-	b=r6S/F+yH30FK1VlNpNK0Q1nzw84X5IOpRmV40qfCOBwFjltC51LV/2E7SafMsJ07dN4Zdn
-	DfdmeJZk+sfwF3zE6kkSAOi+1VqZP/RQwhQkouc4HwIgvaatOZjNwornOxGFLpcvHenIIv
-	sgMqQm/RcJarS6k7bTpUeaCW3tDzPkU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796141248;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
-	b=/4lh5nxG2wNtbgrphPXB1dbUrw8N5HbRPupV6gJQH74yC1DfBLLDxd8kJ/kK6Tzje3MOWn
-	tictwgumJsUvSUAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 30EBA134E9;
-	Tue,  1 Dec 2026 16:07:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3QrSA8DwDmtIZQAAD6G6ig
-	(envelope-from <dsterba@suse.cz>); Tue, 01 Dec 2026 16:07:28 +0000
-Date: Tue, 1 Dec 2026 17:07:26 +0100
-From: David Sterba <dsterba@suse.cz>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Cc: linux-btrfs@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
-	Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>,
-	Josef Bacik <josef@toxicpanda.com>, Christoph Hellwig <hch@lst.de>,
-	Hans Holmberg <Hans.Holmberg@wdc.com>,
-	Wilfred Mallawa <wilfred.opensource@gmail.com>,
-	Qu Wenruo <wqu@suse.com>
-Subject: Re: [PATCH v2 2/5] btrfs: zoned: save last allocation as placement
- hint
-Message-ID: <20261201160726.GA19892@twin.jikos.cz>
-Reply-To: dsterba@suse.cz
-References: <20261127150601.803290-1-johannes.thumshirn@wdc.com>
- <20261127150601.803290-3-johannes.thumshirn@wdc.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DF1606A327
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 17:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DF1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so17532807eec.1
+        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 09:41:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796146886; x=1796751686; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5kPfKEdHQ/ebffkcSc66mOsEcL5VkEJR0KAlu68t4Qc=;
+        b=ZI4PjD3s5pU1n7ZU/2AMPyys36Fu3PnJPjgVrawu/hekGATmanoqkUSdo1zrGAv42N
+         aLJx5tdMNw27vwhYrPYxPaf24cT3wO83x4uON3gTrkZZjBesG+bi5x9lz8CWE4YCBSXo
+         makjPPAd+27wLaOZjZZla/RCekDQ95snJxxVDVJUHGWr3IuYJObc4I5uABQuB3JEwjsU
+         2BHtPM7xqE2Zk0txOaL+7FlYE8jFiQLYsT5uZ7vB8Kf9YaZa4xh1F784ml6u5IGnLvHX
+         GKVihQLhN4wweWNaT9Yx8EVJm8M3+Xwg6JWjFq5UaXA8HBDFkLgtqgkJKe9GWEiBtffg
+         4BSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796146886; x=1796751686;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5kPfKEdHQ/ebffkcSc66mOsEcL5VkEJR0KAlu68t4Qc=;
+        b=mOKR8AEX0YbLOTP6DxG7EaYRRET20H7EAu6EIczA7BQuJeZOp4YubRF7EzefMQgLnA
+         5OxSN4IwiUDt5UoFN8M5TXdi0y7NEh5bABPDj4+TxhC757mXfyp+SWrftqHwqCy3EoWh
+         LYY6GBa1dcvXe1UeK1Q2901saGNoBCuRanJwj+NdIdBUjM+/7e9MMAF+0yoJGhLrI1ek
+         /k8Qy4J809ZDU3p5P2T7f3nEDQSFhUF78j97dY2ZlfZy3LZ+/eNUBw2VxhldYnb53+Ae
+         su51xCGSgndwD0cE25HrX2QaaNR43c6ftX5ObnlwBuJ90C/JmQfCeSjrTRWfBQ26nYah
+         n2/w==
+X-Forwarded-Encrypted: i=1; AL+hErFMB6aPlqvZ1rCdsw3pBiK35k2N6QIcHt5cKnpLV4k0RztnOKgjnGPOVmV1FYYYMNJzcd5f2G7E2E+anQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hYJ4kTW/HlY/wBcGbfXfIY3X2uj5o/O/+lq+Je7D26IBN29kp
+	LS7iR4kNGZau0ofrzHZUluupd1Ut3CqJX18RX9K/M/Ufz5NhgzoGuPVnE/ATqmbVul2jdnHBeOR
+	H3MSNFvOEyDSmrJjZ8w==
+X-Received: from dycnn7.prod.google.com ([2002:a05:7301:1407:b0:384:71f1:1227])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:e0c8:b0:386:c724:cc68 with SMTP id 5a478bee46e88-386c724ceb2mr21012091eec.2.1796146885128;
+ Tue, 01 Dec 2026 09:41:25 -0800 (PST)
+Date: Tue,  1 Dec 2026 09:41:24 -0800
+In-Reply-To: <aw6IE7NugiMw2-ws@infradead.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -117,66 +75,52 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127150601.803290-3-johannes.thumshirn@wdc.com>
-User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	HAS_REPLYTO(0.30)[dsterba@suse.cz];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,kernel.org,wdc.com,bur.io,suse.com,toxicpanda.com,lst.de,gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	REPLYTO_ADDR_EQ_FROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.50
+Mime-Version: 1.0
+References: <20261201062738.1047159-1-penghuang@google.com>
+ <20261201062738.1047159-3-penghuang@google.com> <aw6IE7NugiMw2-ws@infradead.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201174124.3578350-1-penghuang@google.com>
+Subject: Re: [RFC PATCH v2 2/6] btrfs: untrack i_rwsem before io_uring encoded
+ read completion
+From: Peng Huang <penghuang@google.com>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Nov 27, 2026 at 04:05:58PM +0100, Johannes Thumshirn wrote:
-> Save the last allocation of a data extent in the inode and if set use it
-> as a placement hint for a subsequent extent allocation in the extent
-> allocator.
-> 
-> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-> ---
->  fs/btrfs/btrfs_inode.h  | 2 ++
->  fs/btrfs/inode.c        | 5 +++++
->  fs/btrfs/ordered-data.c | 7 +++++--
->  3 files changed, 12 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-> index ec1b57d95af4..c9893a1e433b 100644
-> --- a/fs/btrfs/btrfs_inode.h
-> +++ b/fs/btrfs/btrfs_inode.h
-> @@ -342,6 +342,8 @@ struct btrfs_inode {
->  	struct rw_semaphore i_mmap_lock;
->  
->  	struct inode vfs_inode;
-> +
-> +	u64 last_alloc;
+On Tue, Dec 01, 2026 at 12:40:51AM -0800, Christoph Hellwig wrote:
+> I only see patch 2 on the btrfs list, so something got really messed up
+> in your patch sending.
 
-This increases size of inode, is wrongly placed after the embedded VFS
-inode.  Have you checked if the size grows? It seems to be used only in
-zoned mode, so it could be behind an ifdef or potentially merged with
-another inode item.
+Sorry, I used per-patch --cc-cmd so linux-btrfs only got patch 2.
+The full series is here:
+https://lore.kernel.org/all/20261201062738.1047159-1-penghuang@google.com/
 
-If this is meant only for zoned mode the name could reflect it too.
+I'll Cc the cover letter to linux-btrfs next time.
+
+> But we need a better interface for that, something like a disown just
+> before returning to userspace or the caller, and a "take ownership"
+> called as early as possible from the completion callback.  Let's build
+> such a proper highlevel interface and make it all the right things
+> instead of encoding implementation details all over the tree.
+
+Good point.  btrfs_uring_read_extent() and btrfs_uring_read_finished()
+already call btrfs_lockdep_inode_release() / acquire() for this handoff,
+so replacing both that and rwsem_boost_untrack() with a proper pair on
+rw_semaphore makes much more sense.
+
+One small thing: we'd want to disown before submitting the async read
+(and re-own on error) since completion can unlock i_rwsem right away.
+
+Do you or the locking folks have a preferred name, like
+rwsem_disown_read() / rwsem_own_read()?
+
+Thanks,
+Peng

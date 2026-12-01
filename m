@@ -1,84 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111860;
-	b=Ii+LGzjnWdS46hf0izyEz8ifnn3oaeBtce4tsABMvnERDEN2lmcmqt/nocqc2k93QfsM
-	 la0MGmMN0siLkGvdyHitNJ9ITZLwEkGIzuP9Yklk+1E91xjWShbOY5cUSY0GI5uaCC62U
-	 /g2YHmAB7C+l23K8SztxWEowkLAPxtHTIWz5VoHqWFYCCSyqXz/ia+PNbqTZvKmFd8jbS
-	 cO6tHjyLxIEutDb+BO51Mii/SsjDU5/0KJVOxm5BjpQ0K3l72pUmKLqz9Ct0on+YTP9qN
-	 CKqJIX6m0vo2etoh190l1ii6kBJxdUGA+vZOjxGLngPSyAbyuKkI/uzRgQB60tcHc+Q==
+	t=1796111861;
+	b=CFHbBz3WCpL4S6JCnJxCcubyo9Ac8Tx5AZzIxBGdiAw8u4MoPICd9hFgpFp/Bkb4IGtZ
+	 xSpLz6WyfJmbxwGfENrCszvlxL92W8tfjwqbusGJ61hnJ9O6skvHTRN5Za5aRzbQm/7xk
+	 AbetRfgooHUyVp7FwTaC1qa5YqE/niCwR8JaV+MDdgdNJIQDrXYvpb1yQsZjeDEqLxn0q
+	 upIViD5AUoKJz83qat50S+XMF/yZVZSPdT9XYwgO5WKULAm6x8Ayhm+ZiCji7CpkMXoCF
+	 sizqRFP86LY0yLaejcmPNgqHtppG/Moi5nviPexlfDqOG8IOciq4XNO2Ly0/RQpAPjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111861;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=6dG0c5mIdKMgFsiM1o4KDMsWnFbzBDhCeXFUhJx5Bq4=;
-	b=YOuViZh0Sk9Wj9d6VfvhdFk5RueJjMux9iJygjzWnSZEzuh6kOqrIuFKWEI94iSa6g8/
-	 1Zr6yDASWe469icUmzXN7s4WtzXjhngl06/+2cCB1Vnc1e+Tydfa1kHIMnX7A1sthwyXq
-	 iQggtueoZ5++CCfti5aOKUnTUSEpGMeU0Av6h3vNifsm2zvvI0Rk95+p4sZEBnGDAtFiN
-	 eWTO4X7jwIYk96P5kEj3mUmy/larEHNs+Qj3M32NUXAszG+h3CldqXLlUX++4lt0BgKtc
-	 bhOqZNqA16FIVYHDNPbWdyu5rkTuzsZDWO0numWiai6eUexlnOtlUh7ixPHNYtJl3PQ==
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
+	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=A9nVGmq1l5D/HuJjXVe3RH5pi7LHcx/Y6j2FpK6RU/o=;
+	b=xfC8L0P38HdF154uO9Fofg8cH02qVwjXeOIsoW7oC1UkSSTw3WhJbdMtX3mSGCiwST8X
+	 6jZT/OP4DQ1/tUS5x0RHmD01jkB3TBsWZx/V6TBtNAqyNKmj1PuuSy5qUqC+1pj8E/Fld
+	 aTFubppL0lUyPTSm6Hg0TtAU5/Y/HKnlXMJyJb+0vx9E5ZvvXrRG8p39/L1+BjCU551Kz
+	 U1BOxdLKP+B1eOS4yIsPIKKjBPPOLKQ11arpu4irZC4Aja/4aYESUpnwoLONH1QbsAd9H
+	 AdrRFwP76EDK2vzRmhnEDVqcSZFwDR8EP7nXWyTij5KD+y54JjTwcpJwxJ5g92gDSkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=psrysirR;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=psrysirR;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UB+bjz1u;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UB+bjz1u;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC3E606A32D
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC3E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD2B606A327
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD2B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=psrysirR;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=psrysirR
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UB+bjz1u;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UB+bjz1u
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id BAFFD223AE
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:37 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5EBDE223AF
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111857; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111859; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6dG0c5mIdKMgFsiM1o4KDMsWnFbzBDhCeXFUhJx5Bq4=;
-	b=psrysirR39EnYp+qwIxafmXDSbJ/DK5O5tWJj79SzXWeUpU5vS71qbJBI38QV4oPNW/+6A
-	pLcnPJ5FYaLPZnsrHppwy6OqkHt1COtl3POLva23oRLF2hxZb91nCqU8KniNveiJAh6fNi
-	8tt95+g0P2CmQudNxYhPZV1RaNLMaPo=
+	bh=A9nVGmq1l5D/HuJjXVe3RH5pi7LHcx/Y6j2FpK6RU/o=;
+	b=UB+bjz1uREUgYRWtim/s0g0kKaEsfrLKA/0oOXmiBdpRkvQ6/atev+Z7PY78jdg25eR9Fv
+	S8WehoE10TwLYDXssSH2KSllplOG6uTpVMPCOl2bKqxo3HAY/rBjR67VQV26QQyea1Rs0I
+	dJqLZqytnW+9OreIrP6InsY16/s7fJw=
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=psrysirR
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111857; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111859; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6dG0c5mIdKMgFsiM1o4KDMsWnFbzBDhCeXFUhJx5Bq4=;
-	b=psrysirR39EnYp+qwIxafmXDSbJ/DK5O5tWJj79SzXWeUpU5vS71qbJBI38QV4oPNW/+6A
-	pLcnPJ5FYaLPZnsrHppwy6OqkHt1COtl3POLva23oRLF2hxZb91nCqU8KniNveiJAh6fNi
-	8tt95+g0P2CmQudNxYhPZV1RaNLMaPo=
+	bh=A9nVGmq1l5D/HuJjXVe3RH5pi7LHcx/Y6j2FpK6RU/o=;
+	b=UB+bjz1uREUgYRWtim/s0g0kKaEsfrLKA/0oOXmiBdpRkvQ6/atev+Z7PY78jdg25eR9Fv
+	S8WehoE10TwLYDXssSH2KSllplOG6uTpVMPCOl2bKqxo3HAY/rBjR67VQV26QQyea1Rs0I
+	dJqLZqytnW+9OreIrP6InsY16/s7fJw=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9F680134E9
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:36 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 43B71134E9
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:37 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id WbkGJ9h9DmsnMgAAD6G6ig:T15
+	id WbkGJ9h9DmsnMgAAD6G6ig:T16
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:36 +0000
+	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:37 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 14/15] btrfs-progs: rust: dump-tree: implement default full tree dump with BFS
-Date: Tue,  1 Dec 2026 18:26:49 +1030
-Message-ID: <a81ecafa1b2d5fd415a53f26d049a7f266608488.1796111695.git.wqu@suse.com>
+Subject: [PATCH 15/15] btrfs-progs: rust: dump-tree: add -t option to dump specified trees
+Date: Tue,  1 Dec 2026 18:26:50 +1030
+Message-ID: <1fa46b416cca18378496150e230862fb7de44451.1796111695.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796111695.git.wqu@suse.com>
 References: <cover.1796111695.git.wqu@suse.com>
@@ -92,146 +91,261 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: BAFFD223AE
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.01 / 50.00];
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-0.998];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	FROM_HAS_DN(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RCPT_COUNT_ONE(0.00)[1];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,print_tree.rs:url,suse.com:dkim]
-X-Spam-Score: -12.01
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
 
-Implement the default full tree dump behavior for btrfs-rs inspect-internal
-dump-tree when -b is not specified:
-
-- Add dump_tree_bfs() in print_tree.rs using a FIFO queue to dump nodes
-  and leaves level-by-level in BFS order, matching C btrfs_print_tree()
-- In inspect_dump_tree.rs, dump the root tree, chunk tree, log root tree
-  (if present), and all trees recorded in the root tree via search_slot()
-  and next_item()
-- Update inspect_dump_tree tests to verify default full tree dump
+Add the -t / --tree option to btrfs-rs inspect-internal dump-tree:
+- Support numerical IDs (decimal and hex) and symbolic tree names (e.g.
+  root, chunk, extent, dev, fs, csum, etc.) matching C parse_tree_id()
+- Allow specifying -t multiple times, preserving duplicates and dumping
+  each specified tree in the order requested
+- When -t is specified, bypass full tree dump and dump only the
+  specified trees using dump_single_tree()
+- Add unit tests for -t single, duplicate, and parse_tree_id cases
 ---
- rust/src/cmds/inspect_dump_tree.rs | 236 ++++++++++++++++++++++++-----
- rust/src/print_tree.rs             |  53 ++++++-
- 2 files changed, 251 insertions(+), 38 deletions(-)
+ rust/src/cmds/inspect_dump_tree.rs | 243 ++++++++++++++++++++++++-----
+ 1 file changed, 206 insertions(+), 37 deletions(-)
 
 diff --git a/rust/src/cmds/inspect_dump_tree.rs b/rust/src/cmds/inspect_dump_tree.rs
-index b151c21bf596..a8dcdead7c9b 100644
+index a8dcdead7c9b..afedbc675247 100644
 --- a/rust/src/cmds/inspect_dump_tree.rs
 +++ b/rust/src/cmds/inspect_dump_tree.rs
-@@ -4,13 +4,17 @@ use std::io::{self, BufWriter, Write};
- use std::path::PathBuf;
- 
+@@ -6,6 +6,7 @@ use std::path::PathBuf;
  use btrfs_rs::disk::block;
-+use btrfs_rs::disk::consts::objectid;
-+use btrfs_rs::disk::{DiskKey, Key, KeyType, RootItem};
-+use btrfs_rs::fs::search::{next_item, path_item, search_slot};
+ use btrfs_rs::disk::consts::objectid;
+ use btrfs_rs::disk::{DiskKey, Key, KeyType, RootItem};
++use btrfs_rs::fs::find_root;
+ use btrfs_rs::fs::search::{next_item, path_item, search_slot};
  use btrfs_rs::fs::tree_block::{read_tree_block, Check};
  use btrfs_rs::fs::Fs;
- use clap::Args as ClapArgs;
+@@ -23,10 +24,67 @@ pub struct Args {
+     #[arg(short = 'b', long = "block", action = clap::ArgAction::Append)]
+     pub block: Vec<u64>,
  
- use super::{Failed, Result};
- use crate::messages::error_flushing;
--use crate::print_tree::print_tree;
-+use crate::print_tree::{dump_tree_bfs, print_key, print_tree};
-+use zerocopy::FromBytes;
- 
- #[derive(ClapArgs)]
- #[command(override_usage = "btrfs-rs inspect-internal dump-tree [options] <device>")]
-@@ -23,17 +27,170 @@ pub struct Args {
++    /// dump only trees with the given ID or name (can be specified multiple times)
++    #[arg(
++        short = 't',
++        long = "tree",
++        value_name = "TREE_ID",
++        action = clap::ArgAction::Append,
++        value_parser = parse_tree_id,
++        conflicts_with = "block",
++    )]
++    pub tree: Vec<u64>,
++
+     /// device to read
      pub device: PathBuf,
  }
  
-+fn tree_prefix(objectid: u64) -> &'static str {
-+    match objectid {
-+        objectid::ROOT_TREE => "root",
-+        objectid::EXTENT_TREE => "extent",
-+        objectid::CHUNK_TREE => "chunk",
-+        objectid::DEV_TREE => "device",
-+        objectid::FS_TREE => "fs",
-+        objectid::ROOT_TREE_DIR => "directory",
-+        objectid::CSUM_TREE => "checksum",
-+        objectid::ORPHAN => "orphan",
-+        objectid::TREE_LOG => "log",
-+        objectid::TREE_LOG_FIXUP => "log fixup",
-+        objectid::TREE_RELOC => "reloc",
-+        objectid::DATA_RELOC_TREE => "data reloc",
-+        objectid::EXTENT_CSUM => "extent checksum",
-+        objectid::QUOTA_TREE => "quota",
-+        objectid::UUID_TREE => "uuid",
-+        objectid::FREE_SPACE_TREE => "free space",
-+        objectid::MULTIPLE => "multiple",
-+        objectid::BLOCK_GROUP_TREE => "block group",
-+        objectid::RAID_STRIPE_TREE => "raid stripe",
-+        _ => "file",
++fn parse_tree_id(s: &str) -> std::result::Result<u64, String> {
++    if let Ok(id) = s.parse::<u64>() {
++        return Ok(id);
++    }
++    if let Some(hex) = s.strip_prefix("0x").or_else(|| s.strip_prefix("0X")) {
++        if let Ok(id) = u64::from_str_radix(hex, 16) {
++            return Ok(id);
++        }
++    }
++
++    let mut clean = s.trim().to_uppercase();
++    if let Some(rest) = clean.strip_prefix("BTRFS_") {
++        clean = rest.to_string();
++    }
++    if let Some(rest) = clean.strip_suffix("_OBJECTID") {
++        clean = rest.to_string();
++    }
++    if let Some(rest) = clean.strip_suffix("_TREE") {
++        clean = rest.to_string();
++    }
++
++    match clean.as_str() {
++        "ROOT" => Ok(objectid::ROOT_TREE),
++        "EXTENT" => Ok(objectid::EXTENT_TREE),
++        "CHUNK" => Ok(objectid::CHUNK_TREE),
++        "DEV" | "DEVICE" => Ok(objectid::DEV_TREE),
++        "FS" => Ok(objectid::FS_TREE),
++        "ROOT_TREE_DIR" | "DIRECTORY" => Ok(objectid::ROOT_TREE_DIR),
++        "CSUM" | "CHECKSUM" => Ok(objectid::CSUM_TREE),
++        "ORPHAN" => Ok(objectid::ORPHAN),
++        "TREE_LOG" | "TREE-LOG" | "LOG" => Ok(objectid::TREE_LOG),
++        "TREE_LOG_FIXUP" | "TREE-LOG-FIXUP" | "LOG_FIXUP" | "LOG-FIXUP" => {
++            Ok(objectid::TREE_LOG_FIXUP)
++        }
++        "TREE_RELOC" | "TREE-RELOC" | "RELOC" => Ok(objectid::TREE_RELOC),
++        "DATA_RELOC" | "DATA-RELOC" => Ok(objectid::DATA_RELOC_TREE),
++        "EXTENT_CSUM" => Ok(objectid::EXTENT_CSUM),
++        "QUOTA" => Ok(objectid::QUOTA_TREE),
++        "UUID" => Ok(objectid::UUID_TREE),
++        "FREE_SPACE" | "FREE-SPACE" => Ok(objectid::FREE_SPACE_TREE),
++        "BLOCK_GROUP" | "BLOCK-GROUP" => Ok(objectid::BLOCK_GROUP_TREE),
++        "RAID_STRIPE" | "RAID-STRIPE" => Ok(objectid::RAID_STRIPE_TREE),
++        _ => Err(format!("cannot parse tree id: {s}")),
 +    }
 +}
 +
-+fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
-+    // 1. Root tree
-+    if let Err(e) = writeln!(out, "root tree") {
-+        return Err(e.into());
-+    }
-+    if let Err(e) = dump_tree_bfs(
-+        out,
-+        fs,
-+        fs.tree_root.bytenr,
-+        &Check {
-+            level: Some(fs.tree_root.level),
-+            generation: Some(fs.tree_root.generation),
-+        },
-+    ) {
-+        return Err(e.into());
+ fn tree_prefix(objectid: u64) -> &'static str {
+     match objectid {
+         objectid::ROOT_TREE => "root",
+@@ -54,10 +112,8 @@ fn tree_prefix(objectid: u64) -> &'static str {
+ 
+ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+     // 1. Root tree
+-    if let Err(e) = writeln!(out, "root tree") {
+-        return Err(e.into());
+-    }
+-    if let Err(e) = dump_tree_bfs(
++    writeln!(out, "root tree")?;
++    dump_tree_bfs(
+         out,
+         fs,
+         fs.tree_root.bytenr,
+@@ -65,15 +121,11 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+             level: Some(fs.tree_root.level),
+             generation: Some(fs.tree_root.generation),
+         },
+-    ) {
+-        return Err(e.into());
+-    }
++    )?;
+ 
+     // 2. Chunk tree
+-    if let Err(e) = writeln!(out, "chunk tree") {
+-        return Err(e.into());
+-    }
+-    if let Err(e) = dump_tree_bfs(
++    writeln!(out, "chunk tree")?;
++    dump_tree_bfs(
+         out,
+         fs,
+         fs.chunk_root.bytenr,
+@@ -81,17 +133,13 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+             level: Some(fs.chunk_root.level),
+             generation: Some(fs.chunk_root.generation),
+         },
+-    ) {
+-        return Err(e.into());
+-    }
++    )?;
+ 
+     // 3. Log root tree (if present in superblock)
+     let log_root = fs.superblock.log_root.get();
+     if log_root != 0 {
+-        if let Err(e) = writeln!(out, "log root tree") {
+-            return Err(e.into());
+-        }
+-        if let Err(e) = dump_tree_bfs(
++        writeln!(out, "log root tree")?;
++        dump_tree_bfs(
+             out,
+             fs,
+             log_root,
+@@ -99,9 +147,7 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+                 level: Some(fs.superblock.log_root_level),
+                 generation: None,
+             },
+-        ) {
+-            return Err(e.into());
+-        }
++        )?;
+     }
+ 
+     // 4. All trees in the tree of tree roots
+@@ -151,17 +197,11 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+                 };
+ 
+                 let prefix = tree_prefix(found_key.objectid);
+-                if let Err(e) = write!(out, "{prefix} tree key ") {
+-                    return Err(e.into());
+-                }
+-                if let Err(e) = print_key(out, &DiskKey::from(&found_key)) {
+-                    return Err(e.into());
+-                }
+-                if let Err(e) = writeln!(out, " ") {
+-                    return Err(e.into());
+-                }
++                write!(out, "{prefix} tree key ")?;
++                print_key(out, &DiskKey::from(&found_key))?;
++                writeln!(out, " ")?;
+ 
+-                if let Err(e) = dump_tree_bfs(
++                dump_tree_bfs(
+                     out,
+                     fs,
+                     ri.bytenr.get(),
+@@ -169,9 +209,7 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+                         level: Some(ri.level),
+                         generation: Some(ri.generation.get()),
+                     },
+-                ) {
+-                    return Err(e.into());
+-                }
++                )?;
+             }
+         }
+ 
+@@ -188,6 +226,88 @@ fn dump_full_tree(out: &mut impl Write, fs: &Fs) -> Result {
+     Ok(())
+ }
+ 
++fn dump_single_tree(out: &mut impl Write, fs: &Fs, tree_id: u64) -> Result {
++    if tree_id == objectid::ROOT_TREE {
++        writeln!(out, "root tree")?;
++        dump_tree_bfs(
++            out,
++            fs,
++            fs.tree_root.bytenr,
++            &Check {
++                level: Some(fs.tree_root.level),
++                generation: Some(fs.tree_root.generation),
++            },
++        )?;
++        return Ok(());
 +    }
 +
-+    // 2. Chunk tree
-+    if let Err(e) = writeln!(out, "chunk tree") {
-+        return Err(e.into());
-+    }
-+    if let Err(e) = dump_tree_bfs(
-+        out,
-+        fs,
-+        fs.chunk_root.bytenr,
-+        &Check {
-+            level: Some(fs.chunk_root.level),
-+            generation: Some(fs.chunk_root.generation),
-+        },
-+    ) {
-+        return Err(e.into());
++    if tree_id == objectid::CHUNK_TREE {
++        writeln!(out, "chunk tree")?;
++        dump_tree_bfs(
++            out,
++            fs,
++            fs.chunk_root.bytenr,
++            &Check {
++                level: Some(fs.chunk_root.level),
++                generation: Some(fs.chunk_root.generation),
++            },
++        )?;
++        return Ok(());
 +    }
 +
-+    // 3. Log root tree (if present in superblock)
-+    let log_root = fs.superblock.log_root.get();
-+    if log_root != 0 {
-+        if let Err(e) = writeln!(out, "log root tree") {
-+            return Err(e.into());
++    if tree_id == objectid::TREE_LOG {
++        let log_root = fs.superblock.log_root.get();
++        if log_root == 0 {
++            error_flushing(out, "cannot print log root tree, no log tree");
++            return Err(Failed);
 +        }
-+        if let Err(e) = dump_tree_bfs(
++        writeln!(out, "log root tree")?;
++        dump_tree_bfs(
 +            out,
 +            fs,
 +            log_root,
@@ -239,91 +353,40 @@ index b151c21bf596..a8dcdead7c9b 100644
 +                level: Some(fs.superblock.log_root_level),
 +                generation: None,
 +            },
-+        ) {
-+            return Err(e.into());
-+        }
++        )?;
++        return Ok(());
 +    }
 +
-+    // 4. All trees in the tree of tree roots
-+    let key = Key {
-+        objectid: 0,
-+        r#type: KeyType::ROOT_ITEM,
-+        offset: 0,
-+    };
-+    let (mut path, _) = match search_slot(fs, &fs.tree_root, &key) {
-+        Ok(res) => res,
++    let root = match find_root(fs, tree_id) {
++        Ok(Some(root)) => root,
++        Ok(None) => {
++            error_flushing(out, format!("cannot find root for tree {tree_id}"));
++            return Err(Failed);
++        }
 +        Err(e) => {
-+            error_flushing(out, format!("cannot read ROOT_ITEM from root tree: {e}"));
++            error_flushing(
++                out,
++                format!("failed to read root item for tree {tree_id}: {e}"),
++            );
 +            return Err(Failed);
 +        }
 +    };
 +
-+    loop {
-+        let item_opt = match path_item(&path) {
-+            Ok(item) => item,
-+            Err(e) => {
-+                error_flushing(out, format!("failed to read item from root tree: {e}"));
-+                return Err(Failed);
-+            }
-+        };
++    let prefix = tree_prefix(tree_id);
++    let disk_key = DiskKey::from(&root.key);
++    write!(out, "{prefix} tree key ")?;
++    print_key(out, &disk_key)?;
++    writeln!(out, " ")?;
 +
-+        if let Some((found_key, data)) = item_opt {
-+            if found_key.r#type == KeyType::ROOT_ITEM {
-+                let Ok((ri, _)) = RootItem::ref_from_prefix(data) else {
-+                    error_flushing(
-+                        out,
-+                        format!(
-+                            "bad root item size for key ({} {} {})",
-+                            found_key.objectid, found_key.r#type.0, found_key.offset
-+                        ),
-+                    );
-+                    let advanced = match next_item(fs, &mut path) {
-+                        Ok(b) => b,
-+                        Err(e) => {
-+                            error_flushing(out, format!("failed to advance item: {e}"));
-+                            return Err(Failed);
-+                        }
-+                    };
-+                    if !advanced {
-+                        break;
-+                    }
-+                    continue;
-+                };
-+
-+                let prefix = tree_prefix(found_key.objectid);
-+                if let Err(e) = write!(out, "{prefix} tree key ") {
-+                    return Err(e.into());
-+                }
-+                if let Err(e) = print_key(out, &DiskKey::from(&found_key)) {
-+                    return Err(e.into());
-+                }
-+                if let Err(e) = writeln!(out, " ") {
-+                    return Err(e.into());
-+                }
-+
-+                if let Err(e) = dump_tree_bfs(
-+                    out,
-+                    fs,
-+                    ri.bytenr.get(),
-+                    &Check {
-+                        level: Some(ri.level),
-+                        generation: Some(ri.generation.get()),
-+                    },
-+                ) {
-+                    return Err(e.into());
-+                }
-+            }
-+        }
-+
-+        match next_item(fs, &mut path) {
-+            Ok(true) => {}
-+            Ok(false) => break,
-+            Err(e) => {
-+                error_flushing(out, format!("failed to advance item in root tree: {e}"));
-+                return Err(Failed);
-+            }
-+        }
-+    }
++    dump_tree_bfs(
++        out,
++        fs,
++        root.bytenr,
++        &Check {
++            level: Some(root.level),
++            generation: Some(root.generation),
++        },
++    )?;
 +
 +    Ok(())
 +}
@@ -331,198 +394,105 @@ index b151c21bf596..a8dcdead7c9b 100644
  pub fn run(args: Args) -> Result {
      let mut out = BufWriter::new(io::stdout().lock());
  
--    if args.block.is_empty() {
--        error_flushing(
--            &mut out,
--            "dumping the whole tree is not supported yet; please specify -b <bytenr>",
--        );
--        return Err(Failed);
--    }
--
-     let fs = match Fs::open(&args.device) {
-         Ok(fs) => fs,
-         Err(e) => {
-@@ -45,36 +202,40 @@ pub fn run(args: Args) -> Result {
+@@ -202,9 +322,7 @@ pub fn run(args: Args) -> Result {
          }
      };
  
--    let mut blocks = args.block;
--    blocks.sort_unstable();
--    blocks.dedup();
-+    if args.block.is_empty() {
-+        dump_full_tree(&mut out, &fs)?;
-+    } else {
-+        let mut blocks = args.block;
-+        blocks.sort_unstable();
-+        blocks.dedup();
- 
--    for bytenr in blocks {
--        let buf = match read_tree_block(&fs, bytenr, &Check::default()) {
--            Ok(buf) => buf,
--            Err(e) => {
-+        for bytenr in blocks {
-+            let buf = match read_tree_block(&fs, bytenr, &Check::default()) {
-+                Ok(buf) => buf,
-+                Err(e) => {
-+                    error_flushing(
-+                        &mut out,
-+                        format!("failed to read tree block at {bytenr}: {e}"),
-+                    );
-+                    return Err(Failed);
-+                }
-+            };
-+
-+            let view = match block::parse_block(&buf) {
-+                Ok(view) => view,
-+                Err(e) => {
-+                    error_flushing(&mut out, format!("corrupted tree block at {bytenr}: {e}"));
-+                    return Err(Failed);
-+                }
-+            };
-+
-+            if let Err(e) = print_tree(&mut out, &fs, &view) {
-                 error_flushing(
-                     &mut out,
--                    format!("failed to read tree block at {bytenr}: {e}"),
-+                    format!("failed to print tree block at {bytenr}: {e}"),
-                 );
+-    if args.block.is_empty() {
+-        dump_full_tree(&mut out, &fs)?;
+-    } else {
++    if !args.block.is_empty() {
+         let mut blocks = args.block;
+         blocks.sort_unstable();
+         blocks.dedup();
+@@ -237,6 +355,12 @@ pub fn run(args: Args) -> Result {
                  return Err(Failed);
              }
--        };
--
--        let view = match block::parse_block(&buf) {
--            Ok(view) => view,
--            Err(e) => {
--                error_flushing(&mut out, format!("corrupted tree block at {bytenr}: {e}"));
--                return Err(Failed);
--            }
--        };
--
--        if let Err(e) = print_tree(&mut out, &fs, &view) {
--            error_flushing(
--                &mut out,
--                format!("failed to print tree block at {bytenr}: {e}"),
--            );
--            return Err(Failed);
          }
++    } else if !args.tree.is_empty() {
++        for tree_id in args.tree {
++            dump_single_tree(&mut out, &fs, tree_id)?;
++        }
++    } else {
++        dump_full_tree(&mut out, &fs)?;
      }
  
-@@ -162,7 +323,7 @@ mod tests {
-         ptr.key.r#type = KeyType::INODE_ITEM.0;
-         ptr.key.offset = 0.into();
-         ptr.blockptr = child_bytenr.into();
--        ptr.generation = 6.into();
-+        ptr.generation = 5.into();
- 
-         let mut buf = vec![0u8; NODESIZE];
-         buf[..HEADER_SIZE].copy_from_slice(header.as_bytes());
-@@ -189,6 +350,7 @@ mod tests {
-         sb.chunk_root = CHUNK_ROOT.into();
-         sb.chunk_root_generation = 5.into();
-         sb.root = node_bytenr.into();
-+        sb.root_level = 1;
-         sb.generation = 6.into();
-         sb.dev_item.devid = 1.into();
- 
-@@ -229,13 +391,13 @@ mod tests {
-     }
- 
-     #[test]
--    fn dump_tree_without_block_option_is_rejected() {
--        let dev = TestDevice::new("noblock", &device_image_with_node(0x120000));
-+    fn dump_tree_default_full_dump_succeeds() {
-+        let dev = TestDevice::new("fulldump", &device_image_with_node(0x120000));
+     out.flush()?;
+@@ -395,6 +519,7 @@ mod tests {
+         let dev = TestDevice::new("fulldump", &device_image_with_node(0x120000));
          let args = Args {
              block: Vec::new(),
++            tree: Vec::new(),
              device: dev.0.clone(),
          };
--        assert!(run(args).is_err());
+         assert!(run(args).is_ok());
+@@ -406,6 +531,7 @@ mod tests {
+         let dev = TestDevice::new("node", &device_image_with_node(node_bytenr));
+         let args = Args {
+             block: vec![node_bytenr],
++            tree: Vec::new(),
+             device: dev.0.clone(),
+         };
+         assert!(run(args).is_ok());
+@@ -417,6 +543,7 @@ mod tests {
+         let dev = TestDevice::new("multiple", &device_image_with_node(node_bytenr));
+         let args = Args {
+             block: vec![node_bytenr, node_bytenr],
++            tree: Vec::new(),
+             device: dev.0.clone(),
+         };
+         assert!(run(args).is_ok());
+@@ -428,8 +555,50 @@ mod tests {
+         // CHUNK_ROOT is a leaf (level 0) containing CHUNK_ITEM
+         let args = Args {
+             block: vec![CHUNK_ROOT],
++            tree: Vec::new(),
+             device: dev.0.clone(),
+         };
+         assert!(run(args).is_ok());
+     }
++
++    #[test]
++    fn dump_tree_single_tree_option_succeeds() {
++        let dev = TestDevice::new("singletree", &device_image_with_node(0x120000));
++        let args = Args {
++            block: Vec::new(),
++            tree: vec![objectid::CHUNK_TREE],
++            device: dev.0.clone(),
++        };
 +        assert!(run(args).is_ok());
-     }
- 
-     #[test]
-diff --git a/rust/src/print_tree.rs b/rust/src/print_tree.rs
-index fe7c4eb1acbb..7fbc7a775225 100644
---- a/rust/src/print_tree.rs
-+++ b/rust/src/print_tree.rs
-@@ -1,11 +1,12 @@
- //! Text output of on-disk structures that several commands print, see
- //! `kernel-shared/print-tree.c`.
- 
-+use std::collections::VecDeque;
- use std::io::{self, Write};
- 
- use chrono::{DateTime, Local};
- 
--use btrfs_rs::disk::block::{item_data, View};
-+use btrfs_rs::disk::block::{self, item_data, View};
- use btrfs_rs::disk::consts::{
-     backref_rev, block_group, compat_ro, compress_type, extent_flag, file_extent_type, file_type,
-     header_flag, incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
-@@ -17,6 +18,7 @@ use btrfs_rs::disk::{
-     QgroupLimitItem, QgroupStatusItem, RaidStride, RootBackup, RootItem, RootRef, SharedDataRef,
-     Stripe, SuperBlock, Timespec, TreeBlockInfo, LEGACY_ROOT_ITEM_SIZE,
- };
-+use btrfs_rs::fs::tree_block::{read_tree_block, Check};
- use btrfs_rs::fs::Fs;
- use zerocopy::{FromBytes, FromZeros, IntoBytes};
- 
-@@ -1036,6 +1038,55 @@ pub fn print_tree(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
-     }
- }
- 
-+/// Dumps an entire tree in BFS order (level by level, left to right).
-+/// Mirrors C `bfs_print_children()` / `btrfs_print_tree()` with `BTRFS_PRINT_TREE_BFS`.
-+pub fn dump_tree_bfs(
-+    out: &mut impl Write,
-+    fs: &Fs,
-+    root_bytenr: u64,
-+    check: &Check,
-+) -> io::Result<()> {
-+    let mut queue = VecDeque::new();
-+    queue.push_back((root_bytenr, *check));
-+
-+    while let Some((bytenr, check)) = queue.pop_front() {
-+        let buf = match read_tree_block(fs, bytenr, &check) {
-+            Ok(buf) => buf,
-+            Err(e) => {
-+                error_flushing(out, format!("failed to read tree block at {bytenr}: {e}"));
-+                continue;
-+            }
-+        };
-+
-+        let view = match block::parse_block(&buf) {
-+            Ok(view) => view,
-+            Err(e) => {
-+                error_flushing(out, format!("corrupted tree block at {bytenr}: {e}"));
-+                continue;
-+            }
-+        };
-+
-+        match &view {
-+            View::Node { header, ptrs } => {
-+                print_node(out, fs, &view)?;
-+                for ptr in *ptrs {
-+                    queue.push_back((
-+                        ptr.blockptr.get(),
-+                        Check {
-+                            level: Some(header.level - 1),
-+                            generation: Some(ptr.generation.get()),
-+                        },
-+                    ));
-+                }
-+            }
-+            View::Leaf { .. } => {
-+                print_leaf(out, fs, &view)?;
-+            }
-+        }
 +    }
-+    Ok(())
-+}
 +
- /// The `bg_flags_to_str()` of print-tree.c, including how it joins the names.
- fn bg_flags_to_str(flags: u64) -> String {
-     let mut ret = String::new();
++    #[test]
++    fn dump_tree_duplicated_tree_option_succeeds() {
++        let dev = TestDevice::new("duptree", &device_image_with_node(0x120000));
++        let args = Args {
++            block: Vec::new(),
++            tree: vec![objectid::CHUNK_TREE, objectid::CHUNK_TREE],
++            device: dev.0.clone(),
++        };
++        assert!(run(args).is_ok());
++    }
++
++    #[test]
++    fn parse_tree_id_names() {
++        assert_eq!(parse_tree_id("root").unwrap(), objectid::ROOT_TREE);
++        assert_eq!(parse_tree_id("ROOT_TREE").unwrap(), objectid::ROOT_TREE);
++        assert_eq!(
++            parse_tree_id("BTRFS_ROOT_TREE_OBJECTID").unwrap(),
++            objectid::ROOT_TREE
++        );
++        assert_eq!(parse_tree_id("chunk").unwrap(), objectid::CHUNK_TREE);
++        assert_eq!(parse_tree_id("extent").unwrap(), objectid::EXTENT_TREE);
++        assert_eq!(parse_tree_id("device").unwrap(), objectid::DEV_TREE);
++        assert_eq!(parse_tree_id("fs").unwrap(), objectid::FS_TREE);
++        assert_eq!(parse_tree_id("csum").unwrap(), objectid::CSUM_TREE);
++        assert_eq!(parse_tree_id("checksum").unwrap(), objectid::CSUM_TREE);
++        assert_eq!(parse_tree_id("5").unwrap(), 5);
++        assert_eq!(parse_tree_id("0x100").unwrap(), 256);
++        assert!(parse_tree_id("invalid_name").is_err());
++    }
+ }
 -- 
 2.56.1
 

@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796111856;
-	b=H4k9cWAvVbZ7mFbd6Lb+4zYewITlIeyww66h7P0Sa9ZCHEBygi1+uxTl6osbBNHyjgMH
-	 2YFL/5boeDt43n1xeRyGzTW0uJoRqlj3ZglpnTWN1Qr5cpnRMKHPFq6fxxBMaWoapD2HZ
-	 igAo01jHsuMBMP1GkWIt37WMtRozdzvlUVKW7DelZLBCMTo7V3gRP1KTDglLqzXfRNhWr
-	 KviLZf92E/Eb/O44Fe6/R1STUAizRgyfxhUnNHLogqHm6QkIcfoQDe3G3F8+oPnRk59je
-	 wI4QrBqB/jnVrZTTHybVTOP6e4OD08ZKorhmSQuDMSwL2C7LnrsgzLKMqZZ9Odsp46A==
+	b=gEw+kTpM+MBafQkrYPrCd2zzaGY7CaZHXueXyhERBZhnmSkLIOPq6CvJK8So2rbtwCk7
+	 T6sY0zp2BrJCfdiGU9fCasta8XCKYG6vCXkfSkMi3+2UQsW5xm5eoVDL1t0c2Gv8snzvL
+	 EipoBDHN8ElscxMinxBh7SVkKesMDOgU/8bhFja/gNF5jlH0u3BE+9V0y8OxzvdOr63ie
+	 pkZpbYOXpEV7gpx1JgpZLvvquE02uM3jtJsWX9ywzdzrtsz6thWx8QRZsEB3QC2OpCR/i
+	 mDZUIxjXqvlzvHq6EV8Vso5FlwS0XV7+ezQbQRGnMVQIvO6RgS60ZPwcj8zOp6sQpkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796111856;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
 	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
-	b=CSe+aVkKhn8Hcf1doeML5YsCLvKtcf+YodPH77tSziahonqnoyPFq7YSTfxEYaW1M74K
-	 YK2e0FsHMQiVDgB/TRUzTWrtedcFhnL+N6O1qck08P1wTNb2i/bPdK0YmXGvtRtKwiCZ9
-	 LZBZKB5ROuLdtWhA1YkCibw0fAjN19XIcRHKV3om897nopyAYrMG/PgEwStKBBkAXMO43
-	 zj88JtX4Gj7WKfGfNJ+7lnVOIhNFdvjMsnkpLjc+jB+/it2ph4T4I7SQ4sTkD/E1JZJk8
-	 SBl3cxc9qOfvGZWxzx1SA5IrxCkBdNO79oor+peh33XPXZrOiu0Dl/qTHurXtFl0v6A==
+	bh=yLtF+oa79DOGu95TWH92+X4ElQQVYpuN4d5KqMovzKo=;
+	b=gLaZD755Wh6USq22B8Kn0IPvJQmYvxu2rJqYKtWRc2cKtVMXyS44deoRhNmB7L0liD5J
+	 8wGxGTg3rbLoxa+J4NUE/dUyUjucDF+eDxpqfE0/YucGWai9q63RSqLc1+MU9RKgxH3Ul
+	 ywctmO0/FWIW8/eYL9MRny3gZA+VLRKGkm1tDpNlj+nUMTE/V2GcsZzMvVD43AODQoOnV
+	 hPm3Puu/ibORc/gXr49Cag+IlXCmOGMpI+ig5a3oCWIWdYBdKs4NCRetMC7T154Xrqvzk
+	 zasjuUwdGj2UafLP7cHhqs2M3CvEglCpixCDd4GiWrc1xpEAEZvojmjIC3Vyp4HnywQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VqpRxfXT;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RiDRVBkQ;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FHTiTGqM;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FHTiTGqM;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B3D606A31A
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B3D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155CB606A327
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 155CB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VqpRxfXT;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RiDRVBkQ
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FHTiTGqM;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FHTiTGqM
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id DEB061F7C2
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:32 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 810521F78A
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111853; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111854; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
-	b=VqpRxfXTCUWyvAafwxvgZc4GXIlVqEZyKKyJzr6GIsA7T3uO2mB3A2NvT5fnDoiwNeO0t0
-	LWl5kjZuh0NbW5W33H2u7tZcZ2YSJ81maD7VHc1b9gatypkmaw8sKZjFaI6iHbd1sEPwyM
-	t07dZYt7MiIkFX3E7aRLCQ14cCFiXl4=
+	bh=yLtF+oa79DOGu95TWH92+X4ElQQVYpuN4d5KqMovzKo=;
+	b=FHTiTGqM/Rz9irxNxfanvQtYJaAfi3QA0Z+YSe89JCj3kjGhMJ0Ln7/lK+9uJl7xP2JFew
+	43hkBcv+iNmIuNYmHCuhmHvpF9Bp7QF02fAIOdu8do9Drf1dx+z4p9/qPV8JlqHes4uBd+
+	H+yjCEP5do91mZTwTX1rwe/66hXKeT0=
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111852; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111854; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
-	b=RiDRVBkQlDOrYCOyneeJQCCVc+7KW8UqMcDBBDxHXWOsBvjPboz0IXTvpv7ZnyozP6GfCb
-	z3X28L74bctUn3wsbGxv6KrRYK77109IsRv2jboHwT7y+itTwx8fi4yfxnDiyegFAXr78J
-	QKyIfqSuakCV1xp7+sQ6r2iA7vV8VUw=
+	bh=yLtF+oa79DOGu95TWH92+X4ElQQVYpuN4d5KqMovzKo=;
+	b=FHTiTGqM/Rz9irxNxfanvQtYJaAfi3QA0Z+YSe89JCj3kjGhMJ0Ln7/lK+9uJl7xP2JFew
+	43hkBcv+iNmIuNYmHCuhmHvpF9Bp7QF02fAIOdu8do9Drf1dx+z4p9/qPV8JlqHes4uBd+
+	H+yjCEP5do91mZTwTX1rwe/66hXKeT0=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C0E27134E9
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:31 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 639BB13505
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:33 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id WbkGJ9h9DmsnMgAAD6G6ig:T12
+	id WbkGJ9h9DmsnMgAAD6G6ig:T13
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:31 +0000
+	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:33 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 11/15] btrfs-progs: rust: print_tree: add extent and block group tree items
-Date: Tue,  1 Dec 2026 18:26:46 +1030
-Message-ID: <d061f177e1f62210617c0b20c7ddd528e49e97e2.1796111695.git.wqu@suse.com>
+Subject: [PATCH 12/15] btrfs-progs: rust: print_tree: add remaining tree items
+Date: Tue,  1 Dec 2026 18:26:47 +1030
+Message-ID: <0b017dc1ddb60cc203304bde9f0de7674f8a17c7.1796111695.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796111695.git.wqu@suse.com>
 References: <cover.1796111695.git.wqu@suse.com>
@@ -116,263 +116,257 @@ X-Spamd-Result: default: False [-11.80 / 50.00];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,print_tree.rs:url]
 X-Spam-Score: -11.80
 
-Implement printing functions in print_tree.rs for items that reside
-in the extent tree and block group tree:
-- BLOCK_GROUP_ITEM: print_block_group_item()
-- EXTENT_ITEM and METADATA_ITEM: print_extent_item() (with tree block
-  info, skinny metadata level, and inline backrefs)
-- Inline & standalone backref items:
-  - TREE_BLOCK_REF
-  - SHARED_BLOCK_REF
-  - EXTENT_DATA_REF: print_extent_data_ref() (with hash_extent_data_ref)
-  - SHARED_DATA_REF: print_shared_data_ref()
-  - EXTENT_OWNER_REF: print_extent_owner_ref()
+Implement printing functions in print_tree.rs for remaining tree items:
+- CSUM_TREE: print_csum_item()
+- FREE_SPACE_TREE: print_free_space_info(), print_free_space_header(),
+  free space extent and bitmap markers
+- DEV_TREE: print_dev_extent()
+- UUID_TREE: print_uuid_item() (UUID_KEY_SUBVOL, UUID_KEY_RECEIVED_SUBVOL)
+- QGROUP_TREE: print_qgroup_status(), print_qgroup_info(), print_qgroup_limit()
+- RAID_STRIPE_TREE: print_raid_stride()
 ---
- rust/src/print_tree.rs | 212 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 207 insertions(+), 5 deletions(-)
+ rust/src/print_tree.rs | 204 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 200 insertions(+), 4 deletions(-)
 
 diff --git a/rust/src/print_tree.rs b/rust/src/print_tree.rs
-index 674ce6c23087..91abdcb208e3 100644
+index 91abdcb208e3..fe7c4eb1acbb 100644
 --- a/rust/src/print_tree.rs
 +++ b/rust/src/print_tree.rs
-@@ -7,13 +7,14 @@ use chrono::{DateTime, Local};
- 
- use btrfs_rs::disk::block::{item_data, View};
- use btrfs_rs::disk::consts::{
--    backref_rev, block_group, compat_ro, compress_type, file_extent_type, file_type, header_flag,
--    incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
-+    backref_rev, block_group, compat_ro, compress_type, extent_flag, file_extent_type, file_type,
-+    header_flag, incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
+@@ -11,10 +11,11 @@ use btrfs_rs::disk::consts::{
+     header_flag, incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
  };
  use btrfs_rs::disk::{
--    csum, Chunk, DevItem, DirItem, DirLogItem, DiskKey, FileExtentItem, Header, InodeExtref,
--    InodeItem, InodeRef, KeyPtr, KeyType, RootBackup, RootItem, RootRef, Stripe, SuperBlock,
--    Timespec, LEGACY_ROOT_ITEM_SIZE,
-+    csum, BlockGroupItem, Chunk, DevItem, DirItem, DirLogItem, DiskKey, ExtentDataRef,
-+    ExtentInlineRef, ExtentItem, ExtentOwnerRef, FileExtentItem, Header, InodeExtref, InodeItem,
-+    InodeRef, KeyPtr, KeyType, RootBackup, RootItem, RootRef, SharedDataRef, Stripe, SuperBlock,
-+    Timespec, TreeBlockInfo, LEGACY_ROOT_ITEM_SIZE,
+-    csum, BlockGroupItem, Chunk, DevItem, DirItem, DirLogItem, DiskKey, ExtentDataRef,
+-    ExtentInlineRef, ExtentItem, ExtentOwnerRef, FileExtentItem, Header, InodeExtref, InodeItem,
+-    InodeRef, KeyPtr, KeyType, RootBackup, RootItem, RootRef, SharedDataRef, Stripe, SuperBlock,
+-    Timespec, TreeBlockInfo, LEGACY_ROOT_ITEM_SIZE,
++    csum, BlockGroupItem, Chunk, DevExtent, DevItem, DirItem, DirLogItem, DiskKey, ExtentDataRef,
++    ExtentInlineRef, ExtentItem, ExtentOwnerRef, FileExtentItem, FreeSpaceHeader, FreeSpaceInfo,
++    Header, InodeExtref, InodeItem, InodeRef, KeyPtr, KeyType, Le64, QgroupInfoItem,
++    QgroupLimitItem, QgroupStatusItem, RaidStride, RootBackup, RootItem, RootRef, SharedDataRef,
++    Stripe, SuperBlock, Timespec, TreeBlockInfo, LEGACY_ROOT_ITEM_SIZE,
  };
  use btrfs_rs::fs::Fs;
  use zerocopy::{FromBytes, FromZeros, IntoBytes};
-@@ -653,6 +654,163 @@ pub fn print_root_ref(out: &mut impl Write, data: &[u8], tag: &str) -> io::Resul
-     writeln!(out)
+@@ -811,6 +812,138 @@ pub fn print_extent_owner_ref(out: &mut impl Write, data: &[u8]) -> io::Result<(
+     writeln!(out, "\t\textent owner root {}", oref.root_id.get())
  }
  
-+/// `print_block_group_item()`
-+pub fn print_block_group_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((bgi, _)) = BlockGroupItem::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\tblock group item invalid");
++/// `print_csum_item()`
++pub fn print_csum_item(out: &mut impl Write, fs: &Fs, offset: u64, data: &[u8]) -> io::Result<()> {
++    let csum_size = if fs.csum_size == 0 { 4 } else { fs.csum_size };
++    let length = (data.len() / csum_size) as u64 * fs.sectorsize as u64;
++    writeln!(out, "\t\trange start {offset} length {length}")
++}
++
++/// `print_free_space_info()`
++pub fn print_free_space_info(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((info, _)) = FreeSpaceInfo::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tfree space info invalid");
 +    };
-+    let flags_str = bg_flags_to_str(bgi.flags.get());
 +    writeln!(
 +        out,
-+        "\t\tblock group used {} chunk_objectid {} flags {flags_str}",
-+        bgi.used.get(),
-+        bgi.chunk_objectid.get()
++        "\t\tfree space info extent count {} flags {}",
++        info.extent_count.get(),
++        info.flags.get()
 +    )
 +}
 +
-+fn hash_extent_data_ref(root_objectid: u64, owner: u64, offset: u64) -> u64 {
-+    let high_crc = crc32c::crc32c(&root_objectid.to_le_bytes());
-+    let low_crc = crc32c::crc32c(&owner.to_le_bytes());
-+    let low_crc = crc32c::crc32c_append(low_crc, &offset.to_le_bytes());
-+    ((high_crc as u64) << 31) ^ (low_crc as u64)
-+}
-+
-+fn extent_flags_to_str(flags: u64) -> String {
-+    let mut parts = Vec::new();
-+    if flags & extent_flag::DATA != 0 {
-+        parts.push("DATA");
-+    }
-+    if flags & extent_flag::TREE_BLOCK != 0 {
-+        parts.push("TREE_BLOCK");
-+    }
-+    if flags & extent_flag::FULL_BACKREF != 0 {
-+        parts.push("FULL_BACKREF");
-+    }
-+    parts.join("|")
-+}
-+
-+/// `print_extent_item()` for `EXTENT_ITEM` and `METADATA_ITEM`.
-+pub fn print_extent_item(out: &mut impl Write, key: &DiskKey, data: &[u8]) -> io::Result<()> {
-+    let Ok((ei, rest)) = ExtentItem::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\textent item invalid");
++/// `print_free_space_header()`
++pub fn print_free_space_header(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((fsh, _)) = FreeSpaceHeader::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tfree space header invalid");
 +    };
-+    let flags = ei.flags.get();
-+    let flags_str = extent_flags_to_str(flags);
++    write!(out, "\t\tlocation ")?;
++    print_key(out, &fsh.location)?;
++    writeln!(out)?;
 +    writeln!(
 +        out,
-+        "\t\trefs {} gen {} flags {flags_str}",
-+        ei.refs.get(),
-+        ei.generation.get()
-+    )?;
++        "\t\tcache generation {} entries {} bitmaps {}",
++        fsh.generation.get(),
++        fsh.num_entries.get(),
++        fsh.num_bitmaps.get()
++    )
++}
 +
-+    let is_metadata = KeyType(key.r#type) == KeyType::METADATA_ITEM;
-+    let mut offset = 0;
-+    if flags & extent_flag::TREE_BLOCK != 0 && !is_metadata {
-+        if let Ok((info, _)) = TreeBlockInfo::ref_from_prefix(rest) {
-+            write!(out, "\t\ttree block ")?;
-+            print_key(out, &info.key)?;
-+            writeln!(out, " level {}", info.level)?;
-+            offset += size_of::<TreeBlockInfo>();
-+        }
-+    } else if is_metadata {
-+        writeln!(out, "\t\ttree block skinny level {}", key.offset.get())?;
-+    }
++/// `print_dev_extent()`
++pub fn print_dev_extent(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((de, _)) = DevExtent::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tdev extent invalid");
++    };
++    writeln!(out, "\t\tdev extent chunk_tree {}", de.chunk_tree.get())?;
++    writeln!(
++        out,
++        "\t\tchunk_objectid {} chunk_offset {} length {}",
++        de.chunk_objectid.get(),
++        de.chunk_offset.get(),
++        de.length.get()
++    )
++}
 +
-+    let inline_data = &rest[offset..];
-+    let mut cur = 0;
-+    while cur < inline_data.len() {
-+        let Ok((iref, inline_rest)) = ExtentInlineRef::ref_from_prefix(&inline_data[cur..]) else {
-+            break;
-+        };
-+        let iref_type = iref.r#type;
-+        let iref_offset = iref.offset.get();
-+        match KeyType(iref_type) {
-+            KeyType::TREE_BLOCK_REF => {
-+                let owner = objectid_string(iref_offset, KeyType(0));
-+                writeln!(
-+                    out,
-+                    "\t\t({iref_type} 0x{iref_offset:x}) tree block backref root {owner}"
-+                )?;
-+                cur += size_of::<ExtentInlineRef>();
-+            }
-+            KeyType::SHARED_BLOCK_REF => {
-+                writeln!(
-+                    out,
-+                    "\t\t({iref_type} 0x{iref_offset:x}) shared block backref parent {iref_offset}"
-+                )?;
-+                cur += size_of::<ExtentInlineRef>();
-+            }
-+            KeyType::EXTENT_DATA_REF => {
-+                let Ok((dref, _)) = ExtentDataRef::ref_from_prefix(&inline_data[cur + 1..]) else {
-+                    break;
-+                };
-+                let root = dref.root.get();
-+                let objid = dref.objectid.get();
-+                let off = dref.offset.get();
-+                let seq = hash_extent_data_ref(root, objid, off);
-+                let root_str = objectid_string(root, KeyType(0));
-+                writeln!(
-+                    out,
-+                    "\t\t({iref_type} 0x{seq:x}) extent data backref root {root_str} objectid {objid} offset {off} count {}",
-+                    dref.count.get()
-+                )?;
-+                cur += 1 + size_of::<ExtentDataRef>();
-+            }
-+            KeyType::SHARED_DATA_REF => {
-+                let Ok((sref, _)) = SharedDataRef::ref_from_prefix(inline_rest) else {
-+                    break;
-+                };
-+                writeln!(
-+                    out,
-+                    "\t\t({iref_type} 0x{iref_offset:x}) shared data backref parent {iref_offset} count {}",
-+                    sref.count.get()
-+                )?;
-+                cur += size_of::<ExtentInlineRef>() + size_of::<SharedDataRef>();
-+            }
-+            KeyType::EXTENT_OWNER_REF => {
-+                writeln!(
-+                    out,
-+                    "\t\t({iref_type} 0x{iref_offset:x}) extent owner root {iref_offset}"
-+                )?;
-+                cur += size_of::<ExtentInlineRef>();
-+            }
-+            _ => break,
++/// `print_uuid_item()`
++pub fn print_uuid_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    for chunk in data.as_chunks::<{ size_of::<Le64>() }>().0 {
++        if let Ok((subvol_id, _)) = Le64::ref_from_prefix(chunk) {
++            writeln!(out, "\t\tsubvol_id {}", subvol_id.get())?;
 +        }
 +    }
 +    Ok(())
 +}
 +
-+/// `print_extent_data_ref()`
-+pub fn print_extent_data_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((dref, _)) = ExtentDataRef::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\textent data ref invalid");
++/// `print_qgroup_status()`
++pub fn print_qgroup_status(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((status, _)) = QgroupStatusItem::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tqgroup status invalid");
 +    };
-+    let root_str = objectid_string(dref.root.get(), KeyType(0));
 +    writeln!(
 +        out,
-+        "\t\textent data backref root {root_str} objectid {} offset {} count {}",
-+        dref.objectid.get(),
-+        dref.offset.get(),
-+        dref.count.get()
++        "\t\tversion {} generation {} flags 0x{:x} rescan {}",
++        status.version.get(),
++        status.generation.get(),
++        status.flags.get(),
++        status.rescan.get()
 +    )
 +}
 +
-+/// `print_shared_data_ref()`
-+pub fn print_shared_data_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((sref, _)) = SharedDataRef::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\tshared data ref invalid");
++/// `print_qgroup_info()`
++pub fn print_qgroup_info(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((info, _)) = QgroupInfoItem::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tqgroup info invalid");
 +    };
-+    writeln!(out, "\t\tshared data backref count {}", sref.count.get())
++    writeln!(out, "\t\tgeneration {}", info.generation.get())?;
++    writeln!(
++        out,
++        "\t\treferenced {} referenced compressed {}",
++        info.rfer.get(),
++        info.rfer_cmpr.get()
++    )?;
++    writeln!(
++        out,
++        "\t\texclusive {} exclusive compressed {}",
++        info.excl.get(),
++        info.excl_cmpr.get()
++    )
 +}
 +
-+/// `print_extent_owner_ref()`
-+pub fn print_extent_owner_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((oref, _)) = ExtentOwnerRef::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\textent owner ref invalid");
++/// `print_qgroup_limit()`
++pub fn print_qgroup_limit(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((lim, _)) = QgroupLimitItem::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tqgroup limit invalid");
 +    };
-+    writeln!(out, "\t\textent owner root {}", oref.root_id.get())
++    writeln!(out, "\t\tflags 0x{:x}", lim.flags.get())?;
++    writeln!(
++        out,
++        "\t\tmax referenced {} max exclusive {}",
++        lim.max_rfer.get(),
++        lim.max_excl.get()
++    )?;
++    writeln!(
++        out,
++        "\t\trsv referenced {} rsv exclusive {}",
++        lim.rsv_rfer.get(),
++        lim.rsv_excl.get()
++    )
++}
++
++/// `print_raid_stride()`
++pub fn print_raid_stride(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    for chunk in data.as_chunks::<{ size_of::<RaidStride>() }>().0 {
++        if let Ok((stride, _)) = RaidStride::ref_from_prefix(chunk) {
++            writeln!(
++                out,
++                "\t\tstride devid {} physical {}",
++                stride.devid.get(),
++                stride.physical.get()
++            )?;
++        }
++    }
++    Ok(())
 +}
 +
  /// `btrfs_print_tree()` / `__btrfs_print_leaf()` for a leaf.
  pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<()> {
      let View::Leaf {
-@@ -705,6 +863,16 @@ pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
-             KeyType::ROOT_REF => print_root_ref(out, item_payload, "ref")?,
-             KeyType::ROOT_BACKREF => print_root_ref(out, item_payload, "backref")?,
-             KeyType::ORPHAN_ITEM => writeln!(out, "\t\torphan item")?,
-+            KeyType::BLOCK_GROUP_ITEM => print_block_group_item(out, item_payload)?,
-+            KeyType::EXTENT_ITEM | KeyType::METADATA_ITEM => {
-+                print_extent_item(out, &item.key, item_payload)?;
+@@ -846,6 +979,10 @@ pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
+             continue;
+         };
+ 
++        if item.key.r#type == 0 && item.key.objectid.get() == objectid::FREE_SPACE {
++            print_free_space_header(out, item_payload)?;
++        }
++
+         match KeyType(item.key.r#type) {
+             KeyType::CHUNK_ITEM => print_chunk_item(out, item_payload)?,
+             KeyType::DEV_ITEM => print_dev_item(out, item_payload)?,
+@@ -873,6 +1010,18 @@ pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
+             KeyType::SHARED_DATA_REF => print_shared_data_ref(out, item_payload)?,
+             KeyType::EXTENT_OWNER_REF => print_extent_owner_ref(out, item_payload)?,
+             KeyType::EXTENT_REF_V0 => writeln!(out, "\t\textent ref v0 (deprecated)")?,
++            KeyType::CSUM_ITEM => print_csum_item(out, fs, item.key.offset.get(), item_payload)?,
++            KeyType::FREE_SPACE_INFO => print_free_space_info(out, item_payload)?,
++            KeyType::FREE_SPACE_EXTENT => writeln!(out, "\t\tfree space extent")?,
++            KeyType::FREE_SPACE_BITMAP => writeln!(out, "\t\tfree space bitmap")?,
++            KeyType::DEV_EXTENT => print_dev_extent(out, item_payload)?,
++            KeyType::UUID_KEY_SUBVOL | KeyType::UUID_KEY_RECEIVED_SUBVOL => {
++                print_uuid_item(out, item_payload)?;
 +            }
-+            KeyType::TREE_BLOCK_REF => writeln!(out, "\t\ttree block backref")?,
-+            KeyType::SHARED_BLOCK_REF => writeln!(out, "\t\tshared block backref")?,
-+            KeyType::EXTENT_DATA_REF => print_extent_data_ref(out, item_payload)?,
-+            KeyType::SHARED_DATA_REF => print_shared_data_ref(out, item_payload)?,
-+            KeyType::EXTENT_OWNER_REF => print_extent_owner_ref(out, item_payload)?,
-+            KeyType::EXTENT_REF_V0 => writeln!(out, "\t\textent ref v0 (deprecated)")?,
++            KeyType::QGROUP_STATUS => print_qgroup_status(out, item_payload)?,
++            KeyType::QGROUP_INFO => print_qgroup_info(out, item_payload)?,
++            KeyType::QGROUP_LIMIT => print_qgroup_limit(out, item_payload)?,
++            KeyType::RAID_STRIPE => print_raid_stride(out, item_payload)?,
              _ => {}
          }
      }
-@@ -1425,4 +1593,38 @@ mod tests {
-         let s = String::from_utf8(out).unwrap();
-         assert!(s.contains("root ref key dirid 256 sequence 1 name subvol_1"));
+@@ -1627,4 +1776,51 @@ mod tests {
+         assert!(s.contains("tree block skinny level 0"));
+         assert!(s.contains("tree block backref root FS_TREE"));
      }
 +
 +    #[test]
-+    fn print_extent_tree_items() {
-+        let mut out = Vec::new();
-+        let mut bgi = BlockGroupItem::new_zeroed();
-+        bgi.used = (SZ_1M as u64).into();
-+        bgi.chunk_objectid = 256.into();
-+        bgi.flags = block_group::METADATA.into();
-+        print_block_group_item(&mut out, bgi.as_bytes()).unwrap();
-+        let s = String::from_utf8(out).unwrap();
-+        assert!(s.contains("block group used 1048576 chunk_objectid 256 flags METADATA"));
++    fn print_remaining_tree_items() {
++        let mut sb = SuperBlock::new_zeroed();
++        sb.nodesize = (SZ_16K as u32).into();
++        sb.sectorsize = (SZ_4K as u32).into();
++        sb.magic = magic::BTRFS.into();
 +
-+        let mut out = Vec::new();
-+        let key = DiskKey {
-+            objectid: (SZ_1M as u64).into(),
-+            r#type: KeyType::METADATA_ITEM.0,
-+            offset: 0.into(),
++        let fs = Fs {
++            superblock: Box::new(sb),
++            devices: Vec::new(),
++            chunks: Default::default(),
++            sectorsize: SZ_4K as u32,
++            nodesize: SZ_16K as u32,
++            csum_type: 0,
++            csum_size: 4,
++            metadata_fsid: [0x22; 16],
++            tree_root: btrfs_rs::fs::Root::default(),
++            chunk_root: btrfs_rs::fs::Root::default(),
 +        };
-+        let mut ei = ExtentItem::new_zeroed();
-+        ei.refs = 1.into();
-+        ei.generation = 5.into();
-+        ei.flags = (extent_flag::TREE_BLOCK | extent_flag::FULL_BACKREF).into();
-+        let mut ei_bytes = ei.as_bytes().to_vec();
-+        let mut iref = ExtentInlineRef::new_zeroed();
-+        iref.r#type = KeyType::TREE_BLOCK_REF.0;
-+        iref.offset = objectid::FS_TREE.into();
-+        ei_bytes.extend_from_slice(iref.as_bytes());
 +
-+        print_extent_item(&mut out, &key, &ei_bytes).unwrap();
++        let mut out = Vec::new();
++        let csum_data = [0u8; 8];
++        print_csum_item(&mut out, &fs, 1048576, &csum_data).unwrap();
 +        let s = String::from_utf8(out).unwrap();
-+        assert!(s.contains("refs 1 gen 5 flags TREE_BLOCK|FULL_BACKREF"));
-+        assert!(s.contains("tree block skinny level 0"));
-+        assert!(s.contains("tree block backref root FS_TREE"));
++        assert!(s.contains("range start 1048576 length 8192"));
++
++        let mut out = Vec::new();
++        let mut de = DevExtent::new_zeroed();
++        de.chunk_tree = 3.into();
++        de.chunk_objectid = 256.into();
++        de.chunk_offset = 1048576.into();
++        de.length = 2097152.into();
++        print_dev_extent(&mut out, de.as_bytes()).unwrap();
++        let s = String::from_utf8(out).unwrap();
++        assert!(s.contains("dev extent chunk_tree 3"));
++        assert!(s.contains("chunk_objectid 256 chunk_offset 1048576 length 2097152"));
++
++        let mut out = Vec::new();
++        let mut qg = QgroupStatusItem::new_zeroed();
++        qg.version = 1.into();
++        qg.generation = 10.into();
++        qg.flags = 1.into();
++        print_qgroup_status(&mut out, qg.as_bytes()).unwrap();
++        let s = String::from_utf8(out).unwrap();
++        assert!(s.contains("version 1 generation 10 flags 0x1 rescan 0"));
 +    }
  }
 -- 

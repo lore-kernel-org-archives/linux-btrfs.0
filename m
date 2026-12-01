@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111853;
-	b=qEuRSm4G/RUQGMqymhZdLQA7C/qHoPhafE6YkIY3OrPmK8wmQ7j/RK82mqKqNX5sQwza
-	 U0SLlkn3IB1dUxRq8hw9AzMeQ+vHOPcS+4B9i6NDqn/AW5P5T5dYafwGz5HHDx78KPU/6
-	 u2Pbnx2BAF8EWNc5+aZJORPiLHFjkKxtov2lAFk7fL6hkFfRxPTLcV7D+GXYhRHzyamlV
-	 t9ySXmB6cvwFWwZE5lyyEbsbjPGZoYGI5FR0+CwPsyHSdcc7eEZBQ0sXtRcA3xVVOg0+h
-	 Q217M56H6R2bAIyJBJv32a3WKXwdpVMhpOKdO1g2cYkJXZMe16VBcWyAZFlgfUi5P/A==
+	t=1796111856;
+	b=H4k9cWAvVbZ7mFbd6Lb+4zYewITlIeyww66h7P0Sa9ZCHEBygi1+uxTl6osbBNHyjgMH
+	 2YFL/5boeDt43n1xeRyGzTW0uJoRqlj3ZglpnTWN1Qr5cpnRMKHPFq6fxxBMaWoapD2HZ
+	 igAo01jHsuMBMP1GkWIt37WMtRozdzvlUVKW7DelZLBCMTo7V3gRP1KTDglLqzXfRNhWr
+	 KviLZf92E/Eb/O44Fe6/R1STUAizRgyfxhUnNHLogqHm6QkIcfoQDe3G3F8+oPnRk59je
+	 wI4QrBqB/jnVrZTTHybVTOP6e4OD08ZKorhmSQuDMSwL2C7LnrsgzLKMqZZ9Odsp46A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111856;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
 	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=9Dt/3qpHW7xi4D8O3KdgOVnxGrzRdfs1gfYTmVWuvaQ=;
-	b=VP8YI5CAvGlNKEVqmlTmMrTFh2JcPsZ9qXQSelTxTt6l16593PSPoRiHnqM/D2dGARZ0
-	 7PgxnNE2x97o+oB51sNqvLSA7ssYKfnYJdxSsY2Fe+E4K5T2YZGMQofP3k7i6ctt6D1lj
-	 f51LLV0KZFJTIH0L/NtDzi9jmCNdVqGgBOUSSAUG6KWd9m4WD8ud0t86XiIAFMS9dVwcI
-	 C9T2ZbVGEAxlxnxzaDenkgcbv3jqMR6l3bso4lBF+PwVOnYEcJcuSlWxH+Z/l71p2gIxB
-	 m2D+ifjJboEDFcu9tM7frPGkkA4y6po5QyX6EXtez9Quexl+/QxdTdM0oF63EuaoNtg==
+	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
+	b=CSe+aVkKhn8Hcf1doeML5YsCLvKtcf+YodPH77tSziahonqnoyPFq7YSTfxEYaW1M74K
+	 YK2e0FsHMQiVDgB/TRUzTWrtedcFhnL+N6O1qck08P1wTNb2i/bPdK0YmXGvtRtKwiCZ9
+	 LZBZKB5ROuLdtWhA1YkCibw0fAjN19XIcRHKV3om897nopyAYrMG/PgEwStKBBkAXMO43
+	 zj88JtX4Gj7WKfGfNJ+7lnVOIhNFdvjMsnkpLjc+jB+/it2ph4T4I7SQ4sTkD/E1JZJk8
+	 SBl3cxc9qOfvGZWxzx1SA5IrxCkBdNO79oor+peh33XPXZrOiu0Dl/qTHurXtFl0v6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=H5H+bqwc;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UY3E5hT3;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VqpRxfXT;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RiDRVBkQ;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CFF606A32F
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CFF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B3D606A31A
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B3D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=H5H+bqwc;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=UY3E5hT3
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VqpRxfXT;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RiDRVBkQ
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A0CE1223AE
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:29 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id DEB061F7C2
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111851; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111853; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9Dt/3qpHW7xi4D8O3KdgOVnxGrzRdfs1gfYTmVWuvaQ=;
-	b=H5H+bqwcisCgKSFZnwh4PbJTgWK8Ej8ptAQP8OoFkLhZhljoXNuqvbGONj8UXWDz2WQxRk
-	iirjpxilX3MFmgdEpAkQE4588yrYyOz+ruK5+KWZlH4QKco9eHUmoRHbMpUDKcVdKveYKQ
-	FZkbwy4/IXv3N80vnu7xzDjlZsohWVY=
-Authentication-Results: smtp-out1.suse.de;
+	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
+	b=VqpRxfXTCUWyvAafwxvgZc4GXIlVqEZyKKyJzr6GIsA7T3uO2mB3A2NvT5fnDoiwNeO0t0
+	LWl5kjZuh0NbW5W33H2u7tZcZ2YSJ81maD7VHc1b9gatypkmaw8sKZjFaI6iHbd1sEPwyM
+	t07dZYt7MiIkFX3E7aRLCQ14cCFiXl4=
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111849; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111852; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9Dt/3qpHW7xi4D8O3KdgOVnxGrzRdfs1gfYTmVWuvaQ=;
-	b=UY3E5hT3h6h4PYru5CChbf0zkcfLkfcIZf3nuogZKnYe6TYhUY6JPPTiWdCXcf4gv82ERc
-	nQNw6L3o2F2n/2irrFLy5Qhl56Sc6QuKYF20pdeLklmMO1PdHP/2s68WvFDfhtAGF4BTdf
-	dyx9K6bs66wdBgeLkzaWOCEGT+TUOHQ=
+	bh=V4+siMohk1KgypJdKCxAQM5rriYgzJM/RJ3kDBB9Rx8=;
+	b=RiDRVBkQlDOrYCOyneeJQCCVc+7KW8UqMcDBBDxHXWOsBvjPboz0IXTvpv7ZnyozP6GfCb
+	z3X28L74bctUn3wsbGxv6KrRYK77109IsRv2jboHwT7y+itTwx8fi4yfxnDiyegFAXr78J
+	QKyIfqSuakCV1xp7+sQ6r2iA7vV8VUw=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8612B134E9
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:28 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C0E27134E9
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:31 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id WbkGJ9h9DmsnMgAAD6G6ig:T10
+	id WbkGJ9h9DmsnMgAAD6G6ig:T12
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:28 +0000
+	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:31 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 09/15] btrfs-progs: rust: print_tree: add subvolume tree items
-Date: Tue,  1 Dec 2026 18:26:44 +1030
-Message-ID: <d750c1b67e747160e37f83172f0417acad5ca0f6.1796111695.git.wqu@suse.com>
+Subject: [PATCH 11/15] btrfs-progs: rust: print_tree: add extent and block group tree items
+Date: Tue,  1 Dec 2026 18:26:46 +1030
+Message-ID: <d061f177e1f62210617c0b20c7ddd528e49e97e2.1796111695.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796111695.git.wqu@suse.com>
 References: <cover.1796111695.git.wqu@suse.com>
@@ -99,7 +99,7 @@ X-Spamd-Result: default: False [-11.80 / 50.00];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	ARC_NA(0.00)[];
@@ -113,585 +113,266 @@ X-Spamd-Result: default: False [-11.80 / 50.00];
 	FROM_EQ_ENVFROM(0.00)[];
 	TO_DN_NONE(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[print_tree.rs:url,imap1.dmz-prg2.suse.org:helo]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,print_tree.rs:url]
 X-Spam-Score: -11.80
 
 Implement printing functions in print_tree.rs for items that reside
-in subvolume and filesystem trees:
-- INODE_ITEM: print_inode_item()
-- INODE_REF: print_inode_ref_item()
-- INODE_EXTREF: print_inode_extref_item()
-- DIR_ITEM, DIR_INDEX, XATTR_ITEM: print_dir_item()
-- EXTENT_DATA: print_file_extent_item() (inline, regular, prealloc)
-- DIR_LOG_ITEM, DIR_LOG_INDEX: print_dir_log_item()
+in the extent tree and block group tree:
+- BLOCK_GROUP_ITEM: print_block_group_item()
+- EXTENT_ITEM and METADATA_ITEM: print_extent_item() (with tree block
+  info, skinny metadata level, and inline backrefs)
+- Inline & standalone backref items:
+  - TREE_BLOCK_REF
+  - SHARED_BLOCK_REF
+  - EXTENT_DATA_REF: print_extent_data_ref() (with hash_extent_data_ref)
+  - SHARED_DATA_REF: print_shared_data_ref()
+  - EXTENT_OWNER_REF: print_extent_owner_ref()
 ---
- rust/Cargo.lock        | 121 +++++++++++++++
- rust/Cargo.toml        |   1 +
- rust/src/print_tree.rs | 333 ++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 453 insertions(+), 2 deletions(-)
+ rust/src/print_tree.rs | 212 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 207 insertions(+), 5 deletions(-)
 
-diff --git a/rust/Cargo.lock b/rust/Cargo.lock
-index 54b2db544fab..eff88bba3923 100644
---- a/rust/Cargo.lock
-+++ b/rust/Cargo.lock
-@@ -11,6 +11,15 @@ dependencies = [
-  "memchr",
- ]
- 
-+[[package]]
-+name = "android_system_properties"
-+version = "0.1.6"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+dependencies = [
-+ "libc",
-+]
-+
- [[package]]
- name = "anstream"
- version = "1.0.0"
-@@ -61,6 +70,12 @@ dependencies = [
-  "windows-sys",
- ]
- 
-+[[package]]
-+name = "autocfg"
-+version = "1.5.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+
- [[package]]
- name = "bindgen"
- version = "0.72.1"
-@@ -110,6 +125,7 @@ name = "btrfs-rs"
- version = "0.0.0"
- dependencies = [
-  "blake2",
-+ "chrono",
-  "clap",
-  "crc32c",
-  "libblkid-rs",
-@@ -149,6 +165,19 @@ version = "1.0.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
- 
-+[[package]]
-+name = "chrono"
-+version = "0.4.45"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-+dependencies = [
-+ "iana-time-zone",
-+ "js-sys",
-+ "num-traits",
-+ "wasm-bindgen",
-+ "windows-link",
-+]
-+
- [[package]]
- name = "clang-sys"
- version = "1.9.1"
-@@ -206,6 +235,12 @@ version = "1.0.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
- 
-+[[package]]
-+name = "core-foundation-sys"
-+version = "0.8.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
-+
- [[package]]
- name = "cpufeatures"
- version = "0.2.17"
-@@ -303,6 +338,30 @@ version = "0.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
- 
-+[[package]]
-+name = "iana-time-zone"
-+version = "0.1.65"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470"
-+dependencies = [
-+ "android_system_properties",
-+ "core-foundation-sys",
-+ "iana-time-zone-haiku",
-+ "js-sys",
-+ "log",
-+ "wasm-bindgen",
-+ "windows-core",
-+]
-+
-+[[package]]
-+name = "iana-time-zone-haiku"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
-+dependencies = [
-+ "cc",
-+]
-+
- [[package]]
- name = "is_terminal_polyfill"
- version = "1.70.2"
-@@ -396,6 +455,15 @@ dependencies = [
-  "minimal-lexical",
- ]
- 
-+[[package]]
-+name = "num-traits"
-+version = "0.2.19"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
-+dependencies = [
-+ "autocfg",
-+]
-+
- [[package]]
- name = "once_cell_polyfill"
- version = "1.70.2"
-@@ -639,12 +707,65 @@ dependencies = [
-  "unicode-ident",
- ]
- 
-+[[package]]
-+name = "windows-core"
-+version = "0.62.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
-+dependencies = [
-+ "windows-implement",
-+ "windows-interface",
-+ "windows-link",
-+ "windows-result",
-+ "windows-strings",
-+]
-+
-+[[package]]
-+name = "windows-implement"
-+version = "0.60.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.119",
-+]
-+
-+[[package]]
-+name = "windows-interface"
-+version = "0.59.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.119",
-+]
-+
- [[package]]
- name = "windows-link"
- version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
- 
-+[[package]]
-+name = "windows-result"
-+version = "0.4.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
-+dependencies = [
-+ "windows-link",
-+]
-+
-+[[package]]
-+name = "windows-strings"
-+version = "0.5.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
-+dependencies = [
-+ "windows-link",
-+]
-+
- [[package]]
- name = "windows-sys"
- version = "0.61.2"
-diff --git a/rust/Cargo.toml b/rust/Cargo.toml
-index c253623fe1e6..99fe82eed569 100644
---- a/rust/Cargo.toml
-+++ b/rust/Cargo.toml
-@@ -13,4 +13,5 @@ crc32c = "0.6"
- xxhash-rust = { version = "0.8", features = ["xxh64"] }
- sha2 = "0.10"
- blake2 = "0.10"
-+chrono = "0.4"
- libblkid-rs = "0.4.2"
 diff --git a/rust/src/print_tree.rs b/rust/src/print_tree.rs
-index d4d9eb19503b..fc6a6bd8507f 100644
+index 674ce6c23087..91abdcb208e3 100644
 --- a/rust/src/print_tree.rs
 +++ b/rust/src/print_tree.rs
-@@ -3,12 +3,16 @@
+@@ -7,13 +7,14 @@ use chrono::{DateTime, Local};
  
- use std::io::{self, Write};
- 
-+use chrono::{DateTime, Local};
-+
  use btrfs_rs::disk::block::{item_data, View};
  use btrfs_rs::disk::consts::{
--    backref_rev, block_group, compat_ro, header_flag, incompat, limits, magic, objectid, super_flag,
-+    backref_rev, block_group, compat_ro, compress_type, file_extent_type, file_type, header_flag,
-+    incompat, inode_flag, limits, magic, objectid, super_flag,
+-    backref_rev, block_group, compat_ro, compress_type, file_extent_type, file_type, header_flag,
+-    incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
++    backref_rev, block_group, compat_ro, compress_type, extent_flag, file_extent_type, file_type,
++    header_flag, incompat, inode_flag, limits, magic, objectid, root_flag, super_flag,
  };
  use btrfs_rs::disk::{
--    csum, Chunk, DevItem, DiskKey, Header, KeyPtr, KeyType, RootBackup, Stripe, SuperBlock,
-+    csum, Chunk, DevItem, DirItem, DirLogItem, DiskKey, FileExtentItem, Header, InodeExtref,
-+    InodeItem, InodeRef, KeyPtr, KeyType, RootBackup, Stripe, SuperBlock, Timespec,
+-    csum, Chunk, DevItem, DirItem, DirLogItem, DiskKey, FileExtentItem, Header, InodeExtref,
+-    InodeItem, InodeRef, KeyPtr, KeyType, RootBackup, RootItem, RootRef, Stripe, SuperBlock,
+-    Timespec, LEGACY_ROOT_ITEM_SIZE,
++    csum, BlockGroupItem, Chunk, DevItem, DirItem, DirLogItem, DiskKey, ExtentDataRef,
++    ExtentInlineRef, ExtentItem, ExtentOwnerRef, FileExtentItem, Header, InodeExtref, InodeItem,
++    InodeRef, KeyPtr, KeyType, RootBackup, RootItem, RootRef, SharedDataRef, Stripe, SuperBlock,
++    Timespec, TreeBlockInfo, LEGACY_ROOT_ITEM_SIZE,
  };
  use btrfs_rs::fs::Fs;
- use zerocopy::{FromBytes, IntoBytes};
-@@ -287,6 +291,279 @@ pub fn print_dev_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-     writeln!(out, "\t\tfsid {}", uuid_unparse(&dev.fsid))
+ use zerocopy::{FromBytes, FromZeros, IntoBytes};
+@@ -653,6 +654,163 @@ pub fn print_root_ref(out: &mut impl Write, data: &[u8], tag: &str) -> io::Resul
+     writeln!(out)
  }
  
-+fn print_escaped_name(out: &mut impl Write, name: &[u8]) -> io::Result<()> {
-+    for &b in name {
-+        if (0x20..0x7f).contains(&b) && b != b'\\' {
-+            write!(out, "{}", b as char)?;
-+        } else {
-+            write!(out, "\\x{b:02x}")?;
-+        }
-+    }
-+    Ok(())
++/// `print_block_group_item()`
++pub fn print_block_group_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((bgi, _)) = BlockGroupItem::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tblock group item invalid");
++    };
++    let flags_str = bg_flags_to_str(bgi.flags.get());
++    writeln!(
++        out,
++        "\t\tblock group used {} chunk_objectid {} flags {flags_str}",
++        bgi.used.get(),
++        bgi.chunk_objectid.get()
++    )
 +}
 +
-+fn print_timespec(out: &mut impl Write, prefix: &str, timespec: &Timespec) -> io::Result<()> {
-+    let sec = timespec.sec.get() as i64;
-+    let nsec = timespec.nsec.get();
-+    match DateTime::from_timestamp(sec, nsec) {
-+        Some(dt) => {
-+            let local_dt: DateTime<Local> = DateTime::from(dt);
-+            writeln!(
-+                out,
-+                "{prefix}{sec}.{nsec} ({})",
-+                local_dt.format("%Y-%m-%d %H:%M:%S")
-+            )
-+        }
-+        None => writeln!(out, "{prefix}{sec}.{nsec}"),
-+    }
++fn hash_extent_data_ref(root_objectid: u64, owner: u64, offset: u64) -> u64 {
++    let high_crc = crc32c::crc32c(&root_objectid.to_le_bytes());
++    let low_crc = crc32c::crc32c(&owner.to_le_bytes());
++    let low_crc = crc32c::crc32c_append(low_crc, &offset.to_le_bytes());
++    ((high_crc as u64) << 31) ^ (low_crc as u64)
 +}
 +
-+fn inode_flags_to_str(flags: u64) -> String {
-+    if flags == 0 {
-+        return "none".to_string();
-+    }
-+    let names = [
-+        (inode_flag::NODATASUM, "NODATASUM"),
-+        (inode_flag::NODATACOW, "NODATACOW"),
-+        (inode_flag::READONLY, "READONLY"),
-+        (inode_flag::NOCOMPRESS, "NOCOMPRESS"),
-+        (inode_flag::PREALLOC, "PREALLOC"),
-+        (inode_flag::SYNC, "SYNC"),
-+        (inode_flag::IMMUTABLE, "IMMUTABLE"),
-+        (inode_flag::APPEND, "APPEND"),
-+        (inode_flag::NODUMP, "NODUMP"),
-+        (inode_flag::NOATIME, "NOATIME"),
-+        (inode_flag::DIRSYNC, "DIRSYNC"),
-+        (inode_flag::COMPRESS, "COMPRESS"),
-+        (inode_flag::ENCRYPT, "ENCRYPT"),
-+    ];
++fn extent_flags_to_str(flags: u64) -> String {
 +    let mut parts = Vec::new();
-+    for (bit, name) in names {
-+        if flags & bit != 0 {
-+            parts.push(name);
-+        }
++    if flags & extent_flag::DATA != 0 {
++        parts.push("DATA");
 +    }
-+    if parts.is_empty() {
-+        format!("unknown flag: 0x{flags:x}")
-+    } else {
-+        parts.join("|")
++    if flags & extent_flag::TREE_BLOCK != 0 {
++        parts.push("TREE_BLOCK");
 +    }
++    if flags & extent_flag::FULL_BACKREF != 0 {
++        parts.push("FULL_BACKREF");
++    }
++    parts.join("|")
 +}
 +
-+/// `print_inode_item()`
-+pub fn print_inode_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((item, _)) = InodeItem::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\tinode item invalid");
++/// `print_extent_item()` for `EXTENT_ITEM` and `METADATA_ITEM`.
++pub fn print_extent_item(out: &mut impl Write, key: &DiskKey, data: &[u8]) -> io::Result<()> {
++    let Ok((ei, rest)) = ExtentItem::ref_from_prefix(data) else {
++        return writeln!(out, "\t\textent item invalid");
 +    };
-+    let flags = item.flags.get();
-+    let flags_str = inode_flags_to_str(flags);
++    let flags = ei.flags.get();
++    let flags_str = extent_flags_to_str(flags);
 +    writeln!(
 +        out,
-+        "\t\tgeneration {} transid {} size {} nbytes {}",
-+        item.generation.get(),
-+        item.transid.get(),
-+        item.size.get(),
-+        item.nbytes.get()
++        "\t\trefs {} gen {} flags {flags_str}",
++        ei.refs.get(),
++        ei.generation.get()
 +    )?;
-+    writeln!(
-+        out,
-+        "\t\tblock group {} mode {:o} links {} uid {} gid {} rdev {}",
-+        item.block_group.get(),
-+        item.mode.get(),
-+        item.nlink.get(),
-+        item.uid.get(),
-+        item.gid.get(),
-+        item.rdev.get()
-+    )?;
-+    writeln!(
-+        out,
-+        "\t\tsequence {} flags 0x{:x}({flags_str})",
-+        item.sequence.get(),
-+        flags
-+    )?;
-+    print_timespec(out, "\t\tatime ", &item.atime)?;
-+    print_timespec(out, "\t\tctime ", &item.ctime)?;
-+    print_timespec(out, "\t\tmtime ", &item.mtime)?;
-+    print_timespec(out, "\t\totime ", &item.otime)
-+}
 +
-+/// `print_inode_ref_item()`
-+pub fn print_inode_ref_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let is_metadata = KeyType(key.r#type) == KeyType::METADATA_ITEM;
 +    let mut offset = 0;
-+    while offset < data.len() {
-+        let Ok((ref_item, rest)) = InodeRef::ref_from_prefix(&data[offset..]) else {
++    if flags & extent_flag::TREE_BLOCK != 0 && !is_metadata {
++        if let Ok((info, _)) = TreeBlockInfo::ref_from_prefix(rest) {
++            write!(out, "\t\ttree block ")?;
++            print_key(out, &info.key)?;
++            writeln!(out, " level {}", info.level)?;
++            offset += size_of::<TreeBlockInfo>();
++        }
++    } else if is_metadata {
++        writeln!(out, "\t\ttree block skinny level {}", key.offset.get())?;
++    }
++
++    let inline_data = &rest[offset..];
++    let mut cur = 0;
++    while cur < inline_data.len() {
++        let Ok((iref, inline_rest)) = ExtentInlineRef::ref_from_prefix(&inline_data[cur..]) else {
 +            break;
 +        };
-+        let name_len = ref_item.name_len.get() as usize;
-+        let name = rest.get(..name_len).unwrap_or(&[]);
-+        write!(
-+            out,
-+            "\t\tindex {} namelen {name_len} name: ",
-+            ref_item.index.get()
-+        )?;
-+        print_escaped_name(out, name)?;
-+        writeln!(out)?;
-+        offset += size_of::<InodeRef>() + name_len;
++        let iref_type = iref.r#type;
++        let iref_offset = iref.offset.get();
++        match KeyType(iref_type) {
++            KeyType::TREE_BLOCK_REF => {
++                let owner = objectid_string(iref_offset, KeyType(0));
++                writeln!(
++                    out,
++                    "\t\t({iref_type} 0x{iref_offset:x}) tree block backref root {owner}"
++                )?;
++                cur += size_of::<ExtentInlineRef>();
++            }
++            KeyType::SHARED_BLOCK_REF => {
++                writeln!(
++                    out,
++                    "\t\t({iref_type} 0x{iref_offset:x}) shared block backref parent {iref_offset}"
++                )?;
++                cur += size_of::<ExtentInlineRef>();
++            }
++            KeyType::EXTENT_DATA_REF => {
++                let Ok((dref, _)) = ExtentDataRef::ref_from_prefix(&inline_data[cur + 1..]) else {
++                    break;
++                };
++                let root = dref.root.get();
++                let objid = dref.objectid.get();
++                let off = dref.offset.get();
++                let seq = hash_extent_data_ref(root, objid, off);
++                let root_str = objectid_string(root, KeyType(0));
++                writeln!(
++                    out,
++                    "\t\t({iref_type} 0x{seq:x}) extent data backref root {root_str} objectid {objid} offset {off} count {}",
++                    dref.count.get()
++                )?;
++                cur += 1 + size_of::<ExtentDataRef>();
++            }
++            KeyType::SHARED_DATA_REF => {
++                let Ok((sref, _)) = SharedDataRef::ref_from_prefix(inline_rest) else {
++                    break;
++                };
++                writeln!(
++                    out,
++                    "\t\t({iref_type} 0x{iref_offset:x}) shared data backref parent {iref_offset} count {}",
++                    sref.count.get()
++                )?;
++                cur += size_of::<ExtentInlineRef>() + size_of::<SharedDataRef>();
++            }
++            KeyType::EXTENT_OWNER_REF => {
++                writeln!(
++                    out,
++                    "\t\t({iref_type} 0x{iref_offset:x}) extent owner root {iref_offset}"
++                )?;
++                cur += size_of::<ExtentInlineRef>();
++            }
++            _ => break,
++        }
 +    }
 +    Ok(())
 +}
 +
-+/// `print_inode_extref_item()`
-+pub fn print_inode_extref_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let mut offset = 0;
-+    while offset < data.len() {
-+        let Ok((extref, rest)) = InodeExtref::ref_from_prefix(&data[offset..]) else {
-+            break;
-+        };
-+        let name_len = extref.name_len.get() as usize;
-+        let name = rest.get(..name_len).unwrap_or(&[]);
-+        write!(
-+            out,
-+            "\t\tindex {} parent {} namelen {name_len} name: ",
-+            extref.index.get(),
-+            extref.parent_objectid.get()
-+        )?;
-+        print_escaped_name(out, name)?;
-+        writeln!(out)?;
-+        offset += size_of::<InodeExtref>() + name_len;
-+    }
-+    Ok(())
-+}
-+
-+fn dir_item_type_str(ftype: u8) -> &'static str {
-+    match ftype {
-+        file_type::REG_FILE => "FILE",
-+        file_type::DIR => "DIR",
-+        file_type::CHRDEV => "CHRDEV",
-+        file_type::BLKDEV => "BLKDEV",
-+        file_type::FIFO => "FIFO",
-+        file_type::SOCK => "SOCK",
-+        file_type::SYMLINK => "SYMLINK",
-+        file_type::XATTR => "XATTR",
-+        _ => "UNKNOWN",
-+    }
-+}
-+
-+/// `print_dir_item()`
-+pub fn print_dir_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let mut offset = 0;
-+    while offset < data.len() {
-+        let Ok((di, rest)) = DirItem::ref_from_prefix(&data[offset..]) else {
-+            break;
-+        };
-+        let name_len = di.name_len.get() as usize;
-+        let data_len = di.data_len.get() as usize;
-+        let total_item = size_of::<DirItem>() + name_len + data_len;
-+        if offset + total_item > data.len() {
-+            break;
-+        }
-+
-+        write!(out, "\t\tlocation ")?;
-+        print_key(out, &di.location)?;
-+        writeln!(out, " type {}", dir_item_type_str(di.r#type))?;
-+
-+        writeln!(
-+            out,
-+            "\t\ttransid {} data_len {data_len} name_len {name_len}",
-+            di.transid.get()
-+        )?;
-+
-+        let name = rest.get(..name_len).unwrap_or(&[]);
-+        write!(out, "\t\tname: ")?;
-+        print_escaped_name(out, name)?;
-+        writeln!(out)?;
-+
-+        if data_len > 0 {
-+            let item_data_slice = rest.get(name_len..name_len + data_len).unwrap_or(&[]);
-+            write!(out, "\t\tdata ")?;
-+            print_escaped_name(out, item_data_slice)?;
-+            writeln!(out)?;
-+        }
-+
-+        offset += total_item;
-+    }
-+    Ok(())
-+}
-+
-+fn compress_type_str(c: u8) -> &'static str {
-+    match c {
-+        compress_type::NONE => "none",
-+        compress_type::ZLIB => "zlib",
-+        compress_type::LZO => "lzo",
-+        compress_type::ZSTD => "zstd",
-+        _ => "unknown",
-+    }
-+}
-+
-+/// `print_file_extent_item()`
-+pub fn print_file_extent_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((fi, _)) = FileExtentItem::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\tfile extent invalid");
++/// `print_extent_data_ref()`
++pub fn print_extent_data_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((dref, _)) = ExtentDataRef::ref_from_prefix(data) else {
++        return writeln!(out, "\t\textent data ref invalid");
 +    };
-+    let gen = fi.generation.get();
-+    let extent_type = fi.r#type;
-+    let type_str = match extent_type {
-+        file_extent_type::INLINE => "inline",
-+        file_extent_type::REG => "regular",
-+        file_extent_type::PREALLOC => "prealloc",
-+        _ => "unknown",
-+    };
-+    writeln!(out, "\t\tgeneration {gen} type {extent_type} ({type_str})")?;
-+
-+    let compress_str = compress_type_str(fi.compression);
-+    if extent_type == file_extent_type::INLINE {
-+        let inline_len = data.len().saturating_sub(21);
-+        writeln!(
-+            out,
-+            "\t\tinline extent data size {inline_len} ram_bytes {} compression {} ({compress_str}) encryption {}",
-+            fi.ram_bytes.get(),
-+            fi.compression,
-+            fi.encryption
-+        )
-+    } else if extent_type == file_extent_type::PREALLOC {
-+        writeln!(
-+            out,
-+            "\t\tprealloc data disk byte {} nr {}",
-+            fi.disk_bytenr.get(),
-+            fi.disk_num_bytes.get()
-+        )?;
-+        writeln!(
-+            out,
-+            "\t\tprealloc data offset {} nr {}",
-+            fi.offset.get(),
-+            fi.num_bytes.get()
-+        )
-+    } else {
-+        writeln!(
-+            out,
-+            "\t\textent data disk byte {} nr {}",
-+            fi.disk_bytenr.get(),
-+            fi.disk_num_bytes.get()
-+        )?;
-+        writeln!(
-+            out,
-+            "\t\textent data offset {} nr {} ram {}",
-+            fi.offset.get(),
-+            fi.num_bytes.get(),
-+            fi.ram_bytes.get()
-+        )?;
-+        writeln!(
-+            out,
-+            "\t\textent compression {} ({compress_str})",
-+            fi.compression
-+        )?;
-+        writeln!(out, "\t\textent encryption {}", fi.encryption)
-+    }
++    let root_str = objectid_string(dref.root.get(), KeyType(0));
++    writeln!(
++        out,
++        "\t\textent data backref root {root_str} objectid {} offset {} count {}",
++        dref.objectid.get(),
++        dref.offset.get(),
++        dref.count.get()
++    )
 +}
 +
-+/// `print_dir_log_item()`
-+pub fn print_dir_log_item(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
-+    let Ok((dlog, _)) = DirLogItem::ref_from_prefix(data) else {
-+        return writeln!(out, "\t\tdir log item invalid");
++/// `print_shared_data_ref()`
++pub fn print_shared_data_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((sref, _)) = SharedDataRef::ref_from_prefix(data) else {
++        return writeln!(out, "\t\tshared data ref invalid");
 +    };
-+    writeln!(out, "\t\tdir log end {}", dlog.end.get())
++    writeln!(out, "\t\tshared data backref count {}", sref.count.get())
++}
++
++/// `print_extent_owner_ref()`
++pub fn print_extent_owner_ref(out: &mut impl Write, data: &[u8]) -> io::Result<()> {
++    let Ok((oref, _)) = ExtentOwnerRef::ref_from_prefix(data) else {
++        return writeln!(out, "\t\textent owner ref invalid");
++    };
++    writeln!(out, "\t\textent owner root {}", oref.root_id.get())
 +}
 +
  /// `btrfs_print_tree()` / `__btrfs_print_leaf()` for a leaf.
  pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<()> {
      let View::Leaf {
-@@ -325,6 +602,16 @@ pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
-         match KeyType(item.key.r#type) {
-             KeyType::CHUNK_ITEM => print_chunk_item(out, item_payload)?,
-             KeyType::DEV_ITEM => print_dev_item(out, item_payload)?,
-+            KeyType::INODE_ITEM => print_inode_item(out, item_payload)?,
-+            KeyType::INODE_REF => print_inode_ref_item(out, item_payload)?,
-+            KeyType::INODE_EXTREF => print_inode_extref_item(out, item_payload)?,
-+            KeyType::DIR_ITEM | KeyType::DIR_INDEX | KeyType::XATTR_ITEM => {
-+                print_dir_item(out, item_payload)?;
+@@ -705,6 +863,16 @@ pub fn print_leaf(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<
+             KeyType::ROOT_REF => print_root_ref(out, item_payload, "ref")?,
+             KeyType::ROOT_BACKREF => print_root_ref(out, item_payload, "backref")?,
+             KeyType::ORPHAN_ITEM => writeln!(out, "\t\torphan item")?,
++            KeyType::BLOCK_GROUP_ITEM => print_block_group_item(out, item_payload)?,
++            KeyType::EXTENT_ITEM | KeyType::METADATA_ITEM => {
++                print_extent_item(out, &item.key, item_payload)?;
 +            }
-+            KeyType::EXTENT_DATA => print_file_extent_item(out, item_payload)?,
-+            KeyType::DIR_LOG_ITEM | KeyType::DIR_LOG_INDEX => {
-+                print_dir_log_item(out, item_payload)?;
-+            }
++            KeyType::TREE_BLOCK_REF => writeln!(out, "\t\ttree block backref")?,
++            KeyType::SHARED_BLOCK_REF => writeln!(out, "\t\tshared block backref")?,
++            KeyType::EXTENT_DATA_REF => print_extent_data_ref(out, item_payload)?,
++            KeyType::SHARED_DATA_REF => print_shared_data_ref(out, item_payload)?,
++            KeyType::EXTENT_OWNER_REF => print_extent_owner_ref(out, item_payload)?,
++            KeyType::EXTENT_REF_V0 => writeln!(out, "\t\textent ref v0 (deprecated)")?,
              _ => {}
          }
      }
-@@ -974,4 +1261,46 @@ mod tests {
-         assert!(output.contains("\titem 1 key (FIRST_CHUNK_TREE CHUNK_ITEM 1048576)"));
-         assert!(output.contains("length 1048576 owner 2 stripe_len 65536 type SYSTEM"));
+@@ -1425,4 +1593,38 @@ mod tests {
+         let s = String::from_utf8(out).unwrap();
+         assert!(s.contains("root ref key dirid 256 sequence 1 name subvol_1"));
      }
 +
 +    #[test]
-+    fn print_subvolume_tree_items() {
++    fn print_extent_tree_items() {
 +        let mut out = Vec::new();
-+
-+        let mut inode = InodeItem::new_zeroed();
-+        inode.generation = 1.into();
-+        inode.size = 100.into();
-+        inode.nbytes = 4096.into();
-+        inode.nlink = 1.into();
-+        inode.mode = 0o100644.into();
-+        print_inode_item(&mut out, inode.as_bytes()).unwrap();
++        let mut bgi = BlockGroupItem::new_zeroed();
++        bgi.used = (SZ_1M as u64).into();
++        bgi.chunk_objectid = 256.into();
++        bgi.flags = block_group::METADATA.into();
++        print_block_group_item(&mut out, bgi.as_bytes()).unwrap();
 +        let s = String::from_utf8(out).unwrap();
-+        assert!(s.contains("generation 1 transid 0 size 100 nbytes 4096"));
-+        assert!(s.contains("mode 100644 links 1"));
++        assert!(s.contains("block group used 1048576 chunk_objectid 256 flags METADATA"));
 +
 +        let mut out = Vec::new();
-+        let mut di = DirItem::new_zeroed();
-+        di.location.objectid = 257.into();
-+        di.location.r#type = KeyType::INODE_ITEM.0;
-+        di.name_len = 4.into();
-+        di.r#type = file_type::REG_FILE;
-+        let mut di_bytes = di.as_bytes().to_vec();
-+        di_bytes.extend_from_slice(b"test");
-+        print_dir_item(&mut out, &di_bytes).unwrap();
-+        let s = String::from_utf8(out).unwrap();
-+        assert!(s.contains("location key (257 INODE_ITEM 0) type FILE"));
-+        assert!(s.contains("name: test"));
++        let key = DiskKey {
++            objectid: (SZ_1M as u64).into(),
++            r#type: KeyType::METADATA_ITEM.0,
++            offset: 0.into(),
++        };
++        let mut ei = ExtentItem::new_zeroed();
++        ei.refs = 1.into();
++        ei.generation = 5.into();
++        ei.flags = (extent_flag::TREE_BLOCK | extent_flag::FULL_BACKREF).into();
++        let mut ei_bytes = ei.as_bytes().to_vec();
++        let mut iref = ExtentInlineRef::new_zeroed();
++        iref.r#type = KeyType::TREE_BLOCK_REF.0;
++        iref.offset = objectid::FS_TREE.into();
++        ei_bytes.extend_from_slice(iref.as_bytes());
 +
-+        let mut out = Vec::new();
-+        let mut fe = FileExtentItem::new_zeroed();
-+        fe.generation = 5.into();
-+        fe.ram_bytes = 4096.into();
-+        fe.r#type = file_extent_type::REG;
-+        fe.disk_bytenr = (SZ_1M as u64).into();
-+        fe.disk_num_bytes = 4096.into();
-+        fe.num_bytes = 4096.into();
-+        print_file_extent_item(&mut out, fe.as_bytes()).unwrap();
++        print_extent_item(&mut out, &key, &ei_bytes).unwrap();
 +        let s = String::from_utf8(out).unwrap();
-+        assert!(s.contains("generation 5 type 1 (regular)"));
-+        assert!(s.contains("extent data disk byte 1048576 nr 4096"));
++        assert!(s.contains("refs 1 gen 5 flags TREE_BLOCK|FULL_BACKREF"));
++        assert!(s.contains("tree block skinny level 0"));
++        assert!(s.contains("tree block backref root FS_TREE"));
 +    }
  }
 -- 

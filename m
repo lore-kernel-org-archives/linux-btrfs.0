@@ -1,116 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087711;
-	b=xALAgbqFSLMh0i45zu7d1axeLn90B1/n1sgTJz6E7VoQMiL02ravrj0gapewUBbDnaxY
-	 zgP+1M3zW3rSBV86w0bVcJU2J3QF+LaAw9WZzTjnGS9R+hcZwdkvBzTzeIfLSja1VTJ8n
-	 5VzACbwtxYcRhiPQ2VhONVDjQC4cKaW1yrLXbziZScvmz/VUvyyIN8nrLBP9pacqGtf4H
-	 FxEkx+4usgda+nOuX/rix8u5BAZQm9AJfQxHDTJjEak61eL4pKLGCfbyYF5cSJ1FP8nvj
-	 z/ebyRlI7f3A22LCSEwQ504tElBDJXNeQ75CPAV0RypGitbfxBTRt0K+5M7EajUsceg==
+	t=1796087713;
+	b=1J3/kfKKGPay4K6GlPYZ8IioQz6/faoBIMtRcjM++MYkuhAEzOUD9+CQjNcwBiuZXDCn
+	 WFLEzt5glG43WEWcGy6+fbwkkMiy8sGs06asVHbs5UUOv26Qug5QWMnRsX70w1ieXU6uh
+	 L+4l9SyNwQwy4ooiFXiQgrbIsk2x93fStiPIvp0m7BIYh0I/BZ2cJJw76g9SEX/BBkVZD
+	 o2yWCbqMj7C7aGLcrvGL/JALOqqS9p7hNuQLU6hHY6hp6fwDaCR8JG/20ke9YacOjwTGG
+	 9F1wgBRvMCeWxHhjeA8d3ntSHmvyYTSdcE3wEqA6uCntFt4LiWW3ZG5ZVaM3Wz+vRNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087713;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=QIUXSs8Q5/eHLKjB2S5spm864seF18VuxzQWdNlBxlw=;
-	b=2xDq1S5XN76yUr6TSRlMlv+kW/i2aQmx1ALFcQan/6AvuzmLoDL0zHqtX3z8YgZqSz7T
-	 d8v65DNs3QpLNxllUJvfk3IJ4bRV0LiH8WsumQE0ROMJlidr6FsxAfSIX0EcmdeIG7tYY
-	 em8TVcgzLogZC4WKe2QDfsfKkPI30YIKhDZ2W1g4apaqggl92mTkCngYpNASQaOGhUU16
-	 GKX+w4X+mUV5E6rfUFQMh8jjbHeop1fSTRyLkTv1M17dPYUR9zF7CPDjSY4cglHQPM5FD
-	 Ge220oDJgetwAH8ExRDzkPrukja0ZZ87eaONqqk+p0G6fp6nHL7c7He9lurXDBby4Mg==
+	bh=8pQbCNZvXe+vOE+7+fU/npWIn0FIG8elw0qMAHMIigs=;
+	b=fFJdz9leJhnx1DrwLC0Dz4g/z1jHjKIFQWLHgPu+BSLqhUZd5TQJ+eTBGxLDI6iI6WEf
+	 cwN+++YqkVwkSb3u9z/H18WUJ+05Y/CwIZN5sMTG43HHD6qr6Yk/HP2rKiBOYyWQo0RXx
+	 GYgaLqhX3QIe20h+piYJC0CQx/xIzGVSfaQILrz//wh8rpYue/IwL83hq2s+6UtRToA8h
+	 Y0bmlmakun2YxNQUrcdCX/SH1q29naGMleoRa4PAI8X7yvK10FSqdfYC4vQNFxBEZb3bj
+	 kEz8JXjyzWcJ6mpoNAwbPMVkL7KHERMF+z2Zab/eFylmengitQC5P3Ayh4Xiys66RiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=bur.io;
 	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=Z7ImaG3D;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HZEpatkF;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=HiPDZm4H;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="euwbTOJ/";
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45D7606A320
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 01:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45D7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A936606A330
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 01:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A936606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=Z7ImaG3D;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HZEpatkF
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.stl.internal (Postfix) with ESMTP id 58C611D0026F
-	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 20:15:10 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=HiPDZm4H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=euwbTOJ/
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 980BD7A0500
+	for <linux-btrfs@vger.kernel.org>; Mon, 30 Nov 2026 20:15:12 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Mon, 30 Nov 2026 20:15:10 -0500
+  by phl-compute-09.internal (MEProxy); Mon, 30 Nov 2026 20:15:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
 	:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796087710; x=
-	1796174110; bh=QIUXSs8Q5/eHLKjB2S5spm864seF18VuxzQWdNlBxlw=; b=Z
-	7ImaG3DUq+jkBMCfgHxqiQ3yM5FYMgl9DblEr9c5UpIiSDRd0NEbtyBMOT12lGuZ
-	fPOlxGVon31J+vwCCuUes9Vw6+5WOJrM02vD8B1n/4Mb/CQw++udCzT9HKqLm4va
-	Fjltnd2zOx5iZSI8FFEGxROhl/J3gewO3Zd+Kf1+wLwi1F/+fNlTeCaclMVTONbo
-	fa3FDdOGXL+aHyp8syYfiB2bxkogGKAaRSl5WCvhQWNb7Auc+6ODeItUs7mmmSgu
-	QgKdJXB+KwKxQBfjSyxfjbauES9b+mYdxx14uAQUUDbK3dxdf84ekWsuDlrQ0Ai6
-	F/JoCdiW/tv18NwD0UzWA==
+	:reply-to:subject:subject:to:to; s=fm1; t=1796087712; x=
+	1796174112; bh=8pQbCNZvXe+vOE+7+fU/npWIn0FIG8elw0qMAHMIigs=; b=H
+	iPDZm4Hl8RDPEByKNuo//gj7i65AwbucOt08zkD/YBPtuYaQkDaH0zBtPHoqfq2l
+	UKRQK75gEygKDku0uZVfznVyNrgFsoQOiaYKj7cN0ZHt9TB89HRF8viC98NPVVJD
+	3Hlf2Daf3G/9F2Y7zNSLs00AxQOlBFCJ8/2EkD0D5bnYtn6j//G5zLI3MpPuWzNk
+	jdAhhoc7SNre0reuWPBlSVXkBn+kCr0g767FehDGDpgBf+VZEs7whABaXotN9VwH
+	dfZ0Lu7WkrJmDJgkj26+a8X78pYkS/ldJEF5ebsTjN2RdROtuWcfmSIXsLLye9Ri
+	rMIDUAQEm0J57zXHtR1Ng==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:date:date:feedback-id:feedback-id:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to:subject
 	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796087710; x=1796174110; bh=QIUXSs8Q5/eHLKjB2S5spm864seF
-	18VuxzQWdNlBxlw=; b=HZEpatkFGSB/reGzWIb7p1UpE1ePlJ/EtMhAFoYGUumf
-	CYxXqn88EK/mZ8Pd13YXUV3iHVQ07MYMhmHGzNQft5o3mIcDBBE2ewD4PAswR1CE
-	V5KdTeP80LMgawJk4aGm07VCYgOihjohcD5cbNCCh7932YJVyoXVAMBbE69Xe3Jt
-	OrePd3WK3Z8ENdliFzJyfF0j6jxeLGkWFX1TjzaOa7567syCYSMW9RSuRu2K06Q5
-	WvPfkBIaCJfDySu4c2IQMbMXAEmtZXh0GJhQ+yw8/Mbq2MmJNhXF0EqMbjl/EtOm
-	ZMcbmw+dSuBTJ7Hd76A41PDRsXxC6yC4LIArjxe2fA==
+	fm3; t=1796087712; x=1796174112; bh=8pQbCNZvXe+vOE+7+fU/npWIn0FI
+	G8elw0qMAHMIigs=; b=euwbTOJ/9tLeGiFVfzhNB1wTpYdDtmqOb4Ml5Xc2XtsS
+	gXuTwGH8nElDewcO28KfSYSFAyfMpM2gcdgJ4M0p2i6jHczKsYPY1CPKDdfuIMiv
+	7Z07KJuW5SgT+zUWDrpmGYOvpaqWXkb+Xj7TQ/+wTjNsGXPk5PPEJQWvU5mOYCQS
+	OpLwqkicsI9zWYHnkz3GNBgSLjLQgyrIMl3POP89n+F4rSk2iXz+GRhM/ECpzs4H
+	2Q6cz+/sAlfAB3F9Rjj84PRfXEEaAg3NVdi0RSKCCmzAq/8c3iT7+9FW0VG6lG0v
+	Wsa9zTStjlCpjtxUorjlcVorhN3nbnaBXv1wneOytA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796087710; d=bur.io;
+DKIM2-Signature: i=1; m=1; t=1796087712; d=bur.io;
 	mf=PGJvcmlzQGJ1ci5pbz4=;
 	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:T8u66kldiy6YXob0YP05HeDxfjx3+bCJ2/uDLMkY0ATDWm2
-	8fwECPJR3mR66z5SV30kUXAqGhx94P2mWb0GwydXHv5WEnAsogEJynYW44MDFZOo
-	ccjL5Uz7wRhI4oqsuHiIgm2Navl4b68UJQu4fj9WQl5u4ZfFJ1+i5YnYE0ErDR18
-	e6dssu/Ehi+7+1agPWYfXsqHY/LeYg24AL80KnyOrRbHYNwWb9/i1Y1XtD7BwS/5
-	MF+r17PA+GlqDwRXl7Cq/nSb+n3ldd/k8fP+ZXOXeCRfclu6xoC8+Lb4oVrtVXFp
-	x320nkq7CRodeajoDVBTOryTSyXzY5TpanCILDw==;
+	s=fm1:rsa-sha256:JwlbXsURXF03n5PvLjZijbds97JWMH1JgGyvpL75Y/ADUjO
+	Gh4mFm8obLS2yv1oRXHoNf0it60ZflZRJL/Qo+uxSJCgLjeEB07KV1m54vph1u/f
+	IPdPkAt9N3/GZ433OzWhRuxFpkXArfoJxBE40r3G74gMWhE/szkFWgymIG9KY4Vv
+	ETELwuCrFBxYpOi67N+ksWY9ORBh3iAbAw+D+gcrEENZz5L80oYsh1LQNfBCrMBO
+	0NFm+7YzgYC9xq6P/AgTTZM5op39Pw1OigHf4ECExaLeR0thUgmNnJ5Fr+cXyG3b
+	n/wi4rWR3RqAVSZnaK05900iK34xt0RQwT1VJ3g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=10;
 	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
 	message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Q4gnAP2KxVsliPOyqYOjnQYAfUow8+v/byAfO3Smdjs=:VFWFGj/ZswJBMcFtk49u0BE6QHDk8nrcTAL133A0dlw=;
-X-ME-Sender: <xms:nR8Oa6QYYOxQSHHBuuUwp22Un-HneTeIbzMrlkbRmbDz6wTRB4RXRg>
-    <xme:nR8Oa1x10cLc_rrMOz0vHfU73YtP-zfIVMKexa_bCeT0uTvJMNEXDz_QMRGIrydmM
-    2tT8DwkF1bisIzANHQW4gubfvMh_0KJg66Rgo_6NoZxl3Qp_ihOeubP>
-X-ME-Received: <xmr:nR8Oa1eWuE_d9S6Dw4Rd1OQP9b2_r6nRyaXdQW4WMPCn3plYFAbn65yE>
-X-ME-Proxy-Cause: dmFkZTEgaewYkn6i6Y6Hm6OVcdTwUW711ebeX22eMe5YBruI90xi6hLnXqV4Y+23jTpQee
-    jFbz7+ggChsMTxkZsT4e0R+qXPKD2ZZvKO39JWr4/Lsrv2Spbty6Hi4yhojPA4uTdGw9gc
-    SZL8DI+vje4u6e31lf/cKLc2hN11GD9LjlYGb0p5nkhG8DMv/W+UhrDOaSQ5mBrQsAAEoJ
-    ZrJlmRKPVDtutwncGrAJJuSEZc1irasSIxWUxi4w7ZtpIKqxxbHWSJl9cnJ3lRLmpq6yrT
-    6AzIJ7acS712KBiuuQMIVUYCANTDsv6xLfTmdE8N8ZzwVrdO0MXEBiWrNrPkfQYj14tCS5
-    3SEtynO08QkFUqe5vdg1FCMTfUqS7wx2nq/oYLUfTDnmu1DeZ+Gj2gidZ/bSspOTcvH+EY
-    D6Yd3hR9oZbUR9OaAFCJIg3cW7UOOMiamzN/KhVbr6uuYuEgimQpI9QvAgVpToFEDCquGq
-    oSj+5GkCprHr8heOoqJEOKvbHIM9iR/z0EiqFAOSMDw3MPlsyBAvKwRT99m/mOx48Pp9S8
-    xujMLn7Pg2yn5BYxCmbvN9XEdu1JK41SK9xQFh9lcS7vOSdeg6JKYwjF9skr4uCav3ewF1
-    SVWWd3IIhwKkQy6LId1S5VRx1sGMGjUk67HN71U8M18dY5TcYg9ff6hDtONQ
-X-ME-Proxy: <xmx:nR8OaxJ2uPqyEjhxzhPdmhB1uS89cFfCXIhtcQG9EG22S4LZKE587Q>
-    <xmx:nh8Oa2Hv_NhG3pDDuw5HEWp0sIvQ06tLy69d99H4iw6MHnzgQ4iZmw>
-    <xmx:nh8Oa7r9xgvJ6XvQtxMxDqoFrwmASm5gs6MuNKfuYJsqYMXQRIDdEg>
-    <xmx:nh8Oa_TWu9rlZE7ppwDCE3zvHA7g9SNEvJk5gt2Ugeji-ubAxIVOhQ>
-    <xmx:nh8Oa8RwYWwN225cM6kcjbsdRoH06qVWXcm0LOro1gXDslNsa5xeCzWA>
+Message-Instance: m=1; h=sha256:xck8eMHNk0cwjUCzfIfFtBeh36NwPqJOLXEy0pP+6ro=:34PNCX86LVQMhJF6k3fvFjgJeJDHcnLV74Ira8iQFb0=;
+X-ME-Sender: <xms:oB8Oa_yZvvh6neAbnoTDfm4C-koNiGRfURviBDv9IBF-Kov19EmLUQ>
+    <xme:oB8Oa9SXY3yNbuXJq4ELjbJ_rf-M-gtYSxtmfcBx56tnFzMyadlWVGDY0KG7E7ANj
+    nlHAcjAAXrkHEx2KvAInq84WtOIrSaEhtjOc66AQn7iDZKi1--kQe5d>
+X-ME-Received: <xmr:oB8Oa28TiXSoh0-qbhEAPPlewEZqr_Iy2hf10nONPRV8VfD7xDcCP_H5>
+X-ME-Proxy-Cause: dmFkZTGoEix3kTTSsHciwExtiVYFOnyU/DH7F9D3SEQ8q8C08I04TyTpHBvPLYKyXS/kKk
+    TqWRQTiMJ5+iD4ZhV4Q4LV5UWB/RCJbprs4Y9a9MqCrgjI74jl0Hz1VLTKjr090g85L5pF
+    6iS1gQ8p5n/I/YuBKtPnhZkPPBQ03yw8JLmjXDBfTRQiFhJDzXiVRk8ZXrUicC/DQlMsqc
+    51Ztc1OPU0+6XDRkVoU4drosofZ3Rmw5CX/sAUFjnCmuBVVPhs6MN69sLRTbwlANWXY7XE
+    cwabh22u1chlOvT7B047gUvEPnzAaEWkwv/kvpycOnnCTQl3dl3Izee49LthsEuXBZ6tgx
+    8Veixe6otFGJpKlz4nd22gKNjTEEBu2RHzl80Jm+gh2046faP6SZvTHbrhkVyb3CmhitnQ
+    iScM5pm4D4w3OqB8qAT4XKn3S7OJjvhcvguPZH3P5JCM+S8aUmivZE7kqKDuA3N2kTPjpx
+    n+zQ1NTj5ZeO+AuZxCs+CmGdv3mG5CFQ1aRsonEdOPL1+pNgzT0aLX4drMPHDWWOSFFpx8
+    pnTTUvGo79B5lTeqiGV9ySw0zoovHAaMQ8BSlQXYALburpPh9e7imaKhWQO+893HVnXko/
+    yM8eOJQug47AUikAAbYV6Tqec31ZX/tQnUdI4viAZ/1lfD8T+tb+69sGQfLg
+X-ME-Proxy: <xmx:oB8Oa0pJARpB-CdnJnqYdzSWI6E3k5WwUfHrgAGWzc528qKhvAmPVg>
+    <xmx:oB8OazkuY-BfVORwi6YpIL7Gp3LTEX5ViM9J3NaCrlKHbajl-dCLag>
+    <xmx:oB8Oa7LP5U2Bm4WIwKx9HrzwcItQkdCmeeOAOwaI9wz7Hom8DcJKhg>
+    <xmx:oB8Oa4wNIFPhtKBZr0PXemUw7uE_7b2H2mO7e2gxrklLwm_YFQ7K2Q>
+    <xmx:oB8OaxyEEbXxwZZt3r0U3g4vOQg7N2cNic7jPi3UdXq4mW53HKgzDO4q>
 Feedback-ID: i083147f8:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 20:15:09 -0500 (EST)
+ 30 Nov 2026 20:15:11 -0500 (EST)
 From: Boris Burkov <boris@bur.io>
 To: linux-btrfs@vger.kernel.org,
 	kernel-team@fb.com
-Subject: [PATCH v2 2/4] btrfs: scrub: cancellable pause during throttle sleep
-Date: Mon, 30 Nov 2026 17:14:32 -0800
-Message-ID: <e1054d9ed9329c82ddf8466ad29af01e95c146dc.1796087540.git.boris@bur.io>
+Subject: [PATCH v2 3/4] btrfs: scrub: handle bwlimit below 512KiB
+Date: Mon, 30 Nov 2026 17:14:33 -0800
+Message-ID: <ed1f822447068a1ab607ead694786186b64b00c4.1796087540.git.boris@bur.io>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796087540.git.boris@bur.io>
 References: <cover.1796087540.git.boris@bur.io>
@@ -125,81 +125,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-scrub_throttle_dev_io() sleeps with schedule_timeout_interruptible()
-without pausing the scrub, while a transaction cannot enter a critical
-section without pausing scrub. Thus, a transaction commit gets blocked
-on a scrub throttle, which is completely backwards.
+scrub_throttle_dev_io() divides a time slice into up to 64 intervals
+with the computation
+  div = clamp(bwlimit / (16 * 1024 * 1024), 1, 64);
+So at bwlimit below 16MiB/s, the time slice is unitary and above 1GiB/s
+the slice is split into 64 intervals.
 
-Furthermore, this sleep ignores attempts to cancel the scrub.
+Each interval represents an opportunity to schedule IO and we set a
+throttle deadline to now + time_slice / div. time_slice is 1000ms or 1s.
 
-Improve the scrub throttling semantics by implementing it as a cancel
-aware sleep wrapped in a pause.
+At each interval we count bio_size against bwlimit / div, or the portion
+of the per second bwlimit for that interval. If it is under, we send the
+bio with no throttling. Otherwise, we throttle till the end of the
+interval then send the bio.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+This ensures that we have a hard cap of 64 sleeps in a second which
+ensures good throughput for typical unbounded or high limit scrubs.
+
+But because bio_size is always 512KiB and we send at each interval, the
+practical minimum limit is 512KiB/s, as we will send at least 512KiB
+every second (the longest possible interval when div = 1).
+
+To support lower limits without ruining throughput at higher limits,
+change to a model which can sleep for an arbitrary duration to properly
+amortize the data sent and acheive an average IO demand below bwlimit
+for bwlimit < 512KiB/s.
+
+However, at higher limits, because the unit of sending is still 512KiB,
+sleeping between every IO for a naively calculated limit would be far
+too many sleeps and adds unacceptable sleeping overhead, ruining our
+ability to even submit at those limits. Therefore, we need to allow a
+"burst duration" as a floor for the sleeping duration. 10ms is a
+reasonable value: it is a similar number of sleeps at high limits (100
+vs 64 per second) and is a responsive duration relatively commensurate
+in scale with disk latencies and intuitively seems like it would not
+be "too bursty" at any speed.
+
 Signed-off-by: Boris Burkov <boris@bur.io>
 ---
- fs/btrfs/scrub.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ fs/btrfs/scrub.c | 61 +++++++++++++++---------------------------------
+ 1 file changed, 19 insertions(+), 42 deletions(-)
 
 diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index 1a721623813f..a976897cea8d 100644
+index a976897cea8d..ab3a67149415 100644
 --- a/fs/btrfs/scrub.c
 +++ b/fs/btrfs/scrub.c
-@@ -448,6 +448,23 @@ static void scrub_blocked_if_needed(struct scrub_ctx *sctx)
- 	scrub_pause_off(sctx->fs_info);
+@@ -57,6 +57,9 @@ struct scrub_ctx;
+ 
+ #define SCRUB_TOTAL_STRIPES		(SCRUB_GROUPS_PER_SCTX * SCRUB_STRIPES_PER_GROUP)
+ 
++/* Length of a burst of throttled scrub IO, see scrub_throttle_dev_io(). */
++#define SCRUB_THROTTLE_BURST_MS		10
++
+ /* Represent one sector and its needed info to verify the content. */
+ struct scrub_sector_verification {
+ 	union {
+@@ -195,9 +198,8 @@ struct scrub_ctx {
+ 	atomic_t		cancel_req;
+ 	int			readonly;
+ 
+-	/* State of IO submission throttling affecting the associated device */
+-	ktime_t			throttle_deadline;
+-	u64			throttle_sent;
++	/* Earliest time the next read may be submitted under scrub_speed_max. */
++	ktime_t			throttle_next;
+ 
+ 	bool			is_dev_replace;
+ 	u64			write_pointer;
+@@ -514,7 +516,7 @@ static noinline_for_stack struct scrub_ctx *scrub_setup_ctx(
+ 	atomic_set(&sctx->cancel_req, 0);
+ 
+ 	spin_lock_init(&sctx->stat_lock);
+-	sctx->throttle_deadline = 0;
++	sctx->throttle_next = 0;
+ 
+ 	mutex_init(&sctx->wr_lock);
+ 	if (is_dev_replace) {
+@@ -1409,54 +1411,29 @@ static void scrub_write_sectors(struct scrub_ctx *sctx, struct scrub_stripe *str
  }
  
-+/*
-+ * Pause the scrub, and sleep for the throttle duration. Pausing allows the
-+ * commit to proceed unblocked.
-+ * Scrub cancel interrupts the sleep.
-+ */
-+static void scrub_throttle_sleep(struct scrub_ctx *sctx, ktime_t timeout)
-+{
-+	struct btrfs_fs_info *fs_info = sctx->fs_info;
-+
-+	scrub_pause_on(sctx);
-+	wait_event_interruptible_hrtimeout(fs_info->scrub_pause_wait,
-+					   atomic_read(&fs_info->scrub_cancel_req) ||
-+					   atomic_read(&sctx->cancel_req),
-+					   timeout);
-+	scrub_pause_off(fs_info);
-+}
-+
- static noinline_for_stack void scrub_free_ctx(struct scrub_ctx *sctx)
+ /*
+- * Throttling of IO submission, bandwidth-limit based, the timeslice is 1
+- * second.  Limit can be set via /sys/fs/UUID/devinfo/devid/scrub_speed_max.
++ * Throttling of IO submission, bandwidth-limit based. Limit can be set via
++ * /sys/fs/UUID/devinfo/devid/scrub_speed_max.
+  */
+ static void scrub_throttle_dev_io(struct scrub_ctx *sctx, struct btrfs_device *device,
+ 				  unsigned int bio_size)
  {
- 	int i;
-@@ -1435,12 +1452,8 @@ static void scrub_throttle_dev_io(struct scrub_ctx *sctx, struct btrfs_device *d
- 		delta = 0;
- 	}
+-	const int time_slice = 1000;
+-	s64 delta;
++	const u64 bwlimit = READ_ONCE(device->scrub_speed_max);
+ 	ktime_t now;
+-	u32 div;
+-	u64 bwlimit;
++	ktime_t ahead;
  
--	if (delta) {
--		long timeout;
+-	bwlimit = READ_ONCE(device->scrub_speed_max);
+ 	if (bwlimit == 0)
+ 		return;
+ 
+-	/*
+-	 * Slice is divided into intervals when the IO is submitted, adjust by
+-	 * bwlimit and maximum of 64 intervals.
+-	 */
+-	div = clamp(bwlimit / (16 * 1024 * 1024), 1, 64);
 -
--		timeout = div_u64(delta * HZ, 1000);
--		schedule_timeout_interruptible(timeout);
+-	/* Start new epoch, set deadline */
+ 	now = ktime_get();
+-	if (sctx->throttle_deadline == 0) {
+-		sctx->throttle_deadline = ktime_add_ms(now, time_slice / div);
+-		sctx->throttle_sent = 0;
 -	}
-+	if (delta)
-+		scrub_throttle_sleep(sctx, ms_to_ktime(delta));
+-
+-	/* Still in the time to send? */
+-	if (ktime_before(now, sctx->throttle_deadline)) {
+-		/* If current bio is within the limit, send it */
+-		sctx->throttle_sent += bio_size;
+-		if (sctx->throttle_sent <= div_u64(bwlimit, div))
+-			return;
+-
+-		/* We're over the limit, sleep until the rest of the slice */
+-		delta = ktime_ms_delta(sctx->throttle_deadline, now);
+-	} else {
+-		/* New request after deadline, start new epoch */
+-		delta = 0;
+-	}
+-
+-	if (delta)
+-		scrub_throttle_sleep(sctx, ms_to_ktime(delta));
+-
+-	/* Next call will start the deadline period */
+-	sctx->throttle_deadline = 0;
++	ahead = ktime_sub(sctx->throttle_next, now);
++	if (ahead < 0) {
++		sctx->throttle_next = now;
++	} else if (ahead > SCRUB_THROTTLE_BURST_MS * NSEC_PER_MSEC) {
++		scrub_throttle_sleep(sctx, ahead);
++	}
++	/* (bytes * (nsec / sec)) / (bytes / sec) ==> nsec */
++	sctx->throttle_next = ktime_add_ns(sctx->throttle_next,
++				div64_u64((u64)bio_size * NSEC_PER_SEC, bwlimit));
+ }
  
- 	/* Next call will start the deadline period */
- 	sctx->throttle_deadline = 0;
-@@ -3334,6 +3347,7 @@ int btrfs_scrub_cancel(struct btrfs_fs_info *fs_info)
- 	}
- 
- 	atomic_inc(&fs_info->scrub_cancel_req);
-+	wake_up(&fs_info->scrub_pause_wait);
- 	while (atomic_read(&fs_info->scrubs_running)) {
- 		mutex_unlock(&fs_info->scrub_lock);
- 		wait_event(fs_info->scrub_pause_wait,
-@@ -3358,6 +3372,7 @@ int btrfs_scrub_cancel_dev(struct btrfs_device *dev)
- 		return -ENOTCONN;
- 	}
- 	atomic_inc(&sctx->cancel_req);
-+	wake_up(&fs_info->scrub_pause_wait);
- 	while (dev->scrub_ctx) {
- 		mutex_unlock(&fs_info->scrub_lock);
- 		wait_event(fs_info->scrub_pause_wait,
+ /*
 -- 
 2.56.0
 

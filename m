@@ -1,67 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136224;
-	b=e7YRcQUv6OhgTE0B1Zl7C6du5Gv5y+6igLezf7R4WwirE5Bi60c5Q5Gz2TsRuXYACFiO
-	 qaT57GewfWwoZyh+5RSqFXqDUGIJs84qO4bQBYCO7aHp5vGcVdyESNuyhoK/6eVEEG1yB
-	 PC8mmv3JLhAb6K0oNqDHmwd9cqQAcgBT+ZuEnuXNd9PJEBu+w4IJLus5v1lDWAJqlBhyS
-	 wlo4kYaJq2wtsRx13lmNXjYLaXN8YKrL0V5+wkZEvXTtqwTZBceTLftcLrQ9QKVDyXtAm
-	 huFrtPz8m9APbMDTk2p0QBUerC1ec9di8wAQ9d05o9I14jJ4F19+ZgWpLiIMlodFyow==
+	t=1796141250;
+	b=hDTu1XYCwx+b+tGe9J4y8JVZxPWHb5S54OK/TgStKEmUd0jaKdumFEiNw6oGHErU68L/
+	 EVcxwhRBPY9e+tT/U6WC6baAulDJRKwaGRhMZLWisHARH75ziU5/5N72flD00YCQ9vsOb
+	 QSIqmVioojnkW2b5/IETATbrx/XjmHSxuocG4jt2cYpjObUqwm7JXwJF6w6QV9iaWYJfs
+	 SS6G7unBoRoNajt64ZyhwtD5ifnMiuRCz4Rqcl9W/D6kw5sThmCc73xGszEX7Bjbao22/
+	 6w2mJff/vanvpHaIRNtEIV4wCoyn7K9mm1SKTqQuKl4PPRC3lg8XnXHLdYOc3nHvN9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136224;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=mQ+SL6oG21ZNPq1nICQ87BRRRwfaFyWIH/KTA9kwEno=;
-	b=aG8Fr4sBQtLjtPfZl1ljzL9bkGOSfdHnAmI1XEd6Hz4T9xcZddZe6Gwmm87UgGG83Pb5
-	 /F4I1cXAn7MasaHVBp3+oA3w9+KG0xxeWNLb2Z99iX8az/rB7v329ihVn2G2KqgKePIsu
-	 MPo6Tlc3Ftzu7TM13i6nPsfuK7DIlaKBCpslJvP2H0eU/g5bJ889LvSFg2+tbwV/7k9w/
-	 n9Prh4eH6LkNNvhJPG/xZyZOeI2eqq3Dh5REOpTXiu7/kTx3Pqtl5f0xi7de9EtBQY4iQ
-	 0J3nGR/K26O52g0HIdHtTggA+yp8D/qwdXYz4vFeU/Sm/4IFRkX2dRYFAx9cdzA9sQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141250;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:User-Agent:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
+	b=uSZJ5jriqBXOCzBQHx0wUIZkIx5dZbX2aUkItnHqJEE2LRvzFVqxCbt3UgcpyezL1796
+	 YC6ED/bHGDYT7itLbTmBnZU/6uB2jVyOSsdNBxGx7DvqbC9k/UZZQ3cG1r+y19qq5PiFq
+	 7s0k0/6MHnarSzOq71P3XjpFuDp3/lA7Iq5wmT+A6QzmfuykXuptQn47frRIyHqhNvjSW
+	 bjA8AMYlOU7nEX2K+eBIa5ObY/YM3cW8lfrfSXhH4zQc6l3/3Td82SchxI6wVltA7ar1x
+	 ISlHY16h6oLSg4IxlTXvIDLR2DTWtbKvZCBw2p5ulpFVeRJVGqwvYvH6HIynRBElvRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LA0C+Nzg;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="r6S/F+yH";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/4lh5nxG";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="r6S/F+yH";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/4lh5nxG";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C87606A31A;
-	Tue,  1 Dec 2026 14:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C87606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7C6606A325
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 16:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7C6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LA0C+Nzg
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EE2971A0DBD;
-	Tue,  1 Dec 2026 14:43:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id B849720025;
-	Tue,  1 Dec 2026 14:43:36 +0000 (UTC)
-Date: Tue, 1 Dec 2026 09:43:35 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Peng Huang <penghuang@google.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Will Deacon
- <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli
- <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
- Waiman Long <longman@redhat.com>, Dietmar Eggemann
- <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, Mel Gorman
- <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
- Nayak <kprateek.nayak@amd.com>, John Stultz <jstultz@google.com>, Suren
- Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, David Sterba <dsterba@suse.com>, Chris Mason
- <mason@kernel.org>, linux-btrfs@vger.kernel.org
-Subject: Re: [RFC PATCH v2 2/6] btrfs: untrack i_rwsem before io_uring
- encoded read completion
-Message-ID: <20261201094335.4d57a022@gandalf.local.home>
-In-Reply-To: <aw6IE7NugiMw2-ws@infradead.org>
-References: <20261201062738.1047159-1-penghuang@google.com>
-	<20261201062738.1047159-3-penghuang@google.com>
-	<aw6IE7NugiMw2-ws@infradead.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6S/F+yH;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/4lh5nxG;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6S/F+yH;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/4lh5nxG
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 6CD9222295;
+	Tue,  1 Dec 2026 16:07:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796141248;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
+	b=r6S/F+yH30FK1VlNpNK0Q1nzw84X5IOpRmV40qfCOBwFjltC51LV/2E7SafMsJ07dN4Zdn
+	DfdmeJZk+sfwF3zE6kkSAOi+1VqZP/RQwhQkouc4HwIgvaatOZjNwornOxGFLpcvHenIIv
+	sgMqQm/RcJarS6k7bTpUeaCW3tDzPkU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796141248;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
+	b=/4lh5nxG2wNtbgrphPXB1dbUrw8N5HbRPupV6gJQH74yC1DfBLLDxd8kJ/kK6Tzje3MOWn
+	tictwgumJsUvSUAQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796141248;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
+	b=r6S/F+yH30FK1VlNpNK0Q1nzw84X5IOpRmV40qfCOBwFjltC51LV/2E7SafMsJ07dN4Zdn
+	DfdmeJZk+sfwF3zE6kkSAOi+1VqZP/RQwhQkouc4HwIgvaatOZjNwornOxGFLpcvHenIIv
+	sgMqQm/RcJarS6k7bTpUeaCW3tDzPkU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796141248;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v9QL8Ym8vKlxCOPBDs0Ek7wPIsAAPZIhAiL5CWIIIyc=;
+	b=/4lh5nxG2wNtbgrphPXB1dbUrw8N5HbRPupV6gJQH74yC1DfBLLDxd8kJ/kK6Tzje3MOWn
+	tictwgumJsUvSUAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 30EBA134E9;
+	Tue,  1 Dec 2026 16:07:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 3QrSA8DwDmtIZQAAD6G6ig
+	(envelope-from <dsterba@suse.cz>); Tue, 01 Dec 2026 16:07:28 +0000
+Date: Tue, 1 Dec 2026 17:07:26 +0100
+From: David Sterba <dsterba@suse.cz>
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-btrfs@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>,
+	Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
+	Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>, Christoph Hellwig <hch@lst.de>,
+	Hans Holmberg <Hans.Holmberg@wdc.com>,
+	Wilfred Mallawa <wilfred.opensource@gmail.com>,
+	Qu Wenruo <wqu@suse.com>
+Subject: Re: [PATCH v2 2/5] btrfs: zoned: save last allocation as placement
+ hint
+Message-ID: <20261201160726.GA19892@twin.jikos.cz>
+Reply-To: dsterba@suse.cz
+References: <20261127150601.803290-1-johannes.thumshirn@wdc.com>
+ <20261127150601.803290-3-johannes.thumshirn@wdc.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -71,27 +118,65 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: B849720025
-X-Stat-Signature: w66pmq3diyme7xpm5ef3puhfi4jtg4dx
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18oLumbvxEOYa8OOu535c7Fa/5qHKkATiQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=mQ+SL6oG21ZNPq1nICQ87BRRRwfaFyWIH/KTA9kwEno=; b=LA0C+NzgBmOIifF1izhkT9y28Ay3I1MdgSLknGRf6usH55K6uqjDU+7XhnIBv7sGXESMPvqDVYqSBUgHYDlkKVmksuyGE1qrl5to5JNR9uLTfXYaJlKrUfmT91u5zgFMDG6aBN6IJ2tuMVokVruqfo13BRTnmLwSJajoZohY0zk=
-X-HE-Tag: 1796136216-245768
-X-HE-Meta: U2FsdGVkX18+pmInt5w6/YEYx0ugMZwWHmlZeQFiyi15HDSSV0YcZQfytFjGO5RG/4z7gnvu+0Yb87v77s6dd/kR3/PNOcD6ntcuwVftZMVAcLfPxxu/wCbFOR9+iTwA2hwd0YO/GmotWitUIxeA0ikyepfcMlZ/7wv5/k1RCScr3A5boMYfjALGDa0xobsWxOOIi0R04YED5FCGp34x5cDRe0LT+xb+c1aOnA9BVbyXvp8DaFscRj7NvZoc+IsC8v51gXQgdVAZlPcB0ay/2IUq5YQYvnK2HVCh9pSWRXYNWl1JYI4NiD0hUzKqWkfbnfXPQlzpw/I4kqp6AqBmlh5VBF30DzWIIjw2PpNHyXchJ8y4aHTCf7oOA2PL2/J6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127150601.803290-3-johannes.thumshirn@wdc.com>
+User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	HAS_REPLYTO(0.30)[dsterba@suse.cz];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,kernel.org,wdc.com,bur.io,suse.com,toxicpanda.com,lst.de,gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	REPLYTO_ADDR_EQ_FROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.50
 
-On Tue, 1 Dec 2026 00:40:51 -0800
-Christoph Hellwig <hch@infradead.org> wrote:
+On Fri, Nov 27, 2026 at 04:05:58PM +0100, Johannes Thumshirn wrote:
+> Save the last allocation of a data extent in the inode and if set use it
+> as a placement hint for a subsequent extent allocation in the extent
+> allocator.
+> 
+> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+> ---
+>  fs/btrfs/btrfs_inode.h  | 2 ++
+>  fs/btrfs/inode.c        | 5 +++++
+>  fs/btrfs/ordered-data.c | 7 +++++--
+>  3 files changed, 12 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
+> index ec1b57d95af4..c9893a1e433b 100644
+> --- a/fs/btrfs/btrfs_inode.h
+> +++ b/fs/btrfs/btrfs_inode.h
+> @@ -342,6 +342,8 @@ struct btrfs_inode {
+>  	struct rw_semaphore i_mmap_lock;
+>  
+>  	struct inode vfs_inode;
+> +
+> +	u64 last_alloc;
 
-> I only see patch 2 on the btrfs list, so something got really messed up
-> in your patch sending.
+This increases size of inode, is wrongly placed after the embedded VFS
+inode.  Have you checked if the size grows? It seems to be used only in
+zoned mode, so it could be behind an ifdef or potentially merged with
+another inode item.
 
-b4 and lore is your friend ;-)
-
-/me ignores anything where I'm blasted with a patch series where I only
-care about the one patch that affect me. I don't have time to read the rest.
-If I want to know more, I use b4 and/or lore. It's really simple to use.
-
--- Steve
+If this is meant only for zoned mode the name could reflect it too.

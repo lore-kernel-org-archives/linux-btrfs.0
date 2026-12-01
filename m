@@ -1,116 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159075;
-	b=vqyTPe/xxhDeDGGF6FlWk0kAg0s4ticC/SRLmyGgM/peU80Bh7h/ylZfdrrFoToAbxQI
-	 NQ/tw9TuZRsrgXec066vbkIvyJ33/rCj/DRfpZxxKXjMcTdvQgds4pan3klVCbQdiP2mW
-	 8/w05neB/kjgk+5CTdMNHRg8cqLcgHhrPLLlixV/FpYsMA57Cyi4ZWI3dMzZ1VAJu81jv
-	 L+uNwiniFIILTJaoNFTW8hc5+t9foS5vaAC8PuwHxtIgCDnqrTx4lkrqK5GPh3YWaClkB
-	 ufpvLm3oxagg6MVBIakia/VU99bGpKpdLtOIPfTcbNHt/MkaePYZJ7ZZKbz/MhNMUJw==
+	t=1796159077;
+	b=Gea8MPplvb6ler1r7m8vElDr7ANfehHmcaROgY9QL3+PIWeaRpRQ/zEvMCf4dUjklHUR
+	 tc9a39ckvDnHcjNDGEu/2iehobRZlpaqfqXCmOgSG4AroVFI67BnLjythI1aeiiiXNNmc
+	 3tVg1C2zWYgm9iHm+28JGo21lREqdisH+7iVn4i5OzFfgu+dQDj/40F8oousGvhjNzMHb
+	 zeK0ZQcM2nzURDJeooBwecphht9ofluFyr8qvD6+worjRXakGcjryQEsk1RMf3ieS23K5
+	 8miZponKH+H120mIvei8HpDvK4b9TrizroPBQMPiK902EkG55mxd4Ug2uapmz7NgEnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159077;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zDQaQ1syJe7zU/E5Ok2tFUhw+KA4JAzljlmaGpJBD74=;
-	b=4Kz8Iy/7R/ZB6K8w3+gtDWmf97NWEK26dhtPYJo5la59c4z8aPoDL1PMkSF38GnfOSxl
-	 SeAyvVdkukHi72/EpBWRV6D2Op5Yb2d9i9zxQ79rO8P6NP+SQYC1BxrwSjgyyNB9u7GJv
-	 uDK9Q7kCbGrQmXuL7SZdMuPBwWWhvf4rWXHeJMd/Q+R+7eocwNlKkA7q4FJs+cbYEHeEf
-	 6QtI9VVluS+ppCo5Ik2orcJrwYqwwomuhycmn65mNIRZlWvrC4gz/lGGO2tR79rAU+hUy
-	 VrMOBtqf/S/t072pB6o38Mu5Tq4CUymQwMGLFt8/KXC2rL/CEurM+wIIQZn39GODnXA==
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=SCGyvqpqGRH+XCT0NNRe/pihZco9ykAtlKUoz6o575U=;
+	b=dm+M+UdlFO72C2ckbCYoELSvywOPqAdHQaH4xxw8AnAJ0EdOBiHNpSakcP3pnOGHuadh
+	 zt/o517A7flhxSLCIdfCVcEduyyZbtayOaF5ox8XFdoSA4xvxsQnxhCl708eYiQqHhIzR
+	 7v2IANip353lfBQJ4R1yEfFWI9JAoYu6IATioDKanacIsCPz6/suC2553BEsSG5FIixbG
+	 VBkb9yiR+nWtj7N0JNfUb0gkQH7OJ99VKyADQjsa1B4G4Eesn1JjaJznrrsANw2Tq9qcJ
+	 zCmYZU2W+PUGbAxoCq5A2a5rwP4DGu4QjF7Hk/v3CRbXy8lmvpFU4Kz1H+Pm3g1AqTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=bur.io;
 	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=Bt4Y5HXd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4ldkesYD;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=jTucNgUQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YGmVkgE2;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8103A606A31A
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 21:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8103A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CAF606A31A
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 21:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1CAF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=Bt4Y5HXd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4ldkesYD
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id CBF587A035D
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 16:04:33 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 01 Dec 2026 16:04:33 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=jTucNgUQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YGmVkgE2
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.stl.internal (Postfix) with ESMTP id 23A1E1D00426
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 16:04:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Tue, 01 Dec 2026 16:04:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
 	:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1796159073; x=1796245473; bh=zDQaQ1syJe7zU/E5Ok2tF
-	Uhw+KA4JAzljlmaGpJBD74=; b=Bt4Y5HXdIO3I8K37Ag666TKuSDhHVzFQYLni3
-	YRA6WyGNbDxXycHcEEHllZE1vEMLVtwj9mo+ZTkHpNs21Anlx06wt1ThAQC/ZtbP
-	7v3+BSo99Asp7B7kdm7hg//iOvNAtLuYhf0aHcq30yT8k4s1rsSjDd0EWzN59ZrD
-	X7RNLukwrI+zEejPw0sB6DgeAJq7iab362EI4aHREFdnod0ORp8Iepyy/l22tGi2
-	q76cheXUjkke7t6lPyNUFaW6WK8ULKRyt/tTOWqyl1SUQmvw23cZU+yRH6/U8b4m
-	6tzaQh/EXMJAXmks57ZhH0fxidPBdBMT33KRx+p6rZw5N+4dw==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796159075; x=
+	1796245475; bh=SCGyvqpqGRH+XCT0NNRe/pihZco9ykAtlKUoz6o575U=; b=j
+	TucNgUQeq49LyAJ0ELa0szEdfOPMNUwx8Efzw79oZcldJ6q8S69gHMSIvj8gsWDV
+	TtEfzwz5yu25Sgv6TjJZm/V3qHlg7LgndXHcQFMJNFdetBVy2bFeVjeYmMD4ZWX7
+	7119tsd9oVB8tYvEQapXU/iH7GYJ98aCDY9qGvTgr/dDltftVtsCIqK5HprEm9b6
+	VNVt/u4wc2O8vUqvF64xtXdh9Q3f+WEjpWtvU0WtuKVJ4En4YmlTvru3/PUB48kG
+	qtL3my08+D6+Rca9A8Fgc2/p7jviKzGiPSpnvEoci8ftUjD8wAww6Z9c3wJFlhCe
+	SJq3nhcEzmo54eFMqI8Eg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:date:date:feedback-id:feedback-id:from:from:in-reply-to
-	:message-id:mime-version:reply-to:subject:subject:to:to
-	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796159073; x=1796245473; bh=zDQaQ1syJe7zU/E5Ok2tFUhw+KA4JAzljlm
-	aGpJBD74=; b=4ldkesYDKkqspGphnEJ13VKHEyYJ+k+lLqVxQoS3fR77xLpdXsO
-	T9CYturjMt+SwKegcDRjnAKyW9t4D1r4NW+ZXVF2o3aLzFdykvKOBZa2kT+m6kxe
-	0jdCtlsczwJslyR2Fwm/AWjz5V9m72XeCNk0QYditi1gwbazAbtWYIZ26dQywFbM
-	BTH+U0S2ulSMJtj6gsQc0ZSmH7K2GPTDwV+WPnVp9PVHpVirSTUdMfeWnoVW3/Wf
-	mBSECVwJhUZoI8b7aGBtjnwpIn6vghvkZpYEQDp9E9FuAgDGrhQYdBEaY4Iwyfmn
-	tBS/jcxBEcLJJl0/aGrTzZpaN2UQ8RWTBcg==
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796159075; x=1796245475; bh=SCGyvqpqGRH+XCT0NNRe/pihZco9
+	ykAtlKUoz6o575U=; b=YGmVkgE2UrHzeO0MaK3JzmQ4oRmaJmMruYTLNlr8dzyD
+	K/TD91ltzbcx0jrNkEqdjOFggdcIVaG0UmmpBuE6P8AnGbYej4HjIcf/DYTTCAbH
+	/2iMRTMPYNewCehrbMXdDeO+tD1yMuh7uWW0XrYKjU2Lg11oXJssqOPagDRkznNo
+	U8M116NX3YiGY0QGnUYbin4rMBFL1BIgL/PKWmeRfXQIL6gJhqYWk8g+coshpf2F
+	m1RGlvZ/QMW2qg3n4oEEYSh2WQPHtKr+U87Lcq2gGp6lxe2BgIIndBVHqKLj7xdi
+	Fw0lxktn29kE6stmCKnijsCN9xEubJOqcUnefC5lOA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796159073; d=bur.io;
+DKIM2-Signature: i=1; m=1; t=1796159075; d=bur.io;
 	mf=PGJvcmlzQGJ1ci5pbz4=;
 	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:VnHKwaEUEneueT6S6GAoE0+4t+4Dp80jEQHfl0PZhjLEj6w
-	PvYa5vcgu4JhQ6LJPWPWbH0p1QVS5f0w2SQxEQgob33oMIFNOGKwi3PJ4/1FcbnO
-	erRFWevnf0B43qInrVoAuESeYJHmuXxAhzjJm8jyuW2Y4tV6EP3Deq05zxtzicmN
-	T0aypRXdzf8XlY+WkE4PEFocpo/nmGc8i35PCY8H9RgFuXLCFgCLRWqbHtXietMx
-	Bax5Iucd8arYkDvrnV4EM6EYGTuzlwgExy0zyXCSX8ZSY+8L2ZQrGhpECaDIvrbW
-	zi/OGX/m7G4RY4w0i9ZGUg13n7LhoW/tuvccOCQ==;
+	s=fm1:rsa-sha256:lPkXUiv6R4y8lP3wJawFpPdK9wWVOTGFnDagCNWzyEaJvvV
+	Ar1ZuZIftVmZ1nbMrmYjwRv4qEbotI4coaXO74Xs6J0+vEweMmJD/5sHSYav5Ggk
+	vGkHbNKNpuuUdRFKlqG3fslwAOFY1Ct38lQTmDGEqkIvOwi2F3DIuEDvzM6/RPZe
+	Sxvg8cQ0e9j2Ju/1hdonZL0ETG1df6gYBrhaGMAy6E3LGhlrddtYb1Apu4zcKB3c
+	9iaaA0KN3r8dk4EjRwcGrskhYOHtYXbNdMYKXhfvu7Ej70XkC0DJE5Gv4vNCsT2O
+	4KZX/da5vpnrC5OWzUiaHubk6TlJGT3a05j9BJg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=8;
-	hn=content-transfer-encoding,date,feedback-id,from,message-id,
-	mime-version,subject,to;
-Message-Instance: m=1; h=sha256:H5FyeuFVQnKJRzu9SSoAbtnfJRAxkTpjVGBdlbvcZeA=:X72o5spd5WnrISJ5szGRA+hmFuLvaaAZfpeJeHiMlIw=;
-X-ME-Sender: <xms:YTYPayM1JZcTNb1aZkwgai4DMuTjzr4LkCcGwV4wRS68J7A49jvdgw>
-    <xme:YTYPa2-xbPcu1MZSQxEuC4fqhuD6vc0IEHUCSWty0Fge4QXGVj4TfX5GmjoilUqgG
-    7-fkrF7HzSF2P34NDMrzo7cvstc3PE3LJQ6_KCn091xR23uTm2e7fk>
-X-ME-Received: <xmr:YTYPa248TgkD1UstxO44bSFB7jf7NAW7CkZByboQKryUmiF-c-Ez_pnn>
-X-ME-Proxy-Cause: dmFkZTEOHZLD+J7zv3mIgSqCtPvBqaclIVGFkizRE9kipA9JwK9YFLV4VuMHam7p8COqH5
-    JaIWGU9ZPVpujwcIDt57Q2mIyuAZm1eCBWkA4d9s4RBb630hHZcVwGv2FJSb8CTBTFKrpN
-    p2JBgxB2Aw97SxFzKYu3/zsCNbdLC+86V99zwxubN+u9Qzly+NmdXc+EIycRSb5AEa3QpA
-    oCEoahQYBUD81LmB1XfSKFnpm274elhBUPG/VOpjq3UDUc8IBkRN4tOsmFO5F7JQ7pLl+s
-    Pk7GPAmsKPx8JPqBW2ZPwwIZ+YSO+VDF79EuRoN+QnX5cEQvb1I7f4Sx4xMRoaZL8jG4M1
-    60xhQi1HeVtoLUv8tMRxITVtmnkb1a0lW9AM0vTP98yGh0J2JUQKnEnL/lhiYaQ01OgrH8
-    e9R1cJU0A6W3ORFVWf01inKxiF4dZlCvtLNNk9wepIezouB1dLmaYatqkYdPUv9/SZQ4UW
-    dCjWPBYAfaLo18Mk357liklFYkXSb81tFZ462vWJWv6KjItavxcXf8I5NHJvGKPXjU4BEa
-    vvmMISZqLTg1mlZCLLvinGSHl6KTWFVypL0mdTo4MvreDTziXMs5/RZo2Buxn0zJjrmZFp
-    TNV4w/fk9Ehj6kvqZcIBLTA8wl3WhNU0nUYbb8RSN2DS0Vi8Vd0B40zvKBzw
-X-ME-Proxy: <xmx:YTYPa93X3IFajiDafW52BocDh0LG8g0d8BO8DAe579c6LixKhCORYg>
-    <xmx:YTYPa9D0ekQZ2KLAoURBiItSd-klbadboL-ktWtCjxpqslz8f5y4Cw>
-    <xmx:YTYPa_0HpU11YlL1bJZ5Ajqeuu_3371luZjuiSIdJsCs7JO8rRuFKQ>
-    <xmx:YTYPa3tnQvPYNSh3--ZJZ_GA1OPcTihysEwKykJ626wBtbfmpH6xVA>
-    <xmx:YTYPa4O2r7-H4uURq79KnWzSzkd0lxP-oNB7RPFkq5bVURMep9pl7teq>
+	action=mi-m=1; hc=10;
+	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
+	message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:5e/+MjNRmdv/3TYT5fdBmTFSOUpxgfVj949Eunh6WWw=:rsvUyG1uCB2dVKfrMcMv9gyQSyyiUUn6KwqZ/wTEjR0=;
+X-ME-Sender: <xms:YzYPa8m-1X17gQIK_2PycLiy34cIBQAxA86EVZ05439iqryDCkLRFg>
+    <xme:YzYPax1xSqXMJYmYdqC4ZwWsUNsdLGkZP25HyjewV_QpQryorB7gP-nPe3EVb48eZ
+    79hJkbGo9BheSx8lVebmBqVnmGVplQnUEUskJFuAnwuh0dponiaIWo>
+X-ME-Received: <xmr:YzYPa4QtV-ODX08ZiIYTcfWjusygNiWKocrL03HWU22Hzemo7WszHYSl>
+X-ME-Proxy-Cause: dmFkZTEn9P75WuXSkmNbQlmdYicwz9clw0F6kUt5L72eTusUZQMKirC8gO55qE7xkRPaFx
+    PN/YYoz9a2D8y7IcoZwGO0PZHbefLNcrqmjv5WR0rM+hQzmorKZWM9YAhIqu7gthYkeimV
+    hOsepzbXsKPJyg5tPB+G7vJIACNz7tTqkgCR+oF/4lhAq+I6t7UoIU9a7xlnYTLz5/Bm2W
+    wYTHx+yn+3CbOwmU4wXgmtftYMABZ3jsAQT4/juRwGUuQkfRqVuatY90OtTjlszn1Slhyg
+    JRFK/s3t5N//L/xzamVITDicPvbIJpFV2P3l9QDVzoMAY93vgEaeyn3bJQnkjA253NJWBq
+    N1C2SY/hTaGSAuQeRrbdn76nujH6ZHKIZd5/lXExjV+QLTbQOAmAxYZd216fFpEzaAFAxS
+    bzpEIubKd3iBGOjANdMyosl8XEb/UKlRLdWou4wuUhrPwm3nMy8V9dzmFj5hvgyLp4zKAQ
+    guxCVtFr4itd+pObTFfqlU7fEmWScPcbaGow9mXX2fFuBlOQ7kUWjmt+WJIq+8LxlV/ZGW
+    cG1AtzbwdFRgSxUXqVNmALDaAko5hitLWeN0nK85XZWYT/nB1r3zhaeYbtNIp6FxugC/1t
+    hHokOxoOHEAYxQrBGP00yYpnf/5pKdimctBBhL0SUMzpFjQsmFYBa+zwtVcQ
+X-ME-Proxy: <xmx:YzYPaztCjbQxEpVqZixAiOJaCivrd2Fsm1YkRgsd6MjNzVpK-444mQ>
+    <xmx:YzYPa9ay0OvSZ6G5tZ4pbHYCAHfC84h6Cd799ZNYArnQxxCBLR1jDQ>
+    <xmx:YzYPa4tUaPd_x6t_9Z5RLDk27DCWC1oMV3Pq6DJHejO8gdt9MCgb1Q>
+    <xmx:YzYPa_GTGWlQwzoU3f9DU4ffjq2rnrR4qI4ALkA4xErLG_f6QKzliQ>
+    <xmx:YzYPa6mACrHDQXAclnSxhFmnM98OnKXkYAwhXsp4qrZPKqEkI5rQ1RIc>
 Feedback-ID: i083147f8:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 16:04:32 -0500 (EST)
+ 1 Dec 2026 16:04:35 -0500 (EST)
 From: Boris Burkov <boris@bur.io>
 To: linux-btrfs@vger.kernel.org,
 	kernel-team@fb.com
-Subject: [PATCH 0/2] Minor fixes to periodic reclaim arming
-Date: Tue,  1 Dec 2026 13:03:57 -0800
-Message-ID: <cover.1796158939.git.boris@bur.io>
+Subject: [PATCH 1/2] btrfs: arm periodic reclaim on bytes freed, not net bytes freed
+Date: Tue,  1 Dec 2026 13:03:58 -0800
+Message-ID: <34a91c18cac6a04d3b2a80c2e34ce465794cf6a0.1796158939.git.boris@bur.io>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796158939.git.boris@bur.io>
+References: <cover.1796158939.git.boris@bur.io>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -122,22 +125,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Periodic reclaiming arming has slightly bitrotted due to being originally
-committed with a fatal bug. Re-visit it and make the condition possible while
-still preventing reclaim loops on full inactive filesystems.
+Periodic reclaim is designed to avoid getting stuck in busy loops by
+having a gate (sinfo->periodic_reclaim_ready) which is opened only when
+we make forward progress or when we NET free a chunk. It also starts
+shut when periodic reclaim is enabled in the first place.
 
-Boris Burkov (2):
-  btrfs: arm periodic reclaim on bytes freed, not net bytes freed
-  btrfs: arm periodic reclaim when it is enabled
+However, it is quite likely on many filesystems that they will grow over
+time as users write files. As a result, it is totally normal for the net
+free counter (sinfo->reclaimable_bytes) to just sit at some huge
+negative gigabytes number and never come close to 0 much less a whole
+chunk.
 
+The *reason* I used net in the first place is that the reclaims
+themselves free space which tricked a gross counter. But I think net
+freeing is simply the wrong signal (we can net free 0 while producing
+fragmentation) so gross freeing is the signal the fs state could be
+worth sweeping and still prevent terrible loops (you do need to gross
+free still..) and the reclaiming attempts will be commensurate with
+freeing.
+
+To handle the frees from relocation itself, add a simple bg flag set
+while it is relocating and exclude those bgs from the reclaimablye_bytes
+counter update.
+
+This situation made it past the original testing of periodic reclaim
+because the original implementation had a signed arithmetic bug which
+left the gate always armed in the steady growth case. This was fixed by
+the patch 19eff93dc738 ("btrfs: fix periodic reclaim condition"), but
+left the current state of affairs where it never arms.
+
+So this might not be perfect in terms of its behavior in some weird edge
+case of a full filesystem constantly writing and deleting data, but it
+should be much better than the broken status quo.
+
+Fixes: 813d4c642251 ("btrfs: prevent pathological periodic reclaim loops")
+Signed-off-by: Boris Burkov <boris@bur.io>
+---
  fs/btrfs/block-group.c | 8 +++-----
  fs/btrfs/block-group.h | 2 ++
  fs/btrfs/relocation.c  | 3 +++
  fs/btrfs/space-info.c  | 5 ++---
  fs/btrfs/space-info.h  | 8 +++++---
- fs/btrfs/sysfs.c       | 3 +++
- 6 files changed, 18 insertions(+), 11 deletions(-)
+ 5 files changed, 15 insertions(+), 11 deletions(-)
 
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 0736132624f8..dd13856c4b0d 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -3594,8 +3594,6 @@ int btrfs_update_block_group(struct btrfs_trans_handle *trans,
+ 		space_info->bytes_reserved -= num_bytes;
+ 		space_info->bytes_used += num_bytes;
+ 		space_info->disk_used += num_bytes * factor;
+-		if (READ_ONCE(space_info->periodic_reclaim))
+-			btrfs_space_info_update_reclaimable(space_info, -num_bytes);
+ 		spin_unlock(&cache->lock);
+ 		spin_unlock(&space_info->lock);
+ 	} else {
+@@ -3606,10 +3604,10 @@ int btrfs_update_block_group(struct btrfs_trans_handle *trans,
+ 		btrfs_space_info_update_bytes_pinned(space_info, num_bytes);
+ 		space_info->bytes_used -= num_bytes;
+ 		space_info->disk_used -= num_bytes * factor;
+-		if (READ_ONCE(space_info->periodic_reclaim))
+-			btrfs_space_info_update_reclaimable(space_info, num_bytes);
+-		else
++		if (!READ_ONCE(space_info->periodic_reclaim))
+ 			reclaim = should_reclaim_block_group(cache, num_bytes);
++		else if (!test_bit(BLOCK_GROUP_FLAG_RELOCATING, &cache->runtime_flags))
++			btrfs_space_info_update_reclaimable(space_info, num_bytes);
+ 
+ 		spin_unlock(&cache->lock);
+ 		spin_unlock(&space_info->lock);
+diff --git a/fs/btrfs/block-group.h b/fs/btrfs/block-group.h
+index d567ed822e55..7acc82edc1f5 100644
+--- a/fs/btrfs/block-group.h
++++ b/fs/btrfs/block-group.h
+@@ -88,6 +88,8 @@ enum btrfs_block_group_flags {
+ 	BLOCK_GROUP_FLAG_NEW,
+ 	BLOCK_GROUP_FLAG_FULLY_REMAPPED,
+ 	BLOCK_GROUP_FLAG_STRIPE_REMOVAL_PENDING,
++	/* Set while btrfs_relocate_block_group() is emptying the block group. */
++	BLOCK_GROUP_FLAG_RELOCATING,
+ };
+ 
+ enum btrfs_caching_type {
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index b60d9a0c5c1d..7e8e7952f799 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -5503,6 +5503,7 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
+ 	if (ret)
+ 		goto out;
+ 	bg_is_ro = true;
++	set_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->runtime_flags);
+ 
+ 	path = btrfs_alloc_path();
+ 	if (!path) {
+@@ -5563,6 +5564,8 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
+ 	}
+ 
+ out:
++	if (bg_is_ro)
++		clear_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->runtime_flags);
+ 	if (ret && bg_is_ro)
+ 		btrfs_dec_block_group_ro(rc->block_group);
+ 	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
+diff --git a/fs/btrfs/space-info.c b/fs/btrfs/space-info.c
+index d5a84fa97462..325908da0c65 100644
+--- a/fs/btrfs/space-info.c
++++ b/fs/btrfs/space-info.c
+@@ -2174,15 +2174,14 @@ static bool do_reclaim_sweep(struct btrfs_space_info *space_info, int raid)
+ 	return will_reclaim;
+ }
+ 
+-void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_info, s64 bytes)
++void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_info, u64 bytes)
+ {
+ 	u64 chunk_sz = calc_effective_data_chunk_size(space_info->fs_info);
+ 
+ 	lockdep_assert_held(&space_info->lock);
+ 	space_info->reclaimable_bytes += bytes;
+ 
+-	if (space_info->reclaimable_bytes > 0 &&
+-	    space_info->reclaimable_bytes >= chunk_sz)
++	if (space_info->reclaimable_bytes >= chunk_sz)
+ 		btrfs_set_periodic_reclaim_ready(space_info, true);
+ }
+ 
+diff --git a/fs/btrfs/space-info.h b/fs/btrfs/space-info.h
+index 0456b0d2d1b4..c4cc380edbc0 100644
+--- a/fs/btrfs/space-info.h
++++ b/fs/btrfs/space-info.h
+@@ -244,9 +244,11 @@ struct btrfs_space_info {
+ 	bool periodic_reclaim_ready;
+ 
+ 	/*
+-	 * Net bytes freed or allocated since the last reclaim pass.
++	 * Bytes freed since periodic_reclaim_ready was last cleared, other
++	 * than from block groups with BLOCK_GROUP_FLAG_RELOCATING set.
++	 * Periodic reclaim can try again when this exceeds one chunk's worth.
+ 	 */
+-	s64 reclaimable_bytes;
++	u64 reclaimable_bytes;
+ };
+ 
+ static inline bool btrfs_mixed_space_info(const struct btrfs_space_info *space_info)
+@@ -325,7 +327,7 @@ void btrfs_dump_space_info_for_trans_abort(struct btrfs_fs_info *fs_info);
+ void btrfs_init_async_reclaim_work(struct btrfs_fs_info *fs_info);
+ u64 btrfs_account_ro_block_groups_free_space(struct btrfs_space_info *sinfo);
+ 
+-void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_info, s64 bytes);
++void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_info, u64 bytes);
+ void btrfs_set_periodic_reclaim_ready(struct btrfs_space_info *space_info, bool ready);
+ int btrfs_calc_reclaim_threshold(const struct btrfs_space_info *space_info);
+ void btrfs_reclaim_sweep(const struct btrfs_fs_info *fs_info);
 -- 
 2.56.0
 

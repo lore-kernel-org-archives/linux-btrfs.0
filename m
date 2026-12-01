@@ -1,124 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796148092;
-	b=V9c3D6N1IGjfBPd+7FW3DkJGBksfBvOPE1sZCqbInc8ZVUQORwby3saiBo3OxU/GZl33
-	 EuhSI0FNvn5Ry+W0EG0IDq+zC5XutnhPQuP+KjaRIMudm3h29feXSneP75aSB3WQyeRKw
-	 mq+xqZdQvLFzzKt8vh7BCb8w1t2uT6+QtskP6DkiBs+ZSD1bWNwXY7EC9yUevIvRxRFBt
-	 AX7wsJuZO1uBm4asqNaNEufiZO12RpyYcFszCl768dVrlajGkDqXQxyr+Sk4jggiVaFVO
-	 zIllddJ26hZJaHOXPcNhYlewvVgdBwaGyjTcWMbWgcz9l8fjLnwX9k59YIM84bdeN7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148092;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:WDCIPOUTBOUND:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=p3+mqoshNhgmeMcK+S10lIdhgB+1Y8Re7aT2zOKGX20=;
-	b=Cubgte9MgGGMD8lXGPrdxK0q0ZNnqeTv9ye+pkkeKB2iCnN2nD7z5BMPIkPnIsDBH8OR
-	 /ZjHI52crGqAX2AQyD01y3/wShkZqZcrFjA+SsqJT8oW2U5AYlGB7uZ1RrJeOwexLxX9Y
-	 VpTIHhvVR1nn78HVbZg0coOnzjwso00k8b9fIjEOhUWdx6zuLGLd9Orra3ATW2ts2aXWW
-	 TELeyOkWo+2QBGJ0eSnBIZI0Z+HU7MWvNddKRHtiEx0ZTkCQMFTG3r6jiaIzYnVWjfcKe
-	 ek9ItUWk07YgMI7Pg1pKv80P93hCHEw8X6Khp7zDjjPIHv8NLNu4Cbben9dEjNxGYCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=Q36olJCe;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=OaB8RPjC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-Received: from esa1.hgst.iphmx.com (esa1.hgst.iphmx.com [68.232.141.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796154676;
+	b=L248HfaKbBS9rrxirq/mIbaJHz5+MTnV7ZxPR8VNSgFjM5fgJQYyYxdt0iMsA4NSKFer
+	 7zF7r+PKIbBT6oExorPcUyUEZ7bMy1hX+jNkVrbsjanv8psMGinABlXSlzArYbq9JG/fZ
+	 neeGvlrihHk0241z5azldSg2e3Y4/w5D6c0uq+0qRWi7EoUcR+lCmDU1DjCFIbVtQRySB
+	 /Dl3HUoxT76BSg7QzGBXEO24VzT6Wk/ujaqqptosuOn6pP6ORV/cJGqQz+MHkhjEPTFmw
+	 xAfFnfdSd/+Wo3HY5TZSgGW8DGyVQXxYiXSt/2bkaKdpV1npKOdJ1ZgMbP+nPOXSytQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+	b=DHME79CL7P4mvoxCPvDQXk9kn6pLY8wzTkbxhobbJBM+0LekdBuru31orpqikImwS7F0
+	 KsmhtGFSrUH/MxgamIyaqqibGerIeX5rv6YM1zcetdudroLoIDF2bq22d5BOwy0ttJU+F
+	 2Gp/kLsJw9uoxPwjw0j3SuPnokgcoeeayJMcXdAt5ikasF90g1NyB+yMh4TtMrsuaUKF0
+	 9Epq5DHW587d9L7yjlPTA1d3eaFns7jovSC2Tg1/lO7zT+MHDwzn9fOHbZ4cBCNLsSKMa
+	 AeveOelx5i53WEKmJ2M7eXiL8361KzQQgZ2qWCXX/VoTxuz+/ae7HiHN94ek2P7iOWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F4B606A320
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 18:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F4B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79305606A325
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 19:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79305606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=Q36olJCe;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=OaB8RPjC
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796148091; x=1827684091;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ZFk3nEPkCg2KJTSK773wVZqUvpet/80URmbgZXd/RXY=;
-  b=Q36olJCeu6rC9zPfWqbSUkwWcFW/c7HG07bhKB2xhotgw6bcnOv4rWgJ
-   K0rezFfOOVW6MqKq+9jvWF33ibFJA7r/z/fG/R96a0U0OmK+9gnv6pI3l
-   dQ8rl/wGYgSXR70H5r7l6ylUyRjVDkbhJyk1gdZcP5CJqlh5l+LjD7Gzx
-   K3U7LPUZwpfy+sz1nTohNDyGryYBMsgVjGJhoDD5zDW/oVuT9nNiClwBS
-   YjhaEeyy19J2a54mlss4VH0GT6dMKK69aCv7kK/qCaZvd5aM29reDja4u
-   IKLXEl0gdECPaClg+Synzqot+RYsQBbVqQNykcSNBKvRwc8twcgMQubDg
-   g==;
-X-CSE-ConnectionGUID: bwZG3ov8Sg2HKea15trsbA==
-X-CSE-MsgGUID: g/9NTHg3QWuNUF4G0LEzLw==
-X-IronPort-AV: E=Sophos;i="6.27,245,1786982400"; 
-   d="scan'208";a="162155749"
-Received: from mail-northcentralusazon11010028.outbound.protection.outlook.com (HELO CH1PR05CU001.outbound.protection.outlook.com) ([52.101.193.28])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 02:01:29 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K16VaDeUGcyufG2cOaP9K9Phl19pV5mN4+jAJTUrokKt+EYuZw1mTFJI/5cUkLiBTMDrP0P20yyoEtewmipPjHWwk9DyCBu4kL7KZac/bWwp/ct3YpNoftR8fqUZKyTaEnTOMe40H0Wicc1TD6b0hPjiBkJTEbBwX0GtSG+hhK4FWTBFOehbN6nTkmy85kBthFsGrhEKBpgrRciLAtS0VgJwlkQG1zHeOev9Q/Tr3CfncFyY9lDtTT0XLL+zcVDnbloYO+4kPQ0aPoA/t/gKSI1wdeUjN8x270fOjNsO+/6F5gR8d7ybn2T33dFRAG2YZk3BSKqWZRcdC2o4wfQPww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p3+mqoshNhgmeMcK+S10lIdhgB+1Y8Re7aT2zOKGX20=;
- b=Sj7IdqyanqHm/KklpNSBxXOH/i71coDyyT4SqVdNlW2Hof37O2yTWj4lFa/1AEfbbGV5YqOrjA+6gDjD/9qM/wc3sPlpwvOLy6BAZ4LP/X1FhmMWCoaAvZy/YZOaZyCYUTtcr9xXmu3MfqDGovcBqUJP4mqYb4SgItj4s9iZkohv2WeQWjOQePvfWu0rYzc1gQzeJAfDwQNeodMhHGbMs+WJZUOujZW0HeAdSF8rUbCfGabYbFtKPuwvKwBWzn2mAPrjiFEY4Ttp6JWsRFLd7JmAE38kpaWARbG2v7wMT1Wvte3C+NYl75NHz/sk2l1jG7jZrC1n4zpC6PCRDk+55A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so60639625e9.2
+        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 11:51:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p3+mqoshNhgmeMcK+S10lIdhgB+1Y8Re7aT2zOKGX20=;
- b=OaB8RPjC+yrvfnqHmwrZuwS6U07K3JkDpx4/P6AFKajjNqLMktYxa2MJPjWpRZqseRiGRkX8eSJeERQU7c1XpCQS2vy/LRLdGfkK3NR03OmfyYzVG5SQ5RHZoqWshuJOGJUn70KF+UQ9gBosDOwjYWpWIr8WaAVClQYbyGZ+LVA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
- by BN8PR04MB6467.namprd04.prod.outlook.com (2603:10b6:408:de::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 18:01:26 +0000
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 18:01:26 +0000
-Message-ID: <0f1a36b6-a43d-49ea-9d6a-572ca70355f9@wdc.com>
-Date: Tue, 1 Dec 2026 19:01:20 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/5] btrfs: zoned: save last allocation as placement
- hint
-To: dsterba@suse.cz
-Cc: linux-btrfs@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>,
- Naohiro Aota <naohiro.aota@wdc.com>, Boris Burkov <boris@bur.io>,
- Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>,
- Josef Bacik <josef@toxicpanda.com>, Christoph Hellwig <hch@lst.de>,
- Hans Holmberg <Hans.Holmberg@wdc.com>,
- Wilfred Mallawa <wilfred.opensource@gmail.com>, Qu Wenruo <wqu@suse.com>
-References: <20261127150601.803290-1-johannes.thumshirn@wdc.com>
- <20261127150601.803290-3-johannes.thumshirn@wdc.com>
- <20261201160726.GA19892@twin.jikos.cz>
-Content-Language: en-GB
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-In-Reply-To: <20261201160726.GA19892@twin.jikos.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0389.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f7::7) To SA6PR04MB9447.namprd04.prod.outlook.com
- (2603:10b6:806:436::21)
+        d=gmail.com; s=20260707; t=1796154675; x=1796759475; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+        b=gvlkuxauT/CnXA1sHouDNuFRJemeiuB9/BWxvT8yktMKNqGmy2/pelzhufmfMehwLo
+         T0vQkumkb5/Z6fbmjATQbAf/T/4q+QRWzOcVOJ/OuXPBGFqRObZhhojT73d6I5mZgk9K
+         JTJT0peR8ZRIHo+o1cmdPl55TSKOcYRBFip08XHiM/aTsRPPqKUCZ8GN+JZweTkSaWIQ
+         JcJT7/WCu77prkf21O1iQyH2eiieDZgjJuEBXtOQ1aQJGQbyFSMjbi+SLxLH7y0ukLhL
+         WMMVLY6I7p2dNPb4rVoev0qcov2+rgvBW0rKJE6KS+t4FVpKjvdnSaPUhqAe2Ww2daOS
+         YFFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796154675; x=1796759475;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+        b=It9BP6dzTZGozlAIYy4GSyr3fUE+RDYFVGUNnfFfYhIKqeB4gXYEcz2fPwVoadkA1/
+         gEOmWcGqZMp7Cl0h2k4PZfFLZbUe9m91AjkMIIfyRHDhm8QMi8HUDsf3IbzMlHZyDtYh
+         vBhPiWHlYzUuGjfxRw5uw9VWx23y+WopAuW7x2l6RnTcBX00dajX2cywjQaO/zE7YKBh
+         X4FQbZNB7h/E/lbaBEpIGVhKBDl1xauUn5QBXdZXKAADg4P1lp1kWaG9Kh40RtgF59ZY
+         l8v3HgAogxRQJc85W8/Fs562jil9+nkqMlNtJ2P4gyzyuXu+99ywudhrZFvvV/XiiZNy
+         2d/A==
+X-Forwarded-Encrypted: i=1; AL+hErGPKaBR5A8g3cKxpdhGKoK6sKA8xluZ+nVtZ8ovM7O8cB7dM0ab3QWi8G1YGdoOENfGOVp0AxD6VhDTvw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dBGektYjdTPyDrek5VocZjIl+fSWtM7oOVGqhrrlyZwyCDtgq
+	Ga0wC5tkSAUrg04xQ5jl+7E326fdPqnHv9aYubytnn09/UxsUVLSopnz
+X-Gm-Gg: AZFdTZf8c5mhVw+83vDQM/9S6hqKIhn9XbuSO4+bPhVGuhL0LFeHpDXtBCjCd41VIxI
+	6CqkLPAeNoCCIfDAGNNJ35iyNGQok3RTQgXqNGX2AIXm/xJwJbIch6eMjTbwaiLegPlUQJH7aV1
+	2yXnqs4H3k8oKi9dEH5e0JppWTzK4Wei3GcvPuG+cJsqEMGqmGbRa52FzWc4vwfP5i4ZDyS6t7v
+	RLVk7+Bg4Pc8JGHzNNbhsWkBcIeNOzvPZwTHULuOroqipNRnvUakgAwUUiZ+WkkLdSzUth7kfOP
+	GpXaR15sZxKpimKx0v5wfzn3ZD+t8IhGN7bJ4tA/qfdNkojAU2zSpCuiTfQx21ArnN70O/On58k
+	QQB6/aFapVPVcE6y+rzzytgjbtauwPV8wdURacaNiK4aPp5P+MUR3o9KNFuIagOJRTRps2pTNjB
+	cZWC/9MShv42Ut3IEVmGlqY1LtR7vmg6syp+f0cLQpTAyaik+6b7OeKm46WLk5sMnZZBZZF+O5J
+	A06nId3LZsAqgUnTADkiHEwJhvhXrB4x4w7eF1ohelln6CJpUj7U5h48KALqkcSjyvDEZelLLB4
+	dwyIPjm9pDniUBTkmd5y+2R38XU=
+X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr662970155e9.20.1796154674737;
+        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1098121175e9.12.2026.12.01.11.51.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -127,115 +86,265 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|BN8PR04MB6467:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4ac0d73-517f-4de9-2915-08df4fd51dfe
-X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|19092799006|23010399003|366016|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261021123027099003|11063799006|4143699003|18002099003;
-X-Microsoft-Antispam-Message-Info:
- AWN/2Uzo6kmkoRS35YFt0kqZ+rE02hSsqSLt8HthapF01uiVDzxLuKKfiI/8JQGGjluG1gk8zvljh9/fWd9vhRRIMqbfNV/SZezr7J+4GHkEXIfNVRdLWIrVgGUMunLIgKP0/nQQqJHEeXpz85Do4WYlKZOOiPrS5NaSJXP1r+CBCbfe5rL3F5F5sMC0hnr6sFqqIT1thbp5251s0mpReHI4XFWrBxBxF4UFJgahOYnrfFEeJ+EKMOqbCnJJ1xSZ5F5aszftuXoQDSM42BhtyQxcFLksCNkmhxOGTuObRo9a6eyrikzLUDHS/SZOHjh9RWqsG3K9iJ3y2pss/4/+haOAzTSuxheZDIHlGbRGPL4gyXtiy/YfPSvzjNIv1fB7HKyYdFfTz4oj9ZvAmr/WAkOtRbuKDY87fwGmDtkAl8LOGJUkI+Zs2S1b980siwuAbpYclnEjcJQD0sxxrC2yrdNDDk9Fvqg4eRskuCKkVf0Kr4DJEsgLx3TeOiWHXKwt3kBHBAJbQzEh6Urgm8Ith8PDMAZHoSb3uODB1rIUyNBRDwcT4G1f3++v6+3AeRjp5CKgs6mPwwDJea2c65ThEMFCFhpJYDViMWHUbYCH6rE33BD7o7FAqcxi3MLBOiwj7ENrmEi+LMgIJPDUHPgZ1WGXzyBVB0nvX4SjfuM4r8k=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(19092799006)(23010399003)(366016)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?N0hKODcvNW0zbSthbUNnejdZYkVZL1AvUGtzUU9yeUliTkZOTitQUzlYeXB1?=
- =?utf-8?B?ZHBEWlhBQmxGdVdSeEZCVFJDVi9vSVB5MXJlT3VWNmE0cTlDYXpSd1NJQWlG?=
- =?utf-8?B?Sm5MQzB0Q1FkMVc1YTcrdlVrRzdxa2ZsRWNFdERmZFpZUitYbnFkeUk5V3VU?=
- =?utf-8?B?SnlIQ1d0T3dmeW9SUitDS1QrUEN6ekZjTkVPQ01vMGxaenp4d1BRa2JWTVZ3?=
- =?utf-8?B?R0ltbjhybU5DQUhLeG9vVHhmNWY0WG1UZktTTXg5THBQYnFYNWZRTHRUV0lF?=
- =?utf-8?B?OVVmQ1RuRXlxdUJVdklrQnp6RFJRKzl0TU15azNteXdaM0o5SWxyWnN2dzRu?=
- =?utf-8?B?VEV3N0YyZUF3Q1BmTkFKV3RqNWtJYk1sVW5xS2NOeE50RUdTZ1QyVldNZnRO?=
- =?utf-8?B?cU9ZYVJ5QXZ5ai9HYjU1azBXcHRJRFVxaGR5aGYyWEZjR3U1YmpjUWNaTDFO?=
- =?utf-8?B?SkhPTzA1RWZJNTRETkV1anpqcFhyU0dUVHhsTGtkM293Y2tEQkx1V1Rjb1p3?=
- =?utf-8?B?RW44UUZ0MGRxTmhYZHU5UEorTm0yV2JUY3MveWRscDdKY0dDTlZkOFk1SHA0?=
- =?utf-8?B?U3d0T0Rwclh5dHNsTUM1SUlNaGpRbVJLdHpmank2RUh1TkUyUnNDYnhJOTMx?=
- =?utf-8?B?czk5R1BVcVkzVkRidVZhclhmWERMdHdJYVFDbVhYYVJNWGJtSU1GOWt3d0NX?=
- =?utf-8?B?Y29Ed1A2QkZBQWZubFlVRENzSzJaK0l5bzNGalhkazB4aGxqS3M5Y3N2U0gr?=
- =?utf-8?B?UWUzSlV1eWNTSS94dlI1emdxUzA1VndjbHN1cnpxSjhqWkhVZzI0VENNRmY5?=
- =?utf-8?B?NHREczd4MzBmWmxRVjNEbEYzNW9ZMXBOK3hFcUd1RTQ4UWlLZHpraHc1Y0gx?=
- =?utf-8?B?cU4xSnE2dFZJV2JKRWZueVV0Y3krd0VMajNiSDlWQm5RZU9mcHl6S3lTY1h0?=
- =?utf-8?B?aEhLd0t1bGNQK2ZCWDk2eHUrY0dLSStaZ0txNVhnS09PQ0RSazZBRWgrZENw?=
- =?utf-8?B?bDVyTHllalQxa1VHci9GaS9GY1M4QlJ0V3pFNENWQWEyRHEyVWN0ZEd3N3VV?=
- =?utf-8?B?dytqTHdKM3ZlZ3Z3bTFnbFVQZ0JBZklXM0FnL2RxdTU1VUtndnRlcklHcmk0?=
- =?utf-8?B?MFkyRWZMSWc1V1JWZ0FSSnRyejJHUXQzQkFLSXhhT0xRdkNyRTl6SkN4TDV0?=
- =?utf-8?B?bG1uWUNhalZGVjYySDFud2lIbjk5ZTBiMEZkMFlwUkRNeXdsYXNNR3lnOE1S?=
- =?utf-8?B?QkRBNjhMWE5JK29iTUhlV0V3eTlLclFwMnVtcUI3K05yY3R0b1cvcm5ZVUdH?=
- =?utf-8?B?TlFPUFpURkljRjVmTUV2RXJPYmVDQURwSEpRaFladzNJTWpSa2czdkFEdkZJ?=
- =?utf-8?B?R1NjWHNqQWNGUitjMVZCMzJPWE5iRUZKR2hwZUx3dURwbEZEQjdkOEhJWCtt?=
- =?utf-8?B?RW00b2M3aWhicTdONkV3VTJaOFdvbFhmc3ZBSDk4YUppSjVQbVRRM3B3ZU9h?=
- =?utf-8?B?MUp4QUJuZjJPa2lSelVCL2RWNzZxaGRFajRvSGkrREJFczJFVHpOc2xnVzly?=
- =?utf-8?B?NzFoU3oybld2NXk3UjY5SXgxcnpkKytXbUx4TDBrM0h5dmoxcFZJM1p4MDZT?=
- =?utf-8?B?NktyYU1SWU5IU3ZsTFgwMmFPaDZ0b1k4cVVHZkNyQ2lmNGp4ZndDaHJYSEcx?=
- =?utf-8?B?cFJhems3bkNtMVZRVmxtQ2l0VzRYY3hRU09FVTZQeWFDTmNSYWFJUzRGNUQ4?=
- =?utf-8?B?Wm5WSU1KTWxTaytTTjdPTEhyeHQyVEdoUTBWUm9ja1J0MHhRQllsVytYZzdr?=
- =?utf-8?B?R1JoYUswOWhYcE1VbU1mdWt1QXFPNnUwOTVpcUZKZ3NLMWNGeitwL1BaWEVn?=
- =?utf-8?B?L3ZYNU9JOEJWWGFRbHRQV1pRQ1ZyRm5nY21SeFZLeGFjRjNZaHVBaEtaQXYx?=
- =?utf-8?B?QjFSSnZDc0ZiK1V6Tk43SnhkckxuYzBhbGpaNFNIM1BjaHl0MmVvQVBmeGtj?=
- =?utf-8?B?L0g0RDJ2azdxb3JWVUZtMHBPQ3J0VjF6ZUg3eUQzdDZhbmgvcUtTbzlCMFg1?=
- =?utf-8?B?dWEvZkpRejZDUlhVWTMrRlF1M21Rd09yUFJZMncyQnZEVE93bTZ3QTVVdHM4?=
- =?utf-8?B?WUlHeFlhRS95cElac1NVRzNQcWFWd3JWUFBra093RmRuLzQwUjBYWjFSWFMx?=
- =?utf-8?B?VFhEQVFJSlcvQkRKaVM5a1k3RGFhRXVPaEhYVjVOMnF1Ynl5ZXlIb3RQTHJi?=
- =?utf-8?B?OWh3RHBSQ292eS9kVXRyNnFIcENMelpYTVZ4V2FjWlU3MHkvTnp4Y1BEYlMy?=
- =?utf-8?B?Q2s1ZmJIclExRGYxWExKUEFqbXg0TEd0M0FiR2d0MkpIRHNsbDJjYkovMHJO?=
- =?utf-8?Q?EKIXfgpOjf7HvahI=3D?=
-X-Exchange-RoutingPolicyChecked:
-	gq+t8JxcIYmK4Pt6opBG5dVg8rfbC7TrNl2ATs2tAxlbGRryn5Vgpg8B6+wIZoxC5dEfTshxf4R0KI0C5BDAFmqOt0ZhQ9cuaE3yNZrh1jZ+rIlZKNXoIi1+Zr8jVPbiWsjA2VnX8ijHSh8zbKylCiDJTg2yygo1G0qsWgSDib02Id3+1CqQtoB08DY34G6exIth2vdwNwEaFhZSOdKnlT7Q/cA/zJ3MfE/bldleo0CmcH0nU6GaI9tQ5/WQc2Is9a9VOwLtWbH2JXeAmVlR0/+R80MvOWZR6cN2pTPzlQgW2Zrj4ThNRgeq5ibf8xZYPX8NkcmUajSeDiyKzfIQyA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	xcoXz/qXC4+W4NAV14JPlHK1PmzHI7j/KT3AaUKmHNF1ZoeXBAoOKGFpowhmgQvEvBygzBxAyODavHrTfwBULeZ6QQ2KrrYlUxsX5MKHG1HSUjcYLS8vOGYeP4BoO8VDZrV63D2esaDR9N7du3NAdtp4gYRX3zy6d43cn7hihPxBZtMWzsO8Wm0eH5mMhR9CF11GV79S/RtCNYgxg+FwGoLXIU8nlxivhDzSs6fCy72N3/gmYtWjICucUTAbJNK8sdtx0khzuULpmqDKOlbYsFxCmcniqMEKP+43fI2uHYTzW5qyIuBphpepuBvwz7iPB9aUFpwIS0mDCuaa3HXfCQ09acJxJqww7omV+EUK2heUuS8pYUqP9YSsndlaZxw00Ky9ffFAJv24SrIK3DNMzxWsmiklCzIfmIZPpJfeBPZ3xOghCHv8mKoR6DURayFMyN+Av9gHMseAcr1+k/hMWeaSYW3PPGE2N3M/mX/aQBcFA6bkWgCHzXSdx45GH7mDptWTO7r0eWcizbuA7wZRag7AoW95qFV6WkQzvFhQ5t2opxgC4cVyv+x/2s8h3qnMGraslRs7uYVU42QtG0WyPVRepPwZot6Ki1QydOCRpio0Hi6CbYwFDgma16COdYs1
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4ac0d73-517f-4de9-2915-08df4fd51dfe
-X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:01:26.1271
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z/oD/BGsEnMxYUdHgCKfs85Kw1mrsDf9h0yue002nxgdA/x2Jn5+SBWoRu0NDMC146+ullh+caobk4TC6MKvBPlNafzZCa0xTyT9qr+kb78=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR04MB6467
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 01 Dec 2026 20:51:10 +0100
+Message-Id: <DN9NOW6XVVRI.3M8UC7677DWI@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
+ <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com>
+ <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+ <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
+ <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
+ <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
+ <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
+ <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+In-Reply-To: <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
 
-On 01.12.26 17:07, David Sterba wrote:
-> On Fri, Nov 27, 2026 at 04:05:58PM +0100, Johannes Thumshirn wrote:
->> Save the last allocation of a data extent in the inode and if set use it
->> as a placement hint for a subsequent extent allocation in the extent
->> allocator.
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Mon Nov 30, 2026 at 11:54 PM CET, Amir Goldstein wrote:
+> On Mon, Nov 30, 2026 at 10:25=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
 >>
->> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
->> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
->> ---
->>   fs/btrfs/btrfs_inode.h  | 2 ++
->>   fs/btrfs/inode.c        | 5 +++++
->>   fs/btrfs/ordered-data.c | 7 +++++--
->>   3 files changed, 12 insertions(+), 2 deletions(-)
+> ...
+>
+>> > This is exactly what I was looking for.
+>> > PROJID is only singled out in one place (here) when defining the macro
+>> > and a comment above the macro explains why.
+>> > From this point on the macro describes a trait, which has a very clear
+>> > meaning, without mentioning any specific flag.
+>> >
+>> > Good job, bot ;)
 >>
->> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
->> index ec1b57d95af4..c9893a1e433b 100644
->> --- a/fs/btrfs/btrfs_inode.h
->> +++ b/fs/btrfs/btrfs_inode.h
->> @@ -342,6 +342,8 @@ struct btrfs_inode {
->>   	struct rw_semaphore i_mmap_lock;
->>   
->>   	struct inode vfs_inode;
->> +
->> +	u64 last_alloc;
-> 
-> This increases size of inode, is wrongly placed after the embedded VFS
-> inode.  Have you checked if the size grows? It seems to be used only in
-> zoned mode, so it could be behind an ifdef or potentially merged with
-> another inode item.
-> 
+>> Yes, though, when trying to change the current code to use it, I'm not
+>> liking the name too much, since it seems like it's a subset of
+>> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
+>> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
+>>
+>
+> IDK, you can try _[GS]ET_MASK
+> it's a more accurate description.
 
-In both debug and non-debug it sits on its own cacheline. If I move it 
-it will make things worse. I can ifdef of cause, but I doubt cacheline 
-accesses make a difference here.
+(definition reminder:)
 
-> If this is meant only for zoned mode the name could reflect it too.
+/*
+ * Writable xflags used to check and convert from masked request to unmaske=
+d
+ * request.
+ * Includes FS_XFLAG_PROJID because masked requests use it but unmasked
+ * filesystems that support fsx_projid don't know about it (because
+ * FS_IOC_FSSETXATTR has no FS_XFLAG_PROJID bit).
+ */
+#define FSX_FSXATTR_SET_MASK \
+	((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
 
-At the moment it is only used in zoned mode, but it isn't necessary a 
-zoned only thing and can easily be lifted.
+
+Which of these do you think is better?
+
+FSX_FSXATTR_SET_MASK
+FSX_SET_MASK
+FSX_UNMASK_CONV_MASK
+FSX_UNMASKED_SET_MASK
+FSX_CONVERT_SET_MASK
+FSX_COMPAT_SET_MASK
+
+Thanks,
+koraynilay
+
+>> >> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (a=
+nd
+>> >> so also FS_XFLAGS_FSXATTR_RW)
+>> >
+>> > This reduces readability considerably IMO.
+>> > There needs to be a clear separation between the
+>> > flag macros and the flag collection macros (traits if you will).
+>>
+>> Hmm, fair, I proposed this change because the names are getting a bit
+>> long and formatting the code is harder, also they have FLAG*S* that can
+>> indicate it's a collection, but that's easily missable (and indeed, I
+>> can never remember if it's FS_XFLAG_MASK or FS_XFLAGS_MASK, one more
+>> reason removing the _MASK may be beneficial, at least to me lol).
+>>
+>> >> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
+>> >> FS_FILE_ATTR_MASK, so it's not too long.
+>> >
+>> > Losing the FS_XFLAGS_ prefix is not good IMO.
+>> > I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
+>> > to be consistent with the rest of the collection/trait macros.
+>>
+>> Hmm, right, FS_XFLAGS_FILEATTR_MASK does indeed look better, though it
+>> is getting a bit hard to distinguish between them when they have such a
+>> long prefix.
+>>
+>> FS_*_FL are easier to read.
+>> Actually, could we maybe do something like FSX_ as prefix, if the FS_
+>> prefix is not that important?
+>
+> It's not that important, but..
+>
+>>
+>> FSX_IMMUTABLE
+>
+> This is in the uapi and changing them in kernel will be a lot of churn
+>
+>> FSX_PROJID
+>>
+>> FSX_RDONLY_MASK
+>> FSX_FSXATTR_MASK
+>> FSX_FILEATTR_MASK
+>
+> Those are fine by me
+>
+>>
+>> or if FS_ is important:
+>>
+>> FS_FSX_IMMUTABLE
+>> FS_FSX_PROJID
+>
+> Those not for same reason
+>
+>>
+>> FS_FSX_RDONLY_MASK
+>> FS_FSX_FSXATTR_MASK
+>> FS_FSX_FILEATTR_MASK
+>
+> Those fine
+>
+>>
+>> or maybe?
+>>
+>> FS_XFL_IMMUTABLE
+>> FS_XFL_PROJID
+>>
+>> FS_XFL_RDONLY_MASK
+>> FS_XFL_FSXATTR_MASK
+>> FS_XFL_FILEATTR_MASK
+>
+> Those are worse than all of the above IMO
+>
+>>
+>> or something else that is shorter, idk.
+>>
+>> >>
+>> >> And at this point, we should consider all _MASKs to be frozen and onl=
+y
+>> >> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
+>> >> flags.
+>> >
+>> > This is something that we can definitely document as a guideline -
+>> > use the latest v1 syscall uapi for new flags, with the exception of
+>> > xflags for existing FS_*_FL flags.
+>>
+>> Yes.
+>>
+>> > However, a filesystem can only report a new flag after it has opted in=
+to
+>> > masks,
+>>
+>> Report as RW or as RO?
+>>
+>> Since for RO reporting it doesn't need to, it just needs to do that for
+>> get (and actually, only for the wanted xflag, it probably doesn't even
+>> need to report all its xflags in rw/ro masks apart from e.g. MAYSHARE...
+>> or maybe not even in the masks, since on the set path vfs treats it as a
+>> "legacy RMW"/VER0 filesystem).
+>>
+>
+> Whatever guideline you write - if it makes sense its good,
+>
+>> > so if a new flag requires converting many filesystems,
+>> > it may not be realistic to maintain the freeze rule.
+>> >
+>> > Hopefully, the work on the may-share flag came just at the right time
+>> > to allow for the ro_mask exception, so observing the guideline for
+>> > new read-only flags seems doable.
+>>
+>> Yes, MAYSHARE for testing read-only, BTIME for testing read-write (and
+>> read-only).
+>>
+>> >
+>> >>
+>> >> so:
+>> >>
+>> >> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
+>> >> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
+>> >>
+>> >> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
+>> >> (MAYSHARE, BTIME, ...).
+>> >>
+>> >
+>> > Yes, it sounds like we are converging :)
+>>
+>> Yes, though that has been my thinking since the first time I wrote
+>> "FS_FILE_ATTR_MASK" for the ptime patch :D
+>>
+>
+> Yeh this is a tough one
+> and this is before the patch set got review from a wider audience...
+> I praise your perseverance.
+>
+>
+>> >> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
+>> >> > FS_XFLAGS_FSXATTR_MASK?
+>> >> > Is there more to it than that?
+>> >>
+>> >> Currently it's set like this, and there shouldn't be anything more to
+>> >> it.
+>> >>
+>> >
+>> > Nice. Looking forward to v4.
+>> > I hope I have some time to rest before, but probably not :)
+>>
+>> I should take >=3D 1 breaks too instead of working on this when I'm not
+>> doing other stuff, but I already know I won't :)
+>>
+>
+> Maybe if there is AI outage you can rest :D
+>
+> Thanks,
+> Amir.
+
+
+
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw8lLgAKCRDmj22qf5IG
+XELsAPwNuKdSnH9OOeUU0WOCuwQ93MlYlu4XpqnAszCzIazLZwEAlbCctyrVKNRO
+p6mjzQjs269WDvMM69lAx1TvLY+PiQc=
+=m5MA
+-----END PGP SIGNATURE-----
+
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f--

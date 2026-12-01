@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111847;
-	b=DD5Y2BiGFvSGXDoUoqz+FzrzYlMsa1hTi1GJYqfHu3luLH7zPI+jzP8i/E6N53Hw2YZz
-	 lNeMPelfR527C+Har+ogDW8BymHcl++hnr6ZKKkApFag5noIReisyIwaVPV71vFkAq2Us
-	 ywsXYYupoxv3RVtKV+WMNlM2jggmGIAZOnKcglJjk9yz86a4+YE8ALweQ6c+RgznfpnR2
-	 HYnyhjzw5JkoAOgSEZsS1l9CAuDhncVVbHXnIEKSaGocPu7mZaVVaL8XdKxIBAEvHEINy
-	 0aOZnj66ZZTWptISOtwZN0XWm7Ed9NhPY/ODph9GhGOttWHU3auCnFwQGP1mml2Zp/g==
+	t=1796111849;
+	b=D7Q1c4zW5xAi/tDEiREw2PsW1xgKTSRA8BzlbpdM0c5kVpUY+EYi9axe+BE9Lzu4qsRp
+	 6cXAJIn262UxeOSGs3G9+q3QWDFuznveT6AECHV9okeAnSnx4hTCRdD0Tn8Fm8f2+TDOa
+	 cpaKrSemdE88vp2foLkZlDXLTDlHDrYHUc9bNjKsseK6LP90S6xAKf4SJVXRbYcdQU4qt
+	 sUsal1XCU0VcRMHyK3ohSnQGz3oMQS62ZOchAv66fNqDo2wfDEaAZVPB5tT3YqUmAtO5N
+	 /Oa8wz0bZA/D8fOThr0COwBF4P+sCEBtgAXmsGxNOdTrZexuFy0zambIv50fBnsUtNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111849;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=knXpnjsGgLoz3MfxIW2VXPKRe89PW6CxajOCx8JvqBE=;
-	b=Ho+O0B9uTElMUTofshbYxkTGlUDpCnSm1M4GqF5Oe2ngo6m2XmKtEKFGc9REuQoz8tRC
-	 x4Am8gYHBIWB/wm8IolKOEz6YbwaBKPQakIFaalICiwav1fLFWMAVB9I3S2dvUtWnFReP
-	 extFd94ah5JRGDHOjTDUav2QspbM/gy5gxJ0uJJ1B8uae/hOWEBtcGk4AUzcKcrZ97vWx
-	 /07+hi3UecnCsVNcuT+GfVZxWWfrtEhlhcRRC7ojvn/ly0OVBUHnaR1y33cf2n1v0aGjl
-	 /vxmKUGHIWt1TnSTtzu7AwCDPREJgieMFuSvAtWUp1gyBa8+nE6LMeheQgAXLVLFVpg==
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=K/nS9/IrYf4op/Bm/97Xv9SgB44tp/xMk2LPlXU9I6c=;
+	b=0VpT6avkSMfD3fsyftyU7w+xWiZJ8iIRY4IiASbrc5KsFc7fk8gSKCuOYghNiChKKBv4
+	 ZEzlu9ipIWE+dKlocDdFms/9W0ic3D/mKVcRNxU7VOCsNmnFi9x16P2asrkBMJX0kHl6a
+	 LWHH1Y1ZmfqlT8fhwaR2x/hdCTvEQDA1uNArbdZrL13ylrkXp4LE6U1BJZvTkHrFjW5QU
+	 HHxhn+1E0RBgsgVWk6ZII5Pht8l540aqzI+I/bzIPiu4ELt6ffIMU9YNjsQc8RyV33PUK
+	 NB2YRZcFD7Uu//g5AhVWm46wa/noW2GGqJqLoZGLiBswPkQD9DTuP+Q22za4Nvosn1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QiraULxs;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QiraULxs;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="NrVt/B0I";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="NrVt/B0I";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BB6606A325
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BB6606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB95606A334
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EB95606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QiraULxs;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QiraULxs
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=NrVt/B0I;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=NrVt/B0I
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id C6A97223AD
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:24 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 676481F78A
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111844; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111846; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=knXpnjsGgLoz3MfxIW2VXPKRe89PW6CxajOCx8JvqBE=;
-	b=QiraULxskTXtwTBHkEZFq3lx3NuX9rSqE9VgiY9T5MHa2NsCQ4J+4HmgBpnd2MW0XeL0Sx
-	usLZ7i14I+HLU6soQ0IX16U8Gmzx9XJeC22WWMsLQ4c95+eI79HWY7PeQBEVVyZIm9/Vdv
-	hTmbrjcR2S1MsOsbU2pwHDvUvUVaOj4=
-Authentication-Results: smtp-out1.suse.de;
-	none
+	bh=K/nS9/IrYf4op/Bm/97Xv9SgB44tp/xMk2LPlXU9I6c=;
+	b=NrVt/B0I+3K33ezVL3z8Qz/JzWEt1zGZco/BTDexaUGEkYPtcpbHEXE9KwPkRd/B7S31Lt
+	nfNiou7urXdDCPJWf6CaA4rvgTyKcibgyOkhRgWyZCJuZE6KIwCkiBtXfTK1zb1BwaREYt
+	aIUl1qlnsiV8/scNhVbHq0Shc280F+s=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b="NrVt/B0I"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796111844; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796111846; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=knXpnjsGgLoz3MfxIW2VXPKRe89PW6CxajOCx8JvqBE=;
-	b=QiraULxskTXtwTBHkEZFq3lx3NuX9rSqE9VgiY9T5MHa2NsCQ4J+4HmgBpnd2MW0XeL0Sx
-	usLZ7i14I+HLU6soQ0IX16U8Gmzx9XJeC22WWMsLQ4c95+eI79HWY7PeQBEVVyZIm9/Vdv
-	hTmbrjcR2S1MsOsbU2pwHDvUvUVaOj4=
+	bh=K/nS9/IrYf4op/Bm/97Xv9SgB44tp/xMk2LPlXU9I6c=;
+	b=NrVt/B0I+3K33ezVL3z8Qz/JzWEt1zGZco/BTDexaUGEkYPtcpbHEXE9KwPkRd/B7S31Lt
+	nfNiou7urXdDCPJWf6CaA4rvgTyKcibgyOkhRgWyZCJuZE6KIwCkiBtXfTK1zb1BwaREYt
+	aIUl1qlnsiV8/scNhVbHq0Shc280F+s=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A9E91134E9
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:23 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4C6E5134E9
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 07:57:24 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id WbkGJ9h9DmsnMgAAD6G6ig:T7
+	id WbkGJ9h9DmsnMgAAD6G6ig:T8
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:23 +0000
+	for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 07:57:24 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 06/15] btrfs-progs: rust: fs: add device scanning with libblkid for multi-device filesystems
-Date: Tue,  1 Dec 2026 18:26:41 +1030
-Message-ID: <7c71b13f4eb39d6ee95c32ba697b5c4cc4eb4823.1796111695.git.wqu@suse.com>
+Subject: [PATCH 07/15] btrfs-progs: rust: implement btrfs_print_node in print_tree
+Date: Tue,  1 Dec 2026 18:26:42 +1030
+Message-ID: <442353961ad819e44cfc205472fe1b96a9a0f1e9.1796111695.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796111695.git.wqu@suse.com>
 References: <cover.1796111695.git.wqu@suse.com>
@@ -91,595 +92,559 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00];
+X-Spamd-Result: default: False [-12.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	FROM_EQ_ENVFROM(0.00)[];
+	MX_GOOD(-0.01)[];
 	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
-X-Spam-Level: 
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+];
+	MIME_TRACE(0.00)[0:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
 X-Spam-Flag: NO
+X-Spam-Score: -12.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 676481F78A
 
-Use libblkid-rs to implement device discovery inspired by
-btrfs_scan_devices().
+Implement print_node() and print_header_info() in print_tree.rs,
+mirroring btrfs_print_tree() from kernel-shared/print-tree.c.
 
-When opening a filesystem with Fs::open(), if superblock.num_devices > 1,
-scan_devices() queries the libblkid cache for all block devices with
-TYPE=btrfs, checks candidate superblocks for matching fsid and
-metadata_uuid, and registers unique devices until all filesystem members
-are found.
+print_node() takes &Fs and a node &View<'_>, computes the free space
+using fs.nodesize, formats the node header (bytenr, level, items,
+free space, generation, owner, flags, backref revision, and UUIDs),
+and formats each KeyPtr entry with print_key().
+
+Also add print_tree() and btrfs-rs inspect-internal dump-tree supporting
+-b <bytenr> to dump and verify tree blocks without unused code warnings.
 ---
- rust/Cargo.lock       | 330 ++++++++++++++++++++++++++++++++++++++++++
- rust/Cargo.toml       |   1 +
- rust/src/fs/device.rs |  60 ++++++++
- rust/src/fs/mod.rs    |   9 +-
- 4 files changed, 398 insertions(+), 2 deletions(-)
+ rust/src/cmds/inspect_dump_tree.rs | 271 +++++++++++++++++++++++++++++
+ rust/src/cmds/inspect_internal.rs  |   5 +-
+ rust/src/cmds/mod.rs               |   1 +
+ rust/src/print_tree.rs             | 161 ++++++++++++++++-
+ 4 files changed, 435 insertions(+), 3 deletions(-)
+ create mode 100644 rust/src/cmds/inspect_dump_tree.rs
 
-diff --git a/rust/Cargo.lock b/rust/Cargo.lock
-index 51750379a617..54b2db544fab 100644
---- a/rust/Cargo.lock
-+++ b/rust/Cargo.lock
-@@ -2,6 +2,15 @@
- # It is not intended for manual editing.
- version = 4
- 
-+[[package]]
-+name = "aho-corasick"
-+version = "1.1.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
-+dependencies = [
-+ "memchr",
-+]
+diff --git a/rust/src/cmds/inspect_dump_tree.rs b/rust/src/cmds/inspect_dump_tree.rs
+new file mode 100644
+index 000000000000..a01e764c4b82
+--- /dev/null
++++ b/rust/src/cmds/inspect_dump_tree.rs
+@@ -0,0 +1,271 @@
++//! `btrfs-rs inspect-internal dump-tree`, see `cmds/inspect-dump-tree.c`.
 +
- [[package]]
- name = "anstream"
- version = "1.0.0"
-@@ -52,6 +61,32 @@ dependencies = [
-  "windows-sys",
- ]
- 
-+[[package]]
-+name = "bindgen"
-+version = "0.72.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
-+dependencies = [
-+ "bitflags",
-+ "cexpr",
-+ "clang-sys",
-+ "itertools",
-+ "log",
-+ "prettyplease",
-+ "proc-macro2",
-+ "quote",
-+ "regex",
-+ "rustc-hash",
-+ "shlex 1.3.0",
-+ "syn 2.0.119",
-+]
++use std::io::{self, BufWriter, Write};
++use std::path::PathBuf;
 +
-+[[package]]
-+name = "bitflags"
-+version = "2.13.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++use btrfs_rs::disk::block;
++use btrfs_rs::fs::tree_block::{read_tree_block, Check};
++use btrfs_rs::fs::Fs;
++use clap::Args as ClapArgs;
 +
- [[package]]
- name = "blake2"
- version = "0.10.6"
-@@ -77,17 +112,54 @@ dependencies = [
-  "blake2",
-  "clap",
-  "crc32c",
-+ "libblkid-rs",
-  "sha2",
-  "xxhash-rust",
-  "zerocopy",
- ]
- 
-+[[package]]
-+name = "bumpalo"
-+version = "3.20.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
++use super::{Failed, Result};
++use crate::messages::error_flushing;
++use crate::print_tree::print_tree;
 +
-+[[package]]
-+name = "cc"
-+version = "1.12.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+dependencies = [
-+ "find-msvc-tools",
-+ "shlex 2.0.1",
-+]
++#[derive(ClapArgs)]
++#[command(override_usage = "btrfs-rs inspect-internal dump-tree [options] <device>")]
++pub struct Args {
++    /// specify block bytenr to dump (can be specified multiple times)
++    #[arg(short = 'b', long = "block", action = clap::ArgAction::Append)]
++    pub block: Vec<u64>,
 +
-+[[package]]
-+name = "cexpr"
-+version = "0.6.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766"
-+dependencies = [
-+ "nom",
-+]
-+
- [[package]]
- name = "cfg-if"
- version = "1.0.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
- 
-+[[package]]
-+name = "clang-sys"
-+version = "1.9.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "157a8ba7b480713b56f4c09fd13fc3e0a22a5dfab8097ba61cbc5feef950788a"
-+dependencies = [
-+ "glob",
-+ "libc",
-+ "libloading",
-+]
-+
- [[package]]
- name = "clap"
- version = "4.6.10"
-@@ -173,6 +245,42 @@ dependencies = [
-  "subtle",
- ]
- 
-+[[package]]
-+name = "either"
-+version = "1.19.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
-+
-+[[package]]
-+name = "find-msvc-tools"
-+version = "0.1.16"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
-+
-+[[package]]
-+name = "futures-core"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
-+
-+[[package]]
-+name = "futures-task"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
-+
-+[[package]]
-+name = "futures-util"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
-+dependencies = [
-+ "futures-core",
-+ "futures-task",
-+ "pin-project-lite",
-+ "slab",
-+]
-+
- [[package]]
- name = "generic-array"
- version = "0.14.7"
-@@ -183,6 +291,12 @@ dependencies = [
-  "version_check",
- ]
- 
-+[[package]]
-+name = "glob"
-+version = "0.3.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
-+
- [[package]]
- name = "heck"
- version = "0.5.0"
-@@ -195,18 +309,121 @@ version = "1.70.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
- 
-+[[package]]
-+name = "itertools"
-+version = "0.13.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186"
-+dependencies = [
-+ "either",
-+]
-+
-+[[package]]
-+name = "js-sys"
-+version = "0.3.107"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
-+dependencies = [
-+ "cfg-if",
-+ "futures-util",
-+ "wasm-bindgen",
-+]
-+
-+[[package]]
-+name = "libblkid-rs"
-+version = "0.4.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f6eee640d2d3e939915ef2576b4d0d6aa4d40d96b37cfbcec38c3c1ff7d4f221"
-+dependencies = [
-+ "either",
-+ "libblkid-rs-sys",
-+ "libc",
-+ "uuid",
-+]
-+
-+[[package]]
-+name = "libblkid-rs-sys"
-+version = "0.3.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5a49302d1b1c51dd61f0ae7bc3f3700ab812250866716013eb1b0921ba089476"
-+dependencies = [
-+ "bindgen",
-+ "cc",
-+ "pkg-config",
-+]
-+
- [[package]]
- name = "libc"
- version = "0.2.191"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
-+[[package]]
-+name = "libloading"
-+version = "0.8.9"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55"
-+dependencies = [
-+ "cfg-if",
-+ "windows-link",
-+]
-+
-+[[package]]
-+name = "log"
-+version = "0.4.35"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
-+
-+[[package]]
-+name = "memchr"
-+version = "2.8.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-+
-+[[package]]
-+name = "minimal-lexical"
-+version = "0.2.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
-+
-+[[package]]
-+name = "nom"
-+version = "7.1.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
-+dependencies = [
-+ "memchr",
-+ "minimal-lexical",
-+]
-+
- [[package]]
- name = "once_cell_polyfill"
- version = "1.70.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
- 
-+[[package]]
-+name = "pin-project-lite"
-+version = "0.2.18"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
-+
-+[[package]]
-+name = "pkg-config"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
-+
-+[[package]]
-+name = "prettyplease"
-+version = "0.2.37"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
-+dependencies = [
-+ "proc-macro2",
-+ "syn 2.0.119",
-+]
-+
- [[package]]
- name = "proc-macro2"
- version = "1.0.107"
-@@ -225,6 +442,41 @@ dependencies = [
-  "proc-macro2",
- ]
- 
-+[[package]]
-+name = "regex"
-+version = "1.13.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
-+dependencies = [
-+ "aho-corasick",
-+ "memchr",
-+ "regex-automata",
-+ "regex-syntax",
-+]
-+
-+[[package]]
-+name = "regex-automata"
-+version = "0.4.19"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
-+dependencies = [
-+ "aho-corasick",
-+ "memchr",
-+ "regex-syntax",
-+]
-+
-+[[package]]
-+name = "regex-syntax"
-+version = "0.8.12"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
-+
-+[[package]]
-+name = "rustc-hash"
-+version = "2.1.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
-+
- [[package]]
- name = "rustc_version"
- version = "0.4.1"
-@@ -234,6 +486,12 @@ dependencies = [
-  "semver",
- ]
- 
-+[[package]]
-+name = "rustversion"
-+version = "1.0.23"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-+
- [[package]]
- name = "semver"
- version = "1.0.28"
-@@ -251,6 +509,24 @@ dependencies = [
-  "digest",
- ]
- 
-+[[package]]
-+name = "shlex"
-+version = "1.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
-+
-+[[package]]
-+name = "shlex"
-+version = "2.0.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
-+
-+[[package]]
-+name = "slab"
-+version = "0.4.12"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
-+
- [[package]]
- name = "strsim"
- version = "0.11.1"
-@@ -303,12 +579,66 @@ version = "0.2.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
- 
-+[[package]]
-+name = "uuid"
-+version = "1.29.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
-+dependencies = [
-+ "js-sys",
-+ "wasm-bindgen",
-+]
-+
- [[package]]
- name = "version_check"
- version = "0.9.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
- 
-+[[package]]
-+name = "wasm-bindgen"
-+version = "0.2.130"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
-+dependencies = [
-+ "cfg-if",
-+ "rustversion",
-+ "wasm-bindgen-macro",
-+ "wasm-bindgen-shared",
-+]
-+
-+[[package]]
-+name = "wasm-bindgen-macro"
-+version = "0.2.130"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
-+dependencies = [
-+ "quote",
-+ "wasm-bindgen-macro-support",
-+]
-+
-+[[package]]
-+name = "wasm-bindgen-macro-support"
-+version = "0.2.130"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
-+dependencies = [
-+ "bumpalo",
-+ "proc-macro2",
-+ "quote",
-+ "syn 3.0.10",
-+ "wasm-bindgen-shared",
-+]
-+
-+[[package]]
-+name = "wasm-bindgen-shared"
-+version = "0.2.130"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
-+dependencies = [
-+ "unicode-ident",
-+]
-+
- [[package]]
- name = "windows-link"
- version = "0.2.1"
-diff --git a/rust/Cargo.toml b/rust/Cargo.toml
-index 1353123f34aa..c253623fe1e6 100644
---- a/rust/Cargo.toml
-+++ b/rust/Cargo.toml
-@@ -13,3 +13,4 @@ crc32c = "0.6"
- xxhash-rust = { version = "0.8", features = ["xxh64"] }
- sha2 = "0.10"
- blake2 = "0.10"
-+libblkid-rs = "0.4.2"
-diff --git a/rust/src/fs/device.rs b/rust/src/fs/device.rs
-index 40d617e22cb3..2e48588348e9 100644
---- a/rust/src/fs/device.rs
-+++ b/rust/src/fs/device.rs
-@@ -4,6 +4,9 @@ use std::fs::File;
- use std::os::unix::fs::FileExt;
- use std::path::{Path, PathBuf};
- 
-+use libblkid_rs::BlkidCache;
-+
-+use crate::disk::consts::super_offset;
- use crate::disk::SuperBlock;
- 
- use crate::fs::error::{Error, Result};
-@@ -48,3 +51,60 @@ pub fn open_device(path: &Path, sb_bytenr: u64) -> Result<(Device, Box<SuperBloc
-     };
-     Ok((device, sb))
- }
-+
-+/// Query all devices recognized as Btrfs by `libblkid`, like `btrfs_scan_devices()`.
-+pub fn scan_btrfs_devices_blkid() -> Vec<PathBuf> {
-+    let mut paths = Vec::new();
-+    let Ok(mut cache) = BlkidCache::get_cache(None) else {
-+        return paths;
-+    };
-+    if cache.probe_all().is_err() {
-+        return paths;
-+    }
-+    let Ok(iter) = cache.iter().search("TYPE", "btrfs") else {
-+        return paths;
-+    };
-+    for dev in iter {
-+        if let Ok(path) = dev.devname() {
-+            paths.push(path);
-+        }
-+    }
-+    paths
++    /// device to read
++    pub device: PathBuf,
 +}
 +
-+/// Scan for other devices belonging to the filesystem of `superblock` using
-+/// `libblkid-rs`, like `btrfs_scan_devices()`.
-+pub fn scan_devices(
-+    first_device_path: &Path,
-+    superblock: &SuperBlock,
-+    known_devices: &mut Vec<Device>,
-+) {
-+    let target_count = superblock.num_devices.get() as usize;
-+    if known_devices.len() >= target_count {
-+        return;
++pub fn run(args: Args) -> Result {
++    let mut out = BufWriter::new(io::stdout().lock());
++
++    if args.block.is_empty() {
++        error_flushing(
++            &mut out,
++            "dumping the whole tree is not supported yet; please specify -b <bytenr>",
++        );
++        return Err(Failed);
 +    }
 +
-+    let sb_bytenr = super_offset(0);
-+    for path in scan_btrfs_devices_blkid() {
-+        if path == first_device_path {
-+            continue;
++    let fs = match Fs::open(&args.device) {
++        Ok(fs) => fs,
++        Err(e) => {
++            error_flushing(
++                &mut out,
++                format!("unable to open {}: {e}", args.device.display()),
++            );
++            return Err(Failed);
 +        }
++    };
 +
-+        let Ok((device, sb)) = open_device(&path, sb_bytenr) else {
-+            continue;
++    let mut blocks = args.block;
++    blocks.sort_unstable();
++    blocks.dedup();
++
++    for bytenr in blocks {
++        let buf = match read_tree_block(&fs, bytenr, &Check::default()) {
++            Ok(buf) => buf,
++            Err(e) => {
++                error_flushing(
++                    &mut out,
++                    format!("failed to read tree block at {bytenr}: {e}"),
++                );
++                return Err(Failed);
++            }
 +        };
 +
-+        if sb.fsid != superblock.fsid || sb.metadata_uuid != superblock.metadata_uuid {
-+            continue;
-+        }
++        let view = match block::parse_block(&buf) {
++            Ok(view) => view,
++            Err(e) => {
++                error_flushing(&mut out, format!("corrupted tree block at {bytenr}: {e}"));
++                return Err(Failed);
++            }
++        };
 +
-+        if known_devices.iter().any(|d| d.devid == device.devid) {
-+            continue;
-+        }
-+
-+        known_devices.push(device);
-+        if known_devices.len() >= target_count {
-+            break;
++        if let Err(e) = print_tree(&mut out, &fs, &view) {
++            error_flushing(
++                &mut out,
++                format!("failed to print tree block at {bytenr}: {e}"),
++            );
++            return Err(Failed);
 +        }
 +    }
++
++    out.flush()?;
++    Ok(())
 +}
-diff --git a/rust/src/fs/mod.rs b/rust/src/fs/mod.rs
-index e9843348b8b8..c257b08aab44 100644
---- a/rust/src/fs/mod.rs
-+++ b/rust/src/fs/mod.rs
-@@ -16,7 +16,7 @@ use crate::disk::block::{self, item_data, View};
- use crate::disk::consts::{incompat, objectid, super_offset};
- use crate::disk::{Key, KeyType, SuperBlock};
- 
--use crate::fs::device::{open_device, Device};
-+use crate::fs::device::{open_device, scan_devices, Device};
- use crate::fs::superblock::check_compatibility;
- use crate::fs::tree_block::{read_tree_block, Check};
- use crate::fs::volumes::{parse_chunk, read_sys_array, ChunkMap};
-@@ -49,12 +49,17 @@ pub struct Fs {
- 
- impl Fs {
-     /// Open the filesystem of `device`, with the primary superblock of it.
-+    /// If the filesystem has multiple devices, scans for the other devices
-+    /// using `libblkid`.
-     pub fn open(device: &Path) -> Result<Fs> {
-         let sb_bytenr = super_offset(0);
-         let (first, superblock) = open_device(device, sb_bytenr)?;
-         check_compatibility(&superblock)?;
- 
--        let devices = vec![first];
-+        let mut devices = vec![first];
-+        if superblock.num_devices.get() > 1 {
-+            scan_devices(device, &superblock, &mut devices);
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use btrfs_rs::disk::consts::{block_group, csum_type, limits, magic, objectid, super_offset};
++    use btrfs_rs::disk::{csum, Chunk, DiskKey, Header, Item, KeyPtr, KeyType, SuperBlock};
++    use btrfs_rs::sizes::*;
++    use zerocopy::{FromZeros, IntoBytes};
++
++    const CHUNK_ROOT: u64 = 0x110000;
++    const SYSTEM_START: u64 = 0x100000;
++    const NODESIZE: usize = SZ_16K;
++    const HEADER_SIZE: usize = size_of::<Header>();
++
++    fn chunk_item(flags: u64, start: u64) -> Vec<u8> {
++        let mut chunk = Chunk::new_zeroed();
++        chunk.length = (SZ_1M as u64).into();
++        chunk.stripe_len = (SZ_64K as u64).into();
++        chunk.r#type = flags.into();
++        chunk.sector_size = (SZ_4K as u32).into();
++        chunk.num_stripes = 1.into();
++        chunk.sub_stripes = 1.into();
++        chunk.stripe.devid = 1.into();
++        chunk.stripe.offset = start.into();
++        chunk.as_bytes().to_vec()
++    }
++
++    fn chunk_key(start: u64) -> DiskKey {
++        DiskKey {
++            objectid: objectid::FIRST_CHUNK_TREE.into(),
++            r#type: KeyType::CHUNK_ITEM.0,
++            offset: start.into(),
 +        }
++    }
++
++    fn chunk_tree_leaf() -> Vec<u8> {
++        let mut header = Header::new_zeroed();
++        header.bytenr = CHUNK_ROOT.into();
++        header.level = 0;
++        header.nritems = 1.into();
++        header.owner = objectid::CHUNK_TREE.into();
++        header.generation = 5.into();
++        header.fsid = [0x11; 16];
++
++        let chunks = [(SYSTEM_START, chunk_item(block_group::SYSTEM, SYSTEM_START))];
++        let mut buf = vec![0u8; NODESIZE];
++        buf[..HEADER_SIZE].copy_from_slice(header.as_bytes());
++
++        let mut data_end = NODESIZE - HEADER_SIZE;
++        for (i, (start, data)) in chunks.iter().enumerate() {
++            data_end -= data.len();
++            let item = Item {
++                key: chunk_key(*start),
++                offset: (data_end as u32).into(),
++                size: (data.len() as u32).into(),
++            };
++            let at = HEADER_SIZE + i * size_of::<Item>();
++            buf[at..at + size_of::<Item>()].copy_from_slice(item.as_bytes());
++            buf[HEADER_SIZE + data_end..][..data.len()].copy_from_slice(data);
++        }
++        let csum = csum::compute(csum_type::CRC32, &buf[limits::CSUM_SIZE..]).unwrap();
++        buf[..limits::CSUM_SIZE].copy_from_slice(&csum);
++        buf
++    }
++
++    fn node_block(bytenr: u64, child_bytenr: u64) -> Vec<u8> {
++        let mut header = Header::new_zeroed();
++        header.bytenr = bytenr.into();
++        header.level = 1;
++        header.nritems = 1.into();
++        header.owner = objectid::FS_TREE.into();
++        header.generation = 6.into();
++        header.fsid = [0x11; 16];
++
++        let mut ptr = KeyPtr::new_zeroed();
++        ptr.key.objectid = 256.into();
++        ptr.key.r#type = KeyType::INODE_ITEM.0;
++        ptr.key.offset = 0.into();
++        ptr.blockptr = child_bytenr.into();
++        ptr.generation = 6.into();
++
++        let mut buf = vec![0u8; NODESIZE];
++        buf[..HEADER_SIZE].copy_from_slice(header.as_bytes());
++        buf[HEADER_SIZE..HEADER_SIZE + size_of::<KeyPtr>()].copy_from_slice(ptr.as_bytes());
++
++        let csum = csum::compute(csum_type::CRC32, &buf[limits::CSUM_SIZE..]).unwrap();
++        buf[..limits::CSUM_SIZE].copy_from_slice(&csum);
++        buf
++    }
++
++    fn device_image_with_node(node_bytenr: u64) -> Vec<u8> {
++        let mut sb = SuperBlock::new_zeroed();
++        sb.bytenr = super_offset(0).into();
++        sb.magic = magic::BTRFS.into();
++        sb.csum_type = csum_type::CRC32.into();
++        sb.fsid = [0x11; 16];
++        sb.dev_item.fsid = [0x11; 16];
++        sb.nodesize = (SZ_16K as u32).into();
++        sb.sectorsize = (SZ_4K as u32).into();
++        sb.stripesize = (SZ_4K as u32).into();
++        sb.total_bytes = (SZ_64M as u64).into();
++        sb.bytes_used = (SZ_1M as u64).into();
++        sb.num_devices = 1.into();
++        sb.chunk_root = CHUNK_ROOT.into();
++        sb.chunk_root_generation = 5.into();
++        sb.root = node_bytenr.into();
++        sb.generation = 6.into();
++        sb.dev_item.devid = 1.into();
++
++        let array = [
++            chunk_key(SYSTEM_START).as_bytes(),
++            &chunk_item(block_group::SYSTEM, SYSTEM_START),
++        ]
++        .concat();
++        sb.sys_chunk_array_size = (array.len() as u32).into();
++        sb.sys_chunk_array[..array.len()].copy_from_slice(&array);
++
++        let csum = csum::compute(csum_type::CRC32, &sb.as_bytes()[limits::CSUM_SIZE..]).unwrap();
++        sb.csum = csum;
++
++        let mut image = vec![0u8; 3 * SZ_1M];
++        image[super_offset(0) as usize..][..SZ_4K].copy_from_slice(sb.as_bytes());
++        image[CHUNK_ROOT as usize..][..NODESIZE].copy_from_slice(&chunk_tree_leaf());
++        image[node_bytenr as usize..][..NODESIZE]
++            .copy_from_slice(&node_block(node_bytenr, CHUNK_ROOT));
++        image
++    }
++
++    struct TestDevice(PathBuf);
++
++    impl TestDevice {
++        fn new(name: &str, image: &[u8]) -> TestDevice {
++            let path = std::env::temp_dir()
++                .join(format!("btrfs-dump-tree-{}-{name}.img", std::process::id()));
++            std::fs::write(&path, image).unwrap();
++            TestDevice(path)
++        }
++    }
++
++    impl Drop for TestDevice {
++        fn drop(&mut self) {
++            let _ = std::fs::remove_file(&self.0);
++        }
++    }
++
++    #[test]
++    fn dump_tree_without_block_option_is_rejected() {
++        let dev = TestDevice::new("noblock", &device_image_with_node(0x120000));
++        let args = Args {
++            block: Vec::new(),
++            device: dev.0.clone(),
++        };
++        assert!(run(args).is_err());
++    }
++
++    #[test]
++    fn dump_tree_node_succeeds() {
++        let node_bytenr = 0x120000;
++        let dev = TestDevice::new("node", &device_image_with_node(node_bytenr));
++        let args = Args {
++            block: vec![node_bytenr],
++            device: dev.0.clone(),
++        };
++        assert!(run(args).is_ok());
++    }
++
++    #[test]
++    fn dump_tree_multiple_blocks_succeeds() {
++        let node_bytenr = 0x120000;
++        let dev = TestDevice::new("multiple", &device_image_with_node(node_bytenr));
++        let args = Args {
++            block: vec![node_bytenr, node_bytenr],
++            device: dev.0.clone(),
++        };
++        assert!(run(args).is_ok());
++    }
++
++    #[test]
++    fn dump_tree_leaf_is_rejected_as_unsupported() {
++        let dev = TestDevice::new("leaf", &device_image_with_node(0x120000));
++        // CHUNK_ROOT is a leaf (level 0)
++        let args = Args {
++            block: vec![CHUNK_ROOT],
++            device: dev.0.clone(),
++        };
++        assert!(run(args).is_err());
++    }
++}
+diff --git a/rust/src/cmds/inspect_internal.rs b/rust/src/cmds/inspect_internal.rs
+index 617f113c1d0f..a6120e69f11a 100644
+--- a/rust/src/cmds/inspect_internal.rs
++++ b/rust/src/cmds/inspect_internal.rs
+@@ -2,7 +2,7 @@
  
-         let sectorsize = superblock.sectorsize.get();
-         let csum_type = superblock.csum_type.get();
+ use clap::{Args as ClapArgs, Subcommand};
+ 
+-use super::{inspect_dump_super, Result};
++use super::{inspect_dump_super, inspect_dump_tree, Result};
+ 
+ #[derive(ClapArgs)]
+ pub struct Args {
+@@ -14,10 +14,13 @@ pub struct Args {
+ enum Command {
+     /// Dump superblock from a device in a textual form
+     DumpSuper(inspect_dump_super::Args),
++    /// Dump tree in a textual form
++    DumpTree(inspect_dump_tree::Args),
+ }
+ 
+ pub fn run(args: Args) -> Result {
+     match args.command {
+         Command::DumpSuper(args) => inspect_dump_super::run(args),
++        Command::DumpTree(args) => inspect_dump_tree::run(args),
+     }
+ }
+diff --git a/rust/src/cmds/mod.rs b/rust/src/cmds/mod.rs
+index 8b331f6e27ee..5f8ff124c7f9 100644
+--- a/rust/src/cmds/mod.rs
++++ b/rust/src/cmds/mod.rs
+@@ -5,6 +5,7 @@ use std::io;
+ use crate::messages::{error, strerror};
+ 
+ pub mod inspect_dump_super;
++pub mod inspect_dump_tree;
+ pub mod inspect_internal;
+ 
+ /// The command has failed and already reported why. The exit status is 1.
+diff --git a/rust/src/print_tree.rs b/rust/src/print_tree.rs
+index 61ab5549be49..3e3df39e7ad4 100644
+--- a/rust/src/print_tree.rs
++++ b/rust/src/print_tree.rs
+@@ -3,10 +3,14 @@
+ 
+ use std::io::{self, Write};
+ 
++use btrfs_rs::disk::block::View;
+ use btrfs_rs::disk::consts::{
+-    block_group, compat_ro, header_flag, incompat, limits, magic, objectid, super_flag,
++    backref_rev, block_group, compat_ro, header_flag, incompat, limits, magic, objectid, super_flag,
+ };
+-use btrfs_rs::disk::{csum, Chunk, DiskKey, KeyType, RootBackup, Stripe, SuperBlock};
++use btrfs_rs::disk::{
++    csum, Chunk, DiskKey, Header, KeyPtr, KeyType, RootBackup, Stripe, SuperBlock,
++};
++use btrfs_rs::fs::Fs;
+ use zerocopy::{FromBytes, IntoBytes};
+ 
+ use crate::messages::error_flushing;
+@@ -169,6 +173,95 @@ pub fn print_key(out: &mut impl Write, key: &DiskKey) -> io::Result<()> {
+     }
+ }
+ 
++fn header_flags_to_str(flags: u64) -> String {
++    let mut parts = Vec::new();
++    if flags & header_flag::WRITTEN != 0 {
++        parts.push("WRITTEN");
++    }
++    if flags & header_flag::RELOC != 0 {
++        parts.push("RELOC");
++    }
++    parts.join("|")
++}
++
++pub fn print_header_info(out: &mut impl Write, header: &Header, free_space: u32) -> io::Result<()> {
++    let flags = header.flags.get() & !backref_rev::MASK;
++    let backref_rev = header.flags.get() >> backref_rev::SHIFT;
++    let flags_str = header_flags_to_str(flags);
++    let owner = objectid_string(header.owner.get(), KeyType(0));
++
++    if header.level > 0 {
++        writeln!(
++            out,
++            "node {} level {} items {} free space {} generation {} owner {owner}",
++            header.bytenr.get(),
++            header.level,
++            header.nritems.get(),
++            free_space,
++            header.generation.get(),
++        )?;
++        writeln!(
++            out,
++            "node {} flags 0x{:x}({flags_str}) backref revision {backref_rev}",
++            header.bytenr.get(),
++            flags
++        )?;
++    } else {
++        writeln!(
++            out,
++            "leaf {} items {} free space {} generation {} owner {owner}",
++            header.bytenr.get(),
++            header.nritems.get(),
++            free_space,
++            header.generation.get(),
++        )?;
++        writeln!(
++            out,
++            "leaf {} flags 0x{:x}({flags_str}) backref revision {backref_rev}",
++            header.bytenr.get(),
++            flags
++        )?;
++    }
++    writeln!(out, "fs uuid {}", uuid_unparse(&header.fsid))?;
++    writeln!(out, "chunk uuid {}", uuid_unparse(&header.chunk_tree_uuid))?;
++    Ok(())
++}
++
++/// `btrfs_print_tree()` / `btrfs_print_node()` for a node.
++pub fn print_node(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<()> {
++    let View::Node { header, ptrs } = view else {
++        panic!("print_node called on a leaf");
++    };
++
++    let max_ptrs = (fs.nodesize as usize - size_of::<Header>()) / size_of::<KeyPtr>();
++    let free_space = max_ptrs.saturating_sub(ptrs.len()) as u32;
++
++    print_header_info(out, header, free_space)?;
++
++    for ptr in *ptrs {
++        write!(out, "\t")?;
++        print_key(out, &ptr.key)?;
++        writeln!(
++            out,
++            " block {} gen {}",
++            ptr.blockptr.get(),
++            ptr.generation.get()
++        )?;
++    }
++    Ok(())
++}
++
++/// `btrfs_print_tree()` for any tree block.
++pub fn print_tree(out: &mut impl Write, fs: &Fs, view: &View<'_>) -> io::Result<()> {
++    match view {
++        View::Node { .. } => print_node(out, fs, view),
++        View::Leaf { .. } => Err(io::Error::new(
++            io::ErrorKind::Unsupported,
++            "leaf printing is not supported yet",
++        )),
++    }
++}
++
+ /// The `bg_flags_to_str()` of print-tree.c, including how it joins the names.
+ fn bg_flags_to_str(flags: u64) -> String {
+     let mut ret = String::new();
+@@ -630,3 +723,67 @@ pub fn print_superblock(out: &mut impl Write, sb: &SuperBlock, full: bool) -> io
+     }
+     Ok(())
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use btrfs_rs::disk::block;
++    use btrfs_rs::sizes::*;
++    use zerocopy::FromZeros;
++
++    #[test]
++    fn print_node_format() {
++        let mut header = Header::new_zeroed();
++        header.bytenr = (SZ_1M as u64).into();
++        header.level = 1;
++        header.nritems = 1.into();
++        header.generation = 42.into();
++        header.owner = objectid::ROOT_TREE.into();
++        header.flags = (header_flag::WRITTEN | (1u64 << backref_rev::SHIFT)).into();
++        header.fsid = [0x22; 16];
++        header.chunk_tree_uuid = [0x33; 16];
++
++        let mut ptr = KeyPtr::new_zeroed();
++        ptr.key.objectid = 256.into();
++        ptr.key.r#type = KeyType::INODE_ITEM.0;
++        ptr.key.offset = 0.into();
++        ptr.blockptr = (2 * SZ_1M as u64).into();
++        ptr.generation = 42.into();
++
++        let mut buf = vec![0u8; SZ_16K];
++        buf[..size_of::<Header>()].copy_from_slice(header.as_bytes());
++        buf[size_of::<Header>()..size_of::<Header>() + size_of::<KeyPtr>()]
++            .copy_from_slice(ptr.as_bytes());
++
++        let view = block::parse_block(&buf).unwrap();
++
++        let mut sb = SuperBlock::new_zeroed();
++        sb.nodesize = (SZ_16K as u32).into();
++        sb.sectorsize = (SZ_4K as u32).into();
++        sb.magic = magic::BTRFS.into();
++
++        let fs = Fs {
++            superblock: Box::new(sb),
++            devices: Vec::new(),
++            chunks: Default::default(),
++            sectorsize: SZ_4K as u32,
++            nodesize: SZ_16K as u32,
++            csum_type: 0,
++            csum_size: 4,
++            metadata_fsid: [0x22; 16],
++            tree_root: btrfs_rs::fs::Root::default(),
++            chunk_root: btrfs_rs::fs::Root::default(),
++        };
++
++        let mut out = Vec::new();
++        print_node(&mut out, &fs, &view).unwrap();
++        let output = String::from_utf8(out).unwrap();
++
++        assert!(output.contains("node 1048576 level 1 items 1"));
++        assert!(output.contains("owner ROOT_TREE"));
++        assert!(output.contains("flags 0x1(WRITTEN) backref revision 1"));
++        assert!(output.contains("fs uuid 22222222-2222-2222-2222-222222222222"));
++        assert!(output.contains("chunk uuid 33333333-3333-3333-3333-333333333333"));
++        assert!(output.contains("\tkey (256 INODE_ITEM 0) block 2097152 gen 42"));
++    }
++}
 -- 
 2.56.1
 

@@ -1,119 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159079;
-	b=h8ZIHt6IWpjEF3teTzKgysglUlIgHKeyidJ5kXU9aBpG/Sthn6UHYfI7BgQcfoQRF9s7
-	 JN0JQjNvTXT8hOc8Gapu3Zjrm42Eih2HlCQca0E0WsaYQI8LlZtpPnPDTiUvqi36kRwHu
-	 YqCHxt2qL4SGuhbChbEt+CQDYZtZckkE6unfgybYwxgQnIHbaaZ6TE8wxAgWR0Qx7C9Sp
-	 2jjjf9YRg7P4VjnIsIrGjoXyL66n78bCS4kXqrE9bKazBXWbO2M7uuIB00RFOwap7jIZv
-	 RpL4lnOHLvbpCm1SG777/Q5nvMbhRmsuHwkPDiLSFf8koXWiqCTR6FX+QruUI3/d95w==
+	t=1796159885;
+	b=nh3qXX9Sg/M3zhYSRTVAXJeIaVhmiq8km9us+RlpZl2WwvpEFpzOcXjptkwMjsh5FZlJ
+	 F9zOzDS2dXTIXCK0tUX/Z2gEHX6a9/kpB7peZMXZOMgwvw9rJUOaJr/rseitw17QWVrkA
+	 tYaysWgeCUfCKvbURQrmc34VnFcvhyTL8YktcxrzMmHNTJwbPLdwl3mMpmbeL/gxPAcGU
+	 0t4VpW9Pq8aE7sUGi8XGaa859WQsyHyr1ufbdk0fhp7E0Wv3enSamJy7aMTRzeKKU3nTI
+	 cH327LqgKQWoV90MXAD57GTzSaLWG6lDsg2CrJFrCdH8X7/4guVmMH+QWxBZPZVRbwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159079;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=R26Qduo8g8THz2VsJtuQWOJ06Ri2LPrwhqPAKwYSmmU=;
-	b=KD886PnqGwEvfhFkBAYYh2IlrAneu1JcGC9+QdtI8hnE6rN8a40zwk1Td8YhtKklzLxy
-	 wW+UJSso7JkNwxc1ZaXBQL3sGjFL13bAsaxVhUUNJXy9F4luT6a8Lpx0k5Ln+XwS89H9x
-	 BwZRKurZMSfvObZZfKP+Uwvkx4Mz5QXDpdwVOz9JIFa7GcFwAv8W9merIxxJC+FMdO6lK
-	 KzsKEqd7AhARIjbHMobIJq1GrIgrBoxlNw2QQodUaWFPNSqobgTCJB5djI6EAlrS7rTLI
-	 5EP6YxyWDA4Sr/24B7UJTTsFn6xUtofQO7ui1DgjdmH3NatzRL7W9HcI/o1UHvTYbXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ix1qgSMn6tEwl7taPzGjl8r6FSof/x31DqLhdPLpDMs=;
+	b=Rg3eQ/F2fnvCJbIr+W7t0/p0rTWwDEd2iXUBJ8p3UddYT3LrGfhl+WGv3xv7HDkxNbG9
+	 BEZTGcPmgpbd9cQKOirxgRqwl4Z2A1Zbo1KSq7jEGnQgN9fE45XwONdIRXPVO3NAFgjzO
+	 9rxOVxJSGGeQ8MvqxoUIm/2D0DP3WQbGl7gr3hfUPHZEKyRGVakIt1pTpRg+Af41KOHXD
+	 grYSLESn6bS8t8n/zHw/1bnzCv2j7ILQ89g/PhE6mRSBr0dEYsIizXEkdu+dFzPetgnY+
+	 EiuYl+pMqJAHdj6vDmYSJF74tobm1rjWWCxx2znNaPIA1BJQ54/QBUGTcHTCu8eJxpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=bur.io;
-	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=jlQqnJMF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=si8PsBkf;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=C42UqJiL;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D518D606A31A
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 21:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D518D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F96606A31A
+	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 21:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F96606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=jlQqnJMF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=si8PsBkf
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 455FE7A035D
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 16:04:38 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 16:04:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
-	:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796159078; x=
-	1796245478; bh=R26Qduo8g8THz2VsJtuQWOJ06Ri2LPrwhqPAKwYSmmU=; b=j
-	lQqnJMFM9Hq6Ve3REoFJ2xURl7G2jRYQuo3o6xu46Q+vl9FO+udBlpOoKpcpjHdR
-	xqDDm2o3ZlEkqZvPYX2r0672EI6fLGzxyUnkakI2P2epXa+mjWMS/salFTyFhnT+
-	CwmNSwG9Xq3QaYs2HhYY99t8x66QrxplqEEJ+YrtHcORAwfSFIOj9EU0841Leeb5
-	RDfEha+FEUU73Uka45lI+OGT7d8FzaoXbN4VkDCjmOoI3EsbpmvyCzqYkpeLMov5
-	Ci2fPipJn6/NpGEmR8Ir4yVYqghJru4qx9Uu+TVl0Z7XplmTcXSZMNKYnMsNUg+K
-	r1V41e4UPDhThL3+7J4DA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:date:date:feedback-id:feedback-id:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796159078; x=1796245478; bh=R26Qduo8g8THz2VsJtuQWOJ06Ri2
-	LPrwhqPAKwYSmmU=; b=si8PsBkf9iidUkyuvtozdefF7guw68C4tqpD9bqBKCZ6
-	quSeDBYYy60wJuC3lDxlTCVcBEV3WZhBv1qWwSHVZzYTjSZiyWs++jJUUkj5Z0UX
-	/m/NcHfw2wsMivXM7h8zNlQXQf1hYvVL2F0M9ZYr7gTqnlQJC5bipz9EG7wTNcz4
-	rXljzYGqldN/bp5rXQ3+97PaDB+wroSjmkLAHO6r51J5BzIVbvZPcH1nFeCdvACs
-	QEduIrIjNo3KX4XHj/S7pJpbPn5bB7xnUliyVEZ6RDjcmJ/NLlHSbLPiie4tWaR7
-	3m/pyfF5dfBTkWj2nkMWKEmME/co2zmq4oHSHX78tw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796159078; d=bur.io;
-	mf=PGJvcmlzQGJ1ci5pbz4=;
-	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:B9XLC2uu4QGbpH+o5lJA57ky96XQ6g8zX1pma3csHt1CwyF
-	m4uAt0jgXXP/ZMMortmfZDMBSojYG1rwIB5mZw9nKN6+NqhkzKfLEQysZ+LxsBJD
-	CTZmyNK1jf1jAhfVi63ZsBEL8WMCxBg5JAkhn8itfxnqV0pkWMaKHCbVGhMcjD2Z
-	pK00av3gxg826Ti3yGgR/ndyWwMGECiBtV4gCwc7ZYA1nFRlnfagIdyft5m50vD0
-	dsYYxe0rxJFUzxhRIG5XMeGkSINeBHBgKaNMVdW6svlHPmYRngctgNUwowkK8Fpf
-	GmuIWT2tpMZZkSTb1tB01UEiTBT9dkB5gGcaVdg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
-	message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:sXLp6ckY2iGxur02o2J20JFxa6H6dbZPdpd7LLUJz6I=:z0MgGxgD3IaEyPRRFVVn4w5Onxhadn8QSaGvVe4MUoE=;
-X-ME-Sender: <xms:ZjYPa10zhz2at_nit2a5WWwNrVM0-gJChGBc08yvvZDOKLxLrEmdyw>
-    <xme:ZjYPayEMBoN16B9LPUGQa9PDsbmVN7RdJUJoJdN3gJOTZMKEUk9ZG8SjYLy7PIPan
-    NZQw0xE0VOr7dTrYX88Xh2L29LC9Xjcwy3y5RDPKYLGq5b2g4pBMkA>
-X-ME-Received: <xmr:ZjYPazjGLTkbt59DUAGQFi50SHwR0OS63dw2nfJYb57KaoK_xSRJCCHI>
-X-ME-Proxy-Cause: dmFkZTEn9P75WuXSkmNbQlmdYicwz9clw0F6kUt5L72eTusUZQMKirC8gO55qE7xkRPaFx
-    PN/YYoz9a2D8y7IcoZwGO0PZHbefLNcrqmjv5WR0rM+hQzmorKZWM9YAhIqu7gthYkeimV
-    hOsepzbXsKPJyg5tPB+G7vJIACNz7tTqkgCR+oF/4lhAq+I6t7UoIU9a7xlnYTLz5/Bm2W
-    wYTHx+yn+3CbOwmU4wXgmtftYMABZ3jsAQT4/juRwGUuQkfRqVuatY90OtTjlszn1Slhyg
-    JRFK/s3t5N//L/xzamVITDicPvbIJpFV2P3l9QDVzoMAY93vgEaeyn3bJQnkjA253NJWAs
-    kIfpYvxlYcKfRoe/hgXWG9vwaGEEQuV25EEAsa/EHy2wzNneaTtnHhrZBM+tQTP0/rfh4J
-    97yI7Nat5Ji5HIe3EVMqHKlHBHyZtKdvJcY56764t6tjDlm76VrEEiKtzZp1MzJ7IERZ6l
-    ipgMcQevkxAlK8gYdVnYUiVW4e7M7TaJubqk/iXjeJAj5xFD2eSf1NcbB+67vQwuXerfAF
-    358Iact21/B0hvlyw4PnmJcm5nAz52H8s3pL5XWOSnMga5inXvY3OiHJ47+f2sxvPyKP6Y
-    oEoi79G8o89ev5V39/udl6zRRauWyTdoBAvsjQDmd0z2lFKFc3bDb1J9zwNw
-X-ME-Proxy: <xmx:ZjYPa9_-Dey8n4VFzN3-mjPf2XElYBEQ7Sph_rPzd38cvj1VrZB5Gg>
-    <xmx:ZjYPa6pcTFaRbbSPrkkNfEN57tFvycGXcWcijPW43VFIw6r6kGL9Qw>
-    <xmx:ZjYPa88bFNAhcta9tBcZ3RlcWv_lzeb6pyVJE6O3Ml5T9Mbc6ReAlQ>
-    <xmx:ZjYPa-WD9Kns8czbcidJqNhlj58D-x1Ay19ok2X0_L8G3ILb-Ufm6g>
-    <xmx:ZjYPaz2cFrDkABDS0Xd_DI3ZRNycw-AOk8V4Jh5_8qbapcW7TprHSoW3>
-Feedback-ID: i083147f8:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 16:04:37 -0500 (EST)
-From: Boris Burkov <boris@bur.io>
-To: linux-btrfs@vger.kernel.org,
-	kernel-team@fb.com
-Subject: [PATCH 2/2] btrfs: arm periodic reclaim when it is enabled
-Date: Tue,  1 Dec 2026 13:03:59 -0800
-Message-ID: <cd9a9919bf398d1706f70a4d9d1ecf2465d7585c.1796158939.git.boris@bur.io>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796158939.git.boris@bur.io>
-References: <cover.1796158939.git.boris@bur.io>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=C42UqJiL
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2090582266b.3
+        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 13:18:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796159883; x=1796764683; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ix1qgSMn6tEwl7taPzGjl8r6FSof/x31DqLhdPLpDMs=;
+        b=C42UqJiLrGVD0hm4hnjXClOo7k6Z5mfcgcF7fEPbDGzeUl8WP4X3pUDclfWK64d8TR
+         hJw3dDfI9IFAZmuHGz+feWLs5X0f1Z6wqrZ3vlgyHn+GJZPFYgLArDRsUyVybZcqBFe9
+         ZEZzinAT6H9e9BG82GZx+q+PMFLUiPdSBVYZL5OhthxfL8HxMwmgg+cWg1MAk/ZtjZnK
+         c7UBNTualXhR3M+7ZplxhFrP57mIEbgLo4OszH8UyUXFe8SS1+C7kTgBtftqu+rh3xOU
+         2L6H7Vj4LXA6cGA7QfWrbRm5xksA6vItr0hewKLMeryht+/sWnebJDZu0SlChO1ZKfGU
+         VAdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796159883; x=1796764683;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ix1qgSMn6tEwl7taPzGjl8r6FSof/x31DqLhdPLpDMs=;
+        b=pHFqlj22ZaV5QVBZ+VOMJPCm5hXbTI2XvQVq14BW97SdBZMHnU8IQ7UcSQovfar2qB
+         KMz/yLrUSHKmqT+fdIYgTEABENsXTscg5UiUFzFvwKIScII/9s86Rnf7vPSjBaebFrbM
+         uA0HikGP+PaMk1ju8TSibB4CAvudGY2riyrARFP1bn/T+TYcEMk43j0uqZq6JwsoWAS3
+         bkWp4xBzomXDXOu16oEOBWXHdcRYUI8Fv8QHdbt31I23Rz6qWqSmMnuHDCKrRRzdcykm
+         ctzk4CD98Lr5LwvmWpH/ZmiuxA4XxJPFvAuz1kvIYHXqoLCBExW193slRO8tv2X57UCR
+         X6uA==
+X-Forwarded-Encrypted: i=1; AL+hErGpFk9gJiCr09PKzRhbV/pmQQ0Rl2rJ0tu7EFczfvhxMWGf6YbN9+MxrXpkYzbMiaBy0hiL1JQUUxBJ8A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r12ESOG/Pltb+yGxnMdVgNdgNoxwTszKrwL80teCC1vjdZP4+
+	32y1N8KfVC5qMpCZ07V6m+U1zhdJGDUh/m7bbI5diKvU8GpwCc6/B8YkTWigHDswSUkvQ+mqogP
+	nnFOVn+WD3Q==
+X-Gm-Gg: AZFdTZcNmNhVwm+fUcVkezk/bHFpRY/yyncHQWgB4oBhcT8tNF9NDaxPJIdomyRhrCd
+	TZvh47eiZ6i4Zz+WFXj8BUGxjXyQ0CkcCsJMQM91Dr+GWhAbjkz+bbEA/rjTJwHdouXwotLGbd+
+	RGUU4gneWb5k5uDhF3nIGwglaXxZ5sfQ8VIjttAEmQJgVX4Vtp5jzyH0p9B9bBDwblKsZAZLpKd
+	HOptqhMB8qIpS88F2HZwIqMzVCUoWPIABmvQqyEB9MAwvwEJZoAMVEumWbQkhWeC354QYkoACS0
+	kRBKQmUvft8wOuevoHhvaBIK33/S0LbBXZlj5usZm8YE8434g7Vr9Ig9gu3/xrEs1Q4emCNxZGO
+	RSe7aOExCvDYVjF3cKN86jV7lePuFYH87IMh/ouqVUn4hNZoBQHgAhnQrAp409Thh/C6X7sSS8x
+	ya+iz0HaB5tK1YDHh7fdTtbHf/xfSzbq1d0EtYnk1lSgmB5dUm9O1SjH8qBpSYCAFRGydIBlUbW
+	GLsxNaq5bjGxqLu2ggX6gsG/eAisgPQEePIn/RiMqcHx05+HSIOQAgR5ZB6gcWRxvwIF8nXWaCK
+	JqcIzaRXogNle85Mahh/
+X-Received: by 2002:a17:906:9e2b:b0:c26:2a2:b91d with SMTP id a640c23a62f3a-c513a39f13fmr2541160166b.6.1796159883190;
+        Tue, 01 Dec 2026 13:18:03 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce0ea3d3402sm4790491a12.14.2026.12.01.13.18.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 13:18:02 -0800 (PST)
+Message-ID: <a2b455a2-fe1e-428a-85b5-42e1784b5209@suse.com>
+Date: Wed, 2 Dec 2026 07:47:57 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -123,35 +92,73 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] btrfs: scrub: support low bwlimits
+To: Boris Burkov <boris@bur.io>, linux-btrfs@vger.kernel.org,
+ kernel-team@fb.com
+References: <cover.1796087540.git.boris@bur.io>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <cover.1796087540.git.boris@bur.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-periodic_reclaim_ready starts out clear and is only set by freeing
-space or making forward progress on relocation. The point of it is to
-avoid senselessly re-running relocation sweeps. Allowing one sweep after
-enablement to get past potentially horrible fragmentation (that might
-have gotten the user to want to enable reclaim) seems like a reasonable
-tradeoff.
 
-Signed-off-by: Boris Burkov <boris@bur.io>
----
- fs/btrfs/sysfs.c | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
-index 89b0a4ef4063..51ad79220057 100644
---- a/fs/btrfs/sysfs.c
-+++ b/fs/btrfs/sysfs.c
-@@ -893,7 +893,10 @@ static ssize_t btrfs_sinfo_periodic_reclaim_store(struct kobject *kobj,
- 	if (periodic_reclaim < 0)
- 		return -EINVAL;
- 
-+	spin_lock(&space_info->lock);
- 	WRITE_ONCE(space_info->periodic_reclaim, periodic_reclaim != 0);
-+	btrfs_set_periodic_reclaim_ready(space_info, true);
-+	spin_unlock(&space_info->lock);
- 
- 	return len;
- }
--- 
-2.56.0
+在 2026/12/1 11:44, Boris Burkov 写道:
+> Scrub currently bottoms out at 512KiB/s bwlimit, and below that the logic
+> doesn't make much sense. But if we support it naively, we ruin high speed
+> scrubbing and add unacceptably long uninterruptible sleeps.
+> 
+> Therefore, to support arbitrarily slow scrubs, we must also spruce up some of
+> the sleeping / pausing / cancelling logic.
+> 
+> Changelog:
+> v2:
+> - simplify the last patch which was splitting bios below the
+>    scrub stripe level. Just throttle per 64k stripe and avoid issues with bitmap
+>    concurrency.
+> - remove the bwlimit changed via sysfs wakeup logic which was buggy
+>    and over-engineered.
+> 
+
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+
+Thanks,
+Qu
+
+> 
+> Boris Burkov (4):
+>    btrfs: scrub: release the commit root paths before pausing
+>    btrfs: scrub: cancellable pause during throttle sleep
+>    btrfs: scrub: handle bwlimit below 512KiB
+>    btrfs: scrub: throttle per stripe instead of per stripe group
+> 
+>   fs/btrfs/scrub.c | 108 +++++++++++++++++++++++------------------------
+>   1 file changed, 53 insertions(+), 55 deletions(-)
+> 
 

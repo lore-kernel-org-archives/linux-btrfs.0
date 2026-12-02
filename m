@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171033;
-	b=wB9ZBKCMQAQhN7bPX7QwVFmRzI2sfHZF2eR1qo7b080ds7AxRiUPZlcMcuI1UfuQQR88
-	 UMIbeeI7aF3b15Fo3PHgv4UE0V5+f4V7dgYoW9h2PHXMHYyfM9mnihfyw8moG6ZEnm6hp
-	 DznTl2Wh0AFDRwLlw5gw47ZNNGhgY1gX9sQ8ZEF3CiOOAieeFIEG6oc+PErp6pUAkqE/0
-	 nsAZCgLnA3RhlYniGNNnHaURIsziokoIac8sbuKeOWJCLeha0SCxEaJR6Slaw2PvAS7CB
-	 PHzl3i5SE7otg1RL6GaYbDmy6+fE3x9yTwvdv/JjCiLiAYMrUsQI4OHK2YJFGntew3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
-	b=ojR1ztblMuGwc8E1Wl4xpm6mQccIi2BEk9XITkcfoenAFn0jUf5J+zINfysnoWb3UgIK
-	 vY3hBFCOlEJAaj2w1FHZnZXK9sotXlt07WQJJodZ2sXUHL/2L4A3rn/4SJmfEiZFKrL0L
-	 Yz/InnFqdXMU2xDZD0jYeHtCuKRwpbnlYoDqEPbHrT48Q2RK5/1K3JbINdU8jLeMFYya9
-	 ok3iuZRSuZIdNbK4F1pN1lOCA1eaaN88Rtm6Xd2I8T3lfBflvuqvndRg3YriM1sLlnK/O
-	 AkIipdKB1ahBilp8tz7MJkhUbnthWpZ7eKlAkm/b28vaTomp5bbZfHlrkxfAbuu+K+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796171692;
+	b=aJHK2Jc8D5d3MaHFTdbxMhuKG1mJQLta6rSiZOQ24gXAWU7ql2CxSZb+hEawNMZk6Dro
+	 5ahVcg2CyOQka7bTgE3eTG0dNnIMHxGZfEreo8qbzILHuxNBXO0NAAq7kXHPfGiOp/7zk
+	 dbwsQW3frlRNtNFPoOQXz0h07QNesdvs6i/fmqozlf687OcZOPPif7nY4jG/QxPy5rRGs
+	 EqCSWT77aoAiQs4wvnysQ7SNtnFxp+FuYGlLvX0XKrCdMYKR48QAU0fuQCHuDUkpyR0/m
+	 L8HTXWHo56//aPv79PHnnxLoiIdz1Bni6OsrxOGEvv6TLg7lUWzySLHfOJcjMmCM00w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171692;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=8TFsupXgCJmq1SGg4bNO/aDtryVmnG9eb6hYKFzpsC8=;
+	b=S4mRXq0yCIsULgUrK1Q7a1aZQKP6AwqmbHkXlkRCZ/qGQdEHsbVqhb8ThoYJEuufNiwo
+	 UvQbUWk4Yf+YKe+Hp1ycInKn5kTjkoKaKKnJN/v2w0ZBtc9axfP5sxu3qrDd4uPyRV4ZB
+	 90g4LG4eMwmHHhxgJdqCGUMsks9iS+EbqTi5S0pUpMLHoJc8iX1NHg5N7Q3LpjQDYVrCJ
+	 2UeFSqs0E0alaJhSNs4rs7gB1JltHLGVicSrQUk5eS5cgHIRfwXJMzn9QYl/4gW0wvgx+
+	 117y2WWE+EKRoiGgFS34nyp4XJc49sWETM3AXYZTsuCGud7SPpTVA3XKGjcrsj3sNug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FonKxvMJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A1A606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:34:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FonKxvMJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796171692;
+	b=vvi1F4EnMHv0O9ryeCyzlgwgbxlAE+F9mCkDlL9eBDzxE5JnRSggI77qL5E/dbZ2Ck1H
+	 BmiYK36jgCh+Fn7RP0fgX1SOQtyKgt++VGH9YylA9p/zPtH4TMnKLKlwQtRgeJ6I1EaUN
+	 xBTaFeqHAA9gmQPlrUqXLCTexEmcsjQBKu7YBp729/NeuETfbzoizexVbsuPoZ+VO4wf6
+	 DxS3polWyVPQxl3L9umq8wSIi4HNG6AylsZ0FlLnlz9EfrPC4PQFdQNVKyOE0SA2z9jTN
+	 x7ACC6FlY0rhAxTA1APNdSSZrRXSvGFrL8MBkJ57w8lM7P1foXF7+fJe3jACpgvnO5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796171692;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=8TFsupXgCJmq1SGg4bNO/aDtryVmnG9eb6hYKFzpsC8=;
+	b=Hmb5sa3gtFpAwdvnkTD2RQz3aaIgP1T+wEHuCFyabua2bETWpKzfB3+E2HCq/Te6DFLO
+	 5K5yi98hi0B89adG6nktu6K2XHAtp5XbuwKkyYuWycor/oVkZStC6DGJLrqfpoY1eM02I
+	 dgNcQ0K/Dl+ZiOBWSkOAy59c5Rxn1SCGtX+743CuT3fyNCLefXDcZ/20kwnxeq7ggdMNT
+	 zTdyNkAlfSRGHVxDyLXfYs19b3cOWuy9N4IxbqqCT81W6m+HNdCyw7cXkSkA6L73ObjDJ
+	 Om+HJNgsLjAloCJfJlEZUF+BleCEhCt9FstCVYvMC2hdWHz3v/NsFOD7AMOfn6/35qQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C03D606A329
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C03D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92125687442so120113996d6.2
-        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 16:23:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796171032; x=1796775832; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
-        b=prSTHvz1i5XaeJdXcXb/bITWrtN+nrhCB77CVQV3HM+Gv+IvseNTFmpDpjJw0PfCVr
-         TeyjU5sDNBW8RTHDb3MryZ6MNmzDZbjnHvrSDoWBrNOTeZ8j9HEPZ9rdhe+hn3gHIQHa
-         /KpuVN0Nx69JpIYFKqSCC1pKkh+KTtYwPBzH/aK/uYE8TMt/Xm3XH6aIbGgr9Op6xFcl
-         jckbFGu8mbgRhZoq8AOZW6d6Op3FIglsD4a5yUHIXw6DsZshy4BkoxET/GrRDEUGoSwR
-         lKmWvK8xT2JkM6ywSmFh/T7xJL9xdCpPaE/8y5ZfPCyKoBVaYpAm3SYQNvI8GjCAYAA9
-         EQ/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171032; x=1796775832;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
-        b=BVB+w0S8OztYOLcHibzOCOi0TVdLYK8cBC6f/W2eCKrhZ97+mPHajKbcsVCL9vG7P0
-         8SWjov8MWnTYIZyxYqq6S/gbB4hTgyA2/7+wkPuSEW9tmg6C7vsvJ/PdZkecCTpsqknF
-         CTD0O/PDoEwIzLJnvUqQz+KC2AAHyJM/0IeYTMNcsI66bOhTxaTMjlTbhZfOgTrDRlKH
-         N9b7otBm2oRtqA70PAoothAVkBm4yWoWEqvmlVRcI9mhbMTgxFJ5lONw5NJbBNctwW6h
-         7xtrOQlrvtHIBM95eWRGD243qYj0txXtb9CbCCpGeml6JSyq+yriILwnHr4AdYWDKHOt
-         MB5A==
-X-Forwarded-Encrypted: i=1; AL+hErEz4lKcxUQ0t35YTm+oZBtef7bzM1yDm/85TXBf1Hs0OpSY1pmWAN5Y1bjjVXaIKGSToXvzw+IHHrWH+Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WPRnikcJvSzII0a73Op+uIHjvKHDpqjoZaK2DD/l8gCC/nnUb
-	h+YxKBydDddsUMvfrS0IHRiGkF4q9kR3cMwR2MUYyJ9HfLxuVm8In/s1
-X-Gm-Gg: AZFdTZcEg5xK02af2IfDVbl0roOLwkD5k2cSSHFGCtkAhtUg/+UdjVKwNTNlvrmWCf/
-	qA4NKGH22S5eahOzKXVarkU6U2pDV3pXs90rj3y+t6f1XTAu7xDWWq9Q61iO00WCZt/Gwus7CyV
-	2HjxqcaKTawbk2hzeP1qt6qQppHNum2O+c5IP9BDkMTwXyEj0diD39kT6bQneyzQpleSPyf5r75
-	WqXuWCfq6twFzrbrgoMnyj4BLoWMg6MZ/PZDgOra9rTgLEXMsAUZAs6j2U76PCsgPpJInIN2HUd
-	mCGHR93IqffDxqXKxU80FmJWuKzfqFQbuMcc9ZFYWPMMrUXnjOMjkcRQwP3eAaDDKoHE8kiaU4z
-	R4Ag5mtf2PH9WfCwp7wIbuSBCrvBcIsWvC5/neBk+jHuU5DwiLZfT1j7sjNcbujfLuL5aUT1oLq
-	HUDVc68oZpjnVBq36g7/U4PxdHsozJFHZdTUt5XVLxUfAtYmay3NTw2rkCGNGTsm5cr4Lo7F/y6
-	vlfTu6sxF0/fED3Uahp/PEFnLUs9q5POp1oW5m0211XQZO2SRKE4SO4nUSgJ2qTeV3J4aWbkpIr
-	0bqWkgNNSpa/ypTWxUlSlMLdp+r3Ub6qL9qk02lwh+91X2zRvQf0UW/rikbTtY6OUwSuT2L8LNQ
-	Z0KpgwLow/MwyuKdZPoB9ttQaLpzr/VuUGmyvtg==
-X-Received: by 2002:a05:6214:c6d:b0:921:c8f6:3ed0 with SMTP id 6a1803df08f44-921c8f65995mr4271856d6.34.1796171032110;
-        Tue, 01 Dec 2026 16:23:52 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bf848dsm339508896d6.44.2026.12.01.16.23.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 16:23:51 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] btrfs: don't drop noacl on a remount without acl or noacl
-Date: Tue,  1 Dec 2026 16:22:43 -0800
-Message-Id: <20261202002243.72027-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	by smtp.kernel.org (Postfix) with ESMTPS id B98CF1F000C1;
+	Wed,  2 Dec 2026 00:34:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796171692;
+	bh=8TFsupXgCJmq1SGg4bNO/aDtryVmnG9eb6hYKFzpsC8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FonKxvMJ2b0eenJ8X0oBDEOwK+Bxc6viitIWCku2qy8VgxlOjbgW66HpvpyqA1vZP
+	 BTFn0Cv9gAHWiGmGn7Yzq58eJ8K10bpTlATcGOVAAvD8pI+TkK/qzGlHZDz78gK818
+	 tnSKuaz6UxQnLXqO+Vrjved3Hfr9yBsRD6AXG1sugxDRDzGrBa+24bGoldDCcoUzo9
+	 Oc/jKjo0xD5FcWz4xUp30svlHSrCcuicBmJzdldLMP1Eud+21UtdAa1kNyxx7AQJEf
+	 TYwqX7UJznJjmRGFkt6SozU8Hu6N4iap10zHDsrho1tN4pmj5V26tgczLaIkMA4NnB
+	 i9l3ysNfo5jbA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 489664BA90;
+	Wed,  2 Dec 2026 00:34:51 +0000 (UTC)
+From: Karthick Kumaran via B4 Relay <devnull+karthickkumaran.asv.gmail.com@kernel.org>
+Subject: [PATCH 0/2] btrfs: fix lost inode->flags updates against
+ compressed writeback
+Date: Tue, 01 Dec 2026 16:34:42 -0800
+Message-Id: <20261201-btrfs-inode-flags-race-v1-0-94aebc02daa1@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -100,54 +84,80 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqDIBjF8VeJ73qClibtVUYXn3pswqpN2xhE7
+ z5Zl78D579TQU4odG12yvikktalQl0a8ndeJogUqqmVba9aqYTbciwiLWuAiA+eisjsIbTs2cX
+ IttOO6vmZEdP3H76NpzNe79rfzpEcFwi/znParo2GBrcGYTC6ByN0XurAGKyDsdbIjqNiR+Nx/
+ ADcKYgLswAAAA==
+X-Change-ID: 20261201-btrfs-inode-flags-race-406abffa734b
+To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Nick Terrell <terrelln@fb.com>, Anand Jain <anand.jain@oracle.com>, 
+ Boris Burkov <boris@bur.io>, Leo Martins <loemra.dev@gmail.com>
+Cc: linux-btrfs@vger.kernel.org, 
+ Karthick Kumaran <karthickkumaran.asv@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796171691; l=2179;
+ i=karthickkumaran.asv@gmail.com; s=20261201; h=from:subject:message-id;
+ bh=tYuNJiIaFk7sYFHjjwx0D51JFo9id10TbEyaCmkWCq0=;
+ b=tHgborBsn/bnZoxPnCvpVAqJ2PZbp+FNZQd2Ob6hLlIZUqYWLW6wxkCVUQxujR8h54Wn67yIa
+ RU9m2FwOOCRDiEYKypASHsT2rYz/b7hcJ7KhwEGr9pV46+9xJYtRau7
+X-Developer-Key: i=karthickkumaran.asv@gmail.com; a=ed25519;
+ pk=HwK16Nrj8POCgNqn86RsHS7oXoo+y5CTJNTtHf95UBQ=
+X-Endpoint-Received: by B4 Relay for karthickkumaran.asv@gmail.com/20261201
+ with auth_id=1715
+X-Original-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+Reply-To: karthickkumaran.asv@gmail.com
 
-btrfs_init_fs_context() sets SB_POSIXACL in every new context, and
-btrfs_reconfigure() applies the flag when it differs from the mounted
-one.  So a remount that names neither acl nor noacl switches a noacl
-mount back to ACLs, and the ACLs stored on the files are enforced
-again:
+compress_file_range() sets BTRFS_INODE_NOCOMPRESS from a writeback worker
+with a plain read-modify-write of inode->flags, while btrfs_fileattr_set()
+samples inode->flags, starts a transaction, and then stores its whole local
+copy back.  Either update can overwrite the other.
 
-  # mount -o noacl /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  rw,relatime,discard=async,noacl,space_cache=v2,subvolid=5,subvol=/
-  # mount -o remount,noatime /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/
+Patch 1 adds btrfs_inode_change_flags(), which does the read-modify-write under
+inode->lock, uses it in compress_file_range(), and makes btrfs_fileattr_set()
+apply only the bits it changed.  Patch 2 converts the two remaining runtime
+writers (prop_compression_apply() and btrfs_prealloc_file_range()).
 
-mount(8) hides this when it is given the mount point only, because it
-then passes the current options again.  Before the conversion to the
-mount API the flag changed only when one of the two options was given.
+Reproducer: on a compress=zstd mount, toggle FS_XFLAG_NODUMP with
+FS_IOC_FSSETXATTR while fsync()ing 256K of data that passes the compression
+heuristic but does not compress.  On a 4 CPU arm64 VM (7.4-rc2 + KCSAN):
 
-For a remount, set the flag only if the mounted filesystem has it.
+  unpatched: NOCOMPRESS lost in 630 of 3000 iterations (loop device)
+             and in 422 of 2000 iterations (virtio disk)
+  patched:   0 of 3000 and 0 of 2000
 
-Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+An fstests test based on the reproducer is posted separately to fstests@.
+
+Karthick Kumaran (2):
+  btrfs: fix lost inode flag updates between writeback and fileattr_set
+  btrfs: serialize the remaining runtime updates of inode->flags
+
+ fs/btrfs/btrfs_inode.h | 27 ++++++++++++++++++++++++++-
+ fs/btrfs/inode.c       |  4 ++--
+ fs/btrfs/ioctl.c       | 15 +++++++++++++--
+ fs/btrfs/props.c       | 12 ++++++------
+ 4 files changed, 47 insertions(+), 11 deletions(-)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+
+Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
 ---
-Tested in QEMU with mount(2), mount(8) from util-linux 2.38.1 and fspick()/fsconfig(). fstests -g quick plus 71 acl and remount tests give the same results with and without the patch (BTRFS_DEBUG, btrfs-progs 6.2).
-Found and written with the help of an AI coding assistant.
+Karthick Kumaran (2):
+      btrfs: fix lost inode flag updates between writeback and fileattr_set
+      btrfs: serialize the remaining runtime updates of inode->flags
 
- fs/btrfs/super.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/btrfs/btrfs_inode.h | 27 ++++++++++++++++++++++++++-
+ fs/btrfs/inode.c       |  4 ++--
+ fs/btrfs/ioctl.c       | 15 +++++++++++++--
+ fs/btrfs/props.c       | 12 ++++++------
+ 4 files changed, 47 insertions(+), 11 deletions(-)
+---
+base-commit: 4e4ea25ed9546eaed3c04dae97be577503af1ab8
+change-id: 20261201-btrfs-inode-flags-race-406abffa734b
 
-diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
-index b424cc836bd4..2770ad797a21 100644
---- a/fs/btrfs/super.c
-+++ b/fs/btrfs/super.c
-@@ -2204,7 +2204,10 @@ static int btrfs_init_fs_context(struct fs_context *fc)
- 	}
- 
- #ifdef CONFIG_BTRFS_FS_POSIX_ACL
--	fc->sb_flags |= SB_POSIXACL;
-+	/* A remount without acl or noacl keeps what is in use. */
-+	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE ||
-+	    (fc->root->d_sb->s_flags & SB_POSIXACL))
-+		fc->sb_flags |= SB_POSIXACL;
- #endif
- 	fc->sb_flags |= SB_I_VERSION;
- 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Best regards,
 -- 
-2.39.3 (Apple Git-146)
+Karthick Kumaran <karthickkumaran.asv@gmail.com>
+
 

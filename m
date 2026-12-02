@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230708;
-	b=OJ5ouVN4avTISMRwFxH+133FBjrU9w1V6cBXCEoyWRJiDsXkB/S18wfuIHXgZof99t8W
-	 mhGO4RVjfn0Cu4EsSBXHCXqnBozMlYf7evMOMciiCFhcjDSndqiMNBB93EisCyegsmMFn
-	 TL0igfk5PEPq9jWbVFsa9b2REDeuYxjdQGyvhPo2mo48MZ8gQkeJgaeEmZ4r4+cUCkh5y
-	 Vykqmlctmb4SBLK9kXH78kgnwTtSR0iF+JqIVRMBY3N2gLeMaEcD1K3BtkEsLz16YLV5P
-	 etsFxUOjmxtb7Jo0pnwn1a8j+n/nhFXSN4hthhk/g+9ncr8msHLwmbD8cWfekHK/Zqw==
+	t=1796230701;
+	b=phoFmyvTUikswgA5KxuagglEkyYtjMqgnuAUZSZPBBVN/NwHW5v6JaRk5rvqiACod4w2
+	 VMgnvvs2LkKQSiItdxH70Q9OGE/Jaq+vpP9ICGaXpqtnLhUWHclC8Ir6VxmPflPKX77wQ
+	 /1XXEtlMfJdfHErWsh5JHsUn61Xlvp9CQn1oyoOXl7Vvkeol+ID6SWKHaTIzGgyjN9YO1
+	 nc5sFHI2ZS+rfdqiCU7tcZZs9nrGozy7nvMfiHDZ3/OhFlCEJQhSA0FMpIZgDJARD/0tP
+	 YA5Lp3bpBFZ7T0dwXPtGyKsChGGo2JDNvxVkfkB6Im4qgyr8O5f3fcLwcZ+SQMapV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MhfUw8kaRsCsRrtYSF659nQRzOsvHEBtwNIhREuCT0c=;
-	b=h1DPrbbyIhRX42sl8nhSQj4DIsfQlA2hbVI+4vNyD1pSYsPMBi0i9DlOoSh+hDldQcTH
-	 I5248vLj0lS/I0WFMiSr+t+JE0pGe+1xCktpBGcxPeV8K67xkmEENek8dysi4ML01jnQd
-	 EtxhUOvYA/KqSgZ/1Ln5N8szyvwvJxQgqfQMBLYZ3/N66OSXxzrm46spKaihy7W+03jxC
-	 MXs7nh05zla+AyHUEpiWnH7IudaI9787XnQ1DPtnfK82zDsFq1wMlkiEGGnI0ScGgUag4
-	 dxRXUuOzq+AMmGkfStIZgCcJp7BZbMpc4kWZ/KByen3ry27UG6TLCUbWOyRYSJs2eZQ==
+	bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=;
+	b=4ByxZmcx4bb3hEAMesVVvFC/7LzR0zgaIwSOmWSdXbypNKnSTtWgGfBu/a/75wvmGZ+l
+	 uaBmJGUI9eNm+fQJqWTXo2DnWDMdmoPWxzMqzypE3UOTSKgqVRgk15scp1FCwih7esY3n
+	 cHxx2usjEnZ+6Yw+7/44ui7hN3raQCrwCtQnalxakZXrMLceyp6TgPHJCiElxW64P71wt
+	 4ydLc1na/eBIiKqSYM59VKpxt1+YTI6N6j8+/Rqg5c0WPY7n7wiM2w1nYYiB+9K+Z937G
+	 IZXUDeq/gMHza911sbDs1yE/OG80AwwgFLYEUUMaAIKdM+DU0XTWrZIO0sBSaUUGAnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMN7XSc5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+qe9KjQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BF2606A322;
-	Wed,  2 Dec 2026 16:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C91606A327;
+	Wed,  2 Dec 2026 16:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMN7XSc5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6061F00899;
-	Wed,  2 Dec 2026 16:58:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+qe9KjQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98A61F00919;
+	Wed,  2 Dec 2026 16:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230708;
-	bh=MhfUw8kaRsCsRrtYSF659nQRzOsvHEBtwNIhREuCT0c=;
+	s=k20260515; t=1796230700;
+	bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KMN7XSc58odSwpB7c+wN+kRt035UMo4CUAbcZoRVeACgwgeKR3jo0I8IywkCCVBSe
-	 guTgmoOHyvTLQO3mgTsNDhlTUds69RL94zSrjMaoHS8ELCxry7CqpL0LVTVGXYR5az
-	 Sl33FC5VtLZ0sZB/OofZx6KgH0eRxD97EkEwU+awAZBrFBOdNebwf4UN+OMz4aHY6l
-	 pP82TGwSxlet40iuXofu6/RckkklARPptulsVIhLQ5eZIfHCu69rPOURc6eb8/Pt3a
-	 NivaHCQccOHCPCBbt8MJ5phnQhhDPGIX2MSVR+13luQ9uCu+wegQP8Ry1md+SQmdjT
-	 uklY9pUTYZ7dQ==
+	b=P+qe9KjQ7CC7pr0ruR3YeO2okMYZPA11b835P6dKd2grDk7JusZqJJHvu+DcgOHaA
+	 EimrminKuvGH579de0sYS8RCTlUZ9CLZs8ETcF82fi3kewVpG+TNCO0NZ7S0UUOeOC
+	 TYvi0cpL+T96Xd1J4ubGGgpHm59Eavy5STnDiuM56eTnzyZadqTkKikf/JeQSxUu+i
+	 to8LUVOnj2pleEcc4pLCwxttlUhgjfbELWSets2ZGlhG9EOYpjAFBAmw0q4C8RAmc3
+	 d5dcaKu9za7FsiqxhTm2pNn3ylXsvxXSocm7htPd2C1s0tEu+g3PzWiVCwOmKs+Vo4
+	 MYWXRMk2UkBlA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,10 +51,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v20 13/23] xfs: handle fsverity I/O in write/read path
-Date: Wed,  2 Dec 2026 17:56:43 +0100
-Message-ID: <20261202165653.767961-14-aalbersh@kernel.org>
+	david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>
+Subject: [PATCH v20 11/23] xfs: disable direct read path for fs-verity files
+Date: Wed,  2 Dec 2026 17:56:41 +0100
+Message-ID: <20261202165653.767961-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
@@ -69,355 +70,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For write path set IOMAP_F_FSVERITY flag telling iomap to not update
-inode size and to not skip folios beyond EOF.
+The direct path is not supported on verity files. Attempts to use direct
+I/O path on such files should fall back to buffered I/O path.
 
-For read path let iomap know that we are reading fsverity metadata. So,
-treat holes in the tree as request to synthesize tree blocks and hole
-after descriptor as end of the fsverity region.
+Add a fall back to buffered I/O at two place, in a common fast path and
+latter when lock is acquired. The second check prevents TOCTOU issue
+with reading fsverity_active() status and resetting IOCB_DIRECT flag.
 
+If one thread saw fsverity_active() to be false, and then second thread
+acquired XFS_IOLOCK_EXCL and enabled fsverity. The first thread will go
+through the DIO path.
+
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/Makefile            |  1 +
- fs/xfs/libxfs/xfs_bmap.c   |  4 +--
- fs/xfs/libxfs/xfs_verity.c | 20 +++++++++++++
- fs/xfs/libxfs/xfs_verity.h | 13 ++++++++
- fs/xfs/xfs_aops.c          |  6 ++--
- fs/xfs/xfs_iomap.c         | 61 ++++++++++++++++++++++++++++----------
- fs/xfs/xfs_iomap.h         |  5 ++--
- fs/xfs/xfs_pnfs.c          |  2 +-
- 8 files changed, 89 insertions(+), 23 deletions(-)
- create mode 100644 fs/xfs/libxfs/xfs_verity.c
- create mode 100644 fs/xfs/libxfs/xfs_verity.h
+ fs/xfs/xfs_file.c | 61 +++++++++++++++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 20 deletions(-)
 
-diff --git a/fs/xfs/Makefile b/fs/xfs/Makefile
-index 399a207f2d0e..cb7f71457ee9 100644
---- a/fs/xfs/Makefile
-+++ b/fs/xfs/Makefile
-@@ -59,6 +59,7 @@ xfs-y				+= $(addprefix libxfs/, \
- 				   xfs_trans_resv.o \
- 				   xfs_trans_space.o \
- 				   xfs_types.o \
-+				   xfs_verity.o \
- 				   )
- # xfs_rtbitmap is shared with libxfs
- xfs-$(CONFIG_XFS_RT)		+= $(addprefix libxfs/, \
-diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 050522c58b16..f74411312901 100644
---- a/fs/xfs/libxfs/xfs_bmap.c
-+++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -4414,7 +4414,7 @@ xfs_bmapi_convert_one_delalloc(
- 	 * the extent.  Just return the real extent at this offset.
- 	 */
- 	if (!isnullstartblock(bma.got.br_startblock)) {
--		xfs_bmbt_to_iomap(ip, iomap, &bma.got, 0, flags,
-+		xfs_bmbt_to_iomap(ip, iomap, &bma.got, offset, 0, flags,
- 				xfs_iomap_inode_sequence(ip, flags));
- 		if (seq)
- 			*seq = READ_ONCE(ifp->if_seq);
-@@ -4462,7 +4462,7 @@ xfs_bmapi_convert_one_delalloc(
- 	XFS_STATS_INC(mp, xs_xstrat_quick);
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index ad1ce4f99ad8..4349e28d4641 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -38,6 +38,7 @@
+ #include <linux/mount.h>
+ #include <linux/filelock.h>
+ #include <linux/bio-integrity.h>
++#include <linux/fsverity.h>
  
- 	ASSERT(!isnullstartblock(bma.got.br_startblock));
--	xfs_bmbt_to_iomap(ip, iomap, &bma.got, 0, flags,
-+	xfs_bmbt_to_iomap(ip, iomap, &bma.got, offset, 0, flags,
- 				xfs_iomap_inode_sequence(ip, flags));
- 	if (seq)
- 		*seq = READ_ONCE(ifp->if_seq);
-diff --git a/fs/xfs/libxfs/xfs_verity.c b/fs/xfs/libxfs/xfs_verity.c
-new file mode 100644
-index 000000000000..c1731b89a5a1
---- /dev/null
-+++ b/fs/xfs/libxfs/xfs_verity.c
-@@ -0,0 +1,20 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Red Hat, Inc.
-+ */
-+#include "xfs_platform.h"
-+#include "xfs_fs.h"
-+#include "xfs_shared.h"
-+#include "xfs_format.h"
-+#include "xfs_log_format.h"
-+#include "xfs_trans_resv.h"
-+#include "xfs_mount.h"
-+#include "xfs_inode.h"
-+#include "xfs_verity.h"
-+
-+loff_t
-+xfs_fsverity_metadata_offset(
-+	const struct xfs_inode	*ip)
+ static const struct vm_operations_struct xfs_file_vm_ops;
+ 
+@@ -189,6 +190,25 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
+ 	.bio_set	= &iomap_ioend_bioset,
+ };
+ 
++STATIC ssize_t
++xfs_file_buffered_read(
++	struct kiocb		*iocb,
++	struct iov_iter		*to)
 +{
-+	return round_up(i_size_read(VFS_IC(ip)), XFS_FSVERITY_START_ALIGN);
++	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
++	ssize_t			ret;
++
++	trace_xfs_file_buffered_read(iocb, to);
++
++	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
++	if (ret)
++		return ret;
++	ret = generic_file_read_iter(iocb, to);
++	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++
++	return ret;
 +}
-diff --git a/fs/xfs/libxfs/xfs_verity.h b/fs/xfs/libxfs/xfs_verity.h
-new file mode 100644
-index 000000000000..da90f798faa8
---- /dev/null
-+++ b/fs/xfs/libxfs/xfs_verity.h
-@@ -0,0 +1,13 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Red Hat, Inc.
-+ */
-+#ifndef __XFS_VERITY_H__
-+#define __XFS_VERITY_H__
 +
-+#include "xfs_platform.h"
-+#include <linux/fsverity.h>
+ STATIC ssize_t
+ xfs_file_dio_read(
+ 	struct kiocb		*iocb,
+@@ -207,6 +227,17 @@ xfs_file_dio_read(
+ 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+ 	if (ret)
+ 		return ret;
 +
-+loff_t xfs_fsverity_metadata_offset(const struct xfs_inode *ip);
-+
-+#endif	/* __XFS_VERITY_H__ */
-diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 1db6f3640c53..b9728997f944 100644
---- a/fs/xfs/xfs_aops.c
-+++ b/fs/xfs/xfs_aops.c
-@@ -23,6 +23,7 @@
- #include "xfs_ioend.h"
- #include "xfs_zone_alloc.h"
- #include "xfs_rtgroup.h"
-+#include "xfs_verity.h"
++	/*
++	 * Re-check verity status after acquiring lock. This prevents TOCTOU in
++	 * xfs_file_read_iter() while falling back from DIO to buffered I/O as
++	 * now we are holding a lock
++	 */
++	if (fsverity_active(VFS_I(ip))) {
++		xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++		iocb->ki_flags &= ~IOCB_DIRECT;
++		return xfs_file_buffered_read(iocb, to);
++	}
+ 	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
+ 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
+ 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
+@@ -226,7 +257,8 @@ xfs_file_dax_read(
+ 	struct kiocb		*iocb,
+ 	struct iov_iter		*to)
+ {
+-	struct xfs_inode	*ip = XFS_I(iocb->ki_filp->f_mapping->host);
++	struct inode		*inode = iocb->ki_filp->f_mapping->host;
++	struct xfs_inode	*ip = XFS_I(inode);
+ 	ssize_t			ret = 0;
  
- struct xfs_writepage_ctx {
- 	struct iomap_writepage_ctx ctx;
-@@ -265,7 +266,8 @@ xfs_map_blocks(
- 	    isnullstartblock(imap.br_startblock))
- 		goto allocate_blocks;
- 
--	xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, 0, 0, XFS_WPC(wpc)->data_seq);
-+	xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, offset, 0, 0,
-+			  XFS_WPC(wpc)->data_seq);
- 	trace_xfs_map_blocks_found(ip, offset, count, whichfork, &imap);
- 	return 0;
- allocate_blocks:
-@@ -441,7 +443,7 @@ xfs_zoned_map_blocks(
- 		imap.br_startblock = HOLESTARTBLOCK;
- 		imap.br_state = XFS_EXT_NORM;
- 		xfs_iunlock(ip, XFS_ILOCK_EXCL);
--		xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, 0, 0, 0);
-+		xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, offset, 0, 0, 0);
- 		return 0;
- 	}
- 	end_fsb = min(end_fsb, imap.br_startoff + imap.br_blockcount);
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..5117704530f6 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -32,6 +32,8 @@
- #include "xfs_rtbitmap.h"
- #include "xfs_icache.h"
- #include "xfs_zone_alloc.h"
-+#include "xfs_verity.h"
-+#include <linux/fsverity.h>
- 
- #define XFS_ALLOC_ALIGN(mp, off) \
- 	(((off) >> mp->m_allocsize_log) << mp->m_allocsize_log)
-@@ -54,6 +56,15 @@ xfs_alert_fsblock_zero(
- 	return -EFSCORRUPTED;
+ 	trace_xfs_file_dax_read(iocb, to);
+@@ -244,25 +276,6 @@ xfs_file_dax_read(
+ 	return ret;
  }
  
-+static bool
-+xfs_iomap_is_fsverity_metadata(
-+	struct xfs_inode	*ip,
-+	loff_t			offset)
-+{
-+	return offset >= xfs_fsverity_metadata_offset(ip) &&
-+	       (fsverity_is_building(VFS_I(ip)) || fsverity_active(VFS_I(ip)));
-+}
-+
- u64
- xfs_iomap_inode_sequence(
- 	struct xfs_inode	*ip,
-@@ -101,6 +112,7 @@ xfs_bmbt_to_iomap(
- 	struct xfs_inode	*ip,
- 	struct iomap		*iomap,
- 	struct xfs_bmbt_irec	*imap,
-+	loff_t			offset,
- 	unsigned int		mapping_flags,
- 	u16			iomap_flags,
- 	u64			sequence_cookie)
-@@ -152,6 +164,15 @@ xfs_bmbt_to_iomap(
- 			iomap->flags |= IOMAP_F_INTEGRITY;
- 	}
+-STATIC ssize_t
+-xfs_file_buffered_read(
+-	struct kiocb		*iocb,
+-	struct iov_iter		*to)
+-{
+-	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
+-	ssize_t			ret;
+-
+-	trace_xfs_file_buffered_read(iocb, to);
+-
+-	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+-	if (ret)
+-		return ret;
+-	ret = generic_file_read_iter(iocb, to);
+-	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
+-
+-	return ret;
+-}
+-
+ STATIC ssize_t
+ xfs_file_read_iter(
+ 	struct kiocb		*iocb,
+@@ -277,6 +290,14 @@ xfs_file_read_iter(
+ 	if (xfs_is_shutdown(mp))
+ 		return -EIO;
  
 +	/*
-+	 * Tell iomap when this I/O covers fs-verity metadata so it handles size
-+	 * updates and post-EOF folios correctly.  The attr fork uses a separate
-+	 * offset space, so exclude it.
++	 * In case fs-verity is enabled, we also fallback to the buffered read
++	 * from the direct read path. Therefore, IOCB_DIRECT is set and need to
++	 * be cleared (see generic_file_read_iter())
 +	 */
-+	if (!(iomap_flags & IOMAP_F_XATTR) &&
-+	    xfs_iomap_is_fsverity_metadata(ip, offset))
-+		iomap->flags |= IOMAP_F_FSVERITY;
++	if (fsverity_active(inode))
++		iocb->ki_flags &= ~IOCB_DIRECT;
 +
- 	/*
- 	 * If the inode is dirty for datasync purposes, let iomap know so it
- 	 * doesn't elide the IO completion journal flushes on O_DSYNC IO.
-@@ -1006,7 +1027,8 @@ xfs_direct_write_iomap_begin(
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
- 	trace_xfs_iomap_found(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, iomap_flags,
-+			seq);
- 
- allocate_blocks:
- 	error = -EAGAIN;
-@@ -1037,7 +1059,7 @@ xfs_direct_write_iomap_begin(
- 		return error;
- 
- 	trace_xfs_iomap_alloc(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags,
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
- 				 iomap_flags | IOMAP_F_NEW, seq);
- 
- out_found_cow:
-@@ -1045,13 +1067,15 @@ xfs_direct_write_iomap_begin(
- 	trace_xfs_iomap_found(ip, offset, length - offset, XFS_COW_FORK, &cmap);
- 	if (imap.br_startblock != HOLESTARTBLOCK) {
- 		seq = xfs_iomap_inode_sequence(ip, 0);
--		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, flags, 0, seq);
-+		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, offset, flags,
-+				0, seq);
- 		if (error)
- 			goto out_unlock;
- 	}
- 	seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, IOMAP_F_SHARED, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
-+			IOMAP_F_SHARED, seq);
- 
- out_unlock:
- 	if (lockmode)
-@@ -1270,7 +1294,8 @@ xfs_atomic_write_cow_iomap_begin(
- 	trace_xfs_iomap_found(ip, offset, length, XFS_COW_FORK, &cmap);
- 	seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
- 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, IOMAP_F_SHARED, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
-+			IOMAP_F_SHARED, seq);
- 
- convert_delay:
- 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
-@@ -1622,8 +1647,9 @@ xfs_zoned_fill_srcmap(
- 	 */
- 	xfs_trim_extent(&smap, offset_fsb, *end_fsb - offset_fsb);
- 	*end_fsb = min(*end_fsb, smap.br_startoff + smap.br_blockcount);
--	return xfs_bmbt_to_iomap(ip, srcmap, &smap, flags, 0,
--			xfs_iomap_inode_sequence(ip, 0));
-+	return xfs_bmbt_to_iomap(ip, srcmap, &smap,
-+			XFS_FSB_TO_B(ip->i_mount, offset_fsb), flags,
-+			0, xfs_iomap_inode_sequence(ip, 0));
- }
- 
- static int
-@@ -1796,7 +1822,7 @@ xfs_zoned_buffered_write_iomap_begin(
- 	trace_xfs_iomap_alloc(ip, offset, XFS_FSB_TO_B(mp, count_fsb),
- 			XFS_COW_FORK, &got);
- done:
--	error = xfs_bmbt_to_iomap(ip, iomap, &got, flags, iomap_flags,
-+	error = xfs_bmbt_to_iomap(ip, iomap, &got, offset, flags, iomap_flags,
- 			xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED));
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
-@@ -2104,7 +2130,8 @@ xfs_buffered_write_iomap_begin(
- found_imap:
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, iomap_flags,
-+			seq);
- 
- convert_delay:
- 	xfs_iunlock(ip, lockmode);
-@@ -2119,8 +2146,8 @@ xfs_buffered_write_iomap_begin(
- 
- found_cow:
- 	if (imap.br_startoff <= offset_fsb) {
--		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, flags, 0,
--				xfs_iomap_inode_sequence(ip, 0));
-+		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, offset, flags,
-+				0, xfs_iomap_inode_sequence(ip, 0));
- 		if (error)
- 			goto out_unlock;
- 	} else {
-@@ -2131,7 +2158,8 @@ xfs_buffered_write_iomap_begin(
- 	iomap_flags |= IOMAP_F_SHARED;
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags, iomap_flags,
-+			seq);
- 
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
-@@ -2238,7 +2266,7 @@ xfs_read_iomap_begin(
- 	if (error)
- 		return error;
- 	trace_xfs_iomap_found(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags,
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
- 				 shared ? IOMAP_F_SHARED : 0, seq);
- }
- 
-@@ -2298,7 +2326,7 @@ xfs_seek_iomap_begin(
- 			end_fsb = min(end_fsb, data_fsb);
- 		xfs_trim_extent(&cmap, offset_fsb, end_fsb - offset_fsb);
- 		seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
--		error = xfs_bmbt_to_iomap(ip, iomap, &cmap, flags,
-+		error = xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
- 				IOMAP_F_SHARED, seq);
- 		/*
- 		 * This is a COW extent, so we must probe the page cache
-@@ -2322,7 +2350,7 @@ xfs_seek_iomap_begin(
- done:
- 	seq = xfs_iomap_inode_sequence(ip, 0);
- 	xfs_trim_extent(&imap, offset_fsb, end_fsb - offset_fsb);
--	error = xfs_bmbt_to_iomap(ip, iomap, &imap, flags, 0, seq);
-+	error = xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, 0, seq);
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
- 	return error;
-@@ -2370,7 +2398,8 @@ xfs_xattr_iomap_begin(
- 	if (error)
- 		return error;
- 	ASSERT(nimaps);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, IOMAP_F_XATTR, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
-+			IOMAP_F_XATTR, seq);
- }
- 
- DEFINE_IOMAP_ITER_NEXT(xfs_xattr_iomap_next, xfs_xattr_iomap_begin);
-diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-index 071fff666507..c9bd6de1bfda 100644
---- a/fs/xfs/xfs_iomap.h
-+++ b/fs/xfs/xfs_iomap.h
-@@ -22,8 +22,9 @@ xfs_fileoff_t xfs_iomap_eof_align_last_fsb(struct xfs_inode *ip,
- 
- u64 xfs_iomap_inode_sequence(struct xfs_inode *ip, u16 iomap_flags);
- int xfs_bmbt_to_iomap(struct xfs_inode *ip, struct iomap *iomap,
--		struct xfs_bmbt_irec *imap, unsigned int mapping_flags,
--		u16 iomap_flags, u64 sequence_cookie);
-+		struct xfs_bmbt_irec *imap, loff_t offset,
-+		unsigned int mapping_flags, u16 iomap_flags,
-+		u64 sequence_cookie);
- 
- int xfs_zero_range(struct xfs_inode *ip, loff_t pos, loff_t len,
- 		struct xfs_zone_alloc_ctx *ac, bool *did_zero);
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index 945f7a3e11ca..f364835e3b58 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -258,7 +258,7 @@ xfs_fs_map_blocks(
- 	}
- 	xfs_iunlock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
- 
--	error = xfs_bmbt_to_iomap(ip, iomap, &imap, 0, 0, seq);
-+	error = xfs_bmbt_to_iomap(ip, iomap, &imap, offset, 0, 0, seq);
- 	*device_generation = mp->m_generation;
- 	return error;
- out_unlock:
+ 	if (IS_DAX(inode))
+ 		ret = xfs_file_dax_read(iocb, to);
+ 	else if (iocb->ki_flags & IOCB_DIRECT)
 -- 
 2.54.0
 

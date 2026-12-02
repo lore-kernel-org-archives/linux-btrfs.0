@@ -1,79 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796171693;
-	b=wlCGZh4OWozbjN3wPSVfHQMj7zTkAYSuFmgyEMfR6uUw67LSkucOF/j+krdFlgj/bKyY
-	 VGuZCD3fZ4IwRsxzSRcLZwLIxR7tzxeqfbenXCk2bs4CKi5Bb0r4IfnxzX/4YSWClm19z
-	 8SvIqDExFT4KiUAAZbAZNdQlU0sgUVzuM1/TGc0Kp3HxMk88LTYLreFc304+0QZw+OcvI
-	 QHV1eX/I+mBmaMpiK49Rz/4cj7dFLeyP7Bkco5/wFFBNy0I1IeIA8k3DoVDLpPIfEYLeZ
-	 F5rkNBrZbQDyzZLld2kshXYcOHfNjcecVmLIbjz9gq+Eqh36qAjPNl+d7eZQWZdC2xg==
+	t=1796176245;
+	b=fKsjW0Aq5RwqQ54Dkc23OJMuNoHuYwk/Spr63XSPxVTzphjp8ZMu4uTfK9KoigSJKWTr
+	 N/Lz7GnbK25ivFcriQFaTMLRevMzT67w8u31pASWgAXb7TRFmmHZTQznK5mGE4i7WUDmL
+	 0aCkAWUnmsUdO8zMglbleDF/ksXJWLXD9EUqeZvRGFuRQpzDP/akSVrLOFwkJ7j+PmxXn
+	 7mDMwV87dz07NR7Gw7FF2Z5TB0PBF51fqOpM9mY+iO8Kz3Mz875m9SNa1g5qTlJnQPpvt
+	 3aV9ab/HhzWj83M9+pxnNWRgUZDTqCdmGowF/Kj7GZ0NAApx7BR5ZH5HQOKbMCtbJwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171693;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g+fOGCEhMqkybOsz+kKyyucWl0wUkgJx+HPi4J7gD5Q=;
-	b=VF81lnAMUOLab/lEMNQr+qoVqZN8VbW5pL43Oqw1TJqz0fGFHW2G44A0wuwc8FIqBx6y
-	 XPuFOZu08cqzRS1WGM5vGZiOk5Vu68lronlQIc7dMuzpfY4rIUu8/ExuNb6r0ES7qNBeR
-	 shfOsurG85psAmQnT6s2B5D65WA4VC4MIrtLQqGXvhSikaLElF2dRA9FC9UW4Rm19DiBB
-	 ZR8vOdB9aS6FGOucr9zSkvOXAgHsC6pQ0+Qz/3gnq5edEMtIELkioRgWZHA5i31oxsfdV
-	 hqWHDvwhJjjmE9bi220RaBr+TgnEqvwwpzeHLQI74q5s9dIM7V6d2pCbUsXJKavlM8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176245;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rnYDu6pw5qqz/n8lIQiPFOiyrrWJSkA8OEGbq/Ey/3E=;
+	b=PnJ8XHZhLlep0GugHGg5x3OJNEaQHGm9SyaFQFse0hT/2+Bkr2p2mLCCgdByIPArfBMg
+	 lOxpuZ2mCNbNM5jG1QSE67Rtd2ljh1kTN75yt6f6wQG4srC2VU9MUSkuW9ZKA5QnA4zSy
+	 YxtBRLZ+8l5Vm0qlOrZ0lf4VnqKLP2iv9etbHY8qonoRG4MEfsGDcku04aSkmcumx1VvR
+	 akqiu9W4UXH4ufzDW3KlIzIPAq+g2k8dF14HnxY5KLNNHDHIT48SZhsQTZCmL+PWAmLC6
+	 y15/qXuBvaYDWFso/7LTkVwZ/nJcreIu3e8FPiwfb1SLzaCbsD+wGbhCPuBgZeeSRXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJWNkqvB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=ew0Hv590;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=lTV1xw9J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
+Received: from esa2.hgst.iphmx.com (esa2.hgst.iphmx.com [68.232.143.124])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F7C606A32D
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F9B606A322
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 01:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F9B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJWNkqvB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796171693;
-	b=FZzZUHzDkGLhcOBn7isyAXBph0U5Qb2Q+3FCL0j6ID3Ld7nOAlP2fWogobN6LT9G0TSm
-	 9xN1JpxjQHC4avAhgZYcst9KCCFEqZksF2x1oUqAXOrvgmPH67Vxv0uii4El0zUMmZc3b
-	 bVBQ0TK79TJMEmOX563J7NhTj5RdPFnJt4JXXDv2ZCAhAy2sYuYAOXTj4RGcyyTobx7c4
-	 I1U2ysYENykw1XSWZyMs48GoPrg8WePFgTlIUZJNefxJlCfZIuQ8vJN9JQfJi6Tc/zaX9
-	 AA8DrHaaAHz1XVbU93huVv1jKe425rFdglZluvP8/nm/MZhjRw2ciy/uJgdbaBOzxyg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796171693;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g+fOGCEhMqkybOsz+kKyyucWl0wUkgJx+HPi4J7gD5Q=;
-	b=lq+anS8oN82QcfSTjAjcNWysQVekOeI+W3t172N5xq/yK3mferUezCwq1ns89CoHbcAq
-	 DiuiScmOHmh0nMHAN5US+YOBG9pFGbQHBtU5GlMiTB+ZnFF6BzPBzwxD0QWPTj2a3mhZ7
-	 y04iPGhu3fIFaXiKnAZMPYvwW/ok4LpkfEH80BCM/Xu4qp3Z1x8fw2Y5/ku8+RETLf+tb
-	 Ym2v7pltAoWscLLO2KTc2CTK7JVrtGfrAJT3Xeljt0AMg2iNv2ZmbTC7ehhJUDIjgrCml
-	 DHB1gjI5exTvQRCn3SyUlYAC+zhuxr0gft1PYDv1fdNTXal0+jFEQlSbdIEhfdDU4fg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FA7A1F00893;
-	Wed,  2 Dec 2026 00:34:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796171693;
-	bh=g+fOGCEhMqkybOsz+kKyyucWl0wUkgJx+HPi4J7gD5Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JJWNkqvBMx0uBEpJGNV/opWj8SQMb21Yez8FZiw8SB4GNoHUEp8dM1SOmAIBa4yRz
-	 PxBa96O1uSLuzKKHi/rD0VZ1vAZUARtHM3vm1XB5PyC0koCII4lKlF4OOILpXHu7I7
-	 4R15qjPytWqCxfvK6YGaezl5lAGQ30N/zmS8VNp5ZvyrrDs/Wdx0X8TtGo1Ur+pgLM
-	 2pa6o+AoTmZD4TtnkOnd2c83iSX6NH65ZSEzXLyiSoqlFS++5H6MuXFAA4Kum2j/k6
-	 wMwVSf3IWC70dp38rbN3ZKfRYst1hACWUwBzRcbIcb9piXNOkfEb40ngB1Ohw31B5i
-	 b1cbAkFXxaJ4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D3FB74F175;
-	Wed,  2 Dec 2026 00:34:51 +0000 (UTC)
-From: Karthick Kumaran via B4 Relay <devnull+karthickkumaran.asv.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 16:34:43 -0800
-Subject: [PATCH 1/2] btrfs: fix lost inode flag updates between writeback
- and fileattr_set
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=ew0Hv590;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=lTV1xw9J
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1796176253; x=1827712253;
+  h=content-transfer-encoding:date:message-id:subject:cc:
+   from:to:references:in-reply-to:mime-version;
+  bh=rnYDu6pw5qqz/n8lIQiPFOiyrrWJSkA8OEGbq/Ey/3E=;
+  b=ew0Hv590VNXvUNoO080iYTLHGEd6xxa/GhV+JKh0zmlOZYBmZXMcQwNB
+   SMCwZ2jsQXQ8OKsgwXYlepWaQvY5k/PnlnBnRBeF9LPoXfwEip2nMiwgq
+   8uGZLMCoOrmj+dA4equk+ul5U3pk3a0W5U4OofoxPKkLsRVDsuhu/kYN2
+   cDVvm3Z2qWtqxg8/RZUyWAUwVUsYFoX4mPDQkiXL3oZJvKW6V+hoVelnc
+   YWx+y2grEzlMTWFfYX6odOyp3+BeGZUvtkbfRrGMo0sYud/7K+m1E4s2i
+   57fKifq3MkL6K86bn9mu9POgYcN+Ls6UxcQbmuZqAVtDH896bZxrlZaAO
+   w==;
+X-CSE-ConnectionGUID: 67MWe55+QGGbTkDQwcRqsg==
+X-CSE-MsgGUID: RXQeWolGSnq+CAQOGi7wsw==
+X-IronPort-AV: E=Sophos;i="6.27,245,1786982400"; 
+   d="scan'208";a="163245368"
+Received: from mail-eastusazon11011035.outbound.protection.outlook.com (HELO BL2PR02CU003.outbound.protection.outlook.com) ([52.101.52.35])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 09:50:45 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yDaci+p//XJnz9e0s6PwULPAtXLEEvSuNHOzUXmI4bfcd7cjY3iiq1GLnjgjH5DIMG8g3vfhVKdoFSnLmZeUktOmc++axBMOBcgPPD7K84IHtPW3aKc4JBsjatMyLn+fOYnYKPACzpBjjbH/QtFQvmFCEF3h6k2BXeIiRjUNnOqTjxkOwJt4Q8d5YEkK7fPNQ2ti7FlhYCkxiD7pRlWzKGV5sRgozLnhTNsu5j+LN6B16vsa/CFLyJrQ0fLUsBTFvYbzh1jz/QxRRqtesh4brYjOy3l+rjj98tj9c3E5BMcnrt33A9sEZXFDm9OQ1FkOGMulhWPOU7T5gdNH05737w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rnYDu6pw5qqz/n8lIQiPFOiyrrWJSkA8OEGbq/Ey/3E=;
+ b=LfA5/Oa7fUM7Q0Zxcw2s4scWu+tc3Fhj1Y6RhxzIyCzlwxwGAV+CMQmYh6xtqXCgP+EIBf1uhsn0cR2Ie6CjMjEVjCkb1Viwj5Sfbdi/QSKEI+oVaYvjqbFA9hWYJ8AYwQo8cPctqF+B6ETM2gJA780kzcJrpyfb6FKR8IRL3OJL6shfwkwCusGtwCZKlwFmoBYvEfOrBLMIe7/AU7yDD9rp445B8zwRyMGo2wbk78wfA1P/np8P14dqdc/Sj5TZY6TOw0B/rM1cAw9ufYcvY+OSlgzjWSYkBz77A1vH6k/7kD1kkEeSytiJfecKQwpzV8hzrSxyt9kipiX1UA2fRw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rnYDu6pw5qqz/n8lIQiPFOiyrrWJSkA8OEGbq/Ey/3E=;
+ b=lTV1xw9JhP3Zv14E7bVOgzew98DJlcAfBYB4rzSUf71ub8zVoyhJdPm7xbK3yhw1vBF9ILiC/5uXKjCpBkjRNc0y0m5J3BSzSs/JehL8fRw/d0CZ2//f4A0a49wBQimRi1zgCAXt/OEeIYLPTclgNIG59Z+EXJlG5uI7xv2XAlc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from LV3PR04MB9258.namprd04.prod.outlook.com (2603:10b6:408:26a::17)
+ by SJ0PR04MB7296.namprd04.prod.outlook.com (2603:10b6:a03:295::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 01:50:33 +0000
+Received: from LV3PR04MB9258.namprd04.prod.outlook.com
+ ([fe80::1d27:4d42:3be8:77f2]) by LV3PR04MB9258.namprd04.prod.outlook.com
+ ([fe80::1d27:4d42:3be8:77f2%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 01:50:32 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 10:50:27 +0900
+Message-Id: <DN9VBZOZQI0P.2Q5NFN468CKAJ@wdc.com>
+Subject: Re: [PATCH v8 01/27] btrfs: zoned: don't wait for a zone finish
+ after a filesystem error
+Cc: "Damien Le Moal" <dlemoal@kernel.org>, "Naohiro Aota"
+ <naohiro.aota@wdc.com>, "Boris Burkov" <boris@bur.io>, "Filipe Manana"
+ <fdmanana@suse.com>, "David Sterba" <dsterba@suse.com>, "Josef Bacik"
+ <josef@toxicpanda.com>
+From: "Naohiro Aota" <Naohiro.Aota@wdc.com>
+To: "Johannes Thumshirn" <johannes.thumshirn@wdc.com>,
+ <linux-btrfs@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261125102956.266389-1-johannes.thumshirn@wdc.com>
+ <20261125102956.266389-2-johannes.thumshirn@wdc.com>
+In-Reply-To: <20261125102956.266389-2-johannes.thumshirn@wdc.com>
+X-ClientProxiedBy: TYCP301CA0032.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:380::15) To LV3PR04MB9258.namprd04.prod.outlook.com
+ (2603:10b6:408:26a::17)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,179 +126,99 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-btrfs-inode-flags-race-v1-1-94aebc02daa1@gmail.com>
-References: <20261201-btrfs-inode-flags-race-v1-0-94aebc02daa1@gmail.com>
-In-Reply-To: <20261201-btrfs-inode-flags-race-v1-0-94aebc02daa1@gmail.com>
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Nick Terrell <terrelln@fb.com>, Anand Jain <anand.jain@oracle.com>, 
- Boris Burkov <boris@bur.io>, Leo Martins <loemra.dev@gmail.com>
-Cc: linux-btrfs@vger.kernel.org, 
- Karthick Kumaran <karthickkumaran.asv@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796171691; l=5946;
- i=karthickkumaran.asv@gmail.com; s=20261201; h=from:subject:message-id;
- bh=scq267m9KuzQsHenvmiAVuUME+wAjyL/InbLXjBvGug=;
- b=MDxX14uAKn+7zigxdSt9AjRLXekYEzjbRRAnNjmcghVuWFpTsHXf30LvA7Y5BEHA9Ong1U50J
- eoC9FtX55z9Aq1Z2bRGgeM7Y9Esat5HFY2uExQIqhRwWYaowIXosvcW
-X-Developer-Key: i=karthickkumaran.asv@gmail.com; a=ed25519;
- pk=HwK16Nrj8POCgNqn86RsHS7oXoo+y5CTJNTtHf95UBQ=
-X-Endpoint-Received: by B4 Relay for karthickkumaran.asv@gmail.com/20261201
- with auth_id=1715
-X-Original-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-Reply-To: karthickkumaran.asv@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV3PR04MB9258:EE_|SJ0PR04MB7296:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7553268d-c43e-41a7-e8a4-08df5016a6ba
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|10070799003|366016|1800799024|376014|11063799006|4143699003|18002099003|261009223027099003|22082099003|56012099006|261026140227099003|10067099003|261026121527099003|261028144727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	dRDDsNFuhTgznn1S7zlz4Fyn0tOduanJ/GgoYEzYoxTIQemuwELr2FAoJpMYUEG4zTTdxzctyRg8hODxznqZadAg7/WTAQqKPTkR8JjgUrggya/u9j7VL4sbMOg92MZtrcPBhhagXeGcLLAHac5edxgf2e2Ksu4Bm2gN9sOItYVX58MxQ37nfxzOAZrMJdpERC4EFA2apQD6rVQvpbY6qMef6x94rt4TV6NNZUjyU0tJ4oQvR2O03HhnRirROBn3KGnu8RnOq4GRi98c6ZhL0yBlN3FE79+9UCG7vfZFVWKB02h51ByPyF8l95XqcqwMfxGCmY8B50K/4vXhsHzPb4IKvMozogIjX4zwkIUEJg+GWRfNdNm0Fls97mViKK4EHanLajISHd7xc9fmpN32HF+TtnTVdzedTAqN96DKSJMK6BpAPNdYi3cslj9WAfLNe53HoOPC5DQ0v3u5LtJjL0cph0ajwy3Ly2rjFLAVQ5APlLicDYQZR9RD6qcoi4J5rBGuLVBpZcGy2MMNxRFAPYilE5Dsbqr+QdRlO+8g59Y27N3EMPsdMbcpnfpAy8aGh4zzU98TXo33JQrHfK0asGDX8MhM3qTr2sx5s/QdgJJltbQUBsOJ9yXkA72SZcI2XN1cm9fruqtae0A1W3oErSuNPFOHCtB+k4UoUGf69MA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR04MB9258.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(10070799003)(366016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(261009223027099003)(22082099003)(56012099006)(261026140227099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZmtkOWhKbXRpbGNhM2ZZVnlLMHNFSU5md1pWOTRSR1UrYk1XZVVXbWFlS1pq?=
+ =?utf-8?B?RnZDQWxzYm1rZVcxU01tVmkrdzBKaWNOZFNSWFRCRDVQWEhMQnptbnZJMGln?=
+ =?utf-8?B?bUxmNHB6UlNBdGpOZzRVN3ZaNUlJWFlweGxFeGwwMlZCcGxkcDhuZ2lKMGtH?=
+ =?utf-8?B?UzIwclc1YlE4QXlVTWZwY3p4RGFZaGJubjczYkNlRTRodUlXL1VKdlVTZS85?=
+ =?utf-8?B?TnB5aUJob25wcXlsSUFaMlJya2pmQ0JRVlZIS2swalhRMHV6UkZoY1JhNVV3?=
+ =?utf-8?B?VDB2bGZJZkNrUkszeElHSHZYTWwxdnl0em01b0dSOFc4bHoxTmZKM1pLaFZF?=
+ =?utf-8?B?cmF0eGVnTVpJK2hFaVBjSUxHRFQyYXIvQ1pId2lzd25OQXR3ZVhWMm1sN1Er?=
+ =?utf-8?B?UWw5djZTY2h2S3FRZkxlZWROdDFEWXFJVUphQzVLSnFLQWRsSGprWHIxb3JF?=
+ =?utf-8?B?OFVxa2VrTEJtUzNVdkVhc0t3cFl2R21USEZucnhsUUN5ejk0TUtGa1lPY3Jx?=
+ =?utf-8?B?VFBEMlBHM0dTQTFHK1FWUFpTTTFFK0hrSXFrT2Z2blp4dTlweHJGYWxKeDMw?=
+ =?utf-8?B?WmFTNjF2UjM0eG5YTUVoRDd4dzc5Mkd5VFNJUCsydStJaisxOU9hbmM1WmRl?=
+ =?utf-8?B?alIrdTdjTXRaOVBxQUozZG85ZDlDYlUxR0srdGI5S25qSGwxanhQNDZJT29B?=
+ =?utf-8?B?WkVsYTNKamM5ZjFOdDNyTkdkVEdKNlUxNWU4YVVGY2Q0cmgzdldPS29BM3Ew?=
+ =?utf-8?B?M092dHhjR3Qza3A0UG5Sa0NjT0M2TU9aVE9BNTdOeEIyL250aTJrdkMvbFpL?=
+ =?utf-8?B?bEtzeHVvb0h1UnZZRWZTbGRWRzA3NHZzUHJrYUJOMFM1M2tRN3IvTEtUSE9I?=
+ =?utf-8?B?Y00xajJjWDVCb05INFlZdHRNWVc0aHErNUVpVS9PQXQ5MkpyUUJCdC80eVor?=
+ =?utf-8?B?aDBSMCtmTkdMTXB1b1BycUxublhDV1VSb0VSajFkQVJKVmFiS2ptSnVNejd6?=
+ =?utf-8?B?Y1B0MUtreUtKaVJGUWZRbTMyQ3VqOXMveUdzcFRiTmtaVVlvbHcvSWxYTUJm?=
+ =?utf-8?B?N2p0TmRoZnM5dGxCL0t6RUh6SUdZbm9jOWJhOGhrTFBjeE9OT1IzN3dGL25M?=
+ =?utf-8?B?bGxNbVlaSHdNOHUzcndGZ1J0dkJaaHYrZVhqd0svSUUrOFduYklHOXFrMmov?=
+ =?utf-8?B?dG5hek91RTZJb3Q3dklEa2JFQlZIYkppcjFOZUxmQURwZS9FVjk0RWpvQW5q?=
+ =?utf-8?B?Qy9QOUNCc3JkQkJRSFBkZmFTUWtmZTc5VmI1MjYyZUZDbjhWU3g1YTJoaXJG?=
+ =?utf-8?B?aTU3clNHdDVuSUdnY1JnZTNJMmFXWTIvaFFGdFM5cEtjSTNxQ2ZNNzlpSkda?=
+ =?utf-8?B?TTI3ak45dXR5TUZxZlhCMzBaQkdkNHVhc01ZLy85OU10UmtrUVhEWVM1SnM3?=
+ =?utf-8?B?RVpFdmF2bnBzVjhYVkZnTTNBOWxBcjlWQjlYdnVkbGVNVnl2Q3RJZmwwYTRF?=
+ =?utf-8?B?WjNBQ2NrYi9kY2dRZDNmVUpmUndZRW9nN0p5Vm51bUVMdU1mbGRCanJkR0VI?=
+ =?utf-8?B?and6SktLeHcvSWxDTlNVWm9kckdHTDRGNkNjUkRCL2xZcDlSL0wrVDY1Rk1w?=
+ =?utf-8?B?RWt0cGJXaWQ3MklQb1Nsank0MmtrYTFtTjR6b1A0VWhFRncvZms1b2dpSS9k?=
+ =?utf-8?B?OFNKUDRrcWdNOU1SYmcwSVZCOFg5V1pNc0hkWlMrTlZwbHFZWUJ3RzhLSnJJ?=
+ =?utf-8?B?SnNzNFFudmFDRUQ4MW55NGFsZmJVbDlldWZDNCs2M2dZemgvT1lRamJUOWg3?=
+ =?utf-8?B?aHRUY3NTL1pRaDFhT3J2cmh6eHpmTTRGVjlTT0sxRXY5ejdsZHJLemhkamdj?=
+ =?utf-8?B?MUZSUm9uQnozUUhqSnJxcnlhdnVoTkEraG9wUURrbXhxYlVwYzBSemUzcE1R?=
+ =?utf-8?B?MHFiLzlJVXFXblRPeU9VQjNPR3ROWVRzVUE0N0VDZUdUdEtNUnI4Vml3NmR3?=
+ =?utf-8?B?T284Y2RtRW5oRTFFWjRGSHo4Z0RRSEhOdHVXbkJ3NUFlemV1REZuKzBZQWZ5?=
+ =?utf-8?B?MWU2bktCWENCWmVaSFNrMkRDQk5LSWtDT3U2WWxHb3FXVEw4ZHUvT3dzZE5Z?=
+ =?utf-8?B?eFE3YlJXblJKZEhLMWRjWGRMOXJUT08xcldwVnJUM0xoWWVhNnFUNk4wb3hP?=
+ =?utf-8?B?MWgrSU9zQTYwcTBvcStGeEpwbjhJc3BJc3JuVUtHdTY4ajBXcFFROW1QeUFK?=
+ =?utf-8?B?T25WenQvbURnMVJLOTM3WXIrMWRFSWRkSStxQVUvYXBwQ0NlK09MaFBRaEJB?=
+ =?utf-8?B?NGkveW41Yi9sTWRBTnBhTU5PSWNabDQwbFBoY01mekxtN0JLdlRSajg0T3Yx?=
+ =?utf-8?Q?jWV0O7Pj9MlfJqH5nDK1zvg5mXVnwwaw5GcLMK8QdFmkJ?=
+X-MS-Exchange-AntiSpam-MessageData-1: ypXGiIc4jkGi0A==
+X-Exchange-RoutingPolicyChecked:
+	O6sMm/jTZTjqmBzmxLPOsn39rjv9auZoC5XIa8DR2Yd6E8HKYmnEeoI8bVHnlX5nsNq/1bKGkmkxgg+4xgeNUWQIYUUdM9KUO9T2gGh0KoCOgIjz03BzLhiLj0D2OMHx/K4QDCukq5KrcAC38hRVyMxguUl7+tfU2NgHVeEbNIf+a7ka21XHzECty5rwQAIce6j/xYlwOFYLoMiiPsZ89HLRh8EIBCpxL86VwSln1oIENJHOsqsKs2PuzqUr4zO7/OWQRAp4A1v6Yn3PPYjZT04dT/dCH0G/G1x4JHqMPa6VNYKj66yeV0uv21nqqSpb7D2hoTA4BeYpDWNXKe+nVQ==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	ZtNQb1G7+lVPBBVweqqbLwtvR9noh7ydgleFjC55vOUEqIgEt49GPwOadA3EslSG9VOBP5q6LLmVak0szwzVWwzdZ7bMBUAG7CcviIQcbxdQWXoyJ3FHTPfIeYOYgXk4CMohWBggL9SRTe6Crrpqu/Sw6d35gcKW2RkkUc6TLKuY2EuQyUz1Ix2qTTBWoyvZQhoZKmvlvxWvdUoGP+jb/mX6ebz6LvN3ZV1/V8cx9FKaWwb8Sz15Od3HfPBiCeXrYAF7AvIbbOsyvDC8EVgPAiGrA9vyCcLaUl193vA2rTSQpCqyUnJV23LKxbDc2b0eWIRzGAbkG7Vxe+CanCiNDrQHRKIV3UFvMEwHTuIalIPj79MvXsZvUhFHSILgYOr6pcijrgN7sTVqrx4Ts48/JBo2s/TQmHrYo6jCi13Z7m3GLU/Bg1o5W7DM/0ZNkIrt9PK4iQ9WTxFAQzWSc9OqSouom+puZ+2K4IMylCM6DMpST06vjUvdzoIF1++zV0AsadUI8p5t7b30EK/LUTmzLM/4YrxlG3kmAnhX4g1px+XuDDUFMYT6RjTBGqB/JpHW9dg9FkkfWL7ma28q1IxibzxzBaLvyJbywFV0sCG9g3VDk7ugkXwAzLue9PcBYZYb
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7553268d-c43e-41a7-e8a4-08df5016a6ba
+X-MS-Exchange-CrossTenant-AuthSource: LV3PR04MB9258.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 01:50:32.8743
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zrTT9TumKMKO0a9FJWZmG8RtGf0BywhSLjMz2FmnZ727ymbcSGeS/dIKd7RCBGYxVZcv9aWizjYVXwi4NckkkQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR04MB7296
 
-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+On Wed Nov 25, 2026 at 7:29 PM JST, Johannes Thumshirn wrote:
+> When no zone can be activated, buffered writeback in cow_file_range() and
+> direct IO in btrfs_new_extent_direct() wait uninterruptibly for
+> BTRFS_FS_NEED_ZONE_FINISH to be cleared, which only happens once a zone
+> is finished.
+>
+> After a transaction abort or an emergency shutdown no zone gets finished
+> anymore, so the waiters sleep forever. With writeback holding locked
+> folios, btrfs_cleanup_transaction() then blocks in
+> invalidate_inode_pages2_range() as well. generic/388 hangs this way.
+>
+> Clear the bit and wake the waiters when the filesystem error is set,
+> clear it again if it gets set after an error was recorded, and let the
+> waiters bail out with the filesystem error.
+>
+> Fixes: 2ce543f47843 ("btrfs: zoned: wait until zone is finished when allo=
+cation didn't progress")
+> Fixes: 776a838f1fa9 ("btrfs: zoned: wait for data BG to be finished on di=
+rect IO allocation")
+> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-compress_file_range() sets BTRFS_INODE_NOCOMPRESS on inode->flags with a
-plain read-modify-write when it finds data incompressible.  It runs from
-a writeback worker and does not hold the VFS inode lock.
+Looks good and necessary.
 
-btrfs_fileattr_set() (FS_IOC_SETFLAGS / FS_IOC_FSSETXATTR) holds the
-inode lock, but it samples inode->flags into a local copy, starts a
-transaction and possibly updates the compression property, and then
-writes the whole local copy back:
-
-  CPU 0 (ioctl)                  CPU 1 (writeback worker)
-  btrfs_fileattr_set()
-    flags = inode->flags;
-    btrfs_start_transaction()
-                                 compress_file_range()
-                                   inode->flags |= NOCOMPRESS;
-    inode->flags = flags;        <- NOCOMPRESS is lost
-
-If the ioctl stores last, the NOCOMPRESS hint is lost and every later
-writeback wastes CPU recompressing data we already know is
-incompressible.  If the worker's store lands last, it can write back a
-stale value and silently undo the user's chattr change.
-
-Fix this by doing all runtime read-modify-write updates of inode->flags
-under inode->lock via a new helper, btrfs_inode_change_flags(), and by
-making btrfs_fileattr_set() apply only the bits it actually changed
-relative to the value it sampled, rather than overwriting the whole
-word. The store is done with WRITE_ONCE() since bit tests of
-inode->flags remain lockless. inode->lock is a spinlock that the
-writeback worker can safely take; taking the VFS inode lock there would
-deadlock against callers that wait for writeback while holding it (e.g.
-fsync).
-
-The race can be reproduced by toggling an unrelated attribute with
-FS_IOC_FSSETXATTR while writing back incompressible data on a
-compress=zstd mount: the file ends up without NOCOMPRESS (no 'm' in
-lsattr). KCSAN also reports it as a data race between
-compress_file_range() and btrfs_fileattr_set().
-
-Fixes: d2b8fcfe4315 ("btrfs: modify local copy of btrfs_inode flags")
-Link: https://sashiko.dev/#/bug/linux-249f973b-6e85-4fe0-80d5-5b42e7be3e22
-Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
----
- fs/btrfs/btrfs_inode.h | 27 ++++++++++++++++++++++++++-
- fs/btrfs/inode.c       |  2 +-
- fs/btrfs/ioctl.c       | 15 +++++++++++++--
- 3 files changed, 40 insertions(+), 4 deletions(-)
-
-diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index c9893a1e433b..7696ff41f915 100644
---- a/fs/btrfs/btrfs_inode.h
-+++ b/fs/btrfs/btrfs_inode.h
-@@ -323,7 +323,12 @@ struct btrfs_inode {
- 		u64 ref_root_id;
- 	};
- 
--	/* Backwards incompatible flags, lower half of inode_item::flags  */
-+	/*
-+	 * Backwards incompatible flags, lower half of inode_item::flags.
-+	 *
-+	 * Once the inode is visible, read-modify-write updates must go through
-+	 * btrfs_inode_change_flags()
-+	 */
- 	u32 flags;
- 	/* Read-only compatibility flags, upper half of inode_item::flags */
- 	u32 ro_flags;
-@@ -389,6 +394,26 @@ static inline void btrfs_get_inode_key(const struct btrfs_inode *inode,
- 	key->offset = 0;
- }
- 
-+/*
-+ * Set and clear bits in inode->flags as one atomic update.
-+ *
-+ * inode->flags is modified at runtime from contexts that do not share a common
-+ * lock: ioctls and property handlers run with the VFS inode lock held, while
-+ * compress_file_range() sets BTRFS_INODE_NOCOMPRESS from a writeback worker
-+ * that cannot take it.  Doing the read-modify-write under inode->lock makes
-+ * sure that an update from one context never overwrites a concurrent update
-+ * from another.  Readers that only test a bit may keep reading inode->flags
-+ * locklessly.
-+ */
-+static inline void btrfs_inode_change_flags(struct btrfs_inode *inode,
-+					    u32 set, u32 clear)
-+{
-+	spin_lock(&inode->lock);
-+	/* Pairs with lockless readers of inode->flags. */
-+	WRITE_ONCE(inode->flags, (inode->flags & ~clear) | set);
-+	spin_unlock(&inode->lock);
-+}
-+
- static inline void btrfs_set_inode_number(struct btrfs_inode *inode, u64 ino)
- {
- 	inode->vfs_inode.i_ino = ino;
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 402bbba0b11a..7ea5e4063cb7 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -977,7 +977,7 @@ static void compress_file_range(struct btrfs_work *work)
- 
- mark_incompressible:
- 	if (!btrfs_test_opt(fs_info, FORCE_COMPRESS) && !inode->prop_compress)
--		inode->flags |= BTRFS_INODE_NOCOMPRESS;
-+		btrfs_inode_change_flags(inode, BTRFS_INODE_NOCOMPRESS, 0);
- cleanup_and_bail_uncompressed:
- 	ret = add_async_extent(async_chunk, start, end - start + 1, NULL);
- 	BUG_ON(ret);
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 6ebb59d06b0c..5dd981e5dd1b 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -288,7 +288,9 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap,
- 	unsigned int fsflags, old_fsflags;
- 	int ret;
- 	const char *comp = NULL;
-+	u32 old_flags;
- 	u32 inode_flags;
-+	u32 changed;
- 	bool prop_set = false;
- 
- 	if (btrfs_root_readonly(root))
-@@ -322,7 +324,8 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap,
- 	if (ret)
- 		goto out;
- 
--	inode_flags = inode->flags;
-+	old_flags = READ_ONCE(inode->flags);
-+	inode_flags = old_flags;
- 	if (fsflags & FS_SYNC_FL)
- 		inode_flags |= BTRFS_INODE_SYNC;
- 	else
-@@ -472,7 +475,15 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap,
- 	}
- 
- update_flags:
--	inode->flags = inode_flags;
-+	/*
-+	 * Only apply the bits we changed relative to old_flags.  inode->flags
-+	 * may have been modified since we sampled it, e.g. by
-+	 * compress_file_range() setting BTRFS_INODE_NOCOMPRESS from writeback,
-+	 * and writing back our whole local copy would silently undo that.
-+	 */
-+	changed = inode_flags ^ old_flags;
-+	btrfs_inode_change_flags(inode, inode_flags & changed,
-+				 ~inode_flags & changed);
- 	btrfs_update_inode_mapping_flags(inode);
- 	btrfs_sync_inode_flags_to_i_flags(inode);
- 	inode_inc_iversion(&inode->vfs_inode);
-
--- 
-2.53.0
-
-
+Reviewed-by: Naohiro Aota <naohiro.aota@wdc.com>

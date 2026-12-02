@@ -1,117 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238133;
-	b=BZ6T18lI6g1KokUbjeg2iAmsYLtz8vvcT7MB63tJ31K561DGOjCaF7k9f0KD5ZAuHwLR
-	 2f7CKZUkso4Yjd0nnzPgIsH7gMgYY39iDpZzCpqzsoRPBmIuVbOn/eEdeO5j1KbNzeUov
-	 MWlTinhy/hse0ZNy/ip7N/ezHP4PMMKzCQrA0NA7Jcos68bsSSWbWt6AKs5S1Dq+xc6Zs
-	 f0N+fWwoUWmZ7pGdioy/7QZU8xx1mmPWdA5/Lx9/HKbEEmja8riTyaDEp/uaqKa7opMsP
-	 e8Ul3mNOMHlv8gt3V4uOUJwo7yvP6sOBgJt2m0v5/WdSw0VRkuX8af0IxyKslGRMvOA==
+	t=1796242159;
+	b=BGhR19Rsj3bBLBtenUFkbQIDTlOBbpdRqGM4cM/6HDrd6rtNyDQuT+jTnZWRMB42VPz9
+	 4Akh8OoxA1bIglT2opr2+5Nhgw0fEFRpdX6JQfsUouVKfCbtcOKEju6rs/RNQbIV9dx45
+	 JCprDyd29pXIlS6tR7fLUtaoQJOYp6RqXoaL7H4N5GzcUhvxt7W907I3ckbTW5S4dLkKY
+	 LXw3WMK4YFEJ3VYX4mUXXcwzpIhI5br/W40ua1U5TjyKCdJWgH35d4Bqz1aNGxpYmnWLA
+	 iRvjcCZar81CFRgms9dwzxRSKyB5BK6HwHUa3OYB0o6ZdkPTge15IeMUK4XaA6ThPSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242159;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=m2VBsrWMDg4iPRl/iF8YRQonQw3HfM+W5ai6nH8T2h0=;
-	b=SBr6CdGiPqSAnyLGTqBOec985ZN4Sp9ZhP2gZ+hlMKV79C06lc9XzmyADDjPVj3XuI5I
-	 +13uCVRRuKNW75m8Z2gMGelL8J/LAls6m1bIRwhADAYUshmqoLPXs2uKUS6ClYAPRU1nQ
-	 5uJjDSCn4y+1q5zLZySguSFvr3WS9snQswqSvHsk0+kViJ1shq0CujmGZE8EuBq7ESNVP
-	 rSh2PBDURrzCorkYADNdI/DBfzeNK3ILHb1BSKM3h6rmGpobo5hGCXyfUQPgvXjl7uSRA
-	 BHW/pZ7ZVsT7Xe8MLIeL/G8skVKAChdomZvJvo+cjBeYmQHMJf4NJvsZnXM8uojWncg==
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=;
+	b=VRnpEMOErIX6VQSI6BNKmcaSPRRVsIlIx6DaXZkVypcm2IaMjHFvHeVrd0EW/n8Qe1wj
+	 +1fuTG6iH6ioDQ34cYOlXPEg6bbY/hi+lS2Ud/2XHY2ZSKX5v35hWh87rKSw5NVBs1Jz4
+	 M/cprrQZ1AF3wid9HapWjTVIbtemC9sF4+hZTVPD6kjwyer8hz1a1V73n7I3FBF5YpvK5
+	 qkp03/bihszYlxpsdE7lgEMXkLHJAgMpSHwm9/ZQhI8OiJKgvVAFY711GXAB/aiETbOEc
+	 dS+6SnQaXZj4P6qUSucHfFPA8sgdaSxsQ/NKlrJRzwTZUJNA/12Aru3X6H3iJsjoKwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=bur.io;
 	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=VD5TMhIB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="NZBmIK/V";
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hj01cmf6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LVIEwEUK;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB6F606A322
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 19:02:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB6F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E3A606A322
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 20:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E3A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=VD5TMhIB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NZBmIK/V
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 165517A016E
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 14:02:12 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 14:02:12 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hj01cmf6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LVIEwEUK
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 879797A01C2
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 15:09:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 15:09:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796238131; x=1796324531; bh=m2VBsrWMDg
-	4iPRl/iF8YRQonQw3HfM+W5ai6nH8T2h0=; b=VD5TMhIB8LIhRjcgdr438kOBFF
-	oR7dY2niBFyvEJetnDR5xmYpXv2J966zcq1guYJWsUe4qmNZYN7lxlv0zRIZrBs6
-	rqyQW/tpmkWiBuvrVPwNhb8E1rysxWpXSSzFq38qBdGE9H06D+b/5+FUYSy4Mueo
-	IPdCvLi7pKNEzDUs1OmIv3FS3ZEFWj/XsvUMb0QAmtZSZuy/NWrkF9r65GyMrUrZ
-	KAmDxeEHgBUQF7XDW6mmOLgCrIzJ9eqlZQ8T8bQychBH1t2Omn3pK2M/QrA2Jd77
-	2cghQtRhxdj1M9nw9MNeKM8JODeq6sCbF1Fq7rE+aUzii7q8xrzERSWIpXRQ==
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796242156;
+	 x=1796328556; bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=; b=
+	hj01cmf6UTRWjghcYzx0Ks9JgPNegykYuosd1Pe3l7TBZF21bsXcX7Ay3j0M13FK
+	NZ3FZ2dC1/elSOjkMbzP1K+NIa3gitPkZioORYedharrf2UTKQ8afqpBVFPJoTqa
+	f7hPioBSlPQ5pu0wbmyJw8iL0c8W5NBZ8HGVB2Wu5fcVlvRBlU6IClvrRxRya5yb
+	eymEckFFCX5Sxd3H5oGCWq9ZTNULgfcJqSBVq2QGDQs7fAeQS3A2Ss5Bxjs72Gzx
+	agnKiqWlSmpo338qFFk918yTctP4l+thwZ99+00irxoP+d+npa7cqnBPoT+Mvy0V
+	A762U20e+9eORSa1bBsg/g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796238131; x=1796324531; bh=m2VBsrWMDg4iPRl/iF8YRQonQw3HfM+W5ai
-	6nH8T2h0=; b=NZBmIK/V9xffge2Kf8/fFW9EPhgPRwvBVsQe57c+vOZo1zkKqoL
-	iI71SaW9Qv797fn9G2gLTYNHEDpwB8pMfFIo4OzYbFHX+2oOTdlDUA0ZsxNswLKZ
-	5a2FFLxM1JgEQR8+g+kxVLIB9mDb6U1MU0QEKGcwDw5K9p1CVIdwFzTW0sAkNg5k
-	fGmq7Z+d2O2PxYprBoF/X8qFH4L1Ni3tvK5IAwpm2xkgSiIWE0TjRJpmm5YypP9b
-	9yIAk8N/4B3/921d+/ZXvzCsioj914YtzxM1h9N+hrXZYjRv84YqAPcjzG8OsOFC
-	059Pqyw5a9wIqPcndP3s+LgyWrmjgRGcv6A==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796242156; x=
+	1796328556; bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=; b=L
+	VIEwEUKMqdCF4H8RQq4fY9SLZaLAb6CCOEzIGQpLYoZoNjxh6Zcx8tdTsP+fjQCb
+	W1K9t7pICVdiD1O0iRLkkddeEPyO1JY9jhH6YsD2kNxvFAdiJXBNuLoi1pLpFU7W
+	HjxIBwI9AfbfchhYeLlSUD6bP56W8NK7hS1w0zvzBqB2YdWq1r5cIpl9kesXk5SN
+	GrJkpahU9G3a7W2+rEyfmfMwYuWvMW5X8kMuE8R6JztvexzxlJLKOS2crH5vBT6Q
+	7DSTd4kC0cZckUhKh6qChNxvFMPiQ/FIFICcqMpcB/ELN/3ZWKm+BIMyboT0cyxo
+	1BX0NBUALZNqCqViJrvzg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796238131; d=bur.io;
+DKIM2-Signature: i=1; m=1; t=1796242156; d=bur.io;
 	mf=PGJvcmlzQGJ1ci5pbz4=;
 	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:FxmcXRlZYrgYfSLPlQL1lnrpjGYFYU1aDtpZsG3LiKeLjxf
-	JDKYmEh05wmA0NyBLdHUOBGPjU1Q7HtMAYsJS8SaEEhFKIzCar6Xb1hIZ8r2GFUZ
-	8CdgQHjEGrjTjkR+4NMbDGGQ7JRT5Fv23wpUe22O0zOtesjEvJkGKOOgEMRdBLJa
-	wQ+dQ5xAAW0S/lJnh92nyF0uDcoBLikemKeCVcA2PFK5NIM+SHGfQTwg6mJx5AfH
-	TblmW3fcwvwqlUSRm4tmBhzzcgI4OD8CfBFcVqzQodNgvWsOdyX6/jKsEXUwA/1K
-	eqxWYumGIYz8b6p3ch9bbxrrEnEftoS3p3F0ypg==;
+	s=fm1:rsa-sha256:V73lF4lcPq2/nzRKR6N+xaXwWbbroiJ6yI9yIKr8dvDvmWu
+	F/agPfadbET7KCC30L3ODHV18ebzvHGzCM5Ta4cJaVkYutSLQIcFYcrTCaiPOWEj
+	1YX+6m9Le7sqcCVgFAsnXGwB4UK3AmYXCz8fkI6rNtMgdFtmphCDwzNfR0UqZYLN
+	7fja+9rm/A1BsR0iZYUurdQNQUNfmCu1lHBeXsC6TCBCSmeOavyWqslliY3Tqk1Z
+	2oCQadvs1aKfg7DgmpBm51YzV7v/jbryPVBZGjvEiRxYAxvk5VItCAPcECjivqiq
+	aCeVTUG7JvOfs+A58Uj3C5eMgVS73O6eTMwfa0w==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mq7bVJSjWrW0boj+yglw/OobbrZqUZ7Z6TRl6WTrczY=:HepiOqBwwSmaoaQrgH/Am5zVF30aXWlUgBERRHOLLqA=;
-X-ME-Sender: <xms:M2sQayqf1pT2MEwR9g_V1Kybf3Rz8mQIC3Dun5g73l8iOYvi7ltq8Q>
-    <xme:M2sQa2ogrTFUyO_tdHVcqfOt-5GhVnv5RxQEBtb_SB_lsykYeeu-rtgxGxNpsttBM
-    4nhs_YYOrmd7HVxzDHeu5VS_H7QvjYimEPZszj0kTdr9WdwPMx13os>
-X-ME-Received: <xmr:M2sQa03_1rPET6WRrHNcetXud2FvwFmHsIbMlLE9vncvC-NzvpYXh4NX>
-X-ME-Proxy-Cause: dmFkZTGKNNEd+WF1NeJDsaLcm3mnERAmC5+msVP/O53C8D8weiwhLt5JqE/WFcyoCq3ZMG
-    NnwpUpeSna/nCj5ixGBKuexHb0ahR06t3FJUxnLs9fXhKFlzXpjyj1RuEhFDlwN/tf+q4J
-    ZBN3RhJyD8S1UTUiE/pSiCz8VE0EfpJOju1JIcJbH6YXpt5xVSExZBhztqz5OMVfGtAdCK
-    D7RUzTg18cWiHBk9ATUC1cjwKHDcRzPP1OePGUA3f/FSWi6LAnQvwINdxk7r46ZYQdgLn4
-    OqwjWzmux0hW3pIYz8jElkDCdt4rXxpaG14m/gN9oIKxlvmi5bSR9WAq2Lok69BC2VOPuC
-    uj/bEJjFt9Fo7Ps2wPN49zxE/Jdq0vgtyn+AS9k0pvWDlTXIgl15SfSaRDUdvbCYGz1lQt
-    Y8sDeLsIW2BCYNx5ztbIN+7uWV6lR8H3DrugxmJ1mIaChW9xfwVVltC5J5MwUk1DAlZXe/
-    rN+KpQBHyicErreLRW985bx0YVNY8xIZ/RMP6LhCY0Hvg6zQDdH0M/8Fp7GIkBdFEgx8nr
-    RRk5HWMK//WWR2mOnKzIRNLJ4QWt+tkV//yemasBKdwNzeXjchyTC7j36ERBthb/ra7bui
-    5NwvdLiGrVK+35mSZ61tf5XeHy4P5DYSiTknX2/1occTjB4U3onqzRl+j10Q
-X-ME-Proxy: <xmx:M2sQa9AqwATggXEC-sCkMP1uYXRjavzB0vAo7Vq2Ni_Rgm6CQLbwcA>
-    <xmx:M2sQa0eYz21wD_W0cBI-sgVvzqJFJRuOAKzSlGDz9NvJ7UGLJKoaig>
-    <xmx:M2sQa6iLP9WKI7ERKsAWTaMvSn7EGRd8_LKkRCAE0nSftOWNAzHL4w>
-    <xmx:M2sQa0oZ_C1kNw0oTbj8nNTQ7DdgKzOJb6Dvp9uB4GCjYe5tNxwE4Q>
-    <xmx:M2sQa2fzgc1ISfv3JqnNJsbXj-ZMKtgkzQ-fsUSHboCfhapmMPMgf4xV>
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yVa5d5w3QckfeT5YDpM6iUtYcPg/O1XxfxdYGbFR7CU=:CAD/ka23wbzao+weHS9/pYzSOUCjnML3rkczvEMc0Ic=;
+X-ME-Sender: <xms:7HoQa1b0N8YihTgOb2J0-YotZrzaig217fACYDYIhFJnPYX0vW28Uw>
+    <xme:7HoQawGOEXY8fFEYJMrph83ENHfygAOg9iLSrDHKSyakiuKM9AoWju4Lo_2_zionl
+    Knuz2zM41MPiRN2guEHNEKuqVjiAXtCM9eXYziIxRgIqAkyfZJcp-c>
+X-ME-Received: <xmr:7HoQaxy3vRoNj1ZhPc2k7OlkRyLuXnGAT-2UKoNaepBFf2pZdDFhfRyl>
+X-ME-Proxy-Cause: dmFkZTEz+wNJXVMzXugN7jU27vvXEoxicjoO17TRMuqCTqiKkkYoj5IOyFSHcfJ+L1gbyQ
+    OEXmMiat/Tc3QONBVnDNELa/8Nbl5lGn+Wk963ctNIra20cK9p1jrpMTaKlYpOgwGRtDbM
+    //CweIMhO7rDbXy6LjeQY1ZZF/THA6Bws6eMC2UthgNAM46JWlTI7+bQRPnUK0sq0Prw6Q
+    y7r1lem4MKpjXHuEVgaSFzmHX3erGHIwlFtjWUhzkfj/Qi//fFOfUefgqtrMctRG2ejDbd
+    Pt3+PJCXctBTC2Iv/WpEyT2omt8zhi0CSGUUSeBO5jEjbt4n/pyzBKmttBssFYVh+FPgtQ
+    vIYRVZZe44XbG7V/Q+4zvGhjvovKuQlc0QX0CgLdqDwfoGKkW3ByAs1DJPJG2WjOLUAUhE
+    asHeuTfw0CRQDmouEQ8UC/eM2sUdMptl0XoR9EP0zkVqtxRoRYWLi5tZHOXW8eWN/7T1e2
+    IJW7hz/i6eTRBUitGM7bhtTFulHf9RTrrzVTu148/lC4ImDwkQFP7bAh3yOvtfUq9MzmGS
+    B5UDmhwX/KW+e0ZdyfSt8WMEm4q6S4pwH9YfxNY1XwABTHPTqg7r4Wv5Nvgj5ZezB0DTeh
+    cAIrfFOF5VRtqPoaG+TnfDrtgieE8sg34GOEmFb8JEH49Trqkn3uLRrNxMWg
+X-ME-Proxy: <xmx:7HoQa6mOB88a-rRZcsPJlEOAkyDkw0_qkr1XOkm-M9cp3AWRcZjJ7g>
+    <xmx:7HoQayljpWjy0pNS_BOdk5EevMhBJA8TRcHFsIsAoOsKskg3E_k-WQ>
+    <xmx:7HoQa0wtfqwbO1eL94uozawEfGgvRwYWsvenVXQzTonemDRwI_qBEQ>
+    <xmx:7HoQa_oHhIbDdY-uc5hIpFiUVdCRchXDScR11rzPQ-WhJda63iJcJQ>
+    <xmx:7HoQa_j2rx2MQ_8irMRNTi6dgV5xq3lle-yqYnkq9KomlCVnZHKnIPdh>
 Feedback-ID: i083147f8:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 14:02:11 -0500 (EST)
-Date: Wed, 2 Dec 2026 11:03:13 -0800
+ 2 Dec 2026 15:09:15 -0500 (EST)
+Date: Wed, 2 Dec 2026 12:10:18 -0800
 From: Boris Burkov <boris@bur.io>
-To: fdmanana@kernel.org
-Cc: linux-btrfs@vger.kernel.org
-Subject: Re: [PATCH] btrfs: verity: don't end transaction handle while having
- a path with locks
-Message-ID: <20261202190313.GB73843@zen.localdomain>
-References: <78a91fbf251780a13130fbebbf09784c26d0b3ff.1795717429.git.fdmanana@suse.com>
+To: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Cc: karthickkumaran.asv@gmail.com, David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org,
+	Leo Matrins <loemra.dev@gmail.com>
+Subject: Re: [PATCH] btrfs: skip the subvol_sem write lock for a no-op
+ subvolume flags change
+Message-ID: <20261202201018.GA84827@zen.localdomain>
+References: <20261202-btrfs-setflags-noop-read-lock-v1-1-9e2152af7219@gmail.com>
+ <bd74c829-5b8f-4396-adb0-2ffa70916060@gmx.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -121,139 +128,116 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <78a91fbf251780a13130fbebbf09784c26d0b3ff.1795717429.git.fdmanana@suse.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bd74c829-5b8f-4396-adb0-2ffa70916060@gmx.com>
 
-On Thu, Nov 26, 2026 at 06:24:21PM +0000, fdmanana@kernel.org wrote:
-> From: Filipe Manana <fdmanana@suse.com>
+On Wed, Dec 02, 2026 at 07:49:48PM +1030, Qu Wenruo wrote:
 > 
-> We have a couple places, in drop_verity_items() and write_key_bytes(),
-> where after an error we end the transaction handle while we have a path
-> with extent buffers (at least a leaf) write locked.
 > 
-> This not only violates the invariant that no task holds a write lock on
-> extent buffers after releasing its transaction handle, but it's also
-> dangerous as it creates some unexpected locking dependencies that are
-> prone to deadlocks if we have new pending block groups to create, as in
-> that case btrfs_end_transaction() calls btrfs_create_pending_block_groups()
-> and in that call chain we need to take several locks: chunk_mutex and
-> device_list_mutex as well as lock extent buffers from all the trees
-> involved in block group creation: chunk, device, block group, extent and
-> free space trees.
+> 在 2026/12/2 19:30, Karthick Kumaran via B4 Relay 写道:
+> > From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+> > 
+> > BTRFS_IOC_SUBVOL_SETFLAGS takes fs_info->subvol_sem for write and only then
+> > checks whether the requested read-only state differs from the current one.
+> > Subvolume and snapshot creation hold subvol_sem for read for the whole
+> > operation, which includes flushing delalloc of the snapshot source and
+> > committing a transaction.  So a request that changes nothing, such as
+> > clearing the read-only flag of a subvolume that is already writable, has to
+> > wait for every snapshot creation in progress.  While it waits, new readers
+> > queue behind it, so new subvolume and snapshot creations are blocked too.
+> > 
+> > Tools that make sure a subvolume is writable before they use it issue such
+> > no-op requests routinely, and on hosts that create snapshots all the time
+> > they stall for the duration of a transaction commit.
+> > 
+> > Check the flag with subvol_sem held for read first, the same way
+> > BTRFS_IOC_SUBVOL_GETFLAGS reads it, and return early if there is nothing to
+> > do.  Otherwise take subvol_sem for write as before.  A read lock can't be
+> > upgraded and the flag may change in between, so keep the existing check
+> > under the write lock.  The early return comes after all the existing
+> > permission and argument checks, so no-op requests fail with the same errors
+> > as before.
+> > 
+> > Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+> > ---
+> >   fs/btrfs/ioctl.c | 15 ++++++++++++++-
+> >   1 file changed, 14 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+> > index 3de41987b5f5..25f791f8fd93 100644
+> > --- a/fs/btrfs/ioctl.c
+> > +++ b/fs/btrfs/ioctl.c
+> > @@ -1376,9 +1376,22 @@ static noinline int btrfs_ioctl_subvol_setflags(struct file *file,
+> >   		goto out_drop_write;
+> >   	}
+> > +	/*
+> > +	 * Subvolume and snapshot creation hold subvol_sem for read for the
+> > +	 * whole operation, including a transaction commit.  Check for a no-op
+> > +	 * under the read lock first so that such requests neither wait for
+> > +	 * creation to finish nor block new creations behind a queued writer.
+> > +	 */
+> > +	down_read(&fs_info->subvol_sem);
+> > +	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root)) {
 > 
-> Fix this by freeing the paths before calling btrfs_end_transaction(),
-> which releases any locks and avoids keeping the path allocated, as if
-> we happen to enter pending block group creation when ending the
-> transaction handle, we will need to allocate another path to update
-> the chunk, device, block group, extent and free space trees.
+> This means the later check is duplicated.
 > 
-> Fixes: 146054090b08 ("btrfs: initial fsverity support")
-> Link: https://sashiko.dev/#/bug/linux-b28e7923-735f-4781-b6d9-ce76311edb53
+> Furthermore, this makes the code less robust, if in the future we are adding
+> a new flag, this check will easily cause bugs by skipping the new flag
+> handling.
 
-Reviewed-by: Boris Burkov <boris@bur.io>
+I agree, it does look a bit fragile now. There was already the coupling
+between
 
-> Signed-off-by: Filipe Manana <fdmanana@suse.com>
-> ---
->  fs/btrfs/verity.c | 38 +++++++++++++++++++++++++++-----------
->  1 file changed, 27 insertions(+), 11 deletions(-)
+if (flags & ~BTRFS_SUBVOL_RDONLY) {
+        ret = -EOPNOTSUPP;
+        goto out_drop_write;
+}
+
+and
+
+if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
+
+and this only intensifies it.
+
+I think to improve this we should add a bitmask of supported flags and
+or a static helper that encodes the checking/locking logic. What do you
+think?
+
 > 
-> diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
-> index 79ace98714ad..cdd63af14c0d 100644
-> --- a/fs/btrfs/verity.c
-> +++ b/fs/btrfs/verity.c
-> @@ -126,7 +126,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->  	BTRFS_PATH_AUTO_FREE(path);
->  	struct btrfs_key key;
->  	int count = 0;
-> -	int ret;
-> +	int ret = 0;
->  
->  	path = btrfs_alloc_path();
->  	if (!path)
-> @@ -154,8 +154,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->  				break;
->  			path->slots[0]--;
->  		} else if (ret < 0) {
-> -			btrfs_end_transaction(trans);
-> -			return ret;
-> +			break;
->  		}
->  
->  		btrfs_item_key_to_cpu(path->nodes[0], &key, path->slots[0]);
-> @@ -171,16 +170,24 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->  		 * items
->  		 */
->  		ret = btrfs_del_items(trans, root, path, path->slots[0], 1);
-> -		if (ret) {
-> -			btrfs_end_transaction(trans);
-> -			return ret;
-> -		}
-> +		if (ret)
-> +			break;
->  		count++;
->  		btrfs_release_path(path);
->  		btrfs_end_transaction(trans);
->  	}
-> +	/*
-> +	 * We don't need the path anymore, so free it. We also may be holding
-> +	 * extent buffer write locks and btrfs_end_transaction() can trigger the
-> +	 * finishing phase of creating new and pending block groups, which needs
-> +	 * to update several trees (chunk, device, block group, extent and free
-> +	 * space trees), lock chunk_mutex and device_list_mutex mutexes, etc,
-> +	 * creating unnecessary locking dependencies prone to deadlocks.
-> +	 */
-> +	btrfs_free_path(path);
-> +	path = NULL;
->  	btrfs_end_transaction(trans);
-> -	return count;
-> +	return ret < 0 ? ret : count;
->  }
->  
->  /*
-> @@ -233,13 +240,14 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->  	unsigned long copy_bytes;
->  	unsigned long src_offset = 0;
->  	void *data;
-> -	int ret = 0;
->  
->  	path = btrfs_alloc_path();
->  	if (!path)
->  		return -ENOMEM;
->  
->  	while (len > 0) {
-> +		int ret;
-> +
->  		/* 1 for the new item being inserted */
->  		trans = btrfs_start_transaction(root, 1);
->  		if (IS_ERR(trans))
-> @@ -257,8 +265,16 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->  
->  		ret = btrfs_insert_empty_item(trans, root, path, &key, copy_bytes);
->  		if (ret) {
-> +			/*
-> +			 * Free the path before ending transaction handle
-> +			 * because we may be holding locks on a leaf and ending
-> +			 * the transaction handle can trigger creation of new
-> +			 * pending block groups (which takes several locks).
-> +			 */
-> +			btrfs_free_path(path);
-> +			path = NULL;
->  			btrfs_end_transaction(trans);
-> -			break;
-> +			return ret;
->  		}
->  
->  		leaf = path->nodes[0];
-> @@ -274,7 +290,7 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->  		btrfs_end_transaction(trans);
->  	}
->  
-> -	return ret;
-> +	return 0;
->  }
->  
->  /*
-> -- 
-> 2.53.0
+> I doubt if this the "optimization" is really that important.
+> 
+
+Sorry for the lack of an introduction, but Karthick is working on the
+Meta btrfs team. And we do have cases in production where a container
+orchestration system is in fact seeing this as a contention between
+container startup and teardown but most of them are no-ops on setflags.
+
+What motivated this was the affected system adding a userspace
+workaround to do getflags then setflags.
+
+If this is not worth it, that's OK, we can just leave it as a userspace
+workaround, just figured it was simple enough we could improve it in the
+kernel as well.
+
+Thanks,
+Boris
+
+> > +		up_read(&fs_info->subvol_sem);
+> > +		goto out_drop_write;
+> > +	}
+> > +	up_read(&fs_info->subvol_sem);
+> > +
+> >   	down_write(&fs_info->subvol_sem);
+> > -	/* nothing to do */
+> > +	/* The flag may have changed while subvol_sem was not held, recheck. */
+> >   	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
+> >   		goto out_drop_sem;
+> > 
+> > ---
+> > base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
+> > change-id: 20261202-btrfs-setflags-noop-read-lock-ece18e944d35
+> > 
+> > Best regards,
 > 

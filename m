@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.69.250.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170196;
-	b=eJJOWYhUipo2AXP5qo3Wdfva8B7VBQyQHF+h+i5A9RvvO18ZEM2ujpeQ4MFSOZvF2fZP
-	 dvjzQ9ZHgyPUy7RWpgp0x+1ypEM0QDPZQKPbklUXzrxNpRi9I5h3G+UZBHDrM5VR//SWj
-	 l/PeIj3aQlp8PXOGzKFB4LfkcWP85lQQX6021v4szMgEo+oth9YduD+u3lfsNtFxY9cJL
-	 jXSjPo0vb1tXVx0Hg/sLqGqELP00LDtalDpG/B8LpNcA/sWUcTXS0EVqF2oOHyKMxGPse
-	 oKZjXa0k8BPtU7kWsrciHLlWUY6au4bIOZRyGOOV6ikK4qKURdbyk7109qODs2EdPyw==
+	t=1796171033;
+	b=wB9ZBKCMQAQhN7bPX7QwVFmRzI2sfHZF2eR1qo7b080ds7AxRiUPZlcMcuI1UfuQQR88
+	 UMIbeeI7aF3b15Fo3PHgv4UE0V5+f4V7dgYoW9h2PHXMHYyfM9mnihfyw8moG6ZEnm6hp
+	 DznTl2Wh0AFDRwLlw5gw47ZNNGhgY1gX9sQ8ZEF3CiOOAieeFIEG6oc+PErp6pUAkqE/0
+	 nsAZCgLnA3RhlYniGNNnHaURIsziokoIac8sbuKeOWJCLeha0SCxEaJR6Slaw2PvAS7CB
+	 PHzl3i5SE7otg1RL6GaYbDmy6+fE3x9yTwvdv/JjCiLiAYMrUsQI4OHK2YJFGntew3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170196;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
-	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
-	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
-	bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
-	b=kJmgOcwaOBZdFC2/yLEGle87LmenkhrlcJFC8JRFnO1YGKjcfsvyV9zG9LsCA+cweeK6
-	 0ymEqazzUc/p9deKDG16OjXyD9U+RYPxQWueBgV6sMQVkJVoAa8Uune5SBPbqCrVJVIVH
-	 OEli+ChMiojVJLD/A8hlMlU8Pr/GyXZ071SSj+RtWTN69rvgSfRTKoJQC9qO+4vQ1HUKK
-	 O8l2o5Qv9z/fDzzx2sniAGsIRN+iHb/Wa79lns4hECjUOqNX7mcC5ucQtGdRhXYylc9y7
-	 8qxjHcT6xHRjWqeNdUVTtxWhZp2fQD4xfU1U1jRAqRuWasm/bl3AiOc2tPV8Ru2N8BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+	b=ojR1ztblMuGwc8E1Wl4xpm6mQccIi2BEk9XITkcfoenAFn0jUf5J+zINfysnoWb3UgIK
+	 vY3hBFCOlEJAaj2w1FHZnZXK9sotXlt07WQJJodZ2sXUHL/2L4A3rn/4SJmfEiZFKrL0L
+	 Yz/InnFqdXMU2xDZD0jYeHtCuKRwpbnlYoDqEPbHrT48Q2RK5/1K3JbINdU8jLeMFYya9
+	 ok3iuZRSuZIdNbK4F1pN1lOCA1eaaN88Rtm6Xd2I8T3lfBflvuqvndRg3YriM1sLlnK/O
+	 AkIipdKB1ahBilp8tz7MJkhUbnthWpZ7eKlAkm/b28vaTomp5bbZfHlrkxfAbuu+K+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=fc-seminar-online.jp;
-	spf=pass smtp.mailfrom=blh4.eipalloc-082e516cb5537dc01.mailmsg.net;
-	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=cpRjaQnA;
-	arc=none smtp.remote-ip=52.69.250.214
-Received: from blh4.eipalloc-082e516cb5537dc01.mailmsg.net (blh4.eipalloc-082e516cb5537dc01.mailmsg.net [52.69.250.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BC3606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fc-seminar-online.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4.eipalloc-082e516cb5537dc01.mailmsg.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C03D606A329
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C03D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=cpRjaQnA
-Received: by blh4.eipalloc-082e516cb5537dc01.mailmsg.net (ESMTPstandard, from userid 0)
-	id 4jfJ6N14vbz2Q; Wed,  2 Dec 2026 00:09:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
- h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
- List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
- sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
- bcc: bcc: mime-version: content-type: content-transfer-encoding:
- content-id: content-id: content-description: content-description:
- resent-date: resent-date: resent-from: resent-from: resent-sender:
- resent-sender: resent-to: resent-to: resent-cc: resent-cc:
- resent-message-id: resent-message-id: in-reply-to: in-reply-to:
- references: references: list-id: list-id: list-help: list-help:
- list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
- list-post: list-post: list-owner: list-owner: list-archive: list-archive;
- q=dns/txt; s=tps-dkim; t=1796169808; x=1796198608;
- bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
- b=cpRjaQnA/fnHiHM5SMvDIVClICT5vQU4GzNGmnBdKp8fjMwHjfNCkFna0M7jNsl05nL+2vNHW
- PMNkpv0DrEqCB4pN/9AC+2bLPIuv9vsAF2HimsC6gUNoRyqssOFtPHMu/uX9Chp9R5+UkvFAdta
- Uhi5IHKOwVZAZZ6pC6BZob0dJ7xfZdfW3IwZq0kG07e02ryA55nHv9RPCaCU6KAj6rDglIz1jTI
- /wkuwTTE8gDmywq0RKXye9JV3dHL0nrbG2iEim0vRL5nFNbvEjbwxTtxtp/XuloVfhEKVBr/QWa
- 82b1YPlWsbUiYchzjluyPArqyTNf6r2KuVED2FGlHXwg==
-Content-Transfer-Encoding: base64
-X-Listid: Publication-a9b3a66d55024042ade06f37418ed2a0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92125687442so120113996d6.2
+        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 16:23:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796171032; x=1796775832; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+        b=prSTHvz1i5XaeJdXcXb/bITWrtN+nrhCB77CVQV3HM+Gv+IvseNTFmpDpjJw0PfCVr
+         TeyjU5sDNBW8RTHDb3MryZ6MNmzDZbjnHvrSDoWBrNOTeZ8j9HEPZ9rdhe+hn3gHIQHa
+         /KpuVN0Nx69JpIYFKqSCC1pKkh+KTtYwPBzH/aK/uYE8TMt/Xm3XH6aIbGgr9Op6xFcl
+         jckbFGu8mbgRhZoq8AOZW6d6Op3FIglsD4a5yUHIXw6DsZshy4BkoxET/GrRDEUGoSwR
+         lKmWvK8xT2JkM6ywSmFh/T7xJL9xdCpPaE/8y5ZfPCyKoBVaYpAm3SYQNvI8GjCAYAA9
+         EQ/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171032; x=1796775832;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+        b=BVB+w0S8OztYOLcHibzOCOi0TVdLYK8cBC6f/W2eCKrhZ97+mPHajKbcsVCL9vG7P0
+         8SWjov8MWnTYIZyxYqq6S/gbB4hTgyA2/7+wkPuSEW9tmg6C7vsvJ/PdZkecCTpsqknF
+         CTD0O/PDoEwIzLJnvUqQz+KC2AAHyJM/0IeYTMNcsI66bOhTxaTMjlTbhZfOgTrDRlKH
+         N9b7otBm2oRtqA70PAoothAVkBm4yWoWEqvmlVRcI9mhbMTgxFJ5lONw5NJbBNctwW6h
+         7xtrOQlrvtHIBM95eWRGD243qYj0txXtb9CbCCpGeml6JSyq+yriILwnHr4AdYWDKHOt
+         MB5A==
+X-Forwarded-Encrypted: i=1; AL+hErEz4lKcxUQ0t35YTm+oZBtef7bzM1yDm/85TXBf1Hs0OpSY1pmWAN5Y1bjjVXaIKGSToXvzw+IHHrWH+Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WPRnikcJvSzII0a73Op+uIHjvKHDpqjoZaK2DD/l8gCC/nnUb
+	h+YxKBydDddsUMvfrS0IHRiGkF4q9kR3cMwR2MUYyJ9HfLxuVm8In/s1
+X-Gm-Gg: AZFdTZcEg5xK02af2IfDVbl0roOLwkD5k2cSSHFGCtkAhtUg/+UdjVKwNTNlvrmWCf/
+	qA4NKGH22S5eahOzKXVarkU6U2pDV3pXs90rj3y+t6f1XTAu7xDWWq9Q61iO00WCZt/Gwus7CyV
+	2HjxqcaKTawbk2hzeP1qt6qQppHNum2O+c5IP9BDkMTwXyEj0diD39kT6bQneyzQpleSPyf5r75
+	WqXuWCfq6twFzrbrgoMnyj4BLoWMg6MZ/PZDgOra9rTgLEXMsAUZAs6j2U76PCsgPpJInIN2HUd
+	mCGHR93IqffDxqXKxU80FmJWuKzfqFQbuMcc9ZFYWPMMrUXnjOMjkcRQwP3eAaDDKoHE8kiaU4z
+	R4Ag5mtf2PH9WfCwp7wIbuSBCrvBcIsWvC5/neBk+jHuU5DwiLZfT1j7sjNcbujfLuL5aUT1oLq
+	HUDVc68oZpjnVBq36g7/U4PxdHsozJFHZdTUt5XVLxUfAtYmay3NTw2rkCGNGTsm5cr4Lo7F/y6
+	vlfTu6sxF0/fED3Uahp/PEFnLUs9q5POp1oW5m0211XQZO2SRKE4SO4nUSgJ2qTeV3J4aWbkpIr
+	0bqWkgNNSpa/ypTWxUlSlMLdp+r3Ub6qL9qk02lwh+91X2zRvQf0UW/rikbTtY6OUwSuT2L8LNQ
+	Z0KpgwLow/MwyuKdZPoB9ttQaLpzr/VuUGmyvtg==
+X-Received: by 2002:a05:6214:c6d:b0:921:c8f6:3ed0 with SMTP id 6a1803df08f44-921c8f65995mr4271856d6.34.1796171032110;
+        Tue, 01 Dec 2026 16:23:52 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bf848dsm339508896d6.44.2026.12.01.16.23.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 16:23:51 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] btrfs: don't drop noacl on a remount without acl or noacl
+Date: Tue,  1 Dec 2026 16:22:43 -0800
+Message-Id: <20261202002243.72027-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -65,70 +100,54 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-X-Ip-Auth:
- 58aua3956n9770e7bfaf957b8c1ac54ce71xcdd95e0c7690i63cf0b2l-c1b1e782fd10
-From: =?UTF-8?B?5bCx5Yq056e76KGM5pSv5o+05LqL5qWtIOiqrA==?=
- =?UTF-8?B?5piO5Lya?= <info@fc-seminar-online.jp>
-To: linux-btrfs@vger.kernel.org
-Subject: =?UTF-8?B?6Zqc5a6z6ICF44Gu5bCx5Yq044KS5pSv5o+044CC?=
- =?UTF-8?B?5paw6KaP6ZaL5qWt44OR44O844OI44OK44O85Yuf?= =?UTF-8?B?6ZuG?=
-Message-ID: <5JWzWk0R5jrzxz0tXpkmtQ-1796169777017@fc-seminar-online.jp>
-Date: Wed, 02 Dec 2026 00:02:57 +0000
-Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-44CACuOAgOW6leWgheOBhOekvuS8mumcgOimgeOBqOOAgeWFrOeahOe1puS7mOOBq+WfuuOBpeOB
-jwrjgIDlronlrprnmoTlj47nm4rjg6Ljg4fjg6vjgpLjgoLjgaQK44CACuOAgOWOmuWKtOecgeio
-seiqjeWPryDjgIzlsLHlirTnp7vooYzmlK/mj7TjgI3kuovmpa3jga4K44CA5paw6KaP6ZaL5qWt
-44OR44O844OI44OK44O844KS5Yuf6ZuG44GX44Gm44GE44G+44GZ44CCCuOAgArjgIAK44CA4peH
-77yR44Ko44Oq44Ki77yR5LyB5qWt5qeY6ZmQ5a6a44Gu44Ko44Oq44Ki44OR44O844OI44OK44O8
-5Yi244Go44Gq44KK44G+44GZ4peHCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gJzli5/pm4bjgqjjg6rjgqLjgJwK44CA44CA44CA5YyX5rW36YGT77yP6Z2S5qOu55yM77yP5bKp
-5omL55yM77yP5a6u5Z+O55yM77yP56eL55Sw55yM77yP5bGx5b2i55yM77yP56aP5bO255yMCuOA
-gOOAgOOAgOiMqOWfjuecjO+8j+agg+acqOecjO+8j+e+pOmmrOecjO+8j+WfvOeOieecjO+8j+WN
-g+iRieecjO+8j+adseS6rOmDve+8j+elnuWliOW3nQoK44CA44CA44CA5paw5r2f55yM77yP5a+M
-5bGx55yM77yP55+z5bed55yM77yP56aP5LqV55yM77yP5bGx5qKo55yM77yP6ZW36YeO55yM77yP
-6Z2Z5bKh55yM77yP5oSb55+l55yMCgrjgIDjgIDjgIDkuInph43nnIzvvI/mu4vos4DnnIzvvI/k
-uqzpg73lupzvvI/lpKfpmKrlupzvvI/lhbXluqvnnIzvvI/lkozmrYzlsbEK44CA44CA44CA6bOl
-5Y+W55yM77yP5bO25qC555yM77yP5bKh5bGx55yM77yP5bqD5bO255yM77yP5bGx5Y+j55yMCgrj
-gIDjgIDjgIDlvrPls7bnnIzvvI/pppnlt53nnIzvvI/mhJvlqpvnnIzvvI/pq5jnn6XnnIwK44CA
-44CA44CA56aP5bKh55yM77yP5L2Q6LOA55yM77yP6ZW35bSO55yM77yP54aK5pys55yM77yP5aSn
-5YiG55yM77yP5a6u5bSO55yM77yP6bm/5YWQ5bO277yP5rKW57iE55yMCuOAgArilI/ilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIEK4pSDIOWOmuWKtOecgeioseiqjeWPr+S6i+alreOAgO+8oDEy
-LzExKOmHkSkgWm9vbemWi+WCrArilJfilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK44CACuOA
-gOOAgOOAgOOAgOOAgCAgICDiiJLjgIDvvJHjgqjjg6rjgqLvvJHkvIHmpa0g6ZmQ5a6a44CA4oiS
-CuOAgArjgIDjgIDjgIDjgIDjgIDjgIDlpKfkurrjga7nmbrpgZTpmpzlrrPjga7lg43jgY/jgpLm
-lK/mj7TjgZnjgosK44CAIOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAjOODh+OCo+ODvOOCreOD
-o+ODquOCoiBJVOOCqOOCreOCueODkeODvOODiOOAjQrjgIAK44CA44CA44CA44CA44CA44CAIOaW
-sOimj+mWi+alreODkeODvOODiOODiuODvOWLn+mbhuiqrOaYjuS8mgrjgIDjgIDjgIDjgIDjgIBo
-dHRwczovL2RlY29ib2NvLWZjLmpwL2RjYXJlZXItaXQvCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gIAg44CA44CA4oCVIOaPkOS+myDigJUK44CA44CA44CA44CA44CA44CAIOOAgOODh+OCs+ODnOOC
-s+ODmeODvOOCueagquW8j+S8muekvgrjgIAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQrjgIAK44CACuOAgOOBhOOBpOOCguOBiuS4luip
-seOBq+OBquOCiuOBvuOBmeOAggrjgIDjgIAK44CA5Y6a5Yq055yB6KqN5Y+v44Gu44CM5bCx5Yq0
-56e76KGM5pSv5o+05LqL5qWt44CN44GuCuOAgOaWsOimj+mWi+alreODkeODvOODiOODiuODvOOC
-kuWLn+mbhuOBmeOCiwrjgIAK44CA44Kq44Oz44Op44Kk44Oz6Kqs5piO5Lya44Gu44GU5qGI5YaF
-44Gr44Gk44GN44GU6YCj57Wh5beu44GX5LiK44GS44G+44GX44Gf44CCCuOAgArjgIAK44CA5pys
-5LqL5qWt44Gv44CB5YWs55qE57Wm5LuY44Gr5Z+644Gl44GP5a6J5a6a55qE44Gq5Y+O55uK44Oi
-44OH44Or44GoCuOAgOekvuS8mumcgOimgeOBruaLoeWkp+OBqOWItuW6puOBruaUr+OBiOOBq+OC
-iOOCiuOAgQrjgIDmma/msJflpInli5Xjga7lvbHpn7/jgpLlj5fjgZHjgavjgY/jgYTjgajjgZXj
-gozjgabjgYTjgb7jgZnjgIIK44CACuOAgArjgIDnibnliKXjgarmpa3nlYzntYzpqJPjga/kuI3o
-poHjgafjgIHmnKrntYzpqJPjgYvjgonjgafjgoLlronlv4PjgZfjgaYK44CA44K544K/44O844OI
-44GE44Gf44Gg44GR44KL44K144Od44O844OI5L2T5Yi244KS44GU55So5oSP44GX44Gm44GK44KK
-44G+44GZ44CCCgrjgIDoqbPntLDjga/jgZPjgaHjgonvvJ7jgIBodHRwczovL2RlY29ib2NvLWZj
-LmpwL2RjYXJlZXItaXQvCuOAgArjgIAK44CA5Lit6ZW35pyf44Gn6IWw44KS5o2u44GI44Gm5Y+W
-44KK57WE44KB44KL44CB5paw44Gf44Gq44OT44K444ON44K544KS44GK5o6i44GX44Gu5pa544Gv
-CuOAgOOBnOOBsuOBk+OBruapn+S8muOBq+OCquODs+ODqeOCpOODs+iqrOaYjuS8muOCkuOBlOim
-luiBtOOBj+OBoOOBleOBhOOAggrjgIAK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSBCuOAgOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAgEZD6Kqs5piO5Lya5LqL5YuZ5bGACuOA
-gOmbu+ipse+8mjAxMjAtODg5LTg1OQrjgIDkvY/miYDvvJrmnbHkuqzpg73kuK3lpK7ljLrpioDl
-uqc3LTEzLTYK4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV
-4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCVCuOAgOacrOODoeOD
-vOODq+OBruOBlOS4jeimgeOBquaWueOBq+OBr+Wkp+WkieOBlOi/t+aDkeOCkuOBiuOBi+OBkeOB
-hOOBn+OBl+OBvuOBl+OBn+OAggrjgIDkuIvoqJjjgqLjg4njg6zjgrnjgojjgorjgIHjgYrmiYvn
-tprjgY3jgpLjgYrpoZjjgYTjgYTjgZ/jgZfjgb7jgZnjgIIK44CA4pSX44CAaHR0cHM6Ly9kZWNv
-Ym9jby1mYy5qcC9tYWlsLwrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK
+btrfs_init_fs_context() sets SB_POSIXACL in every new context, and
+btrfs_reconfigure() applies the flag when it differs from the mounted
+one.  So a remount that names neither acl nor noacl switches a noacl
+mount back to ACLs, and the ACLs stored on the files are enforced
+again:
+
+  # mount -o noacl /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,relatime,discard=async,noacl,space_cache=v2,subvolid=5,subvol=/
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/
+
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API the flag changed only when one of the two options was given.
+
+For a remount, set the flag only if the mounted filesystem has it.
+
+Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+Tested in QEMU with mount(2), mount(8) from util-linux 2.38.1 and fspick()/fsconfig(). fstests -g quick plus 71 acl and remount tests give the same results with and without the patch (BTRFS_DEBUG, btrfs-progs 6.2).
+Found and written with the help of an AI coding assistant.
+
+ fs/btrfs/super.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index b424cc836bd4..2770ad797a21 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -2204,7 +2204,10 @@ static int btrfs_init_fs_context(struct fs_context *fc)
+ 	}
+ 
+ #ifdef CONFIG_BTRFS_FS_POSIX_ACL
+-	fc->sb_flags |= SB_POSIXACL;
++	/* A remount without acl or noacl keeps what is in use. */
++	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE ||
++	    (fc->root->d_sb->s_flags & SB_POSIXACL))
++		fc->sb_flags |= SB_POSIXACL;
+ #endif
+ 	fc->sb_flags |= SB_I_VERSION;
+ 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
+

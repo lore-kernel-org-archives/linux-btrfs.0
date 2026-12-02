@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229096;
-	b=36qoMy3yy8qPWo4+cVzWLHobKp2AylIvhIkq5XGlOVBPME9Rb5R5iU3q/ae557bHJJbK
-	 hcadF6M+SfS/CCaWmdkPVM83r5F1Th1JCFpqsBNf8ewbofln8x/seBTJwRnvAEO/yQDDb
-	 rS7nMIPJsKRNIVB8EeEHG++UuJPOydBgseDLfG8pzXxjF16WO1htCKWWIXnVo9GomsK4E
-	 G/0Z9hBV/7voLkrpwKCxktND6YbV5jyvOW853h90+3bfPFzDpKW8pspUC5EmNJBmT4V8m
-	 uXeVaaUWGSKLw2Vurm5o9bL0MJ4ewVOT46QIwGMmiORbBf6Efz9yEp9//K/hgD5/8eg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
-	b=R1IxApGbCAPkvUtcgxy6A2eS6O/PF4hIvSvKf0YybA0jue8DKSG6xcBv68wBJWxyptAi
-	 jt+2nHbdSEqGvvS+rGnYGInj11z81mlEx9HRxOeh53IIslvvyJaVdq3C8g2GRsVQxo8Gf
-	 jDMK7J6iUk7GGuVDkMw/BjSMkyBQgAhTeCTSw7G7BjKFVRHGuhMi3tTGPq3vW1XUsRzqK
-	 3nkEuEKdE7ReLvDEqiETCkzkuHGnx1QfIS6ww4p1VsJDNBqLkQRSlFjOC6UEKulOVJ2VG
-	 JnZklZbexb82OFeQYGfLAvFYhVFnbJhcLUXuxjZ7k95DO5k2NbprmCbYRWST7r6Q+tg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lYb7vWw5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796229219;
+	b=uhfflKnI+BrKdXhPcLD06wvXzLY2SJHMe+txzTNw0gcz24hoZGEUka0fxq2H6uu5MXB2
+	 YVUl6EpjjhHURxv5TALvghW7S8+MEM3ygrpitXxDBzgJHY34kj8Lt4vxCMwuOiovF+Riu
+	 EyA5GtBhjRxCwau9yGlrcvA6CIopq1OkLCdAJ8kmGeqHCz69kj5J5KHmxavNhdGdvrJ/2
+	 SqKD1QEsWX/b5Ys6gCy1thgVwS1hdvN6pXVdE0VA43pYMOcw+7e7HyDztNgpoNm+Xv+nC
+	 g9xCuf7pmOhGsKsF66bCzAv4DS8LLqiyK+vAVAqa2MELXirR0skYZE05oLs9DXDr0HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229219;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=q7IisiJHsUqWsl007ECTQgQ0+zI/2Ls9cnxiDzUBUGw=;
+	b=eNRB897CRs37AIHSzE6+EH7H5WTmI248wBFmSIiAIynr4PygORWLAVhdGFF2WuW2AUWo
+	 FN46Wm8DnbNaf3sQZy8YVGoAp78CGUhdzoyJKJutjkpBXVvOc1M1SYQGnNqifKDuwAg2Q
+	 MIvfjpbi/T1OxvozITiiY92LMksg+3ng00h5DeNGszjsq4ID54eHdarbwy8D1YDX9Txt5
+	 pct97SA9+BPU9CNiSxdjzA1CvinMB5udQTDHsw0DjYCelaAc98brqGCrpqXqC2cYxJgWs
+	 gJsZlS+WsHleUXqvibfwQek4PtY3vh7PolOhddDd+beYo1lxULZkGQbH1C5ylfUDADQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwZnoNek;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61D9606A32F
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 16:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61D9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21A3606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 16:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lYb7vWw5
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c51bf011392so1000883066b.3
-        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 08:31:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229094; cv=none;
-        d=google.com; s=arc-20260327;
-        b=s1EpdngfANxJebGuLH3nS9Er8Rau/M82UaTQ2RYIMjXuKPgsSrGe8uxFaGxDd1a/sF
-         8RENqEgwTQfW4i9AYyYSVcDSlPGzcnmdocttyS3AvA2sqPYPdaW41IJT37gw+ZOQ0SRx
-         dHkP5MnBmvnoIteFiMD/TMwN1WgCt0NyxKYSSfg0X3LtSMOIP24aDbQPKdXj94Wlf/zm
-         cOQrmLQ3s893DBiATEnhoiQILRRryhlRKTfKDLay7d1JrK1fHTxn58K+4WN7K+Yom2HL
-         4NSk6tCJbzywhKBQoplH01SPoxyj2fsQ/IUiF7yTdIIL47GE0ue1jbqqM2hxjNcaxd03
-         KWcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
-        fh=PKFRaM51a5RImcfE7YrhtuomuODpYKiUe/zAwAqZRfs=;
-        b=jgWe04wz8+AkNRjA1JTE1ir9LnbH8Tmjhi7FQLAXGwy10zRc1PZTAQg7d5fHmQIT0E
-         D7N5Fe8Bw5Wbs1e3GA5heBmkGyKeHkh48vpsLHmKnrnUGK2QayWlBVxAHF5kh+SKWVJV
-         dLoDFrUkofBdrm7lo8mk1iiujHV+Diy2y71f4JcCT4EatzSmXyp5qhTbc+vFtSaSQg3J
-         XbTmdERXQTIePnTjjI0Ep1jrMIiKqHB6fESo7n1Tf43VpYwuANFgYkeJeYKG7zr4/s1C
-         eTD4B02vsKV6jqQ30miAX+kXJnW4MNmhdzOOnEKFnxNI5eBxAY+73PVVQv822CdMIFo2
-         XN1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796229094; x=1796833894; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
-        b=lYb7vWw5K+us0RpAfin6vDglY5oMTp5H6+xkhFh60bUZAePxeeAvZoR6jVLT11hAwn
-         funNd8FxtVkrP5arMdQ5ZZxrTBGit42JuXyyrKqZRtruKKDGnvNQTne4GNzn46gSLnQG
-         S68JV6Vxvm/bZV3+ZPbqTe4o+axDSiiy4yb14ztAoJG0N7eBwDyTshxoXJZamhWz82xM
-         k9XhnSKBIkGEyu61UliCKgmL20+5FZP+gU11UOSUO+g5SIotlYUDf2FcGhJv4xfxSWEL
-         8B30Tqt+YnpzgXo4yc3hqjgSLkmZ1mK4ov0lHI6ZNNyAMsJ9qogDJAuGI9CAEPTTC3xU
-         prMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229094; x=1796833894;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
-        b=h21wYky0r7uIMA1Dk7CUDZdyMtr45YfFcmtLTRPbcoYZyLKon/dkwTmtFIGtx5qY8Z
-         Gk1PGClDGXziYd9p3dw8ygpCdiPjiaJS8rfzlfvDH4cHyMT3VSLoXNjAlMZ3KhtReKzr
-         BcU+zvRxYRbVkLmDZ9qlkqBbwUPWtNOtVqiM9iyCmCPwesbfxf7Vc1++gLnNRZedVtNb
-         Ap9KHFmU7ILzx8QdlebFZoCVCo2ax+Sppm0DiPw29o1Pju0x2XCoNNKU6dNMrtXa9uqf
-         cC4fU6d0qFRzDXXt7DLMCKquzC5PfWMSa2VxrqO+R3f2f+oYTsfJubZy3cTy/J8s6E9D
-         THBg==
-X-Forwarded-Encrypted: i=1; AL+hErGdTM1AbLX8bDbON7pYAfOI6k7xVQb2u65AEokvHVQWgh3KDGCp5UfrLJnWWb271DdV3QpQUTPAlsmSig==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/B3+ZbtotTDzUGOtLLscMUtWMCVP7aJAhEh43d803affBOE72w
-	bsKf8f+PPXCqtfgXmToCtdOXZjGaPX8eXnfiOxgklEeltWQPKylq1SnOBbSdlnbowl8Vdf3VFF1
-	Q5hAiz1+pMOtaOON5padbAQCJgdbGDbdjzVFOVjWG
-X-Gm-Gg: AZFdTZc8Oa1UxyH5EsooyUXIbT0yoNtXExcfnMybULTqLqJT7+5D9yZKhWk+pRjHhpw
-	FpYf93pLLf+Gh+BzIsEeTsFhscFXb3jEueelWkqA+7KQt3gJQC6npyx30B/MaPaKXIVAMVyuYlH
-	XSeDHw0GHhgCdEYynvTi8KjfH0WElNHCYoiNHULcy4qdEVY4HZvyVjinzEysbLcaBXhdYPZphlM
-	C6kEIBveDcDHJ6rAsBpe4PFm3iE50HLi+9ZBpO+kFfgaY5JqM8utYF74uzmhFq8/pyFO+icBynl
-	KHUN5dOMj+GjBZufDWaIQfn2sZjKFDWidlFSmj+gZsv6crhb0yrq8rM+K6pCo5o3rrhRfhjRq6M
-	cRZWTUu2JUFxOFmXX14XN8LX+mQnBGZNNLTSGeQmGVEate/VfSXTKCE3LfUjt5Pi8LgnEB2s9KH
-	Qbk9SnuqLJ0A9rpH8EaqUNJK1kmM3ZBc0S3RUed+WZfEAkmK+P38btHOMxmS8xiNr3BNGDHxS5D
-	OxDwTrN/c9fnLwfiejnNCaNRIsOLw==
-X-Received: by 2002:a17:907:3e28:b0:c41:7e99:c6c2 with SMTP id
- a640c23a62f3a-c513ac99405mr3465982866b.44.1796229093630; Wed, 02 Dec 2026
- 08:31:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwZnoNek
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F9B1F0089F
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 16:33:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229218;
+	bh=q7IisiJHsUqWsl007ECTQgQ0+zI/2Ls9cnxiDzUBUGw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nwZnoNekBqhje2zfjwHQDOt8WBMVaI6mv4ARlrMta16ALO58zbVYGvYovIFiObu5C
+	 pEHEtyMBuT/oaRVFWvMvD+hKV+u2pbNGzmmqZXzVb4WVSd6aFWDfVCuI5KSzrJ8tNW
+	 D5j8auX8CXCEWU+tU95c+M00uJJGX8llSB3MEiUP8Un2AhmCF8NUGI4ionhIt6iDa7
+	 mS3DPM/qTCzRhRByT0x184WdA/GAHK4iUB++PQRqJDNwgYhjSiknXab4RcQ+YJ4tIk
+	 EHiaLPtqZ5V7+iG2/glpvCuc+8lapzasYlkHvJZyMyA4AT7crNct+th/0JKTWC2pHN
+	 IFzPrpwQwkWaQ==
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5eadef147ffso10270831e0c.3
+        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 08:33:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG2eQfV3M6bS8IJJ0N454ToeycEU4+o25VMOqyr9dJ8YVk+VHlhS8lW3wpzHzRMWmQRXoXZDPrIcbEF9Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KSR4Hq9W606uTBP9DNV0HgmZUFzDA8pjbggWFOwqzMcPCoLTB
+	XJxrT5CS51HOno7JNt9kqOT2FTJUcnq6qM/zqScGOgwDYpdr8lctFXiN4QnZhgAYZIxOzcThIid
+	crzxi8AUjCNrJLZEKi8lBVLpj8EOWm6A=
+X-Received: by 2002:a05:6122:3b84:b0:5c9:a60b:e5a6 with SMTP id
+ 71dfb90a1353d-5ee8af7690fmr28007261e0c.17.1796229218064; Wed, 02 Dec 2026
+ 08:33:38 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -106,81 +59,213 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-13-jthoughton@google.com> <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-In-Reply-To: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:30:56 -0500
-X-Gm-Features: Aa3M54oQS7w0Heyity9UJMp4S69cBzFqeOLfKo2j1KCm6uehEmXFE-ZtTfarWAc
-Message-ID: <CADrL8HWvH1C954Z7QS+CM1cBdS_xB6=8nfRMkfGZoG=Ly65m9g@mail.gmail.com>
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261201-btrfs-inode-flags-race-v1-0-94aebc02daa1@gmail.com> <20261201-btrfs-inode-flags-race-v1-1-94aebc02daa1@gmail.com>
+In-Reply-To: <20261201-btrfs-inode-flags-race-v1-1-94aebc02daa1@gmail.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Wed, 2 Dec 2026 16:33:00 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H6XTPK671wvAAsA_J2JRQ-G5H_y17G1x+=_Z404XXB3Kg@mail.gmail.com>
+X-Gm-Features: Aa3M54pb_9fNJQm9LBHK19GclmvrfK3w2NFp5ARxgmZw2nH-cxJq-2q2DXn6Uss
+Message-ID: <CAL3q7H6XTPK671wvAAsA_J2JRQ-G5H_y17G1x+=_Z404XXB3Kg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] btrfs: fix lost inode flag updates between writeback
+ and fileattr_set
+To: karthickkumaran.asv@gmail.com
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Nick Terrell <terrelln@fb.com>, 
+	Anand Jain <anand.jain@oracle.com>, Boris Burkov <boris@bur.io>, Leo Martins <loemra.dev@gmail.com>, 
+	linux-btrfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 11:10=E2=80=AFAM Christophe Leroy (CS GROUP)
-<chleroy@kernel.org> wrote:
-> Le 02/12/2026 =C3=A0 03:39, James Houghton a =C3=A9crit :
-> > __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> > access_ok(): they rely on the caller having called it earlier. That
-> > earlier check may have happened in a different context, e.g. KVM checks
-> > a guest's memory slots when they are set up, and then accesses them
-> > through __copy_{from,to}_user() from whichever task happens to run the
-> > vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> > these accesses.
-> >
-> > Add uaccess_should_fail(), which combines the NULL current->mm check
-> > with the existing should_fail_usercopy() fault injection, and use it in
-> > place of should_fail_usercopy() in __copy_{from,to}_user() and
-> > __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> > should_fail_usercopy(), so only add the NULL mm check there, rather tha=
-n
-> > start injecting failures that some of its callers don't expect, e.g.
-> > __wp_page_copy_user() warns if the copy fails twice.
-> >
+On Wed, Dec 2, 2026 at 12:34=E2=80=AFAM Karthick Kumaran via B4 Relay
+<devnull+karthickkumaran.asv.gmail.com@kernel.org> wrote:
 >
-> Instead, shouldn't we try to get rid of this unchecked user accesses
-> completely ? Linus started already to try and get rid of __get_user()
-> and __put_user() completely. Shouldn't we continue in that direction ?
+> From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+>
+> compress_file_range() sets BTRFS_INODE_NOCOMPRESS on inode->flags with a
+> plain read-modify-write when it finds data incompressible.  It runs from
+> a writeback worker and does not hold the VFS inode lock.
+>
+> btrfs_fileattr_set() (FS_IOC_SETFLAGS / FS_IOC_FSSETXATTR) holds the
+> inode lock, but it samples inode->flags into a local copy, starts a
+> transaction and possibly updates the compression property, and then
+> writes the whole local copy back:
+>
+>   CPU 0 (ioctl)                  CPU 1 (writeback worker)
+>   btrfs_fileattr_set()
+>     flags =3D inode->flags;
+>     btrfs_start_transaction()
+>                                  compress_file_range()
+>                                    inode->flags |=3D NOCOMPRESS;
+>     inode->flags =3D flags;        <- NOCOMPRESS is lost
 
-Yes! I am working on this (Arnd suggested it too[1]). From the cover letter=
-:
+So this race does not happen anymore, as in for-next we flush
+delalloc, while locking the inode's mmap lock, and before we do any
+changes:
 
- - Patch 12 adds the check to the unchecked accessors,
-   __copy_{from,to}_user() and __copy_{from,to}_user_inatomic(), which
-   rely on an access_ok() done beforehand, possibly from a different
-   context. This is the path KVM's guest memory accessors took. I'm
-   preparing a separate series that removes these accessors, as Arnd
-   suggested, after which these checks can go away. I've uploaded a
-   draft here[3].
+https://lore.kernel.org/linux-btrfs/bd1f1a6c32bc00afea7ba59d8c56056f8c4787d=
+2.1795461404.git.fdmanana@suse.com/
 
-  [3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+>
+> If the ioctl stores last, the NOCOMPRESS hint is lost and every later
+> writeback wastes CPU recompressing data we already know is
+> incompressible.  If the worker's store lands last, it can write back a
+> stale value and silently undo the user's chattr change.
+>
+> Fix this by doing all runtime read-modify-write updates of inode->flags
+> under inode->lock via a new helper, btrfs_inode_change_flags(), and by
+> making btrfs_fileattr_set() apply only the bits it actually changed
+> relative to the value it sampled, rather than overwriting the whole
+> word. The store is done with WRITE_ONCE() since bit tests of
+> inode->flags remain lockless. inode->lock is a spinlock that the
+> writeback worker can safely take; taking the VFS inode lock there would
+> deadlock against callers that wait for writeback while holding it (e.g.
+> fsync).
+>
+> The race can be reproduced by toggling an unrelated attribute with
+> FS_IOC_FSSETXATTR while writing back incompressible data on a
+> compress=3Dzstd mount: the file ends up without NOCOMPRESS (no 'm' in
+> lsattr). KCSAN also reports it as a data race between
+> compress_file_range() and btrfs_fileattr_set().
+>
+> Fixes: d2b8fcfe4315 ("btrfs: modify local copy of btrfs_inode flags")
 
-The series itself is quite long and touches callers all over the
-kernel. I'd prefer to tackle it after this series. :)
+It was already racy much before that.
 
-[1] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.f=
-astmail.com/
+> Link: https://sashiko.dev/#/bug/linux-249f973b-6e85-4fe0-80d5-5b42e7be3e2=
+2
+
+In the future use the for-next branch (on github) and the mailing list
+(you can search for the sashiko link).
+
+Thanks.
+
+> Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+> ---
+>  fs/btrfs/btrfs_inode.h | 27 ++++++++++++++++++++++++++-
+>  fs/btrfs/inode.c       |  2 +-
+>  fs/btrfs/ioctl.c       | 15 +++++++++++++--
+>  3 files changed, 40 insertions(+), 4 deletions(-)
+>
+> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
+> index c9893a1e433b..7696ff41f915 100644
+> --- a/fs/btrfs/btrfs_inode.h
+> +++ b/fs/btrfs/btrfs_inode.h
+> @@ -323,7 +323,12 @@ struct btrfs_inode {
+>                 u64 ref_root_id;
+>         };
+>
+> -       /* Backwards incompatible flags, lower half of inode_item::flags =
+ */
+> +       /*
+> +        * Backwards incompatible flags, lower half of inode_item::flags.
+> +        *
+> +        * Once the inode is visible, read-modify-write updates must go t=
+hrough
+> +        * btrfs_inode_change_flags()
+> +        */
+>         u32 flags;
+>         /* Read-only compatibility flags, upper half of inode_item::flags=
+ */
+>         u32 ro_flags;
+> @@ -389,6 +394,26 @@ static inline void btrfs_get_inode_key(const struct =
+btrfs_inode *inode,
+>         key->offset =3D 0;
+>  }
+>
+> +/*
+> + * Set and clear bits in inode->flags as one atomic update.
+> + *
+> + * inode->flags is modified at runtime from contexts that do not share a=
+ common
+> + * lock: ioctls and property handlers run with the VFS inode lock held, =
+while
+> + * compress_file_range() sets BTRFS_INODE_NOCOMPRESS from a writeback wo=
+rker
+> + * that cannot take it.  Doing the read-modify-write under inode->lock m=
+akes
+> + * sure that an update from one context never overwrites a concurrent up=
+date
+> + * from another.  Readers that only test a bit may keep reading inode->f=
+lags
+> + * locklessly.
+> + */
+> +static inline void btrfs_inode_change_flags(struct btrfs_inode *inode,
+> +                                           u32 set, u32 clear)
+> +{
+> +       spin_lock(&inode->lock);
+> +       /* Pairs with lockless readers of inode->flags. */
+> +       WRITE_ONCE(inode->flags, (inode->flags & ~clear) | set);
+> +       spin_unlock(&inode->lock);
+> +}
+> +
+>  static inline void btrfs_set_inode_number(struct btrfs_inode *inode, u64=
+ ino)
+>  {
+>         inode->vfs_inode.i_ino =3D ino;
+> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+> index 402bbba0b11a..7ea5e4063cb7 100644
+> --- a/fs/btrfs/inode.c
+> +++ b/fs/btrfs/inode.c
+> @@ -977,7 +977,7 @@ static void compress_file_range(struct btrfs_work *wo=
+rk)
+>
+>  mark_incompressible:
+>         if (!btrfs_test_opt(fs_info, FORCE_COMPRESS) && !inode->prop_comp=
+ress)
+> -               inode->flags |=3D BTRFS_INODE_NOCOMPRESS;
+> +               btrfs_inode_change_flags(inode, BTRFS_INODE_NOCOMPRESS, 0=
+);
+>  cleanup_and_bail_uncompressed:
+>         ret =3D add_async_extent(async_chunk, start, end - start + 1, NUL=
+L);
+>         BUG_ON(ret);
+> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+> index 6ebb59d06b0c..5dd981e5dd1b 100644
+> --- a/fs/btrfs/ioctl.c
+> +++ b/fs/btrfs/ioctl.c
+> @@ -288,7 +288,9 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap,
+>         unsigned int fsflags, old_fsflags;
+>         int ret;
+>         const char *comp =3D NULL;
+> +       u32 old_flags;
+>         u32 inode_flags;
+> +       u32 changed;
+>         bool prop_set =3D false;
+>
+>         if (btrfs_root_readonly(root))
+> @@ -322,7 +324,8 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap,
+>         if (ret)
+>                 goto out;
+>
+> -       inode_flags =3D inode->flags;
+> +       old_flags =3D READ_ONCE(inode->flags);
+> +       inode_flags =3D old_flags;
+>         if (fsflags & FS_SYNC_FL)
+>                 inode_flags |=3D BTRFS_INODE_SYNC;
+>         else
+> @@ -472,7 +475,15 @@ int btrfs_fileattr_set(const struct mnt_idmap *idmap=
+,
+>         }
+>
+>  update_flags:
+> -       inode->flags =3D inode_flags;
+> +       /*
+> +        * Only apply the bits we changed relative to old_flags.  inode->=
+flags
+> +        * may have been modified since we sampled it, e.g. by
+> +        * compress_file_range() setting BTRFS_INODE_NOCOMPRESS from writ=
+eback,
+> +        * and writing back our whole local copy would silently undo that=
+.
+> +        */
+> +       changed =3D inode_flags ^ old_flags;
+> +       btrfs_inode_change_flags(inode, inode_flags & changed,
+> +                                ~inode_flags & changed);
+>         btrfs_update_inode_mapping_flags(inode);
+>         btrfs_sync_inode_flags_to_i_flags(inode);
+>         inode_inc_iversion(&inode->vfs_inode);
+>
+> --
+> 2.53.0
+>
+>
+>

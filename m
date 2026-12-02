@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796160208;
-	b=R3bQN1s3YPzWNnQwMXxgbTYJXRQkc/UISN4vSIMm4rUkGL7FvWCDmMAChMcpvQ0Pahi2
-	 u4kfrUyXgRsqEeiK/9XpR4/BHsTF1iSexPArPHP8AP6DVIHIiuEYhkAeFc8RIej66u3ad
-	 jxKgB4m7jPOLMooeabBAMnjcs4kF6hWyHgtAHtg+JvrC6j8TuMjUgi0HlM/hHRckjG5vv
-	 8WGvuFEfu5hvHyI+gogz2eOt07CJVtQ2b4FpS+lYH3jrlPg4CteRwGqpniWrAVHERuuX+
-	 HoOTWRht4ZTTsG5lyz+j8mxJG1wI2gkRIdEiwoweFkINE6y9j6J03B1SVtEBLMeYX/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+uJ+PNG+Tf+6/FzgerlnYw/n1RiKfW17DqSKVO76B8k=;
-	b=jdSdJMo+C/ayvLcEZD14BrO2BkMgunMzUhBJvKTkstjOlEX2HGtUavAA2vo13Ubfq0Ud
-	 74sMI0B+QPiHroncHq35tGQTBiNX9uZ61HEzl4Ikcrx94HEZ271004qHnIqGV7P2aBObn
-	 QS8KWx2y54Cd9lrzMl115y/MoeXy7RNPAHral9aAHjZKHy+myX9iIrtD4FCFCRdZHn8r8
-	 +NRooaGXzhTgzYgKKHbND4u5wD7KvOim+wO27rDSKHpEJciUz2rSXEBiVQNVMhm2gKz9m
-	 F0M6QLiSbAPR8i2MmJbhK/jYLC7OxhZnwBhiN6B9Axd0tlJiN62Jgch111T27ePmdFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Qnc9NGY/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.69.250.214
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796170196;
+	b=eJJOWYhUipo2AXP5qo3Wdfva8B7VBQyQHF+h+i5A9RvvO18ZEM2ujpeQ4MFSOZvF2fZP
+	 dvjzQ9ZHgyPUy7RWpgp0x+1ypEM0QDPZQKPbklUXzrxNpRi9I5h3G+UZBHDrM5VR//SWj
+	 l/PeIj3aQlp8PXOGzKFB4LfkcWP85lQQX6021v4szMgEo+oth9YduD+u3lfsNtFxY9cJL
+	 jXSjPo0vb1tXVx0Hg/sLqGqELP00LDtalDpG/B8LpNcA/sWUcTXS0EVqF2oOHyKMxGPse
+	 oKZjXa0k8BPtU7kWsrciHLlWUY6au4bIOZRyGOOV6ikK4qKURdbyk7109qODs2EdPyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170196;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
+	b=kJmgOcwaOBZdFC2/yLEGle87LmenkhrlcJFC8JRFnO1YGKjcfsvyV9zG9LsCA+cweeK6
+	 0ymEqazzUc/p9deKDG16OjXyD9U+RYPxQWueBgV6sMQVkJVoAa8Uune5SBPbqCrVJVIVH
+	 OEli+ChMiojVJLD/A8hlMlU8Pr/GyXZ071SSj+RtWTN69rvgSfRTKoJQC9qO+4vQ1HUKK
+	 O8l2o5Qv9z/fDzzx2sniAGsIRN+iHb/Wa79lns4hECjUOqNX7mcC5ucQtGdRhXYylc9y7
+	 8qxjHcT6xHRjWqeNdUVTtxWhZp2fQD4xfU1U1jRAqRuWasm/bl3AiOc2tPV8Ru2N8BA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=fc-seminar-online.jp;
+	spf=pass smtp.mailfrom=blh4.eipalloc-082e516cb5537dc01.mailmsg.net;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=cpRjaQnA;
+	arc=none smtp.remote-ip=52.69.250.214
+Received: from blh4.eipalloc-082e516cb5537dc01.mailmsg.net (blh4.eipalloc-082e516cb5537dc01.mailmsg.net [52.69.250.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D85606A329
-	for <linux-btrfs@vger.kernel.org>; Tue,  1 Dec 2026 21:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D85606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BC3606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 00:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fc-seminar-online.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4.eipalloc-082e516cb5537dc01.mailmsg.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qnc9NGY/
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5198302d38so1263609566b.0
-        for <linux-btrfs@vger.kernel.org>; Tue, 01 Dec 2026 13:23:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796160206; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ceboduj85aHHdaLgnru488LloBYTP70+/6PZC5rWxvhXyBX7WgwtmpdqVO5YI1O5Fx
-         xIFHZvjMS3jxNB42UxNjd2cDQUtssINP1mWM1RNNUBDjLxzY0HLNCCD6Z4MwHIaC+jwg
-         kwk140ZALxY6s5gJPikmWaq7vic5OoYb2cOxqeoWXf30qlN0M1kC1daG6FYjr7oUEyah
-         ORy8kHtsi5wKofPN0m+hgKi/KT8ogoqZ9IRyUa5aJvWUuvxabWoJE6WzqO69xcKqGCAL
-         2DoRs+7jhEw6v5sLTPrgYjiDIp3/0s/zOpLfQimJLJROUn5iPb7d9efpamkEiSNlT9MN
-         9YAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+uJ+PNG+Tf+6/FzgerlnYw/n1RiKfW17DqSKVO76B8k=;
-        fh=CDhGUSu2e2xKsBZq6tf0+9jMexQf/xO0lVlvh+9kj7E=;
-        b=A6QNRDUaf6squdIKdnLD6eHvEgR99s1IUa86zQHY7/cKDV9rXB5X3gQ42I5SUIwHvh
-         h5brgI5F+UWA/HMY233DGtn33OT0TQZwALiuIajbZ+XSssDW/aLzCKKzH3V9+Rw0YB/I
-         PzEzhYkRJwpuaF9f3W903Sl9dKr1xfl5v0scfOqr2FB0AxEDRUlFMGziO35lKf3QmKLb
-         1MqPr3rtMhUVzk7I0x9ZnGjNBkKYLFuAWrDSFsJw94P713NaxWnARTXF711104QTCw9R
-         SuAeYfVuQjQr98Pc5qzSAoetcV4FPR/4auFkijjpJ2SBnP1osNvmgUAvcmIICiS/qxaG
-         flzg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160206; x=1796765006; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+uJ+PNG+Tf+6/FzgerlnYw/n1RiKfW17DqSKVO76B8k=;
-        b=Qnc9NGY/4KsX7JaIoGVWwfGhtPtI6D+A7ZWhCx3JI9CG7XP0srl+WfL5tXrxrYlKH+
-         G2CmwxvNNlJK+Wox1Y6G6NzEFCpbX+QTZd4zc/oFFRUUa2GJNxz0EhzVvKEeWm4++8/y
-         l2Bx42zlqR6+muy79GWXL8j6kc/c3mgWGqIvBIy8VZ7Tjnd7z2LJcFvSrgNGNaEHk+1/
-         sqXIL+I5vdOge9jyqCl3teu7IBh1R4Y+3Fa+Ob0Xpjc6b9uVZ3h5Hys9Xf5PBV1+kifJ
-         Tuwjoex2sAAc8BCAllbiGVB2uJahx57qaLX27MwfQRL5fDGgFQ5wAgCw/bt+abd3VhtU
-         Na6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160206; x=1796765006;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+uJ+PNG+Tf+6/FzgerlnYw/n1RiKfW17DqSKVO76B8k=;
-        b=wr3rOfOKyIajVjrDRB+hlzBSt/TRXyh8g1JZlUq1Jm4kI6RIXfX8qmO9j1bP24XccV
-         l2UFQsFYQU1PK9fLbo/ZpcniDDZmucuCo5AIFaRObe10mVyJAemYEAc5XnilvvEu5YSp
-         J7I6fXK5MkODhSTyCSv209Mb2lnui0uQK0fBPhQZ3DEVbMlNkvD96d+TAotOfuXv9q64
-         3HEpfVbwJ3W5pe0IIeMCriaPbTOp96KjnjRHWAVuBBLoR0+aTQ77CqLyBfMnmv8FwG3W
-         ybAwLDWLcdGZwwebgdh1R5+TuwR27RCyBVJREIuYclG4TWd3t9cXRCK7RMBLbzG71j1h
-         f5UQ==
-X-Forwarded-Encrypted: i=1; AL+hErHg5Cau0/sqyfremsLxVocxbIBPXmC/pL3wbwrIgmvzB8nNUdm/Ev0Ksuxr8Jy+u+2l2MOB+go6zwEFdg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NsFS9tSUi0as3nxSmxAvvlYxoSfqZaiGgNAVuPu+XOM3CIfbi
-	OJ1TcGSfq0q1Ug2ZukIpTzWrsZzAbKWIDlh/1WviVAQ5bEsJSV4UaE+2PYN+9dGVpLChAW0GsWE
-	Gs6uP8t5J0neQG+V+HZhlGlBrdrP41bA=
-X-Gm-Gg: AZFdTZfPtSrd87kWE8JPKRd2nGoZh/rkICO03E/mcapJ+xbPXrzWf/hZUeFDsAt6fNk
-	E18QVt3LEGEzqznX8OnmbtbeSPZzjsPvERPxNx5WlN82iMs9AIqSXHHXwX+7o9yiXlwEWFdkI3s
-	mOMn+0eXFl+zcJax/LfGx62z0r+Eh2uOBiY7WmFltGEkJsEj0bF0Huf7G5Gf+f6KnbAkmUNL8BT
-	FXqLKyWQW+XTqWk9OU8xEEFOHwW3DTe2q7xRUDvT/KegM+n/Q1EgSy0NFXBrCiBFhY7AUbksVS8
-	9RcNi03tLKdYn2TmjRycCJta3knS6+ah5IaBXOi2/NRkkfKz0fmObWFtHIilCZ53dsQunUXq8DA
-	UV7/sQ/x0s0yk3krz1/Db2ZdLsebsQ7hHeYyp7ptMhrBka/A4aHybPisKLJF8YlGeShomFRsMKE
-	qk75Vo1JWetrROBf0=
-X-Received: by 2002:a17:906:9f91:b0:c51:d157:a7f7 with SMTP id
- a640c23a62f3a-c51d157a8bdmr1357398466b.35.1796160206295; Tue, 01 Dec 2026
- 13:23:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=cpRjaQnA
+Received: by blh4.eipalloc-082e516cb5537dc01.mailmsg.net (ESMTPstandard, from userid 0)
+	id 4jfJ6N14vbz2Q; Wed,  2 Dec 2026 00:09:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1796169808; x=1796198608;
+ bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
+ b=cpRjaQnA/fnHiHM5SMvDIVClICT5vQU4GzNGmnBdKp8fjMwHjfNCkFna0M7jNsl05nL+2vNHW
+ PMNkpv0DrEqCB4pN/9AC+2bLPIuv9vsAF2HimsC6gUNoRyqssOFtPHMu/uX9Chp9R5+UkvFAdta
+ Uhi5IHKOwVZAZZ6pC6BZob0dJ7xfZdfW3IwZq0kG07e02ryA55nHv9RPCaCU6KAj6rDglIz1jTI
+ /wkuwTTE8gDmywq0RKXye9JV3dHL0nrbG2iEim0vRL5nFNbvEjbwxTtxtp/XuloVfhEKVBr/QWa
+ 82b1YPlWsbUiYchzjluyPArqyTNf6r2KuVED2FGlHXwg==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-a9b3a66d55024042ade06f37418ed2a0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,79 +65,70 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
- <20261201204328.30892-1-lauri.gates@gmail.com>
-In-Reply-To: <20261201204328.30892-1-lauri.gates@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Tue, 1 Dec 2026 22:23:13 +0100
-X-Gm-Features: Aa3M54p-3eWUgJIymu7fsVbYxHWkXNqNLUtOSx2i1LF3T57U_nNCQmSnvI8-Ub4
-Message-ID: <CAOQ4uxhoUrfo+3pXk5c5aAEuCLC3HQ-Ca73FQa9r1Nir5YtNyg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-To: Lauri Gates <lauri.gates@gmail.com>
-Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev, 
-	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ 58aua3956n9770e7bfaf957b8c1ac54ce71xcdd95e0c7690i63cf0b2l-c1b1e782fd10
+From: =?UTF-8?B?5bCx5Yq056e76KGM5pSv5o+05LqL5qWtIOiqrA==?=
+ =?UTF-8?B?5piO5Lya?= <info@fc-seminar-online.jp>
+To: linux-btrfs@vger.kernel.org
+Subject: =?UTF-8?B?6Zqc5a6z6ICF44Gu5bCx5Yq044KS5pSv5o+044CC?=
+ =?UTF-8?B?5paw6KaP6ZaL5qWt44OR44O844OI44OK44O85Yuf?= =?UTF-8?B?6ZuG?=
+Message-ID: <5JWzWk0R5jrzxz0tXpkmtQ-1796169777017@fc-seminar-online.jp>
+Date: Wed, 02 Dec 2026 00:02:57 +0000
+Content-Type: text/plain; charset=utf-8
 
-On Tue, Dec 1, 2026 at 9:43=E2=80=AFPM Lauri Gates <lauri.gates@gmail.com> =
-wrote:
->
-> On Mon, Nov 30, 2026 at 10:04 PM Amir Goldstein wrote:
-> > However, a filesystem can only report a new flag after it has opted
-> > into masks, so if a new flag requires converting many filesystems,
-> > it may not be realistic to maintain the freeze rule.
->
-> For writable flags the freeze rule may hold if a filesystem can set
-> has_masks without first giving every FS_*_FL flag an xflag. The
-> FS_IOC_SETFLAGS fallback from my first mail does that. With it, an
-> FS_IOC_SETFLAGS call that changes a flag with no xflag
-> (DIRSYNC, NOTAIL, ...) reaches the filesystem as the full
-> read-modify-write request it got before masks. Every other set call
-> becomes a masked request, as in v3. With the fallback, ocfs2 sets
-> has_masks with only its five xflags, and all six of its other
-> FS_IOC_SETFLAGS flags still set and clear.
->
-> A new writable flag then needs only the masked ->fileattr_set() of each
-> filesystem that adds it. That filesystem sees which flags the caller
-> named, so it can tell a change from a bit the VFS carried over, which a
-> get_only_masks filesystem, fed read-modify-write requests, cannot.
->
-> My last mail said get_only_masks lets the may-share series drop the
-> fallback. For read-only flags it does; for writable ones the fallback
-> still seems needed. Could v4 take the fallback alongside get_only_masks?
-> On top of your diff its condition becomes
-> "fs_has_masks && !(...)" in fileattr_set_convert().
->
-> With both applied and ocfs2 setting has_masks, not get_only_masks, all
-> my checks pass, including the six ocfs2 FS_IOC_SETFLAGS flags; without
-> the fallback those six fail with EOPNOTSUPP. Tree: v7.4-rc1, v3 1-3,
-> your diff (zero rw_mask returning -EINVAL as in your tree), the
-> mask_to_rmw line from my last mail, the fallback and the rest of the
-> may-share series; x86_64 under QEMU.
->
-
-Not happy to do that now.
-This complicates the API contract and works against the end goal
-of converting modern filesystems to use only one API flavor.
-If we do that I think filesystems will need to declare which flavors
-they support (has_masks, has_flags).
-
-We can reconsider that later if the need arises to add a rw xflag
-for a filesystem (BTIME?) which has many _FL flags and we decide
-it is not worth it to convert them all to xflags.
-
-For now, if the needs of MAYSHARE flag are met I say leave it be.
-
-Thanks,
-Amir.
+44CACuOAgOW6leWgheOBhOekvuS8mumcgOimgeOBqOOAgeWFrOeahOe1puS7mOOBq+WfuuOBpeOB
+jwrjgIDlronlrprnmoTlj47nm4rjg6Ljg4fjg6vjgpLjgoLjgaQK44CACuOAgOWOmuWKtOecgeio
+seiqjeWPryDjgIzlsLHlirTnp7vooYzmlK/mj7TjgI3kuovmpa3jga4K44CA5paw6KaP6ZaL5qWt
+44OR44O844OI44OK44O844KS5Yuf6ZuG44GX44Gm44GE44G+44GZ44CCCuOAgArjgIAK44CA4peH
+77yR44Ko44Oq44Ki77yR5LyB5qWt5qeY6ZmQ5a6a44Gu44Ko44Oq44Ki44OR44O844OI44OK44O8
+5Yi244Go44Gq44KK44G+44GZ4peHCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
+gJzli5/pm4bjgqjjg6rjgqLjgJwK44CA44CA44CA5YyX5rW36YGT77yP6Z2S5qOu55yM77yP5bKp
+5omL55yM77yP5a6u5Z+O55yM77yP56eL55Sw55yM77yP5bGx5b2i55yM77yP56aP5bO255yMCuOA
+gOOAgOOAgOiMqOWfjuecjO+8j+agg+acqOecjO+8j+e+pOmmrOecjO+8j+WfvOeOieecjO+8j+WN
+g+iRieecjO+8j+adseS6rOmDve+8j+elnuWliOW3nQoK44CA44CA44CA5paw5r2f55yM77yP5a+M
+5bGx55yM77yP55+z5bed55yM77yP56aP5LqV55yM77yP5bGx5qKo55yM77yP6ZW36YeO55yM77yP
+6Z2Z5bKh55yM77yP5oSb55+l55yMCgrjgIDjgIDjgIDkuInph43nnIzvvI/mu4vos4DnnIzvvI/k
+uqzpg73lupzvvI/lpKfpmKrlupzvvI/lhbXluqvnnIzvvI/lkozmrYzlsbEK44CA44CA44CA6bOl
+5Y+W55yM77yP5bO25qC555yM77yP5bKh5bGx55yM77yP5bqD5bO255yM77yP5bGx5Y+j55yMCgrj
+gIDjgIDjgIDlvrPls7bnnIzvvI/pppnlt53nnIzvvI/mhJvlqpvnnIzvvI/pq5jnn6XnnIwK44CA
+44CA44CA56aP5bKh55yM77yP5L2Q6LOA55yM77yP6ZW35bSO55yM77yP54aK5pys55yM77yP5aSn
+5YiG55yM77yP5a6u5bSO55yM77yP6bm/5YWQ5bO277yP5rKW57iE55yMCuOAgArilI/ilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIEK4pSDIOWOmuWKtOecgeioseiqjeWPr+S6i+alreOAgO+8oDEy
+LzExKOmHkSkgWm9vbemWi+WCrArilJfilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK44CACuOA
+gOOAgOOAgOOAgOOAgCAgICDiiJLjgIDvvJHjgqjjg6rjgqLvvJHkvIHmpa0g6ZmQ5a6a44CA4oiS
+CuOAgArjgIDjgIDjgIDjgIDjgIDjgIDlpKfkurrjga7nmbrpgZTpmpzlrrPjga7lg43jgY/jgpLm
+lK/mj7TjgZnjgosK44CAIOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAjOODh+OCo+ODvOOCreOD
+o+ODquOCoiBJVOOCqOOCreOCueODkeODvOODiOOAjQrjgIAK44CA44CA44CA44CA44CA44CAIOaW
+sOimj+mWi+alreODkeODvOODiOODiuODvOWLn+mbhuiqrOaYjuS8mgrjgIDjgIDjgIDjgIDjgIBo
+dHRwczovL2RlY29ib2NvLWZjLmpwL2RjYXJlZXItaXQvCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
+gIAg44CA44CA4oCVIOaPkOS+myDigJUK44CA44CA44CA44CA44CA44CAIOOAgOODh+OCs+ODnOOC
+s+ODmeODvOOCueagquW8j+S8muekvgrjgIAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQrjgIAK44CACuOAgOOBhOOBpOOCguOBiuS4luip
+seOBq+OBquOCiuOBvuOBmeOAggrjgIDjgIAK44CA5Y6a5Yq055yB6KqN5Y+v44Gu44CM5bCx5Yq0
+56e76KGM5pSv5o+05LqL5qWt44CN44GuCuOAgOaWsOimj+mWi+alreODkeODvOODiOODiuODvOOC
+kuWLn+mbhuOBmeOCiwrjgIAK44CA44Kq44Oz44Op44Kk44Oz6Kqs5piO5Lya44Gu44GU5qGI5YaF
+44Gr44Gk44GN44GU6YCj57Wh5beu44GX5LiK44GS44G+44GX44Gf44CCCuOAgArjgIAK44CA5pys
+5LqL5qWt44Gv44CB5YWs55qE57Wm5LuY44Gr5Z+644Gl44GP5a6J5a6a55qE44Gq5Y+O55uK44Oi
+44OH44Or44GoCuOAgOekvuS8mumcgOimgeOBruaLoeWkp+OBqOWItuW6puOBruaUr+OBiOOBq+OC
+iOOCiuOAgQrjgIDmma/msJflpInli5Xjga7lvbHpn7/jgpLlj5fjgZHjgavjgY/jgYTjgajjgZXj
+gozjgabjgYTjgb7jgZnjgIIK44CACuOAgArjgIDnibnliKXjgarmpa3nlYzntYzpqJPjga/kuI3o
+poHjgafjgIHmnKrntYzpqJPjgYvjgonjgafjgoLlronlv4PjgZfjgaYK44CA44K544K/44O844OI
+44GE44Gf44Gg44GR44KL44K144Od44O844OI5L2T5Yi244KS44GU55So5oSP44GX44Gm44GK44KK
+44G+44GZ44CCCgrjgIDoqbPntLDjga/jgZPjgaHjgonvvJ7jgIBodHRwczovL2RlY29ib2NvLWZj
+LmpwL2RjYXJlZXItaXQvCuOAgArjgIAK44CA5Lit6ZW35pyf44Gn6IWw44KS5o2u44GI44Gm5Y+W
+44KK57WE44KB44KL44CB5paw44Gf44Gq44OT44K444ON44K544KS44GK5o6i44GX44Gu5pa544Gv
+CuOAgOOBnOOBsuOBk+OBruapn+S8muOBq+OCquODs+ODqeOCpOODs+iqrOaYjuS8muOCkuOBlOim
+luiBtOOBj+OBoOOBleOBhOOAggrjgIAK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSBCuOAgOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAgEZD6Kqs5piO5Lya5LqL5YuZ5bGACuOA
+gOmbu+ipse+8mjAxMjAtODg5LTg1OQrjgIDkvY/miYDvvJrmnbHkuqzpg73kuK3lpK7ljLrpioDl
+uqc3LTEzLTYK4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV
+4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCVCuOAgOacrOODoeOD
+vOODq+OBruOBlOS4jeimgeOBquaWueOBq+OBr+Wkp+WkieOBlOi/t+aDkeOCkuOBiuOBi+OBkeOB
+hOOBn+OBl+OBvuOBl+OBn+OAggrjgIDkuIvoqJjjgqLjg4njg6zjgrnjgojjgorjgIHjgYrmiYvn
+tprjgY3jgpLjgYrpoZjjgYTjgYTjgZ/jgZfjgb7jgZnjgIIK44CA4pSX44CAaHR0cHM6Ly9kZWNv
+Ym9jby1mYy5qcC9tYWlsLwrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK

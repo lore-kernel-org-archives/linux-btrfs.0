@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184704;
-	b=Z8ajcEv5ZYOgNvC+BCc/kHdAIKa0wuzzyy+c3wmcRcdSWVB1yvzhW4Bc5KicQDAm34LP
-	 tl161Doat62r2ILTcdcale2D8+lZsvWrRr7l0ofATDBBzod7UIkqRlEZfrhakloCjWZEt
-	 SOSVgS8UhCYHWuIL2fJhSE4RyWkHLSyN6N3SaNSbrE6oF+Vw2hmRosvaJAATnjnDWIL5J
-	 ClsojR+q8TFc+3Ma2UyqWHOJoAnTbqusRdDIf8aL1rFAP7bYDxDO+NanYI5YJjs4uWiIe
-	 d7ppSiyQqGnNGtWmqKAPaiNSPKtjlTPeGQIat/4GJbn/73BFWCMfxMklIIc6V9+xrFA==
+	t=1796185150;
+	b=X9ad0vF9xd9WRZkLUFafJgX8kZcghvlN1OgTjXhUYu8rx7OBS8ob16v6GMnSaRwgGvQK
+	 MSa3C9knK+Sq+/Hj4Vbpr79cjW8QXOTX6vpZ5BOa1f97EDLVP669CJN54Lz9BTILthRyF
+	 8X165mb513YNDOlP9SAkX5qq2zVy/NfqvGo5CZtsQ63DxLia9zWLT4X2KJP8OOmiRT1Ce
+	 97BfCqYUwkpPf1Isc6E4GFzTZhINsA/wzN9mPU7bohHj/ASiJR+vK9KF6379M6u7jnvMk
+	 wT5OzWbXZ77XPnEHel2XjU1IVdsY3AD1NWIdWPhDYW+yYvhsUl+o7TWvoHEuGnwQ5Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185150;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=EHUlB9OfRkwfkBFNZV4Qq2XGcKkEfd3Hcl7dvmVlT2g=;
-	b=FxlmHSa7+K3FjXo76fvJTUvc2MENV8/f3Yc5OXZBN31feVSqGMVUgBUeejsdHTrt2juG
-	 7nNijSQLyFbNjjyuLYXzIPJIFmQW8Mv8u8MFg6WluB1+G4owkyHkFGlaZHc7sgnwR/IEF
-	 jhsPuMct9ERViKaOLeZydXpahJlPbK4Iwgy7SQnH1NGShKaRyEq3AO0o26YqC9HGnHZSk
-	 MJk5nV4JWSNvMTzvVXNkYZCkaPJSl0Z9bu4XyqUX+EVo/ueA036HlLD+QWgc+PVZmKuVC
-	 hQIIZ70/dIYQ4eftoOA2pxhbcv4C/+kH9Y/mKQn+0BjFnAsfVC3gmo0JLi71zFub8aQ==
+	bh=QyuUmqeTXgeJ96NWLq3WLtFF17Wf2lks/SUxfr7wFxg=;
+	b=FigxEZaGTM9q7TgW4P7v494jIdBSAu1wnYGEwyGoLE2LGoiuBaZIBQ9Bk4+FZNRRcFri
+	 n9CigHavFi0CQmsczFsyCki8WNG0mtPL1Co60Fx82n6K/R7Z477119S/nsqf23GghGpnk
+	 cEsaRJu3+osEVDNN5gSgE94hqnwr66Lb7RUjAqUQ8MA1Zbh6TPWvrzn+0sDG7uKE13/kM
+	 /CMkZAxDcdUQybnNxDPrqzwX9AU7R9pvMB8hhLcAkPU3MH9zdKmKV0j/an8CeZvsHKKHm
+	 6RtXQS22Eyfv82iTPaYh1q+JjSo2G58zVCdMFuiMuGDfJA6fKySC8mQYWeyfzU0p/MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=listout.xyz;
 	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF910606A31A;
-	Wed,  2 Dec 2026 04:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF910606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F339D606A31A;
+	Wed,  2 Dec 2026 04:19:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F339D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
 Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jfPTR4r2FzMlyy;
-	Wed, 02 Dec 2026 05:11:39 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfPf22MmczKqGZ;
+	Wed, 02 Dec 2026 05:19:06 +0100 (CET)
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
@@ -51,11 +51,11 @@ Cc: quwenruo.btrfs@gmx.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	syzkaller-bugs@googlegroups.com,
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
-	Brahmajit Das <bdas@suse.de>
+	Brahmajit Das <bdas@suse.de>,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
 Subject: [PATCH v2] btrfs: re-attach folio private when a released folio gets dirtied
-Date: Wed,  2 Dec 2026 09:41:28 +0530
-Message-ID: <20261202041128.4168140-1-listout@listout.xyz>
+Date: Wed,  2 Dec 2026 09:48:53 +0530
+Message-ID: <20261202041853.4184717-1-listout@listout.xyz>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -67,7 +67,9 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfPTR4r2FzMlyy
+X-Rspamd-Queue-Id: 4jfPf22MmczKqGZ
+
+From: Brahmajit Das <bdas@suse.de>
 
 syzbot reported an assertion failure in wait_subpage_spinlock():
 
@@ -144,7 +146,25 @@ Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=d6f123d4060990f0f3ff
 Fixes: 0680cbbf39ca ("btrfs: trigger cow fixup via dirty_folio()")
 Signed-off-by: Brahmajit Das <bdas@suse.de>
+
 ---
+
+Notes:
+    v2:
+    - Re-attach the folio private in btrfs_data_dirty_folio() instead of
+      skipping folio_invalidate() for folios without private (Qu)
+    - Attach private only inside the beyond-EOF branch of extent_writepage(),
+      leaving the unexpected dirty folio check alone (Qu)
+    - Sync the uptodate bitmap of the new folio state with the folio flag
+    - Explain where the folio private is dropped in the changelog
+    - Cc GUP maintainers for the GUP part of the reasoning (Qu)
+    - v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
+    
+    Open: if the GFP_NOWAIT allocation fails for a folio inside EOF, the
+    blocks are not marked for fixup and writeback hits the existing "marked
+    dirty without notifying the fs" error path.
+---
+
  fs/btrfs/extent_io.c | 24 +++++++++++++++++++++---
  fs/btrfs/extent_io.h |  1 +
  fs/btrfs/inode.c     | 22 +++++++++++++++++++++-

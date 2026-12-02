@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230682;
-	b=bD0aGTqr/Sizru3BgE4X/AQfQkv+VpKuXxS6GO/yDJFSnMlA4RW5+7CwZlJK+NHQ5iax
-	 Zmo3TfMH1HCrGMfj38f0eWWtz4j9TNHgRHExVDjHXNqo3Xo5rbCOa1MJzkmJBiFUqEBpa
-	 kVkLCcqrGHr+oUHFZqQ56eIabBAhtqMvWYuivgQKtYSSouUGimfvyLhhpbn7JMEpKbpKB
-	 oIH1LH5l8z5G5ziBB0Lg1MEs5u7vRS9kMP67WA15OgTKeaS+sbRe2Ho3XQnZxnn0x1n07
-	 mRicHDU+ia2dqqv/OkDOGoYlELIbuVquIovMiNPSh+u6p/pAGp708WtJQDigqowFxvw==
+	t=1796230678;
+	b=OZCVsjIhkRUeG8Nt4Fjd2Zv8gVqle00pbudYEfDmA+IX5NqfnqT1eRHa8EukfFumimPd
+	 Aa5BUcT5t/duajVnyvSS9+CJ5x+JleX/8nZK1D1m9MFlFLyeoUHqps4IXAlqekzm8s9RP
+	 5+ulDuTyuVtJjwkfHX1ogwbgItPPNkCV77FKr6QSXoOIhtXj9bDMaWo+CXLMw+6WhDgEK
+	 PzcQ7SKizntlS7N1F/Mf5ZLfaSz+lgwOSBRDsoxMt5ogJ8hG+kM9xrY9ovtLicMVIWTkI
+	 69NahRhYiNuTncaYkpIxPp+CmiNGiOLzMomk72g2Yh37//+cB9dMop0jpYw9D3VLusA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lizTcuSYWUIopycLWQe3gYcaIwLecJSICxRsK0lO5ko=;
-	b=HGqg7n2GJbFCeJbBgtqZOucjr+FLm0GDpgJF8FZt5+iqZjB7auyvCpH7eMuVfLezf/bG
-	 8q+2AQO7ZCc6/U29KIAP5UGKJgWCoVc123vWRniDBGlyOmdUGRgrmhspBRosrOfI9EFKo
-	 BTY/vAxI+qWSnB3IBKtBbXI+pTaGFM53hfhAkUad+3NpjrUcmbxnOzppJGP1MzeSRYwBJ
-	 Vf/IV+bDR4xOFkID0uhKL4F70i4KtygZEy+DbKrojST6LCr/2RGaBSyP1hZDfkel4C9nn
-	 yjfRNokDJZvrSlQZAdFsTVMTXpoDnlSI+hYw5X+RPT9JlmEHjSzdanYUjSQBd1+Lu3Q==
+	bh=b2SBl9/Tsl3k8c196AyWWRA86ZP4i+TTnelhECsJT68=;
+	b=L7iU5+b25dP+UNKqtztRb/Ml0cnL/i3VdIfDb8Q/1+5g7hXIB1UwLIjo+vNzeRYGasPD
+	 iY7OfrAV/kWlfUpre/6kyYR0TV2BYjvJbrTraTCxq2AeA+HLIiZfWFoIcgn7f/Y/Ga38X
+	 qG+TKlhFxI1ZWf7qLa7mQ/UEeRcOtrVOaAsZ2ZZUCr9hQSucy4lvAgR824hwEUFmqqT0r
+	 BxOq4N88m6RispqBFSoQ6o/z/9iqPmkReq2vcuG/TDOgLGpIoAmtWuFPifQCKmVL+AkSX
+	 Q7IKI31AUNI40hAAacDswG2w2qy4eiBFUFq+dpZp6KTkW3qiCBEWj7/6RZP7fazYWNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcjwBFDx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HARm27jt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000D5606A323;
-	Wed,  2 Dec 2026 16:58:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcjwBFDx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00899;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C936A606A329;
 	Wed,  2 Dec 2026 16:57:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HARm27jt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F2B1F00899;
+	Wed,  2 Dec 2026 16:57:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230681;
-	bh=lizTcuSYWUIopycLWQe3gYcaIwLecJSICxRsK0lO5ko=;
+	s=k20260515; t=1796230678;
+	bh=b2SBl9/Tsl3k8c196AyWWRA86ZP4i+TTnelhECsJT68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DcjwBFDxGs4mLctIJdtkatnxASZS/O+C5qmZ2BbciqWVupNiGfHDQg+5zf3Q1fJFq
-	 TIUTmm5cEPqkbsvEguTdaeJd0FLpcdD6qKDMNgmEUpfUf+LHLO6Vh3CaoAj+KuyZnH
-	 kVHN5xf9C0OeR8xCfH52SD1NNyG9Q+fwI7l+gBBp64B4ifwSH22t1JEdSQL4KhQuNs
-	 y49siVlpjhlcBLd0xPQ1voucyBTtapasi+6FGH5uHC2JcL1Y72DX6c9nV2NwoPVJ9O
-	 IAtsqd/V0sb4sXxlEKFPOge2FEy+gMEucYjiV1j0r/OfjG3QSWri9tqiOViakJC4lR
-	 7XHCp+YLPKKRA==
+	b=HARm27jtvrftUkt6d6XCJPF1B5Hkyrv08esBAFmDHHLhebSSSJYOif9fXE9MRKxbE
+	 2J/9TUEi+3/Gn9WsByaQFBnyWcd6rFLwB4s59TtP2SykLrszU/MoGlDdGSqyfSxs9T
+	 KwvhjwvvHx42F4reRTIguCWHelT8F09Q0XmyYVB/xsGB9UhVZDrCmrO+dv1UnIyw1r
+	 6LYSh9P1q53o8A/8PeUJ+1/0YwY7JPpQzPWFFE4uZ2qESDC6e4EcMtFb5eoXRdNNxY
+	 ZgwFh8egeC0om8HgpPaLaiWZ5aJOfV0g5OO9wSO7ibYdMAV1SdMS4pT325xcC19IiB
+	 8/tT2xPTpBWzg==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v20 06/23] btrfs: use I_VERITY_BUILDING instead of private flags
-Date: Wed,  2 Dec 2026 17:56:36 +0100
-Message-ID: <20261202165653.767961-7-aalbersh@kernel.org>
+Subject: [PATCH v20 05/23] iomap: use fsverity_is_building() to check for fsverity IO
+Date: Wed,  2 Dec 2026 17:56:35 +0100
+Message-ID: <20261202165653.767961-6-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
@@ -69,97 +69,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that the VFS tracks an inode whose Merkle tree is under construction
-via I_VERITY_BUILDING and handles the concurrent-enable guard in the
-generic fs-verity enable path, drop the inode runtime flags that
-duplicated this.
-
-btrfs only used BTRFS_INODE_VERITY_IN_PROGRESS internally, so remove it
-outright.
+Recently, inode gained new I_VERITY_BUILDING flag. This flag indicates
+that inode is undergoing fsverity metadata construction. Previously, it
+was indicated by stale iomap flag on the IO, now we can check the inode
+instead.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/btrfs/btrfs_inode.h |  7 -------
- fs/btrfs/verity.c      | 12 ++----------
- 2 files changed, 2 insertions(+), 17 deletions(-)
+ fs/iomap/buffered-io.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index 0782f917fccc..5c752b947b56 100644
---- a/fs/btrfs/btrfs_inode.h
-+++ b/fs/btrfs/btrfs_inode.h
-@@ -78,13 +78,6 @@ enum {
- 	 * the file range, inode's io_tree).
- 	 */
- 	BTRFS_INODE_NO_DELALLOC_FLUSH,
--	/*
--	 * Set when we are working on enabling verity for a file. Computing and
--	 * writing the whole Merkle tree can take a while so we want to prevent
--	 * races where two separate tasks attempt to simultaneously start verity
--	 * on the same file.
--	 */
--	BTRFS_INODE_VERITY_IN_PROGRESS,
- 	/* Set when this inode is a free space inode. */
- 	BTRFS_INODE_FREE_SPACE_INODE,
- 	/* Set when there are no capabilities in XATTs for the inode. */
-diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
-index 79ace98714ad..c7eec8886e49 100644
---- a/fs/btrfs/verity.c
-+++ b/fs/btrfs/verity.c
-@@ -461,7 +461,6 @@ static int rollback_verity(struct btrfs_inode *inode)
- 
- 	btrfs_assert_inode_locked(inode);
- 	truncate_inode_pages(inode->vfs_inode.i_mapping, inode->vfs_inode.i_size);
--	clear_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
- 	ret = btrfs_drop_verity_items(inode);
- 	if (ret) {
- 		btrfs_handle_fs_error(root->fs_info, ret,
-@@ -513,7 +512,6 @@ static int rollback_verity(struct btrfs_inode *inode)
-  * - mark the inode with the verity flag
-  * - delete the orphan item
-  * - mark the ro compat bit
-- * - clear the in progress bit
-  *
-  * Returns 0 on success, negative error code on failure.
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..3e91b4849c7b 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1950,16 +1950,13 @@ static int iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+  * i_size, adjust end_pos and zero all data beyond i_size. Don't skip fsverity
+  * folios as those are beyond i_size.
   */
-@@ -555,7 +553,6 @@ static int finish_verity(struct btrfs_inode *inode, const void *desc,
- 		goto end_trans;
- 	/* Now that rollback is no longer possible, set S_VERITY. */
- 	btrfs_sync_inode_flags_to_i_flags(inode);
--	clear_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
- 	btrfs_set_fs_compat_ro(root->fs_info, VERITY);
- end_trans:
- 	if (ret)
-@@ -570,8 +567,8 @@ static int finish_verity(struct btrfs_inode *inode, const void *desc,
-  *
-  * @filp:  file to enable verity on
-  *
-- * Begin enabling fsverity for the file. We drop any existing verity items, add
-- * an orphan and set the in progress bit.
-+ * Begin enabling fsverity for the file. We drop any existing verity items and
-+ * add an orphan.
-  *
-  * Returns 0 on success, negative error code on failure.
-  */
-@@ -587,9 +584,6 @@ static int btrfs_begin_enable_verity(struct file *filp)
- 	if (IS_ENCRYPTED(&inode->vfs_inode))
- 		return -EOPNOTSUPP;
+-static bool iomap_writeback_handle_eof(struct folio *folio,
+-		struct iomap_writepage_ctx *wpc, u64 *end_pos)
++static bool iomap_writeback_handle_eof(struct folio *folio, struct inode *inode,
++		u64 *end_pos)
+ {
+-	struct inode *inode = wpc->inode;
+ 	u64 isize = i_size_read(inode);
  
--	if (test_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags))
--		return -EBUSY;
--
- 	/*
- 	 * This should almost never do anything, but theoretically, it's
- 	 * possible that we failed to enable verity on a file, then were
-@@ -606,8 +600,6 @@ static int btrfs_begin_enable_verity(struct file *filp)
- 		return PTR_ERR(trans);
+-	if (wpc->iomap.flags & IOMAP_F_FSVERITY) {
+-		WARN_ON_ONCE(folio_pos(folio) < isize);
++	if (fsverity_is_building(inode) && folio_pos(folio) >= isize)
+ 		return true;
+-	}
  
- 	ret = btrfs_orphan_add(trans, inode);
--	if (!ret)
--		set_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
- 	btrfs_end_transaction(trans);
+ 	if (*end_pos > isize) {
+ 		size_t poff = offset_in_folio(folio, isize);
+@@ -2026,7 +2023,7 @@ int iomap_writeback_folio(struct iomap_writepage_ctx *wpc, struct folio *folio)
  
- 	return ret;
+ 	trace_iomap_writeback_folio(inode, pos, folio_size(folio));
+ 
+-	if (!iomap_writeback_handle_eof(folio, wpc, &end_pos))
++	if (!iomap_writeback_handle_eof(folio, inode, &end_pos))
+ 		return 0;
+ 	WARN_ON_ONCE(end_pos <= pos);
+ 
 -- 
 2.54.0
 

@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248654;
-	b=22Cf5MqFPyd5iXLktqYsXJQDcaDD50RIn6yKELzRlqUHzOhwbZUhYK5vydQmXFm/OH0S
-	 pJ6YfGbfaSBlUKxRzp0ZIM3L9g4dumUqJMJui1wHJozaw3Gq787ld7Y4iYC0J3kqSHjZJ
-	 VQdjLO7rq81YYkBBd4yAtyBGKeB3e1oBHm7earnsrrfEqZmCqePuX3HRfJYqELRXPwAlt
-	 XOY25Ai5MQG5cFmMn3vl40ypme9qg6MycQWlC6B9GRpFm3rceQG3C85hYW6t7SitDSHqD
-	 DWQhlrJgEZQ5ALBSfEWcz65ObEakqAercWpCjMTX1u5sfM9t4wGTYE0c4QcqD7e4dFA==
+	t=1796248709;
+	b=S9irWrnwTJkGz4/xhVo6wAxgeAcjTt/YeXao9HdQ6PyQa7QuTCrajfpWoml9RQEKFE7Q
+	 N3bzFr52CnEoqsopRkHhx3kNHqBAiQBu79ZgQk1rkq/WqZPZch9P5cLShJMOyvKc8Aj66
+	 jsMM+aI+SC2l/hVjt4s/IO1wTj7UEVIEPF6ljr99OSkxtzb9OWDuW0aYTGSq+xHaj0oxY
+	 1AY2XoFnkLaMC8yeARN+bIZnG1q/FsUPR+j5P3v5B7EU165wBoqOiJiGq/XVN6UmG3Ya/
+	 egd2QL2mGeYMTlYXEEl4/r1Hz+9RtW9X2HKAVes6ctxN/npLWjF83llrYBGlL6hPlng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248709;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=B5jmUSPa+kkWvEwLG1jwF55mN5Em1BFp+hgVHoHCvnc=;
-	b=5B4XEiehtyCMjvpjfM3T8nlcn5q4jJafmxx2JvSy+98xGJGg1VbtzvpMLAiRp7dolB5j
-	 lKbZsqgF9YVW7sd+26VuthswwDxjY1r7DzfqZG29iUcLk+ANE6BeHKivVno+MH0SHoerk
-	 38LyKiTao4IE6c6T6uNoSY2At2ASdEtBGq4/4JAa83fyDyIt9YFhtER6CRQOWFyLsv5xa
-	 UsqCHkwpP8GvMT1A6gmogxhmMNxNKVPWXMyGv3y+clfbXgnFF54tYIhZ+3Q0ZhktZyOj/
-	 /S/QcyCD2n8DafMF3dIhE3T4wbogUk4XHdBdiYLkNc+prA16+tndh8igEqHCg0eLJIw==
+	bh=1MvWvFSNSZl3gXeUbUBa0yQmY3rfmAiw4HFFllrx5ZU=;
+	b=0NiEF7LiYoDQu8/0WaNjWK659CW2IwqzqHMTL3ruot6KlFhQy6FQ1t8D6S2XYIFbv4vM
+	 fIeFEPSfUFYzmiKulDJsvjRPnF2BS7XTxggB8zmDZmOWrYSIs+QRnAeLB/HgCQLiNsQTB
+	 OVGlseOn8gyDKMwZy1Zr1SDz71m+vj0J/EZWspmVOq1Q0pqYQjliWEsZftVWobBUPDJ+v
+	 ECr1qZw5qEvLD4VeGzJ6GrRz55Q3BpiodSo+PEvqWvUqKY99JgDWwlN7xo47etY+0+7+q
+	 Y+gbZZYNLK6dZ6AZS/JEqP31Xemm15UwkXXz77N3Sdh7mWSU5yKgikPR8nDmMeXo7Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ascx3Axk;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PmiFAPp9;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD204606A322
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 21:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD204606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B8F606A322
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 21:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B8F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ascx3Axk
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so15200341a12.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 13:57:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PmiFAPp9
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2176210366b.2
+        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 13:58:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796248652; x=1796853452; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796248708; x=1796853508; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B5jmUSPa+kkWvEwLG1jwF55mN5Em1BFp+hgVHoHCvnc=;
-        b=Ascx3AxkdM9J7iYHjQSRiDJT0Y6j/TeQhcqwtTDWjq317O1V37bzBBfOHlAkyC7lLC
-         WQJLlT03N0y+6ramaugG29Rm+CIXrNXfVPghNDKbUZmBFJTUm5Zk3WS3ZAV6+y7cEenm
-         hlB0PKulwAx6xZF0QciARrfL6QaaiNeVXujwUhPG4PO8eGcMEnjmzj+Mu6VbzgHvsiDm
-         4XdLVGqpSkRdoigjWBPEWzvOVb7B+PRPAi+DxmqRO8zt5lr+EPO51MsLP7AjPQkumNea
-         nmgj/4GjLE194GCXtYIDoVvV/r15fIkdQd/ijQ4dg8lhu0Lfqcu1XqiijbmzNEovcSKM
-         T3hg==
+        bh=1MvWvFSNSZl3gXeUbUBa0yQmY3rfmAiw4HFFllrx5ZU=;
+        b=PmiFAPp9ZtcFPal+fi8lKndqgZGwBiTVOUdJCtJi9d91PLSBGpbRXS7dWBWke84lTJ
+         FK5IPPFfw0E3YMvQgPhEaCo11L9FsG29p/v7T9K7QD12s8J/fr3gGWgTNXS/cPjJSpNR
+         yLAp+HwSFQE0hkS+ibHgMXzT1ZsZzFDFMdxAEVOwb/um0ZOnzFWcDe//02U4UyxcW/Nj
+         wc7Tjl5Cb6wu2PORqTAdqKu+KEjsA7wA7N1IMF9UYMNUnWALi2BaG/b1O1m7VvI7yZH0
+         ++5yGQ5uC2D1x9z9E90ppdrAfCyXU+orMdffZrOFCtfVa2+G11MFBrb3wWH1jy6YKrwt
+         LHqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796248652; x=1796853452;
+        d=1e100.net; s=20260707; t=1796248708; x=1796853508;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=B5jmUSPa+kkWvEwLG1jwF55mN5Em1BFp+hgVHoHCvnc=;
-        b=qh3NoQmXbOgduVR1+ytepuqdxXefXmotqBXhL9I2YPQApBHNG5m1dEty++aNbg/hRI
-         bCmpzANMenkhlWqs/Vl+zOuwEw6YQUEKQ/oHWZZUXXso+z7qIKvhmYw4c9HFKqMAuoA9
-         U5Cu27r2Nj1prdHxfNxW54LB+RzlBTIxl0Jr1vI3DArQ1HRaXhqhXaGQbIMR2zxg+O5t
-         um3eC+YC2K7JIHxW+4en6+cGkVRPKTPArLoO0OFWiWrdjTeCEMVL9SXv4de1cGX0E08S
-         iyOhEBkeMACbNDXRxUFT6YLyjJO3GtgJWR6YFgmkVoTqzIMPMB+K5gkADch+yG6TAQ56
-         Vvfw==
-X-Forwarded-Encrypted: i=1; AL+hErHcC1e7aQVnmcSm/Xalk2QfAA46GA2t/KeAo3d/ePxyxHoGN9gQtdLA9ln7aRi8I0zv7fdyWSAcurUmXw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z//rMvLBNh3fM6lPzqiv5iS3UvSYy1VobCrmCqD8dkYtFnL9QUM
-	7A6ALv9AacAEwNfM54sutjsWzJ8D9fm2gmHYD7tLc7gqauqFEvi7An0OS9ldjJg+O+M=
-X-Gm-Gg: AZFdTZfAdC4QA+VBLKsJ7hIZWpw1t2akVm89ko8m46Yze0PMZlBHOkyhl60ufrxL1Wn
-	faxpbqhQT1MBnhOxHPESIibHlxtUY9iFUII81qYTgk7eFscdcVM7Vo29xsFRO1sdsevgtzh6rfb
-	1UauvxwGBS/TXY9XH/dOF+CjHyONqbgMBdRp95cEvTjw/z26uQ/UovCkYsaBvXk6Kf4szXAC/7+
-	QZvn8ZtEGNMMyNSDuxzW3wtO/c143yXjBk6BR1wBhL1aefMcV1dhk8VOEsCSCJBuRfivn/uQqYc
-	w0zAnXQQ0vZIqr3GR8sNfmxZY1Y8dk00xnot3G8lX4pTylU4lxBLS7Pf82mSdlwbOKMi6WZN4L3
-	1Z3CqdqsbqQrVmFH6ryLV6Bt0V3pn21c6CV3PKIYov07lZSyV5CCw55oZLO8l7iYccbr0Sxe7di
-	XuGwiY6qLb4V6el/cT+WEN+1siJRuMqha2k3W1H5h7fUaWYPxG5dxg4nMqnFzG4ebIb/MVS/f/k
-	l+E0Nyw07MW8HSidgJqR42NKAUqIt0lO3jXpQ8aKkuf1P4ovStCXYIOYFKzjqIOj3DaxdJ5xYFp
-	haM6QoZmJgW6yo0TFT4p
-X-Received: by 2002:aa7:cccf:0:b0:6b7:cc0c:945e with SMTP id 4fb4d7f45d1cf-6ba37e84fbemr24584176a12.23.1796248652071;
-        Wed, 02 Dec 2026 13:57:32 -0800 (PST)
+        bh=1MvWvFSNSZl3gXeUbUBa0yQmY3rfmAiw4HFFllrx5ZU=;
+        b=Q40m7NXGzZa3CEaz+XqhkcAXKeKoDr8Uim9JPVtZHmjybu2AbzqJYl8qXF26k4o4GR
+         otuO37WSfBpKBrSvZdq1ihjuzBSxZqogcaQxcy4gQYOvhyFLqOHoY6nfAB4x00YItvX2
+         RP4lUswqL8w0QYv6ekXwTES9F9klPSZTHEwuWb4RWcnMCezhBdraUq4fZNLhulWsEmIc
+         0JGSUGT2URJstCeKF9yKtKPGqKjdJBLLqiFAbZB5npGIvbLuwfI2o2tIThcuiReht089
+         Tkpc1FVoweDRNiK8/bJh2H3bMLAWQ0bdz0WeVnzl0Z0sEmAcEQdnoyPNbzrZl3AG7Gt6
+         WM8w==
+X-Forwarded-Encrypted: i=1; AL+hErHLMtu9Z5DiLuINkSJI+xoSktupb0rnRXXfyvKkutem0xKcPDW9fOH68uB2eidtD6QLqnqhstjRVvfaLQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9euluR+cyIqiuG19i5z3P1SnIc+itm5YlQ41GQYMG0CNjGrex3
+	VFHe2NRZL6BwGIPzk/DP5Dm3IzTrGV7P+/ViGwBGwJiyxfzbW8HTcGz8WlZ1rUPoxtCvEwCebXd
+	kz/CFaocT/A==
+X-Gm-Gg: AZFdTZe3r4a0OKkj4YsKmsCzFBLnCxBlzGsv/UsnCSJzQSOKehJ/fXVe836yY6GSAE7
+	WRL9wsoqfgg3t1QnFBl/1PnWlDCWZY8CjqN7drgyIwMeaXFFgsZHhlg+7jsXUpXFAfny3zsCSWh
+	p0iZkPcqdLVdnvfIpzGJ/en3h02I6ZsBKNhks0Smm4ZK67+UQ1gYzX+NsexV3i74rpZ+Ez4Dd2a
+	VYefsKqQOahcwgrbtJI0siHwd8DtPjGcT21R3y4Bpv6zOctiYbQcN2L7XAf3Jcxz3/yptxvfQGw
+	Tg6NuLmIx5X3/SxyNyQ6lK2kCiujKTctjHslwG8xCqeqOQAfsxugm6PjmPyglgARoPupIpjemsz
+	R37o3CGlKxCuZnTu+/bkeBzZF0+SZmFKdldnuyo7HEexfJC3kblXDNUip7CPeFVKpcC5a3vf4ZP
+	XJNXyqcfFue3OYU1NGh3zAsL9zAwuDBJ1pSvUMHR63IQPIDAJjQlTgHYXxx7ufN+NpSkWJrVztR
+	sftCBlSZGQhedIlsdtIwmplU2STsJc3T25f6n+jHeE67mOvP0sI0Id2JJafGuCokwLKekt+SCkV
+	YCgkJMfBM6If9FEBeGlF
+X-Received: by 2002:a17:906:e28a:b0:c31:e958:408c with SMTP id a640c23a62f3a-c513aab021fmr2434726866b.38.1796248707760;
+        Wed, 02 Dec 2026 13:58:27 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d028a54sm21130153a12.18.2026.12.02.13.57.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm928070a91.16.2026.12.02.13.58.25
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 13:57:31 -0800 (PST)
-Message-ID: <ad4a7b21-6cf1-4f9f-a6b5-4f145a504787@suse.com>
-Date: Thu, 3 Dec 2026 08:27:26 +1030
+        Wed, 02 Dec 2026 13:58:26 -0800 (PST)
+Message-ID: <b67281a1-7996-400c-85ae-b2a03a822d25@suse.com>
+Date: Thu, 3 Dec 2026 08:28:22 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,10 +93,10 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: verity: don't end transaction handle while having
- a path with locks
+Subject: Re: [PATCH] btrfs: fix inconsistent state after failure to delete
+ orphan in finish_verity()
 To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <78a91fbf251780a13130fbebbf09784c26d0b3ff.1795717429.git.fdmanana@suse.com>
+References: <11a351167825b335d04c258000331108b0e8b02a.1795717416.git.fdmanana@suse.com>
 Content-Language: en-US
 From: Qu Wenruo <wqu@suse.com>
 Autocrypt: addr=wqu@suse.com; keydata=
@@ -122,7 +123,7 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <78a91fbf251780a13130fbebbf09784c26d0b3ff.1795717429.git.fdmanana@suse.com>
+In-Reply-To: <11a351167825b335d04c258000331108b0e8b02a.1795717416.git.fdmanana@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -131,28 +132,20 @@ Content-Transfer-Encoding: 8bit
 在 2026/11/27 04:54, fdmanana@kernel.org 写道:
 > From: Filipe Manana <fdmanana@suse.com>
 > 
-> We have a couple places, in drop_verity_items() and write_key_bytes(),
-> where after an error we end the transaction handle while we have a path
-> with extent buffers (at least a leaf) write locked.
+> If del_orphan() fails we remove the BTRFS_INODE_RO_VERITY flag from the
+> inode but only in memory (in the btrfs_inode structure), while we
+> previously persisted it in the delayed inode when we successfully called
+> btrfs_update_inode(), and we return from finish_verity() without setting
+> the COMPAT_RO_VERITY bit in the super block.
 > 
-> This not only violates the invariant that no task holds a write lock on
-> extent buffers after releasing its transaction handle, but it's also
-> dangerous as it creates some unexpected locking dependencies that are
-> prone to deadlocks if we have new pending block groups to create, as in
-> that case btrfs_end_transaction() calls btrfs_create_pending_block_groups()
-> and in that call chain we need to take several locks: chunk_mutex and
-> device_list_mutex as well as lock extent buffers from all the trees
-> involved in block group creation: chunk, device, block group, extent and
-> free space trees.
+> This means that after we release the transaction handle, someone can
+> commit the transaction and we persist an inode on disk that has the
+> BTRFS_INODE_RO_VERITY flag set but we don't have COMPAT_RO_VERITY set in
+> the super block.
 > 
-> Fix this by freeing the paths before calling btrfs_end_transaction(),
-> which releases any locks and avoids keeping the path allocated, as if
-> we happen to enter pending block group creation when ending the
-> transaction handle, we will need to allocate another path to update
-> the chunk, device, block group, extent and free space trees.
+> Fix this by aborting the transaction if del_orphan() fails.
 > 
-> Fixes: 146054090b08 ("btrfs: initial fsverity support")
-> Link: https://sashiko.dev/#/bug/linux-b28e7923-735f-4781-b6d9-ce76311edb53
+> Fixes: c349b233d6ab ("fsverity: Set S_VERITY only after rollback is no longer possible")
 > Signed-off-by: Filipe Manana <fdmanana@suse.com>
 
 Reviewed-by: Qu Wenruo <wqu@suse.com>
@@ -161,103 +154,23 @@ Thanks,
 Qu
 
 > ---
->   fs/btrfs/verity.c | 38 +++++++++++++++++++++++++++-----------
->   1 file changed, 27 insertions(+), 11 deletions(-)
+>   fs/btrfs/verity.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 > diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
-> index 79ace98714ad..cdd63af14c0d 100644
+> index cdd63af14c0d..8bd9f141f2f6 100644
 > --- a/fs/btrfs/verity.c
 > +++ b/fs/btrfs/verity.c
-> @@ -126,7 +126,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->   	BTRFS_PATH_AUTO_FREE(path);
->   	struct btrfs_key key;
->   	int count = 0;
-> -	int ret;
-> +	int ret = 0;
->   
->   	path = btrfs_alloc_path();
->   	if (!path)
-> @@ -154,8 +154,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->   				break;
->   			path->slots[0]--;
->   		} else if (ret < 0) {
-> -			btrfs_end_transaction(trans);
-> -			return ret;
-> +			break;
->   		}
->   
->   		btrfs_item_key_to_cpu(path->nodes[0], &key, path->slots[0]);
-> @@ -171,16 +170,24 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
->   		 * items
->   		 */
->   		ret = btrfs_del_items(trans, root, path, path->slots[0], 1);
-> -		if (ret) {
-> -			btrfs_end_transaction(trans);
-> -			return ret;
-> -		}
-> +		if (ret)
-> +			break;
->   		count++;
->   		btrfs_release_path(path);
->   		btrfs_end_transaction(trans);
->   	}
-> +	/*
-> +	 * We don't need the path anymore, so free it. We also may be holding
-> +	 * extent buffer write locks and btrfs_end_transaction() can trigger the
-> +	 * finishing phase of creating new and pending block groups, which needs
-> +	 * to update several trees (chunk, device, block group, extent and free
-> +	 * space trees), lock chunk_mutex and device_list_mutex mutexes, etc,
-> +	 * creating unnecessary locking dependencies prone to deadlocks.
-> +	 */
-> +	btrfs_free_path(path);
-> +	path = NULL;
->   	btrfs_end_transaction(trans);
-> -	return count;
-> +	return ret < 0 ? ret : count;
->   }
->   
->   /*
-> @@ -233,13 +240,14 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->   	unsigned long copy_bytes;
->   	unsigned long src_offset = 0;
->   	void *data;
-> -	int ret = 0;
->   
->   	path = btrfs_alloc_path();
->   	if (!path)
->   		return -ENOMEM;
->   
->   	while (len > 0) {
-> +		int ret;
-> +
->   		/* 1 for the new item being inserted */
->   		trans = btrfs_start_transaction(root, 1);
->   		if (IS_ERR(trans))
-> @@ -257,8 +265,16 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->   
->   		ret = btrfs_insert_empty_item(trans, root, path, &key, copy_bytes);
->   		if (ret) {
-> +			/*
-> +			 * Free the path before ending transaction handle
-> +			 * because we may be holding locks on a leaf and ending
-> +			 * the transaction handle can trigger creation of new
-> +			 * pending block groups (which takes several locks).
-> +			 */
-> +			btrfs_free_path(path);
-> +			path = NULL;
->   			btrfs_end_transaction(trans);
-> -			break;
-> +			return ret;
->   		}
->   
->   		leaf = path->nodes[0];
-> @@ -274,7 +290,7 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
->   		btrfs_end_transaction(trans);
->   	}
->   
-> -	return ret;
-> +	return 0;
->   }
->   
->   /*
+> @@ -567,8 +567,10 @@ static int finish_verity(struct btrfs_inode *inode, const void *desc,
+>   	if (ret)
+>   		goto end_trans;
+>   	ret = del_orphan(trans, inode);
+> -	if (ret)
+> +	if (ret) {
+> +		btrfs_abort_transaction(trans, ret);
+>   		goto end_trans;
+> +	}
+>   	/* Now that rollback is no longer possible, set S_VERITY. */
+>   	btrfs_sync_inode_flags_to_i_flags(inode);
+>   	clear_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
 

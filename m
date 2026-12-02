@@ -1,124 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242159;
-	b=BGhR19Rsj3bBLBtenUFkbQIDTlOBbpdRqGM4cM/6HDrd6rtNyDQuT+jTnZWRMB42VPz9
-	 4Akh8OoxA1bIglT2opr2+5Nhgw0fEFRpdX6JQfsUouVKfCbtcOKEju6rs/RNQbIV9dx45
-	 JCprDyd29pXIlS6tR7fLUtaoQJOYp6RqXoaL7H4N5GzcUhvxt7W907I3ckbTW5S4dLkKY
-	 LXw3WMK4YFEJ3VYX4mUXXcwzpIhI5br/W40ua1U5TjyKCdJWgH35d4Bqz1aNGxpYmnWLA
-	 iRvjcCZar81CFRgms9dwzxRSKyB5BK6HwHUa3OYB0o6ZdkPTge15IeMUK4XaA6ThPSg==
+	t=1796243826;
+	b=oqmY7JLd4czl501/JF1LN8WRlL4zYrFIdiDgA/G/toppubzf8zopvanfdqvcCP0kj/Jy
+	 VXy3j4Vjic+D2CqWN8oiDLPxMi1+5cOHdnnwrjsIr8WyzMeRLVYHzJQQGv2mMGFswqMaX
+	 9RylCCVsDYEVr6A1lagKC2qXHIe+4F2aR002/pDGUn5x6cNFUv3BsJ9QF5n8mnLTnsPuq
+	 sbjMXx/1vXNbOOhnXtfLCaFYTNih6xyMdGs0XXQN6mU78WrYxlxqFga1bfAPxeu+vEE1b
+	 Wm0LxiZ3BKrR9PVUFX8HEhGzzb5ddOKMbbBNRwmvl/CE2MmW172veI8i6jKBBxq5H/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242159;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=;
-	b=VRnpEMOErIX6VQSI6BNKmcaSPRRVsIlIx6DaXZkVypcm2IaMjHFvHeVrd0EW/n8Qe1wj
-	 +1fuTG6iH6ioDQ34cYOlXPEg6bbY/hi+lS2Ud/2XHY2ZSKX5v35hWh87rKSw5NVBs1Jz4
-	 M/cprrQZ1AF3wid9HapWjTVIbtemC9sF4+hZTVPD6kjwyer8hz1a1V73n7I3FBF5YpvK5
-	 qkp03/bihszYlxpsdE7lgEMXkLHJAgMpSHwm9/ZQhI8OiJKgvVAFY711GXAB/aiETbOEc
-	 dS+6SnQaXZj4P6qUSucHfFPA8sgdaSxsQ/NKlrJRzwTZUJNA/12Aru3X6H3iJsjoKwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+	b=rTb3U1R4L6HJdKj0S5ydo2H2diB5Izgmg9Qr/+7hm6Lq0PvzOkUneSLNLxbwEKvrSXN0
+	 UgIavxS0QSRT44FZi0e2c3XkzHtj9IZZuWijo1TcuH5KOCHUHBqwf6s45k5BOQTeyssnG
+	 3PlEXKpMq84krRwwiXG1a/gyG5hUcT7DLOOlkD20PlYn+gN1y6xFfcdeEnbjl/61pLgNE
+	 GDVRbA8NQFCrP3qoZvTwz79BL5CI79Z1HAJ8bEYNb9k1V1uv60600akVsKnALKcjVDfUN
+	 sDoQBfedTHTrDeVsHMwZPyfAV8wnwi4+EZJZ5g0+cFIS1o1OiV6CxHyTE+g6/dNqgvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=bur.io;
-	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hj01cmf6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LVIEwEUK;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g/2X+AHe";
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E3A606A322
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 20:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E3A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889C2606A322
+	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 20:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889C2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hj01cmf6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LVIEwEUK
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 879797A01C2
-	for <linux-btrfs@vger.kernel.org>; Wed,  2 Dec 2026 15:09:17 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 15:09:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796242156;
-	 x=1796328556; bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=; b=
-	hj01cmf6UTRWjghcYzx0Ks9JgPNegykYuosd1Pe3l7TBZF21bsXcX7Ay3j0M13FK
-	NZ3FZ2dC1/elSOjkMbzP1K+NIa3gitPkZioORYedharrf2UTKQ8afqpBVFPJoTqa
-	f7hPioBSlPQ5pu0wbmyJw8iL0c8W5NBZ8HGVB2Wu5fcVlvRBlU6IClvrRxRya5yb
-	eymEckFFCX5Sxd3H5oGCWq9ZTNULgfcJqSBVq2QGDQs7fAeQS3A2Ss5Bxjs72Gzx
-	agnKiqWlSmpo338qFFk918yTctP4l+thwZ99+00irxoP+d+npa7cqnBPoT+Mvy0V
-	A762U20e+9eORSa1bBsg/g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796242156; x=
-	1796328556; bh=HMDgX/4iqYu+k3koSnX4U9TdLfzdtBW/VTzmeR8Kk6s=; b=L
-	VIEwEUKMqdCF4H8RQq4fY9SLZaLAb6CCOEzIGQpLYoZoNjxh6Zcx8tdTsP+fjQCb
-	W1K9t7pICVdiD1O0iRLkkddeEPyO1JY9jhH6YsD2kNxvFAdiJXBNuLoi1pLpFU7W
-	HjxIBwI9AfbfchhYeLlSUD6bP56W8NK7hS1w0zvzBqB2YdWq1r5cIpl9kesXk5SN
-	GrJkpahU9G3a7W2+rEyfmfMwYuWvMW5X8kMuE8R6JztvexzxlJLKOS2crH5vBT6Q
-	7DSTd4kC0cZckUhKh6qChNxvFMPiQ/FIFICcqMpcB/ELN/3ZWKm+BIMyboT0cyxo
-	1BX0NBUALZNqCqViJrvzg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796242156; d=bur.io;
-	mf=PGJvcmlzQGJ1ci5pbz4=;
-	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:V73lF4lcPq2/nzRKR6N+xaXwWbbroiJ6yI9yIKr8dvDvmWu
-	F/agPfadbET7KCC30L3ODHV18ebzvHGzCM5Ta4cJaVkYutSLQIcFYcrTCaiPOWEj
-	1YX+6m9Le7sqcCVgFAsnXGwB4UK3AmYXCz8fkI6rNtMgdFtmphCDwzNfR0UqZYLN
-	7fja+9rm/A1BsR0iZYUurdQNQUNfmCu1lHBeXsC6TCBCSmeOavyWqslliY3Tqk1Z
-	2oCQadvs1aKfg7DgmpBm51YzV7v/jbryPVBZGjvEiRxYAxvk5VItCAPcECjivqiq
-	aCeVTUG7JvOfs+A58Uj3C5eMgVS73O6eTMwfa0w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:yVa5d5w3QckfeT5YDpM6iUtYcPg/O1XxfxdYGbFR7CU=:CAD/ka23wbzao+weHS9/pYzSOUCjnML3rkczvEMc0Ic=;
-X-ME-Sender: <xms:7HoQa1b0N8YihTgOb2J0-YotZrzaig217fACYDYIhFJnPYX0vW28Uw>
-    <xme:7HoQawGOEXY8fFEYJMrph83ENHfygAOg9iLSrDHKSyakiuKM9AoWju4Lo_2_zionl
-    Knuz2zM41MPiRN2guEHNEKuqVjiAXtCM9eXYziIxRgIqAkyfZJcp-c>
-X-ME-Received: <xmr:7HoQaxy3vRoNj1ZhPc2k7OlkRyLuXnGAT-2UKoNaepBFf2pZdDFhfRyl>
-X-ME-Proxy-Cause: dmFkZTEz+wNJXVMzXugN7jU27vvXEoxicjoO17TRMuqCTqiKkkYoj5IOyFSHcfJ+L1gbyQ
-    OEXmMiat/Tc3QONBVnDNELa/8Nbl5lGn+Wk963ctNIra20cK9p1jrpMTaKlYpOgwGRtDbM
-    //CweIMhO7rDbXy6LjeQY1ZZF/THA6Bws6eMC2UthgNAM46JWlTI7+bQRPnUK0sq0Prw6Q
-    y7r1lem4MKpjXHuEVgaSFzmHX3erGHIwlFtjWUhzkfj/Qi//fFOfUefgqtrMctRG2ejDbd
-    Pt3+PJCXctBTC2Iv/WpEyT2omt8zhi0CSGUUSeBO5jEjbt4n/pyzBKmttBssFYVh+FPgtQ
-    vIYRVZZe44XbG7V/Q+4zvGhjvovKuQlc0QX0CgLdqDwfoGKkW3ByAs1DJPJG2WjOLUAUhE
-    asHeuTfw0CRQDmouEQ8UC/eM2sUdMptl0XoR9EP0zkVqtxRoRYWLi5tZHOXW8eWN/7T1e2
-    IJW7hz/i6eTRBUitGM7bhtTFulHf9RTrrzVTu148/lC4ImDwkQFP7bAh3yOvtfUq9MzmGS
-    B5UDmhwX/KW+e0ZdyfSt8WMEm4q6S4pwH9YfxNY1XwABTHPTqg7r4Wv5Nvgj5ZezB0DTeh
-    cAIrfFOF5VRtqPoaG+TnfDrtgieE8sg34GOEmFb8JEH49Trqkn3uLRrNxMWg
-X-ME-Proxy: <xmx:7HoQa6mOB88a-rRZcsPJlEOAkyDkw0_qkr1XOkm-M9cp3AWRcZjJ7g>
-    <xmx:7HoQayljpWjy0pNS_BOdk5EevMhBJA8TRcHFsIsAoOsKskg3E_k-WQ>
-    <xmx:7HoQa0wtfqwbO1eL94uozawEfGgvRwYWsvenVXQzTonemDRwI_qBEQ>
-    <xmx:7HoQa_oHhIbDdY-uc5hIpFiUVdCRchXDScR11rzPQ-WhJda63iJcJQ>
-    <xmx:7HoQa_j2rx2MQ_8irMRNTi6dgV5xq3lle-yqYnkq9KomlCVnZHKnIPdh>
-Feedback-ID: i083147f8:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 15:09:15 -0500 (EST)
-Date: Wed, 2 Dec 2026 12:10:18 -0800
-From: Boris Burkov <boris@bur.io>
-To: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Cc: karthickkumaran.asv@gmail.com, David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org,
-	Leo Matrins <loemra.dev@gmail.com>
-Subject: Re: [PATCH] btrfs: skip the subvol_sem write lock for a no-op
- subvolume flags change
-Message-ID: <20261202201018.GA84827@zen.localdomain>
-References: <20261202-btrfs-setflags-noop-read-lock-v1-1-9e2152af7219@gmail.com>
- <bd74c829-5b8f-4396-adb0-2ffa70916060@gmx.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/2X+AHe
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6df5e315bd1so10988245eaf.2
+        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 12:37:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796243825; x=1796848625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+        b=g/2X+AHeE19utqwZKhTGUUQumDZkekk8Hp6jiB+0knhCbk9Ph8l3Ugen8nThQd79xI
+         D+hfoOZyMTAneHp11XxavtdJkLl8chpe+xYEQxEUZVGI0qqYm1md6gisbBxNmSGYBsnS
+         l2nzaZq6BwoA3xQCnIjBNIVBESvSTBrM6XjitGBzmAZlbHEx7jJL1/yRiskAcMfyJegI
+         fyUP9ZGUhwKM+bBvSg85vRABZn9d7ONpzLFaUe6DfK3kSJc2gijRGiO6t/w3UzWSLKta
+         rzj7sWPC3HAzXV0V3vVlp2PpTzt+sJMBaVkB5AmJpTkq+D/AReZ2+MZgNYDMhw+cTAFm
+         xzpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796243825; x=1796848625;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+        b=pqCL/ecEgzxPK0SCUO9+yJhaZ1a8C0ZCSyAjQC7kMCWJC2Md1Rhe/62ZqvAnea4ltF
+         +X2Oa/yG6gJEIs69oMugpSLY9AxlKRcuHlOvxCj5XH455NLdrvCvHA1QtH4p04i+06Te
+         kujFw58LlvPjqJx0etCQCAwTyQ7CuFKf6Ia8+0XkIA7qQKqtyAf/n4fE4qAIGG2fui10
+         CYO/gIVAaT2XdzFV96K1FnJHqwtC28UvtH+e+wxNbobd5k2PkRflT7mRunCKxp1x4VMN
+         L1WJfujYNca1LSyCmereZHQOQd75PxNHJLeVApShCfyAWOHkTYeqSSW+bmGIeHvDd5Dt
+         NVLg==
+X-Forwarded-Encrypted: i=1; AL+hErGvgHSwF1DXbCf7qsrGLBrcJYBJDV2Ra7Ml5aoLnfPblj/P7iGO1rYYiEcHTUAbvN+9Yt6D6LYbH4DKPw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UjLJFDSufVO+nkLloXQNWir4Px0ShSaM31nbB0lGl8s/yXBN5
+	aIzA8SBqtWOrgwVphZIwZtsL7lSExssoqXF+WI35CyU8SqMfa9lQKs2D
+X-Gm-Gg: AZFdTZe7dKHUYjMhl1qWIXJfCK6fenMUS0WBCwSj8FH7fc+L5b2n4LvoPK5k9iqpKyt
+	gwQOsBP2PEzWGRGvyLx2ib9GMjbVwEYhwD+zOEItmI5BlH1drfxMIUTGzgWhc+Z6eGmoI7Y8Leb
+	GL5oHdc1v+HJB4sMeX3aA5V+RXOV5kP66KR7nXEjDvE8i9KFKU/QcniEe2O2lf/Nfa0CcXqVwLo
+	893hLAwB/PGhIB9YpKz6z5/ueTD3URFnYA/AexbemBD6vGBvzC1RUzynST45rwE+t23HFNa3EG/
+	4NixJM0JZ0CQ10rXagtSK6nFYe/eNIXqzK+9WAKAtowHfqi5ZBhZRCGdru1lY4MFDkvZ8u02mui
+	SNYozI0BRbtDVs191edbkEJIcIQeAUR4lKRvBZ6PdZqXcva/A/M9bsRZnhyOw8dx5FM0gdLDx+z
+	B9N0m2Cb3xz/RLe9q4s8cc0+CLi9W24ATG1DDAI8uAPzKlpLpboIheC8vGhgH4bG0ArOTvQBjGB
+	AljiSuxw8l0aSzzWSMqhn1mlUyhJnI8f/d74e+76OB/ORd4u/TpL2GoWJwfTcJzauYiLvC+SfG2
+	ykxfI3DS06r6dtiJswsYdDY=
+X-Received: by 2002:a05:6820:1507:b0:71b:c1a8:d01a with SMTP id 006d021491bc7-71bc1a92909mr10174433eaf.31.1796243825564;
+        Wed, 02 Dec 2026 12:37:05 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:59::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380bdff9sm29752516eaf.11.2026.12.02.12.37.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 12:37:04 -0800 (PST)
+From: Vlad Poenaru <vlad.wing@gmail.com>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org,
+	osandov@osandov.com,
+	josef@toxicpanda.com,
+	fdmanana@suse.com,
+	boris@bur.io,
+	wqu@suse.com,
+	quwenruo.btrfs@gmx.com,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] btrfs: fix bytes_may_use underflow after a failed tree block allocation
+Date: Wed,  2 Dec 2026 12:36:56 -0800
+Message-ID: <20261202203656.3429321-1-vlad.wing@gmail.com>
+In-Reply-To: <20261118170332.992625-1-vlad.wing@gmail.com>
+References: <20261118170332.992625-1-vlad.wing@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -128,116 +105,12 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <bd74c829-5b8f-4396-adb0-2ffa70916060@gmx.com>
 
-On Wed, Dec 02, 2026 at 07:49:48PM +1030, Qu Wenruo wrote:
-> 
-> 
-> 在 2026/12/2 19:30, Karthick Kumaran via B4 Relay 写道:
-> > From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> > 
-> > BTRFS_IOC_SUBVOL_SETFLAGS takes fs_info->subvol_sem for write and only then
-> > checks whether the requested read-only state differs from the current one.
-> > Subvolume and snapshot creation hold subvol_sem for read for the whole
-> > operation, which includes flushing delalloc of the snapshot source and
-> > committing a transaction.  So a request that changes nothing, such as
-> > clearing the read-only flag of a subvolume that is already writable, has to
-> > wait for every snapshot creation in progress.  While it waits, new readers
-> > queue behind it, so new subvolume and snapshot creations are blocked too.
-> > 
-> > Tools that make sure a subvolume is writable before they use it issue such
-> > no-op requests routinely, and on hosts that create snapshots all the time
-> > they stall for the duration of a transaction commit.
-> > 
-> > Check the flag with subvol_sem held for read first, the same way
-> > BTRFS_IOC_SUBVOL_GETFLAGS reads it, and return early if there is nothing to
-> > do.  Otherwise take subvol_sem for write as before.  A read lock can't be
-> > upgraded and the flag may change in between, so keep the existing check
-> > under the write lock.  The early return comes after all the existing
-> > permission and argument checks, so no-op requests fail with the same errors
-> > as before.
-> > 
-> > Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> > ---
-> >   fs/btrfs/ioctl.c | 15 ++++++++++++++-
-> >   1 file changed, 14 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-> > index 3de41987b5f5..25f791f8fd93 100644
-> > --- a/fs/btrfs/ioctl.c
-> > +++ b/fs/btrfs/ioctl.c
-> > @@ -1376,9 +1376,22 @@ static noinline int btrfs_ioctl_subvol_setflags(struct file *file,
-> >   		goto out_drop_write;
-> >   	}
-> > +	/*
-> > +	 * Subvolume and snapshot creation hold subvol_sem for read for the
-> > +	 * whole operation, including a transaction commit.  Check for a no-op
-> > +	 * under the read lock first so that such requests neither wait for
-> > +	 * creation to finish nor block new creations behind a queued writer.
-> > +	 */
-> > +	down_read(&fs_info->subvol_sem);
-> > +	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root)) {
-> 
-> This means the later check is duplicated.
-> 
-> Furthermore, this makes the code less robust, if in the future we are adding
-> a new flag, this check will easily cause bugs by skipping the new flag
-> handling.
+Hi David,
 
-I agree, it does look a bit fragile now. There was already the coupling
-between
-
-if (flags & ~BTRFS_SUBVOL_RDONLY) {
-        ret = -EOPNOTSUPP;
-        goto out_drop_write;
-}
-
-and
-
-if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
-
-and this only intensifies it.
-
-I think to improve this we should add a bitmask of supported flags and
-or a static helper that encodes the checking/locking logic. What do you
-think?
-
-> 
-> I doubt if this the "optimization" is really that important.
-> 
-
-Sorry for the lack of an introduction, but Karthick is working on the
-Meta btrfs team. And we do have cases in production where a container
-orchestration system is in fact seeing this as a contention between
-container startup and teardown but most of them are no-ops on setflags.
-
-What motivated this was the affected system adding a userspace
-workaround to do getflags then setflags.
-
-If this is not worth it, that's OK, we can just leave it as a userspace
-workaround, just figured it was simple enough we could improve it in the
-kernel as well.
+Gentle ping on this one. It has Reviewed-by tags from Boris and Qu.
+Is anything else needed before it can go in?
 
 Thanks,
-Boris
-
-> > +		up_read(&fs_info->subvol_sem);
-> > +		goto out_drop_write;
-> > +	}
-> > +	up_read(&fs_info->subvol_sem);
-> > +
-> >   	down_write(&fs_info->subvol_sem);
-> > -	/* nothing to do */
-> > +	/* The flag may have changed while subvol_sem was not held, recheck. */
-> >   	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
-> >   		goto out_drop_sem;
-> > 
-> > ---
-> > base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
-> > change-id: 20261202-btrfs-setflags-noop-read-lock-ece18e944d35
-> > 
-> > Best regards,
-> 
+Vlad

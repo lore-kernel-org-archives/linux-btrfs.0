@@ -1,58 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257077;
-	b=D4DOVeM5keTu7Nbsuob+3iNtyhcMR9OxicGAaWqAWNoO3dLWqMOfg+I5J0TF+swXZYSw
-	 7lfaXvdDzM+qmLhwJtmxIga+CNzwvx2HMumkA9l6ShnWqwKtZ/tJCqiYl8IYshISpuMRO
-	 MPjw1ivB90eu/B619OLPaQmzHudY2Ys/lodHGq2t2EBve86CWHRVsGcNNUCZaNfP4+Ue1
-	 hv1v/ckqLF8RRJQG1q2p5g1uZrNtwEyXk3SK2vthinLmRBvmxAJShaFVlV69+Wb7xfAEi
-	 bUql8qCFHNbJHX54XOvhu0DG0lRLGXQBC1Gy03W5QsyA8wFc/jNln/3UiitI9oLpuxQ==
+	t=1796281743;
+	b=ZKOd2Y6JCueyCn1hHob6jT0Z/ozypLDgRT8T9wzp8OfxbOmdbVNWhOnamnhOzdRuXO07
+	 1vLMHeGdbJ5jXriJmRh5yPGrljQsjfvDdPbDQh6agsMNvuGFXIG4vIfCC4t1+RmvKfrA9
+	 BNGomGcu98WjwyBb7uRj6qVAEQGlHphzoxwRTwqus/Ql4DO9FL6wybhSaOr5KzDeZeW8Y
+	 3gpduht6hubWi7TRAF5xIm306vIDQDyr2Ner0kkwpXYYXknNI4w0ytJDGtZIsQYhInE0l
+	 O14UFRqcBYf0OF4Dqt9J1u7JKSt3gSskgiBjI/kjNPibXh06kWZPihcSicNl1SGbu+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257077;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TJNZVNibmG5XhhgYVwLaD4GYV1J+eWvPUl3dVyEdUdQ=;
-	b=XGRGksOEwby86apMFaCSzMwLSXBiWgo1rPQWNHkwyw/13mi4g4nTSYqy8VPIUeKReuNy
-	 Im9/mxY0Em3izJT20ZAgp2ZQGY4UobitSR+UFuEnH3oSzVHSGMqXI9AI3hPOlB8LTdCme
-	 2BvoXtDkEAnKj3chW9ug7RCS9gefa7ZxeHd5pXityufQuoSNtH5GjqlLgwNF64S4IDUsu
-	 EhZbPdX68I/82JKYim/UyllnVx/F3M+8SOiUrbAtPQAOmlpbGl47vZlKKNrfF/8eiQ0MQ
-	 rxTkYmh/cMcyzLcN277J9OHvkOlTIzqrU+txqYpACPTShhEayFa+BB6rpF96Z2elIig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281743;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rUCpRHuAL1pQqek8B1fnxfDGA4tIUKWlKWfQWuq+F7Y=;
+	b=jVIGvFMsXdmwoB/Q8drKEIW2WBnoRcw1RT0347Ky3vhe5v9XXFSKY8jItS+uk4AOns4V
+	 r/l5l3DryEr55hXkUqAH32kJpki4Q2byR9qfkjOM4xNDidj7lfLohejN3UQkavsk7pSGh
+	 0dZ1aJMTyUMvwlm257GIED4yXOJxarv/QBZvZDE9sFGtIF4RpguV3G0fE7gxhcF6eEv1T
+	 jB6he0evURWIKKFsHVSj6HNHr4BhfPY+sgu8KjFgv05ZoFjFtEwUVtt8hlLXThFIxlA1N
+	 tEapgDZwyQLYmKnh6yvUlYQ8f6THvjzN8tV48JCFrU8VuiU+NdLQpYMETyeEROHczgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cPdE0nao;
-	arc=none smtp.remote-ip=109.224.244.108
-Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451A7606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 00:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451A7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cPdE0nao
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796257071; x=1796516271;
-	bh=TJNZVNibmG5XhhgYVwLaD4GYV1J+eWvPUl3dVyEdUdQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cPdE0naoGyqXULUECfHLtbYzNwPg9NatraBZYSj5XrX1BvDCl8VlPmiKnDIZrvKlZ
-	 6Woqlaz/US9oqIpOwprGWZh/XvLmpJt5orfLICPkZe6Hh1x7IgXBjzFykQ7ZIFwP+U
-	 tOSiZAj/3jMHHMDU9qlLwSp1ztVIjPHeNS2H8sDjB0FNtsYfCyGDSXHcPg7fsjEdfj
-	 hWQahiUtW5egV6CeYrMKfYIvgVYhsbh0orRC/u4ZaGLHHMMuSPxWAMkDZIgWxGmO2p
-	 BY1DJvKXE4Bvemd2VHx+x6USUtK7MSUIPErV/zy3v2gi61lOYIhGuOJn3qCqBv2O9o
-	 RcMfi1usvKguQ==
-X-Pm-Submission-Id: 4jfwF73vmbz2SccZ
-From: Miroslav Cimerman <mc@raidlab.org>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH] btrfs: fix fsync of an evicted file logged only as existing
-Date: Thu,  3 Dec 2026 00:17:43 +0000
-Message-ID: <20261203001743.401733-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dmarc=none header.from=umail.furryterror.org;
+	spf=pass smtp.mailfrom=drax.hungrycats.org;
+	arc=none smtp.remote-ip=174.142.148.226
+Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5E81606A32C
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 07:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E81606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
+Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
+	id B5D9F1D30FEB; Thu, 03 Dec 2026 02:08:55 -0500 (EST)
+Date: Thu, 3 Dec 2026 02:08:55 -0500
+From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, Wesley Atwell <atwellwea@gmail.com>
+Subject: Re: [PATCH 2/2] btrfs: scrub: report read-only and failed write
+ correctly
+Message-ID: <axEVh4dwEuc2Bc54@hungrycats.org>
+References: <cover.1795905947.git.wqu@suse.com>
+ <273c73599265203d74dda885dec9f5645609dd97.1795905947.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -62,67 +46,238 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <273c73599265203d74dda885dec9f5645609dd97.1795905947.git.wqu@suse.com>
 
-btrfs_inode_in_log() takes a file as logged if it was logged in the
-current transaction after its last change:
+On Sun, Nov 29, 2026 at 09:16:07AM +1030, Qu Wenruo wrote:
+> As long as there is a good copy, scrub will report a corrupted block as
+> repaired. But this can be wrong in the following cases:
+> 
+> - Read-only scrub
+>   The corruption is repairable but no write is submitted, so the
+>   corruption is still there.
+> 
+> - Write failure
+>   Write is submitted but failed, so the corruption is still there.
+> 
+> Fix the mismatch and strictly follow the UABI by:
+> 
+> - Add is_sector_corrected() helper to report the repairbility
+>   This also changes the error message, now we put the repairbility
+>   report at the end.
+> 
+>   This will affect scripts parsing the kernel dmesg for scrub errors,
+>   but those messages can be rate limited in the first place, so it's not
+>   a reliable tool for monitoring.
+> 
+>   Please note that, for zoned btrfs the corrupted block will be reported
+>   as "fixed up", as long as there is a good copy, no matter if the
+>   relocation succeeded or not.
+>   This is the existing behavior, this patch is not making it worse or
+>   better.
+> 
+> - Treat read-only and failed write as uncorrectable errors
+>   The UABI only mentioned write failure. So read-only scrub behavior is
+>   undefined.
 
-  logged_trans == generation
-  last_sub_trans <= inode->last_log_commit
-  last_sub_trans <= root->last_log_commit
+It's defined in include/uapi/linux/btrfs.h as:
 
-A directory fsync logs its new files with LOG_INODE_EXISTS. This sets
-their logged_trans but not their last_log_commit, so that a later fsync
-of such a file still logs its data. However, an inode that was evicted
-and loaded again starts with last_sub_trans and last_log_commit both 0.
-The check then passes, and the fsync of the file returns 0 without
-logging its data:
+__u64 uncorrectable_errors;	/* # of errors where either no intact
+				 * copy was found or the writeback
+				 * failed */
+__u64 corrected_errors;		/* # of errors corrected */
 
-  mkdir /mnt/dir
-  sync
-  xfs_io -f -d -c "pwrite 0 64K" /mnt/dir/foo
-  touch /mnt/dir/bar
-  ( cd /mnt/dir; sleep 60 ) &    # keep dir in memory
-  sleep 0.1
-  echo 2 > /proc/sys/vm/drop_caches
-  xfs_io -c fsync /mnt/dir
-  xfs_io -c fsync /mnt/dir/foo
-  <power failure>
+uncorrectable_errors clearly excludes errors where any intact copy
+is found.  "Writeback failed" can't occur on a read-only scrub since
+there is no writeback attempted.
 
-After log replay foo has a size of 0.
+An argument could be made that corrected_errors should always be exactly
+zero on a read-only scrub according to its definition, but that would
+give read-only scrub nowhere to report correctable errors at all.
+That's much less useful than the current behavior.
 
-Start last_log_commit at -1, so that an inode counts as logged only
-after it was logged with LOG_INODE_ALL.
+Instead, I'd prefer to define corrected_errors as the complement of
+uncorrectable_errors, which already says what it excludes: an error is
+corrected if an intact copy was found and no writeback of it failed.
+On a read-write scrub that means it was repaired.  On a read-only
+scrub, where no writeback is attempted, it means it could have been.
 
-Fixes: 2f2ff0ee5e43 ("Btrfs: fix metadata inconsistencies after directory fsync")
-CC: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-Found while analyzing a FuzzyRAID finding.
+That keeps the read-only behavior from 6.4, and it agrees with the half
+of this patch that counts a failed repair write as uncorrectable.
 
-Reproduced on for-next with dm-flakey dropping writes after the last
-fsync: the data is lost on stock and kept with the fix.
+>   Here I treat read-only the same as write failure.
 
-Prepared with help from an LLM.
+As a user, that's really unexpected.  With this change, if I have a
+device with correctable errors, a read-only scrub will tell me they are
+all uncorrectable, which doesn't reflect reality at all.
 
- fs/btrfs/inode.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If my device management workflow has used read-only scrub since 6.4,
+then after this change I might abandon a degraded but still healthy
+filesystem, believing its data to be permanently lost, because I didn't
+know about the change in uncorrectable_errors meaning.
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 539b1851a477..2e1cb26a5aa1 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -8057,7 +8057,7 @@ struct inode *btrfs_alloc_inode(struct super_block *sb)
- 	ei->dir_index = 0;
- 	ei->last_unlink_trans = 0;
- 	ei->last_reflink_trans = 0;
--	ei->last_log_commit = 0;
-+	ei->last_log_commit = -1;
- 
- 	spin_lock_init(&ei->lock);
- 	ei->outstanding_extents = 0;
+To me, "uncorrectable" means "correction is not possible," not "correction
+was possible, but we have chosen not to do it."  The kernel has behaved
+this way since the 6.4 scrub rewrite.  e02ee89baa66 ("btrfs: scrub:
+switch scrub_simple_mirror() to scrub_stripe infrastructure") started
+counting corrected and uncorrectable errors in read-only scrub, and
+1f2030ff6e49 ("btrfs: scrub: respect the read-only flag during repair")
+kept reporting repairable sectors as corrected on a read-only scrub,
+noting the compromise.  That behavior has been much more useful in
+practice.
 
-base-commit: 6dc1b4de5a72572f84cc3af901172205d2b82ff2
--- 
-2.53.0
+I expect that a read-only scrub would report the same number of
+errors that could or could not have been corrected as if I had done a
+read-write scrub (assuming the device would accept all repair writes,
+which a read-only scrub has no business trying to predict).
 
+Knowing that I had requested a read-only scrub, I would know that the
+counts are advisory, and are a prediction of what is possible, instead
+of a report of work actually done.
+
+> The current limit is that btrfs_scrub_progress has no way to tell if a
+> block can be repairable but not repaired.
+> 
+> In the long run we should expand btrfs_scrub_progress, but that will be
+> a UABI change, and require a dedicated series.
+
+If the UAPI is redesigned, then we can get these counters separated,
+and we can have unambiguous counts of attempted and successful reads,
+and possible and completed repair writes.  Four fields, no mode-specific
+meaning.
+
+Until then, the historical meanings of the legacy counters should not
+change too drastically, especially by removing already useful behavior.
+
+A UAPI redesign would also be a chance to fix the units of
+data_bytes_scrubbed and tree_bytes_scrubbed.  They count only sectors
+that hold extents on the device being scrubbed, without RAID56 parity,
+while the only per-device size userspace can get is the space allocated
+to chunks, including their free space and parity.  Userspace can't
+calculate a correct percentage done for a running scrub.  A counter of
+bytes read from the device, or a total to scrub reported by the kernel,
+would fix that.
+
+> Reported-by: Wesley Atwell <atwellwea@gmail.com>
+> Link: https://lore.kernel.org/linux-btrfs/20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com/
+> Signed-off-by: Qu Wenruo <wqu@suse.com>
+> ---
+>  fs/btrfs/scrub.c | 60 +++++++++++++++++++++++++++++++++++-------------
+>  1 file changed, 44 insertions(+), 16 deletions(-)
+> 
+> diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
+> index 9ce22c069a96..5c633d7c8e1e 100644
+> --- a/fs/btrfs/scrub.c
+> +++ b/fs/btrfs/scrub.c
+> @@ -1014,6 +1014,23 @@ static void scrub_stripe_submit_repair_read(struct scrub_stripe *stripe,
+>  		scrub_stripe_put_io(stripe);
+>  }
+>  
+> +static bool is_sector_corrected(const struct scrub_ctx *sctx,
+> +				const struct scrub_stripe *stripe,
+> +				unsigned int sector_nr,
+> +				const char **desc_ret)
+> +{
+> +	if (sctx->readonly) {
+> +		*desc_ret = "repairable but read-only scrub";
+> +		return false;
+> +	}
+> +	if (test_bit(sector_nr, &stripe->write_error_bitmap)) {
+> +		*desc_ret = "repairable but write failed";
+> +		return false;
+> +	}
+> +	*desc_ret = "fixed up";
+> +	return true;
+> +}
+> +
+>  static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+>  				       struct scrub_stripe *stripe,
+>  				       const struct scrub_error_records *errors)
+> @@ -1023,7 +1040,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+>  	struct btrfs_fs_info *fs_info = sctx->fs_info;
+>  	struct btrfs_device *dev = NULL;
+>  	const unsigned long extent_bitmap = scrub_bitmap_read_has_extent(stripe);
+> -	const unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
+> +	unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
+>  	u64 physical = 0;
+>  	int nr_data_sectors = 0;
+>  	int nr_meta_sectors = 0;
+> @@ -1068,7 +1085,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+>  					   ((u64)sector_nr << fs_info->sectorsize_bits);
+>  		const u64 sector_physical = physical +
+>  					   ((u64)sector_nr << fs_info->sectorsize_bits);
+> -		bool repaired = false;
+> +		bool has_good_copy = false;
+>  
+>  		if (scrub_bitmap_test_bit_is_metadata(stripe, sector_nr)) {
+>  			nr_meta_sectors++;
+> @@ -1079,30 +1096,41 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
+>  		}
+>  
+>  		if (test_bit(sector_nr, &errors->init_error_bitmap) &&
+> -		    !test_bit(sector_nr, &error_bitmap)) {
+> -			nr_repaired_sectors++;
+> -			repaired = true;
+> -		}
+> +		    !test_bit(sector_nr, &error_bitmap))
+> +			has_good_copy = true;
+>  
+>  		/* Good sector from the beginning, nothing need to be done. */
+>  		if (!test_bit(sector_nr, &errors->init_error_bitmap))
+>  			continue;
+>  
+>  		/*
+> -		 * Report error for the corrupted sectors.  If repaired, just
+> -		 * output the message of repaired message.
+> +		 * Report error for the corrupted sectors.  If repairable, just
+> +		 * output the message.
+>  		 */
+> -		if (repaired) {
+> -			if (dev) {
+> +		if (has_good_copy) {
+> +			const char *desc;
+> +			const bool corrected = is_sector_corrected(sctx, stripe,
+> +								   sector_nr, &desc);
+> +
+> +			if (dev)
+>  				btrfs_err_rl(fs_info,
+> -		"scrub: fixed up error at logical %llu on dev %s physical %llu",
+
+Do we _need_ to change this?  I have regression tests and monitoring
+scripts that look for this message, and I suspect I'm not the only one.
+Rate limiting doesn't matter, as a single instance of this message starts
+a triage response.
+
+Please consider appending to the end of the message to indicate failed
+writes or read-only scrub.
+
+> +		"scrub: error at logical %llu on dev %s physical %llu, %s",
+>  					    sector_logical, btrfs_dev_name(dev),
+> -					    sector_physical);
+> -			} else {
+> +					    sector_physical, desc);
+> +			else
+>  				btrfs_err_rl(fs_info,
+> -			   "scrub: fixed up error at logical %llu on mirror %u",
+> -					    sector_logical, stripe->mirror_num);
+> -			}
+> +		"scrub: error at logical %llu on mirror %u, %s",
+> +					    sector_logical, stripe->mirror_num,
+> +					    desc);
+> +
+> +			/*
+> +			 * If not repaired, the block should be reported as
+> +			 * uncorrectable.
+> +			 */
+> +			if (!corrected)
+> +				set_bit(sector_nr, &error_bitmap);
+> +			else
+> +				nr_repaired_sectors++;
+>  			continue;
+>  		}
+>  
+> -- 
+> 2.56.1
+> 
+> 

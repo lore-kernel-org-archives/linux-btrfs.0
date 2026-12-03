@@ -1,83 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336610;
-	b=NwRKjwnAntuhcuSU2++libbLMcf8fyXCIVSGbBABEZKQT8ab89+NM1UXqkkdK7+48BFH
-	 jsMqm6HAZNA6VqKZ79JDo1Qzf8IvWHXR0PHz56jxNzUgdt7fGhHh3zd2V4RKRcb4LfR08
-	 /gYVRw/AlkfKbzqFepvcR/M3Ynem4dxKf4GCsgcyG83ZJYMTzOjZxntH3FVtGG86DJnRY
-	 Gu//LTO5m5GosX/eblXgNnRvqaLUUS2WE/y8SmUIL+SX3jfBXeBxE2JSDIJDVZRIILDWy
-	 dVJDOJ/IctOHmCiYPV0TtN3B6nWdWL04MIl+8i29UhT89bPjFKTMm8SLNP73Akc9TJA==
+	t=1796336947;
+	b=S1VBMq6d8tBIYmWvuckzpSvWT2gmcyMCikxIo7VAxQ6W56aTVWYzQcXNIGPCYJdm+tv/
+	 tnbSVKX/Am6aspp0DiPzy64/L1n1TstGe+4LxzDN7hI9Kx+xJu3c4maRtWYUCZvo0tc9o
+	 HpE7IytaWu0/0ThYYoSRcFGZAT+NCFzaV4a+Bk3/1fOuL5vL19TFA7xxbxgxGtTWJbazr
+	 KOM5ER1dvmoc3gbGhPAX0gbw9ZyAQjrxGte10bfcL/d1t7Tbik2KKmk4XALJW4g9TkUqT
+	 fqL5bRMLvNPrWUcC57nY/qrah7ufJ3l+rqpvWUqC300umJYSs5kJd98lZPjG0iV/fNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
-	 References:In-Reply-To;
-	bh=XGn2uOresqLBKUjwAkGRmoQ/E3gBHKExwjgiPJ9IKwg=;
-	b=rUiNQvGuQOwrhWa2rYaxf+nk5vkKAEOokKzhPOHnmLbXQqGC7JTWLN7O3nI6mIJU4Wwt
-	 0xNb2lG3plYLCkN963TbMFg3Pz17yMjnv+0m4oT2WFnhDJSN+69zD1IvQj4AH4EgVRJon
-	 H36BtkTy8hi0jRIa2BRxLAxYo3UFVBIsqjTJEwMD5lS04oT9IT+Z6w1IqFGkTadt8dVtr
-	 xGmfWZjG78lhOgr5KU3eaNKwcJ5P266etrgRZiiIYaVa9xsaM4alMtliu0SELe4dPSwPM
-	 pXt/IhIZbA8cKeMj+LcpelSnNGes7BGjPwl5oaxPIroa1VmXQ5bwRWwOijzHOMBhUVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336947;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Iph9b3BaVI4q/yvBiGD1zZQpPVVfn/XoWsXEHIH6wxE=;
+	b=0bshKMC1tL0LYGleE+RzsOny8SzaOS9eUocEaVpyYQhxVAS6iPRe8zQFeib+2RsMMCza
+	 T9HMKctXERg/fizhLhaZMp6ADYBnhBiDATImQfsSQJzckeLaQNbK6g+bTkKm3URyJNpd4
+	 8D42QyL4kJrf1bB2/ZNQ6JQbuCvw73ZR0TwekkAKYZ6rKqjiqtNZ2j7hiKol9noEvoUay
+	 rhtkLAkwKwiWJLbWSYXhw5jJq+EMpGnwBX2IqYAEIKq5+vrPNHFIarZuqXo8zyqHwbFlU
+	 /MGm/4XLqDmpp+29ivKO/l3J2xCiaES+TDSYIGJzh7BA8R9FB2XCcBnw6QUHagS7+gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDnSoWga;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjo7pFmX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD04606A334
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 22:23:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD04606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A167606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 22:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDnSoWga
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so32365e9.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 14:23:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796336608; x=1796941408; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XGn2uOresqLBKUjwAkGRmoQ/E3gBHKExwjgiPJ9IKwg=;
-        b=aDnSoWgabMxGBFqTL7kvFMbveKvclFoEAOk72DbHZ4KY+TO4leWyqQr3v+Mv4Sgu1d
-         hmqGxmP+OMXmykfhEDbqDb36BIvnslcGlUxFQrZmGaW6vTZrR8OaXeA1YUxS8lG1IlD5
-         PK8PtJ9APgeoaaRNrSa2rLtPM6URdY60r5nk8ryAWqSA2SCQrLgqeEImOiK2QTb8tB2b
-         T/q+RDOryuxjLISdJJ7yCdp/lelDWi8g/xPGYDLZ3QO7SLnqUF+rX9UW/DzEizuVPDWM
-         +6BW3Xeg0ntYLli3pz7d51E4jrkcO4naovag9nzEAfJJUm7cqVnNlR+ZUDk5hbhOwfVD
-         69gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796336608; x=1796941408;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XGn2uOresqLBKUjwAkGRmoQ/E3gBHKExwjgiPJ9IKwg=;
-        b=HORlaAYHKzbibqXdtXm8QFnX8BxyoeBY7gSk1TOHFNzemERwlypRUu6vZjZhyced+U
-         wXHmiMrg6pjG2vmYVV0mz5i0bVr4ZM4WtEQiCIspj/WWxyl3X3HsNh6fWs4Q6FCGdBvg
-         uWisUdKwq2tvv0eKig20T6/yDNuHONS0UByio/MuYDDP3J5exE2NHZlQmJiEib38fQOQ
-         Xx4ZuUFwdzyhKTWuyzQrkpVFJFfpVh5puQFqDh4p9cwzDnc6+3RRbcN6fFoOIUqNtbbK
-         f0eArynvU+aMdLxTAt9ijv01ieyGjQCJzAqLxnEHZUmPlkHbJDCUw/nccBLggYo0iTWj
-         W+xg==
-X-Forwarded-Encrypted: i=1; AL+hErHanzVD8EJTwrWDK6GAs8Flf4DViQ8iHI2VUUyIA5BHBBTv8O1oLlNJ37D5ddcYt/5mynvugvutN9gw+Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qxzSa2sHgeJk2oCMjUKPjX1L96i17TjarZEMoEKR+K3++wrNg
-	fkO/Wb8RCNXok1tDfDEqlvsOOOpH6t8IkMYJ3VoYGbidrJ8hTlO3Azs1
-X-Gm-Gg: AZFdTZf2CFhKTNr5OKLJEzudbWdd9vy0SOChpbHyAOr/S0ru+8Tt/kiezfrgVYlfJ0n
-	wNVBbrPazW5lZgQzLmhvXzAlbsEbQFy02Em8JBE1jKclAqeU/sadmjoFBWLaWNYg/tvwN9NUcjt
-	PHtQUXDLQQ9h7K3LwBCgc0Y4s1As/oZkOR3di1aOVpgSa2JZtwUYAsqI4KhHB/rXFPPi6HA0c9j
-	HoSkEk1RSDRJkbO2N0S5POoTRRXYjIfSgL5q7ihaShTciAn0iCQNwa2eX8QUzcePh23lEIH9b6N
-	5c0gPeVr04Q538rWpuHB0U8CiNkHD2YFgbTJ5dVl3IbzWMNb8iiIArQUeCAoH+Fkebep9v1ixkH
-	OqO7vUfBwlsFnc/T/eXzd63vVwoWAZT6R2kxE5SJmyE8MHZM1BIBKt43VSWLpBsI79Yp6tXMzFd
-	tPspHjNN3E8lRDjgpWbLMll4zO9py0mPjxy+/EaNDgJbsUqxrCoiwB6SrN5F1jmXIu9oFlyZrAH
-	G8d6PoxqC3zuyyes8uaQDOC3ip2CkzBwgS4skv5PRttvi46Xnlj01+onULO+yuWYFbaBn5fWYNX
-	jzUJqYIfgx4IBBY8fBMBEyAVRQ==
-X-Received: by 2002:a05:600c:46c9:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bbeb8eb672mr667115e9.26.1796336608203;
-        Thu, 03 Dec 2026 14:23:28 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b7f47sm6068045e9.0.2026.12.03.14.23.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 14:23:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjo7pFmX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B591F000C2
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 22:29:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796336947;
+	bh=Iph9b3BaVI4q/yvBiGD1zZQpPVVfn/XoWsXEHIH6wxE=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=Fjo7pFmXS3niWNcNTfgRQpik1V0BbO6sl1RMZfDj4bHATmFwpLr5gL9XsBw/AQ92Y
+	 ion3inpzndR055idGIlimAQo1U+OnGaHz5be6edm/AMILArcvoVMSR2rJK+V+fL18v
+	 zs/S541gGYfyLgFTOr+m0RJyfOh/P4q7+xpjpUK/0wKga4Bey/kl32KYnZblaEOiwf
+	 2idsf1mK/nlxS7i/t8e4gxPtB8DP0F/X+P6U3UXIe+Soy5Tz+Utt7DHunbTmoT/WNO
+	 toApDGTdjldOox4ZuCH1ze5g8BaJATvR/ARRGqi+R5/eRgdvyyAE+XM6WU4Y0/Fn7q
+	 xOI4YtIsqHLJg==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v3] btrfs: detect and warn if we don't log all csum items for an extent
+Date: Thu,  3 Dec 2026 22:28:51 +0000
+Message-ID: <3a6d8884bdf54fd6928297bbb9292313ba86f0e5.1796335078.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <be79da3d9b33a421f84a8d23c19612d8318588af.1796319861.git.fdmanana@suse.com>
+References: <be79da3d9b33a421f84a8d23c19612d8318588af.1796319861.git.fdmanana@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -86,138 +55,313 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=e7f649bb5b4faa433540f2aff5007873e6a1a00bbd86447a122cbe8ade7c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 23:23:25 +0100
-Message-Id: <DNBG6KAH56AT.3SMOI5GZYKW2E@gmail.com>
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 0/7] Add f*_xflags_{rw,ro}_mask flags to the fileattr
- API
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <CAOQ4uxgdMOCuFKBjGv0_6CKwgjTmPpcrhTwBo0=OBMPVA6Gzmg@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgdMOCuFKBjGv0_6CKwgjTmPpcrhTwBo0=OBMPVA6Gzmg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---e7f649bb5b4faa433540f2aff5007873e6a1a00bbd86447a122cbe8ade7c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: Filipe Manana <fdmanana@suse.com>
 
-On Thu Dec 3, 2026 at 7:10 PM CET, Amir Goldstein wrote:
-> On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> This is a follow up patch series stemmed from [1] and [2], splitting the
->> _mask change for the fileattr API into its own separate patch series.
->>
->> The series extends the fileattr API with xflags masks by introducing:
->> - fa_xflags_{rw,ro}_mask fields to struct file_attr
->> - fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_ma=
-sks
->>   selectors to struct file_kattr
->> - AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
->>
->> These masks have the following semantics:
->> - rw_mask:
->>   * for filesystems: advertise which xflags they support changing
->>   * for userspace: specify which xflags it wants to modify
->> - ro_mask:
->>   * for filesystems: advertise which xflags they support only reading
->>   * for userspace: ignored
->>
->> This allows userspace to not have to do a RMW cycle when using the
->> file_[gs]etattr() syscalls, avoiding possible race conditions and
->> simplifying their usage.
->>
->> The series also introduces the missing FS_XFLAG_PROJID flag so that
->> programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
->> kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
->> FSX_FILEATTR_MASK group of xflags that will be used moving forward for
->> any new xflag (like the one proposed in [2]).
->>
->> In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
->> FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
->> converted to the new mask API as an example. Old programs will also get
->> these new flags, which should be fine since xflags were made to be
->> expandable.
->>
->> Documentation/filesystems/fileattr.rst explains how this API can be used
->> by both userspace and filesystems along with the various semantics (it
->> doesn't go into *too much* detail though, since that would mean writing
->> the code itself). The rendered page can be found at [4].
->>
->> The series has been tested with custom xfstests [3] (generic/816-835,
->> xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
->> quotas and extent size hints), Btrfs, and F2FS.
->> Note: these tests were written by gemini and not manually checked,
->> before sending them upstream (if needed) I'll have to review/rewrite
->> them manually.
->>
->> IMPORTANT NOTE: there are quite a few bugs with overlayfs
->> (generic/832-835 above) when using a masks filesystem, I haven't
->> investigated them deeply yet since I would first need to understand a
->> lot more how overlayfs works, but the robot's report is in [5].
->> A few of them can be fixed with the robot-proposed simple diff at [10],
->> but I haven't investigated much why it works (as I also don't really
->> understand well how overlayfs works yet).
->
-> You can ask me ;)
-One of the reasons I added the robot report and fix ;)
+Currently we don't check if we logged all the csums for an extent, and
+it's bad if we replay a log with missing csum items, as reads will fail
+with -EIO. We recently found a few races that could result in logging
+extents while the ordered extents had their IO still in progress, which
+means their csums were often not yet available, neither in the ordered
+extent nor in the csum root. So detect how many bytes of csums we log for
+an extent and trigger a warning if we log less than expected, falling
+back to a transaction commit as well.
 
-> These bugs are real. ovl_fileattr_get() reports the real layer's masks
-> as its own, so overlayfs gets masked set requests, but ovl_set_protattr()
-> treats fa->flags as the full set of flags. For example, chattr +d on an
-> append-only file would clear the append-only flag.
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
 
-Ah ok, I'm gonna have to understand better how overlayfs works though,
-right now this basically just goes over my head lol.
+V3: Also check if an in flight ordered extent has all expected csums
+    attached to it. Refactor code to avoid duplication.
 
-> This robot fix [10] is correct:
-Nice.
-> overlayfs does not support masks on set.
-> Please post it as an overlayfs patch in this series, before converting
-> ntfs of course.
+V2: Addressed Sashiko's review points.
 
-Ah, ok yeah that makes more sense (I debated whether to include it as a
-patch or not, but I would've added it at the end).
+ fs/btrfs/tree-log.c | 207 +++++++++++++++++++++++---------------------
+ 1 file changed, 108 insertions(+), 99 deletions(-)
 
-Thanks,
-koraynilay
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index 4c7cd9059ee8..00941a3e88ab 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -4777,6 +4777,52 @@ static bool log_extent_needs_stripe_tree(struct btrfs_fs_info *fs_info,
+ 	return btrfs_need_stripe_tree_update(fs_info, map->type);
+ }
+ 
++static int log_csums_from_csum_root(struct btrfs_trans_handle *trans,
++				    struct btrfs_inode *inode,
++				    u64 start, u64 len)
++{
++	struct btrfs_root *csum_root;
++	LIST_HEAD(ordered_sums);
++	u64 logged_len = 0;
++	int ret;
++
++	csum_root = btrfs_csum_root(trans->fs_info, start);
++	if (unlikely(!csum_root)) {
++		btrfs_err(trans->fs_info,
++			  "missing csum root for extent at bytenr %llu",
++			  start);
++		return -EUCLEAN;
++	}
++
++	ret = btrfs_lookup_csums_list(csum_root, start, start + len - 1,
++				      &ordered_sums, false);
++	if (ret < 0)
++		return ret;
++	ret = 0;
++
++	while (!list_empty(&ordered_sums)) {
++		struct btrfs_ordered_sum *sums;
++
++		sums = list_first_entry(&ordered_sums, struct btrfs_ordered_sum, list);
++		if (!ret) {
++			logged_len += sums->len;
++			ret = log_csums(trans, inode, inode->root->log_root, sums);
++		}
++		list_del(&sums->list);
++		kfree(sums);
++	}
++
++	if (!ret && WARN_ON(logged_len < len)) {
++		btrfs_warn(trans->fs_info,
++"did not find all csums for inode %llu (root %llu), wanted %llu bytes found %llu bytes, falling back to transaction commit",
++			   btrfs_ino(inode), btrfs_root_id(inode->root),
++			   len, logged_len);
++		return BTRFS_LOG_FORCE_COMMIT;
++	}
++
++	return ret;
++}
++
+ static noinline int copy_items(struct btrfs_trans_handle *trans,
+ 			       struct btrfs_inode *inode,
+ 			       struct btrfs_path *dst_path,
+@@ -4844,10 +4890,6 @@ static noinline int copy_items(struct btrfs_trans_handle *trans,
+ 	dst_index = 0;
+ 	for (int i = 0; i < nr; i++) {
+ 		const int src_slot = start_slot + i;
+-		struct btrfs_root *csum_root;
+-		struct btrfs_ordered_sum *sums;
+-		struct btrfs_ordered_sum *sums_next;
+-		LIST_HEAD(ordered_sums);
+ 		u64 disk_bytenr;
+ 		u64 disk_num_bytes;
+ 		u64 extent_offset;
+@@ -4921,28 +4963,9 @@ static noinline int copy_items(struct btrfs_trans_handle *trans,
+ 			extent_num_bytes = btrfs_file_extent_num_bytes(src, extent);
+ 		}
+ 
+-		csum_root = btrfs_csum_root(trans->fs_info, disk_bytenr);
+-		if (unlikely(!csum_root)) {
+-			btrfs_err(trans->fs_info,
+-				  "missing csum root for extent at bytenr %llu",
+-				  disk_bytenr);
+-			return -EUCLEAN;
+-		}
+-
+ 		disk_bytenr += extent_offset;
+-		ret = btrfs_lookup_csums_list(csum_root, disk_bytenr,
+-					      disk_bytenr + extent_num_bytes - 1,
+-					      &ordered_sums, false);
+-		if (ret < 0)
+-			return ret;
+-		ret = 0;
+-
+-		list_for_each_entry_safe(sums, sums_next, &ordered_sums, list) {
+-			if (!ret)
+-				ret = log_csums(trans, inode, log, sums);
+-			list_del(&sums->list);
+-			kfree(sums);
+-		}
++		ret = log_csums_from_csum_root(trans, inode, disk_bytenr,
++					       extent_num_bytes);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -5033,6 +5056,35 @@ static int extent_cmp(void *priv, const struct list_head *a,
+ 	return 0;
+ }
+ 
++static int log_ordered_extent_csums(struct btrfs_trans_handle *trans,
++				    struct btrfs_inode *inode,
++				    struct btrfs_root *log_root,
++				    struct btrfs_ordered_extent *ordered)
++{
++	struct btrfs_ordered_sum *sums;
++	u64 logged_len = 0;
++
++	list_for_each_entry(sums, &ordered->csum_list, list) {
++		int ret;
++
++		ret = log_csums(trans, inode, log_root, sums);
++		if (ret)
++			return ret;
++		logged_len += sums->len;
++	}
++
++
++	if (WARN_ON(logged_len < ordered->disk_num_bytes)) {
++		btrfs_warn(trans->fs_info,
++"did not find all csums for inode %llu (root %llu), wanted %llu bytes found %llu bytes, falling back to transaction commit",
++			   btrfs_ino(inode), btrfs_root_id(inode->root),
++			   ordered->disk_num_bytes, logged_len);
++		return BTRFS_LOG_FORCE_COMMIT;
++	}
++
++	return 0;
++}
++
+ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 			    struct btrfs_inode *inode,
+ 			    struct btrfs_root *log_root,
+@@ -5040,115 +5092,72 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 			    struct btrfs_log_ctx *ctx)
+ {
+ 	struct btrfs_ordered_extent *ordered;
+-	struct btrfs_root *csum_root;
++	const u64 em_end = btrfs_extent_map_end(em);
+ 	u64 block_start;
+ 	u64 csum_offset;
+ 	u64 csum_len;
+ 	u64 mod_start = em->start;
+-	u64 mod_len = em->len;
+-	LIST_HEAD(ordered_sums);
+-	int ret = 0;
+ 
+ 	if (inode->flags & BTRFS_INODE_NODATASUM ||
+ 	    (em->flags & EXTENT_FLAG_PREALLOC) ||
+ 	    em->disk_bytenr == EXTENT_MAP_HOLE)
+ 		return 0;
+ 
++	/* block_start is already adjusted for the file extent offset. */
++	block_start = btrfs_extent_map_block_start(em);
++
+ 	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
+ 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
+-		const u64 mod_end = mod_start + mod_len;
+-		struct btrfs_ordered_sum *sums;
+-
+-		if (mod_len == 0)
+-			break;
++		int ret;
+ 
+ 		if (ordered_end <= mod_start)
+ 			continue;
+-		if (mod_end <= ordered->file_offset)
++		if (em_end <= ordered->file_offset)
+ 			break;
+ 
+ 		/*
+-		 * We are going to copy all the csums on this ordered extent, so
+-		 * go ahead and adjust mod_start and mod_len in case this ordered
+-		 * extent has already been logged.
++		 * Log csums from the csum root for any subrange before this
++		 * ordered extent. This avoids double-counting or masking
++		 * missing csums if an interior ordered extent hasn't completed
++		 * yet or completes concurrently.
+ 		 */
+ 		if (ordered->file_offset > mod_start) {
+-			if (ordered_end >= mod_end)
+-				mod_len = ordered->file_offset - mod_start;
+-			/*
+-			 * If we have this case
+-			 *
+-			 * |--------- logged extent ---------|
+-			 *       |----- ordered extent ----|
+-			 *
+-			 * Just don't mess with mod_start and mod_len, we'll
+-			 * just end up logging more csums than we need and it
+-			 * will be ok.
+-			 */
+-		} else {
+-			if (ordered_end < mod_end) {
+-				mod_len = mod_end - ordered_end;
+-				mod_start = ordered_end;
+-			} else {
+-				mod_len = 0;
+-			}
+-		}
++			const u64 gap_len = ordered->file_offset - mod_start;
+ 
+-		/*
+-		 * To keep us from looping for the above case of an ordered
+-		 * extent that falls inside of the logged extent.
+-		 */
+-		if (test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags))
+-			continue;
++			csum_offset = mod_start - em->start;
++			ASSERT(!btrfs_extent_map_is_compressed(em));
++			ret = log_csums_from_csum_root(trans, inode,
++						       block_start + csum_offset,
++						       gap_len);
++			if (ret)
++				return ret;
++		}
+ 
+-		list_for_each_entry(sums, &ordered->csum_list, list) {
+-			ret = log_csums(trans, inode, log_root, sums);
++		if (!test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags)) {
++			ret = log_ordered_extent_csums(trans, inode, log_root,
++						       ordered);
+ 			if (ret)
+ 				return ret;
+ 		}
+-	}
+ 
+-	/* We're done, found all csums in the ordered extents. */
+-	if (mod_len == 0)
+-		return 0;
++		if (ordered_end >= em_end)
++			return 0;
++
++		mod_start = ordered_end;
++	}
+ 
+ 	/* If we're compressed we have to save the entire range of csums. */
+ 	if (btrfs_extent_map_is_compressed(em)) {
++		ASSERT(mod_start == em->start);
+ 		csum_offset = 0;
+ 		csum_len = em->disk_num_bytes;
+ 	} else {
+ 		csum_offset = mod_start - em->start;
+-		csum_len = mod_len;
+-	}
+-
+-	/* block start is already adjusted for the file extent offset. */
+-	block_start = btrfs_extent_map_block_start(em);
+-	csum_root = btrfs_csum_root(trans->fs_info, block_start);
+-	if (unlikely(!csum_root)) {
+-		btrfs_err(trans->fs_info,
+-			  "missing csum root for extent at bytenr %llu",
+-			  block_start);
+-		return -EUCLEAN;
++		csum_len = em_end - mod_start;
+ 	}
+ 
+-	ret = btrfs_lookup_csums_list(csum_root, block_start + csum_offset,
+-				      block_start + csum_offset + csum_len - 1,
+-				      &ordered_sums, false);
+-	if (ret < 0)
+-		return ret;
+-	ret = 0;
+-
+-	while (!list_empty(&ordered_sums)) {
+-		struct btrfs_ordered_sum *sums = list_first_entry(&ordered_sums,
+-								  struct btrfs_ordered_sum,
+-								  list);
+-		if (!ret)
+-			ret = log_csums(trans, inode, log_root, sums);
+-		list_del(&sums->list);
+-		kfree(sums);
+-	}
+-
+-	return ret;
++	return log_csums_from_csum_root(trans, inode, block_start + csum_offset,
++					csum_len);
+ }
+ 
+ static int log_one_extent(struct btrfs_trans_handle *trans,
+-- 
+2.53.0
 
-> Thanks,
-> Amir.
-
-
-
---e7f649bb5b4faa433540f2aff5007873e6a1a00bbd86447a122cbe8ade7c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxHr3QAKCRDmj22qf5IG
-XL8rAQC1n+FfqLgimpPsfUo/DopwVgDap8AqAH23nq2Zw6RbagEA9Qza7P5si65k
-Yh2IadHn+/IckDFH7AVOI/eUFvoy3Ak=
-=krjE
------END PGP SIGNATURE-----
-
---e7f649bb5b4faa433540f2aff5007873e6a1a00bbd86447a122cbe8ade7c--

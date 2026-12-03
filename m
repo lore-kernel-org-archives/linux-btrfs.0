@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256333;
-	b=Q4bttxQ9epE0ybo6TiQlaC4SPShdF8cdwuXkSKS0gwebjwXwycTSpbRriq1IV/KXedM1
-	 ynE1vMwIlrVrZ2Ru1YUSd0ZPZyBZTCcb6WIMGqMmwyY0fMdnMINtXBB5fx1Y7it1JN2FE
-	 Dube0JIgkwMiLIm0n4UsRVzlc13peVoNDvdObEMiM7Mfm/2V+BRMVb8rFyMHBqOwZhNKi
-	 iVhvPAAGSVTJZYhECUoj6n98DMImtVvjIr3CydIzxKQgTKFRFGi25DysT5k4LJlK72giq
-	 uNxYThmZOTancSbcaXY+aJ1kEc5WtNtRNBrPiz5GaiVvY2acZiFPBAXwlG4cbPQooeg==
+	t=1796257077;
+	b=D4DOVeM5keTu7Nbsuob+3iNtyhcMR9OxicGAaWqAWNoO3dLWqMOfg+I5J0TF+swXZYSw
+	 7lfaXvdDzM+qmLhwJtmxIga+CNzwvx2HMumkA9l6ShnWqwKtZ/tJCqiYl8IYshISpuMRO
+	 MPjw1ivB90eu/B619OLPaQmzHudY2Ys/lodHGq2t2EBve86CWHRVsGcNNUCZaNfP4+Ue1
+	 hv1v/ckqLF8RRJQG1q2p5g1uZrNtwEyXk3SK2vthinLmRBvmxAJShaFVlV69+Wb7xfAEi
+	 bUql8qCFHNbJHX54XOvhu0DG0lRLGXQBC1Gy03W5QsyA8wFc/jNln/3UiitI9oLpuxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256333;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nkgkz7/PnksWGVMLzKa5Q8gysbZgT6tpXphEZe16YSo=;
-	b=x8HKudekxMu3ZxMNEF+6ITQgIt2DN3fmg1n5ADjv7aZOJxNolDnAeMeGXSKSUsTgbf/Y
-	 ajYNHAssN5nl8etM2fFJTzxXH06O/FOavlHmvaFHxlSf4BVOBCLYtclGR2+UG6G23s+R1
-	 Vhvf7Ti0oPF/B56XPk5njpb29KoJXCg1Eq0/fmhNb3aF+Vsotaa02AxOWw6sskZLl+h9f
-	 xil7lXfOPVlfXaN6iXBFMR8Q57UOtTGwWNPY+mEssucuiH5DukRkvjfh0kcJQf7RsjRfh
-	 arOnxmVY4/Rcbasja95wo4PCg8Cl1mSbl/LcZTMXQzrw6WX05GnNhTgWWAeVAbqiVJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257077;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TJNZVNibmG5XhhgYVwLaD4GYV1J+eWvPUl3dVyEdUdQ=;
+	b=XGRGksOEwby86apMFaCSzMwLSXBiWgo1rPQWNHkwyw/13mi4g4nTSYqy8VPIUeKReuNy
+	 Im9/mxY0Em3izJT20ZAgp2ZQGY4UobitSR+UFuEnH3oSzVHSGMqXI9AI3hPOlB8LTdCme
+	 2BvoXtDkEAnKj3chW9ug7RCS9gefa7ZxeHd5pXityufQuoSNtH5GjqlLgwNF64S4IDUsu
+	 EhZbPdX68I/82JKYim/UyllnVx/F3M+8SOiUrbAtPQAOmlpbGl47vZlKKNrfF/8eiQ0MQ
+	 rxTkYmh/cMcyzLcN277J9OHvkOlTIzqrU+txqYpACPTShhEayFa+BB6rpF96Z2elIig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq35Byu4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cPdE0nao;
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CBF606A680;
-	Thu,  3 Dec 2026 00:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451A7606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 00:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq35Byu4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645841F00898;
-	Thu,  3 Dec 2026 00:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796256332;
-	bh=nkgkz7/PnksWGVMLzKa5Q8gysbZgT6tpXphEZe16YSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yq35Byu4q8jjmm18+UKgSqXxUAjCOmSLYKGuwEcHbZ0LWogqBxEfgVi+dQjpRJqUB
-	 Ymo0mNze3y7VLUHD4zcEmaOjlbNTyghhZgHWuXsKdKQPORMr3UiBQDP381/eR2afyI
-	 6yo0hHBW4rim3fMppMhIzwhPoRARZkl2NTjKL2J0/b1ZrHHp67opi2eMA9XOMiOeZz
-	 YpRQg3U+r3/IJyQKMn2iwVGDtU9dD4Skowf4wwEW6fhltRFwHECvQhMdmwXFkH09v3
-	 W8q1jiYRgk8vOfWB3OJw56d0+u4He/1QOUxrVe95KHa6Tel3GmYvALU6DkNvp+U6NJ
-	 ffm8+9PRgv40g==
-Date: Thu, 3 Dec 2026 00:05:30 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
-	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	linux-xfs <linux-xfs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 04/23] fs,fsverity: reject S_APPEND on fsverity inodes
-Message-ID: <20261203000530.GE338490@google.com>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-5-aalbersh@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=cPdE0nao
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796257071; x=1796516271;
+	bh=TJNZVNibmG5XhhgYVwLaD4GYV1J+eWvPUl3dVyEdUdQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=cPdE0naoGyqXULUECfHLtbYzNwPg9NatraBZYSj5XrX1BvDCl8VlPmiKnDIZrvKlZ
+	 6Woqlaz/US9oqIpOwprGWZh/XvLmpJt5orfLICPkZe6Hh1x7IgXBjzFykQ7ZIFwP+U
+	 tOSiZAj/3jMHHMDU9qlLwSp1ztVIjPHeNS2H8sDjB0FNtsYfCyGDSXHcPg7fsjEdfj
+	 hWQahiUtW5egV6CeYrMKfYIvgVYhsbh0orRC/u4ZaGLHHMMuSPxWAMkDZIgWxGmO2p
+	 BY1DJvKXE4Bvemd2VHx+x6USUtK7MSUIPErV/zy3v2gi61lOYIhGuOJn3qCqBv2O9o
+	 RcMfi1usvKguQ==
+X-Pm-Submission-Id: 4jfwF73vmbz2SccZ
+From: Miroslav Cimerman <mc@raidlab.org>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>
+Subject: [PATCH] btrfs: fix fsync of an evicted file logged only as existing
+Date: Thu,  3 Dec 2026 00:17:43 +0000
+Message-ID: <20261203001743.401733-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -63,49 +62,67 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202165653.767961-5-aalbersh@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 05:56:34PM +0100, Andrey Albershteyn wrote:
-> fs-verity rejects enabling fsverity on append only files. However, there
-> are two cases when FS_IOC_SETFLAGS can turn inode append only.
-> 
-> The first one is right before the lock is taken in the enable_verity(),
-> making original check useless.
-> 
-> The second one is after lock in enable_verity() is unlocked, therefore,
-> when merkle tree is being build and after fs-verity inode is sealed.
-> This one is not critical, it just sets incompatible flags on inode but
-> append-only inode will not get any writes anyway.
-> 
-> Fix it by checking S_APPEND again under the lock, serializing this with
-> vfs_fileattr_set() and reject S_APPEND on fsverity inodes.
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+btrfs_inode_in_log() takes a file as logged if it was logged in the
+current transaction after its last change:
 
-Does this patch solve an actual problem?  It is not mentioned.
+  logged_trans == generation
+  last_sub_trans <= inode->last_log_commit
+  last_sub_trans <= root->last_log_commit
 
-Setting the append-only flag on an inode has never caused writes to
-already-open fds to be restricted to the end of the file.  Similarly,
-append-only files can be truncated, unlinked, hardlinked, or have holes
-punched in them if the syscalls were already in progress -- even though
-those are operations that the append-only flag normally prevents.
+A directory fsync logs its new files with LOG_INODE_EXISTS. This sets
+their logged_trans but not their last_log_commit, so that a later fsync
+of such a file still logs its data. However, an inode that was evicted
+and loaded again starts with last_sub_trans and last_log_commit both 0.
+The check then passes, and the fsync of the file returns 0 without
+logging its data:
 
-The lockless check of IS_APPEND() in fsverity_ioctl_enable() seems
-consistent with that.  It's considered an operation that's blocked by
-append-only, but it's accepted that it could occur anyway if it happens
-to be ongoing at the same time the append-only flag is set.
+  mkdir /mnt/dir
+  sync
+  xfs_io -f -d -c "pwrite 0 64K" /mnt/dir/foo
+  touch /mnt/dir/bar
+  ( cd /mnt/dir; sleep 60 ) &    # keep dir in memory
+  sleep 0.1
+  echo 2 > /proc/sys/vm/drop_caches
+  xfs_io -c fsync /mnt/dir
+  xfs_io -c fsync /mnt/dir/foo
+  <power failure>
 
-I assume LLMs don't like the existence of the race, and this is why you
-added this patch.  However, I don't think it makes much sense to change
-here unless we commit to also change all the instances in the VFS (which
-are for much more common file operations than enabling verity).
+After log replay foo has a size of 0.
 
-Also note that if someone does have the append-only flag set on an
-fsverity file already (which was possible before, by setting the flag
-afterwards), then this commit breaks the usual FS_IOC_GETFLAGS +
-FS_IOC_SETFLAGS sequence for changing unrelated flags on such files.
+Start last_log_commit at -1, so that an inode counts as logged only
+after it was logged with LOG_INODE_ALL.
 
-- Eric
+Fixes: 2f2ff0ee5e43 ("Btrfs: fix metadata inconsistencies after directory fsync")
+CC: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+Found while analyzing a FuzzyRAID finding.
+
+Reproduced on for-next with dm-flakey dropping writes after the last
+fsync: the data is lost on stock and kept with the fix.
+
+Prepared with help from an LLM.
+
+ fs/btrfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 539b1851a477..2e1cb26a5aa1 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -8057,7 +8057,7 @@ struct inode *btrfs_alloc_inode(struct super_block *sb)
+ 	ei->dir_index = 0;
+ 	ei->last_unlink_trans = 0;
+ 	ei->last_reflink_trans = 0;
+-	ei->last_log_commit = 0;
++	ei->last_log_commit = -1;
+ 
+ 	spin_lock_init(&ei->lock);
+ 	ei->outstanding_extents = 0;
+
+base-commit: 6dc1b4de5a72572f84cc3af901172205d2b82ff2
+-- 
+2.53.0
+

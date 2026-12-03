@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293645;
-	b=QaIkpaHO8ZKMKLomADFDBEBxEBe/POToeQh3ohHYdpuu9P9aAYK9T9nMnbsumMqeJZue
-	 KTwO8PhW0FcPVn1Rvp9hz4r0haPcPSjvu09UgGEPg+piR4l71srWkRnA9gJQ8Ng9v5vh0
-	 qVGcqJUVcLXh9/Y6Fv2JnkNFWWWgxfLb2ln+hHqxExowpZ2WSHocaCfXa/fmPhSepOX+r
-	 pWQ1T5YMDerZMzKzA/CyPegvGZ+VwiRKFDB/Lt9umi/OiTp38Zc9MS+408e4INoRfwuzW
-	 gt2xmRD1vYkqo+erJUx2YpcML6gWCZzeOzt/dcdy4VBiEasDNPaK+jg4/jQjSn55BcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=jewxBMmn37kQcrHVfJ97zca2dXwC9+HP5nQQGw723lI=;
-	b=4SUdL3QQbmvO3iXMg5uJyiEzIX8zlKBGD8wJ77ff7q7E6Xv4p017eGze2Q5dIK+pTjtA
-	 m5Yp5eOp13mORG6GP2oelW5dMl6Up0OhDWJ8pFG+2MLr7AF0WhyI57gI7vS5I9UEq+o2t
-	 6ewN4A4K17vafXWk57NgO4egzoH/Rpix1B3f8p3FPi0BzXokAAOi5uD/sRGOEPt9w6HzN
-	 Dev6tejX2I33Rg3fmzF6rTmik72Yzch/WYTENYjGPC68FrgChm+jd/K8zo3BqFscMf9O7
-	 ApS2//rcjPICFqy9Wn38/RggMrAxww/0vxRbFQzAD0u8THnL7UIScXx1RRooJE5ZTww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u0/drKmj";
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796293932;
+	b=ygGSadCH6xqHuGssZ+hIe1Hf1zgANL+nXf2Qtu5SKbeywFISZ0AtTzIu/829eP05V6Hn
+	 wW1OHaWjLJb0/WVpAinRETe3QLkAd4mOuufPkYviz3m3atpCYyvbRcsct0NU7iDJv9Knx
+	 yObO4UIkgFLXuzuFcuX+Iw4weCLf+mzpKgrOoFwheI03fwMZrS4XdCRVdPaGzjBoi1bbl
+	 XSxZhzzzRXjaVnT7hOmEFRb9IC3nfJTQAH73XDjOlWNioUahZftHZT2yVUE0HGmo0ORgZ
+	 UHyFM4hvnrD2QO6fhr45U2EEeUH/bdg6aEXT9/iZk/Qhxmrgd9J3pzMgCB2yA5OwxIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293932;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vz1tDS28ewbbKybtIpbdJTBwK6/QD1f9KKZ6F1L/dyo=;
+	b=i+VELl7mC3yOpIF+l9H4mHeX2AfC54Ulv2aWrFnV66h9H+2Y4etD+WfbtDwrS1zXehAP
+	 5p71FmL9jp+skZcRnDl+IgENTZWK9pAjQTDe634nSXKr5TGsjOC77gRdyNWreU+3PB7sF
+	 EvgH8qFL/rZdDw69TAARcNr9hDcXUkDzVMfkjc4MiE5C60MYeqolerCsAGueEHjdl5fJd
+	 2gc/a18RwpAWT6Gd0uyNN4iIPR+iuPXFgOsR9LniXUEYxr/jKod/FVKgvPgGqlbZYMqxO
+	 O6GeyypymSd+Uww21iChbrTluik3qDYyeVai/rdRT8uGTEs12fMjhPq+KY3eLwR2wjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEMnv5jo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D8C606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 10:32:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEMnv5jo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796293931;
+	b=VWOaJfb90sbP6MdnW6xLydx2/vk/5c8Av+hS2dGkc+K40+CiyYf/Qmc9jmjXcfSf18ei
+	 xMAQQGya1gkyGDoB183PsjLhJDSesHRFXtLjtDVDlCDzC/A22WUl5hKIsAnqq0zFannQv
+	 oQc96IxQ4/harfXXE/P/qnwdGTYrkSk9MLaiIPmPCl0qSmQENfzQ0GdW5BYuSs8+XlJLC
+	 aNFl/yktW0EWVDWw24W5E90ylvcikuHUQt8AFU8nWvJ1Ys3jSBeKKomDhKoO43JLwA/rt
+	 aBjDBZpwC6R3+276PtBuSc5NglAdO9W+tdJSYtp/HHgixgpaPz09Bdx54K8tMZOLvXg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796293931;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vz1tDS28ewbbKybtIpbdJTBwK6/QD1f9KKZ6F1L/dyo=;
+	b=Bg1KpVKpJRLaeXEy8tYdM5gLyw76ofVEuwb6yktFWR7/flLoA6+qnZq8EITXHqAMQ9ie
+	 AllMRj8YcqgFX+cP+YzcwfyRmQLcdYgx85wZt9t7cqMJzKwnluUjZR1lu8AhLGvOSkViu
+	 NQGO15/WznF/NuMv/wBK1pCiNwLCvQVoI1mOg17FU7bXiEzAEMkCUFTUVKIXq4IpNjR6j
+	 MmkTGn/w1cXtxP2lSmQs+2ScZa8WrummFLNpfiXG4mSeOokDcEhkKEdXG+Mf9k3eO5IU7
+	 0lTDcaCmSmHWC14bzXkUKdHd6umFsPJi0FYOdbV6VJYD6lYtn1eAYcU5D1ST3fNVlRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD55606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 10:27:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD55606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u0/drKmj
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2382bf051so7425446b3a.3
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 02:27:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796293644; x=1796898444; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jewxBMmn37kQcrHVfJ97zca2dXwC9+HP5nQQGw723lI=;
-        b=u0/drKmj1lEb9KQqAvI7/R9I0Lyj7y/O6hVj6qyXx5bMLA4FAHO3gd9AdwOen+PwoE
-         BXi2K0RKMystU2w7TdjIhjpXQf03vYh4T4GXL4dRfrbn0U3AKi3phlxzl+Wc/VlAbhls
-         AJPTr9Q2xY0NQ81XFETYzQyrJYWLXQtEycXsJpNAbQ3iHKl0Wz9gBnphlBMFcnFx+IIv
-         VxZXcPIpHx80sfP9zKesaP1HAJlzKCDA44nPLPF294TVDYBKxPTQJYgoDTLZ86JpqMuQ
-         v0gFTFKSfRQU2W/uHibJNrHlurmoVVIFtAXqi9ZzAF9X4BXZSRLESKFhR8UEDKYOVdIH
-         WNhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293644; x=1796898444;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jewxBMmn37kQcrHVfJ97zca2dXwC9+HP5nQQGw723lI=;
-        b=Qpew6HVpN326vRmj7tJCdXTdTRuwAvClq7dbu1m9DZzT9ddU2RKwxG0hduMouDdrPn
-         quSynjXQx7DpYsRvZe/uxwnlFO7BjX08YyOuvb97vjYYVdUpvjssXA9GchVervwNRMs7
-         FgVVJEgOBQDByZPOqNxhFIPoDJAn+dqj11AKaKtA8c5JFI76u9Q+Co/zb1jllGF7J360
-         DAh/d+GCfxVjj6KpdyQcoUF1OKFiPjUs0j1RhqTZ/o5P+bXjN5sbiZMRJDCxTBvZ57K7
-         Nfpnjkj2ZgmswoDqHElb6bsbQPqNZuLzeYu2ZC3gS39A80UQbYfJNw+o2jlkp4YPf25O
-         EcYA==
-X-Gm-Message-State: APuU4Z/XptwMamGECm4e63csDPdgLo6BPv5bxBpK8HP7j2/IS48lYmlB
-	i6m060n0k/XyOYOsnA2JOJlvssEycyblaF1ltlgPCEsmQ/g1GPSVq8V13w6AG8Vk
-X-Gm-Gg: AZFdTZejdVcDSOO5mzuu4YV34Kd3hvvyDJEHTCpmdx5iT4+GqMHdSRDQC+U5flrQAE2
-	FzcWP7kNrrclWEwmww72vaK5KSdlMxT3rGP7bFojVh02e4+ijChoZOWavACEkL69Q8LSau9cRqD
-	n9MBo4KV5fJks0/D4ef08dKMTvQ6HM2Fp7q0eBjb66jyGWk2xGETkEt1pQ/KF2V5g4wX9Mhx5jO
-	nf5VIzGhtapDNPbzgA3MLM1byPGXyDmnnagALbRSlHvZfbuxfRfsY/UkHn2D8XVCrATolXCy2td
-	N4zHJOsVE84GBtQfgYfyzhCGCi9x8EDAkwVgxJ6sqXvOFlSaGb4ESv0AZXv4f/rxhYbtJFpkyvC
-	GR6Rpm3LM2LzxslIcRuM+PCnCeTPEfnnf4RW/knq1gT/UAcH70uYk+Ps9HkOnoWzTfVGbF3kfWn
-	RcZxoP+/sJYOqOnb3iyq+uUFrmDh7Imwa9BFL7XR9Nz5qyG9AflnU6nUHzXFIlbjhDzQFFaeNnZ
-	4CyMZ5xMYCLyOWb+UilThVMxc0EhzedV5vbp3Ght+7XjJ2PRf2iEtdK2d2sv0bHU29Jftdg53pt
-	/Jx7Sr+lA1iB9SCCOntn+B1usZoJusLvDFdR1EZDXzU+U28yFxkP7N+Ebci40C6bVtKgZydcWTS
-	NbtLrliQl5ydY0TIYRnk=
-X-Received: by 2002:a05:6a21:7e81:b0:3e1:a63f:13c4 with SMTP id adf61e73a8af0-4014c351961mr35691310637.51.1796293644272;
-        Thu, 03 Dec 2026 02:27:24 -0800 (PST)
-Received: from asvkarthick.localdomain (c-73-235-217-33.hsd1.ca.comcast.net. [73.235.217.33])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm24175306a12.23.2026.12.03.02.27.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:27:23 -0800 (PST)
-Date: Thu, 3 Dec 2026 02:27:18 -0800
-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-To: Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org
-Subject: Re: [PATCH] btrfs: skip the subvol_sem write lock for a no-op
- subvolume flags change
-Message-ID: <axFEBse2j5wt4bpF@asvkarthick.localdomain>
-References: <20261202-btrfs-setflags-noop-read-lock-v1-1-9e2152af7219@gmail.com>
- <bd74c829-5b8f-4396-adb0-2ffa70916060@gmx.com>
- <20261202201018.GA84827@zen.localdomain>
- <4525fae4-e95e-48a6-ac66-52c31b4f195f@suse.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1A1561F000C1;
+	Thu,  3 Dec 2026 10:32:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293931;
+	bh=vz1tDS28ewbbKybtIpbdJTBwK6/QD1f9KKZ6F1L/dyo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IEMnv5joq7+K51598jomLT4pyU/Bzu/YMFWKdofSUMcULmxal3d4tI/1ykvQLsDrv
+	 4R8HLHq6lUaVgyPZ4Zl/OoWzpJg3fp962fsqXT3CFnpDcZKABK0J4fjGTnvgyVAXF5
+	 BS7oXeiNWo6abmlebS/83UiwXoV5/V4YdiX/uShS1fxwGAfC+TfjWYEKa0uuAStH+C
+	 FT/EJVEjRVGedTWkR5TSXF5gZZj2jrWcLFZS/iTDluSbICgLdI5bWD/jfU6hhmC63z
+	 DDfNIYuUNlqYhnuMuZTaUWrbkagJ9xj1MajCqfg0LWojBl6NDRPeMwcEx0khHiK5Hd
+	 RCTmevUNuVuyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 721DE4F8F7;
+	Thu,  3 Dec 2026 10:32:10 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 04:32:10 -0600
+Subject: [PATCH] btrfs: don't inflate the search ioctl buffer size before a
+ retry
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -99,147 +83,121 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4525fae4-e95e-48a6-ac66-52c31b4f195f@suse.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-kbug-l1232-v1-1-42bd36fd45e1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAClFEWsC/yXMTQ5AMBBA4avIrDXR8RtXEQtlyiBIqyIRd1csv
+ 8V7F1gyTBbK4AJDB1teFw8ZBtAOzdKT4M4bMMJMYhSLSblezBJjFI1OujwtlNJZDj7YDGk+v1l
+ V/7ZOjdTu7wHu+wExFP4kbgAAAA==
+X-Change-ID: 20261203-kbug-l1232-af4d758bbf67
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+ Filipe Manana <fdmanana@suse.com>, linux-btrfs@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796293930; l=3451;
+ i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=Qhs1ThmHy4Gxh7ufyWT0JedPa0SOGpyu6SkBV89z9uI=;
+ b=5pblQqiMTlOchPJl6rm73Tje1q3gn4YO4r5hku11n8g5eYs30izOzAa46mLVp+J4E9hSTbUmw
+ yTSdfl6ukTLCUPh7M4gc/wEmkUnedrWnANWuW+4H2ef6g2VYo8AkCXM
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
+ auth_id=1662
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 07:24:27AM +1030, Qu Wenruo wrote:
-> 
-> 
-> 在 2026/12/3 06:40, Boris Burkov 写道:
-> > On Wed, Dec 02, 2026 at 07:49:48PM +1030, Qu Wenruo wrote:
-> > > 
-> > > 
-> > > 在 2026/12/2 19:30, Karthick Kumaran via B4 Relay 写道:
-> > > > From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> > > > 
-> > > > BTRFS_IOC_SUBVOL_SETFLAGS takes fs_info->subvol_sem for write and only then
-> > > > checks whether the requested read-only state differs from the current one.
-> > > > Subvolume and snapshot creation hold subvol_sem for read for the whole
-> > > > operation, which includes flushing delalloc of the snapshot source and
-> > > > committing a transaction.  So a request that changes nothing, such as
-> > > > clearing the read-only flag of a subvolume that is already writable, has to
-> > > > wait for every snapshot creation in progress.  While it waits, new readers
-> > > > queue behind it, so new subvolume and snapshot creations are blocked too.
-> > > > 
-> > > > Tools that make sure a subvolume is writable before they use it issue such
-> > > > no-op requests routinely, and on hosts that create snapshots all the time
-> > > > they stall for the duration of a transaction commit.
-> > > > 
-> > > > Check the flag with subvol_sem held for read first, the same way
-> > > > BTRFS_IOC_SUBVOL_GETFLAGS reads it, and return early if there is nothing to
-> > > > do.  Otherwise take subvol_sem for write as before.  A read lock can't be
-> > > > upgraded and the flag may change in between, so keep the existing check
-> > > > under the write lock.  The early return comes after all the existing
-> > > > permission and argument checks, so no-op requests fail with the same errors
-> > > > as before.
-> > > > 
-> > > > Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> > > > ---
-> > > >    fs/btrfs/ioctl.c | 15 ++++++++++++++-
-> > > >    1 file changed, 14 insertions(+), 1 deletion(-)
-> > > > 
-> > > > diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-> > > > index 3de41987b5f5..25f791f8fd93 100644
-> > > > --- a/fs/btrfs/ioctl.c
-> > > > +++ b/fs/btrfs/ioctl.c
-> > > > @@ -1376,9 +1376,22 @@ static noinline int btrfs_ioctl_subvol_setflags(struct file *file,
-> > > >    		goto out_drop_write;
-> > > >    	}
-> > > > +	/*
-> > > > +	 * Subvolume and snapshot creation hold subvol_sem for read for the
-> > > > +	 * whole operation, including a transaction commit.  Check for a no-op
-> > > > +	 * under the read lock first so that such requests neither wait for
-> > > > +	 * creation to finish nor block new creations behind a queued writer.
-> > > > +	 */
-> > > > +	down_read(&fs_info->subvol_sem);
-> > > > +	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root)) {
-> > > 
-> > > This means the later check is duplicated.
-> > > 
-> > > Furthermore, this makes the code less robust, if in the future we are adding
-> > > a new flag, this check will easily cause bugs by skipping the new flag
-> > > handling.
-> > 
-> > I agree, it does look a bit fragile now. There was already the coupling
-> > between
-> > 
-> > if (flags & ~BTRFS_SUBVOL_RDONLY) {
-> >          ret = -EOPNOTSUPP;
-> >          goto out_drop_write;
-> > }
-> > 
-> > and
-> > 
-> > if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
-> > 
-> > and this only intensifies it.
-> > 
-> > I think to improve this we should add a bitmask of supported flags and
-> > or a static helper that encodes the checking/locking logic. What do you
-> > think?
-> 
-> I think a dedicated helper making sure no bit (better with MASK) is changed
-> is better.
->
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-v2 drops the check under the write lock and does the no-op check
-only once, under the read lock.
+When the first matching item does not fit in the user buffer,
+copy_to_sk() stores the needed size in *buf_size, clears item_len, and
+sets ret to -EOVERFLOW. It then copies a header with a zero length to
+user space. *buf_size also holds the size of the user buffer.
+copy_to_sk() uses it for its size checks, and search_ioctl() uses it
+for the fault-in.
+
+If copying that header with copy_to_user_nofault() fails, copy_to_sk()
+returns 0 so search_ioctl() faults the buffer in and searches again.
+But *buf_size keeps the needed size. search_ioctl() then faults in that
+larger range. In the next copy_to_sk() call, the item passes the size
+check and is copied in full. The ioctl writes past the buffer the
+caller passed in (buf_size for BTRFS_IOC_TREE_SEARCH_V2, and the fixed
+size args structure for BTRFS_IOC_TREE_SEARCH). It returns success
+instead of -EOVERFLOW or the empty header. If the memory after the
+buffer is not writable, it returns -EFAULT instead.
+
+The header copy can fault after the fault-in when the page is
+reclaimed, zapped, or write-protected in between. For example, another
+thread can do this with madvise(MADV_DONTNEED) or fork(). Both ioctls
+need CAP_SYS_ADMIN, and only the caller's own memory is written.
+
+Store the needed size in *buf_size only when returning -EOVERFLOW,
+after the header is copied. That way, a retry uses the buffer size the
+caller passed in.
+
+Found by a static analysis tool.
+
+Fixes: a48b73eca4ce ("btrfs: fix potential deadlock in the search ioctl")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+Runtime-tested on x86_64 in QEMU (defconfig plus btrfs, no KASAN) on
+7bf28227ce75: a root program searches for one 8038-byte xattr item with
+buf_size 4096 while a second thread calls madvise(MADV_DONTNEED) on the
+buffer page, or fork(), in a loop.
+
+Before: with either madvise or fork in the second thread, some calls
+returned 0 and wrote 3974 bytes past buf_size; same for the v1 ioctl.
+With the memory after the buffer unmapped, some calls failed with
+EFAULT instead.
+After: neither happened.
+
+A single-threaded caller on a swapping guest did not hit it. fstests
+was not run. No Cc: stable: the caller needs CAP_SYS_ADMIN and only its
+own memory is written.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/btrfs/ioctl.o; no new
+  warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/btrfs/ioctl.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 6ebb59d06b0c..67e8c5f457a3 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -1504,7 +1504,6 @@ static noinline int copy_to_sk(struct btrfs_path *path,
+ 			 * handle -EOVERFLOW
+ 			 */
  
-> > 
-> > > 
-> > > I doubt if this the "optimization" is really that important.
-> > > 
-> > 
-> > Sorry for the lack of an introduction, but Karthick is working on the
-> > Meta btrfs team. And we do have cases in production where a container
-> > orchestration system is in fact seeing this as a contention between
-> > container startup and teardown but most of them are no-ops on setflags.
-> 
-> OK, so this is a real optimization.
-> 
-> With a dedicated helper making sure no bit is changed, I'm totally fine with
-> the kernel optimization.
-> 
-> Thanks,
-> Qu
-> 
+-			*buf_size = sizeof(sh) + item_len;
+ 			item_len = 0;
+ 			ret = -EOVERFLOW;
+ 		}
+@@ -1545,9 +1544,11 @@ static noinline int copy_to_sk(struct btrfs_path *path,
+ 		}
+ 		(*num_found)++;
+ 
+-		/* -EOVERFLOW from above. */
+-		if (ret)
++		/* -EOVERFLOW from above, report the needed buffer size. */
++		if (ret) {
++			*buf_size = sizeof(sh) + btrfs_item_size(leaf, i);
+ 			return ret;
++		}
+ 
+ 		if (*num_found >= sk->nr_items)
+ 			return 1;
 
-Agreed. v2 compares the whole requested flags value with the current
-flags, obtained by a new helper btrfs_root_subvol_flags() that
-BTRFS_IOC_SUBVOL_GETFLAGS uses too.
+---
+base-commit: 7bf28227ce75263222261ca29d51e7289f313321
+change-id: 20261203-kbug-l1232-af4d758bbf67
 
-v2 is here:
-https://lore.kernel.org/linux-btrfs/20261203-btrfs-setflags-noop-read-lock-v2-1-f7465e59b04b@gmail.com/T/#u
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-> > 
-> > What motivated this was the affected system adding a userspace
-> > workaround to do getflags then setflags.
-> > 
-> > If this is not worth it, that's OK, we can just leave it as a userspace
-> > workaround, just figured it was simple enough we could improve it in the
-> > kernel as well.
-> > 
-> > Thanks,
-> > Boris
-> > 
-> > > > +		up_read(&fs_info->subvol_sem);
-> > > > +		goto out_drop_write;
-> > > > +	}
-> > > > +	up_read(&fs_info->subvol_sem);
-> > > > +
-> > > >    	down_write(&fs_info->subvol_sem);
-> > > > -	/* nothing to do */
-> > > > +	/* The flag may have changed while subvol_sem was not held, recheck. */
-> > > >    	if (!!(flags & BTRFS_SUBVOL_RDONLY) == btrfs_root_readonly(root))
-> > > >    		goto out_drop_sem;
-> > > > 
-> > > > ---
-> > > > base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
-> > > > change-id: 20261202-btrfs-setflags-noop-read-lock-ece18e944d35
-> > > > 
-> > > > Best regards,
-> > > 
-> > 
-> 
+

@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299031;
-	b=TO0qYOXyDc++t9JjwAH6Vc0U/0RvU9OAAJStD2sr603WUeanU+atWUXYcRpKQhLl7QRE
-	 eIhHU7PlHBuLh3dtMUmhqnyOOZsvaPNlO0LcUOmAk3NHqPNV6wllhLX6/wWhwSCJLL53m
-	 MKur6ddLOLHzjLIAqK9OirVl6l1iLNlQqIYqWLMvZWKbLhhG1mvbcYNCCrUPN7sfVSOpG
-	 iR8AFN/EdrYTUBl6+jg7IWjxae1z/Cwskp/iMVUHoxxG2MAKN98J6CcF+RrvIahMUMRoS
-	 plnZPu0NKU5w0lMo4Oq+cUz1ze7R0Sh8kY5i7YtG7bhrQs7hF4JP/TjAtfgg9w2OOBQ==
+	t=1796304516;
+	b=YcHqajUFpx5IBX1bPSBqNEx4ZTw/YE1NJTUkZHwiesM5HqBqorpFsX7Ov7Ck8gJQY935
+	 79/2UkhEVSfqhcV47AI9O6CxPIW6jJjdfMxBrkejAI5L7fhCamHSB6HYZnXStShvLm05N
+	 Wbno2KXTVVj/ikoLivVkLcD3JHB+6WTmKRDF7F0eI4GDy4Lv/TGVwbMJpQwhGta6Nr9DI
+	 riRNDWZ20h7DhEFrVHbTgt/X26GSHj85hCAf7yLih5hUyoLid8HAheJrZiLOIUzX+BUda
+	 36ft/1YSxKzpFY4BJXjXiWzkWhD8olLiPLf97hhj714aNcpPomnxq4My/oUxKGRbVEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299031;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9AbaXH6Dc4uJqswK5EbmOVmk6yyUzkhaoB0qZrVTxSY=;
-	b=XyGuK8z1Gb3lCqqbFj/zAlMIby/vnpkxiWz0Rz2vCrC0aVYUTIHjiXu+rjc2Fnm5Cc/+
-	 81E/4NOHfCouYPhZ88K81wypm7xtR7503GR6H+S07rcm9cHn5m7f63KPI+K8aUDVbAbR+
-	 h8khIBrjqVBeBo85VzoKgcLKiKTOQ/6a+DJfmeTK6x+wbprz3JVLw2IWB5GBPGm/hWXL0
-	 R2Gof6GZf6fGdf3e9mRCrOZ9did4QL/BxDL5smj0xKP6FPKfxiHlsMa2d+/9eadTeskr/
-	 Xe0H0Wea5qUZGo/sjN6ayggvd9S4ANX/bU/B5Z4X32uSdoHyscR5vlE4FPUKj1aAo5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304516;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=GixTchxndVWIITo+L1PL3EcF+QHL/5EewdQMwUpkNE+0w6x+U/NMHIKi+VPe8W2x5T7i
+	 KPHQ7lghtjkmbm15L0m0WSyBBeETfHLxBU0I237lLrbAq66pu/dnaOVx6ciA+zaVsjuvh
+	 GKhMR2lh4vilOBkcE9RYHmnyqCP/NtE3GTMaA+MrFhud9vzBGlDNKFiqbOJjPC5Zy7zcg
+	 8cRca3B2Rtqmr+sVumxU5YNKBwb9yPQ9htTKBoGKGQcGmPuc6T4ktk7Qkj2tihnZXokQE
+	 QklOnb6n8YRnNPjWJoy1nwPRc5+NMi3cEVrGgzen+yI3+za0miASR+D0e03JVPaVzfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWhGR7ZP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gGY8VHYc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nZ0w4Vy8;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0cNaybu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTva1eyT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41277606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 11:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EE4606A322;
+	Thu,  3 Dec 2026 13:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EE4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWhGR7ZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70FB1F00896
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 11:57:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299030;
-	bh=9AbaXH6Dc4uJqswK5EbmOVmk6yyUzkhaoB0qZrVTxSY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jWhGR7ZP83vyrKzd2IMbXvw6bN73YTZAbtb5FsT9SgFKXNVDy4ssu5MquqrEW4mMS
-	 u7DKmdUrzXND8Z1mEtlNTSzqGdyRrmTbJAm+FKUH/GHpOMf+ejf1MvURL3hEajXg7X
-	 ZIRjxRswTCAsVDlTeSuwo3dUmqRkTBpMe5HHHy0Oj2QMuzqumUgnQCsSr87aV443ay
-	 kY1HO8t+SltSB45Cgde12FVDZ2CiOm4HOP7flEqG7hKmaUqyErnG4BoMOVk6VhYPpe
-	 znlW4noGpIgwjPizM55HmlYhtyIG8z6lEyIwpMkQOjMDp5U0Om48Wbx/y8hkshXlXb
-	 4+33E8bCW/ueQ==
-Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7d2da166818so8513265137.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 03:57:10 -0800 (PST)
-X-Gm-Message-State: APuU4Z82wYx0WLMfnx2mcCGtlt92IxjSPM+9GJddOu4PI3Ysg4I28VWu
-	SdoQiSPugQtr9khSEy6eSrDldL6Eh6HZClEQZSg0w3z9galxr4EHbN/+n6rbJJoP2RmfAl87742
-	itw9girTbW6dDs1EoLdaop7MOt898CbM=
-X-Received: by 2002:a05:6102:14a3:b0:7d2:c903:515d with SMTP id
- ada2fe7eead31-7d7393ae1e1mr33487817137.7.1796299030131; Thu, 03 Dec 2026
- 03:57:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gGY8VHYc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nZ0w4Vy8;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0cNaybu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTva1eyT
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id CF6145CDCF;
+	Thu,  3 Dec 2026 13:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796304513; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=gGY8VHYca9B7IqEmvySNybT57n40CDAw+pyluWqdus82PvdakwCPD+uzkpvbHYfjtPMMXe
+	PSeGkEIEQGMj504MZ8M7juvcBXqWNzqgUH2xkY2KUNolfim04jqxvXgKbII23mwBoQlFpQ
+	5Vm5S/bk7iyzXvaC+5Lwl8VFCEv13Xs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796304513;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=nZ0w4Vy8fWbGXFjTgOTy05Z0jAsAYoWhKyb6VWsT9xTOEQ1JzsoLXTWUhxhCdyZyU/BSK3
+	Z0/AWvRxoUoCYtAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796304510; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=G0cNaybuJC8YqgJop3WGW0kT9x8L1cNEFr2+g8O8FJJGx28YMhHMr5cjRriGh9n5UiSZ6A
+	yzZnNZUUrkRPu6wZ4vUntpGXkmPsvLfWenWJWSNVBoFVbitQsx/EjfSAM+lFEDqibFRYpp
+	EFfUmaNPogQuTNKNYwBS0KTOOj3Gyqw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796304510;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
+	b=KTva1eyTnlW4nwCKTA13+7U9nX5v9x189mxf79zITgu0Ii+2UBX8suiMDqCcAXUbo0Kld8
+	FqZ02QccWmQsiGBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4FD3134F6;
+	Thu,  3 Dec 2026 13:28:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id zKroGH1uEWsBXQAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Thu, 03 Dec 2026 13:28:29 +0000
+Date: Thu, 3 Dec 2026 13:28:27 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Brahmajit Das <listout@listout.xyz>
+Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, quwenruo.btrfs@gmx.com, 
+	clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
+	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>, 
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+Message-ID: <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+References: <20261202041853.4184717-1-listout@listout.xyz>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,171 +111,106 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202160202.398649-1-mc@raidlab.org>
-In-Reply-To: <20261202160202.398649-1-mc@raidlab.org>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Thu, 3 Dec 2026 11:56:34 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4f4Oj=cR+bYGtFkQUkc_42UB3b6anL_v3+TnT1TNQsXg@mail.gmail.com>
-X-Gm-Features: Aa3M54oMYWhmqyk-xjoCSick74Vw87yyzq6tHjtMRGlAb_WuI2TIiikQvLiyE5I
-Message-ID: <CAL3q7H4f4Oj=cR+bYGtFkQUkc_42UB3b6anL_v3+TnT1TNQsXg@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: fix fsync returning before the log is committed
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
-	Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202041853.4184717-1-listout@listout.xyz>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	ARC_NA(0.00)[];
+	TAGGED_RCPT(0.00)[d6f123d4060990f0f3ff];
+	FREEMAIL_ENVRCPT(0.00)[gmx.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,vger.kernel.org,gmx.com,fb.com,kernel.org,ziepe.ca,nvidia.com,redhat.com,kvack.org,googlegroups.com,suse.de,syzkaller.appspotmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.80
 
-On Wed, Dec 2, 2026 at 4:03=E2=80=AFPM Miroslav Cimerman <mc@raidlab.org> w=
-rote:
->
-> btrfs_inode_in_log() lets fsync return 0 without syncing the log if the
-> inode was logged after its last change and that log is committed:
->
->   last_sub_trans <=3D inode->last_log_commit
->   last_sub_trans <=3D root->last_log_commit
->
-> However, last_sub_trans is the log transaction of the inode's last
-> change, not the one the inode was logged into. The two differ when an
-> fsync of another inode commits the log in between. The second check
-> then passes while the log transaction that holds the inode is still
-> being committed:
->
->   inode F changed in log transaction 0
->   fsync of another inode commits log 0, root->last_log_commit =3D 0
->
->   fsync A of F                        fsync B of F
->
->   btrfs_log_inode()
->     log F into log transaction 1
->     inode->last_log_commit =3D 0
->   btrfs_inode_unlock()
->   btrfs_sync_log()
->     btrfs_write_marked_extents()
->                                       btrfs_sync_file()
->                                         skip_inode_logging()
->                                           btrfs_inode_in_log() =3D=3D tru=
-e
->                                         return 0
->     write_all_supers()
->     root->last_log_commit =3D 1
->
-> The same happens inside log transaction 0 without another fsync.
-> btrfs_add_log_tree() sets root->last_log_commit to 0 before log
-> transaction 0 is committed, so an inode changed and logged in it passes
-> both checks as soon as it is logged.
->
-> A power failure before fsync A's log commit completes loses the data
-> that fsync B reported as durable.
->
-> Start root->last_log_commit at -1, as log_transid_committed already
-> does, and when btrfs_log_inode() logs an inode, set last_sub_trans to
-> the log transaction it was logged into. A later change is still caught.
-> btrfs_set_inode_last_trans() lowers last_log_commit when the inode item
-> is updated, and a write that is not complete yet is in the ordered
-> extent list of the next fsync. With the -1 start, root->last_log_commit
-> is always below the log transaction being committed, so the ASSERT in
-> btrfs_sync_log() can use <.
->
-> Fixes: 257c62e1bce0 ("Btrfs: avoid tree log commit when there are no chan=
-ges")
-> CC: stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+On Wed, Dec 02, 2026 at 09:48:53AM +0530, Brahmajit Das wrote:
+> From: Brahmajit Das <bdas@suse.de>
+> 
+> syzbot reported an assertion failure in wait_subpage_spinlock():
+> 
+>   assertion failed: folio_test_private(folio) && folio_get_private(folio),
+>   in fs/btrfs/inode.c:7616
+>   kernel BUG at fs/btrfs/inode.c:7616!
+>   Call Trace:
+>    btrfs_invalidate_folio+0x26e/0xc50
+>    extent_writepage fs/btrfs/extent_io.c:2058 [inline]
+>    extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
+>    btrfs_writepages+0x129f/0x28c0
+>    do_writepages+0x338/0x560
+>    filemap_fdatawrite_range+0x1ef/0x2f0
+>    btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
+>    btrfs_page_mkwrite+0x856/0x1a40
+>    ...
+>    __gup_longterm_locked+0x1032/0x15c0
+>    ...
+>    blkdev_direct_IO+0x121d/0x17b0
+>    aio_read+0x33a/0x4d0
+> 
+> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
+> file, while the same file is being truncated.
+> 
+> A dirty folio of a btrfs data inode is expected to have folio::private,
+> but a folio can lose it while it stays in the page cache and is pinned
+> by an in-flight O_DIRECT read, e.g.:
+> 
+>   truncate_inode_partial_folio()
+>     folio_invalidate(folio, offset, length)
+>       btrfs_invalidate_folio()
+>         btrfs_release_folio()          /* folio is clean */
+>           __btrfs_release_folio()
+>             clear_folio_extent_mapped()
+>     folio_split_or_unmap()
+>       folio_split()                    /* fails, the folio is pinned */
+> 
+> or from any failed large folio split, as __folio_freeze_split_file()
+> calls filemap_release_folio() before folio_ref_freeze().
+> 
+> When the read completes, the folio is re-dirtied without notifying the
+> fs:
+> 
+>   bio_release_pages()
+>     folio_mark_dirty()
+>       btrfs_data_dirty_folio()
+>         filemap_dirty_folio()
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+FWIW, this sounds like a variant of
+https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+(which I will respin soon)
 
-I've made a few tweaks to the changelog to make it easier to
-follow/read and pushed it to for-next on github.
-Thanks.
+> 
+> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+> touch any btrfs state, and the next writeback calls folio_invalidate()
+> on a folio without private, triggering the above ASSERT() in the
 
-> ---
-> Found with FuzzyRAID, a fault-injection tester for RAID.
->
-> Reproduced on for-next with a test-only delay at the start of
-> btrfs_sync_log(): after a fresh mount, a direct write, fsync A of the
-> file (delayed), then fsync B of the same file, then a power failure
-> right after fsync B returned (dm-flakey dropping writes). Also with an
-> fsync of another file between the write and fsync A. The write is lost
-> on stock and kept with the fix.
->
-> Backport note: the btrfs_log_inode() hunk needs the logging_new_name
-> check from bfe3d755ef7c ("btrfs: do not update last_log_commit when
-> logging inode due to a new name"). Without it, inodes logged under
-> btrfs_log_new_name() get ctx->log_transid 0.
->
-> This patch was prepared with help from an LLM.
->
->  fs/btrfs/btrfs_inode.h | 2 +-
->  fs/btrfs/disk-io.c     | 2 +-
->  fs/btrfs/tree-log.c    | 9 +++++----
->  3 files changed, 7 insertions(+), 6 deletions(-)
->
-> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-> index c9893a1e433b..289d29a25915 100644
-> --- a/fs/btrfs/btrfs_inode.h
-> +++ b/fs/btrfs/btrfs_inode.h
-> @@ -215,7 +215,7 @@ struct btrfs_inode {
->         u64 logged_trans;
->
->         /*
-> -        * Log transaction ID when this inode was last modified.
-> +        * Log transaction ID when this inode was last modified or logged=
-.
->          * Protected by 'lock'.
->          */
->         int last_sub_trans;
-> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-> index fde9f4c4ea11..0b9868b3f60b 100644
-> --- a/fs/btrfs/disk-io.c
-> +++ b/fs/btrfs/disk-io.c
-> @@ -991,7 +991,7 @@ int btrfs_add_log_tree(struct btrfs_trans_handle *tra=
-ns,
->         root->log_root =3D log_root;
->         btrfs_set_root_log_transid(root, 0);
->         root->log_transid_committed =3D -1;
-> -       btrfs_set_root_last_log_commit(root, 0);
-> +       btrfs_set_root_last_log_commit(root, -1);
->         return 0;
->  }
->
-> diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-> index 2a014087dd83..4c7cd9059ee8 100644
-> --- a/fs/btrfs/tree-log.c
-> +++ b/fs/btrfs/tree-log.c
-> @@ -3575,10 +3575,9 @@ int btrfs_sync_log(struct btrfs_trans_handle *tran=
-s,
->          * root->log_commit[index1] to false and any task attempting to s=
-ync the
->          * log must wait for the previous log transaction to commit if it=
-'s
->          * still in progress or wait for the current log transaction comm=
-it if
-> -        * someone else already started it. We use <=3D and not < because=
- the
-> -        * first log transaction has an ID of 0.
-> +        * someone else already started it.
->          */
-> -       ASSERT(btrfs_get_root_last_log_commit(root) <=3D log_transid,
-> +       ASSERT(btrfs_get_root_last_log_commit(root) < log_transid,
->                "last_log_commit(root)=3D%d log_transid=3D%d",
->                btrfs_get_root_last_log_commit(root), log_transid);
->         btrfs_set_root_last_log_commit(root, log_transid);
-> @@ -7271,8 +7270,10 @@ static int btrfs_log_inode(struct btrfs_trans_hand=
-le *trans,
->          *    a power failure unless the log was synced as part of an fsy=
-nc
->          *    against any other unrelated inode.
->          */
-> -       if (!ctx->logging_new_name && log_mode !=3D LOG_INODE_EXISTS)
-> +       if (!ctx->logging_new_name && log_mode !=3D LOG_INODE_EXISTS) {
-> +               inode->last_sub_trans =3D ctx->log_transid;
->                 inode->last_log_commit =3D inode->last_sub_trans;
-> +       }
->         spin_unlock(&inode->lock);
->
->         /*
->
-> base-commit: 6dc1b4de5a72572f84cc3af901172205d2b82ff2
-> --
-> 2.53.0
->
->
+? why is writeback calling folio_invalidate()?
+
+> bs < folio size case.  If the folio straddles EOF,
+> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
+> instead.
+> 
+> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
+> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
+
+NAK to this approach. I need to think about folio_invalidate() and its
+interaction with GUP a little harder.
+
+-- 
+Pedro

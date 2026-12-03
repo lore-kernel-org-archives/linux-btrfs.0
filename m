@@ -1,42 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281743;
-	b=ZKOd2Y6JCueyCn1hHob6jT0Z/ozypLDgRT8T9wzp8OfxbOmdbVNWhOnamnhOzdRuXO07
-	 1vLMHeGdbJ5jXriJmRh5yPGrljQsjfvDdPbDQh6agsMNvuGFXIG4vIfCC4t1+RmvKfrA9
-	 BNGomGcu98WjwyBb7uRj6qVAEQGlHphzoxwRTwqus/Ql4DO9FL6wybhSaOr5KzDeZeW8Y
-	 3gpduht6hubWi7TRAF5xIm306vIDQDyr2Ner0kkwpXYYXknNI4w0ytJDGtZIsQYhInE0l
-	 O14UFRqcBYf0OF4Dqt9J1u7JKSt3gSskgiBjI/kjNPibXh06kWZPihcSicNl1SGbu+A==
+	t=1796281965;
+	b=w960g7fstr9VXfbiS6GO77InXS3iChurGBr73t2yPvQkiC95nb1vKqCail3kY+/Irby4
+	 +1vXnjnwfJgDfgSg5JPIkt3OQ0Ual5dlWyGO1fmi+ipjvnzETx2uIwnrnBnnSEugrxtg6
+	 qFQDWg1WqYkZ5Y9g1ko3plkFqsGj7ItQqDGxJLdkc9ho40WuMQQUQW79nYaBsoSK2U+GP
+	 N15+3ZXzx6imXtBrwLKk+UqxJ0GcW6TTjSBy+qooCnBBWtn2QcQEi9klxqtFA7c/h8k4G
+	 PgMjDTq++6Lj0UeHkpbOXEc9tjSvpM0rFpOAsacI26PuVvtHvAGzdkL00k5H7kL3M3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281743;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rUCpRHuAL1pQqek8B1fnxfDGA4tIUKWlKWfQWuq+F7Y=;
-	b=jVIGvFMsXdmwoB/Q8drKEIW2WBnoRcw1RT0347Ky3vhe5v9XXFSKY8jItS+uk4AOns4V
-	 r/l5l3DryEr55hXkUqAH32kJpki4Q2byR9qfkjOM4xNDidj7lfLohejN3UQkavsk7pSGh
-	 0dZ1aJMTyUMvwlm257GIED4yXOJxarv/QBZvZDE9sFGtIF4RpguV3G0fE7gxhcF6eEv1T
-	 jB6he0evURWIKKFsHVSj6HNHr4BhfPY+sgu8KjFgv05ZoFjFtEwUVtt8hlLXThFIxlA1N
-	 tEapgDZwyQLYmKnh6yvUlYQ8f6THvjzN8tV48JCFrU8VuiU+NdLQpYMETyeEROHczgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=gd0EBdqQrgFJtmw+hXthTegh2JELdLlLs5uBJplpKzg=;
+	b=ENf8lezuzeBU19YuTtsBmY6u5AnDFNzawtIv4tRhy2cERGiJvuVLv6J7kJb9faOez+PF
+	 8s7QgkteFSY59jxglSGjU+h/PZOr4qnRG0VQvR4Qxt66+2/TSLAOhd55ZLubG3TUzQ2X3
+	 aVy47hR8u4rgGs0DN7TxyMhY4FKCwc7McuA+Oymv2FN0k3NdC7h2nnMKi5W2WKRtEZ7lZ
+	 G7KpwFxwLlEXaxkfayroQo+aKjsMHlvdfYDBEGlRHQWW8rzBqg+tsBhnzcXyWajL8CYa+
+	 bZYDIwaptitsdt0byap0r9SNeEzJtS5VFEUoVhrzaFbE4njJ7o/IgOMf6nK95DrmwTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=umail.furryterror.org;
-	spf=pass smtp.mailfrom=drax.hungrycats.org;
-	arc=none smtp.remote-ip=174.142.148.226
-Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5E81606A32C
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 07:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E81606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
-Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
-	id B5D9F1D30FEB; Thu, 03 Dec 2026 02:08:55 -0500 (EST)
-Date: Thu, 3 Dec 2026 02:08:55 -0500
-From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
-To: Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org, Wesley Atwell <atwellwea@gmail.com>
-Subject: Re: [PATCH 2/2] btrfs: scrub: report read-only and failed write
- correctly
-Message-ID: <axEVh4dwEuc2Bc54@hungrycats.org>
-References: <cover.1795905947.git.wqu@suse.com>
- <273c73599265203d74dda885dec9f5645609dd97.1795905947.git.wqu@suse.com>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnV9s1Uf;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23046606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 07:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23046606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnV9s1Uf
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f1a4443407so546265ad.3
+        for <linux-btrfs@vger.kernel.org>; Wed, 02 Dec 2026 23:12:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796281964; x=1796886764; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gd0EBdqQrgFJtmw+hXthTegh2JELdLlLs5uBJplpKzg=;
+        b=mnV9s1Ufo/YaggcUjl4tzLbpr+0NpuNHAISuF1kmSfPY1fy9Orz5vA/gqm7jMP7weI
+         FHXhcPHqIvM2iYSgAoH53jM78Li1KTDSVsY3Fv0NzaRB2rVBgmIk5Lf87R7wHHdmgQB7
+         9o+uV86EQ+jH0r7qW4qXUFfl+xgKmPskksg1WNT7q3oo2uXxTkTNFpHef19pd89WB2JN
+         5HSiONbEzNMawzqwFCTD6XXcbSjyOOAcWY3UyHaSjqo2U/QNtBD0EnoSQxBVhmexs2xf
+         e3TbO/YG2fYVZUxz5OFg5kRJTsvPiETHMsnSVcLyQsnDVnI8t6a7HLTulrur0rLWPaUI
+         TIOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281964; x=1796886764;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gd0EBdqQrgFJtmw+hXthTegh2JELdLlLs5uBJplpKzg=;
+        b=EbAt/B/5X75Z38fSOcvc2g38DRE/BCxl2ReW0skmGEjBy4geFsCnLBQ9EWDI1NGnHh
+         z4mC7SVTC421s06dIxXAFDq5YlMOohXg70086Huc58gPhXCseNR2XJkGezLRINS7fPFB
+         2a6Tb048+j2i4xOL4xM4gFnElujbcB626LWH5VV+6LGx5Camcac29nilOj8NQ9jcaXrg
+         2RArTwnmKewqRb8ZH4zYJlOvDNHKtpOTPeYuWZkmj4SMq4RhlgvVZ+Yy4N4LK4KLU0ym
+         IvecwAFjNmmx5DrPDlKY3MstviAYcgFH876V5p5NC7sHsISoOOZ2lMPfAiZ91YEBiHn6
+         ADBA==
+X-Gm-Message-State: APuU4Z/CDi9hG3o/ZT6msCrQkVxDLa3IoXKeF/BNCPA7o/CCdI2Mh0hh
+	LL9f+Nlci0Pok6N66AUUY7Bdqkds7QLLYUNjj9otx2EMIn68l1bDuaaU
+X-Gm-Gg: AZFdTZeSnFJKmUxPMrlqzaGCS6kjb2BvJ96FtCobjKK3ZyX7eSlPWXZ/RexsAdU75Y3
+	/XcbQFHwb2XgnYJ3eJFIrcrnoT8n38faM814ecE04KBd0l/09AwQSUsrhG5WhW6EdpuhT352jNm
+	IP0iQ/eU3hvi3OyBryYiXSvPX3r4fk203Ztcxw6PABzhCHuiflkhynCMc0Ji1ME+5UuHyaAb2dW
+	iV4BarEoOmDvrD4lYQ7NypsUCWBUzZM4+QP9jgy7IbLeOkvoKmcynPtX7WoekmKcWl9QWvbmDgp
+	f12D8Y7OGH6CA4OdLKeRgOZ/C4o0eor6WUKJkjgWKv9tUG+vO+4NidoaRis5sbA5ToA7gzuLmt9
+	9vJjr9VRMMJmX3h9RJGaiY0zuhJ8HvS61PmuOR545Efzj6V5FiBtrJRfbCbSJfmheqIL7/Jj/bI
+	5vPLSv3nThM8vfsqMmqw2YMvWVMgp+vKwdr06CJse19ZOLP+5Domvatc1PLoR6p+4iqYN3E4sLe
+	WnMzzlkh2rQGJ2NC9yKrH9alHiWU4NVhaGerly2ZWjReEPwxGaSFxjIWHSlfgs7VqLf7FL0Nxw/
+	iLJAkSBXgMnmUw35fdJnBPHGkcwpchqOWlPkLXIUoWrjSUybBGkXqn3uxDfdd6Jn9arPpvjoZfq
+	d81xh9CQZuyr7UEGokgmsqHCPPUTaRa4PlxVf2boRfFMiZ6Fft/X4
+X-Received: by 2002:a17:902:cec4:b0:2ed:18cc:d3ac with SMTP id d9443c01a7336-2f03f1767c7mr472966955ad.16.1796281964234;
+        Wed, 02 Dec 2026 23:12:44 -0800 (PST)
+Received: from ?IPV6:2406:7400:56:7a06:68f8:3f02:14c:d31d? ([2406:7400:56:7a06:68f8:3f02:14c:d31d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84364sm217750605ad.5.2026.12.02.23.12.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 23:12:43 -0800 (PST)
+Message-ID: <85cbb7fe-079f-4492-a888-34ee3f4027b6@gmail.com>
+Date: Thu, 3 Dec 2026 12:42:39 +0530
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -46,238 +91,68 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <273c73599265203d74dda885dec9f5645609dd97.1795905947.git.wqu@suse.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] btrfs: add NOCOMPRESS defrag regression coverage
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Anand Jain <asj@kernel.org>,
+ Filipe Manana <fdmanana@suse.com>, Zorro Lang <zlang@kernel.org>,
+ Qu Wenruo <wqu@suse.com>
+References: <20261025-b4-btrfs-nocomp-v2-v2-0-628c1986f9b9@gmail.com>
+Content-Language: en-US
+From: Dhruva G <goledhruva@gmail.com>
+In-Reply-To: <20261025-b4-btrfs-nocomp-v2-v2-0-628c1986f9b9@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 09:16:07AM +1030, Qu Wenruo wrote:
-> As long as there is a good copy, scrub will report a corrupted block as
-> repaired. But this can be wrong in the following cases:
+On 25-10-2026 22:51, Dhruva Gole via B4 Relay wrote:
+> Add three tests for btrfs filesystem defragment --nocomp: range and EOF
+> handling, preservation of holes and preallocation, and inline eligibility
+> and short EOF tails. Check extent layouts and file contents after remount.
 > 
-> - Read-only scrub
->   The corruption is repairable but no write is submitted, so the
->   corruption is still there.
+> Changes in v2 (thanks to Qu Wenruo and Filipe Manana):
+> - Replace the private helper framework and C ioctl probe with direct
+>   btrfs-progs, xfs_io and md5sum calls checked against golden output.
+> - Move the capability probe to _require_btrfs_defrag_nocompress() in
+>   common/btrfs.
+> - Use a test-local FIEMAP filter preserving all flags, including INLINE,
+>   as suggested by Qu; leave the shared filter interface unchanged.
+> - Improve naming of variables/ filenames to be more descriptive
 > 
-> - Write failure
->   Write is submitted but failed, so the corruption is still there.
+> v1: https://lore.kernel.org/linux-btrfs/b99615bd-9b7c-48b6-ac70-d450a606388c@gmail.com/
 > 
-> Fix the mismatch and strictly follow the UABI by:
-> 
-> - Add is_sector_corrected() helper to report the repairbility
->   This also changes the error message, now we put the repairbility
->   report at the end.
-> 
->   This will affect scripts parsing the kernel dmesg for scrub errors,
->   but those messages can be rate limited in the first place, so it's not
->   a reliable tool for monitoring.
-> 
->   Please note that, for zoned btrfs the corrupted block will be reported
->   as "fixed up", as long as there is a good copy, no matter if the
->   relocation succeeded or not.
->   This is the existing behavior, this patch is not making it worse or
->   better.
-> 
-> - Treat read-only and failed write as uncorrectable errors
->   The UABI only mentioned write failure. So read-only scrub behavior is
->   undefined.
-
-It's defined in include/uapi/linux/btrfs.h as:
-
-__u64 uncorrectable_errors;	/* # of errors where either no intact
-				 * copy was found or the writeback
-				 * failed */
-__u64 corrected_errors;		/* # of errors corrected */
-
-uncorrectable_errors clearly excludes errors where any intact copy
-is found.  "Writeback failed" can't occur on a read-only scrub since
-there is no writeback attempted.
-
-An argument could be made that corrected_errors should always be exactly
-zero on a read-only scrub according to its definition, but that would
-give read-only scrub nowhere to report correctable errors at all.
-That's much less useful than the current behavior.
-
-Instead, I'd prefer to define corrected_errors as the complement of
-uncorrectable_errors, which already says what it excludes: an error is
-corrected if an intact copy was found and no writeback of it failed.
-On a read-write scrub that means it was repaired.  On a read-only
-scrub, where no writeback is attempted, it means it could have been.
-
-That keeps the read-only behavior from 6.4, and it agrees with the half
-of this patch that counts a failed repair write as uncorrectable.
-
->   Here I treat read-only the same as write failure.
-
-As a user, that's really unexpected.  With this change, if I have a
-device with correctable errors, a read-only scrub will tell me they are
-all uncorrectable, which doesn't reflect reality at all.
-
-If my device management workflow has used read-only scrub since 6.4,
-then after this change I might abandon a degraded but still healthy
-filesystem, believing its data to be permanently lost, because I didn't
-know about the change in uncorrectable_errors meaning.
-
-To me, "uncorrectable" means "correction is not possible," not "correction
-was possible, but we have chosen not to do it."  The kernel has behaved
-this way since the 6.4 scrub rewrite.  e02ee89baa66 ("btrfs: scrub:
-switch scrub_simple_mirror() to scrub_stripe infrastructure") started
-counting corrected and uncorrectable errors in read-only scrub, and
-1f2030ff6e49 ("btrfs: scrub: respect the read-only flag during repair")
-kept reporting repairable sectors as corrected on a read-only scrub,
-noting the compromise.  That behavior has been much more useful in
-practice.
-
-I expect that a read-only scrub would report the same number of
-errors that could or could not have been corrected as if I had done a
-read-write scrub (assuming the device would accept all repair writes,
-which a read-only scrub has no business trying to predict).
-
-Knowing that I had requested a read-only scrub, I would know that the
-counts are advisory, and are a prediction of what is possible, instead
-of a report of work actually done.
-
-> The current limit is that btrfs_scrub_progress has no way to tell if a
-> block can be repairable but not repaired.
-> 
-> In the long run we should expand btrfs_scrub_progress, but that will be
-> a UABI change, and require a dedicated series.
-
-If the UAPI is redesigned, then we can get these counters separated,
-and we can have unambiguous counts of attempted and successful reads,
-and possible and completed repair writes.  Four fields, no mode-specific
-meaning.
-
-Until then, the historical meanings of the legacy counters should not
-change too drastically, especially by removing already useful behavior.
-
-A UAPI redesign would also be a chance to fix the units of
-data_bytes_scrubbed and tree_bytes_scrubbed.  They count only sectors
-that hold extents on the device being scrubbed, without RAID56 parity,
-while the only per-device size userspace can get is the space allocated
-to chunks, including their free space and parity.  Userspace can't
-calculate a correct percentage done for a running scrub.  A counter of
-bytes read from the device, or a total to scrub reported by the kernel,
-would fix that.
-
-> Reported-by: Wesley Atwell <atwellwea@gmail.com>
-> Link: https://lore.kernel.org/linux-btrfs/20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com/
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
+> Signed-off-by: Dhruva Gole <goledhruva@gmail.com>
 > ---
->  fs/btrfs/scrub.c | 60 +++++++++++++++++++++++++++++++++++-------------
->  1 file changed, 44 insertions(+), 16 deletions(-)
+
+Hi all,
+
+Gentle ping on this series adding NOCOMPRESS defrag regression coverage.
+When you have a chance, I’d appreciate any feedback.
+
+Please let me know if a rebase would help with review.
+
+Thanks,
+Dhruva
+
+> Dhruva Gole (3):
+>       btrfs: exercise NOCOMPRESS range and EOF handling
+>       btrfs: check NOCOMPRESS preserves holes and preallocation
+>       btrfs: cover NOCOMPRESS inline eligibility and short tails
 > 
-> diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-> index 9ce22c069a96..5c633d7c8e1e 100644
-> --- a/fs/btrfs/scrub.c
-> +++ b/fs/btrfs/scrub.c
-> @@ -1014,6 +1014,23 @@ static void scrub_stripe_submit_repair_read(struct scrub_stripe *stripe,
->  		scrub_stripe_put_io(stripe);
->  }
->  
-> +static bool is_sector_corrected(const struct scrub_ctx *sctx,
-> +				const struct scrub_stripe *stripe,
-> +				unsigned int sector_nr,
-> +				const char **desc_ret)
-> +{
-> +	if (sctx->readonly) {
-> +		*desc_ret = "repairable but read-only scrub";
-> +		return false;
-> +	}
-> +	if (test_bit(sector_nr, &stripe->write_error_bitmap)) {
-> +		*desc_ret = "repairable but write failed";
-> +		return false;
-> +	}
-> +	*desc_ret = "fixed up";
-> +	return true;
-> +}
-> +
->  static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
->  				       struct scrub_stripe *stripe,
->  				       const struct scrub_error_records *errors)
-> @@ -1023,7 +1040,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
->  	struct btrfs_fs_info *fs_info = sctx->fs_info;
->  	struct btrfs_device *dev = NULL;
->  	const unsigned long extent_bitmap = scrub_bitmap_read_has_extent(stripe);
-> -	const unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
-> +	unsigned long error_bitmap = scrub_bitmap_read_error(stripe);
->  	u64 physical = 0;
->  	int nr_data_sectors = 0;
->  	int nr_meta_sectors = 0;
-> @@ -1068,7 +1085,7 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
->  					   ((u64)sector_nr << fs_info->sectorsize_bits);
->  		const u64 sector_physical = physical +
->  					   ((u64)sector_nr << fs_info->sectorsize_bits);
-> -		bool repaired = false;
-> +		bool has_good_copy = false;
->  
->  		if (scrub_bitmap_test_bit_is_metadata(stripe, sector_nr)) {
->  			nr_meta_sectors++;
-> @@ -1079,30 +1096,41 @@ static void scrub_stripe_report_errors(struct scrub_ctx *sctx,
->  		}
->  
->  		if (test_bit(sector_nr, &errors->init_error_bitmap) &&
-> -		    !test_bit(sector_nr, &error_bitmap)) {
-> -			nr_repaired_sectors++;
-> -			repaired = true;
-> -		}
-> +		    !test_bit(sector_nr, &error_bitmap))
-> +			has_good_copy = true;
->  
->  		/* Good sector from the beginning, nothing need to be done. */
->  		if (!test_bit(sector_nr, &errors->init_error_bitmap))
->  			continue;
->  
->  		/*
-> -		 * Report error for the corrupted sectors.  If repaired, just
-> -		 * output the message of repaired message.
-> +		 * Report error for the corrupted sectors.  If repairable, just
-> +		 * output the message.
->  		 */
-> -		if (repaired) {
-> -			if (dev) {
-> +		if (has_good_copy) {
-> +			const char *desc;
-> +			const bool corrected = is_sector_corrected(sctx, stripe,
-> +								   sector_nr, &desc);
-> +
-> +			if (dev)
->  				btrfs_err_rl(fs_info,
-> -		"scrub: fixed up error at logical %llu on dev %s physical %llu",
-
-Do we _need_ to change this?  I have regression tests and monitoring
-scripts that look for this message, and I suspect I'm not the only one.
-Rate limiting doesn't matter, as a single instance of this message starts
-a triage response.
-
-Please consider appending to the end of the message to indicate failed
-writes or read-only scrub.
-
-> +		"scrub: error at logical %llu on dev %s physical %llu, %s",
->  					    sector_logical, btrfs_dev_name(dev),
-> -					    sector_physical);
-> -			} else {
-> +					    sector_physical, desc);
-> +			else
->  				btrfs_err_rl(fs_info,
-> -			   "scrub: fixed up error at logical %llu on mirror %u",
-> -					    sector_logical, stripe->mirror_num);
-> -			}
-> +		"scrub: error at logical %llu on mirror %u, %s",
-> +					    sector_logical, stripe->mirror_num,
-> +					    desc);
-> +
-> +			/*
-> +			 * If not repaired, the block should be reported as
-> +			 * uncorrectable.
-> +			 */
-> +			if (!corrected)
-> +				set_bit(sector_nr, &error_bitmap);
-> +			else
-> +				nr_repaired_sectors++;
->  			continue;
->  		}
->  
-> -- 
-> 2.56.1
+>  common/btrfs        | 14 +++++++++
+>  tests/btrfs/355     | 76 +++++++++++++++++++++++++++++++++++++++++++++++++
+>  tests/btrfs/355.out | 45 +++++++++++++++++++++++++++++
+>  tests/btrfs/356     | 64 ++++++++++++++++++++++++++++++++++++++++++
+>  tests/btrfs/356.out | 28 ++++++++++++++++++
+>  tests/btrfs/357     | 81 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  tests/btrfs/357.out | 39 ++++++++++++++++++++++++++
+>  7 files changed, 347 insertions(+)
+> ---
+> base-commit: 3e1ee800e52a0f53d7d9a7809be1ffc80ec1788f
+> change-id: 20261025-b4-btrfs-nocomp-v2-8bf8f633623a
+> 
+> Best regards,
+> --  
+> Dhruva Gole <goledhruva@gmail.com>
 > 
 > 
+

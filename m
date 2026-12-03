@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330976;
-	b=uCVBLsf7eXj8hpHnciyX707X8jIxCjHTvZXsvOOnBWGc0UBRzkkojnIKceZOw+vegMjw
-	 +1FCmGl+FGFDo9UXIp6+Xx0v7ReHqGkOjebiEoDi5LPQ2J/rB3wWGAVg0PonNtcYwwPMj
-	 keVFP8eNzmPQWqHX4yIALPulRb8Dj7c8iBDmZ5Ng/iMZKAi9GdJcNd9aXp5Rj1ZXuGJBA
-	 OhUzMF9JWdm9u25TWBPuUy59kemVgfgdPJZLE/6SvMs8fBM/oGjmBfRsy9aVmgKQynmux
-	 /Ec3dZLTZrmnSRHXG1Vp+CYXTdCecU/EiAeeJgtUtdT4hBCojq3ZRXkZOX03mVV93iA==
+	t=1796331240;
+	b=BSHGO8WoC8/VhSA69cGibzAetN977JTmIYo7g4NWVJtOmkBVRXtEaMRnFHPZPppl26Oc
+	 u3t3s4go6nlYhpyMd5CvGnSZ/+xBAzssHJ4IgN1r+LcpOwLC2fkbZFSSsxTAdW+6OhQ/K
+	 OXxDc+6J2fmEvZStEoSaTWvJqiSIgZk5xmNurkK00u3zsc9KZZ4Ys4vprboaK/V1Rm7+C
+	 S09eL+Rzc+RN1LBDzQ5MrbQzsZ94DnOBHFVB/IhUVSNT4QQR8hV9yBSYbYV7vSl2y3KMw
+	 PTF01oOEQUGVmsIinnf2nKDOZNFlEh32xA5Oh9cVawzGcPoRQSKpnGFhzkLhCvDaQCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331240;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CYL52KTxT1SuLN8tP5p4Ti4wCIBRDB5K30NpYttFH7M=;
-	b=eCg0ksZBASUbpvO3G75a4EEgOzhQ17Xrw2PatulppxzfDU9hFJ9jXCp5O/3SoweC0N28
-	 DhBkD1Wk6sHrpIINLvr4eb2ktMKwVT/dOhu3YVEnxpbHZRciSx4JZmMbByW//vY+GgfD0
-	 QRdB4lsJZpvof5+ireHbQfa3pK5Z/oseAO/MQxB51wNE3SiFyshwhqzzf25SkjfpwGiQg
-	 ONaxMyaCUPq3n4ZutVBY788EGjhobtsLfZ46zP6I63173XZyjYrJgcEo+vrsPDo/xibj+
-	 cs2ljgPZ8gh1vCj7aYmEVbfONDBBWWy1lA5E5r40WRgY/tGgDq0MSyu3Yy6agZHXpVQ==
+	bh=SDOH28bAgWIjip+DrLj01pHGR/SyRsGcgBmPwLGs8Wk=;
+	b=GwWPWN1l0ycuFcOQBZ7Lgn37uLrT/QdlwA72As5MGNC8ogollR3kDX9aoixXZ/YM2So1
+	 U5iqxIllL88Gd0a9V6jKd0HvJqRjDnpK0FJffF2q4/VhzmSu8+MAktsgQ4lL+uiviqo3i
+	 WWmYefxTkA1jsvfQcUKox49oef+7lZ+266HNPAjX5QBv2Tu6UKMfiu1fik7NJH5X8yZoh
+	 5unwGlXPpHB+cE4u1OOXIeQDJQrTJUEj7QHIo1uzK1fMwxtR75foxTv3Y0302rUPhZy8m
+	 rQcX6bJfUisXAh1eCZ3Yz9D7nKqQH5LOPt77OnyJdyn3NvUIwJR9FJ9YAebT4h0mfag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OC1f75kf;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IfrkAi5+;
 	arc=none smtp.remote-ip=209.85.208.46
 Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F59606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 20:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F59606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32D5606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 20:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B32D5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OC1f75kf
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso268963a12.3
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 12:49:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IfrkAi5+
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso257071a12.3
+        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 12:53:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796330974; x=1796935774; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796331238; x=1796936038; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CYL52KTxT1SuLN8tP5p4Ti4wCIBRDB5K30NpYttFH7M=;
-        b=OC1f75kfWfG8f/IkBop9s/fTKXaRjXz4n1nCTr7T6o5ZBiQ3EHYpZ8xy/wuqaV8CWI
-         +HDtsfrQGFXIzIu0yGX/jwpp0zhemDmSawu3y3ZAePwhxa97Sc7/PVnYOVPQqTV93SFb
-         qcLAEWT4UEeE2CEhMPmdgbwIG/zxRTy4W7DplKV1MYtUe6TWD0Qa5BAiQWxImSFcmLOK
-         ELVjy8ovo5+ThoVdjkmqdJpJ6GPqERV2++qQUhNle0Jx+wYCvUY03iKEEXXRSz/RbQUf
-         aG3bUc3lG3i7wXozgwboam0BOs4at2+HI8dC8qHM/AlA/+GQcDbU91g3pgwoG7n3JCAK
-         Y+Iw==
+        bh=SDOH28bAgWIjip+DrLj01pHGR/SyRsGcgBmPwLGs8Wk=;
+        b=IfrkAi5+RryekrR4dHIIzu5VwEp8w7xKK0At+EL/OGfUdrJsk0mpaAYDhWED9HV0GB
+         Hujbb1uVEImHt9EzdzOqFUK3m4V+K6jBBAvxB6qaMVlOzcsHZc9ERl/mna6QCo0Iiz5V
+         7v4YRM9jurWUo4kdsGTXwhR+Cu/cNadSsc0KvRYMU2EbhIv1bzC1w/9T9jiaFh3et+PN
+         00yusPGAiU78MeauK3LqzZEwn0CvBFULIGKSAkUfCtQo7NIXZmZYWkB9PjIRM886av75
+         +qKlvgk95LHKNLvykPB3nJlnlVzmuCRud8FEQzaSYUeFi34gNW3Ad6TzlPe+vsLiegOs
+         EfhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796330974; x=1796935774;
+        d=1e100.net; s=20260707; t=1796331238; x=1796936038;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CYL52KTxT1SuLN8tP5p4Ti4wCIBRDB5K30NpYttFH7M=;
-        b=0q2xdsSHAFeS6irqYeaHZduVd+bWI7LZxtHqPeNNpSaqr26mZyGGcHORXdMRXJ/vEv
-         kq2s8Q4n7/0E6c4JQB0MulvlxFc+bCg/AyA0WvaTa707DH11O33Tdbbg8sTtaBmWDPEZ
-         2mwucIf+Dr9Ku9NwMKmIMtEhmRE+adxFMelkfveDOLOGsMN8gHT+FQevvs7CbM+AHq3R
-         85JFX4Mc2kkc96tX8ahlKRH4rFHy/R7sDAVFzoInlPtu/KiGvFMIjyx5C4yEz6Jht+nk
-         oQOdB67pW/hs0K6BD1/rtsJd8bzlsz8IKvoAD5uKwBZKusT3N3d0bjhQ1BpmrYSYQ4pF
-         CFWA==
-X-Forwarded-Encrypted: i=1; AL+hErGHNzkGc4MRFote2vwQ9d0TiGiHt5DfZZi/mIgBgXpaznvBtxxAsspdM/hXMM+IaUo7z4/W3vMoKWHE5g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ftzB07DAIEID601t+82vHIzBEr2ZhumdZiNdo9LHEbglNfH6l
-	vfBOXb9Ixq+GxgvFV1r32pAwN5n2ttRECX1vetUNJ/cQ1gmTaA2MFscdCU/WPwm+Jic=
-X-Gm-Gg: AZFdTZdJcfRLggBH6SOXXFle4A3Auc1v6l365NeR8nQ5etJ4A/nuU60Y4u2o+eel05H
-	NRkFthj51r8MIyBNeHtJmH3nKiMTgUMkQYazFheapIef2sbrLjmr2z0EvPT5T4qrAz3ol7rE6xX
-	4viml0KoR1PsrPHEI3RPhFByd9s2dBXTNEt+3f2sPDssuHYauYeLxF1vbV5IvKegzyVQbUveofB
-	/QysxFXgAykyFc7KUKJ7+pFev3gQv23K41a7rG6f1jYuipYqUM7dphrg2h3vn/xbkuZlBk+13eZ
-	RVduHlV7A+hMI2AvLPXTAawUnuKBY1fK0knMg9FDMi5b2XnTkNUBDWHLHTKi7V32E4Ie26tCsZx
-	0XyxWxUOPMXZk9O0HN8/LJSMLFe2mn1pyfXn7nqyM/q+hNJusymhAmdrYNF7kkwyDGrhX+TaRHF
-	tEWU9OO25t04SB1d0HuQmB2dcS2jgTJOiquGeLdYR5KBcXs+E4A/8vccX1/1ROm7NX/N2pb8bvd
-	7rKQ04ZDAW7lEL9dxI8sEGq8ag4bwoK2ceR316S3IFgFwSwC2oEdg4FbQ6OQoo448P1qCjOliiT
-	Y8c3VeBZdT//INp1pHFQ
-X-Received: by 2002:a05:6402:2411:b0:6bc:a8dc:54fb with SMTP id 4fb4d7f45d1cf-6bcc04e388dmr55206a12.4.1796330974272;
-        Thu, 03 Dec 2026 12:49:34 -0800 (PST)
+        bh=SDOH28bAgWIjip+DrLj01pHGR/SyRsGcgBmPwLGs8Wk=;
+        b=Sd553bqkhnqIe3ee0lmDGx+nVyk5W/d7dcB5W7Lfc2fOfiIqqeLH0TAO58Z6a9lIti
+         rPCBQLqtl+07G3gr04RozYd3i7nb1vwBhBU1lSl5dNyRDliXxGjgMqMU5SKTJ/RUJ15+
+         auyArPeX4kEnXsIMzryA832H07zVO0gATwY+9ZrQlVQgboxGVdEFjUWcT2N/703saHzE
+         /ERYLhwXlErJy8tXC28db9aP6KvPHUN9/g2UubDKQPRqSBF+A2XLdZ9BdF3Z8ymu49/A
+         rId3L7TrWvPg9AyFGDx7uMttyikJuWQJeL1RqrouTpelhaRwZ0BJnpFHMzRDnqz3uZdP
+         f6VA==
+X-Forwarded-Encrypted: i=1; AL+hErFVPnnY2MwiMdUg87uadkDFIy++/sLugFRL9TC4UmB721wbdqqu9Nu0aFXICA1pAzcScotmx7CJSRGzNQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9L3vUDk++JLlTZuC6E8oIGuVwRbIw5fN7iwLgAx0+9uTAeLw17
+	Pf0Xx7+cCPvgGqKLFP6IDrlGxZYLfwHrcOwrc9XK8cBqLXM4FB2Fs8S192OfRcto8Y0=
+X-Gm-Gg: AZFdTZdWr2lq10BMJ2G4jsk59SeFRiMGrAUwip2oxADXkXbVgoycRynby3YEUWYtFil
+	zvA24l4SPKy/tbOENZR/899F1qZIxA/jP+0MQFMUwiaNEocnRLRbqqA01lqJMOHE4FqtAXTCOxd
+	LVSOPvVunc+iwYsXg8NRzEVJDaODaOKfnLuu/F9vpWQLZJyAistGNe3RiR6AZxg7XhkOuGYRagn
+	Dqbl3XPIbEqjOJfKEPi+njtmeAOlRJmYipiu0kJEyxWwAarj7BF/MN3rnh+oIORGZ2q9268YOBx
+	W0sZouurktjsuI4uIhPGoD3ZhMt8ttjbfut0bKRGlxNW4fzrhBF+IGXPrYzz8mjSKwGeNJ3BUR2
+	ldMg5a/Isiy82myaNIYh6wPbFYbPpujHnOAU/h1jfAHomwfoPnnrfUnCS2V11/dNGmanLWT5XWE
+	WVyVYT3RmxDYDbhjpPXZ6JT5UOa5xtRKxXXYtu3cCs5XbuRdRQ0fgaspCf6SzVJVmCS8H5Q+/aI
+	xQLc7JK/Q+IXtgabp2y90x5Rwwp7YMT30qrkY/6GIbDpasqYfNqwaL+CCGxRRJybqnCRRrly1HI
+	+nImIaBm/VSqO124/xbW
+X-Received: by 2002:a05:6402:1ed6:b0:6bc:4fa6:1eec with SMTP id 4fb4d7f45d1cf-6bcc0c29d55mr40257a12.9.1796331238146;
+        Thu, 03 Dec 2026 12:53:58 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm179692b3a.13.2026.12.03.12.49.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15bc2sm453170a91.3.2026.12.03.12.53.54
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 12:49:33 -0800 (PST)
-Message-ID: <013bc575-d32d-4e3b-a454-c5dcc4ae1e6b@suse.com>
-Date: Fri, 4 Dec 2026 07:19:28 +1030
+        Thu, 03 Dec 2026 12:53:57 -0800 (PST)
+Message-ID: <ab5f4ef3-4843-459f-b85d-b5c48482443d@suse.com>
+Date: Fri, 4 Dec 2026 07:23:52 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -93,10 +93,12 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: avoid divide by zero in device replace status
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-References: <179621415210.2663592.7568004661797615598@skku.edu>
+Subject: Re: [PATCH] btrfs: initialize qgroup rescan completion once
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>
+Cc: Jan Schmidt <list.btrfs@jan-o-sch.net>, Josef Bacik
+ <jbacik@fusionio.com>, linux-btrfs@vger.kernel.org
+References: <179611520877.292090.16698464078538256785@skku.edu>
 Content-Language: en-US
 From: Qu Wenruo <wqu@suse.com>
 Autocrypt: addr=wqu@suse.com; keydata=
@@ -123,78 +125,75 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <179621415210.2663592.7568004661797615598@skku.edu>
+In-Reply-To: <179611520877.292090.16698464078538256785@skku.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/4 03:12, Kyuwon Cho 写道:
-> btrfs_dev_replace_progress() divides cursor_left by total_bytes / 1000.
-> A corrupted device item can provide a nonzero total smaller than 1000, so
-> the inner division truncates the divisor to zero.
-
-If so, that's the wrong location to do the check. Check it in tree-checker.
-
-A device's total bytes can not be smaller than sector size, or even 
-smaller than the first super block.
-
+在 2026/12/4 03:21, Kyuwon Cho 写道:
+> qgroup_rescan_init() calls init_completion() every time a new rescan is
+> started.  complete_all() can have woken rescan waiters from the previous
+> scan without all of them having removed their waitqueue entries yet.
+> Starting another rescan in that window reinitializes the waitqueue head
+> under those entries.  The waiters then unlink through a detached list and
+> corrupt the completion waitqueue:
 > 
-> Calculate the ratio with mul_u64_u64_div_u64(), return zero for an empty
-> device, and clamp the reported progress to its documented maximum.
+>    BUG: spinlock already unlocked on CPU#1, test/220
+>    Call Trace:
+>     _raw_spin_unlock_irq (kernel/locking/spinlock.c:229)
+>     __wait_for_common (kernel/sched/completion.c:121)
+>     wait_for_completion_interruptible (kernel/sched/completion.c:221)
+>     btrfs_ioctl (fs/btrfs/ioctl.c:3924)
 > 
-> Fixes: 74b595fe672a ("btrfs: factor reading progress out of btrfs_dev_replace_status")
+> Initialize the completion with the other qgroup state when fs_info is
+> set up.  Use reinit_completion() for subsequent rescans so that only the
+> done count is reset and the waitqueue head remains intact.
+> 
+> Fixes: 57254b6ebce4 ("Btrfs: add ioctl to wait for qgroup rescan completion")
 > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+
+https://sashiko.dev/#/patchset/179611520877.292090.16698464078538256785%40skku.edu
+
 > ---
 > The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
+> developing as a research prototype.  The reproducer enables qgroups on
+> a fresh Btrfs image, starts many QGROUP_RESCAN_WAIT callers, and starts
+> new rescans as old waiters return.  Reinitializing the completion
+> detaches live waitqueue entries, producing list corruption and a
+> spinlock failure.  With the patch repeated rescans and waits complete
+> without a kernel report.
 > 
-> The reproducer mounts a crafted Btrfs filesystem whose replacement source
-> device reports fewer than 1000 bytes, then queries device-replacement
-> status. Mounting the image and issuing the ioctl require root in the
-> initial namespace.
+> Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with lockdep);
+> the patch is against the Btrfs for-next tree at 418f7723b545.
 > 
-> The decoded trace is:
+>   fs/btrfs/disk-io.c | 1 +
+>   fs/btrfs/qgroup.c  | 2 +-
+>   2 files changed, 2 insertions(+), 1 deletion(-)
 > 
->    Oops: divide error
->    btrfs_dev_replace_status (include/linux/math64.h:83
->                              fs/btrfs/dev-replace.c:1079
->                              fs/btrfs/dev-replace.c:1064
->                              fs/btrfs/dev-replace.c:1104)
->    btrfs_ioctl (fs/btrfs/ioctl.c:3228 fs/btrfs/ioctl.c:5680)
-> 
-> The reproducer and patch were tested on v7.4-rc5. The patch was also
-> rebased onto Btrfs commit 14bf1d1d3641 and built there.
-> 
->   fs/btrfs/dev-replace.c | 10 +++++++---
->   1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-> index bcc8f5713fd9..fa94b83a74a5 100644
-> --- a/fs/btrfs/dev-replace.c
-> +++ b/fs/btrfs/dev-replace.c
-> @@ -1063,6 +1063,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
->   static u64 btrfs_dev_replace_progress(struct btrfs_fs_info *fs_info)
->   {
->   	struct btrfs_dev_replace *dev_replace = &fs_info->dev_replace;
-> +	u64 total_bytes;
->   	u64 ret = 0;
+> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+> index fde9f4c4ea11..b02d29d6bfdb 100644
+> --- a/fs/btrfs/disk-io.c
+> +++ b/fs/btrfs/disk-io.c
+> @@ -2045,6 +2045,7 @@ static void btrfs_init_qgroup(struct btrfs_fs_info *fs_info)
+>   	fs_info->qgroup_rescan_running = false;
+>   	fs_info->qgroup_drop_subtree_thres = BTRFS_QGROUP_DROP_SUBTREE_THRES_DEFAULT;
+>   	mutex_init(&fs_info->qgroup_rescan_lock);
+> +	init_completion(&fs_info->qgroup_rescan_completion);
+>   }
 >   
->   	switch (dev_replace->replace_state) {
-> @@ -1075,9 +1076,12 @@ static u64 btrfs_dev_replace_progress(struct btrfs_fs_info *fs_info)
->   		break;
->   	case BTRFS_IOCTL_DEV_REPLACE_STATE_STARTED:
->   	case BTRFS_IOCTL_DEV_REPLACE_STATE_SUSPENDED:
-> -		ret = div64_u64(dev_replace->cursor_left,
-> -				div_u64(btrfs_device_get_total_bytes(
-> -						dev_replace->srcdev), 1000));
-> +		total_bytes = btrfs_device_get_total_bytes(dev_replace->srcdev);
-> +		if (total_bytes) {
-> +			ret = mul_u64_u64_div_u64(dev_replace->cursor_left, 1000,
-> +						  total_bytes);
-> +			ret = min_t(u64, ret, 1000);
-> +		}
->   		break;
->   	}
+>   static int btrfs_init_workqueues(struct btrfs_fs_info *fs_info)
+> diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+> index ab382f41957f..18e07b46e165 100644
+> --- a/fs/btrfs/qgroup.c
+> +++ b/fs/btrfs/qgroup.c
+> @@ -4068,7 +4068,7 @@ qgroup_rescan_init(struct btrfs_fs_info *fs_info, u64 progress_objectid,
+>   	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_CANCEL_RESCAN, &fs_info->qgroup_flags);
+>   	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_NO_ACCOUNTING, &fs_info->qgroup_flags);
+>   	fs_info->qgroup_rescan_progress.objectid = progress_objectid;
+> -	init_completion(&fs_info->qgroup_rescan_completion);
+> +	reinit_completion(&fs_info->qgroup_rescan_completion);
+>   	mutex_unlock(&fs_info->qgroup_rescan_lock);
 >   
+>   	btrfs_init_work(&fs_info->qgroup_rescan_work,
 

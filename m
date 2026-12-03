@@ -1,89 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334257;
-	b=fFPhS4smSbwKj/SY2+7Rnr/Spqa3JOY2rQedeCIKMVr+p5C8i+R0rUP8lwKSuvUWjD+Y
-	 SWBLiHruYicB+4QDAsqBi/x0B96/6oFbXBLuagppxEuWh9a82lddnNYJ5eGfCMRAySvwi
-	 1kULEyZmtRa9hNfZlhN61kJpg7xmuLoiTkPs3308OT9r8OAvtJNIS+8FJ0u7SAnp+s5Wv
-	 FAmkXrgHPIx23E4zG65nBziIxy+FtFWWHbQ2ovT/uuwGc1NGgdraAEqQ8KlTj19A0lybL
-	 J/3F8ieSSduaNn21f+vFASBnF09t3ogk34dRJghiRDCRJz1gsR4IdGwTlvV1r7NVyKA==
+	t=1796334837;
+	b=ThaQ16zUF8IbPNe+UHaTrk5k6TocDxQG+WlTpDNqv+anDF2iLV9HA4ldP4Gf2G48j0RA
+	 WSDGbR9rG9mFBjot1MU87dLivGXhImOMtAprrcd+nCh3AVAs7YP06f863y/adwztre2B5
+	 L3sr3aweRpTlfNBJAGHxf4bk9LUKnOEjQPA/cm/+GQMvIu8Ac5wKCbRtaPl7iKReAnsSD
+	 cUDVnGJpNFtZplxwekT7M/C6NWJ48Oa1fI6s4MOOwIwAatV4jy6VFXsoTL+Zu30ThwjMT
+	 YHNHTDB1i4M3lk1/P54PJwmT4d5MjnqLHR4qvd64y8Zz7y1SZfCSLGdrYvj4phwko2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
-	b=JrrKFkUqC94zGmfiWKT5qEBsL6MIgjn55bhUMJtotAnuiXUPgPv3QfbbKG4O9oSVKYR1
-	 0S3GwUrlLXlBdeKrGK7eKD4M3rFf8pq2N88l7fZPPDLJolx34hiZPvxPvhso1iIIsxvLh
-	 N7egGIU5gfk/yhxqr/KIn0hfKBk02VkNakvY07SCzxMitRa7GY/p//TZE9tImZ51pMBjE
-	 YUNE2BYWAp4icZo9jltgkAXp3sOwBvXTuWbJGrZnP5tv/qJl4IFpmbwpzj2YR/QNVr8EG
-	 4XmioCbrqsETqTTD8lRNptRREkEwdxMppDW2JAQsM87tsCYh+HUktzfCcSE/pdC5tqg==
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+	b=A1bP27RU49JrU353Dw4fsc2+DO7WOmgs8u0524uauCiayFzW9Kb2p8SuZtNdrNeR/3p/
+	 y/2zpiIe3xTuqsC2UtD3HYoycqfTlCnkY5eaVLNdlg1yn8h+oFMhOYlttJEJ/8MN6Ai8y
+	 bidiABi9A9T6PprvRO4gpk31NZIPyoSu297pSQhIHdrkuFdOIxmw4ppNADbZEShgbgRvD
+	 yvC+GUCg2XYIYS/kQM6DVWocD0yaUawZG0LaSTM1jUgXEPALvzBa0hJX8T06si+TCkkZD
+	 T+WbJpTTsUWUY0S6ZRZ7B2kNPP6XFa8b6KcCxA9/qUJiLi/1uI4y4TyObZX8/YM+8Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cRL7gvxu;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ov1M1KN;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E508606A32C
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 21:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E508606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3534606A335
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 21:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3534606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cRL7gvxu
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5255770bf8so98689966b.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 13:44:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ov1M1KN
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so191489f8f.3
+        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 13:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796334255; x=1796939055; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
-        b=cRL7gvxuS/A19zea3hy0crnHsFcf30ZEzm7hLzohfFWiMqmJKsV63hLSbnLnFpNkoT
-         VS/d1jIx3W4qfgrxuazAMAcsOL5ZIZxQZt/Q6S7yUQK1ujJ6UbvPBfigFfh44SFFsqPi
-         45YTHS864ESSVNFRoZpzVxWWwLN/sV/wkIxlqIm3XepUKPaGG0614t21gt0GdEGoejeo
-         i6f2zjdxRhZ9Ixn4gJ2lIOA+l/ajxEK9VuOqYdDBrSRqP9BR1Yb7tycWuWT3+kdU6e6H
-         bTR0+bv/H5hP7wR/4AA+0a8RsOJOY6SxUcKBMbH1RSCljdw/KiymcrM5mDoj9/iVdQKy
-         KyMg==
+        d=gmail.com; s=20260707; t=1796334835; x=1796939635; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+        b=0Ov1M1KNi0LA+PUKKfGVK0WF41ZZQviK26mdFXrstl5vYo1Ka8AcJi8zLtaG3ROawO
+         o7viMgzgxA1jdPs8XIfaHinfBTxemSr8ZpjFC5KYNH47aDBBBbtFXlbDQfzCnIfQBu9D
+         sqoDjhRnzkhAca5g0bytZ0Tn3/J9p6zKJjB3C/eOoYKSLprcfaPXzChPH9pw4gl8lWfQ
+         UTDf18qMQ4X2fZ/KrnXS8ZYeRN5+pr7MOjDQ1ntrKrexMK1hvoln/spepSuxgPzCtxh2
+         AUDQFtnP5Dnwh+Kfo4v1KsaU7lX+UWsu05TP4pC23FgOIFyoLzBd4E/lGVhS2cnfMBmd
+         DyAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334255; x=1796939055;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
-        b=jaCkBURNX52th90d2KeKgWOqCztyUqTm1YO/K84l4wIVaomlSJtfgR9e5cRLirms5G
-         9O5LfmzGqGqZM0AHIXsL2P+uET+n/pBlEC4I+c6WUiFrTsyV2IDCG8uAYA9Y/ix1Qbpb
-         bcP3C/LLzVohXVRlqT7B7J75DV/WiGoaNKsUNPFerK8jJypgE3XYOvdnrOZZ2dke6z+E
-         DqS3Oq3wsXYnoL/mamZvrPwfkvWCjPSBPVbut85yiRBCl5SnY913Wjf2KukRByY4Afam
-         yVUyn/ycsaZTi27cHxEMo+s/J+zYuME/W26zAMJ0L0UA3wQSoslbHk8s9ejARM4K23Vg
-         Fj+g==
-X-Forwarded-Encrypted: i=1; AL+hErGtKN7N3JeVqI+2JnJNQ39dzb7TSyks0wv7jywqQFhf5qN7YEEhko/WgJYRk3wtqwsfAoR5K+hcnTd9Lw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FMaMDLYUQzFAT/Ew0lOWkdT3lVSvc8rzkk+olDe6Ku6rydZQx
-	qMjpKTKuTv2aJLRUeoHi/cYhxQnT2eAaoqFokQu4KiPTes1MHk1nU/3ADqxDstEVZUt6uHA2Dgq
-	ISlQ5LrY=
-X-Gm-Gg: AZFdTZcVHJ5xGxW9lQ3rcHc6sWlry4W2moSSOzNNzAz+TjpbPfEXnNZ4riVwObP2GtR
-	qc+lJPH5VFm1vz8uQpGjuTSRTftfPtZaT0pShWCUsisCz0Qz88Y33EAc1ztoZAS04PgPzw1JmTE
-	S0blkwlmxBOBXckILsJH7P5PZ6/l3lCKkzw5FyWyY/lfitQFynoaSfPu6+Vhm5N23aGJlOtd2gm
-	DSv881+ZgSHH7WnkGEqcVZIkJSwaTDxx0mMBBvdizABCGXtsvLQlXx3/WxPdZlHHjcvixQ/EQVX
-	VY/7gI/GhGuoqL4mo2rPu6RWuLJH9qDffAzrcnZ9ltrCvkTqObjK7TrZEV77IeKswkhEwhf+eOz
-	/WH9FwEL9S7euZLCEZf6oum5LdfxQ07BmvvtfSEF0a3I8oiKIhhE6ueOZNAG34uTG0Hu7m3deGX
-	DUyPIBotcJILicMKLKHEZSC5M2lFJORQlbFj+i5b1/oFrhatrof6sA4LL4EPglXBPNLiRjpMMi3
-	LZCMghRKZ43bq5hCj+eMRd5uB/avdwMIIYkUechOaomdx/klkqr9zyNPCSRPWncygKC1r1bGI0j
-	XRkFArVjxRIgLKGrtfxB
-X-Received: by 2002:a17:906:f5a0:b0:c46:7de7:e41d with SMTP id a640c23a62f3a-c5249088254mr284505166b.18.1796334255102;
-        Thu, 03 Dec 2026 13:44:15 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm693607a91.0.2026.12.03.13.44.12
+        d=1e100.net; s=20260707; t=1796334835; x=1796939635;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+        b=NGz39+2mv8/gFRs2Gg8O4myy2UopTNTSqiDlXWthRicnCBFkBzeTXYO1OTEKVNJrxI
+         bEWxSyOZnLEM6pQ1Yk+CsFJAL0TcJJul5c8kmItpRCxRfQnd9xngp2fH5ehrvIQnKABw
+         BoKzjlxgzdR2qUKYUbCzqMsQsZJeZ5kI2Q2sTrUQzDyiSSfRDjQaQny+LlNXEfKBmfc/
+         3TOqEfr1IXYMzKU+Sy5aB8Ihg82f/7u7VF6tfHmQieAN3nRceYMWxXmZEn/Y7pqBJ5I0
+         vCYJLBxeUQQzDQvO/4FE2WzgUBSolGkj77ONFnC/C475I1ZiQnQ8JBlS0gHvngUoBcc4
+         RW8g==
+X-Forwarded-Encrypted: i=1; AL+hErG4TTu6GvarfgZh7NMHVCRSsHYGmTGfeLNAFFIZ0kUNRe2XH8GEKupUUW5hb42ASptbNSEiUwrsp/P56g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+A06xxz/E7yTEhlOerm+OiOH3FupKQJ7uvcv9CP5QObYMrQ1f8
+	S5cB/cjWucf/SyuhO4EG8yTn587oBiYq+4un7gIWzb70HZfs2tn0enZf
+X-Gm-Gg: AZFdTZffus9x4nlpTPEIY6LSWTfYMRGwaNx7Gy41QVfUEdK1yMd7jlR1EaUAJpWrjKp
+	hXR/57lzzhxFgj8rPe28rxyfitoYzf4av5vh1z2VQOfJaAFn9ziZSQweCOQ1+ihbMSIY1A4bh8J
+	Oq8HOstzLeaanZ3NkHHNjJFQgW5hOcVRWX0pSsPy66BOdstLXvyadSt6qMWtGCvHAHBS3nkohAB
+	leUToTZSbWma2yKRlpjwu77VgaDzRc8pvmgfCaPvxzHeiLBsC1a8RsJv0JUK+QznP6UcukTa3cm
+	wXGz+6RBRJEyX+Gg3cUkojP6c1sAHgRqKIesHJHMX3/8CNiRxpzOaGDNv4kdF5FKa9s/JBsjx07
+	vds233zG2bo1WdhW8QOXFkX2bvFjfoLnpfWQ6wZhi3DSmGf8DggNo6H7yQBszCIaYnHLAQdmtVX
+	/ACaIDQ9R7YYKe1OVHcKKoyhoTTLy+W/XdSkaNJ1CNs2wZBfeDr6MOSkgKPJYY5cj0lZjL0PZpQ
+	Bimz7igeSIFwRmnYy2CHknEbFaTSvLZdWWTbvR1zClTd/pDDq13ICleu+foW1TqxbPfBPipIf62
+	oEaIGVjkXmMKo0zT9lFCVRIutg==
+X-Received: by 2002:a05:6000:29c8:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4d1e909b455mr200605f8f.25.1796334835079;
+        Thu, 03 Dec 2026 13:53:55 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm1501508f8f.19.2026.12.03.13.53.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 13:44:14 -0800 (PST)
-Message-ID: <fdaa1314-55c5-483f-be4e-8dd2d7ec5d17@suse.com>
-Date: Fri, 4 Dec 2026 08:14:09 +1030
+        Thu, 03 Dec 2026 13:53:54 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,104 +86,173 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: release path after default subvolume lookup
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, Josef Bacik <jbacik@fusionio.com>,
- linux-btrfs@vger.kernel.org
-References: <179621325129.2602895.11924465461211600620@skku.edu>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <179621325129.2602895.11924465461211600620@skku.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Thu, 03 Dec 2026 22:53:50 +0100
+Message-Id: <DNBFJWNK4Z1W.1VKSECCWXD9YI@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 4/7] fs: advertise COMPR/ENCRYPT xflags in
+ file_getattr()
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-5-koray.fra@gmail.com>
+ <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
+In-Reply-To: <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
+
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Thu Dec 3, 2026 at 4:59 PM CET, Amir Goldstein wrote:
+> On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
+wrote:
+>>
+>> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
+>> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
+>> advertise them too, in preparation for upgrading fs/ntfs to the masks
+>> API ([1] and newer versions).
+>>
+>> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
+>> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
+>> following the FS_XFLAG_CASEFOLD example.
+>>
+>> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
+>> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
+>> FSX_COMMON, following the FS_XFLAG_VERITY example.
+>>
+>> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.co=
+m/ [1]
+>> Signed-off-by: koraynilay <koray.fra@gmail.com>
+>> ---
+>>  fs/file_attr.c           |  8 ++++++++
+>>  include/linux/fileattr.h | 18 +++++++++++++-----
+>>  include/uapi/linux/fs.h  |  2 ++
+>>  3 files changed, 23 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/fs/file_attr.c b/fs/file_attr.c
+>> index 3b3e84226f71..5e8979e2bb44 100644
+>> --- a/fs/file_attr.c
+>> +++ b/fs/file_attr.c
+>> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 =
+xflags)
+>>                 fa->flags |=3D FS_VERITY_FL;
+>>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>>                 fa->flags |=3D FS_CASEFOLD_FL;
+>> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+>> +               fa->flags |=3D FS_COMPR_FL;
+>> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+>> +               fa->flags |=3D FS_ENCRYPT_FL;
+>>  }
+>>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>>
+>> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
+lags)
+>>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>>         if (fa->flags & FS_CASEFOLD_FL)
+>>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+>> +       if (fa->flags & FS_COMPR_FL)
+>> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+>> +       if (fa->flags & FS_ENCRYPT_FL)
+>> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>>  }
+>>  EXPORT_SYMBOL(fileattr_fill_flags);
+>>
+>> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+>> index 4db19556981a..898511c04f3f 100644
+>> --- a/include/linux/fileattr.h
+>> +++ b/include/linux/fileattr.h
+>> @@ -8,21 +8,29 @@
+>>  #define FILE_ATTR_SIZE_VER1 40
+>>  #define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
+>>
+>> -/* Flags shared betwen flags/xflags */
+>> +/*
+>> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via eithe=
+r UAPI
+>> + * flavor. They must NOT include flags that are read-write via one API =
+flavor
+>> + * and read-only in another (e.g. CASEFOLD, COMPR).
+>> + */
+>
+> This comment ...
+>
+>>  #define FS_COMMON_FL \
+>>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
+>>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
+>> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
+>> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
+>>
+>>  #define FSX_COMMON \
+>>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+>>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
+>> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
+>> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
+>>
+>> -/* Read-only inode flags */
+>> +/*
+>> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
+>> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
+>> + */
+>
+> ... and this one are very nice explanatory comments
+>
+> THIS patch does not change their meaning it only follows it
+> for adding the respective flags.
+
+Yes, that makes sense.
+
+> Would you consider adding those comments in patch 2 which
+> changes the macro names and adds an explanatory comment to
+> FS_XFLAGS_MASK?
+
+Changed:
+https://github.com/koraynilay/linux/commit/a39a0f05594c501324a2b5c1bfae4037=
+ec56f479 (2/7)
+https://github.com/koraynilay/linux/commit/f11560e0e73663d0b8c01a188ae6242f=
+48a8711b (4/7)
+
+> In either case, feel free to add
+>
+> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+
+Thanks,
+koraynilay
+
+> Thanks,
+> Amir.
 
 
 
-在 2026/12/4 03:24, Kyuwon Cho 写道:
-> may_destroy_subvol() uses one path for both the default-subvolume lookup
-> and the following root-reference lookup. btrfs_lookup_dir_item() leaves
-> the path populated when the directory item does not exist, but the path
-> is currently released only when the item is found.
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f
+Content-Type: application/pgp-signature; name="signature.asc"
 
-That's the root problem.
+-----BEGIN PGP SIGNATURE-----
 
-No call site really needs to check the path when no matching di is found.
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxHk7gAKCRDmj22qf5IG
+XFzuAQC2j0R8ruXID3IUxzsqdoXje1LdPoBNr/QTDen8XKsRCQEAjXUOfSRdlPn4
+tzBdoY9bzl61rFpg/qk2c9q0SNhFWQA=
+=dQ5T
+-----END PGP SIGNATURE-----
 
-So it's safer to release the path for no-matching case in 
-btrfs_lookup_dir_item().
-
-> 
-> As a result, deleting a subvolume from a filesystem without a default
-> subvolume item makes the root-reference lookup lock an extent buffer that
-> is already held in the same path, triggering the recursive-lock warning.
-> 
-> Release the path after the lookup regardless of whether the item exists.
-> 
-> Fixes: 175a2b871f46 ("Btrfs: don't allow a subvol to be deleted if it is the default subovl")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A crafted filesystem without a default-subvolume directory item leaves
-> the first lookup path populated. Deleting a subvolume then reuses that
-> path for the root-reference lookup and attempts to lock the same tree
-> block twice. Mounting and modifying the image requires root in the
-> initial namespace.
-> 
-> The decoded trace is:
-> 
->    WARNING: fs/btrfs/ctree.c:2019 at btrfs_search_slot
->    btrfs_search_slot (fs/btrfs/ctree.c:2019)
->    may_destroy_subvol (fs/btrfs/inode.c:4655)
->    btrfs_delete_subvolume (fs/btrfs/inode.c:4744)
->    btrfs_ioctl_snap_destroy (fs/btrfs/ioctl.c:2452)
->    btrfs_ioctl (fs/btrfs/ioctl.c:5582)
-> 
-> The reproducer and patch were tested on v7.4-rc5. The patch was also
-> rebased onto Btrfs commit 14bf1d1d3641 and built there.
-> 
->   fs/btrfs/inode.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 40dd87276cc9..cf9cc2a70160 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -4644,8 +4644,8 @@ static noinline int may_destroy_subvol(struct btrfs_root *root)
->   				  key.objectid);
->   			return ret;
->   		}
-> -		btrfs_release_path(path);
->   	}
-> +	btrfs_release_path(path);
->   
->   	key.objectid = btrfs_root_id(root);
->   	key.type = BTRFS_ROOT_REF_KEY;
-
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f--

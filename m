@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316710;
-	b=SNRdVeo1iRQWbeWR9+fozfqI7nPgvX4FCgfye8dg0XRLcH7fTLlAirOJBGeAKPW81c66
-	 WTZuEZHqG2KvqnlUneTNiFiBHLBprUZAyqlPsw6mpllTFwSrPj3GT23tUQKOYCx+CnnjK
-	 bWpGCG5FMFfzvh93W9LwuyPzb2AtKYqKN+dvnCf1K8Q2Mb2miWOAz/RDTdd80nj9cfcQ6
-	 k3M6aaRF9GF3iYNOOttioVrxVKowifuqbFw3tyX841O3WMgI/hF6rgcYFhipz7BQFDlsR
-	 uzWyAce+hXyi2UWo9leHybtEgUS/Svy+xPSu8stvjngzKu59EoxPUOL55INMez8F4GA==
+	t=1796316881;
+	b=oyFp7s3mnJfQDI5TuGhOng7yO5XnqKCPk8lBtnUdBqu9Cz6clFCa/GcnJ2wfZ9vBBLO+
+	 5YEHAsO0B5dCn1pcSB5/6sLn7Gp9ievgTXHB1D5uV6JOfyIc1WqLA5LQVSI1KLDs7qe3C
+	 CnD++CICGxn3MihVug9Xr4z08qjwU7nvnV+uGZv8HAbGxPsVbRttYmhm49WgDm9XWXfrJ
+	 WJbfWWAaeXSriTMREkX2tJmVrpuHVPW5YqxJD/wsk7qds7J1iG5i1pINtihA9xuMqmmTp
+	 +dY5I8yypRxJ5DO9CZKwX5EpbGa/SKwG6/ABpGhQ9/PB9OdaMlfdlL4cykvmqXmWVvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316881;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XJJK+gcvxLdnbQyQJUOyz1OXHRv+jQq9ITxfs1DuEh0=;
-	b=h52uI111ZPb3XMQYd4zUsuQV+72DPmD1HTkPlhGNQV3tat1AOxVssmZu3MXcRg1wB64J
-	 A3kqbiC/OApoex8olWjheLbOnQYPfqCtNFD5ufp/xZUMoGEFMsAZm9xd40AneNTxBxKyR
-	 BSMItDMOtaol6gq1w0JcAxJj3OvbrrJV1NCKrbMSiFJ5xJQxLIry3jrwfi5SUngLxlbY1
-	 akHaog2WXAiX9vgWRK4El79O+atTsawx3AewhD3XpDhFM9nvjzQPHwrc1X+Kf7W3fmxsn
-	 GQYN4FmJaAS0A3gGluhjf884sKPKSCrtR0sE3/1d7hqt/eYxICzsby0wgm/59SExUhQ==
+	bh=hdESQEpGFGVJZ++ikosMxOVyvEjTHoDbZR91+kOXXtU=;
+	b=vhtj7FygYZBchkOKN2y67bmtAc3HLDQifeqUdAljsHzqgS5V4GrwLm1A14hXnKklmCqg
+	 B7Hs2jHSYBPeuY3RhgxHHQOqMdgPBGyOKykaG63E6hAifsA/qDY5bXjWh47/tbm12jcRn
+	 OWAbWKGzIbOhQpuzgDBNtwnXcOPGT/rVEwFEt4J9LhFZa1MctKfsQnByAqhayKcwNvUN5
+	 C81g7JKJNYQr+lILVb6kWYgx+Ox5sKUJp9+MnloatPAM/kD0PcwOYAwmS5ISWnlHWiBOj
+	 69RDx2ERYUAbcE2d8syQy2gE1x3G7AncQ0Bn6nDUzzudcgWJGUAQuCDfPq29jczkbhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=tGNhxsZ7;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=w+pjNrke;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=umyyXCdb;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=c0MYFkxb;
+	arc=none smtp.remote-ip=125.209.209.18
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6040F606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 16:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6040F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859C5606A32C
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 16:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859C5606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=tGNhxsZ7;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=w+pjNrke
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=umyyXCdb;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=c0MYFkxb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316707;
-	bh=tq/fSLGCmAdmQABnTp7b5w82pv4t768wP5y9lyEvkxE=;
+	s=s20171120; t=1796316878;
+	bh=Dc2GHgvXffLlhHMR+S3rXWrSkUz6bBAS2ItO79Ph/Yc=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=tGNhxsZ707PCVfHeHHwu7mv84nLgjK3T2kdxlR8xs1R+HNCtdsJ5CKMCSioB3TSve
-	 Z7cpI4ylBebmpo9niMTj4oDzsXBsIcN/VMgN5sHmsPS81Hf8quvN0dJB3i0jJO8/DW
-	 hnrGK9B6LaStxd0gzR6NEXo+RPXQ3Qe6GCH0Gjt0uB+GWaZtY9BsKAQ4SM9sYuWckp
-	 62p5Sh/5/qBxbNPsVXXUyLXOYbRfvNi6s/zKn89cvLgUW4TJBMj+XVqgfhIRnM6Hqj
-	 56fBAXqKHJGE+BYVTo4inuAGZImFQC45XGpOGBF392MQmoLUX+r+VWHBtKh3Dw3zCF
-	 piCFXw55BBN+g==
+	b=umyyXCdb+77sna7hC/kNEiW3/i5+2dejwZ0dCYlty/6CSfuUwRRVHyBXdiHg3tl2+
+	 Ix7Db1G2lBCq3XmohqyiBr+A51km+xvjOx2alWfa/65gj5VazNNBq0Zn/wkIU3QIPV
+	 q5dFlG58sbgLy9p8uNFIi2FYf3nxok09HdEve01jUcmdBts8XhP0TjZbac/xySK4R0
+	 Mc6soH124WFfqMjBhAEgP0wsKi2AGs557DWw5rH5+YgyBUfEucE33iwNRLVt0YCmCC
+	 BUlSR3fTzfD1IUmyxy70Gm67mka2T/K37iK2a2UFHqwSsRdpx541oOrsuwh94NsZxI
+	 JrKIKZIxvWQdA==
 Received: from kr1-hmac-real-8 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id MwsdQMnSRXKhkcsGekksbQ
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id NwJ8NuGsRr+eTOxtAP1Q4g
   for <linux-btrfs@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:51:47 -0000
+  Thu, 03 Dec 2026 16:54:38 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316707; bh=tq/fSLGCmAdmQABnTp7b5w82pv4t768wP5y9lyEvkxE=;
+	t=1796316878; bh=Dc2GHgvXffLlhHMR+S3rXWrSkUz6bBAS2ItO79Ph/Yc=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=w+pjNrkeQBzzZqmsNIDq3B/+T/UlAVbzfZDO2BuPCTNeTcCNXgDZYodjhkIGke93U
-	 MsmUKmtDDkDxZTGQqFRtZhpH6I+Oli9Fd/aoP7Kr1sTssJETdLLdbp7dXyZ+pXf6RH
-	 rqFtaB7mcemGSWCvghWcCGhPnGabRdUDZtnSE+lCteH5UItiShH+g3qDa0XyX1RiO5
-	 BCRtmKUin8nm1RyhZe+wCA23EwVngBw7aegZENzw+yMrN0Bz/dc7FYwM3ouuFZvgMc
-	 MPreF6QvwkTLK39nr3wx9EvvVQcGcOhe7vcz56DKnE/C+obFMLrl/L1sXEbvuefYGi
-	 dyFQstqP0OFXw==
-X-Session-ID: 4vICsEDDS+W5XUCrXxadTw
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IZn/KoMlFqJZ+HmXKAKd+6E=
+	b=c0MYFkxbuX+W3TpupzqJR4EqwDkRLJPPoqwztYo4gAzo6wV3oPho3jvlD2ZexQMI2
+	 qjfgWwTqZ81xFaXYkjOXH6IQa0AxmAiQL57f9iwIerYu7s7KWeZbiYWmo/IqdofraA
+	 PPOdTZA8qhmPbzBKAL9uXBWT2OGIMAFpNze5fEWBlP+f75x+lK/FoXL9AhPxB3QAeR
+	 aoGOd7AJ2bm1hJtHMyqYHMnAM8uEdzXTliYIhh0VmSmYiYZ9QxPUHUI42K3q4w8xqD
+	 aiR9eeI4iT8feZpx9B5j5VNr0KDJEX73yoUTSQj/wwwUsJSjxMijobzplSvOaeeDj6
+	 2ToB7rJ2eqGTQ==
+X-Session-ID: 2dQoQp61Tu28+PIOhEqovQ
+X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IdY/KoMlFqJZ+Hm/Fqtd+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 4vICsEDDS+W5XUCrXxadTw
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id 2dQoQp61Tu28+PIOhEqovQ
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:51:47 -0000
+  Thu, 03 Dec 2026 16:54:38 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Jan Schmidt <list.btrfs@jan-o-sch.net>,
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>,
 	Josef Bacik <jbacik@fusionio.com>,
 	linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: initialize qgroup rescan completion once
-Date: Fri,  4 Dec 2026 01:51:46 +0900
-Message-ID: <179611520877.292090.16698464078538256785@skku.edu>
+Subject: [PATCH] btrfs: release path after default subvolume lookup
+Date: Fri,  4 Dec 2026 01:54:38 +0900
+Message-ID: <179621325129.2602895.11924465461211600620@skku.edu>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -89,67 +88,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qgroup_rescan_init() calls init_completion() every time a new rescan is
-started.  complete_all() can have woken rescan waiters from the previous
-scan without all of them having removed their waitqueue entries yet.
-Starting another rescan in that window reinitializes the waitqueue head
-under those entries.  The waiters then unlink through a detached list and
-corrupt the completion waitqueue:
+may_destroy_subvol() uses one path for both the default-subvolume lookup
+and the following root-reference lookup. btrfs_lookup_dir_item() leaves
+the path populated when the directory item does not exist, but the path
+is currently released only when the item is found.
 
-  BUG: spinlock already unlocked on CPU#1, test/220
-  Call Trace:
-   _raw_spin_unlock_irq (kernel/locking/spinlock.c:229)
-   __wait_for_common (kernel/sched/completion.c:121)
-   wait_for_completion_interruptible (kernel/sched/completion.c:221)
-   btrfs_ioctl (fs/btrfs/ioctl.c:3924)
+As a result, deleting a subvolume from a filesystem without a default
+subvolume item makes the root-reference lookup lock an extent buffer that
+is already held in the same path, triggering the recursive-lock warning.
 
-Initialize the completion with the other qgroup state when fs_info is
-set up.  Use reinit_completion() for subsequent rescans so that only the
-done count is reset and the waitqueue head remains intact.
+Release the path after the lookup regardless of whether the item exists.
 
-Fixes: 57254b6ebce4 ("Btrfs: add ioctl to wait for qgroup rescan completion")
+Fixes: 175a2b871f46 ("Btrfs: don't allow a subvol to be deleted if it is the default subovl")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.  The reproducer enables qgroups on
-a fresh Btrfs image, starts many QGROUP_RESCAN_WAIT callers, and starts
-new rescans as old waiters return.  Reinitializing the completion
-detaches live waitqueue entries, producing list corruption and a
-spinlock failure.  With the patch repeated rescans and waits complete
-without a kernel report.
+developing as a research prototype.
 
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with lockdep);
-the patch is against the Btrfs for-next tree at 418f7723b545.
+A crafted filesystem without a default-subvolume directory item leaves
+the first lookup path populated. Deleting a subvolume then reuses that
+path for the root-reference lookup and attempts to lock the same tree
+block twice. Mounting and modifying the image requires root in the
+initial namespace.
 
- fs/btrfs/disk-io.c | 1 +
- fs/btrfs/qgroup.c  | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+The decoded trace is:
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index fde9f4c4ea11..b02d29d6bfdb 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -2045,6 +2045,7 @@ static void btrfs_init_qgroup(struct btrfs_fs_info *fs_info)
- 	fs_info->qgroup_rescan_running = false;
- 	fs_info->qgroup_drop_subtree_thres = BTRFS_QGROUP_DROP_SUBTREE_THRES_DEFAULT;
- 	mutex_init(&fs_info->qgroup_rescan_lock);
-+	init_completion(&fs_info->qgroup_rescan_completion);
- }
+  WARNING: fs/btrfs/ctree.c:2019 at btrfs_search_slot
+  btrfs_search_slot (fs/btrfs/ctree.c:2019)
+  may_destroy_subvol (fs/btrfs/inode.c:4655)
+  btrfs_delete_subvolume (fs/btrfs/inode.c:4744)
+  btrfs_ioctl_snap_destroy (fs/btrfs/ioctl.c:2452)
+  btrfs_ioctl (fs/btrfs/ioctl.c:5582)
+
+The reproducer and patch were tested on v7.4-rc5. The patch was also
+rebased onto Btrfs commit 14bf1d1d3641 and built there.
+
+ fs/btrfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 40dd87276cc9..cf9cc2a70160 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -4644,8 +4644,8 @@ static noinline int may_destroy_subvol(struct btrfs_root *root)
+ 				  key.objectid);
+ 			return ret;
+ 		}
+-		btrfs_release_path(path);
+ 	}
++	btrfs_release_path(path);
  
- static int btrfs_init_workqueues(struct btrfs_fs_info *fs_info)
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index ab382f41957f..18e07b46e165 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -4068,7 +4068,7 @@ qgroup_rescan_init(struct btrfs_fs_info *fs_info, u64 progress_objectid,
- 	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_CANCEL_RESCAN, &fs_info->qgroup_flags);
- 	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_NO_ACCOUNTING, &fs_info->qgroup_flags);
- 	fs_info->qgroup_rescan_progress.objectid = progress_objectid;
--	init_completion(&fs_info->qgroup_rescan_completion);
-+	reinit_completion(&fs_info->qgroup_rescan_completion);
- 	mutex_unlock(&fs_info->qgroup_rescan_lock);
- 
- 	btrfs_init_work(&fs_info->qgroup_rescan_work,
--- 
-2.43.0
-
+ 	key.objectid = btrfs_root_id(root);
+ 	key.type = BTRFS_ROOT_REF_KEY;

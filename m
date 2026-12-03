@@ -1,100 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796340596;
-	b=xpvMDs9IKRss/KtzZiPPXqQmH6rROsg5sta9yPbN31WaKnJ0m2tvkFUSa68VLw0EHdfA
-	 Z9+Igu0tl7MSIjzt1vEi2yB2VF3zR9KLxwM+GPZhPRj+1A//tf3C0GZT+TwejdSYV5fpS
-	 JZEl++6Ce5SrtCiDkGmZgTv7GAZYc6l5MYlAtuEb7mN7PIY+m3V/X3aMzlDA4ZjoBYEgp
-	 b3ZZhJfQy8Xu6pfXdQO+lF/pEzRWjbpkh/spc9iF+DyxtpDhoIO/fS3mLdIixYsSoKz4r
-	 Zm8y3UAnpREInfTGo7NSxyH8O55CvXW5FSd3b3TQYJzmNwzRkfhbUFn34eXBUYR5YmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
-	b=j/hlvFHUmEB3jdjcmggIEl0RXi2yEJwBvAybmUPe9n4mwyLHl8ABt+aBjMAMMvvLI4Ht
-	 D7Tew9Vi9xi7m2YGovHh69tKDcbMye2UdQOZ4ZX2UapuSIMUPF99lK9mMaT8/hAdlTWx6
-	 PNj1rU1tFDof+PLL0gfAj2NoAb7xpZ5p0Aw0EYWDpTW5j6sKqg9M7qOtbpv2Ofh2z5Ojb
-	 hT2KglGhoYGVEWxY2wc8Nmo5NXTI5lFd+E/sNLDKwaFdwP6fIVYqKTMo7hYPf3TzhwJZZ
-	 k/yF7Iw0Bm+4eMsT49vCHLpE3oiJ/FrtkBJ9mPXOCH7sqwPl//IJyzhYQfsvpTiYTlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2Wy1s6o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796340955;
+	b=z7B6S1bdWKX6e6AL6eDlBxHA9iQXcpTmJkENpoD9axFt6sX/KjwN7+i/TeFKJ6C+BNeO
+	 GJ438efII953pJ2C+Y686W9ergvz8VduMbC+4QXW4s3xvMSG4Dems4WYpVCGSCSrXmx1F
+	 ofxCCz55h4vEJb7s8HlHX0NcsFqgkqvN1af7gdpYqeKtUqdw7cpOBGLFO+tcRQO27bRoM
+	 fAISJgLbopqqoFkAcRiZmC+Q/Jq7ruhLs/IPbgHKtYGjgFPiHM2sd5HYA44UbiLn/sPp1
+	 qV/IvYixO3j/HMbjIfaMNmrhTcPFIti5zHlTcWNhGIbx81XOqL2A6xvvLXEOwf9IExQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340955;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lXDT21Hx3A8yAkph3PM7tMsbNPcBf1rUn8v1ehcqxpc=;
+	b=eUqngJCgjJ/04BwslYS7zDmRY8tNGpZUQ3zOiCtVTK/yv4KQ59mO+2DKeGMmAXpD/w+2
+	 p9bIsYvjTJAGWnp6/4PSWLHXnW+FViCcKf9788qiwWPjCNoaqwHrSs3BJxC0sA58wDCVe
+	 3JBzsZTSTO4Iybwf0biRNdMgW355I8dxg3aPAIC/vdzhwLWWt1/wC6NALSkBEULbG+eF6
+	 CTBU1o7xAm1NFvbOoKtl82BhwTCKZ9GeZrRlHSES4UhsSqkieqgi8PpOAs/bqo+U8VuSe
+	 nxFVMYcUIod+Pl9I48krIflYAkrrEi4EtzD6slIU1g5dXQFban7D371bvfAPUEEbLCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hjyCuFXB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=OzpVXZ2B;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84FA606A32F
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 23:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84FA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535BB606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 23:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2Wy1s6o
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so544871a12.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 15:29:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796340594; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cMqGMeS3JDcskn3XjT6sbyPTeY82h1mjQ74ErvSZnG6eEvCW1AQXrH3xkiIR4Xtt0X
-         sk9Or3F89NUkxztfjQbW7/zhl953LivcjAY3N05b7IU+Tk36eGGIQ4/8VQgeQ9WDbCFB
-         0GydujUPkqIIXQe9ooV2voNnh2YnHC8iWIKFDZKgYn6lyPmItY1kIpfgHJ7ASxvr41mD
-         PZzpoNAsoTaY+wsAcxn4bR7JXf/vEfQleUUiTA3jFQRoA+8ITS8Mzfxph/ujooho/+bk
-         Xgp3CSI7ejYZMmjSA3eco6YxLL2UnrCj9wrTtxPCiy3rOVYJi23M4/T6CTOypDUMgvk6
-         5yEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
-        fh=cRG4jii8glU4/BSMIov4DPtQsdB6JUiGGdvP+QlkyXg=;
-        b=iGohMRadd8oyiaCoeeAvhYEwvU91lb1PgaC9zJMpcj2n2dlw8ajrkJTWDCwezw5RxM
-         cTnNqPlsBU2Un0U3tjBdi5aSNkUUIBfYOQvDRGg43l3sMwBz2zOOCAc5hI31FSKywqT0
-         IAaM0c+l8LI45FQTVx9zEAH/ZEe+3JFhB+0VfylpnTpXQUsJA+ubTyGvBmMDY/vSMOHM
-         5B2tI0fhDzZ55Iw27nbGE/Uyb/A8cPRdqLTLppFC/Ps5OJQ3oK+eqgbGaPws/ZUGgZQ7
-         ET1iL+GbCLszEXzLlISSPCpSX8i9k4Bwmg5tJoFFRuGxccLAwpT0SlKStwp7UD/7SwCk
-         gAlg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796340594; x=1796945394; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
-        b=O2Wy1s6oovfDNveQErqIF9d5+DmhZYSSsdVjzVT9eChor3MRNILzpNtyi1FGgdX0sS
-         DDOVOf3KgXISZrcwuHgNYGdpM+4zJsCBK7oSmgGXgmByUHdHYUfx3h/HNmtG4JZZFIaB
-         7jBAeNDxvNF1RLPNIkjNvNt5bLDNRKShTFAh8CAC83YuQYiWfks3C7nGhObSPQ5I8ldH
-         m8C9V+e5o8SIl1Rn5LtBjg5vwiraV9VREerYYJMVrywkvnQcWpjA1poz9h3CLRlVVn8+
-         7htOVK47NRwBy/Pl+B9oSzS5356+I9S9H6Mh1ceNEPvOSN9u6sOHJNOUzNuzTKj4Gi4W
-         Az8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796340594; x=1796945394;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
-        b=q4TWdl2OLYsOKodWpqgKbNBTtMYSRJchcHmrrpz/NEXndZWQyvWGA7IpvooqtdBLqb
-         hNL7L6QN9D9qIUHeofehPlkmNdadQ0ibhn75tFnHOoGkIw9nrZ2dvtwMz4ZNPaG+bVUM
-         GmWA92WY7JS600B65XNSb4UI/Q2Y3qX/YRGaEqqsn6Z4qt7b7zIk7mjoC/Zfc0iJqZ7V
-         sSb9uMTvkKtfM/q7b/rtD1xVBrqUecNX5bXQfAyyjwZkTyHaIg9PHS+0q+oiEMZS6VFD
-         KP12pgM98C59oTclMGnlIAsRe0rqNc2B5jZ95sSH0EZ9uwaYoRdqcuJDxRw7hukCBjKa
-         fKJQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnBciFNKmnzuNEEbca05IpANg8Q6yZpAw0w6PyET0TiQKSa9Nkf+P4Z5RodZV4JQjNnIGB++JEuhEh6Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JfcUHonmb1sWOkJRT24t9a94RFafeMknsbKqBxO+JcL+jrAKF
-	4Up9V9s1ZmKx/9mSTWaWGwKdsaxtwGCyp8KnXEMccflY+XINlS+QZszSMFPAhtH0bGKpa8XIl9x
-	M5UTeS3Clzf2WVjBIQ0KPn3SomuOYb1Q=
-X-Gm-Gg: AZFdTZeWXV/CXvfbLMaGqk84FRNAUrnr0j0iQu5iTjjIMiSobwlIsnGbY9G5rKaGpBB
-	6Gt9T0KMyi0/qOB3nQ4ExL+op0KEKkBmaH1nwxQCJc812EvkltvYHIAvzLZMCjZYHfpBd82g/20
-	mKvB9wUl07WQ3ucO3q3e7h22edTKFhJCOw7FefnC/LPZPuuo/Ux2fUrFhBTjgwhF3B98TWlbBP9
-	6hEx6VuVrK+T0s6dTZDz9I14HqR/GrAwKpCJSyQNMcOjJe3R4JBmjESp8dCTY6M+uwHKn60aXsG
-	6HwoTLo1pBeCBtZMzgaGRMIrIWmDoJPtoTokz+Uizz9IulqhQ2PjTuF0Wvh6llAKveaKHdWqg9d
-	Vc/sWz41PtVS5K33Ew0b3HDq8a2dODkH3gZNTmtsqFcgDhi1bS8bJElz5H4xoEiD9cJCVQQ==
-X-Received: by 2002:aa7:d597:0:b0:6bb:20b8:3c4d with SMTP id
- 4fb4d7f45d1cf-6bc9c465d8emr1701287a12.5.1796340594326; Thu, 03 Dec 2026
- 15:29:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm1 header.b=hjyCuFXB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=OzpVXZ2B
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 7E4287A00C9
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 18:35:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 18:35:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
+	:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1796340953; x=1796427353; bh=lXDT21Hx3A8yAkph3PM7t
+	MsbNPcBf1rUn8v1ehcqxpc=; b=hjyCuFXB4z1oyNvm/tv5nxdmYoIvBlJbTJDVu
+	iUlDS2hkJaqtS2NGOpvQh5ZDpvPnhcS/ijXlS9xCwQc2HJyMdTDTj5DjmCFhfijE
+	GZJYG9K6chH/yXrdADS3sgu9nEbLWKY8d/pc/NZY42wEZPYA3jZLizIYdyYJuxMn
+	qW0fAy08VReZ6XeUFAHoaCKIkGCfsMNKmDmKOfOL1MFfsG8vXKFomqPJofSpTBuI
+	6hiRRoA4WQ3IOQDQTS2v+RNQwvpcDxTU+khOGrldtu13kMrYQgsK3n8dhfOV1YV2
+	Fp1QhogQB03+nH7O3SPMWz1YA2C9zQupMVAbaYveCWILFS5KQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796340953; x=1796427353; bh=lXDT21Hx3A8yAkph3PM7tMsbNPcBf1rUn8v
+	1ehcqxpc=; b=OzpVXZ2BmAc5S/jToqiTU07dhAmoIweXs8sVJ7Q3Pm+mkpfo/yE
+	YkGVufha1uGRiaDEhInlzii9WfP/k5AcgMZ2L9qMe/jFR8sk4caSsx+NhLLdb9y0
+	SRjvPUcy6kUa4QORETxbYKww5YrMIYkKIG1tqDkavm0TG/jYpH/YxBC2RrlOFZ1p
+	jzGNRA4cwUzciToWtMFQLtfdKTd6Yp/NyjEo7G8/keicz6wP70V1DU67K+zezDYd
+	ozpx+tRWhNtZLwNFHOwATU0mOtipKkBMGM91H0BQLb/G5AV5XMfQ5Db6btDDoH5V
+	mAIeaxX2f0xLCNM6obJxl/1YvUE/Ts9cbLQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796340953; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:HyVcbDFq2Zv6m7eaLpujVF8XmFVgOxERYV5pW2hScLEY/BM
+	f0EZ470TZzFPBdOVzyBna3W8ZqgDATE+iGFxmXo5hWwWjmgs+GTt5zRh/uhMDsnN
+	cYMJAnbliKDt52nOAMiOdiBEdgeXyK4oM/XaJ39hwZhtgdHbb9mEKAT3TaLVpoXd
+	AOqTtbpaFIFHegsS9z68t7fA4m/2paa2ORhRBDeh5KazA9qxQ32n4ayL3rr+nuiV
+	60W9+n+TgQFsOn92wZ+XlunIMguYNvleb3a9JB1VokTFFNyN8k2fjC5TZzGX1e3B
+	FBKF2swJtYFwwTaznkVsr7HCFl2lojf7heHekXA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:kXJoZL7S6er5BvPD9iRp5LQSkig0exTAPp8jZpcrwms=:dplDP28W4hOBZrMHzOthNXatesftxDqT3AMDzusoqS8=;
+X-ME-Sender: <xms:2PwRa3-V3ci1tpigtp1e_POTQfjIjllv2sS99Y_-MhfPtECyrJHR_g>
+    <xme:2PwRa6mn6ajnZAG_UdA0rTC-T2uQq0X1kE2rIeD4OIV2YZ5jf130BWmJgvfN3t5uv
+    -z1I4ytLzg2A2J7HOu9t9V8lQDNW7eTClpQiohYtOXD18gs8PoWKI6t>
+X-ME-Received: <xmr:2PwRa9XL_JhWbtmGfytdTwxjNXXOKcE2TE9pOHn9Vs4YMk1LPaNIgOPG>
+X-ME-Proxy-Cause: dmFkZTEBrzdZrPZPRsUWp5FTF0j127AXlhDg7ryGJBsNAGsaK/fDWKpMOy5ELcgolKUghf
+    JUo7d+mQe4a1jBRRG4wTi8DA6P7tE5wK3OfnGImISdqLHclx148qbQAPepx+4lyxyT1gem
+    MMTZ4/3xUHtqZl3A14BWMfIDzkqoD8iAC4+LZBN2zMR/UIrr9sGvgDM6GvLNKJeCYD83u4
+    m6Tyxn4wuN/7Kz8p8sy62e6dUH72wlxw2dYpVuYRIY7W3qOIeSimFgjjWb4lwFzTc1M9HG
+    1o0OWkVojsoC7wjRfF6pNM5Ar3tn9J52vbGjWsyYshi41lQPyxDIkBuOiKr8upguKp4wl8
+    eCmHQtO+LikvDMQMrpRsMzjosoEeMF2IQDUjHUGm66jnKvyth3uNzUa/ngJJ2ZjppxN/iF
+    Q7jzHQq20L6iDN7X4QaRvn17256YlEF/A+Xc0gONA+fAjDgcDk/QDdjeXS3c6pNUiw/DtP
+    7Zx0OQmJA4lnGbcDHLO/a+GwxzPwxaxZdOpZwX6f5T3OaWYziDJur4ybMFVieIxsnku1rl
+    2w5/USd9dHv4XWkI+DNPYlg5sb0FFzOA2QFlXCMskoLcyZJGI71z0CTv2QvbkflEymp1CC
+    Glvhf2Y0xW/C8tyEZgcPs//l+RseX01AvyHbHLbJICKQGoJ7Ys4jI/xFZV4A
+X-ME-Proxy: <xmx:2fwRa_FRwWbE3JCwx9fzxQTgofgMwBbE-X-qbFnw5DwNpxXJA9H8Rw>
+    <xmx:2fwRa5cmMC2EWVH1fzMA62Fi_4msU9SGbqMMkzPDUGTCYQC7ru5gng>
+    <xmx:2fwRawJyXAkL4XnwMTExyDwlJKGf6Dc4SNUqCgcd92gibXi8XOWCsg>
+    <xmx:2fwRa-Ge2zYZTI7BbLvSBmxCHJSsBeGAecisN3MrZgmZUeFA0LIXKg>
+    <xmx:2fwRa4KyDSbFk9GinJUCIkrqzFUNpks7pPKATz8SvVBcrl7maEqCjttz>
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 18:35:52 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
+To: linux-btrfs@vger.kernel.org,
+	kernel-team@fb.com
+Cc: Shakeel Butt <shakeel.butt@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Harry Yoo <harry@kernel.org>
+Subject: [PATCH] btrfs: add __GFP_NOFAIL to the kvmalloc in split_item
+Date: Thu,  3 Dec 2026 15:36:53 -0800
+Message-ID: <d70e510bb641c14e48c55a48cf4df518818bd03a.1796340717.git.boris@bur.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -104,122 +123,61 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
-In-Reply-To: <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 00:29:41 +0100
-X-Gm-Features: Aa3M54q8eDbaNIfUxF3EMJBl4UDGcttQvEV1lrcjFz5DYdtfaMQY6DF2kqA6SSA
-Message-ID: <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
-> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
-> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmail.co=
-m> wrote:
-> >>>
-> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
-> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail=
-.com> wrote:
-> ...
-> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
-> >>> >> ++------------------------+--------------------------------+
-> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
-> >>> >> ++------------------------+--------------------------------+
-> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
-> >>> >> ++------------------------+--------------------------------+
-> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
-> >>> >> ++------------------------+--------------------------------+
-> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
-> >>> >> ++------------------------+--------------------------------+
-> >>> >
-> >>> > Still very much not happy about this section.
-> >>> > How about merging only some of it with with XFLAGS table above
-> >>> > For example:
-> >>> >
-> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode | Fla=
-gs mode  | Description and Constraints                           |
-> >>> > ...
-> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Case-i=
-nsensitive lookups.                             |
-> >>> >> ++--------------------------------+------------+--------+---------=
-----------------------------------------------+
-> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Case n=
-ot preserved in directory lookups.              |
-> >>> >> ++--------------------------------+------------+--------+---------=
-----------------------------------------------+
-> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Proje=
-ct ID value flag (VER1).                         |
-> >>> >> +|                                |            |        | Updates =
-require ``init_user_ns``.                     |
-> >>> >> ++--------------------------------+------------+--------+---------=
-----------------------------------------------+
-> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Compre=
-ssed file flag.                                 |
-> >>> >> ++--------------------------------+------------+--------+---------=
-----------------------------------------------+
-> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encrypt=
-ed file flag (fscrypt). Read-only.             |
-> >>> >> ++--------------------------------+------------+--------+---------=
-----------------------------------------------+
-> >>>
-> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a column so=
- we
-> >>
-> >> Yes.
-> >>
-> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) and h=
-ave
-> >>> only 1 table instead of 2?
-> >>
-> >> One table, yes.
-> >> Writing all the flags there like this and their hex values:
-> >>
-> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
-> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
-> >>
-> >> I think it's just silly and has no place in this doc.
-> >
-> > Hmm, can you check how it looks? https://koraynilay.neocities.org/vfs-m=
-asks/fileattr
-> > (don't mind the unclear writing in the note above it, I haven't read it
-> > manually yet)
+The recent patch
+b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree split_item()")
 
-In my eyes it is ugly, because it looks like a page from a spec, which
-is not what
-this doc is about, but I can get over it if it means so much to you.
+improved the behavior of the split_item() allocation for allocations of
+order >= 4. However, we have observed that it seems to regress the
+allocations of order 2 that are more typical for btrfs with 4k page
+size, 16k nodesize and crc32c checksums (split_item gets called from
+btrfs_del_csums only currently)
 
-How exactly is this:
+I believe that this is caused by kvmalloc having a path for failing
+allocations (regardless of order) when fatal_signal_pending() is true on
+the task as checked by vm_area_alloc_pages():
 
- | ``NOCOMP``       |   -   | RW  |  ....
- +------------------------+-----+-------+----------------------------------=
----------------------+
-  | ``COMPR``          | RO | RW  | Compressed file flag.
+if (!(gfp & __GFP_NOFAIL) && fatal_signal_pending(current))
+        break;
 
-Less informative than your expanded form?
+reached by the following callchain:
+kvmalloc(item_size, GFP_NOFS)
+  __kvmalloc_node_noprof()
+    __do_kmalloc_node()
+    __vmalloc_node_range_noprof()
+      __vmalloc_area_node()
+        vm_area_alloc_pages()
 
-As a design/overview doc, what is missing to you when you read this?
+This results in the same signature of an ENOMEM abort observed in the
+original patch:
 
-Thanks,
-Amir.
+BTRFS: error (device dm-3 state A) in btrfs_del_csums:1053: errno=-12 Out of memory
+Link: https://lore.kernel.org/linux-btrfs/2ab022c5c7e07345a9fc91915836cbd4ab2d25ef.1788819456.git.wqu@suse.com/
+
+I believe we could attempt to also fix this by having a mempool for this
+csum deletion temporary item buffer, but save that for a follow-up since
+this is a narrow fix for an immediate problem.
+
+Fixes: b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree split_item()")
+Signed-off-by: Boris Burkov <boris@bur.io>
+---
+ fs/btrfs/ctree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
+index a70860bfd109..b05fc297ebea 100644
+--- a/fs/btrfs/ctree.c
++++ b/fs/btrfs/ctree.c
+@@ -3943,7 +3943,7 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 	orig_offset = btrfs_item_offset(leaf, path->slots[0]);
+ 	item_size = btrfs_item_size(leaf, path->slots[0]);
+ 
+-	buf = kvmalloc(item_size, GFP_NOFS);
++	buf = kvmalloc(item_size, GFP_NOFS | __GFP_NOFAIL);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+-- 
+2.56.0
+

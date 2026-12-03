@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317406;
-	b=dLogkVAMMauKC6NMjOl0fWRQPE9k9E/x9zNcj4Yd51SqsOW6CMWWsHfvWrd6erBACee4
-	 Ydkf/PESTQoLoLCepmnGQZbLfA+9iGTA83dwAu1nV+hj34ZZJ0N9dkH+qc2YuhUDV1O+p
-	 6VlfJuV7vvJ8nOuajAtR2hX7GtLVJ4vVj40Mb9QoZVaTGx6ZEz00qOPgSXzB+zUS7m1UT
-	 HUovVEjEvI+izyVKHHJGlUY0TMXfDGDYu7FRTdBRFAkCAa4KKDpQl7KgYu5BEPUryTsp4
-	 LTDdYktrqSQi1t9komk/cPatkQw+/M8HC5c6uvE/2IOb4lIltuZIp1z+aSJKrih3wSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-	b=YVgwXjG9aQQkGZIKMHC+rUWmZj9PMt7ID6WNU8WpjpKUZretJfwmVoZ1Z/fv9IuWt4nd
-	 4Lu1UVTSnxu15SlDprFM7UigGFggX6rXzm9XnYXrncbcr6uG0dBSqfyFUjAw+41LdgvEG
-	 O3NV6I69jkXnNOY9eBJUk7MS5+XKckk54cqC4z1drFbyECPu2f4ppiY66zP0SMB2mKNuc
-	 4wDe5ou8Cv+7d/0pu1my5skpiX5A6dxscXajVbhz+cub8WCJTVNf4OsyhTvuXaIPPVx57
-	 HOWBqrvrhm9nffW8NcS0rXMzMSgUwi3lA3uXaixeB/R1OAejhiwzc3oy8pWsjiPtrxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOPiOB1p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796318636;
+	b=qjWTDzaRlQ6y2H+73+pD5LK3O6FYdNObsQ8xJeux252uZ/P3ls0xUkL0cZ+feQUh4p6G
+	 bBFmtVrY/M0PeBUWOiDTlj5z3frnWmqOXrUUXU4i61HkU/pC4hx3fAkedNKEQR3xcINtF
+	 RNfTzwes/ybCguGsbUec+72cNbP7vc5Ec6W43GSQH7B35opBUK1Ud7wOwNJFMoZYwcrj+
+	 h7lfYudLThnUDKqMByQzH20t8lML/8pkWVO5lFxuIFH1PvFdhwsgPJfFmVEiSucwiwfY2
+	 5JoOc8IRTsySkxYNpch3uG5W/rS9UPgYdsGc73DfQp2xpcE2KdPD64/9dipQTJRGiFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318636;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TWp8+4KZKLs4cW5VHchgnvYZ8SFbyDldQSWa2CgiEXQ=;
+	b=mRcWgFW/qIzR0jSsxmECcXEnWUIpZiQ/ZZ+FEFSu9EMGniVFCNvVd6wVOmk6Xfml37qF
+	 m9J/giFCj6Zbzz/BUyTvkj48zVrjFbrfGZPg5/LpjXCB7ZcMzpHu86F/whUgnnidAIxmI
+	 dheLt9iSChufFpT1/wvWEfRR6KaGvAvFGcN00uIGswdP5mhpugy18zAxPZP7fd4WORjdj
+	 qc8VwI5PnEvyE6elPXUq437xsKIjmvehifywoenDgBXO7n3qM5ACK9kyc2hq+cOnh6Kep
+	 wvOjziu8JZ5LmE3xnQ7uzU/uZuWGUB6ljV+A6mYTeKpOG0j6qTWJfZI8sY+t/vu2fUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0n2Ue7P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263B4606A6BE
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 17:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263B4606A6BE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7709606A322
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 17:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOPiOB1p
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso1609991a12.3
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 09:03:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796317404; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NnYufWjPLEzfXW0x/8QY6BqaC23rjgWFi0yhgM8/ftK3cc9olaYaw0D2FUGkIi7k6/
-         OWeRhsXtFnQX4S3+LgYnQy7FDMNB+Jj0B0E/ho2gp30U04RKmvM/22lJeAJwRAUNumBy
-         dm9gKjpayyPsltRhkf91ffbFVdp/Yw0LyQN1pN+Owbgis/Yj05k2nGO7OVxZlkCb+uaj
-         stY88f4ceG9uBlNpcWSeMzRJEDNjrigMcAEr7gD/j4jQpyGeqaoRO5SBBCBOzVT6hFmn
-         ciV+VvplUNSQSJDHSXkOxG4izdc+6H7QD2fTZ+3dV/+pORgX47vl6hrDaPVNhDLyrZlp
-         HY7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        fh=KygWxAPkriZYxAwcvjNn1MML2ABScfvT6okQZ5nLTpc=;
-        b=A/m5TQldl9SM9usELuWduyf0idl3oNPPr8i5qSSFM/Bm8rMG49dZrvat3SmxaiEUrF
-         Zvrbcspl4mqZ1B4HmYkuETow24e8DYaRISLfv3KC5iTBEiMWjCdSlxONlFzWgKaUAZ+f
-         3l9rVTEuONf9UMpD97YiI3Co1SpkqRHHnk7p4JeFvzMwItbFLzUIlekfAJMj30JC/zp/
-         eh9jFPAvpK+g7YGKj99a1bVYgLz/FdptBd0C+7ty3aJa180spaXpClGa2mh7J8lPMz1D
-         QT8i7+wAt7hAr6awmXcaWBIDNBCKMhOkTbYJgjSh6wXialOq2GBN2KiQaJ6gmUEVOZyx
-         fLyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796317404; x=1796922204; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        b=xOPiOB1psx4z4WTbEt8msalo0o4oHviQHdHixNFbIQtfODDRHoOIlOkbGz5BPCujzR
-         YpWvs0mTMWy1Oi2pRQcqDC+nCTJUrKZGpnH8yqJGTTt8D10aMLDXzWEcVwyy84MU4ovT
-         ZnaRWR4IP3LUuGwhsNRyrcTLz677C9b3JYq7BJFYQkfxFhHrofcdQl+DzGXvlBowE1+f
-         2jyDTvRryGUXxD/EPQ6k8Yjk4p0V7S/sJ8H8QxqasbbhQ1w/CP6WHx7izARm5Rz5Tzau
-         UzOtatxfZilIWzd74joR/iVLXX+ND9AAe4PUjOV+t6hWkz2NhcR95mNLkw2a5cEIc3DY
-         ubBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317404; x=1796922204;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        b=NXUW9w6+wJkZxgK2VZ3p+C8KBGe9T/IU3VCrVmiNmAHmTEfGzGKSG4Zm67Hs9Wlcjn
-         7ecxOFs0J3x6qs2wGpCN92SQZYwl0u/SywvDT97cGqaEBG8hVYy8OxU3MaBlq6ucM0IN
-         RN2RVS0O2Uinu3E/cDvqa+1NewwSqZeuI1d7qDVku8uW3li2auV//TBq3RgNrUu5lea5
-         9NiVpkPJTKXtTiGLZbQ5OrfWHutcQuwaZfCneiMkPQudt8VtAR+87ZK2T/SJa9zPvt7r
-         5Kq3DsaKm+cDy9Bzdyxs+rTg4PIli5CkhGqsgs9oFdq03rZV+vxsm9SiKRioQ4LppGl8
-         BFxw==
-X-Forwarded-Encrypted: i=1; AL+hErGIFCt8PvZ60riC4RNwxmbz37ULFu0tb93m3oqyt+hTLvEeSrCxCQ6faFeI1V7f3KlC1ZwQQ6XKoYsswA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FYC5cheGNY5LgNt2Tce+ZvBjy8rqhvOmXXCKPMFnkGedeDRJl
-	Ym8Y92UsMKjm2BeupaB69lQahB7xf2l7ZMZ+qlobUYCPMj50fiNeNjiOcqR5+EszuCEpIge+OvT
-	tNRk9AyhLzq3ZYyoRCMZptt9F03IQ7ew=
-X-Gm-Gg: AZFdTZctkatIDtxFg/LlNbUQ/uwM3O6V/SwbIBgSCidB5K8Q4Iyw4mvyNhQQ98asIOr
-	L09BgleURKDJGrL9F+hoDfC6yD/99L6oIKjlE3HfuIBXsEqV0jCZXfUWtPbXFpb9ETaHuL2gVI1
-	MUAHMk/u3uuA4pajsYBwv757P5A0DKeErKeioKEOXSqhCqqOITlFFg1rFPu+XoSdh3EgwPPD5kc
-	YBbYPscfBLI31WL99RYMuo7DVY1qQ+vkn1OCOTn+Mkp3/VbeBUcEjqjP/CLHxY3moUbkg1K89Lm
-	s9/gufDPotP7HzvqBBa7Op7+1cBxXavoGOjJhPhiuIciqSVvke937wq4K2epGf5RrdJiur9wLoY
-	S1E/Gw8IbFG6J7Rb9QpgCJAMcoU8pPVIi6eNpnI4aM8C//7JbJqGL2Z5qdRYNAFgEMJvGsreGoK
-	jaVMWQ3IHifW6auH0=
-X-Received: by 2002:aa7:c717:0:b0:6bc:ab23:98e4 with SMTP id
- 4fb4d7f45d1cf-6bcab2495cbmr1095842a12.6.1796317404067; Thu, 03 Dec 2026
- 09:03:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0n2Ue7P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663BA1F000C1
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 17:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796318636;
+	bh=TWp8+4KZKLs4cW5VHchgnvYZ8SFbyDldQSWa2CgiEXQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=j0n2Ue7PbBjslxkRf6y6f1ojUKJb9yKiwnoAr5Xt6IPq4XNR9/Hm4crVOHtJkQ5GD
+	 n+vHAlVn7ThX/jIlP98mVHnDnMLg4NVEqpva4LuEjKiewMuY2VTrCMft62hnhxTSwJ
+	 zj10eQgyrKX1xZ8znMyp0mcuYYkylAU73Rca6+6aCZK2IIC3bUUWvyFf0eImD+aMi+
+	 Qj67J6vxjICZBO803+NjhYPgTHfzv1sR9LC6DWsA3flreOJdq9xtP4IvsHLWnbKbuD
+	 5VdfbgkXG/rV6pZiyz2hu4heGbhd/MhytJRsPFDx6Wm1WlBP4vr09tmZPkoFM7X3ze
+	 l0PDDlieYKLCQ==
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-9906a5410f5so925934241.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 09:23:56 -0800 (PST)
+X-Gm-Message-State: APuU4Z9wP5TXjTltwrc4b6HLM6OIDTGRp97MRxd4rBa3q6T3z7MEDpNr
+	ew2RC1AMZObJ4f/n9hxQh9JaX05CXW/OGojxA7S5iAH7iqz34WQHMagYe1wEfUQtXvPhG1azT+G
+	LXIj8JzVfPCOUhUucAGJ83ICDYL5R2bs=
+X-Received: by 2002:a05:6102:580d:b0:7cc:8e7:bde3 with SMTP id
+ ada2fe7eead31-7dad664d28bmr2221055137.2.1796318635620; Thu, 03 Dec 2026
+ 09:23:55 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,141 +58,212 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-6-koray.fra@gmail.com>
-In-Reply-To: <20261202215427.798262-6-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 18:03:12 +0100
-X-Gm-Features: Aa3M54rdGuS3kpzACdYkSpWKoWPQxmMAoNvvx7TK2XjRnSyfEPFT4D3ZO52PHXc
-Message-ID: <CAOQ4uxhY+UzFub5Nh24jHpaZzC-7f5W-Y__r3vJCmqOquc1xsA@mail.gmail.com>
-Subject: Re: [PATCH v4 5/7] ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+References: <cover.1796158939.git.boris@bur.io> <34a91c18cac6a04d3b2a80c2e34ce465794cf6a0.1796158939.git.boris@bur.io>
+In-Reply-To: <34a91c18cac6a04d3b2a80c2e34ce465794cf6a0.1796158939.git.boris@bur.io>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Thu, 3 Dec 2026 17:23:18 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H7mec==i_W8n25arBB7f__iJSE1zMm=Yk3ThR9=PtroLg@mail.gmail.com>
+X-Gm-Features: Aa3M54rW42ZkP3RG3vnG52VUxh8CbZ2cMf1qFII5c8i-6LZ_yfK4WIdpOEeZgA4
+Message-ID: <CAL3q7H7mec==i_W8n25arBB7f__iJSE1zMm=Yk3ThR9=PtroLg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] btrfs: arm periodic reclaim on bytes freed, not net
+ bytes freed
+To: Boris Burkov <boris@bur.io>
+Cc: linux-btrfs@vger.kernel.org, kernel-team@fb.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
-ote:
+On Tue, Dec 1, 2026 at 9:04=E2=80=AFPM Boris Burkov <boris@bur.io> wrote:
 >
-> Switch ntfs_fileattr_get() and ntfs_fileattr_set() to use FS_XFLAG_*
-> xflags instead of FS_*_FL flags.
+> Periodic reclaim is designed to avoid getting stuck in busy loops by
+> having a gate (sinfo->periodic_reclaim_ready) which is opened only when
+> we make forward progress or when we NET free a chunk. It also starts
+> shut when periodic reclaim is enabled in the first place.
 >
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> However, it is quite likely on many filesystems that they will grow over
+> time as users write files. As a result, it is totally normal for the net
+> free counter (sinfo->reclaimable_bytes) to just sit at some huge
+> negative gigabytes number and never come close to 0 much less a whole
+> chunk.
+>
+> The *reason* I used net in the first place is that the reclaims
+> themselves free space which tricked a gross counter. But I think net
+> freeing is simply the wrong signal (we can net free 0 while producing
+> fragmentation) so gross freeing is the signal the fs state could be
+> worth sweeping and still prevent terrible loops (you do need to gross
+> free still..) and the reclaiming attempts will be commensurate with
+> freeing.
+>
+> To handle the frees from relocation itself, add a simple bg flag set
+> while it is relocating and exclude those bgs from the reclaimablye_bytes
+
+typo: reclaimablye_bytes -> reclaimable_bytes
+
+Otherwise:
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+
+Thanks.
+
+> counter update.
+>
+> This situation made it past the original testing of periodic reclaim
+> because the original implementation had a signed arithmetic bug which
+> left the gate always armed in the steady growth case. This was fixed by
+> the patch 19eff93dc738 ("btrfs: fix periodic reclaim condition"), but
+> left the current state of affairs where it never arms.
+>
+> So this might not be perfect in terms of its behavior in some weird edge
+> case of a full filesystem constantly writing and deleting data, but it
+> should be much better than the broken status quo.
+>
+> Fixes: 813d4c642251 ("btrfs: prevent pathological periodic reclaim loops"=
+)
+> Signed-off-by: Boris Burkov <boris@bur.io>
 > ---
->  fs/ntfs/file.c | 44 ++++++++++++++++++++++----------------------
->  1 file changed, 22 insertions(+), 22 deletions(-)
+>  fs/btrfs/block-group.c | 8 +++-----
+>  fs/btrfs/block-group.h | 2 ++
+>  fs/btrfs/relocation.c  | 3 +++
+>  fs/btrfs/space-info.c  | 5 ++---
+>  fs/btrfs/space-info.h  | 8 +++++---
+>  5 files changed, 15 insertions(+), 11 deletions(-)
 >
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 50be49f4c913..ca088e7d636b 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -159,27 +159,27 @@ int ntfs_fileattr_get(struct dentry *dentry, struct=
- file_kattr *fa)
->  {
->         struct inode *vi =3D d_inode(dentry);
->         struct ntfs_inode *ni =3D NTFS_I(vi);
-> -       u32 flags =3D 0;
-> +       u32 xflags =3D 0;
+> diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+> index 0736132624f8..dd13856c4b0d 100644
+> --- a/fs/btrfs/block-group.c
+> +++ b/fs/btrfs/block-group.c
+> @@ -3594,8 +3594,6 @@ int btrfs_update_block_group(struct btrfs_trans_han=
+dle *trans,
+>                 space_info->bytes_reserved -=3D num_bytes;
+>                 space_info->bytes_used +=3D num_bytes;
+>                 space_info->disk_used +=3D num_bytes * factor;
+> -               if (READ_ONCE(space_info->periodic_reclaim))
+> -                       btrfs_space_info_update_reclaimable(space_info, -=
+num_bytes);
+>                 spin_unlock(&cache->lock);
+>                 spin_unlock(&space_info->lock);
+>         } else {
+> @@ -3606,10 +3604,10 @@ int btrfs_update_block_group(struct btrfs_trans_h=
+andle *trans,
+>                 btrfs_space_info_update_bytes_pinned(space_info, num_byte=
+s);
+>                 space_info->bytes_used -=3D num_bytes;
+>                 space_info->disk_used -=3D num_bytes * factor;
+> -               if (READ_ONCE(space_info->periodic_reclaim))
+> -                       btrfs_space_info_update_reclaimable(space_info, n=
+um_bytes);
+> -               else
+> +               if (!READ_ONCE(space_info->periodic_reclaim))
+>                         reclaim =3D should_reclaim_block_group(cache, num=
+_bytes);
+> +               else if (!test_bit(BLOCK_GROUP_FLAG_RELOCATING, &cache->r=
+untime_flags))
+> +                       btrfs_space_info_update_reclaimable(space_info, n=
+um_bytes);
 >
->         if (NVolShutdown(ni->vol))
->                 return -EIO;
+>                 spin_unlock(&cache->lock);
+>                 spin_unlock(&space_info->lock);
+> diff --git a/fs/btrfs/block-group.h b/fs/btrfs/block-group.h
+> index d567ed822e55..7acc82edc1f5 100644
+> --- a/fs/btrfs/block-group.h
+> +++ b/fs/btrfs/block-group.h
+> @@ -88,6 +88,8 @@ enum btrfs_block_group_flags {
+>         BLOCK_GROUP_FLAG_NEW,
+>         BLOCK_GROUP_FLAG_FULLY_REMAPPED,
+>         BLOCK_GROUP_FLAG_STRIPE_REMOVAL_PENDING,
+> +       /* Set while btrfs_relocate_block_group() is emptying the block g=
+roup. */
+> +       BLOCK_GROUP_FLAG_RELOCATING,
+>  };
 >
->         if (NInoCompressed(ni) || NInoWofCompressed(ni))
-> -               flags |=3D FS_COMPR_FL;
-> +               xflags |=3D FS_XFLAG_COMPR;
->         if (NInoEncrypted(ni))
-> -               flags |=3D FS_ENCRYPT_FL;
-> +               xflags |=3D FS_XFLAG_ENCRYPT;
->         if (vi->i_flags & S_IMMUTABLE)
-> -               flags |=3D FS_IMMUTABLE_FL;
-> +               xflags |=3D FS_XFLAG_IMMUTABLE;
->         if (vi->i_flags & S_APPEND)
-> -               flags |=3D FS_APPEND_FL;
-> +               xflags |=3D FS_XFLAG_APPEND;
->         if (vi->i_flags & S_NOATIME)
-> -               flags |=3D FS_NOATIME_FL;
-> +               xflags |=3D FS_XFLAG_NOATIME;
->         if (ni->linuxflags & NTFS_LINUXFLAGS_NODUMP)
-> -               flags |=3D FS_NODUMP_FL;
-> +               xflags |=3D FS_XFLAG_NODUMP;
->         if (!NVolCaseSensitive(ni->vol))
-> -               flags |=3D FS_CASEFOLD_FL;
-> +               xflags |=3D FS_XFLAG_CASEFOLD;
+>  enum btrfs_caching_type {
+> diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+> index b60d9a0c5c1d..7e8e7952f799 100644
+> --- a/fs/btrfs/relocation.c
+> +++ b/fs/btrfs/relocation.c
+> @@ -5503,6 +5503,7 @@ int btrfs_relocate_block_group(struct btrfs_fs_info=
+ *fs_info, u64 group_start,
+>         if (ret)
+>                 goto out;
+>         bg_is_ro =3D true;
+> +       set_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->runtime_fl=
+ags);
 >
-> -       fileattr_fill_flags(fa, flags);
-> +       fileattr_fill_xflags(fa, xflags);
->         return 0;
+>         path =3D btrfs_alloc_path();
+>         if (!path) {
+> @@ -5563,6 +5564,8 @@ int btrfs_relocate_block_group(struct btrfs_fs_info=
+ *fs_info, u64 group_start,
+>         }
+>
+>  out:
+> +       if (bg_is_ro)
+> +               clear_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->=
+runtime_flags);
+>         if (ret && bg_is_ro)
+>                 btrfs_dec_block_group_ro(rc->block_group);
+>         if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
+> diff --git a/fs/btrfs/space-info.c b/fs/btrfs/space-info.c
+> index d5a84fa97462..325908da0c65 100644
+> --- a/fs/btrfs/space-info.c
+> +++ b/fs/btrfs/space-info.c
+> @@ -2174,15 +2174,14 @@ static bool do_reclaim_sweep(struct btrfs_space_i=
+nfo *space_info, int raid)
+>         return will_reclaim;
 >  }
 >
-> @@ -207,8 +207,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
-struct dentry *dentry,
+> -void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_=
+info, s64 bytes)
+> +void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_=
+info, u64 bytes)
 >  {
->         struct inode *vi =3D d_inode(dentry);
->         struct ntfs_inode *ni =3D NTFS_I(vi);
-> -       u32 allowed =3D FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL |
-> -                     FS_NOATIME_FL;
-> +       u32 allowed =3D FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | FS_XFLAG_N=
-ODUMP |
-> +                     FS_XFLAG_NOATIME;
->         u32 readonly =3D 0;
->         u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
->         unsigned int new_fl =3D 0;
-> @@ -219,42 +219,42 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap=
-, struct dentry *dentry,
->         if (err)
->                 return err;
+>         u64 chunk_sz =3D calc_effective_data_chunk_size(space_info->fs_in=
+fo);
 >
-> -       if (fileattr_has_fsx(fa))
-> +       if (fa->fsx_extsize || fa->fsx_cowextsize || fa->fsx_projid)
->                 return -EOPNOTSUPP;
-
-This open coding is ugly see my comment in patch 6 about
-fileattr_has_unsupported_fsx_flags().
-
+>         lockdep_assert_held(&space_info->lock);
+>         space_info->reclaimable_bytes +=3D bytes;
 >
->         /* chattr passes the unchanged read-only flags back to us too. */
->         if (NInoCompressed(ni) || NInoWofCompressed(ni))
-> -               readonly |=3D FS_COMPR_FL;
-> +               readonly |=3D FS_XFLAG_COMPR;
->         if (NInoEncrypted(ni))
-> -               readonly |=3D FS_ENCRYPT_FL;
-> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
-> +               readonly |=3D FS_XFLAG_ENCRYPT;
-> +       if ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENCR=
-YPT))
->                 return -EOPNOTSUPP;
-
-There is a mid series regression here, which is fixed by patch 6:
-
-Setting xflags for compressed files fails with EOPNOTSUPP
-because vfs clear COMPR and ntfs does not allow clearing COMPR
-on compressed files.
-
-There is already a regression in patch 4 for encrypted files.
-vfs clears ENCRYPT and ntfs does not allow this.
-
-AKAICS, ntfs is the only filesystem that enforces those restrictions
-so it is the only filesystem regressed by patch 4.
-
-The fix is to include in patch 4 the fix to ntfs:
-
-         /* chattr passes the unchanged read-only flags back to us too. */
-        if (fa->flags_valid &&
-            ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
-                return -EOPNOTSUPP;
-
-The if (fa->flags_valid && stays in patch 5 and goes away in patch 6.
-
-Thanks,
-Amir.
+> -       if (space_info->reclaimable_bytes > 0 &&
+> -           space_info->reclaimable_bytes >=3D chunk_sz)
+> +       if (space_info->reclaimable_bytes >=3D chunk_sz)
+>                 btrfs_set_periodic_reclaim_ready(space_info, true);
+>  }
+>
+> diff --git a/fs/btrfs/space-info.h b/fs/btrfs/space-info.h
+> index 0456b0d2d1b4..c4cc380edbc0 100644
+> --- a/fs/btrfs/space-info.h
+> +++ b/fs/btrfs/space-info.h
+> @@ -244,9 +244,11 @@ struct btrfs_space_info {
+>         bool periodic_reclaim_ready;
+>
+>         /*
+> -        * Net bytes freed or allocated since the last reclaim pass.
+> +        * Bytes freed since periodic_reclaim_ready was last cleared, oth=
+er
+> +        * than from block groups with BLOCK_GROUP_FLAG_RELOCATING set.
+> +        * Periodic reclaim can try again when this exceeds one chunk's w=
+orth.
+>          */
+> -       s64 reclaimable_bytes;
+> +       u64 reclaimable_bytes;
+>  };
+>
+>  static inline bool btrfs_mixed_space_info(const struct btrfs_space_info =
+*space_info)
+> @@ -325,7 +327,7 @@ void btrfs_dump_space_info_for_trans_abort(struct btr=
+fs_fs_info *fs_info);
+>  void btrfs_init_async_reclaim_work(struct btrfs_fs_info *fs_info);
+>  u64 btrfs_account_ro_block_groups_free_space(struct btrfs_space_info *si=
+nfo);
+>
+> -void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_=
+info, s64 bytes);
+> +void btrfs_space_info_update_reclaimable(struct btrfs_space_info *space_=
+info, u64 bytes);
+>  void btrfs_set_periodic_reclaim_ready(struct btrfs_space_info *space_inf=
+o, bool ready);
+>  int btrfs_calc_reclaim_threshold(const struct btrfs_space_info *space_in=
+fo);
+>  void btrfs_reclaim_sweep(const struct btrfs_fs_info *fs_info);
+> --
+> 2.56.0
+>
+>

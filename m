@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796293166;
-	b=2vNUnEFrsOklUk2jWMliOX2JWCwYFgLRc0ymu7pSGGS2hCkY7+WIjF9I+uwuyR5243KJ
-	 WueEuqDQqxg8/HI9TuQoJ4j6p2+8Xdnq71NQ5xuJJ0dCmaFBHbCf4LX7reCed1Gq2yTex
-	 zyXqmAP2CEaonBTNe/ce+Jpg/YDB8zME6MIwYb5Mvp/monTpWFyfT9jwleLzk6j+6+qY4
-	 khHF6bhvj72qNIUgiT32rwLaP5vCw9ISl7NCNo2yGa88UlwLlqWgTApnlg2JXWwNbfGqa
-	 btxMO0tweGzejBLy/uMAjKGCJzzYq+mfsmqet+4nb6YS9oQe9flrgjJ0Xly/JeVBcyg==
+	b=bqN1yay/OCIxVw8C2FhjypPfezIEMX0bUozRlxwag9Y59ZM+T/4eQ7AOQNVRZyg0PycX
+	 R35HvvP9vShWe0P+nMdZ5Zys8PuoMxtzd7R9u8Bel4t9VnTHfpEfJM8DdjtWecsVeS+pK
+	 Piz9IaPdXyYFtrEn29lSzy2GEH2hDVAQudhPj4Vv/gO86rVVKH/3qv/X0lmJtjBzI0Jl9
+	 yvJK5nV6bYS8ugAs0fme8zVHaN/k0RBi/NxCvzU9MzUEPGokMDEo/QZUE8AqiIjbif3+N
+	 u7kVkS59vbHT8MIle0HXSapyipAbYqDSn66uDSaTPoC1hjBEcSjSbKgUKes3owUjtqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796293166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hTkEOPsHRDG69921BJ5F8RjkjoByfmO/efjCn+VQlX8=;
-	b=xjWcmxTvSA6rT+7wGcBe51dqVgntBNq+9tCt+25sdOgJRa5RbUDzGAu+nt4HEZBQRJLE
-	 RrwmI2tpF0mi+rO8tEAxCTsmhsnpVOEHWmciAHd+fB71kNioGpskz+0BlILklve9u42jB
-	 qP3SF7xcqewO0on1fTMEOdjtFAyQy5f1vc6znyRHq7y8TRBWs/Ma207OlnV63XcS3Pegb
-	 krOm7qu3QxLEsrbFVQ05giB6YJs5aDHOsRSxKIJ5Sdtdd1kidRx7SyYP5nAOYf/b5Z+wh
-	 DTxINc5JpS5YGsbRo4m48vK7WFd+S91NsDeV0tNVD4oAEsuHw6S4x5mUlX5ecetVAbw==
+	bh=0/7r7P3YMoBGWCUUonasZDrZPyrkJPF1x9FqYUOS92s=;
+	b=iQ9J1s9o/Xx3O7HW/75gvp/IHHHouhYHkIk6gGKUMQoH0SXppImEhDHv7t5+MuSKRiBl
+	 hQHfLD0CG6CJaaenZiq2ncNvS2Vw5Dy22zvKAC4BOxoqbvBhPoMkPGQtyrzRszvHYZzna
+	 t/N6QOl4mPe9TTDToftOC4dNP9l5v8Wxmc901+ouE5+NRwdeEBKjQAiZJ1WvNrPOzk5lE
+	 pNIgCtmYf1FjcZ3Z/uAXgfF2acA/oVuV8S4MUMQdzFIwfcR/FNklFjcKcdhvLzKf4jRi8
+	 4A/xAu7AbKetv0EmX7hf78Cx5msWGbTa1hio2SzPNpciqAxTMFtY5O/BN1rTSJzTcxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnZIZ99I;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TLZHa2CR;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC881606A683
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 10:19:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC881606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAD9606A687
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 10:19:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EAD9606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnZIZ99I
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so116788365e9.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 02:19:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TLZHa2CR
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so13040989f8f.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 02:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796293164; x=1796897964; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796293165; x=1796897965; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hTkEOPsHRDG69921BJ5F8RjkjoByfmO/efjCn+VQlX8=;
-        b=ZnZIZ99I9+Q44pGtPgqJmB3/Ve0F2XHMAZ8J2SLZ/H61ArnwGCzn9zan2/muBLQYmw
-         9gNAEOa2b63fx/WdvDNXRuK8LxXmEpLBygB5uJFVlgevyYbpaChZUe5nE/rXZV+Qa5eW
-         FG2T0WMF4SK6JNlMd6PcQVd1n0rLdxWFFWYIcydb0GCOa/U3ZolWJnFHYlzQvtMCOM57
-         oIzLy6eKvfJzKLtI+LjWteAZr72Beq4B1wbYU3YRDbYe7ydKVIGQf0nF2Hx6qW+3MDSx
-         SxM+jzlWkKT7NrV14tjTSsmuacM+A19DMackAssMeVKTsSKDespj4tCVW+cC2NKS5s7u
-         ZTWQ==
+        bh=0/7r7P3YMoBGWCUUonasZDrZPyrkJPF1x9FqYUOS92s=;
+        b=TLZHa2CRWXU7p3mjIOn5YrIRfayRrxnOmy3x1Sn25iG6e3rs/IzNGyE4tIrjVqqFam
+         AndwxGIppVjebX8Pkxpoh4DSevgt+PpRI80amY+v7Dz+yxWTMDpqvOTv3QMzmkhk/Uhx
+         nULUe8Qgsdt77E+yATeP7vTw5b1KGVxEBWTzhKM4BqlaxOc7sQNgChW7EcaY/7+yJs/a
+         fOyZghqnZw0w4/kgMZAAFei8Ri9qfv9ggkd62/1/PFx55BACicLH59GjHxp3icI4daDf
+         jHZZRCt1hjeZ7a935Dqe1+zLgM3Al38vIBa1qEamD8nxl+rcPMCeQc/dOfuWzDL5GvcZ
+         3Wug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293164; x=1796897964;
+        d=1e100.net; s=20260707; t=1796293165; x=1796897965;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hTkEOPsHRDG69921BJ5F8RjkjoByfmO/efjCn+VQlX8=;
-        b=oYr08oDhfX5Eksbfd7Mpx+V11FURlQs1pIPmsQyuKHnUdfvOvtmJ4YqMcMehnt5BjP
-         uAzVywz2f0lTlkzVj1jvW6b1hKWgOlHABDnY65vO8AdTsBtriNUWSWpA5Xo1P3eXSjbg
-         fHdq0D5AsXStRm8ebneEOYQm1pAR1sYBPk8hTKyNUp3wMUYr9zVMfGODJvcgcnCldpAC
-         n5DcXTAscAOgWf5JclpcH7ETVUaZoQ4JT78TYuoxrIJlmoer5G+n9NMInTemtBCkEqBd
-         jxGYx1vlTturmKqIaSuDTPpmTc4nfuNbVU3iLnH1f5dQaF21shfpQyVkerNOO2EuOb85
-         70MA==
-X-Forwarded-Encrypted: i=1; AL+hErHEbvyFvrF8AyQT70vjW2nCsMPu59AEkmS5CPH5qP5BkUKC0hpxI3i8dbe+ptUh3ltyKnpmqZzXk5cK+A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8CM5jHDDiIRN1x8pOZjAX48DfdnldTLSOVaCR5i3J8XxXw+sMa
-	A0HCmcpXoNOa5X3f/cpdBoz0LbWWuKdrdb3tCZ/NQDMK5qwPLaKOZwex
-X-Gm-Gg: AZFdTZdwNRBBzvGOuIYBNaQBwuZaGq03GQMOD/GBqP3h6d60bO6442mHiyVEVtZMHEv
-	sUzzM2STdm/OBkAElmAVfFFn+IvRry2heCe3Xcz0rcxIiFH6HIngcChmko91XvAxXOWyXnoxy8v
-	IXbv/BBkzCzsMylbTN4bmEY03fjyZjGiiFBMkq3nCol5hq01wEFbPwd6F1OUmZgnCSnAWu1CoD0
-	kajcVI9DdjnRfQgXNalaOti3GDLg7mLLrQ+QQIadsQ8w2gb+CTBb3hj4vIKxs21D7Z7A7QOITve
-	8m61sQdb1Jg8kNjaRE07LUXG8I45UbHwx7/fW1fzqYEH0u7W3mUK0QKXvtZrABjfruAVE3ZiWT1
-	72KoKcKnbYZv5xSmZmurBaPQo6EhK4w/j2nyfk2ixRJBVN/E2OZGCttAvxT/I/6xL5umCY7GiQQ
-	1dOIYRZLO7Sigv5JHLSdOjwqb9mfNcMf2YhiRInDOnPE4ccHpkuqBEwrmIiE9ZAN0rSbNOs0KxK
-	gz8PIaOA0J/vvWjPBhNQQY29s43KDanFbmRURknLIUcIr49gLJcNMNFg6xTNZR6D2JloQ/NbuN4
-	GoRUnXZE5WiTm4ub3VHAbOSEZjkjPkNP7QdDf0OEp++RXg==
-X-Received: by 2002:a05:600c:4f0f:b0:4bb:87f4:3674 with SMTP id 5b1f17b1804b1-4bb8880ef40mr1080071135e9.15.1796293164202;
+        bh=0/7r7P3YMoBGWCUUonasZDrZPyrkJPF1x9FqYUOS92s=;
+        b=Hbu56w0SByymhhE5Fjv+0p6iydrF9deHSWyA3My286eR4QgFsPFphaaHBGTPUrIUuN
+         GwyCTh5VMYl+yte7yBz40Trnq5tTWhzI+hUTg6nIlNu0+hcUxQ3GJNT9ilCNoP07goqZ
+         8iu/7gMQqmHawchD4HqlML2CJp/ZFIyQE7IVmxSyJ19G9RP/VjAKBfV4kEdWwc7l03oC
+         0SmIc53n4obzuBFYt8HMx/Ke+EHi4A85meZeaQI3lWQAOwzxM6rwrbTtK5Hi35NXjlK+
+         GfHWxJZkPGOVMvcifn+pGNqImpIvanlNG7zHOzI+IROsSGjxPchQQGAo/8NFgFG5jy/4
+         4TXg==
+X-Forwarded-Encrypted: i=1; AL+hErHxmtVUmJEvPul9tcvVsB+w4Coo+E45QFvFe16NB7urQ9XFZPP6LVeR96BM+vTVZznKUgmwUvRdwcK8+w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+id8+akYurR6QTWQS1/ssSnBf0qdCyy/sq+mcQbQPB8kWbOlyr
+	dIOkFhx6BRrcC+GwZ3jMpw89q89Rz9M6p7pY1OSrRSmmMyhngU34tM6L
+X-Gm-Gg: AZFdTZcZ8ns3CCDuMUOMPUyLSljQj6EdZE+BBCZUYfoR8+5oHpqm2udJnpMEX/wGXKK
+	8830qAJh5XY1h7lXXvBXD5G+KgEFNvB0GTawTyB2j9m5MGEatgpSPXWUQ417fd3+nBAd2sl9xpg
+	MYXfSaiRwUNv9Oic7nC+zwkIWkCq8TgIMLIIqC32dwMu6gwhLxA/XWoPynnzvegIc8UkSde4nXf
+	6PfCI15R1mlG++FCaJLPXkXETlfjBrab5yXRIZ2RUIjHS+oYTUX/8PBE3iP54JpYrYp9ruUCoUh
+	QLhdXMUSqQ+4PUrrBYeGIE0mk2G8A+1zinhTdr7ctWF1jER9E5IGF1fB318YwXcGE2sMSNJeO07
+	83z2SiNml62wDIJvuYbKdNxGXm7TiBHddoFq9PRDqHrdHbStMug7iU7bnZXbmvQQONm59Z2VCBZ
+	TYQifGtMCvDLvKlsBzzDSU4HG+MKC8o7UdbRd8imGAOwU6RJyjiuUEz8M9Pr246Sat4UtQ0yzuT
+	h3bGz0JF8/k2nx5H4++OMM9qPZTK9QaAbr/idUh5SpBs7Gb654Dp26Bct+/oMEbKyxxiqb7QhSa
+	MXssrpenNe/kH8ZCznPmPJn3
+X-Received: by 2002:a5d:5c83:0:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4ce53bffa6fmr5492922f8f.4.1796293164912;
         Thu, 03 Dec 2026 02:19:24 -0800 (PST)
 Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm85402565f8f.16.2026.12.03.02.19.23
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm85402565f8f.16.2026.12.03.02.19.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:19:23 -0800 (PST)
+        Thu, 03 Dec 2026 02:19:24 -0800 (PST)
 From: koraynilay <koray.fra@gmail.com>
 To: David Sterba <dsterba@suse.com>
 Cc: Chris Mason <mason@kernel.org>,
@@ -85,9 +85,9 @@ Cc: Chris Mason <mason@kernel.org>,
 	Zygo Blaxell <ce3g8jdj@umail.furryterror.org>,
 	linux-btrfs@vger.kernel.org,
 	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v6 RESEND 4/6] btrfs: support inheritance for per-inode compression levels
-Date: Thu,  3 Dec 2026 11:19:02 +0100
-Message-ID: <20261203101904.204251-5-koray.fra@gmail.com>
+Subject: [PATCH v6 RESEND 5/6] btrfs: add btrfs_compress_typelevel2str() helper
+Date: Thu,  3 Dec 2026 11:19:03 +0100
+Message-ID: <20261203101904.204251-6-koray.fra@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203101904.204251-1-koray.fra@gmail.com>
 References: <20261203101904.204251-1-koray.fra@gmail.com>
@@ -102,73 +102,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Change prop_handler's extract() signature to take an output buffer and
-its length. This allows for the algo:level string to be generated
-dynamically, but now the caller is in charge of managing that buffer
-memory. Before this patch prop_compression_extract() would return only
-the address of statically compiled string without being able to add the
-level, now it concatenates the level to that statically compiled string.
+Add the type:level equivalent of btrfs_compress_type2str() and use it
+in prop_compression_extract() .
 
-This signature change is fine because the only currently supported prop
-is compression, so there is only 1 extract() function.
-
-Assisted-by: Gemini:3.1-pro antigravity-cli-1.1.5
 Signed-off-by: koraynilay <koray.fra@gmail.com>
 ---
- fs/btrfs/props.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ fs/btrfs/compression.c | 20 ++++++++++++++++++++
+ fs/btrfs/compression.h |  2 ++
+ fs/btrfs/props.c       | 19 +++----------------
+ 3 files changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
-index effc2daa2e3d..9427be2f28e0 100644
---- a/fs/btrfs/props.c
-+++ b/fs/btrfs/props.c
-@@ -36,7 +36,7 @@ struct prop_handler {
- 	int (*validate)(const struct btrfs_inode *inode, const char *value,
- 			size_t len);
- 	int (*apply)(struct btrfs_inode *inode, const char *value, size_t len);
--	const char *(*extract)(const struct btrfs_inode *inode);
-+	const char *(*extract)(const struct btrfs_inode *inode, char *buf, size_t len);
- 	bool (*ignore)(const struct btrfs_inode *inode);
- 	int inheritable;
- };
-@@ -411,12 +411,19 @@ static bool prop_compression_ignore(const struct btrfs_inode *inode)
- 	return false;
+diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
+index b1f8323fffe7..068c24576b71 100644
+--- a/fs/btrfs/compression.c
++++ b/fs/btrfs/compression.c
+@@ -53,6 +53,26 @@ const char* btrfs_compress_type2str(enum btrfs_compression_type type)
+ 	return NULL;
  }
  
--static const char *prop_compression_extract(const struct btrfs_inode *inode)
-+static const char *prop_compression_extract(const struct btrfs_inode *inode,
-+					    char *buf, size_t len)
- {
- 	switch (inode->prop_compress) {
- 	case BTRFS_COMPRESS_ZLIB:
- 	case BTRFS_COMPRESS_LZO:
- 	case BTRFS_COMPRESS_ZSTD:
-+		if (inode->prop_compress_level) {
++const char* btrfs_compress_typelevel2str(enum btrfs_compression_type type,
++					 int level, char *buf, size_t len)
++{
++	switch (type) {
++	case BTRFS_COMPRESS_ZLIB:
++	case BTRFS_COMPRESS_LZO:
++	case BTRFS_COMPRESS_ZSTD:
++		if (level) {
 +			snprintf(buf, len, "%s:%d",
-+				 btrfs_compress_type2str(inode->prop_compress),
-+				 inode->prop_compress_level);
++				 btrfs_compress_type2str(type), level);
 +			return buf;
 +		}
- 		return btrfs_compress_type2str(inode->prop_compress);
- 	default:
- 		break;
-@@ -453,6 +460,7 @@ int btrfs_inode_inherit_props(struct btrfs_trans_handle *trans,
- 		const struct prop_handler *h = &prop_handlers[i];
- 		const char *value;
- 		u64 num_bytes = 0;
-+		char buf[BTRFS_COMPRESS_PROP_MAX_LEN];
++		return btrfs_compress_type2str(type);
++	default:
++		break;
++	}
++
++	return NULL;
++}
++
+ static inline struct compressed_bio *to_compressed_bio(struct btrfs_bio *bbio)
+ {
+ 	return container_of(bbio, struct compressed_bio, bbio);
+diff --git a/fs/btrfs/compression.h b/fs/btrfs/compression.h
+index c63bed9f4152..b9cc1bdd3ccb 100644
+--- a/fs/btrfs/compression.h
++++ b/fs/btrfs/compression.h
+@@ -132,6 +132,8 @@ extern const struct btrfs_compress_levels btrfs_lzo_compress;
+ extern const struct btrfs_compress_levels btrfs_zstd_compress;
  
- 		if (!h->inheritable)
- 			continue;
-@@ -460,7 +468,7 @@ int btrfs_inode_inherit_props(struct btrfs_trans_handle *trans,
- 		if (h->ignore(inode))
- 			continue;
+ const char* btrfs_compress_type2str(enum btrfs_compression_type type);
++const char* btrfs_compress_typelevel2str(enum btrfs_compression_type type,
++					 int level, char *buf, size_t len);
+ bool btrfs_compress_is_valid_type(const char *str);
  
--		value = h->extract(parent);
-+		value = h->extract(parent, buf, sizeof(buf));
- 		if (!value)
- 			continue;
+ int btrfs_compress_heuristic(struct btrfs_inode *inode, u64 start, u64 end);
+diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
+index 9427be2f28e0..3edda1f11a74 100644
+--- a/fs/btrfs/props.c
++++ b/fs/btrfs/props.c
+@@ -414,22 +414,9 @@ static bool prop_compression_ignore(const struct btrfs_inode *inode)
+ static const char *prop_compression_extract(const struct btrfs_inode *inode,
+ 					    char *buf, size_t len)
+ {
+-	switch (inode->prop_compress) {
+-	case BTRFS_COMPRESS_ZLIB:
+-	case BTRFS_COMPRESS_LZO:
+-	case BTRFS_COMPRESS_ZSTD:
+-		if (inode->prop_compress_level) {
+-			snprintf(buf, len, "%s:%d",
+-				 btrfs_compress_type2str(inode->prop_compress),
+-				 inode->prop_compress_level);
+-			return buf;
+-		}
+-		return btrfs_compress_type2str(inode->prop_compress);
+-	default:
+-		break;
+-	}
+-
+-	return NULL;
++	return btrfs_compress_typelevel2str(inode->prop_compress,
++					    inode->prop_compress_level,
++					    buf, len);
+ }
  
+ static struct prop_handler prop_handlers[] = {
 -- 
 2.56.0
 

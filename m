@@ -1,81 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333633;
-	b=db0uzjxGZqQiyn97QPQJCMetXs/bUYdr8YKmfxpcKkNiQ/yjevyvIExgdoafiurfqPPl
-	 zxc3G3WEJcQmCsiBhjIoTCQUEEiI0n46PHETWOinIkiQWwN5BDXOETDvrGP1I7MuTKC6G
-	 HWkEIH/f94eowUVV1GZ9JtwkUtKdqjZl+SgR/s6neCN03SXDLA9FcFSvWxV1QVp96g1EH
-	 UF2StR6lj39xjgvuNSxa3ghaSQtf0/FdEgWkklOgey77sjXln23zd86Ug10TOj/YxEg+b
-	 zP0zUeEYQsia+WhhtvFMhZ7GoIv1Mk4wGoeaeMquqnQ3bWyvH9BiBcbAioyxz9iHGaQ==
+	t=1796334257;
+	b=fFPhS4smSbwKj/SY2+7Rnr/Spqa3JOY2rQedeCIKMVr+p5C8i+R0rUP8lwKSuvUWjD+Y
+	 SWBLiHruYicB+4QDAsqBi/x0B96/6oFbXBLuagppxEuWh9a82lddnNYJ5eGfCMRAySvwi
+	 1kULEyZmtRa9hNfZlhN61kJpg7xmuLoiTkPs3308OT9r8OAvtJNIS+8FJ0u7SAnp+s5Wv
+	 FAmkXrgHPIx23E4zG65nBziIxy+FtFWWHbQ2ovT/uuwGc1NGgdraAEqQ8KlTj19A0lybL
+	 J/3F8ieSSduaNn21f+vFASBnF09t3ogk34dRJghiRDCRJz1gsR4IdGwTlvV1r7NVyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333633;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=CqXmLOkIx6SerI4qWraH9htJoWJrFI0iZELfrnsuFFI=;
-	b=itFP6f+ox50lbHxkuz1lfCruktESZj8+qfoPPs/5BFtU0WUetUuec/FQzb7yhz+ATcCb
-	 xElAbonlLnqU9nHXs0bMTLml7i5KT/PZPSFRCLB0wfPptINDKQ3XyOJ1Qh1783uuAkQoC
-	 sUx9DunnZ3ME+ltqGy13BYwDpz7ZDaG9qd8QmThIxUleGy22ZMYrfuyy0o4QofevoGNeD
-	 xhg0CGyXrKlV6g/hCCfsRIXGhCXe0n1yOEvEd9zUs4Y7uwu+IoYg9fvCrg5cVmYy4d/6S
-	 r9SiveGr+RB/7L+ZBcoQTUSp8dFU+byrfT3qfecsOadCBZ/OW4EETJvP43yX+bt+WWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
+	b=JrrKFkUqC94zGmfiWKT5qEBsL6MIgjn55bhUMJtotAnuiXUPgPv3QfbbKG4O9oSVKYR1
+	 0S3GwUrlLXlBdeKrGK7eKD4M3rFf8pq2N88l7fZPPDLJolx34hiZPvxPvhso1iIIsxvLh
+	 N7egGIU5gfk/yhxqr/KIn0hfKBk02VkNakvY07SCzxMitRa7GY/p//TZE9tImZ51pMBjE
+	 YUNE2BYWAp4icZo9jltgkAXp3sOwBvXTuWbJGrZnP5tv/qJl4IFpmbwpzj2YR/QNVr8EG
+	 4XmioCbrqsETqTTD8lRNptRREkEwdxMppDW2JAQsM87tsCYh+HUktzfCcSE/pdC5tqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Q7c4hg+n;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Q7c4hg+n;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cRL7gvxu;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE6C606A322
-	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 21:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE6C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E508606A32C
+	for <linux-btrfs@vger.kernel.org>; Thu,  3 Dec 2026 21:44:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E508606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Q7c4hg+n;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Q7c4hg+n
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2765B33F29;
-	Thu,  3 Dec 2026 21:33:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796333631; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=CqXmLOkIx6SerI4qWraH9htJoWJrFI0iZELfrnsuFFI=;
-	b=Q7c4hg+n13USY8Dv4vIHst8RqKNaWgLqxfl6L/uk/6gnnHa8ePQIW+X4jvTH12l7Lr3Cj3
-	fDSfEvJT4umWOSs8PtH4j4fi/vL52f86sN5p18j+POXqeQeywycb+frPXV9aDZtKiVeiVt
-	x6IC3PqY96YmaEbyiroRa3YMnGQXKfc=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=Q7c4hg+n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796333631; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=CqXmLOkIx6SerI4qWraH9htJoWJrFI0iZELfrnsuFFI=;
-	b=Q7c4hg+n13USY8Dv4vIHst8RqKNaWgLqxfl6L/uk/6gnnHa8ePQIW+X4jvTH12l7Lr3Cj3
-	fDSfEvJT4umWOSs8PtH4j4fi/vL52f86sN5p18j+POXqeQeywycb+frPXV9aDZtKiVeiVt
-	x6IC3PqY96YmaEbyiroRa3YMnGQXKfc=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AF36E134F6;
-	Thu,  3 Dec 2026 21:33:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3sidAz3gEWsxTwAAD6G6ig
-	(envelope-from <wqu@suse.com>); Thu, 03 Dec 2026 21:33:49 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Kyuwon Cho <kyuwon.cho@skku.edu>
-Subject: [PATCH] btrfs: make sure all devices are at least 1MiB sized
-Date: Fri,  4 Dec 2026 08:03:23 +1030
-Message-ID: <dac7054a9a0cf2a45493cce93254127ce26ae752.1796333597.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cRL7gvxu
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5255770bf8so98689966b.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 13:44:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796334255; x=1796939055; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
+        b=cRL7gvxuS/A19zea3hy0crnHsFcf30ZEzm7hLzohfFWiMqmJKsV63hLSbnLnFpNkoT
+         VS/d1jIx3W4qfgrxuazAMAcsOL5ZIZxQZt/Q6S7yUQK1ujJ6UbvPBfigFfh44SFFsqPi
+         45YTHS864ESSVNFRoZpzVxWWwLN/sV/wkIxlqIm3XepUKPaGG0614t21gt0GdEGoejeo
+         i6f2zjdxRhZ9Ixn4gJ2lIOA+l/ajxEK9VuOqYdDBrSRqP9BR1Yb7tycWuWT3+kdU6e6H
+         bTR0+bv/H5hP7wR/4AA+0a8RsOJOY6SxUcKBMbH1RSCljdw/KiymcrM5mDoj9/iVdQKy
+         KyMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796334255; x=1796939055;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XdRbrUA5aEBy0r9WBBXhgv01ya+MDqWCQwaz/IapQDY=;
+        b=jaCkBURNX52th90d2KeKgWOqCztyUqTm1YO/K84l4wIVaomlSJtfgR9e5cRLirms5G
+         9O5LfmzGqGqZM0AHIXsL2P+uET+n/pBlEC4I+c6WUiFrTsyV2IDCG8uAYA9Y/ix1Qbpb
+         bcP3C/LLzVohXVRlqT7B7J75DV/WiGoaNKsUNPFerK8jJypgE3XYOvdnrOZZ2dke6z+E
+         DqS3Oq3wsXYnoL/mamZvrPwfkvWCjPSBPVbut85yiRBCl5SnY913Wjf2KukRByY4Afam
+         yVUyn/ycsaZTi27cHxEMo+s/J+zYuME/W26zAMJ0L0UA3wQSoslbHk8s9ejARM4K23Vg
+         Fj+g==
+X-Forwarded-Encrypted: i=1; AL+hErGtKN7N3JeVqI+2JnJNQ39dzb7TSyks0wv7jywqQFhf5qN7YEEhko/WgJYRk3wtqwsfAoR5K+hcnTd9Lw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FMaMDLYUQzFAT/Ew0lOWkdT3lVSvc8rzkk+olDe6Ku6rydZQx
+	qMjpKTKuTv2aJLRUeoHi/cYhxQnT2eAaoqFokQu4KiPTes1MHk1nU/3ADqxDstEVZUt6uHA2Dgq
+	ISlQ5LrY=
+X-Gm-Gg: AZFdTZcVHJ5xGxW9lQ3rcHc6sWlry4W2moSSOzNNzAz+TjpbPfEXnNZ4riVwObP2GtR
+	qc+lJPH5VFm1vz8uQpGjuTSRTftfPtZaT0pShWCUsisCz0Qz88Y33EAc1ztoZAS04PgPzw1JmTE
+	S0blkwlmxBOBXckILsJH7P5PZ6/l3lCKkzw5FyWyY/lfitQFynoaSfPu6+Vhm5N23aGJlOtd2gm
+	DSv881+ZgSHH7WnkGEqcVZIkJSwaTDxx0mMBBvdizABCGXtsvLQlXx3/WxPdZlHHjcvixQ/EQVX
+	VY/7gI/GhGuoqL4mo2rPu6RWuLJH9qDffAzrcnZ9ltrCvkTqObjK7TrZEV77IeKswkhEwhf+eOz
+	/WH9FwEL9S7euZLCEZf6oum5LdfxQ07BmvvtfSEF0a3I8oiKIhhE6ueOZNAG34uTG0Hu7m3deGX
+	DUyPIBotcJILicMKLKHEZSC5M2lFJORQlbFj+i5b1/oFrhatrof6sA4LL4EPglXBPNLiRjpMMi3
+	LZCMghRKZ43bq5hCj+eMRd5uB/avdwMIIYkUechOaomdx/klkqr9zyNPCSRPWncygKC1r1bGI0j
+	XRkFArVjxRIgLKGrtfxB
+X-Received: by 2002:a17:906:f5a0:b0:c46:7de7:e41d with SMTP id a640c23a62f3a-c5249088254mr284505166b.18.1796334255102;
+        Thu, 03 Dec 2026 13:44:15 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm693607a91.0.2026.12.03.13.44.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 13:44:14 -0800 (PST)
+Message-ID: <fdaa1314-55c5-483f-be4e-8dd2d7ec5d17@suse.com>
+Date: Fri, 4 Dec 2026 08:14:09 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,112 +93,103 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: release path after default subvolume lookup
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>, Josef Bacik <jbacik@fusionio.com>,
+ linux-btrfs@vger.kernel.org
+References: <179621325129.2602895.11924465461211600620@skku.edu>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <179621325129.2602895.11924465461211600620@skku.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 2765B33F29
 
-There is a report that total_bytes / 1000 can be zero for corrupted
-device item, and lead to divided-by-zero error in
-btrfs_dev_replace_progress().
 
-However such obviously corrupted device item should be rejected very
-early other than some ad-hoc checks.
 
-Add such size check to tree-checker, so we can detect such problem
-early.
+在 2026/12/4 03:24, Kyuwon Cho 写道:
+> may_destroy_subvol() uses one path for both the default-subvolume lookup
+> and the following root-reference lookup. btrfs_lookup_dir_item() leaves
+> the path populated when the directory item does not exist, but the path
+> is currently released only when the item is found.
 
-The tricky part is zero total_bytes case where btrfs_rm_device() calls
-btrfs_shrink_device() with size 0, meaning after all chunks relocated,
-the device item will have a zero total bytes committed.
-So we still need to accept 0 total_bytes case, but other than that the
-total_bytes should be larger than the minimal size.
+That's the root problem.
 
-The minimal size here is 1MiB, which is already smaller than any
-practical sizes. Other runtime part already has the same or even larger
-checks.
+No call site really needs to check the path when no matching di is found.
 
-E.g. the minimal size for device resize is 256M. For device add it's the
-same 1MiB limit, so this new tree-checker should not lead to false
-alerts to existing device management code.
+So it's safer to release the path for no-matching case in 
+btrfs_lookup_dir_item().
 
-Reported-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Link: https://lore.kernel.org/linux-btrfs/179621415210.2663592.7568004661797615598@skku.edu/
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/tree-checker.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
-index 89eaf7e724a5..fccce615fde0 100644
---- a/fs/btrfs/tree-checker.c
-+++ b/fs/btrfs/tree-checker.c
-@@ -1216,6 +1216,7 @@ static int check_dev_item(struct extent_buffer *leaf,
- {
- 	struct btrfs_dev_item *ditem;
- 	const u32 item_size = btrfs_item_size(leaf, slot);
-+	u64 total_bytes;
- 
- 	if (unlikely(key->objectid != BTRFS_DEV_ITEMS_OBJECTID)) {
- 		dev_item_err(leaf, slot,
-@@ -1238,17 +1239,24 @@ static int check_dev_item(struct extent_buffer *leaf,
- 		return -EUCLEAN;
- 	}
- 
-+	total_bytes = btrfs_device_total_bytes(leaf, ditem);
- 	/*
--	 * For device total_bytes, we don't have reliable way to check it, as
--	 * it can be 0 for device removal. Device size check can only be done
--	 * by dev extents check.
-+	 * Total bytes can be zero for device removal.
-+	 * But other than that case, the device should be able to hold
-+	 * at least the 1M reserved range.
- 	 */
--	if (unlikely(btrfs_device_bytes_used(leaf, ditem) >
--		     btrfs_device_total_bytes(leaf, ditem))) {
-+	if (unlikely(total_bytes && total_bytes < BTRFS_DEVICE_RANGE_RESERVED)) {
-+		dev_item_err(leaf, slot,
-+			     "invalid total bytes: have %llu too small",
-+			     total_bytes);
-+		return -EUCLEAN;
-+	}
-+
-+	if (unlikely(btrfs_device_bytes_used(leaf, ditem) > total_bytes)) {
- 		dev_item_err(leaf, slot,
- 			     "invalid bytes used: have %llu expect [0, %llu]",
- 			     btrfs_device_bytes_used(leaf, ditem),
--			     btrfs_device_total_bytes(leaf, ditem));
-+			     total_bytes);
- 		return -EUCLEAN;
- 	}
- 	/*
--- 
-2.56.1
+> 
+> As a result, deleting a subvolume from a filesystem without a default
+> subvolume item makes the root-reference lookup lock an extent buffer that
+> is already held in the same path, triggering the recursive-lock warning.
+> 
+> Release the path after the lookup regardless of whether the item exists.
+> 
+> Fixes: 175a2b871f46 ("Btrfs: don't allow a subvol to be deleted if it is the default subovl")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+> 
+> A crafted filesystem without a default-subvolume directory item leaves
+> the first lookup path populated. Deleting a subvolume then reuses that
+> path for the root-reference lookup and attempts to lock the same tree
+> block twice. Mounting and modifying the image requires root in the
+> initial namespace.
+> 
+> The decoded trace is:
+> 
+>    WARNING: fs/btrfs/ctree.c:2019 at btrfs_search_slot
+>    btrfs_search_slot (fs/btrfs/ctree.c:2019)
+>    may_destroy_subvol (fs/btrfs/inode.c:4655)
+>    btrfs_delete_subvolume (fs/btrfs/inode.c:4744)
+>    btrfs_ioctl_snap_destroy (fs/btrfs/ioctl.c:2452)
+>    btrfs_ioctl (fs/btrfs/ioctl.c:5582)
+> 
+> The reproducer and patch were tested on v7.4-rc5. The patch was also
+> rebased onto Btrfs commit 14bf1d1d3641 and built there.
+> 
+>   fs/btrfs/inode.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+> index 40dd87276cc9..cf9cc2a70160 100644
+> --- a/fs/btrfs/inode.c
+> +++ b/fs/btrfs/inode.c
+> @@ -4644,8 +4644,8 @@ static noinline int may_destroy_subvol(struct btrfs_root *root)
+>   				  key.objectid);
+>   			return ret;
+>   		}
+> -		btrfs_release_path(path);
+>   	}
+> +	btrfs_release_path(path);
+>   
+>   	key.objectid = btrfs_root_id(root);
+>   	key.type = BTRFS_ROOT_REF_KEY;
 

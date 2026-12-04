@@ -1,115 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388516;
-	b=r9xATSnBBWLSgCGeUlOQxulhDL23IGwkjJFS46Wn/bnZGbMLr7BDc3LN3bcyexzwas+0
-	 qISdvZsOhR9v91JtSv2cDRC8KpC5zhDP0KPfWxMzs/RYI+hnEqOgSOnGY2iJbla2ywW76
-	 hKNCJ5hbGdBROpY1DBZh61NACim8cXktk8BgB/Q/yPYafOtXSmeAIeR8orugK4+JMPZYI
-	 0rLehSwjcihzW/wNzmqHvNpxsoQs9WZQgasVg2JLKoHZid1+jV+jeqdiJVecAdzHRcmHg
-	 4VjIkntvdV6Fcumip79Cd1grf62oDABqdo2HQPR4ertUZ8jNBq8CLItvVsZJ0Qt0aSw==
+	t=1796393153;
+	b=JutLSt/DG+nbj3SEWuAZXkmuOZuupUIFbOv0fWddj08uX2BjLgnQMk+vmXSt5uEM6fVC
+	 hY2DqJGa6BpX/dLdI7Jn1gkOYhZUnFaiJpQCRVsw2nDpbQkcteVpmBxTOHrU8sU9m+tQ6
+	 muiAqMRM/Yv6AxSzAASC0+REEx2u+YR58IMQkH+3Xly5MyoVqs8lyJPW1zk+K8tKd1T5K
+	 WI33ioDk9kEM1DdP4+LtEBPJ/GwBj1ym6oGINtu2nK8SNNyqEM+aQx/ajLgT+pMqgq/hE
+	 a6nqGtycB/jPbKTGs3VVCpJ7pik0pKACRpUs9VaO5QHFmW1LHE0YRXfgNO2J8Qfp04w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388516;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
-	b=O3myKStWxzkax+AsYKiLi1Y4z9DAxSgpngllQmixMXILGefObMide20Z81am/gkcgaAJ
-	 PVY1VhLoYXZ1FRpeIT9XzOBqvqa9z8CEEqCL9Q1u1ecWhRT5zq/ZxoRf4cqbW13Z+QZll
-	 JkkDOJcTUZtONXd8U3auSa8To37yUB7NT50YY6RCNabdFtv8fPpDoqKHu2pc4h8ehwLeU
-	 +MsVihQA3JhWKxHy1Mlz7hMhRGCVRWVV+caeIiKIVY4+iHnCHQE7ztNFrzDgeCXLgUQZz
-	 RFgIcgoz+M2j9IUsJlx45TiuhJC1oT9u1YnzNGY3ZNVUarKaxXxhe/btcUehy72J9/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+	b=xyVeNCb72NVq4bqEtsixWQxPacZjybA9DFZ/cbwc0SuoAnKOFxRFmvMRE4h8RTItHKoS
+	 Hh24CBOoA96Jipexa1HA7RcMA47sNJqMGD51yC6PVw6QPAiIEW5uWaO7NFeKLeMdgbYRg
+	 z2TGxHBAu6K1BZGQ1egjlbTkWbjrG4BAjlRS22R34cyaUzRuhk+Cw9PMS9grqDg0Hre0/
+	 5tPH4PkyIhPpg/ef442BbPIFsy8mXFUmIlDyoNUkdM8Vvkq4qy2vXnK1bgpdzNml+0+8+
+	 CzCt5e2CXKAEKJL3mE5sWZgCEtsuQN5bFWy01II8MUWmCGG/Wwgn8Sf0UUgU6jtG65w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="d1bGc/lm";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="d1bGc/lm";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ECB606A33F;
-	Fri,  4 Dec 2026 12:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56ECB606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935E2606A332
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 14:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 935E2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6CF395BDC5;
-	Fri,  4 Dec 2026 12:48:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
-	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
-	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
-	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796388509;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
-	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
-	h3sp1p5nU3xhVwDg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
-	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
-	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
-	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796388509;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
-	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
-	h3sp1p5nU3xhVwDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E0BAF1342D;
-	Fri,  4 Dec 2026 12:48:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id i7gjI5y2Emu3XwAAD6G6ig
-	(envelope-from <bdas@suse.de>); Fri, 04 Dec 2026 12:48:28 +0000
-Date: Fri, 4 Dec 2026 18:18:18 +0530
-From: Brahmajit Das <bdas@suse.de>
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: Qu Wenruo <wqu@suse.com>, dsterba@suse.com, 
-	linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
-	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org, jack@suse.cz, hch@lst.de
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-Message-ID: <axK2WiBIlr-a0_HR@suse.de>
-References: <20261202041853.4184717-1-listout@listout.xyz>
- <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
- <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
- <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491846221ffso852329f8f.3
+        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 06:05:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796393151; x=1796997951; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=LItddZzQZsyAS46C1kpMkpniyHK11lxrVoYe2okhpSTQJFipsJp8Vxp898K6QB9OY8
+         DewQgSp5dYKdPHqLNJooVJSYFbAECR8XzSs3Nc+MW+jRz1eukFa950mYp/x4hEC9nUI+
+         lStXjh70Bry20YRLib7nH1T0iV1b0NrGPRbhvGZppPD/kV6HIa2TWDKvZOqjNZ5R/GGP
+         A0p6Q4udTGnXxAZ319KTMCm2vQE98cWHXIFwOcfLtULjBGIL6md/6XvBmNqXbi/Wg0ok
+         tUdZcViFDlu1Hbrvy3iuNKRVqLyOLRSCbsi4dPK+oBPAlYqfEd8H1HiMdaqoRFWRUpt1
+         sAMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796393151; x=1796997951;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=WYoLMDUycI6uCeD20SZ9/WHhIr9ODNYX00f7G1M6fyQYA4OlbOXxUUYsD6Mw91wMB9
+         Ce0VQyolStZPe0Bz0551izIfTGsnmfbCPAGvJT1FE3XkcqhJt7sJe3FLsKRV7JwWU7In
+         rz96uXI6GB3tPg2PcHi8Ozjohh1wlRTpbBIGrwQ/3bfyPYoyo8XIBURuGBf/+/jkrNKz
+         m66YPC9SeniAYVJj8FrtfPgjd7jEQXWrGeytqWbD5UJqkMAZdDQqzDRjLf2Bqq57WkxV
+         jnVbIzIjcGH7TpqVyRnqkzreN7sV10alaNDTbaYEsY44NM9psu1+rqc0MTL05exXCHEY
+         c5ig==
+X-Forwarded-Encrypted: i=1; AL+hErFA3yIbXhTFQ7nRISO6vUGORwOl/A4ZrfnLmetoEsnSuyjpLGTilHT9nfDnu340Z1Al5hKysfeIr5w7PQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGssKBhfTP8TLWEVgRNQOsc/QT3qFw88lOwKL0ee1/wVpewDTLX
+	tTTg718A3wSaDb05UKWq6Ova3lXzaEl6gPvaTD6UPyHQVmw3RzU+HubPR5LFtc7M
+X-Gm-Gg: AZFdTZcjSEVw9IRq6AviRCbV16AuJgK8ysV+ohwZ+fRkTOO6vxDnLLPuY1XPtIHSQGO
+	/Z5hJkU6vn8KDoEdX03GbqUrQJnE9nbwwLGqWRrdob5BYyu77H3lrZglExUGzanXr9+HtYGWUm4
+	kDzan49/IT+NUzxDtIhr4K05Xl90oIKMOgoZD40ej7n0i9wPADIu7Z7kKD23M0TpKsAQ3kwC/tL
+	fIJtIK4iYfVSgNamIfOSMKHkZcAg1Gqp8QQRb4L3uALXdRWyXQdR0XBk6Lw8YUwkHxlMhcPZpWv
+	sGhd0JZ62XmUL2QVp+MVWlYnc6atET1P/5IHqgLdfuIHJdlKV8/FysG+eMISYQhuisFcerp8ye0
+	Xn9q0jyFmQNHY5f7ZyHdVhYRJ8jlyhymv9srJtJB8Onr3NkMU5BVMXGZtYfPPLlOA1v+ftVP6Sj
+	LLl3QdM2/LWFJcGIssmdEs7wiuW1caD+CsFktg7OoD5+ZZDECoBSAZ0UwtPSsS82txOzHRR6Spu
+	vqIzBHZeXd+JD4DcZPYtpjy13QfUuN3JWDJpcYVI+6szKWvhtuNkvnR2U3yxGddns6Dsw9yayWT
+	Xp3zUx+oTi3VbRpQUe+/eRtrwwmrYfA/vpwOIxO1//+Pxavp
+X-Received: by 2002:a05:6000:1a8c:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4d1ea69e301mr4586671f8f.31.1796393150290;
+        Fri, 04 Dec 2026 06:05:50 -0800 (PST)
+Received: from localhost ([130.192.98.149])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm5951124f8f.22.2026.12.04.06.05.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:05:49 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -118,127 +86,160 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TAGGED_RCPT(0.00)[d6f123d4060990f0f3ff];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 15:05:38 +0100
+Message-Id: <DNC07ZA7HW2M.1DBPWZ3RCS4M1@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
+ <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
+ <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+ <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+ <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
+ <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+ <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+ <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+In-Reply-To: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 10:05:49 +0000, Pedro Falcato wrote:
-> +CC willy, jack, hch
-> 
-> On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
-> > 
-> > 
-> > 在 2026/12/3 23:58, Pedro Falcato 写道:
-> > [...]
-> > > > When the read completes, the folio is re-dirtied without notifying the
-> > > > fs:
-> > > > 
-> > > >    bio_release_pages()
-> > > >      folio_mark_dirty()
-> > > >        btrfs_data_dirty_folio()
-> > > >          filemap_dirty_folio()
-> > > 
-> > > FWIW, this sounds like a variant of
-> > > https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
-> > > (which I will respin soon)
-> > 
-> > One assumption doesn't meet the current code.
-> > 
-> > >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
-> > >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
-> > >   block.
-> > 
-> > Iomap is already attaching it:
-> > 
-> > iomap_dirty_folio()
-> >   ifs_alloc(inode, folio, 0);
-> >     gfp = GFP_NOFS | __GFP_NOFAIL;
-> >     ifs = kzalloc_flex(..., gfp);
-> > 
-> > Either it's already a bug, or we won't hit such folio without private for
-> > the non-sleeping routes.
-> 
-> This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
-> 
-> locking rules:
-> 	All except dirty_folio and free_folio may block
-> 
-> I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
-> for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
-> (marking the folio dirty), and cleaning will always write-protect it before
-> clearing the dirty flag off the folio.
-> 
-> [1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
-> paths.
-> 
-> > 
-> > > 
-> > > > 
-> > > > If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
-> > > > touch any btrfs state, and the next writeback calls folio_invalidate()
-> > > > on a folio without private, triggering the above ASSERT() in the
-> > > 
-> > > ? why is writeback calling folio_invalidate()?
-> > 
-> > If a folio is beyond EOF, we have no need to write it, thus can go
-> > invalidating it directly.
-> 
-> Why would you not rely on truncation itself to invalidate it?
-> 
-> > 
-> > Or is there any better solution from the perspective of MM?
-> 
-> My understanding is that the truncation logic should correctly handle
-> the semantics you want. 
-> 
-> As for the GUP problem, yes, this is yet another issue. It is known.
-> ->dirty_folio() implementations cannot assume the memory allocation will
-> succeed. And there's no possible fallback to "failure to dirty a folio".
-> 
-> The real solution (in my series) is to simply not discard this at-will.
-> invalidate_folio() seems to be yet another variant of this issue.
-> 
-> For what it's worth, I observed a similar issue in mm/truncate code. I don't
-> know what the correct approach would be. Keep the private around for GUP pins?
-> Reject the truncate altogether?
-> 
-> (I don't think it's possible to do this last option; keeping the private is
-> also weird, and I don't see how you can possibly ditch it after the folio is
-> orphaned)
-> 
-> -- 
-> Pedro
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Just to note by mistake I created v2 a separate thread. v4 is at:
-https://lore.kernel.org/all/20261204063235.1033893-1-listout@listout.xyz/
+On Fri Dec 4, 2026 at 10:18 AM CET, Amir Goldstein wrote:
+> On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> w=
+rote:
+>>
+>> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+>> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+>> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.c=
+om> wrote:
+>> ...
+>> >>
+>> >> We are talking past each other.
+>> >>
+>> >> I didn't mean to remove any INFORMATION that you included in your
+>> >> docs, I just proposed a compact format for the same exact
+>> >> information that was in two bloated tables inside one compat
+>> >> table, so I ask again: what information is missing in the table
+>> >> format that I proposed?
+>> >>
+>> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
+>> >>
+>> >> is a non converted old flag entry
+>> >>
+>> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+>> >>
+>> >> is a readonly converted flag
+>> >>
+>> >>> >   | ``BTIME``          | MRW | -  | Birth time.
+>> >>
+>> >> a masks only flag
+>> >>
+>> >> What information does it not describe that you want another table or =
+more
+>> >> columns to describe?
+>> >
+>> > Ah, I'm sorry, yeah I understand now, that makes sense.
+>> > Basically it's "concept" "xflag support" "flag support" and if someone
+>> > wants to see the actual macros they can just grep the concept string a=
+nd
+>> > find both, right?
+>>
+>> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>>
+>> What do you think?
+>>
+>
+> Awsome!
+>
+> Things to improve:
 
--- 
-Brahmajit Das
-SUSE L3
+Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>
+> 1. The order (by bit order) makes no sense.
+>    I suggest to order similar to your seconds table:
+>    Start with BOTH, which are likely the most important,
+>    followed by XFLAGS only, followed by FLAGS only.
+>    Those are arguably the legacy least important and when
+>    a legacy flag is converted to an XFLAGS it goes up the
+>    list because it is obviously important.
+
+Added the requirement to move the line up in the "Adding new flags"
+section.
+
+> 2. MRW: Read-write only with masks.
+>    I know I suggested the name, but now it looks a bit like RMW...
+>    It would read better as RWM (Read-Write only with Masks)
+>    and would look better in the legend.
+>    I am indecisive about the desired internal order in the table for
+>    XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
+>    being the last in the BOTH group, this order also happens to
+>    place PROJID just below PROJINHERIT which is a nice outcome
+
+I used RW/M since IMO RWM reads even more like RMW than MRW.
+
+> 3. Some flags are implemented by a single filesystem, e.g. most of the
+>    XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
+>    ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
+>    please do that consistently for all single-fs flags, so readers know
+>    which flags are generic and which are fs-specific.
+
+Added the (filesystem).
+
+> 4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
+>    attribute and has no place in this table.
+>    The "Reserved for ext3/ext4" comments in uapi fs.h are historical
+>    bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
+>    JOURNAL_DATA are real attributes, describe what they mean.
+>    EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
+
+Removed these.
+
+Thanks,
+koraynilay
+
+> Thanks,
+> Amir.
+
+
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRJ2XvJtXGwULYEerQ0bnTtJTDoOAUCaxLIswAKCRA0bnTtJTDo
+OJtRAP9XbZjGAPFn5XGS5wRcIVm1Yl+wSwraGLxoKivpov7IFgD/UxDY/Z95lKUE
+gToRcZylpsCkSPCvrzEHSOD4tSVgBQ0=
+=xF7/
+-----END PGP SIGNATURE-----
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c--

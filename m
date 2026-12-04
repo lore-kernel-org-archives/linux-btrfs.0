@@ -1,101 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796375945;
-	b=dxoY2khGCjaoOTYEWa8N/fUmb3Kf6lqEKHB+V9qfgHfzCR38gN0isNQGpFeDOOFANR05
-	 /ZgE2C/nXQzoyWLR9GbsPhglKrHTtdOwadeNv3U3TunsW3CxTTu9sowUESPBNJ/OojsHq
-	 2q90Uqc/p2LxV7PO3F7PQ9zEh6VzA17Ulh0Z/LVo0G621/DFaSzZDG4KOlhaL88FrRqoz
-	 hsXH3wHVRO7NT6FW8YsNpV3vySc4y3wZ+rH/DqEQ9tTy/Sp29p3sa5E6Yteb5ghBQvCwY
-	 FYj0QNQbn2YvQsjwn2LZxPFNPihNRP813kOiiLxrjwKT0i9btDXWsRxtRdKyLINV79g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-	b=G2uJNmJ1cWdoO2bpVcfy1sIWDzAnfMLEQuPjk9g6LblY1kSjT3cw1/3Z/vblHXwom00/
-	 rqw0XPc1MVJme5rhzMttsn87gquw3kG2Sk5Zb8aLrmc/5l72JE6v4hlj3JkO+Ms26NU0A
-	 c1HSF77HPUb9kQiYZlAo5wTwfRjcCHw2hfSXQaqs+TPjcD84lEOtMO4GX0FtqRMwhK+pX
-	 Fc3sMjSzfOP8zCVuM31Z5uwzOelbgYmrjXnPfSIS6f9Ds9Yhm8XqEkrRtMBs0Bln6UKlU
-	 B8H/HNzEJqZPRjs2mKxTYsPjWT+O+QX3X0FpvROS7PVvoQmm6U9vN+AWUpQtnDKyMKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796376050;
+	b=q707Ar7+YeRm4dOZrnZSSoJNqGcCmfnRlm6It2be4jLul4SeeVQ/JDMsQogc0mP12Cmz
+	 UNzIop/JzK3XJMr6YU/Zycg6xjg4xQ5viJFEEF0B6jCxz/3JhBP13yhwk87qzE91gLmxF
+	 6CHryiHQ1dZUt0XzTev+mtpp0Z/Ee0fHlI+YIb4mubwqyTKVXVvLuPgdEeZ8huxkwkEt4
+	 Nx2man6bTQuU43Dyr3FeND9r/KE4awyz1YCO2XGPP8lA8zjX/a6BuDJ+/AK6qBYWeejy3
+	 Fn6/gxh5vVnp64u4TTEXDkrLFN0jlj4TWOIJ3M65cloPuzb15Hv2mKTOkHNBd+wlRcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376050;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=xWjHKVv1TXH3MF/CMcHzLET3t2+iPrIgc1oz1CjD0Vw=;
+	b=xzcCHPPvVHFgnCGEc79Nq+EXQt9+JIyuc2tISd1N+4IWu3ZP9oFK/AuhoqSwfGtlXzhH
+	 Sj1O2L91XHQBgTsPXBdUbvXiIoN1Uy8tzKMhvpuQoeQvbnBRsJuJjvgrYi4MVoU/LgHyh
+	 quV0pFCJCTOJI3TTxKfumXBvArg8zl/3YZaMvET1uQEy2RnNNcljwH8plBnmM4duaO8GY
+	 DgvZq+1GnIhm6dZwXU/b5ySa7NDsB9AVTcLxClU/5gvYouUAfzdrCNFgKfVQ1LX3wTkDO
+	 wYzEIzUNB2cS4Su747VPpKKl6vobSWf2DdRKX0NS+ZvNlCQzTp571qu1fcapi1yLGVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="vLThPJP/";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AkMtzjmT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAA3606A32D
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 09:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAA3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5044606A339
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 09:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5044606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso1035660a12.0
-        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 01:19:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796375943; cv=none;
-        d=google.com; s=arc-20260327;
-        b=F9UUDFqJUkd5h2lIZRImG7mfSDXOKVC90kuvfGXaXqF0RVVJZAVi25Bli5vqo6vYY5
-         sym6tyYVzprocUYx7D3yyTupHtIsLJwYapiCVMFQ9FekqYcuQP/yLyMoGqFOggD+lErL
-         JRkgTz/GWtM03QYo/6kskvuVU6Y0CXUjQtxpunG/6WguGIfW8xGcPi7aVYi0LTYtNa5E
-         693VpdRiwgPVhio7zQy5RY+UOxwFtiQczVjUd0zG4fIMuZeENyfyFkl4aPloTaGDYvfX
-         xF7E9Yzqh15On/Yy/mnyyQAdJlDyciDUM/byTroccKz3oib/2iNidLh7is12p2AJ0OBd
-         QnIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        fh=dHl7RxfH11ihRPFrYYu5EOJEjS+d9Dg/9bW2p0YQZyc=;
-        b=Cn8Tw8D1VhfPmc0Yf+VKq6TWTjwUeHWx4GbxbEIArigAQDkwfYwYMM6pPVTKkrOzDA
-         AlY0y5j1ck+BewjUPUbmtzbppXyn5uRITbeoiHBaSfV7N3ODpSIDu0YZa7LoYrALPM+i
-         Ruvcx56jLf5Dsi07o6yVC6z9qSgTKs7iwo0j84CIYZ91vYFDUR211q1ApaQJNrvoSYBy
-         2Y5f7u9Pj1UQzfcZd+GQrsRnAY/zfdu4ybo0vGxfeBL9QvyW4Ra6YxAEwgeARDMsB/dS
-         FQKoXIfOAdOSyQ7Er/0F5kon38SNv+s8UffiL+4JxqgADwc709prZcC5QI4P6PrKRZm/
-         EInQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796375943; x=1796980743; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        b=g2UGmHPrL2NV/nC1A+aTMhwmNrTeaC1UIUEXXPGppxxZgwcgPkEMUOb3aebHnpiJ6E
-         Ah6aqY8xHjXCAbmgX0X7+wJEIt5GnXZp2tmE9Nr8nvEttVK9Oc9SkD7OMcQcfCwAtt9R
-         9Rn8oZZNN8qthtghpg2b1RbsRCySGhYrirptjjzh8p5IOcTg7mTKCTGKaV5FL2EfQsht
-         d5ymi1W1LCh6TWZSZWn5F1fPVbALCEd9vqPADrzdvs2HjrdeWencQqezcWbYa8SnJndX
-         jt89JK2IUYNS6m6sopUAcZDWB27Grb/dtfxM8xznoasAW7RiFZGXQLnfFtiZ172UuvH9
-         KqeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375943; x=1796980743;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        b=PjoF9FvP6+83/7WG0qtTivYpmZcdguJxhxjpG2QzZyTi33pkAjiOzgFHT/TqMBCdjw
-         /vn66pO6hmi5xZKRf1Xh5L6oU4w0EI+hOnu//BqcpvHhUhRRC5+3E3ATay1zd5vrureQ
-         J44Pyew7x9DstUkhilbPueFEfhG5QCjLy/I4kMaJDdBgr1FmbLnIpaT5XX+SNEVeT/ZX
-         B5AOeJqFINCWnFL36F2t5tmi7brwbiesFrwMCxuMq2IHH3I+DcMugPdv9AvASS4/qK6d
-         3g+6NAea1xgwaTmfQ8P9AKja8mXtK4qpp9y4CYUyVq6jcoqnDHNJSrxu/8vzV/h5puWB
-         ii4A==
-X-Forwarded-Encrypted: i=1; AL+hErFvzYPnV9tJdfevxoK+APcTTx0L+tz9VkzN8F6MEkz0ggnb2fd2XBWYKy8UqyFERIprLidZR9VolR2AuQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q01nScDNtJCZbmQwomIfIWWmOB+6J9TygakJx5vNSs/Om5l3d
-	WJNtOlMEv1jUgkSKdOPt/rtSP9SXfOo2P1uVDIrgaqxiJ1BYZsxziHPloaNq/Zu6EdYkMfQjlDD
-	t63XMWo8en4yeXxPFiIHb58sJ4+O3Sb8=
-X-Gm-Gg: AZFdTZeR8G5PMnzsEUxoKBen6JmTT90Tz0CGkf+8EW/vZ8SAjMWCvCkgl6AxlJELDlG
-	btY8Xm8n8/UG+mO5qhoRlHqPdrdndlgBRDXGaWVsmelyodGIQYvYso8CyygwIMKzlL4WawzUdX2
-	BtMOnkkkj1obQqHKJuLWHxYV9k5h6IbR72Tsdm+UlnMJxrUHLdStV21T7Yp5l38SrPT+Xg8HF9E
-	Fga0rcsWi8h1fbuGg3wAdAF6zS7GV9xaBlZRd/39YQxE8dwRP1+UaO8RQ41zsTvv2GiwzGesojC
-	zyQ5sK1EX4TVNXvXBqHgVZi2PWNbeOEG8hobNNqSTxJMk9gPt77h4Zvz4PNWg9RGQA6TpniGmkT
-	qXOzdgto9jmbgUEMxcWxyyzbbSaaFC3j0tsMLadNAfvYlN+OK97cnyeSQfDpO1XpaMRIB3NbuzN
-	65HwYFA01xOIF8afY=
-X-Received: by 2002:a05:6402:1f09:b0:6bb:2a86:1a31 with SMTP id
- 4fb4d7f45d1cf-6bcc0c4d0damr812737a12.13.1796375943139; Fri, 04 Dec 2026
- 01:19:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=vLThPJP/;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AkMtzjmT
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id D81915D294
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 09:20:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796376048; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=xWjHKVv1TXH3MF/CMcHzLET3t2+iPrIgc1oz1CjD0Vw=;
+	b=vLThPJP/6zGqLgGOBphNlphWp5gtcL1wy2cQKHJ0Rz/x1ZvUkLlg/9u41SgyCaa869IHVu
+	QmZ0CpGRi9VjGwQlNQZM4Qwz3QHv78nwy3d6TLoJE3KgLdNSmSZWaXsyDEAmTIqdn+GY86
+	M7DWdk9A0IMItZ1oHkZAdSGaGQ+k4Lo=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=AkMtzjmT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796376047; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=xWjHKVv1TXH3MF/CMcHzLET3t2+iPrIgc1oz1CjD0Vw=;
+	b=AkMtzjmTjdgicW1oZvIDgBCoboYLz3DG87bAZjbHT/Qm1QiQ5bAGfcCMNfq3H/yW3IhLP6
+	Qz7r/mzhcp0v4fq6LsV+pQ35W0Npnppbvrq1wGXsOxXv9pHlQcRzw5MsB9YnpthnTp5bj/
+	7WIYL2garhfJx/3SlFZsHSS9mrOwh8M=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79BEC1352B
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 09:20:46 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id +nb1Me2FEmvXDAAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 09:20:46 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v2] btrfs: avoid memory allocation in split_item()
+Date: Fri,  4 Dec 2026 19:50:23 +1030
+Message-ID: <5f88019f485ed995ddc45d3cf783e7163264e386.1796376015.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,113 +85,282 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com> <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
- <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com> <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-In-Reply-To: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 10:18:51 +0100
-X-Gm-Features: Aa3M54oG9cD7ZXaSqKq3H0vdKsrSGJldKr5NNkZxC5hXQ5N1LIsJOv_pv39dmzE
-Message-ID: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	URIBL_BLOCKED(0.00)[suse.com:email,suse.com:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	RCPT_COUNT_ONE(0.00)[1];
+	DKIM_TRACE(0.00)[suse.com:+];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.com:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: D81915D294
 
-On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
-> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
-> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
-> ...
-> >>
-> >> We are talking past each other.
-> >>
-> >> I didn't mean to remove any INFORMATION that you included in your
-> >> docs, I just proposed a compact format for the same exact
-> >> information that was in two bloated tables inside one compat
-> >> table, so I ask again: what information is missing in the table
-> >> format that I proposed?
-> >>
-> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >>
-> >> is a non converted old flag entry
-> >>
-> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> >>
-> >> is a readonly converted flag
-> >>
-> >>> >   | ``BTIME``          | MRW | -  | Birth time.
-> >>
-> >> a masks only flag
-> >>
-> >> What information does it not describe that you want another table or m=
-ore
-> >> columns to describe?
-> >
-> > Ah, I'm sorry, yeah I understand now, that makes sense.
-> > Basically it's "concept" "xflag support" "flag support" and if someone
-> > wants to see the actual macros they can just grep the concept string an=
-d
-> > find both, right?
->
-> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
->
-> What do you think?
->
+split_item() allocates a temporary buffer, as large as the item being
+split (up to almost a node size), only to rotate the data of the two parts
+of the item.
 
-Awsome!
+That allocation has proved to fail more common than one would assume.
+Before commit b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree
+split_item()"), the allocation can fail due to high order allocation for
+64K node size.
 
-Things to improve:
+Even after that commit, it can fail due to pending fatal signals.
 
-1. The order (by bit order) makes no sense.
-   I suggest to order similar to your seconds table:
-   Start with BOTH, which are likely the most important,
-   followed by XFLAGS only, followed by FLAGS only.
-   Those are arguably the legacy least important and when
-   a legacy flag is converted to an XFLAGS it goes up the
-   list because it is obviously important.
+Avoid the memory allocation completely by doing a block-by-block
+rotation, so that we only need two 32 bytes on-stack buffers without allocating
+extra memory.
 
-2. MRW: Read-write only with masks.
-   I know I suggested the name, but now it looks a bit like RMW...
-   It would read better as RWM (Read-Write only with Masks)
-   and would look better in the legend.
-   I am indecisive about the desired internal order in the table for
-   XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
-   being the last in the BOTH group, this order also happens to
-   place PROJID just below PROJINHERIT which is a nice outcome
+This is a rotation of two adjacent ranges of different sizes, which can be
+done in place by repeatedly swapping two equal-length ranges:
 
-3. Some flags are implemented by a single filesystem, e.g. most of the
-   XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
-   ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
-   please do that consistently for all single-fs flags, so readers know
-   which flags are generic and which are fs-specific.
+ - If |A| <= |B|, split B into [B1][B2] with |B1| == |A|, swap A and B1,
+   then rotate the remaining [A][B2].
 
-4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
-   attribute and has no place in this table.
-   The "Reserved for ext3/ext4" comments in uapi fs.h are historical
-   bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
-   JOURNAL_DATA are real attributes, describe what they mean.
-   EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
+ - If |A| > |B|, split A into [A1][A2] with |A1| == |B|, swap A1 and B,
+   then rotate the remaining [A2][A1].
 
-Thanks,
-Amir.
+The new helper memrotate_extent_buffer() will handle such rotation.
+
+Since this is a typical more-IO-for-less-memory trade-off, the runtime is
+affected, but not huge.
+
+The workload is:
+
+- Create a bunch of 64K extents
+  Done by direct IO, with data checksum.
+
+- Punch 64K holes for some of the above 64K extents, in random order
+  This part will trigger split_item(), and use bpftrace to measure the
+  runtime. Two patterns are tested:
+
+  * dense:  1GiB file, a random half of the extents are punched
+            (around 4K split_item() calls, mostly on small items)
+  * sparse: 4GiB file, 1 of every 32 extents is punched
+            (around 2K split_item() calls, mostly on large items)
+
+The unit is micro seconds, average runtime of one split_item() call.
+
+                                 baseline            patched
+dense  x86_64 (4K ps 4K bs)      1.14                4.31
+sparse x86_64 (4K ps 4K bs)      2.23                12.1
+
+dense  arm64 (64K ps 4K bs)      1.86                2.90
+sparse arm64 (64K ps 4K bs)      3.05                7.75
+
+The cost is there, but still at the lower end of 10us, thus it shouldn't
+really be obvserable.
+
+Furthermore, considering that the runtime of split_item() is also
+depending on the kvmalloc(), the new method should be way more reliable
+when the system is under high memory pressure.
+
+Thus I still believe the trade-off is acceptable.
+
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+Changelog:
+v2:
+- Drop the swap_bytes() call
+  That call is not really optimizaed, and shouldn't really be utilized
+  as a generic call.
+
+- Drop direct (eb->addr) checks
+  The later extent buffer accessors all have such check already.
+
+- Add tiny left/right optimization
+  So if either left/right part is very tiny (smaller than 32 bytes), it
+  would be better to do read, memmove, then write, other than doing
+  small swaps again and again.
+
+- Update the benchmark result
+  I incorrectly compared the worst case against the best baseline for
+  x86_64.
+  Now attach the result for all combinations.
+---
+ fs/btrfs/ctree.c | 121 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 103 insertions(+), 18 deletions(-)
+
+diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
+index b05fc297ebea..fa43ca30e23b 100644
+--- a/fs/btrfs/ctree.c
++++ b/fs/btrfs/ctree.c
+@@ -3918,6 +3918,91 @@ static noinline int setup_leaf_for_split(struct btrfs_trans_handle *trans,
+ 	return ret;
+ }
+ 
++#define MEMSWAP_CHUNK	(32)
++
++static void memswap_extent_buffer(struct extent_buffer *eb,
++				  unsigned long a_offset, unsigned long b_offset,
++				  unsigned long len)
++{
++	u8 buf_a[MEMSWAP_CHUNK];
++	u8 buf_b[MEMSWAP_CHUNK];
++
++	while (len) {
++		const unsigned long cur = min_t(unsigned long, len,
++						MEMSWAP_CHUNK);
++
++		read_extent_buffer(eb, buf_a, a_offset, cur);
++		read_extent_buffer(eb, buf_b, b_offset, cur);
++		write_extent_buffer(eb, buf_b, a_offset, cur);
++		write_extent_buffer(eb, buf_a, b_offset, cur);
++		a_offset += cur;
++		b_offset += cur;
++		len -= cur;
++	}
++}
++
++/*
++ * memrotate_extent_buffer - swap two adjacent ranges of an extent buffer
++ *
++ * @eb: extent buffer containing both ranges
++ * @offset: offset inside @eb of the first range
++ * @left: length of the first range, A
++ * @right: length of the second range, B, which immediately follows A
++ *
++ * Change the layout of [@offset, @offset + @left + @right) from [A][B] to
++ * [B][A] in place.
++ *
++ * If @left <= @right, split B into [B1][B2] where |B1| == |A|:
++ *
++ *   [ A ][ B1 ][ B2 ]   swap A and B1
++ *   [ B1 ][ A ][ B2 ]   B1 is final, rotate the remaining [A][B2]
++ *
++ * If @left > @right, split A into [A1][A2] where |A1| == |B|:
++ *
++ *   [ A1 ][ A2 ][ B ]   swap A1 and B
++ *   [ B ][ A2 ][ A1 ]   B is final, rotate the remaining [A2][A1]
++ */
++static void memrotate_extent_buffer(struct extent_buffer *eb,
++				    u32 offset, u32 left,
++				    u32 right)
++{
++	u8 buf[MEMSWAP_CHUNK];
++
++	/* The whole range must be inside @eb, u64 so the sum can't overflow. */
++	ASSERT((u64)offset + left + right <= eb->len,
++	       "offset=%u left=%u right=%u eb->len=%u",
++	       offset, left, right, eb->len);
++
++	while (left && right) {
++		/*
++		 * Tiny left part optimization. Read out the buffer and memmove()
++		 * the remaining. This has way less extent buffer helpers calls.
++		 */
++		if (left <= MEMSWAP_CHUNK) {
++			read_extent_buffer(eb, buf, offset, left);
++			memmove_extent_buffer(eb, offset, offset + left, right);
++			write_extent_buffer(eb, buf, offset + right, left);
++			return;
++		}
++		/* The same optimization for tiny right part. */
++		if (right <= MEMSWAP_CHUNK) {
++			read_extent_buffer(eb, buf, offset + left, right);
++			memmove_extent_buffer(eb, offset + right, offset, left);
++			write_extent_buffer(eb, buf, offset, right);
++			return;
++		}
++		if (left <= right) {
++			memswap_extent_buffer(eb, offset, offset + left, left);
++			offset += left;
++			right -= left;
++		} else {
++			memswap_extent_buffer(eb, offset, offset + left, right);
++			offset += right;
++			left -= right;
++		}
++	}
++}
++
+ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 			       struct btrfs_path *path,
+ 			       const struct btrfs_key *new_key,
+@@ -3925,7 +4010,6 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ {
+ 	struct extent_buffer *leaf;
+ 	int orig_slot, slot;
+-	char *buf;
+ 	u32 nritems;
+ 	u32 item_size;
+ 	u32 orig_offset;
+@@ -3943,13 +4027,6 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 	orig_offset = btrfs_item_offset(leaf, path->slots[0]);
+ 	item_size = btrfs_item_size(leaf, path->slots[0]);
+ 
+-	buf = kvmalloc(item_size, GFP_NOFS | __GFP_NOFAIL);
+-	if (!buf)
+-		return -ENOMEM;
+-
+-	read_extent_buffer(leaf, buf, btrfs_item_ptr_offset(leaf,
+-			    path->slots[0]), item_size);
+-
+ 	slot = path->slots[0] + 1;
+ 	nritems = btrfs_header_nritems(leaf);
+ 	if (slot != nritems) {
+@@ -3969,19 +4046,27 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 
+ 	btrfs_set_header_nritems(leaf, nritems + 1);
+ 
+-	/* write the data for the start of the original item */
+-	write_extent_buffer(leaf, buf,
+-			    btrfs_item_ptr_offset(leaf, path->slots[0]),
+-			    split_offset);
+-
+-	/* write the data for the new item */
+-	write_extent_buffer(leaf, buf + split_offset,
+-			    btrfs_item_ptr_offset(leaf, slot),
+-			    item_size - split_offset);
++	/*
++	 * Old leaf, Item X owns both parts:
++	 *
++	 *    |Item X|                       |++++++++|******************|
++	 *       |                           ^
++	 *       '---------------------------'
++	 *
++	 * New leaf, Item X points to part "++", the new Item X + 1 part "**"
++	 *
++	 *    |Item X|Item X + 1|            |******************|++++++++|
++	 *       |         |                 ^                  ^
++	 *       |         '-----------------'                  |
++	 *       '----------------------------------------------'
++	 *
++	 * So we need to rotate the two parts inside the eb.
++	 */
++	memrotate_extent_buffer(leaf, btrfs_item_ptr_offset(leaf, slot),
++				split_offset, item_size - split_offset);
+ 	btrfs_mark_buffer_dirty(trans, leaf);
+ 
+ 	BUG_ON(btrfs_leaf_free_space(leaf) < 0);
+-	kvfree(buf);
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
+

@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374106;
-	b=Fd5FC7YBZGc70S1mYoxSsCkaANkmSRdXHt8gaRhBE4EH5n4MKpKCUq1EFZVH1ipDZCVL
-	 UfOefvKHfoAAgKTg3CvfLotMNGXnGP6AuJ1LqKPgh9mPi3Zb7UKvF1ObLpok1k0XvOXCy
-	 zrmMq/CLIq0uCZlWhafGAuNiyEThXyIk3rORwL+snvJq9ZsO6jYWdMHJALtLIKZzfHRs0
-	 grA6uMSeIbrVAinJeslbcviUS3YT0CAf71k6T9MQ1+6fSRoyJMHoQ5DFC7dxK+CHRjN78
-	 r7EasbOm00oNGhuAgY4ZUqIOHL9dtxycsDCLEWkDrWfu4+dWN9KqfUoXczzg2ngtv5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374106;
-	h=DMARC-Filter:DKIM-Signature:To:X-Mailer:Content-Transfer-Encoding:
-	 Subject:Received:Content-Type:From:Date:X-Lms-Return-Path:Message-Id:
-	 Mime-Version:X-Original-From;
-	bh=VRvhmMLdgBzbTwDbv4c5B1yk2JDgd4AkqbqYNTlIytU=;
-	b=TozojwPHXPfhbrzFIU9rnG/BrING/wE6Wb6VAzJMKmnCa2V2KMrEVDW5sk36BZqiw7uv
-	 XEQOs8/xy9pgWv7Jabndosvt86eyUEnZ5y908ApfWWtjlxkvelspSL4ofCJhJyDiFf82o
-	 dvYyzLvQnMYjocUJ3ACI5MWX4E4L4IyGcv8xD2sKl8sxXuYg/3XonHAg57B69Iz0yTQR1
-	 YhnPAEc22f0UJALGoo62J2tlsFCz5QVdUjMSE0uvG0s4ODL/EPRH6crTDHuMmzv2BoGR+
-	 N1GGWGvJZRnlQMZPyjB/kxIQ6/XGKNvoEYnlKukyOE3L3BkGxZxi0/9jQr34KcI6oXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=UTnm0v2B;
-	arc=none smtp.remote-ip=209.127.231.54
-Received: from va-2-54.ptr.blmpb.com (va-2-54.ptr.blmpb.com [209.127.231.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796375945;
+	b=dxoY2khGCjaoOTYEWa8N/fUmb3Kf6lqEKHB+V9qfgHfzCR38gN0isNQGpFeDOOFANR05
+	 /ZgE2C/nXQzoyWLR9GbsPhglKrHTtdOwadeNv3U3TunsW3CxTTu9sowUESPBNJ/OojsHq
+	 2q90Uqc/p2LxV7PO3F7PQ9zEh6VzA17Ulh0Z/LVo0G621/DFaSzZDG4KOlhaL88FrRqoz
+	 hsXH3wHVRO7NT6FW8YsNpV3vySc4y3wZ+rH/DqEQ9tTy/Sp29p3sa5E6Yteb5ghBQvCwY
+	 FYj0QNQbn2YvQsjwn2LZxPFNPihNRP813kOiiLxrjwKT0i9btDXWsRxtRdKyLINV79g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
+	b=G2uJNmJ1cWdoO2bpVcfy1sIWDzAnfMLEQuPjk9g6LblY1kSjT3cw1/3Z/vblHXwom00/
+	 rqw0XPc1MVJme5rhzMttsn87gquw3kG2Sk5Zb8aLrmc/5l72JE6v4hlj3JkO+Ms26NU0A
+	 c1HSF77HPUb9kQiYZlAo5wTwfRjcCHw2hfSXQaqs+TPjcD84lEOtMO4GX0FtqRMwhK+pX
+	 Fc3sMjSzfOP8zCVuM31Z5uwzOelbgYmrjXnPfSIS6f9Ds9Yhm8XqEkrRtMBs0Bln6UKlU
+	 B8H/HNzEJqZPRjs2mKxTYsPjWT+O+QX3X0FpvROS7PVvoQmm6U9vN+AWUpQtnDKyMKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D4E606A68F
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 08:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D4E606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAA3606A32D
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 09:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAA3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=UTnm0v2B
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796374093;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=VRvhmMLdgBzbTwDbv4c5B1yk2JDgd4AkqbqYNTlIytU=;
- b=UTnm0v2B3QZh5Ys8afXacR1UasX+zCHQhyoGxHrI7dmuopLtdSZudyEWvOPBtxGClk7J7g
- fdb2rTxVTaR+F4lRTSY7ppxw4yYZLVXB3iEwOxKghqvrgA1LLY/h+BYHL+ZUi7KfLi+bNp
- Ur1/NWmfPkZr523O2uAv8CaZ4KIszcbNBcuGX/nD9oovmYemAE2IldI7ej9Z69Pko7/lZc
- tq+WZPcrn3Y+R3hi1IOAc+jU53C3tYBf4OW5Wp3plFNQs8LKZfOr3Gp1bOiY3MDoQDs+Z4
- qfNxdPgRUfTBx6tNPX+p3HyYDD0t5clu4jTx8ThH3NKppO1B/D1ogLa3CdCsHQ==
-To: <linux-btrfs@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5
-Content-Transfer-Encoding: 7bit
-Subject: [PATCH] btrfs: remove redundant level checks in insert_ptr()
-Received: from pdzhu.teiron-inc.cn ([183.34.168.145]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 08:48:12 +0000
-Content-Type: text/plain; charset=UTF-8
-From: "Dongjiang Zhu" <zhudongjiang@fygo.io>
-Date: Fri,  4 Dec 2026 16:48:03 +0800
-X-Lms-Return-Path: <lba+26b127e4d+141c24+vger.kernel.org+zhudongjiang@fygo.io>
-Message-Id: <20261204084803.2437674-1-zhudongjiang@fygo.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso1035660a12.0
+        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 01:19:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796375943; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F9UUDFqJUkd5h2lIZRImG7mfSDXOKVC90kuvfGXaXqF0RVVJZAVi25Bli5vqo6vYY5
+         sym6tyYVzprocUYx7D3yyTupHtIsLJwYapiCVMFQ9FekqYcuQP/yLyMoGqFOggD+lErL
+         JRkgTz/GWtM03QYo/6kskvuVU6Y0CXUjQtxpunG/6WguGIfW8xGcPi7aVYi0LTYtNa5E
+         693VpdRiwgPVhio7zQy5RY+UOxwFtiQczVjUd0zG4fIMuZeENyfyFkl4aPloTaGDYvfX
+         xF7E9Yzqh15On/Yy/mnyyQAdJlDyciDUM/byTroccKz3oib/2iNidLh7is12p2AJ0OBd
+         QnIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
+        fh=dHl7RxfH11ihRPFrYYu5EOJEjS+d9Dg/9bW2p0YQZyc=;
+        b=Cn8Tw8D1VhfPmc0Yf+VKq6TWTjwUeHWx4GbxbEIArigAQDkwfYwYMM6pPVTKkrOzDA
+         AlY0y5j1ck+BewjUPUbmtzbppXyn5uRITbeoiHBaSfV7N3ODpSIDu0YZa7LoYrALPM+i
+         Ruvcx56jLf5Dsi07o6yVC6z9qSgTKs7iwo0j84CIYZ91vYFDUR211q1ApaQJNrvoSYBy
+         2Y5f7u9Pj1UQzfcZd+GQrsRnAY/zfdu4ybo0vGxfeBL9QvyW4Ra6YxAEwgeARDMsB/dS
+         FQKoXIfOAdOSyQ7Er/0F5kon38SNv+s8UffiL+4JxqgADwc709prZcC5QI4P6PrKRZm/
+         EInQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796375943; x=1796980743; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
+        b=g2UGmHPrL2NV/nC1A+aTMhwmNrTeaC1UIUEXXPGppxxZgwcgPkEMUOb3aebHnpiJ6E
+         Ah6aqY8xHjXCAbmgX0X7+wJEIt5GnXZp2tmE9Nr8nvEttVK9Oc9SkD7OMcQcfCwAtt9R
+         9Rn8oZZNN8qthtghpg2b1RbsRCySGhYrirptjjzh8p5IOcTg7mTKCTGKaV5FL2EfQsht
+         d5ymi1W1LCh6TWZSZWn5F1fPVbALCEd9vqPADrzdvs2HjrdeWencQqezcWbYa8SnJndX
+         jt89JK2IUYNS6m6sopUAcZDWB27Grb/dtfxM8xznoasAW7RiFZGXQLnfFtiZ172UuvH9
+         KqeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796375943; x=1796980743;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
+        b=PjoF9FvP6+83/7WG0qtTivYpmZcdguJxhxjpG2QzZyTi33pkAjiOzgFHT/TqMBCdjw
+         /vn66pO6hmi5xZKRf1Xh5L6oU4w0EI+hOnu//BqcpvHhUhRRC5+3E3ATay1zd5vrureQ
+         J44Pyew7x9DstUkhilbPueFEfhG5QCjLy/I4kMaJDdBgr1FmbLnIpaT5XX+SNEVeT/ZX
+         B5AOeJqFINCWnFL36F2t5tmi7brwbiesFrwMCxuMq2IHH3I+DcMugPdv9AvASS4/qK6d
+         3g+6NAea1xgwaTmfQ8P9AKja8mXtK4qpp9y4CYUyVq6jcoqnDHNJSrxu/8vzV/h5puWB
+         ii4A==
+X-Forwarded-Encrypted: i=1; AL+hErFvzYPnV9tJdfevxoK+APcTTx0L+tz9VkzN8F6MEkz0ggnb2fd2XBWYKy8UqyFERIprLidZR9VolR2AuQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Q01nScDNtJCZbmQwomIfIWWmOB+6J9TygakJx5vNSs/Om5l3d
+	WJNtOlMEv1jUgkSKdOPt/rtSP9SXfOo2P1uVDIrgaqxiJ1BYZsxziHPloaNq/Zu6EdYkMfQjlDD
+	t63XMWo8en4yeXxPFiIHb58sJ4+O3Sb8=
+X-Gm-Gg: AZFdTZeR8G5PMnzsEUxoKBen6JmTT90Tz0CGkf+8EW/vZ8SAjMWCvCkgl6AxlJELDlG
+	btY8Xm8n8/UG+mO5qhoRlHqPdrdndlgBRDXGaWVsmelyodGIQYvYso8CyygwIMKzlL4WawzUdX2
+	BtMOnkkkj1obQqHKJuLWHxYV9k5h6IbR72Tsdm+UlnMJxrUHLdStV21T7Yp5l38SrPT+Xg8HF9E
+	Fga0rcsWi8h1fbuGg3wAdAF6zS7GV9xaBlZRd/39YQxE8dwRP1+UaO8RQ41zsTvv2GiwzGesojC
+	zyQ5sK1EX4TVNXvXBqHgVZi2PWNbeOEG8hobNNqSTxJMk9gPt77h4Zvz4PNWg9RGQA6TpniGmkT
+	qXOzdgto9jmbgUEMxcWxyyzbbSaaFC3j0tsMLadNAfvYlN+OK97cnyeSQfDpO1XpaMRIB3NbuzN
+	65HwYFA01xOIF8afY=
+X-Received: by 2002:a05:6402:1f09:b0:6bb:2a86:1a31 with SMTP id
+ 4fb4d7f45d1cf-6bcc0c4d0damr812737a12.13.1796375943139; Fri, 04 Dec 2026
+ 01:19:03 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -61,73 +104,114 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Dongjiang Zhu <zhudongjiang@fygo.io>
+MIME-Version: 1.0
+References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+ <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+ <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com> <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com> <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+In-Reply-To: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Fri, 4 Dec 2026 10:18:51 +0100
+X-Gm-Features: Aa3M54oG9cD7ZXaSqKq3H0vdKsrSGJldKr5NNkZxC5hXQ5N1LIsJOv_pv39dmzE
+Message-ID: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-insert_ptr() inserts a block pointer into an internal node, and all
-current callers pass a level greater than zero.
+On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.co=
+m> wrote:
+> ...
+> >>
+> >> We are talking past each other.
+> >>
+> >> I didn't mean to remove any INFORMATION that you included in your
+> >> docs, I just proposed a compact format for the same exact
+> >> information that was in two bloated tables inside one compat
+> >> table, so I ask again: what information is missing in the table
+> >> format that I proposed?
+> >>
+> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
+> >>
+> >> is a non converted old flag entry
+> >>
+> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+> >>
+> >> is a readonly converted flag
+> >>
+> >>> >   | ``BTIME``          | MRW | -  | Birth time.
+> >>
+> >> a masks only flag
+> >>
+> >> What information does it not describe that you want another table or m=
+ore
+> >> columns to describe?
+> >
+> > Ah, I'm sorry, yeah I understand now, that makes sense.
+> > Basically it's "concept" "xflag support" "flag support" and if someone
+> > wants to see the actual macros they can just grep the concept string an=
+d
+> > find both, right?
+>
+> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>
+> What do you think?
+>
 
-Remove the redundant level checks around the tree modification log
-operations and add an assertion to document this constraint.
+Awsome!
 
-No functional change.
+Things to improve:
 
-Signed-off-by: Dongjiang Zhu <zhudongjiang@fygo.io>
----
- fs/btrfs/ctree.c | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+1. The order (by bit order) makes no sense.
+   I suggest to order similar to your seconds table:
+   Start with BOTH, which are likely the most important,
+   followed by XFLAGS only, followed by FLAGS only.
+   Those are arguably the legacy least important and when
+   a legacy flag is converted to an XFLAGS it goes up the
+   list because it is obviously important.
 
-diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
-index b05fc297ebea..8ceec1a509a8 100644
---- a/fs/btrfs/ctree.c
-+++ b/fs/btrfs/ctree.c
-@@ -2944,6 +2944,7 @@ static int insert_ptr(struct btrfs_trans_handle *trans,
- 	int nritems;
- 	int ret;
- 
-+	ASSERT(level > 0);
- 	BUG_ON(!path->nodes[level]);
- 	btrfs_assert_tree_write_locked(path->nodes[level]);
- 	lower = path->nodes[level];
-@@ -2951,27 +2952,25 @@ static int insert_ptr(struct btrfs_trans_handle *trans,
- 	BUG_ON(slot > nritems);
- 	BUG_ON(nritems == BTRFS_NODEPTRS_PER_BLOCK(trans->fs_info));
- 	if (slot != nritems) {
--		if (level) {
--			ret = btrfs_tree_mod_log_insert_move(lower, slot + 1,
--					slot, nritems - slot);
--			if (unlikely(ret < 0)) {
--				btrfs_abort_transaction(trans, ret);
--				return ret;
--			}
-+		ret = btrfs_tree_mod_log_insert_move(lower, slot + 1, slot,
-+						     nritems - slot);
-+		if (unlikely(ret < 0)) {
-+			btrfs_abort_transaction(trans, ret);
-+			return ret;
- 		}
-+
- 		memmove_extent_buffer(lower,
- 			      btrfs_node_key_ptr_offset(lower, slot + 1),
- 			      btrfs_node_key_ptr_offset(lower, slot),
- 			      (nritems - slot) * sizeof(struct btrfs_key_ptr));
- 	}
--	if (level) {
--		ret = btrfs_tree_mod_log_insert_key(lower, slot,
--						    BTRFS_MOD_LOG_KEY_ADD);
--		if (unlikely(ret < 0)) {
--			btrfs_abort_transaction(trans, ret);
--			return ret;
--		}
-+
-+	ret = btrfs_tree_mod_log_insert_key(lower, slot, BTRFS_MOD_LOG_KEY_ADD);
-+	if (unlikely(ret < 0)) {
-+		btrfs_abort_transaction(trans, ret);
-+		return ret;
- 	}
-+
- 	btrfs_set_node_key(lower, key, slot);
- 	btrfs_set_node_blockptr(lower, slot, bytenr);
- 	WARN_ON(trans->transid == 0);
--- 
-2.39.5
+2. MRW: Read-write only with masks.
+   I know I suggested the name, but now it looks a bit like RMW...
+   It would read better as RWM (Read-Write only with Masks)
+   and would look better in the legend.
+   I am indecisive about the desired internal order in the table for
+   XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
+   being the last in the BOTH group, this order also happens to
+   place PROJID just below PROJINHERIT which is a nice outcome
+
+3. Some flags are implemented by a single filesystem, e.g. most of the
+   XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
+   ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
+   please do that consistently for all single-fs flags, so readers know
+   which flags are generic and which are fs-specific.
+
+4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
+   attribute and has no place in this table.
+   The "Reserved for ext3/ext4" comments in uapi fs.h are historical
+   bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
+   JOURNAL_DATA are real attributes, describe what they mean.
+   EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
+
+Thanks,
+Amir.

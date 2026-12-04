@@ -1,84 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360651;
-	b=xb4ofCWbw80CKwYVB392OWburRrQ/JqhVvfeNHUj9t3U+FTSlHzhY1rJxjWbTQVR7rzX
-	 Cnip34eb903hf4OOY8el1P3W+lZvy/7da/DgxJljyqOKyd077qCjEy5ar6K3WKZmz8B65
-	 yvwdP8IuvJERRR+3+mKlxFpl0L8WDTfD1gN6XmjnZnRux0DEOGpJV80pMVCGC40kLinsj
-	 zsJ/tJIJchNjnhAhIlrR7G0HQcbQzZoIdKCjdM1JZfr9BH08NjMmmebPwIhWqwF1k/oBd
-	 S0K5yceSSAUt8qEqV2VCoZJKyeQefbJoSwxv9HLjBa0kIEgsPOPv9KpMdyWLepYKPsg==
+	t=1796365643;
+	b=RjVvU4dylyRxddQyeccVQ1w309s+FsneTxDtx+QnY4P4XXctOZ9378F39e+VhUSyaqur
+	 qAOPRgfrY4x8iRPYLeFZliN58BIbmIU2EeFwVccw4p4lucVBe0g7ttKxbQkzLS5DoFVjK
+	 WLLKrqtfWhzxTcs7BfaTux1sEUSHsHQ7i3YCnXzIug4p7MOTRBAwn+ggiJwhlvflX0M5N
+	 zqI8lcgTjcRK6UUWLk26KToEnvbZ2lG9mbcPLGHf60//KjmMBk9gF5LWoHbsxxVOpgP5J
+	 Q8vk1UIYN0vQjRdFPl7h1PjSkAVmfL4jntCljPDpkbQPg6WIaLmIVlhqXmyurZ8ZHKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360651;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9xXTZSlshqpleK9hkNK3H5Cth2p0mehABEHx9R2opVQ=;
-	b=f9GLzp21rXwGuuXxScNPN+MEiZ5hYIOoFhfshitypl7Xf76rBaFlHTLYwJBT2M4OmnuL
-	 Kc02RRoXuOdANp+N0QD7eku3t2rQBVJbnMS8trSOdWIS8krwWOOZb5S0AgLItzpH5QXj+
-	 Y3iwlrtbUAa69kI+gO1AkbHhJmWW5Ro45WipXfLdBs7czFWN022fewtpqTdz6EhN3YbXC
-	 wuQm9+sPNFwj+CgK4XXaA6qR7LV6pOA7CBdXRb7tZ8BYcCuEY1wx52qYWqdJIhXCuIiZj
-	 U9F9VKeGN4RxEysuxecy1qaQXh6Kvyt/YkOyIAQ4xkId8oB9hyjoZlqqM18LE95zaMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365643;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KU4MwbFt9NBF+BWuZKGyz052l+j87OcWKw4gtyNhWPc=;
+	b=bvK2Z1HhbhsIej4292lijLgUOzZMzrucRnE0QdECMQy2e0Y9EsJitqyhS69N6ZW7Nps7
+	 Q+QiIdBnNacKvRB0EfENWxYP3Tt9/XJg5zmeCZRFEDm4l7rYzA/KGvGDDNxV6UEcX6N2q
+	 p3Qx7colUE46bhL3OSeYCgzLuwARJOQDVFj+fJ4doDUQUYjnj/gsrnFRnDWe146SlUaUO
+	 wG1B871JfmYjXi/+fGA532z7KVxBpViP0zwXbCPT0k7uplEF4gAikDxgB0kWGxEHanXFl
+	 k3l4Dcy7tVDYZyxsh1B/HMZLmiXaATRmamaXl5LRgBAAjoLxjhqGBshG2bwtWDJEMHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yu3GT21u;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PxBbkZ6P;
-	arc=none smtp.remote-ip=125.209.209.46
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F02606A336
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 05:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F02606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yu3GT21u;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PxBbkZ6P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796360648;
-	bh=twtBXXWIJCZVSmAc8eSeU426pkR7omP9Pq92FmYJBI4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=yu3GT21uXitt4QofrezHsRwBd0MhQirDFnMNugbhu4xcEBFzLk8TmwU+2dQ37cNQd
-	 y+FBYQLx+9o+SGaJj1MHj/auCN6g/nFb78dFCtsvxQfe2tEKPl8vHLodjt6AaCCP7Q
-	 RcQZCjr2JoBrGCaLzBjjkAnb0f5TdxyladdsDSXgVwdY2ZjqIbx8v0q+1qfOdQLLUs
-	 e5iWuZgz1p8NBZMcQ/xe/Oc1L0DDqDr4gBb5pdD7vMSx5voCyQHp8rWxcc3Z+l5Id9
-	 /ubJvNEBJ4T6ZbAw0phsZLBMdpGLDMWz3BWoqqnFvBbFHuqy0TbiyTESFSbL09XRoA
-	 JXyxCk9aeOn8w==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id 1Nq9o9gLT1alWwf60dg3RA
-  for <linux-btrfs@vger.kernel.org>;
-  Fri, 04 Dec 2026 05:04:08 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796360648; bh=twtBXXWIJCZVSmAc8eSeU426pkR7omP9Pq92FmYJBI4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=PxBbkZ6PkeOr6jzSEsHOJsYty6eXBsoDBLaXXgOojLDz0pXwSXcSo7SKRH0EcsMXB
-	 mU1Da4zLUZRdWbRIQRuDfeRIxLWHV2AM4Mif26z4G5a76lPMZ0zbp0H4jIS46+PcA0
-	 Ffav/cLuhXtGcQSPayKBLz7iXV4uywXEKYz4TK15bdsi5qNpH9myODyWJmo3fejKH1
-	 /nMKPyUHFtJLfs48Tb2vBwOoxwhKATluJrkH4utmmIbnudtNtGLVHyRN1eRXlGP2EV
-	 X+dgFoF+87rZvvpKqLrJdIdm3fpbVMtfyDK7yFQI8lOaYKyCDC/ThC4LLl4ppCu8VG
-	 I9CpZS1bgWlsQ==
-X-Session-ID: 6SmoO0EVTou1oAzaVpLliw
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YdnZKqMlFqJZ+Hm/FAU/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 6SmoO0EVTou1oAzaVpLliw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:04:08 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Jan Schmidt <list.btrfs@jan-o-sch.net>,
-	Josef Bacik <jbacik@fusionio.com>,
-	linux-btrfs@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>
-Subject: [PATCH v2] btrfs: use a wait queue for qgroup rescan completion
-Date: Fri,  4 Dec 2026 14:04:07 +0900
-Message-ID: <179633801253.494204.5366931698703268597@skku.edu>
+	dmarc=none header.from=umail.furryterror.org;
+	spf=pass smtp.mailfrom=drax.hungrycats.org;
+	arc=none smtp.remote-ip=174.142.148.226
+Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6225A606A322
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 06:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6225A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
+Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
+	id EF5FC1D36C3A; Fri, 04 Dec 2026 01:27:20 -0500 (EST)
+Date: Fri, 4 Dec 2026 01:27:20 -0500
+From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
+To: Boris Burkov <boris@bur.io>
+Cc: linux-btrfs@vger.kernel.org, kernel-team@fb.com
+Subject: Re: [PATCH v2 0/4]  btrfs: scrub: support low bwlimits
+Message-ID: <axJdSAXfqATtejwq@hungrycats.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -88,132 +43,140 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e1054d9ed9329c82ddf8466ad29af01e95c146dc.1796087540.git.boris@bur.io>
 
-qgroup_rescan_init() initializes the rescan completion for every scan.
-Reinitializing the waitqueue head corrupts waiters that complete_all()
-woke from the previous scan but that have not finished removing their
-wait entries yet.
+On Mon, Nov 30, 2026 at 05:14:32PM -0800, Boris Burkov wrote:
+> Improve the scrub throttling semantics by implementing it as a cancel
+> aware sleep wrapped in a pause.
 
-Changing that to reinit_completion() is not enough. It resets the done
-count without the completion wait lock, so it can recapture a waiter into
-the next scan or race with the waiter's done count update.
+TL;DR there is a pre-existing scrub/commit/discard race that this patch
+series makes worse, resulting in device replace failures and spurious
+scrub errors.  My LLM agent found it when checking this patch against
+fixes for one of the existing bugs, then discovered the other issues
+while testing this patch.
 
-Replace the completion with a wait queue and a monotonically increasing
-rescan generation. A waiter snapshots the generation of the running
-rescan, and the worker increments it before waking all waiters. The
-generation predicate handles a wakeup that happens before a caller starts
-waiting and prevents a following rescan from recapturing old waiters.
+This patch puts the throttle sleep in a pause, so a commit can run while
+stripes are queued, and the throttle holds the remaining reads back long
+enough for the commit to discard their blocks.
 
-Fixes: 57254b6ebce4 ("Btrfs: add ioctl to wait for qgroup rescan completion")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v2:
-- Address Qu Wenruo's Sashiko review by replacing the completion with a
-  wait queue and a rescan generation. This avoids lockless completion
-  reinitialization and keeps old waiters bound to the rescan they observed.
-- Rebase onto the Btrfs for-next branch.
+Scrub cancel doesn't interrupt the pause, so under steady commits a cancel
+can be held off for minutes.  Making the pause return on cancel fixes that,
+but the scrub then submits the rest of its queued reads while a commit
+may still be running, which can hit the same read-after-discard failure.
 
-v1: https://lore.kernel.org/all/179611520877.292090.16698464078538256785@skku.edu/
+Test failures hit 60-80% with a 32 MiB/s limit--not even particularly slow.
+discard=async lowers the failure rate, but it's still not zero.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
 
-A reproducer is available on request.
+[curated LLM analysis follows]
 
- fs/btrfs/disk-io.c |  2 ++
- fs/btrfs/fs.h      |  3 ++-
- fs/btrfs/qgroup.c  | 23 +++++++++++++----------
- 3 files changed, 17 insertions(+), 11 deletions(-)
+The pause lets a transaction commit run while the scrub still holds stripes
+it filled from the old commit root that it has not read yet.
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index fde9f4c4ea11..7da06c4f91e3 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -2042,9 +2042,11 @@ static void btrfs_init_qgroup(struct btrfs_fs_info *fs_info)
- 	fs_info->qgroup_tree = RB_ROOT;
- 	INIT_LIST_HEAD(&fs_info->dirty_qgroups);
- 	fs_info->qgroup_seq = 1;
-+	fs_info->qgroup_rescan_seq = 0;
- 	fs_info->qgroup_rescan_running = false;
- 	fs_info->qgroup_drop_subtree_thres = BTRFS_QGROUP_DROP_SUBTREE_THRES_DEFAULT;
- 	mutex_init(&fs_info->qgroup_rescan_lock);
-+	init_waitqueue_head(&fs_info->qgroup_rescan_wait);
- }
- 
- static int btrfs_init_workqueues(struct btrfs_fs_info *fs_info)
-diff --git a/fs/btrfs/fs.h b/fs/btrfs/fs.h
-index cdb78c8e1b4b..b77ac43432d8 100644
---- a/fs/btrfs/fs.h
-+++ b/fs/btrfs/fs.h
-@@ -832,9 +832,10 @@ struct btrfs_fs_info {
- 	struct mutex qgroup_rescan_lock;
- 	struct btrfs_key qgroup_rescan_progress;
- 	struct btrfs_workqueue *qgroup_rescan_workers;
--	struct completion qgroup_rescan_completion;
-+	wait_queue_head_t qgroup_rescan_wait;
- 	struct btrfs_work qgroup_rescan_work;
- 	/* Protected by qgroup_rescan_lock */
-+	unsigned int qgroup_rescan_seq;
- 	bool qgroup_rescan_running;
- 	u8 qgroup_drop_subtree_thres;
- 	u64 qgroup_enable_gen;
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index ab382f41957f..c1325266161f 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -3984,8 +3984,10 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
- 		}
- 	}
- 	fs_info->qgroup_rescan_running = false;
-+	WRITE_ONCE(fs_info->qgroup_rescan_seq,
-+		   fs_info->qgroup_rescan_seq + 1);
- 	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_CANCEL_RESCAN, &fs_info->qgroup_flags);
--	complete_all(&fs_info->qgroup_rescan_completion);
-+	wake_up_all(&fs_info->qgroup_rescan_wait);
- 	mutex_unlock(&fs_info->qgroup_rescan_lock);
- 
- 	if (trans)
-@@ -4068,7 +4070,6 @@ qgroup_rescan_init(struct btrfs_fs_info *fs_info, u64 progress_objectid,
- 	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_CANCEL_RESCAN, &fs_info->qgroup_flags);
- 	clear_bit(BTRFS_QGROUP_RUNTIME_BIT_NO_ACCOUNTING, &fs_info->qgroup_flags);
- 	fs_info->qgroup_rescan_progress.objectid = progress_objectid;
--	init_completion(&fs_info->qgroup_rescan_completion);
- 	mutex_unlock(&fs_info->qgroup_rescan_lock);
- 
- 	btrfs_init_work(&fs_info->qgroup_rescan_work,
-@@ -4144,21 +4145,23 @@ btrfs_qgroup_rescan(struct btrfs_fs_info *fs_info)
- int btrfs_qgroup_wait_for_completion(struct btrfs_fs_info *fs_info,
- 				     bool interruptible)
- {
--	int running;
-+	unsigned int generation;
- 	int ret = 0;
- 
- 	mutex_lock(&fs_info->qgroup_rescan_lock);
--	running = fs_info->qgroup_rescan_running;
--	mutex_unlock(&fs_info->qgroup_rescan_lock);
--
--	if (!running)
-+	if (!fs_info->qgroup_rescan_running) {
-+		mutex_unlock(&fs_info->qgroup_rescan_lock);
- 		return 0;
-+	}
-+	generation = fs_info->qgroup_rescan_seq;
-+	mutex_unlock(&fs_info->qgroup_rescan_lock);
- 
- 	if (interruptible)
--		ret = wait_for_completion_interruptible(
--					&fs_info->qgroup_rescan_completion);
-+		ret = wait_event_interruptible(fs_info->qgroup_rescan_wait,
-+					       READ_ONCE(fs_info->qgroup_rescan_seq) != generation);
- 	else
--		wait_for_completion(&fs_info->qgroup_rescan_completion);
-+		wait_event(fs_info->qgroup_rescan_wait,
-+			   READ_ONCE(fs_info->qgroup_rescan_seq) != generation);
- 
- 	return ret;
- }
--- 
-2.43.0
+scrub_throttle_dev_io() is called from submit_initial_group_read(),
+which is reached from queue_scrub_stripe() and flush_scrub_stripes().
+With patch 4/4 the sleep happens between the stripes of a group:
+the stripes before it are submitted, and the ones after it were
+filled by scrub_find_fill_first_stripe() from the commit root but are
+not submitted yet.  1/4 drops the paths at the pause, but not those
+stripes.  During the sleep, a commit can switch the commit roots and
+run btrfs_finish_extent_commit(), which unpins the extents freed in that
+transaction.  The block group is read-only, so the space is not reused,
+but it is discarded.
 
+With discard=sync, that discard happens before btrfs_scrub_continue(),
+so the scrub reads zeros for the stripes of the group that come after
+the sleep.  On for-next 4e4ea25ed954 vs 1382d88402c0 (patch 1/4 only),
+discard=sync, 32MiB/s limit, files deleted ahead of the scrub: scrub
+failed 6/10 and replace 8/10 test runs on the whole series, 0/10 with
+patch 1/4 only; 0/10 with no limit or nodiscard.
+
+The failures are what you'd expect from reading zeros: "has bad bytenr,
+has 0" on tree blocks, data csum errors, uncorrectable errors on a
+healthy filesystem, and dev-replace canceled with -EIO on the first
+bad metadata sector.  A bpftrace probe on the discard and the reads
+put every logged bad block inside a range discarded while the reading
+thread was paused in scrub_throttle_sleep(), and read 0.4-23.5ms after
+the discard.  None of them fell in a commit at the existing pause point
+in scrub_simple_mirror().
+
+With discard=async it is rarer, but it does not go away.  Async discard
+only puts partly used block groups on the discard list if they hold
+only data, so the exposure is data blocks, not metadata.  do_trimming()
+discards free space in read-only block groups too, and a block group on
+the list is trimmed when its discard_eligible_time comes up.  That is
+now + BTRFS_DISCARD_DELAY (120s) when the group joins the list, and again
+when a discard pass over it finishes.  So whether 120s protects the
+scrub depends on when the group last joined the list, not on when this
+commit freed the extents.  If the deadline is already partly used up,
+or a pass is running on that group, the extents freed by this commit
+can be trimmed well under 120s later, or within about a second.
+
+The throttle is what makes the scrub slow.  The stripes after the
+sleep are read one throttle interval apart, and each interval is
+another pause and another commit.  The last stripe of a group is read
+up to 7 * 64KiB / limit after it was filled, counted from the commit
+root it was filled from.  Patch 3/4 allows limits below 512KiB/s with
+no floor.  So at about 3.7KiB/s that is past a fresh 120s deadline,
+and with a deadline that is already partly used up it takes much less.
+Anything else that holds the scrub thread up adds to that.  In a test
+with discard=async, a block group queued before the scrub reached it,
+and the limit dropped to 64KiB/s on data, the whole series failed 1 of 8
+runs (data csum errors, uncorrectable).  The bad sectors were trimmed at
+the group's first eligible pass, about 120s after it was queued, while
+the scrub was in the throttle sleep, and read 8s later.
+
+The async tests also showed a second problem.  When commits run back to
+back (file deletion plus a sync every 50ms, about 6 commits per second),
+both scrub threads can stop reading for minutes: 2 of 8 runs in the
+first test, and all 5 runs in a test that cancels a scrub making no
+progress for 20s, with stalls of 60-205s.  For the whole time they were
+in __scrub_blocked_if_needed() called from scrub_throttle_sleep(), i.e.
+the scrub_pause_off() at the end of the sleep, waiting for scrub_pause_req
+to drop to zero.  None of the commits had to wait for the scrub, because
+it was already counted as paused.
+
+__scrub_blocked_if_needed() does not check the cancel flags, so a cancel
+issued during a stall took effect only when the stall ended, 42-188s
+late.  On patch 1/4 only, every cancel returned within a second.  So
+under steady commit load, the paused sleep can starve the scrub and
+delay the cancel this patch is meant to speed up.
+
+The same stale-stripe window exists without this series at the existing
+pause point in scrub_simple_mirror(), where stripes are queued but
+not read.  I reproduced that on v7.3.3 with discard=sync and fixed it
+in our tree by finishing the queued stripes before pausing.  That fix
+does not carry over here, because this sleep is reached from inside the
+submission and the flush.  A possible solution is to move the sleep out
+of the submission path, to the top of the scrub_simple_mirror() loop:
+
+- charge each stripe against the limit when it is submitted, but never sleep
+  there;
+- at the top of the loop, sleep without pausing, and wake on a cancel or on
+  scrub_pause_req.  btrfs_scrub_pause() would need a wake_up() on
+  scrub_pause_wait for that;
+- when woken by a pause request, finish the queued stripes, drop the paths,
+  and then pause.
+
+A commit then waits only for the reads already queued (which are
+submitted at device speed because nothing sleeps in the submission),
+and not for the throttle sleep.  That keeps the goal of this patch,
+and the scrub is not counted as paused while it sleeps, so commits
+cannot pass it indefinitely.  To keep patch 4/4's per-stripe pacing,
+submit each stripe as soon as it is queued when the device has a limit.
+
+Separately, __scrub_blocked_if_needed() should return on a cancel.  The
+agent tested that on top of the whole series: it wakes on scrub_cancel_req
+or the sctx's cancel_req and returns.  In 19 stalls like the ones above,
+both scrub threads returned 10-26ms after the cancel, against 42-188s
+on the series alone.  But the scrub then leaves the pause while the
+commit that kept it there may still be running, and it went on to
+submit the rest of the group, 4-16 stripes per run, all filled before
+that commit.  Those reads can report errors that are not on the disk.
+So the canceled scrub also has to drop the stripes it has not submitted:
+complete them without reading, reporting, writing them to a replace
+target, or advancing last_physical.
+
+With both changes, no read was submitted after the cancel in 10 runs.

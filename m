@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426035;
-	b=PisgtKTbIxC+M//FCM7Wi/BxHmOWaPPfz15XalVAR7llC8l7bJTRtXDZkedXYWC8F04/
-	 XpczmNsfP5PdbiUo9NhdW9R4s1+HR25AnGdphc0i4BZdnBAFeI5CV/uYrt9XhBbAL3EXK
-	 4lER7yvUNtzscjwJ9Ov7s1NsdTUcrYhRBjT7zYbIlA73ahea+PjXqPzGt2aWW8+JrELpR
-	 /DI7O3cr2SEHFzlaY+OF/QFhnB7s3/pexzUzNWcKWT3eElNpwhfGdE6dt2s0xYHvLb2Kb
-	 Xfqua80MY6gQDRBvFl5nyNIuHmoU2/+kv4itkLJ4bb82tFUy4Xsw5IKidAheFKBmnYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426035;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
-	b=I6mMIWQYh4ja3m8R6Z3icLbY5wc/Nzoh//+Qu1sBu8RaECo+byUsn9YvoOgJIzYEl7F4
-	 VsMIMNJhMVQkb2kpzHBDV+QUE4nMWf8lg8hKZrZuV5uw4YrB0kEhfXkm7DlHUMRyd1J6D
-	 1sSjuvTFVAdAjP2O1q/RuNANGIv6o1ZhC5+VgfBRRrUAUF7oEE40KnWmGyisIEfWVWyhR
-	 Wo6jSwzMHzLZ4CZ2zsYnKObDI7dsbbSWXYWS08N4g82lFF0MHzQQ4mosiAHJS5HUus126
-	 A5qRfaN/GUz8jAW4vwuAhjXsdyQmw0aqHA0Gh16TRDeD2dUQCChbnZt5KhHluH2SLLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796426127;
+	b=TVzyhPdCJqc5xPB9t6fET0lPaCmEotj+zjDk2uB4CksbU+gh57LEpBNglgKWUuGG4XiA
+	 K22iBVVkuxEKEYeSJsM0IO9uh09lI1oqCeAC8cjPO/NYYIpqhOFlZoPgzPRpp/XNT2tBf
+	 ehLDSs4wiqq1MGo8rBGuDQzFClbSsDODQ+Ho4lg3YmalqRd0RmqXD1oDlaSHyQYiB6wSJ
+	 +FLd0NRokwn9UJH46ffNNiEfMcqnbkfXZiR9SM5AGeU8fGAPFQqsEWg7RqlPEnQvoSLkh
+	 1cYrZ7/VOr3ouSgFSDWy/awaoOS2HpVy56V9qSkamNPzZt/vFswiYWI1f5MGnfiKyLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426127;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sDhUJYIzTXAR9FVa/8qnGoBIIYJ984UM97UmtUo7Gh4=;
+	b=ItwFXbhB6xmxvYqhpl1VW5cKK9sQDnCClDs2mZDSK4OSKT/JZIE9F9Vtz3XXZRvMz/TD
+	 XU2K+9hm56jy2pk+L8W70FSQE4Zcc8BfnzZy3i+Tj1JBQo9Mv4hzwpSj2Q820VzcvFTQj
+	 rSVDIf3xiEMHv6u4bYQxGT+8d/vTxo5lMQTWZs0VtLidkvjvsesb6pojd4vc5qKNopjCH
+	 /5J/vce5NQEOtj8AZLgyyxzYKqPnSJIlm9eYmdyKRZ8gQmjeHiG8c4tb2PKgo1bs7xI1I
+	 bj2U92dNNQFohq+LUpxNFgnIe8BlcDiUlANQ+RPksm+0q8uIQj/4zp2STZQUphqLAvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPD4JzLD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D87606A32C;
-	Fri,  4 Dec 2026 23:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11784606A32C
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 23:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06BB1F00936;
-	Fri,  4 Dec 2026 23:13:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPD4JzLD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796426126;
+	b=stdzsPGdkIP95AALotiVOOleWClM7XcsuIrafL1ZKQmECUsMKFI1INDmsk+HUCgjJz4H
+	 5sc1poQ38M9nA4ccrikaEVWZ35qYkhJQWdUfQFpyIfhHwKJxc5xBvmaNT3GCj3CPPHpIl
+	 g9hqhJkzZDMajoas8ax4acx+8reIn1Z7srqbJTUFKMXQcGW2rmJ9psIWgXnIOm9hzuL/D
+	 eXWE8VxHf+jm7oeCE9u2DyzeO0LxAf0Bv2rBqfOgKw8GQjDl5CAnaTp1yM3NQXmG2+VNJ
+	 Tubc5W52I48BOTSvx+8DJ7shd2xnfahzqpRDiQyyGQJhN29PEEDYaJDXK7NSlFLOXtA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796426126;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sDhUJYIzTXAR9FVa/8qnGoBIIYJ984UM97UmtUo7Gh4=;
+	b=YbIqT+B33plHWnq7fZSkUCWGM54V349/6lJVZwd/7mxPrSQ65DYA8enzqyQm7xGW+3Gn
+	 OhfVoFvgbnPI5DAJIVZE7yPN2y8RORdIGdN5KFRZDNT0g6ILLfFUwaNdjFAqz8G+nxObP
+	 Hufp4kiiEg56yjLUqVfiBnefJ/2fiOdSqYabBFbj8sCq1JhGl3XFKtMumLa2bUjMOa0As
+	 Yw8qNBdd9+k4ozMEJhj6LZ1Mi35jn7cv0yN1LjEoO1uFTxfHgHfpROCC0DrTrw36juMWi
+	 rW85VQ0lCjQJmy9zd/co6QhENJ8+l1OqJXsLSxiMrKWu1vlDDwuM8u6u7uZPFRDx1Ww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E4541F00936;
+	Fri,  4 Dec 2026 23:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796426035;
-	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O5RwJ74S0i/+vLf2h3sLMYGIKrEVo42/FQEyEl21pWr79m1WO12067Do8dFeihqom
-	 NCfTNVkhnQRG4iwDiEqNsmvJOKb7RHdgFdjLT01VbnSHbiJH/VTipGECfy5PvQzEFI
-	 n3Z0yGin6N3FB5sRAixmob3mPzPjR1zN2bLRerJdHcFp+GJXjvHwD4SnhjQs5v+1OS
-	 pBtTLR8UbBILrg8cEv7ehjFc/JgIH6uPHRHnSztfXEk23kox5j+tKc0gU+PMtMtU8i
-	 2UAZb8HzA6Y2T6BIdTKb4XjW8R/vw8CFc4gDlvz68ulkc0yFHRzDXMILkYALuE4c+7
-	 HTv4mje4UlKLg==
-Date: Fri, 4 Dec 2026 23:13:53 +0000
-From: Harry Yoo <harry@kernel.org>
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
-	Nick Terrell <terrelln@fb.com>, Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org, Boris Burkov <boris@bur.io>, 
-	Leo Martins <loemra.dev@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] btrfs: subpage: do not end writeback of blocks owned by
- async submission
-Message-ID: <axNIwlzzwmQye-QE@thinkstation>
-References: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
+	s=k20260515; t=1796426126;
+	bh=sDhUJYIzTXAR9FVa/8qnGoBIIYJ984UM97UmtUo7Gh4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kPD4JzLDYvxC/9UFf6JsJKOpz+Wu/Misgj/BSd1SY/UiO48r1iJv0ZXovRzE4Cjma
+	 l05MgwR3NoS92il8VDN6bUY3OvMBiRMAzOCrohMyN/V6ZdXqND9g7cwo6RNr2ROHnm
+	 snfbT8uqnbGYo9QYdRN8mc5QzDjn1zx+fANiLLtSHAZEkYmpZ55fuf1NCpShlQtghM
+	 xOnn0WABJfNcAUSDJ026DrXlUQHWA3eH8iWGUxtzoOQV5iVlq3tJa2yjLKWvZ9pH4J
+	 zQLe35XXJA16qsBwCGmTCxTxK4YoF4VOvVkraXmNqJ4iGhNtkP5aZAc9LTPEG0o2eN
+	 Fe+Qz6UNyWRpQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7864500AF;
+	Fri,  4 Dec 2026 23:15:25 +0000 (UTC)
+From: Karthick Kumaran via B4 Relay <devnull+karthickkumaran.asv.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 15:15:18 -0800
+Subject: [PATCH] btrfs: release path before ending transaction in verity
+ item helpers
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,209 +83,139 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-btrfs-verity-release-path-v1-1-4ff9dd47f8e5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgO1qBSvIg61phoQlaSIIt7d4
+ viH9x9QEiaFrnhA6GTlfctRlQWExW8zIU+5wRrbVtbUOCaJimdW6UahlbwSHj4t2Ljog5ucCTZ
+ C9odQ5Ot/98P7fsY2A7hrAAAA
+X-Change-ID: 20261204-btrfs-verity-release-path-58fac8d80c2f
+To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Boris Burkov <boris@bur.io>, Eric Biggers <ebiggers@google.com>
+Cc: linux-btrfs@vger.kernel.org, 
+ Karthick Kumaran <karthickkumaran.asv@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796426126; l=4148;
+ i=karthickkumaran.asv@gmail.com; s=20261201; h=from:subject:message-id;
+ bh=Dl+CQa1Glwy2XhnCbIA+6Y+n8qFgdBMNKk9Idxw1xQU=;
+ b=fKlFZ8nNyROwdxAlNJSJ+bIFtfMmpwN/T+ARMaHGe725LX8KjPvDLrlCVnC8NYLSybYUVE/Q6
+ ztUgK9PnMP0B9Jfn5K6GbuIZVXArq3E3Y2a3aEb8dmvEPSSD8YYwF9t
+X-Developer-Key: i=karthickkumaran.asv@gmail.com; a=ed25519;
+ pk=HwK16Nrj8POCgNqn86RsHS7oXoo+y5CTJNTtHf95UBQ=
+X-Endpoint-Received: by B4 Relay for karthickkumaran.asv@gmail.com/20261201
+ with auth_id=1715
+X-Original-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+Reply-To: karthickkumaran.asv@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi, I wrote this patch with LLM assistance while debugging a problem
-in production. I should add that I have a limited background on btrfs
-(I am an MM developer!).
+From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
 
-However, I invested quite a lot of time to review and refine the patch
-and make sure it is readable by human.
+drop_verity_items() and write_key_bytes() use a BTRFS_PATH_AUTO_FREE
+path that is only freed when the function returns. Both release the
+path before btrfs_end_transaction() on their normal per-item path, but
+not on every exit:
 
-Huge thanks to Leo Martins for providing a second eye and invested time
-to investigate and discuss the problem.
+ - drop_verity_items() breaks out of its loop when there are no more
+   items of the given type (path->slots[0] == 0, or the previous key is
+   for another inode or key type) and calls btrfs_end_transaction()
+   with the leaf, and possibly upper nodes, still write locked from
+   btrfs_search_slot(..., cow=1). This is the normal way the loop ends,
+   so it happens on every fs-verity enable and on every cleanup of a
+   failed or interrupted enable.
 
-How to reproduce on x86
-=======================
+ - drop_verity_items() does the same when btrfs_del_items() fails.
 
-It reproduces on an x86 VM when data folios are large, which needs
-CONFIG_TRANSPARENT_HUGEPAGE=y and either v7.2 or later or
-CONFIG_BTRFS_EXPERIMENTAL=y. With CONFIG_BTRFS_ASSERT=y the assertion in
-the changelog fires within seconds. Without it, the truncating task
-hangs in folio_wait_writeback().
+ - write_key_bytes() does the same when btrfs_insert_empty_item()
+   fails with -EEXIST, where btrfs_search_slot() found the key and left
+   the path locked.
 
-Kernel config:
+Tree locks must not be held across btrfs_end_transaction(). It may
+insert pending block group items, which searches and locks other trees,
+and it drops the handle's writer count, which lets a waiting commit go
+ahead. The commit write locks every dirty extent buffer to write it out
+(lock_extent_buffer_for_io()), and the leaf we still hold is dirty in
+that transaction, so the committing task blocks on our lock. Today the
+functions return right after, so the commit only stalls until the path
+is freed, but it is the same lock inversion that turns into a deadlock
+as soon as anything that waits for the transaction runs before the path
+is released. Lockdep does not report it.
 
-  CONFIG_BTRFS_FS=y
-  CONFIG_BTRFS_ASSERT=y
-  CONFIG_TRANSPARENT_HUGEPAGE=y
-  CONFIG_DETECT_HUNG_TASK=y
-  CONFIG_DEFAULT_HUNG_TASK_TIMEOUT=30
+Tracing drop_verity_items() with the function tracer during 100
+fs-verity enables shows btrfs_end_transaction() called with the leaf
+still write locked, which is only unlocked later from btrfs_free_path(),
+on all 200 drop_verity_items() calls; with this patch on none of them.
 
-With virtme-ng, from a directory that has repro.c and run-repro.sh:
+Found by the Sashiko automated review of linux-btrfs patches.
 
-  $ gcc -O2 -pthread -o repro repro.c
-  $ truncate -s 10G disk.img
-  $ vng -r <linux>/arch/x86/boot/bzImage --cpus 16 --memory 8G \
-        --disk disk.img --user root --exec "./run-repro.sh /dev/vda 120"
+Release the path before ending the transaction on all of these exits.
+In drop_verity_items() funnel the error exits through the common exit
+so the release is done in one place.
 
-On another VM, run "./run-repro.sh <scratch device>" as root. It
-prints "REPRODUCED after N s" and the splat.
+Link: https://sashiko.dev/#/bug/linux-b28e7923-735f-4781-b6d9-ce76311edb53
+Fixes: 146054090b08 ("btrfs: initial fsverity support")
+Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
+---
+ fs/btrfs/verity.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-run-repro.sh:
+diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
+index 79ace98714ad..4ef2390355ce 100644
+--- a/fs/btrfs/verity.c
++++ b/fs/btrfs/verity.c
+@@ -154,8 +154,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
+ 				break;
+ 			path->slots[0]--;
+ 		} else if (ret < 0) {
+-			btrfs_end_transaction(trans);
+-			return ret;
++			break;
+ 		}
+ 
+ 		btrfs_item_key_to_cpu(path->nodes[0], &key, path->slots[0]);
+@@ -171,15 +170,20 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
+ 		 * items
+ 		 */
+ 		ret = btrfs_del_items(trans, root, path, path->slots[0], 1);
+-		if (ret) {
+-			btrfs_end_transaction(trans);
+-			return ret;
+-		}
++		if (ret)
++			break;
+ 		count++;
+ 		btrfs_release_path(path);
+ 		btrfs_end_transaction(trans);
+ 	}
++	/*
++	 * The search above can leave the path holding write locks on the leaf
++	 * (and possibly upper nodes). Release them before ending the transaction.
++	 */
++	btrfs_release_path(path);
+ 	btrfs_end_transaction(trans);
++	if (ret < 0)
++		return ret;
+ 	return count;
+ }
+ 
+@@ -257,6 +261,12 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
+ 
+ 		ret = btrfs_insert_empty_item(trans, root, path, &key, copy_bytes);
+ 		if (ret) {
++			/*
++			 * On -EEXIST the search succeeded and the path still
++			 * holds write locks, release them before ending the
++			 * transaction.
++			 */
++			btrfs_release_path(path);
+ 			btrfs_end_transaction(trans);
+ 			break;
+ 		}
 
-  #!/bin/sh
-  # Run inside the VM as root: ./run-repro.sh <scratch-dev> [seconds]
-  # Expects ./repro (gcc -O2 -pthread -o repro repro.c) in the current directory.
-  dev=${1:?usage: $0 <scratch-dev> [seconds]}
-  secs=${2:-60}
-  mnt=$(mktemp -d)
+---
+base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
+change-id: 20261204-btrfs-verity-release-path-58fac8d80c2f
 
-  mkfs.btrfs -q -f -s 4k "$dev" || exit 1
-  mount -o compress-force=zstd:3 "$dev" $mnt || exit 1
-  dmesg -C
-
-  ./repro $mnt 1 "$secs" 0 16 2 &
-  pid=$!
-  start=$(date +%s)
-  while kill -0 $pid 2>/dev/null; do
-  	sleep 1
-  	if dmesg | grep -q -E 'assertion failed: folio_test_writeback|INFO: task repro'; then
-  		echo "REPRODUCED after $(($(date +%s) - start)) s"
-  		dmesg | grep -A 24 -E 'assertion failed|INFO: task'
-  		exit 1
-  	fi
-  done
-  echo "not reproduced in $secs s"
-  umount $mnt
-
-repro.c:
-
-  // SPDX-License-Identifier: GPL-2.0
-  /*
-   * repro: aim writeback at one large folio holding a clean block 0, an async
-   * (compressed) delalloc range and single-block sync delalloc ranges, right
-   * after a truncate-down made all of them >= i_size.
-   *
-   * Usage: repro <dir> <files> <secs> <tail_folios> <nsync_blocks>
-   *              <syncers_per_file> [bblocks=5] [folio_kb=64]
-   */
-  #define _GNU_SOURCE
-  #include <fcntl.h>
-  #include <pthread.h>
-  #include <sched.h>
-  #include <stdatomic.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-  #include <sys/stat.h>
-  #include <time.h>
-  #include <unistd.h>
-
-  #define BS 4096
-
-  static int nfiles, tail, ns, nsy;
-  static int bblocks = 5;
-  static int folio_kb = 64;
-  static atomic_int stop;
-
-  static struct fstate {
-  	int fd;
-  	atomic_int trunc;
-  	atomic_long cycles;
-  } *fs;
-
-  static char *mkbuf(void)
-  {
-  	char *b = malloc(1 << 20);
-
-  	for (int i = 0; i < (1 << 20); i++)
-  		b[i] = (i / 64) & 1 ? 'a' + i % 13 : (char)rand();
-  	return b;
-  }
-
-  static void *cyc(void *arg)
-  {
-  	struct fstate *f = arg;
-  	char *buf = mkbuf();
-  	int fd = f->fd;
-  	int fb = folio_kb * 1024;
-
-  	while (!stop) {
-  		ftruncate(fd, 0);
-  		/* One large folio, all dirty. */
-  		pwrite(fd, buf, fb, 0);
-  		sync_file_range(fd, 0, fb, SYNC_FILE_RANGE_WAIT_BEFORE |
-  				SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-  		/*
-  		 * Re-dirty: block 0 stays clean, [1, bblocks] is the async
-  		 * range, then a gap, then ns single blocks separated by gaps.
-  		 */
-  		pwrite(fd, buf, bblocks * BS, BS);
-  		for (int i = 0; i < ns; i++)
-  			pwrite(fd, buf, BS, (long)(bblocks + 2 + 2 * i) * BS);
-  		for (int i = 0; i < tail; i++)
-  			pwrite(fd, buf, BS, fb + (long)i * 2 * BS);
-  		atomic_store(&f->trunc, 1);
-  		ftruncate(fd, BS);
-  		atomic_store(&f->trunc, 0);
-  		atomic_fetch_add(&f->cycles, 1);
-  	}
-  	return NULL;
-  }
-
-  static void *syncer(void *arg)
-  {
-  	struct fstate *f = arg;
-  	struct stat st;
-  	int fb = folio_kb * 1024;
-
-  	while (!stop) {
-  		if (!atomic_load(&f->trunc)) {
-  			sched_yield();
-  			continue;
-  		}
-  		fstat(f->fd, &st);
-  		if (st.st_size > BS)
-  			continue;
-  		while (atomic_load(&f->trunc))
-  			sync_file_range(f->fd, 0, fb, SYNC_FILE_RANGE_WRITE);
-  	}
-  	return NULL;
-  }
-
-  int main(int argc, char **argv)
-  {
-  	char path[4096];
-  	pthread_t t;
-  	int secs;
-
-  	if (argc < 7)
-  		return 1;
-  	nfiles = atoi(argv[2]);
-  	secs = atoi(argv[3]);
-  	tail = atoi(argv[4]);
-  	ns = atoi(argv[5]);
-  	nsy = atoi(argv[6]);
-  	if (argc > 7)
-  		bblocks = atoi(argv[7]);
-  	if (argc > 8)
-  		folio_kb = atoi(argv[8]);
-
-  	fs = calloc(nfiles, sizeof(*fs));
-  	for (int i = 0; i < nfiles; i++) {
-  		snprintf(path, sizeof(path), "%s/n%d", argv[1], i);
-  		fs[i].fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
-  		pthread_create(&t, NULL, cyc, &fs[i]);
-  		for (int j = 0; j < nsy; j++)
-  			pthread_create(&t, NULL, syncer, &fs[i]);
-  	}
-
-  	for (int s = 0; s < secs; s += 10) {
-  		long c = 0;
-
-  		sleep(10);
-  		for (int i = 0; i < nfiles; i++)
-  			c += atomic_load(&fs[i].cycles);
-  		printf("t=%ds cycles=%ld\n", s + 10, c);
-  		fflush(stdout);
-  	}
-  	stop = 1;
-  	return 0;
-  }
-
+Best regards,
 -- 
-Cheers,
-Harry / Hyeonggon
+Karthick Kumaran <karthickkumaran.asv@gmail.com>
+
+

@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418606;
-	b=lsnUVMFJzNHcHzMnLC8M6wBktOnDmaMbVMNW6+UQm6g+Ur4lmFQsSRP6OF4hI3uWP7RW
-	 h2mM3NRUrsugUx+d9B3bCxlD/dyTPMT71Cj7R9Sn9VrDOocuMHrRS7pTjrDCFYyiRQto/
-	 7yZc5T09yut4vDl/aQ3rdkheSXCLHfD/bjtFYVNRueXKOR1GkDedfrSe8T4I0bkuzgc2c
-	 IV/CMaGzkqf0wfpiHiJ6/zoY2HcMtKJipNKQORCX2oxAuoVOOeTbheRzVbKiLJzhAnkxX
-	 ru3KptTQU71BDy9tjHJVWIhoLRwisyCUNBsBUEU2/OBDiShk8ivyCk+wtFP/A0FhKTA==
+	t=1796422185;
+	b=3qtT2OBX45QsenhcH9th65HIc3gP26to+QIez1Ncg3VfAnO3v4hVYNizLEo4xhH3tlQp
+	 VdV8uTngKCg9pg9em7NvtybmdyNdSaxnIkPYjif3gxTOhtfyw+RGyrVZVWmjyp6r2qblG
+	 yefnQLu5HZ4PDshENECLDNfZ45mjIwUsMSPThKmpkaTO8w+WjWdbrdND7gCRo0hk3tR0b
+	 rSKcc4ndnOPkiyiaSjcxXnBqult/B6cbdS1dED/tQzNGED92OP73vxdPhuF/9fcJofl6M
+	 JJD/UfFxWnsa5ZGTfPUckspz6eWSI+VFrKefZvH5G42/s1Jkl+Fkex2CaOFO+/uCk9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o0f7nPCaxK7FULiaE2AGYbnpT7g9fR6PSKo0BuaC0SE=;
-	b=ZyguYSBXflFaPIgTNA0Ga4DYUdd4GTc1d3HEzfpoH1knCqXbW5DMJRX4hnlfVXI4gQHa
-	 bLO18FJSQ+u7mhptFgeFjs3AVu177IC9qEkcfiVd49XfZivum3zeYr9CxFLGm3TlNRG92
-	 QZY+l1ea9afJOzcKgNWf1l/5g+dIRtVAzo1izup/bAJsy+WTPWyrnM6aojU0HK3uQnedx
-	 peWNXB/f+zzrYGlYldM492cV5j7KzGrBczMgpdWETokCb+RFaxsQaYxqYX+YC/oSOqDXU
-	 cvn4or3zLg/UHpUAXPyK2MWTjQ66JNXgbeYoawighZ715VM8kPNKVE/uXt2fc/nimzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422185;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=bTvU8QaftWkCYsvllCk9RJH+i/DgoG3Ous5okGfbKws=;
+	b=VynnO5VZHMUFA9vBvXLuetdPcy/vVjP/Y4LXaQbvIHHBaBmGLLpyp2kJ6oPkEpUA4TOv
+	 6+1W/Hh+w9Z1iSYjWSgKXbbVl3krh0EOp4i5GLKDmP4ELVtAd08OnQmp3R80VCGKKWp7y
+	 SeSHEbjyPPhYNn30fCqe0s7NH9VQJz8DDiyGPq47917axQIHnK3y9NHd/I2HfPuw5oyWb
+	 8Z0z/IR+f4psxm/eoCCd+8SEx7hHOfrRsyugXVCgv0ezZwPfoUE+wloZD2sVm3+WPgxNr
+	 oVVVgOVlPdVTejkxubnqv060l8RXPw5hG7Kj2gyjKWXWmCObs1hbLoFZ02kXf8l1/lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bSWPegle;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC9A606A322
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 21:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC9A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bSWPegle
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1547385a12.2
-        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 13:10:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796418605; x=1797023405; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o0f7nPCaxK7FULiaE2AGYbnpT7g9fR6PSKo0BuaC0SE=;
-        b=bSWPegleskWndiDyBpl/WQ+CO/sJTDVoFLlountepAuTHc5Xdm8AZQjW7pmQEtoGDT
-         83IUFXaxh+qUssHVgPeIRfb2Z5JXZkuj4F0flNuGall1Ehmir7z+9iTgcPGVl91/6+EN
-         MmI3mAFYXOx69GzZQXyDB6XBit0VC7NlswAXNFXHiCmoZ0w7133mwLqlE6XR4VitBPHh
-         gxXzfQMEmu+NIQ9+/SVqHKx+NKNkMngyxfN2X0I79q4ELp+xwLvTOC49Q8k07ENvWn8M
-         8/GX6Y0buqK03lFrxE9ZZaJXOWpPEx/RTMoGMboA3oWsPyMSLV/vB/2rR7Rset7Ay2Js
-         X3jw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B72606A32D
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 22:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B72606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso345195eaf.1
+        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 14:09:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418605; x=1797023405;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o0f7nPCaxK7FULiaE2AGYbnpT7g9fR6PSKo0BuaC0SE=;
-        b=oufYRqKMguc/8DrA50NTl+Ek/CLXEQmR4XmLgzBswhHXj5nQYdmYDvBF2x6l+mYBH9
-         MqA/KgjJmg2UEmkSK+JwduDgFJjFqyDlbdukglEzs00fyJbR32zigAfXAG1K9JK/c8gG
-         lLgMqVFBK7FTRHPAMehsfJ8wwOjsaXlI4QzsE8AL4jvg8+Kr99aM0PeacaajIpiBQru5
-         JasNPdb+TTyprpQv3DeGjhngTvVpmbVMUWRgPMlF53qmqV1HiHRFVLdJ/k/pT5YZGbMk
-         QUICeTnzY1/ffmFJVKerN92QRTi6ST+drwQi5qgYyVVKgF1dNlPYdd49UIAqdOlpgEHV
-         xq0A==
-X-Forwarded-Encrypted: i=1; AL+hErHAN3Cm6ceMSLuNU8WC7GlV2aH0P1AgToi693pZTIbzh+riFL6LT+xORAzFwBmTFeoOoYwyxDcJumyXew==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8mBN0UJOy9knKGnVkltVx/dSCkaVOhsv0wcaRakFP1jAdcF0Y
-	NZNOHP2380rDaQ4ZVJbWPNmMDasgjhmDABuT9oYqJAkvAacWe+HuZsnnJGe11HSFqD4=
-X-Gm-Gg: AZFdTZeusQUaQ5Gf1lQL5sawey6gN/GFTA7kKkH+TdF6+RGzxDHy/DKiKbNgQcGXqra
-	mGbnq3AFL3mZ0nPYH8VsE34S9kwfkeJIp1d7gogKog1gIYvySrnwEKUno57jNUkSeFSDpfaYKJq
-	OYje5arZPCMVqKUApa/X4yOM2xFp2Js4b3ZW2AqbOKifcv+9/Q6ROSz5236ChfaNP2l4IDICeJj
-	2bwljqNyffmo7z75WHdkLIUZLEa6dBKVkvYPZ6zb9d2LBQN425QmYhXSAZTjrD21MdXROKHzbqa
-	624R73forIkJwWadJIWaTFNHXNVric47BySnlOGAggrzOBuuXFeaZ04z5hcoSP4bTRYeky0mZo6
-	lZtmgyjRf8z4xDpBhIBty9AFJa132amcyCmN5B9QnrGqJv4+RupWFc/uIs7lL4TMhWCd5U0+0b2
-	U+fx1R48bsCnJTTzV0cLR47Q0l+x+E1IfE7hOOeNb+UW7P9TwbAe7SO3Gm4qJ6Urv43BrjGhAWG
-	nQWH0h1untvWBZ+olSsDY1e9Pn2HA1YV8tbRha5oCDUz9gsceeeoTFBQggBTVn+ry50hqEAd7fu
-	gwjigDugEJblrzkDEwEM
-X-Received: by 2002:a05:6402:51d2:b0:6b5:8695:f839 with SMTP id 4fb4d7f45d1cf-6bcc163a952mr2120143a12.45.1796418604496;
-        Fri, 04 Dec 2026 13:10:04 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc55a47sm5680989a91.13.2026.12.04.13.10.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 13:10:03 -0800 (PST)
-Message-ID: <1370041a-6373-4b1b-ad51-f019671add11@suse.com>
-Date: Sat, 5 Dec 2026 07:39:58 +1030
+        d=1e100.net; s=20260707; t=1796422183; x=1797026983;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bTvU8QaftWkCYsvllCk9RJH+i/DgoG3Ous5okGfbKws=;
+        b=RPOuKtKH3TPRIC/+bx8k0S6EIAwXPr2E4p1n+COUjopYTbTCMP9fqsfv9CpV1S9uuM
+         YQQl4WRrkCrKIA162uichfYPSqdm99PcqDIdRStcRPMoA2E0nKUrhF1tv2tinROhJVJq
+         WiW2oViuG+lkO2IJ3aj3q7p81csLYx2m3Ojgvgj3i+6Y+6whwfnBxhpdW9bzAe7zjCpr
+         Pfi2bprafXKZDFoGH0mjm2XB/o3XcvZAJbpND0Bry5eb884NI2HwvKueMUw3QvOai/Jr
+         Bb2QP3EeOHZhpqGIG4GDvQ7CVeWxGu+zIWsi+3V7IQWkiZsR/IYD4jUK4BgUJNYuZdKM
+         hziA==
+X-Forwarded-Encrypted: i=1; AL+hErFg8TcDEhFE23E1OlYUr4dwT4eY0a+mDg6aWew7/g28a3rMaoMVXnbyARtbC8aCeC58/P6DR5NQIa41Rw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z84oTHUNxdwm6g5gP6XfFs6nii/y8X8rNjCI5YTg24AKJqFp4B3
+	UmGh+K5HHfjC4TjyK+MEAs5+KQ950qQpwN2WYlW4IL+L6SopPiQUudSeEo7o/fuwJ1CWxmbtAjT
+	UcX64XwfVhjAxRF3PpL4sicCDDciRC0Y6mFPc+l3+Yv+ifdFPPoeerks58J0=
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,97 +58,240 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: do not split COW direct writes at old extent
- boundaries
-To: ernest.borowski.git@proton.me, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Filipe Manana <fdmanana@suse.com>
-References: <20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:890b:10b0:71b:5188:ce33 with SMTP id
+ 006d021491bc7-71bf21b3da1mr2274665eaf.70.1796422183623; Fri, 04 Dec 2026
+ 14:09:43 -0800 (PST)
+Date: Fri, 04 Dec 2026 14:09:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b133a27.43cba1a4.221543.0bbc.GAE@google.com>
+Subject: [syzbot] [btrfs?] KASAN: slab-use-after-free Read in igrab
+From: syzbot <syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com>
+To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    d06ce6f1eb5e Merge tag 'for_linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=17ea82ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
+dashboard link: https://syzkaller.appspot.com/bug?extid=9b287ab048073bea5a2c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/44765da165e5/disk-d06ce6f1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/7ded4515dc51/vmlinux-d06ce6f1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/ad67e398df74/bzImage-d06ce6f1.xz
+
+AI-generated root cause summary:
+In btrfs_destroy_delalloc_inodes() (fs/btrfs/disk-io.c),
+btrfs_del_delalloc_inode(btrfs_inode) removes the inode from the delalloc list
+and spin_unlock(&root->delalloc_lock) is called before
+igrab(&btrfs_inode->vfs_inode). Dropping root->delalloc_lock without holding an
+inode reference or RCU protection allows a concurrent inode eviction (such as
+evict_inodes() during unmount via generic_shutdown_super() before close_ctree()
+stops transaction_kthread) to clear delalloc state in btrfs_evict_inode(), call
+destroy_inode(), and free the btrfs_inode via call_rcu(). When btrfs-transacti
+then executes or resumes inside igrab(&btrfs_inode->vfs_inode), it accesses the
+freed btrfs_inode (specifically acquiring inode->i_lock), resulting in a
+slab-use-after-free.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9b287ab048073bea5a2c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KASAN: slab-use-after-free in __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:155 [inline]
+BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x40/0x60 kernel/locking/spinlock.c:181
+Read of size 1 at addr ffff8880635b99d8 by task btrfs-transacti/20950
+
+CPU: 0 UID: 0 PID: 20950 Comm: btrfs-transacti Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ __kasan_check_byte+0x2a/0x40 mm/kasan/common.c:588
+ kasan_check_byte include/linux/kasan.h:406 [inline]
+ lock_acquire+0x7d/0x350 kernel/locking/lockdep.c:5916
+ __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:155 [inline]
+ _raw_spin_lock_irqsave+0x40/0x60 kernel/locking/spinlock.c:181
+ rtlock_slowlock kernel/locking/rtmutex.c:1921 [inline]
+ rtlock_lock kernel/locking/spinlock_rt.c:43 [inline]
+ __rt_spin_lock kernel/locking/spinlock_rt.c:49 [inline]
+ rt_spin_lock+0x157/0x400 kernel/locking/spinlock_rt.c:57
+ spin_lock include/linux/spinlock_rt.h:45 [inline]
+ igrab+0xfb/0x2f0 fs/inode.c:1616
+ btrfs_destroy_delalloc_inodes fs/btrfs/disk-io.c:4809 [inline]
+ btrfs_destroy_all_delalloc_inodes fs/btrfs/disk-io.c:4837 [inline]
+ btrfs_cleanup_transaction+0xda3/0x17e0 fs/btrfs/disk-io.c:5033
+ transaction_kthread+0x398/0x460 fs/btrfs/disk-io.c:1650
+ kthread+0x38b/0x470 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+Allocated by task 20956:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_lru_noprof+0x358/0x680 mm/slub.c:5066
+ btrfs_alloc_inode+0x58/0x380 fs/btrfs/inode.c:8012
+ alloc_inode+0x6a/0x1b0 fs/inode.c:338
+ iget5_locked_rcu+0x17f/0x220 fs/inode.c:1449
+ btrfs_iget_locked fs/btrfs/inode.c:5885 [inline]
+ btrfs_iget+0x12e/0x340 fs/btrfs/inode.c:5927
+ btrfs_lookup_dentry+0x487/0x1390 fs/btrfs/inode.c:6023
+ btrfs_lookup+0x1d/0x40 fs/btrfs/inode.c:6091
+ __lookup_slow+0x1fb/0x2f0 fs/namei.c:1925
+ lookup_slow+0x59/0x80 fs/namei.c:1942
+ walk_component fs/namei.c:2288 [inline]
+ lookup_last fs/namei.c:2795 [inline]
+ path_lookupat+0x3f5/0x8c0 fs/namei.c:2819
+ filename_lookup+0x265/0x5d0 fs/namei.c:2848
+ ksys_truncate+0xbb/0x1c0 fs/open.c:140
+ __do_sys_truncate fs/open.c:154 [inline]
+ __se_sys_truncate fs/open.c:152 [inline]
+ __x64_sys_truncate+0x5b/0x70 fs/open.c:152
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 20:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kmem_cache_free+0x189/0x6d0 mm/slub.c:6764
+ rcu_do_batch kernel/rcu/tree.c:2650 [inline]
+ rcu_core kernel/rcu/tree.c:2919 [inline]
+ rcu_cpu_kthread+0xb2f/0x1700 kernel/rcu/tree.c:3007
+ smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
+ kthread+0x38b/0x470 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ __call_rcu_common kernel/rcu/tree.c:3287 [inline]
+ call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
+ destroy_inode fs/inode.c:392 [inline]
+ evict+0xa27/0xc20 fs/inode.c:853
+ dispose_list fs/inode.c:871 [inline]
+ evict_inodes+0x844/0x8c0 fs/inode.c:924
+ generic_shutdown_super+0xad/0x2d0 fs/super.c:709
+ kill_anon_super+0x3b/0x70 fs/super.c:1315
+ btrfs_kill_super+0x41/0x50 fs/btrfs/super.c:2139
+ deactivate_locked_super+0xbe/0x110 fs/super.c:558
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1396
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff8880635b9470
+ which belongs to the cache btrfs_inode of size 2488
+The buggy address is located 1384 bytes inside of
+ freed 2488-byte region [ffff8880635b9470, ffff8880635b9e28)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x635b8
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+memcg:ffff8880635bfaa1
+flags: 0x80000000000040(head|node=0|zone=1)
+page_type: f5(slab)
+raw: 0080000000000040 ffff88814b6d8a00 dead000000000100 dead000000000122
+raw: 0000000000000000 00000002000c000c 00000000f5000000 ffff8880635bfaa1
+head: 0080000000000040 ffff88814b6d8a00 dead000000000100 dead000000000122
+head: 0000000000000000 00000002000c000c 00000000f5000000 ffff8880635bfaa1
+head: 0080000000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5834, tgid 5824 (syz.1.2), ts 93409249582
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x280d/0x2850 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x230/0x470 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3499
+ new_slab mm/slub.c:3550 [inline]
+ refill_objects+0x2d8/0x350 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x339/0x690 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ kmem_cache_alloc_lru_noprof+0x450/0x680 mm/slub.c:5066
+ btrfs_alloc_inode+0x58/0x380 fs/btrfs/inode.c:8012
+ alloc_inode+0x6a/0x1b0 fs/inode.c:338
+ new_inode+0x1f/0x170 fs/inode.c:1192
+ btrfs_init_btree_inode fs/btrfs/disk-io.c:1990 [inline]
+ open_ctree+0x5e3/0x4140 fs/btrfs/disk-io.c:3449
+ btrfs_fill_super fs/btrfs/super.c:971 [inline]
+ btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
+ btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
+ btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
+ vfs_get_tree+0x92/0x2a0 fs/super.c:1881
+ fc_mount fs/namespace.c:1282 [inline]
+ do_new_mount_fc fs/namespace.c:3910 [inline]
+ do_new_mount+0x325/0xb00 fs/namespace.c:3986
+ do_mount fs/namespace.c:4350 [inline]
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount+0x31d/0x420 fs/namespace.c:4540
+page_owner free stack trace missing
+
+Memory state around the buggy address:
+ ffff8880635b9880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff8880635b9900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff8880635b9980: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                                    ^
+ ffff8880635b9a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff8880635b9a80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
 
 
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-在 2026/12/5 06:10, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> btrfs_dio_iomap_begin() ends every mapping at the end of the extent map
-> that contains its start offset. A read and a NOCOW write must stay within
-> that extent, but a COW write does not use it: it allocates a new extent for
-> the whole mapped length. Ending the mapping there makes the new extents
-> copy the boundaries of the old ones, so a sequential direct IO rewrite of a
-> file that small random direct IO writes have fragmented allocates one new
-> small extent per old one. The file never gets large extents again, and
-> every write pays for one extent reservation, ordered extent and bio per
-> old extent.
-> 
->  From 6.15 to 7.2 this only affected nodatasum files, because direct
-> writes to files with data checksums fell back to buffered IO after
-> commit 968f19c5b1b7 ("btrfs: always fallback to buffered write if the
-> inode requires checksum"), and writeback built large extents again.
-> Since commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead of
-> falling back to buffered IO") in 7.3 those writes go direct again and
-> keep the fragmentation.
-> 
-> Let a COW write extend its mapping over the following extent maps, up to
-> the first preallocated extent, which the write must fill instead of
-> allocating new space, or compressed or inline extent, for which direct
-> IO falls back to buffered IO as before. Reads, NOCOW writes and writes
-> that could not reserve data space up front (NOWAIT writes, or no space
-> left), which can only be done as NOCOW, keep the old limit. The walk is
-> capped at 256 extent maps per mapping, so that a mapping cut short by a
-> fragmented free space does not make the next one walk the same extent
-> maps again without end.
-> 
-> Measured in a 6 vCPU QEMU guest on a 16 GiB virtio disk (a file on the
-> host's NVMe drive), on a fresh btrfs mounted with noatime and
-> compress=zstd:1 (direct writes always create uncompressed extents): a
-> 4 GiB file gets 20 s of 8 KiB random direct reads and writes (70/30,
-> queue depth 16), then 20 s of 1 MiB sequential direct writes (queue
-> depth 4). Three runs per kernel, alternated:
-> 
->                            before          after
->    rewrite MiB/s           73, 84, 82      856, 1002, 1134
->    MiB dirtied (vmstat)    4060 to 5117    188 to 284
-> 
-> No buffered writes run in this test, so the dirtied pages are btrfs
-> metadata: before the fix, the rewrite dirties more metadata than it
-> writes data. Writes to the fresh file run at 786 to 1262 MiB/s before
-> and 1094 to 1451 MiB/s after, a difference within the spread between
-> runs.
-> 
-> Fixes: e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead of falling back to buffered IO")
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-Why you think this is the cause?
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-I didn't see that commit changed any behavior related to this.
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
+If you want to undo deduplication, reply with:
+#syz undup

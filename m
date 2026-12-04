@@ -1,54 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385154;
-	b=DjdPzjEYNSqC7YFz7IKSkFvaU7c7K961t+TtSpW1ygiiQsKTdeivIfOqYe/Np+G7kjvc
-	 77LZk9GiHRzzPThGRd34lMk2872SbNyUygeqtX2hn2PyZfJ/5l3/KhVspQfzid74z6VcF
-	 yJnjeszDISAaYsmAf+IWmDKO49040+M6H5FSNUs9coxG8FQ+vE/y0/TZXnprs5SiBmG0I
-	 BZHYVrh37zgVXiG4+BvCxCqpZZJLoESpelvWQLGTxl1moMBBAJGcw9IaIodbfyXTwh7uQ
-	 oljbeshA0Rn9fFkiOC1U2pT/aqusnfBTsaa88nd+vTvu8QoMBCgSFNtLDCaCylvTeJg==
+	t=1796388516;
+	b=r9xATSnBBWLSgCGeUlOQxulhDL23IGwkjJFS46Wn/bnZGbMLr7BDc3LN3bcyexzwas+0
+	 qISdvZsOhR9v91JtSv2cDRC8KpC5zhDP0KPfWxMzs/RYI+hnEqOgSOnGY2iJbla2ywW76
+	 hKNCJ5hbGdBROpY1DBZh61NACim8cXktk8BgB/Q/yPYafOtXSmeAIeR8orugK4+JMPZYI
+	 0rLehSwjcihzW/wNzmqHvNpxsoQs9WZQgasVg2JLKoHZid1+jV+jeqdiJVecAdzHRcmHg
+	 4VjIkntvdV6Fcumip79Cd1grf62oDABqdo2HQPR4ertUZ8jNBq8CLItvVsZJ0Qt0aSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385154;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fVkuMRC0EWP2s7zL3qWApyd4kVvU/lQAx86SkORJCIU=;
-	b=eeH+NOSU0wgx+QUPcigAiKbw86CPML+LJ4LUNdVxltuaRc/Wui7YDOtqKryGYrVnPv8m
-	 egoCKZvEyJ9PahYBOCr3PyOogp1JeGXV+vKDEXbccThob8RObwzekOIIh1gbrSD6wBL5p
-	 M3QUCOXPJ8o1OOWFCaBRSSIMGups1DzIH2ai1GbRMn9mARdTM3u0uGgKT9o1SG3y5mifz
-	 i3FWU8+GN+wEpyRa/D+N+PtXRzOvP8LZWhNhC21gXN74u5lULYSigBNBPIbiDFTuYFGut
-	 Mi1n3sAOls+4HN1dzhpTKrYrXuLBAzlNfT4iHN+W7M1vB7Vg6uJlboXBpGuK208AzLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388516;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Level:X-Spam-Flag;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=O3myKStWxzkax+AsYKiLi1Y4z9DAxSgpngllQmixMXILGefObMide20Z81am/gkcgaAJ
+	 PVY1VhLoYXZ1FRpeIT9XzOBqvqa9z8CEEqCL9Q1u1ecWhRT5zq/ZxoRf4cqbW13Z+QZll
+	 JkkDOJcTUZtONXd8U3auSa8To37yUB7NT50YY6RCNabdFtv8fPpDoqKHu2pc4h8ehwLeU
+	 +MsVihQA3JhWKxHy1Mlz7hMhRGCVRWVV+caeIiKIVY4+iHnCHQE7ztNFrzDgeCXLgUQZz
+	 RFgIcgoz+M2j9IUsJlx45TiuhJC1oT9u1YnzNGY3ZNVUarKaxXxhe/btcUehy72J9/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUnZkhFB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="d1bGc/lm";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="d1bGc/lm";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DD5606A32C
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 11:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ECB606A33F;
+	Fri,  4 Dec 2026 12:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56ECB606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUnZkhFB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD80B1F0092C
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 11:52:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385153;
-	bh=fVkuMRC0EWP2s7zL3qWApyd4kVvU/lQAx86SkORJCIU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YUnZkhFBYpzvfrU3x0jKGa6xQWRMA2e2Pokz8pc4lGzc4PHZu0Esd6l8qLmc9lY8f
-	 tRx47F1qfz6hJzvV8HTO0hS2s/BUXd5LwxkYMmUWlJEetv8tw5I5ADqOI1L7JyIcUt
-	 yby4hknS+7SSXA/ziR6t50QVPveGbUIiPZs64OClcZV57RRHJiSluu7LBGT8jeuwGm
-	 DR0EwnbwzDG1ffW8v1OWUkQR680wmK4Rgxx/4xLRWN//xtVvRPWDQCCfIpls0CwVUB
-	 eL2dDom32CF9KnUzQZPwXSKvXzQTJ9uWp8xQ3DyO3k1c+bAhTWmAIAyCUL8uUlMPvO
-	 M9g1DFwzAo8kQ==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3afdac6a41eso7956771fa.3
-        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 03:52:33 -0800 (PST)
-X-Gm-Message-State: APuU4Z+SfU/yOzu1aJrvWC4pULXCKa0ByXYb4aT32rAZ1s81LNhyUw9d
-	eyboiYB/AbRyxCpJpwc/KK8Z3Z5Ghr0p21COi6g5DUqBR2QQcc7DVhDfwIMf5DdJuJ90kfnr7pT
-	wFRw4GpiisNYE/j1rb9ZA4m5TJTe7/Ss=
-X-Received: by 2002:a05:651c:31c6:b0:3ac:97e4:4987 with SMTP id
- 38308e7fff4ca-3b0043a4345mr4959751fa.7.1796385152115; Fri, 04 Dec 2026
- 03:52:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=q5uA0qY4;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d1bGc/lm
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6CF395BDC5;
+	Fri,  4 Dec 2026 12:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
+	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
+	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796388509;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
+	h3sp1p5nU3xhVwDg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796388509; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=q5uA0qY4YD6Spy737v0zFKVPwOg6bRGOnD3+IS8AT6RahPUeYXMT1QkdlEv1fO6clUNlLr
+	cuAwNtD5IQTVDwODVOd81J2TmjpJ6UMLeqpLTprVKRsio2ajTkl/z6PZv1w52JsaiZedgk
+	uCLE5qzdVdO/E8aVNHFKqqb8sJPnJn0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796388509;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1TlkxjjilTllF9+J/LrHIdu/RfI2TK7+Q+H5iF5ZCoQ=;
+	b=d1bGc/lm+1bkbdtB6KR6Myc2lcmFoHRZGwF+q88N9vJYZdaPCsvTxsg2TBoiKn7PLiEq4K
+	h3sp1p5nU3xhVwDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E0BAF1342D;
+	Fri,  4 Dec 2026 12:48:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id i7gjI5y2Emu3XwAAD6G6ig
+	(envelope-from <bdas@suse.de>); Fri, 04 Dec 2026 12:48:28 +0000
+Date: Fri, 4 Dec 2026 18:18:18 +0530
+From: Brahmajit Das <bdas@suse.de>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Qu Wenruo <wqu@suse.com>, dsterba@suse.com, 
+	linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
+	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org, jack@suse.cz, hch@lst.de
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+Message-ID: <axK2WiBIlr-a0_HR@suse.de>
+References: <20261202041853.4184717-1-listout@listout.xyz>
+ <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+ <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
+ <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,151 +119,126 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796341585.git.loemra.dev@gmail.com> <78b8e7a21ebc02fb5f39c944617e9f33b7a3160e.1796341585.git.loemra.dev@gmail.com>
-In-Reply-To: <78b8e7a21ebc02fb5f39c944617e9f33b7a3160e.1796341585.git.loemra.dev@gmail.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Fri, 4 Dec 2026 11:51:55 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5qqX-q2Y+q16GrQaVShAAazJNhMPvY=L7KQsVhTSZs9A@mail.gmail.com>
-X-Gm-Features: Aa3M54pPMlNOw6e4xFL4pIeVrxBaAo7S4hXWILl2aa8GO4ILOBvrKznSZ1MxKhE
-Message-ID: <CAL3q7H5qqX-q2Y+q16GrQaVShAAazJNhMPvY=L7KQsVhTSZs9A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] btrfs: refuse NOCOW writes after a filesystem error
-To: Leo Martins <loemra.dev@gmail.com>
-Cc: linux-btrfs@vger.kernel.org, kernel-team@fb.com, 
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TAGGED_RCPT(0.00)[d6f123d4060990f0f3ff];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Thu, Dec 3, 2026 at 11:57=E2=80=AFPM Leo Martins <loemra.dev@gmail.com> =
-wrote:
->
-> The first write into a preallocated extent writes its blocks in place,
-> with an ordered extent of type BTRFS_ORDERED_PREALLOC. When its data I/O
-> finishes, btrfs_finish_one_ordered() still has to mark the range written
-> in the subvolume tree and insert the checksums. A fast fsync can log the
-> range as written, with the checksums attached to the ordered extent,
-> before that.
->
-> If the transaction aborts at that point, the ordered extent fails and
-> the subvolume tree still has the range as a prealloc extent, with no
-> checksums in the csum tree. The blocks still belong to the file, so
-> keeping them out of the free space cache, which protects a logged COW
-> write, doesn't help. A later write to the same range waits for the
-> failed ordered extent to complete. Then its writeback, or the write
-> itself for direct IO, finds the prealloc extent without checksums,
-> passes the NOCOW checks and overwrites the logged data in place:
->
->   fast fsync            ordered extent completion   later write
->
->   wait for I/O to X
->   log X as written,
->   with its checksums
->   sync log, return 0
->
->   ------------------- transaction aborts -------------------
->
->                         join fails,
->                         X stays prealloc
->                                                     NOCOW write
->                                                     into X
->
-> At the next mount, log replay marks X as written with the logged
-> checksums, which no longer match its data, and reads of the fsynced
-> range fail checksum verification.
->
-> Make can_nocow_file_extent() return -EROFS once the filesystem has an
-> error. Writeback then fails the range, as all writeback does after a
-> shutdown, and direct IO falls back to COW, so the logged blocks stay
-> intact for replay. The later write waits for the failed ordered extent
-> to complete, and by then the filesystem has an error: either the
-> transaction aborted, or the ordered extent set the error itself because
-> a fast fsync logged it.
->
-> Refuse NOCOW for every extent type, not only prealloc extents. After an
-> abort, the cleanup destroys the aborted transaction's delayed refs, so
-> btrfs_cross_ref_exist() can miss a reference that only existed as a
-> delayed ref. If a range of a NODATACOW file was cloned in that
-> transaction and the clone was fsynced, the log references the shared
-> extent, and a NOCOW write to the source would change the data that log
-> replay gives the clone, with no checksums to catch it. The cleanup runs
-> in another task, and it destroys the delayed refs only after the error
-> is set, under locks that btrfs_cross_ref_exist() also takes. So test the
-> error after the lookup: if the lookup missed a delayed ref that the
-> cleanup destroyed, the test sees the error. A test before the lookup
-> could pass just before the cleanup runs.
->
-> After an error, ordered extents can't join a transaction and fsync
-> fails, so data written back then can't become durable. Writeback fails
-> the range rather than falling back to COW, which would only allocate
-> and write new extents for data that is dropped anyway. No write that
-> was reported as durable is affected.
->
-> This depends on "btrfs: fix loss of fsynced data when ordered extent
-> completion fails".
->
-> Fixes: 487781796d30 ("btrfs: make fast fsyncs wait only for writeback")
-> CC: stable@vger.kernel.org # 6.10+
-> Signed-off-by: Leo Martins <loemra.dev@gmail.com>
+On Fri, Dec 04, 2026 at 10:05:49 +0000, Pedro Falcato wrote:
+> +CC willy, jack, hch
+> 
+> On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
+> > 
+> > 
+> > 在 2026/12/3 23:58, Pedro Falcato 写道:
+> > [...]
+> > > > When the read completes, the folio is re-dirtied without notifying the
+> > > > fs:
+> > > > 
+> > > >    bio_release_pages()
+> > > >      folio_mark_dirty()
+> > > >        btrfs_data_dirty_folio()
+> > > >          filemap_dirty_folio()
+> > > 
+> > > FWIW, this sounds like a variant of
+> > > https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+> > > (which I will respin soon)
+> > 
+> > One assumption doesn't meet the current code.
+> > 
+> > >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
+> > >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
+> > >   block.
+> > 
+> > Iomap is already attaching it:
+> > 
+> > iomap_dirty_folio()
+> >   ifs_alloc(inode, folio, 0);
+> >     gfp = GFP_NOFS | __GFP_NOFAIL;
+> >     ifs = kzalloc_flex(..., gfp);
+> > 
+> > Either it's already a bug, or we won't hit such folio without private for
+> > the non-sleeping routes.
+> 
+> This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
+> 
+> locking rules:
+> 	All except dirty_folio and free_folio may block
+> 
+> I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
+> for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
+> (marking the folio dirty), and cleaning will always write-protect it before
+> clearing the dirty flag off the folio.
+> 
+> [1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
+> paths.
+> 
+> > 
+> > > 
+> > > > 
+> > > > If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+> > > > touch any btrfs state, and the next writeback calls folio_invalidate()
+> > > > on a folio without private, triggering the above ASSERT() in the
+> > > 
+> > > ? why is writeback calling folio_invalidate()?
+> > 
+> > If a folio is beyond EOF, we have no need to write it, thus can go
+> > invalidating it directly.
+> 
+> Why would you not rely on truncation itself to invalidate it?
+> 
+> > 
+> > Or is there any better solution from the perspective of MM?
+> 
+> My understanding is that the truncation logic should correctly handle
+> the semantics you want. 
+> 
+> As for the GUP problem, yes, this is yet another issue. It is known.
+> ->dirty_folio() implementations cannot assume the memory allocation will
+> succeed. And there's no possible fallback to "failure to dirty a folio".
+> 
+> The real solution (in my series) is to simply not discard this at-will.
+> invalidate_folio() seems to be yet another variant of this issue.
+> 
+> For what it's worth, I observed a similar issue in mm/truncate code. I don't
+> know what the correct approach would be. Keep the private around for GUP pins?
+> Reject the truncate altogether?
+> 
+> (I don't think it's possible to do this last option; keeping the private is
+> also weird, and I don't see how you can possibly ditch it after the folio is
+> orphaned)
+> 
+> -- 
+> Pedro
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Just to note by mistake I created v2 a separate thread. v4 is at:
+https://lore.kernel.org/all/20261204063235.1033893-1-listout@listout.xyz/
 
-Thanks.
-
-> ---
->  fs/btrfs/inode.c | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
->
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index c31b96082686..e6e76e3e4171 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -1841,6 +1841,31 @@ static int can_nocow_file_extent(struct btrfs_path=
- *path,
->         if (ret !=3D 0)
->                 goto out;
->
-> +       /*
-> +        * After a filesystem error, a synced log can reference this exte=
-nt in
-> +        * a way the trees in memory don't show, and a NOCOW write would =
-change
-> +        * the data that log replay restores. A failed PREALLOC ordered e=
-xtent
-> +        * that a fast fsync logged leaves the range PREALLOC in memory. =
-If a
-> +        * clone (reflink) shared this extent with another file that was =
-then
-> +        * fsynced, the cleanup of the aborted transaction drops that fil=
-e's
-> +        * delayed ref.
-> +        *
-> +        * The failed ordered extent makes sure the error is set before i=
-t
-> +        * completes, and later writes to its range wait for it to comple=
-te.
-> +        * The cleanup runs in another task and sets the error, or has se=
-en it
-> +        * set, before it drops the delayed refs under locks that
-> +        * btrfs_cross_ref_exist() also takes. So test the error after th=
-at
-> +        * lookup, not before: if the lookup missed a dropped ref, the er=
-ror is
-> +        * visible here.
-> +        *
-> +        * Return an error rather than 0: nothing written now can be comm=
-itted,
-> +        * so writeback fails the range instead of allocating new extents=
-.
-> +        */
-> +       if (unlikely(BTRFS_FS_ERROR(root->fs_info))) {
-> +               ret =3D -EROFS;
-> +               goto out;
-> +       }
-> +
->         if (args->free_path) {
->                 /*
->                  * We don't need the path anymore, plus through the
-> --
-> 2.53.1-Meta
->
->
+-- 
+Brahmajit Das
+SUSE L3

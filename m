@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796413246;
-	b=T4aNDTueCyUDCoKhcUhpSfVxGSfmZ7qsOZsEOzd0t07O8KbPesZPIdPBW/QnJDwC+jao
-	 sOCl1DXQWPGN4s9y6jQs1FlUxGXLREjOdP+rKcMkTub9q2Hpl1IqazIQCzXy5BcJcr2Ez
-	 5aMKN7ZMAFUqnFazUwazfWSZBflyDKTQu3KT3rN8xZIiBesL9tEnw7aIMaPbMlKrBXWZq
-	 zQy/nPBPyD0cW2ZUPOCjB5hMK7UJJBFNhL2kWLRtslOvKVbM6lAsGTJgjfE0EnLiCxejf
-	 SffrM90q+YZoJLbM1Ht4LytRTUzct4ADzuyWpoZIvGQCnaIzM4lUns13FMxpLGixDfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413246;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6zfChSiL+N9vjAejOvWOzZUYb3Gon7QtVruDw1PvHbg=;
-	b=p4+IDe2Hhapy54Iy5bBcenN783heN2pnId81XTXKQ0CVNxJh0ivnX0bF8fZU9+gNw/Kj
-	 nq17oLYi8dW0tEtzC3yKvNNKUZ3GfzvwYQ44mIO2IO5kddn2KcSoRTbimCQSZIkUYAsi9
-	 SN3dXZvR+KB9x50qex2F58qMVpZNcYsUnP4NRwjzhSneHanKeBTE7sv80nYO/UZ7eGlqo
-	 3GVXC2PoyuX1SJwQCf2LJei6+bklBDbGXYjdlzyi2fnL5Pm1t7czLEPpebJzVYbZdCgEE
-	 R4q4J6ZlD3WHHCM3N12ZY/iqfaLBbQ5IY1tUtIBy7cdK06SvPCvmpRU866cU3GMWNbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGuC5XoU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796417311;
+	b=yaZ6iO4lkumy6twVqgT6iYNksUzU7CU0aU360np9ph6aYrWNS+qiIIxuGEE1Z3FaOahP
+	 uW90LPtFfz7WHGPoATWuyORCNH0ujgacz51o57wtaIxlV+zzkWq4sK0Jkz4fZMBsB7M8B
+	 rMjQzZX3yTmwHiLFBS8oTaGQ62+06fvPUrfnC/HsgbjnNoOFq2hZ/QtzOPj1VTxIv+FfN
+	 /Xnaieo34lL4AnQRNM5JxuyTOYGBreDQjmxKTl02oHw6LESz2rL73PhqAZwwrYtrAart2
+	 f2McytDYenNBOUG8Xj+22dOT+rsMvygv9PYZtG3MHXEl8390fCK4tdOGjAgS1ir6UrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417311;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=Lh2/oOW44EtoNKSZNO0pULrzzAhwAywqdA4wvvZExl4=;
+	b=22DIyQkMpRzcj0yHg+GEjSzYWuS/4RjZ/gmHhnQ0La0ItKAy2atDU91BtvHcFFaxfFQt
+	 soP1miC0tQy0C1kf0dmoyeAI+8iy9zmHRO3xBQ1RK5+znHFpsJ/lleXFV2ylD0rMLsIRb
+	 a4Sz7q9XbYxYFX7jbV+Qef3qjmgGHQ9i/TeQqKrdIaXXI5NqAQ48OoGbTckwIE2M/QdXV
+	 7bpWGelw0ocExMWidqXhtYHtPexYTqG0F9SiUeKivQcqhXPtIWAG/O4JLaKnzjv0WOt/F
+	 weun6fjw0Z8dMeHXehi758H7grHJss47jtE23flQkzhNE60HhMI6tqJzF8rPhHvJXmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b="jq/mz+zC";
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3556C606A330;
-	Fri,  4 Dec 2026 19:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4AD606A322
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 20:48:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA4AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGuC5XoU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796413245;
-	b=Dobi50VQBEjqgibVLaU1mwzqq4aH7KACDq6mexfWkdBGsbch+uVzDm9/+/GnEJxHjgzk
-	 hUwhci1LEk1kxKVumhXcTjGx7MikkiV9aK92TZR6ym/5SOYP/0FaZ/7hOO8FAZpRs3Ro6
-	 I5/bw6yRthyRxOUasbpdU6csCuWZm/2SuO9T8ji2Okb/GYwE42FrXHappMXmuiThlhnVU
-	 vswPQAeJTvIEcbQiYkuYZMbXZFWK/M4TUsCsejLoyvmvrRU+l6vaXVg2FKqI6p/X6m5u6
-	 Tq8gucXTQF2CkiSp+Kxaq3hHMDCDSVrcRpv08SP+ZGZQ5YYTwK+mUiy+5zMz5jyLmBg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796413245;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6zfChSiL+N9vjAejOvWOzZUYb3Gon7QtVruDw1PvHbg=;
-	b=sHkLgsaU5k/N1oPAmh8O2ZdwtGGVp8NVbY7+tBoN+is4UYgSwSYof7c0n0RjRzNTxS7m
-	 HXUwqb4fjKb6OCfXfWEoB5cgk9LZIdufArgLl2ICYudIHj/+Lsu/XVjT8LfDNG12MyOAp
-	 ZaXmrww8cTHvViS+dKa1gubujbZvSRrjTy9tBlZgJ19HZhvuEoVsyG0aW7J2xDuMDUsw3
-	 JCcR+5cLQTy8Gnv5O+ERbydnoGylerhEG/1+cyCvodJeLLqJMTtuMCNTyRc70hA2uS63n
-	 tdvYsH2aU6z6+2FEwV+Z5Kxm9rMXwnS1a65wvMHaAp7rFjEFDjRBOj23X4VnTMQhvxw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CF50A1F00A11;
-	Fri,  4 Dec 2026 19:40:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413245;
-	bh=6zfChSiL+N9vjAejOvWOzZUYb3Gon7QtVruDw1PvHbg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IGuC5XoUw92clDs+vscjNpjvJ4UXT/zZ3iYXcKlnBCxd153eOQHnusbyowsnmPipY
-	 Ir7asusvqMvNQUO+cu6MkzOIE3dUfPJyp3J+WTaxUrPzbQ3PVVZpiwaIyZRcYb47Jb
-	 6VsrD9vAFTPTumNEun3l5atE/t24NoSDHXhdKcn8wYpvkte6t6ehO/Zp2VM5f6bL6T
-	 QvOQcHC6Iiy1RHXc+YsdzcHWT8Aa/+dkmnBindwfFJR7NH1mcqo6qw8hvb6+yuYDno
-	 jKjQHjCsYg18CfzzGYWWWNy4tY9Pwa+LoNTw9Zc9rX3249Ca8pvNxl6rY67w8nIHrT
-	 7yTyVCzRMndMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5FE604DC54;
-	Fri,  4 Dec 2026 19:40:44 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 20:40:44 +0100
-Subject: [PATCH] btrfs: test that a direct IO rewrite does not keep old
- extent boundaries
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=jq/mz+zC
+DKIM2-Signature:  i=1; m=1; t=1796417308;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:ZR6in090ItN2VR7qNpBaa7XGZujq
+   9lNIe+hrIpWwVnMnL/BB4BBJ5fQU0X/KLLaZTbiEU/tMOe5tk1AQLoS6gbrXnB9iE61m/X2EhTj
+   hJPRtifS3FAIE8PmQGybwo+kD4QLlZKbjLiZ1Ty1xe/MtEdx7a6Iky4h+VjZjJ5+dEHPNuVTDN+
+   /HJdXu8fVk+RsetnVf7MHyzlq4xo0OLKQr7dH1Gww7NFuuuH9RVvfD10XdRaJaKTSHppHq7+B7Q
+   ljgHXGScl+xVf3uQ1M8DYb8QVxlwQmMWUhRw1obJXR3156JkgEqKUAuNyFYUOVtjGE7HJhqu/dp
+   O8o9CRu0vzkHeQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   EJ/Bs+omMX8NTq9/HsziaIwU41zj8FNETM872Ca7VEY=:
+   j1raA+R20MclK/laVC74YLEvT5ri7mU3gvDF4MeBLoU=,
+  sha512:
+   E9Fkl+l5p6Si4ophuV2hMA0bkQkZKWLKAUu+5SaNg1GYVx7mJOXuDCtCNOwQcj3rDE7ix/tJcW3cYX8EpTGsHg==:
+   40qpkCu5EUhjLWcMkqtjc1GC6ZGj9CUzqtYtm4RHKeD1F2oeN4vl6+VQmTBTEP9CCioD50pMMKlrzY5Cvin4rQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1796417304; x=1797022104; i=quwenruo.btrfs@gmx.com;
+	bh=Lh2/oOW44EtoNKSZNO0pULrzzAhwAywqdA4wvvZExl4=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=jq/mz+zCYbQdQEwqplfBhbvEgngjy1Gh5Bsgm/Px9uplfiAbM4W/T87fBgBjQWJ7
+	 MckbhMm5lO0JS6IFCdRVB4SPVSz3tvNTOGFN8lyu/KAO31/qhGCjai4ISGyqYL1Vv
+	 pm+UJLRLmdvajQXonIBM0tM5oQvgJTRQEoqpz6ofu0iMterMHyr/YfpNkPl7nqoqY
+	 BMaaa+JfoX6knc/E0fm/O+IF+4HHKnZ0KgkjsOICubtyrqAkGcelIwmnBjA3YUXxl
+	 VMGjy04pi7KLHHGWk5dKSvC3Hp+YkurU64rJrc6Ws4CsFelWuT/GUu5OB7cWG1VRM
+	 2OQP18LbTD4VKYHQwQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1MBDnC-1xl6Gc0zPi-00F5gs; Fri, 04
+ Dec 2026 21:48:24 +0100
+Message-ID: <d373ce13-c0be-4abe-b69a-b037741bcd62@gmx.com>
+Date: Sat, 5 Dec 2026 07:18:20 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,198 +81,221 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-btrfs-dio-cow-rewrite-v1-1-b3cd036def18@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LM2olAjaJXMS6ADu24ADOgbdL07
- lJdvp//3gqFhKnArVtB6MOFc2qgDx2EyaWRkIfGYJQ5a6NO6KvEggNnDHlGoVm4EkbbW3Ulqy8
- 9QXNfQpGXX/f++HN5+yeFusf2h3eF0ItLYdqnLDxyOsYsmGipsG1fjd6FDJsAAAA=
-X-Change-ID: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6447;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=daRGe8+XQcyHVtWERpimCy/2EjeFCr6Vm1u2kwgEgVU=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxhcetApj/iEUGTM8V3lrPxv2tlNzp9ahJz6h4O39n8K
- l9duYM7SlkYxLgYZMUUWTr+3wjxCfn2aVmcVh/MHFYmkCEMXJwCMJH1DxgZ+lwrzn++9+jpVJuN
- u4OfPvtpFBdjcuQe54+vb/z02G37njP8la7VEdM5Mf3qq+DWQzeOf2I4uXapyJPX5w+e2/S2n3t
- 5Li8A
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
-
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-
-Test that a sequential direct IO rewrite of a file that small random
-direct IO writes have fragmented gets one extent per write again, instead
-of one new extent per old one. Since 7.3 direct writes to files with data
-checksums no longer fall back to buffered IO, so on such a kernel the
-rewrite keeps all 2048 file extent items of the fragmented file, and every
-write pays for one extent allocation per old extent.
-
-Also test that a direct write that starts in a regular extent still fills
-the preallocated extent that follows it in place, which a fix must keep.
-
-The extent items are counted with dump-tree, not fiemap: fiemap merges
-extents that are next to each other on disk, and the small extents of a
-split rewrite usually are.
-
-This exercises a regression fixed by the following kernel patch:
-
-  btrfs: do not split COW direct writes at old extent boundaries
-
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
-The kernel fix is posted to linux-btrfs@ at the same time:
-"btrfs: do not split COW direct writes at old extent boundaries"
-https://lore.kernel.org/r/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
-The hash in _fixed_by_kernel_commit gets filled in once it is merged.
-
-Results on btrfs for-next d7a35bfad4, 3 runs per kernel: the test fails
-without the fix (all 2058 file extent items stay after the rewrite) and
-passes with it (8 items). On misc-next 4927a8fb73 it also failed on a
-variant of the fix that writes over the preallocated extent with a new
-one. btrfs/365 is taken by two patches on the list (Filipe Manana's
-rename exchange test and Karthick Kumaran's fileattr test), so this is
-366; renumber as needed.
----
- tests/btrfs/366     | 101 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/366.out |   7 ++++
- 2 files changed, 108 insertions(+)
-
-diff --git a/tests/btrfs/366 b/tests/btrfs/366
-new file mode 100755
-index 00000000..05815b90
---- /dev/null
-+++ b/tests/btrfs/366
-@@ -0,0 +1,101 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+#
-+# FS QA Test 366
-+#
-+# Test that a sequential direct IO rewrite of a file that small random direct
-+# IO writes have fragmented gets large extents again. Direct IO COW writes
-+# used to end each mapping at the end of the existing extent, so the rewrite
-+# allocated one new extent per old one and the file stayed fragmented. Also
-+# test that a direct IO write that starts in a regular extent still fills the
-+# preallocated extent that follows it in place.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rw prealloc
-+
-+_require_scratch
-+_require_btrfs_command inspect-internal dump-tree
-+_require_xfs_io_command "falloc"
-+# Compression would make extents of at most 128K, and with nodatacow the
-+# random writes would not fragment the file at all.
-+_require_btrfs_no_compress
-+_require_btrfs_no_nodatacow
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: do not split COW direct writes at old extent boundaries"
-+
-+# Count the file extent items of a file. Fiemap is no use here: it merges
-+# extents that are next to each other on disk, and the allocator places the
-+# small extents of a split rewrite next to each other.
-+count_file_extent_items()
-+{
-+	local ino
-+
-+	ino=$(stat -c "%i" "$1")
-+
-+	# dump-tree reads the committed tree from the device.
-+	$BTRFS_UTIL_PROG filesystem sync "$SCRATCH_MNT"
-+	$BTRFS_UTIL_PROG inspect-internal dump-tree -t 5 "$SCRATCH_DEV" | \
-+		grep -c "key ($ino EXTENT_DATA "
-+}
-+
-+_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
-+_scratch_mount
-+
-+blksz=$(_get_block_size "$SCRATCH_MNT")
-+nr_blocks=2048
-+size=$((nr_blocks * blksz))
-+
-+# A file of 2048 blocks written with 1M direct writes.
-+$XFS_IO_PROG -f -d -c "pwrite -S 0xab -b 1M 0 $size" "$SCRATCH_MNT/foo" \
-+	>> "$seqres.full"
-+
-+# Overwrite every other block with direct IO. Each write gets a new extent,
-+# so the file has 2048 file extent items after this.
-+cmds=()
-+for ((i = 0; i < nr_blocks; i += 2)); do
-+	cmds+=(-c "pwrite -S 0xcd $((i * blksz)) $blksz")
-+done
-+{
-+	$XFS_IO_PROG -d "${cmds[@]}" "$SCRATCH_MNT/foo"
-+	echo "Extent items after the random writes:" \
-+		"$(count_file_extent_items "$SCRATCH_MNT/foo")"
-+} >> "$seqres.full"
-+
-+# Rewrite the whole file sequentially with 1M direct writes. Each write must
-+# get one extent, not one per extent it replaces.
-+$XFS_IO_PROG -d -c "pwrite -S 0xef -b 1M 0 $size" "$SCRATCH_MNT/foo" \
-+	>> "$seqres.full"
-+nr_extents=$(count_file_extent_items "$SCRATCH_MNT/foo")
-+echo "Extent items after the rewrite: $nr_extents" >> "$seqres.full"
-+max_extents=$((size / (1024 * 1024)))
-+if [ "$nr_extents" -gt "$max_extents" ]; then
-+	echo "file has $nr_extents extent items after the rewrite, expected at most $max_extents"
-+fi
-+
-+# A file with a 1M regular extent followed by a 1M preallocated extent.
-+$XFS_IO_PROG -f -d -c "pwrite -S 0xab -b 1M 0 1M" -c "falloc 1M 1M" \
-+	"$SCRATCH_MNT/bar" >> "$seqres.full"
-+prealloc_bytenr=$(_btrfs_get_file_extent_item_bytenr "$SCRATCH_MNT/bar" 1048576)
-+echo "Preallocated extent at disk bytenr $prealloc_bytenr" >> "$seqres.full"
-+
-+# One direct write over both extents. It must COW the regular extent and
-+# write into the preallocated one, not allocate new space for it.
-+$XFS_IO_PROG -d -c "pwrite -S 0xcd -b 2M 0 2M" "$SCRATCH_MNT/bar" \
-+	>> "$seqres.full"
-+bytenr=$(_btrfs_get_file_extent_item_bytenr "$SCRATCH_MNT/bar" 1048576)
-+if [ "$bytenr" != "$prealloc_bytenr" ]; then
-+	echo "extent at 1M has disk bytenr ${bytenr:-none}, expected the preallocated $prealloc_bytenr"
-+fi
-+
-+# Check the data after reading it back from disk.
-+_scratch_unmount
-+_scratch_mount
-+echo "File foo:"
-+od -A n -t x1 "$SCRATCH_MNT/foo"
-+echo "File bar:"
-+od -A n -t x1 "$SCRATCH_MNT/bar"
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/btrfs/366.out b/tests/btrfs/366.out
-new file mode 100644
-index 00000000..a78c3307
---- /dev/null
-+++ b/tests/btrfs/366.out
-@@ -0,0 +1,7 @@
-+QA output created by 366
-+File foo:
-+ ef ef ef ef ef ef ef ef ef ef ef ef ef ef ef ef
-+*
-+File bar:
-+ cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd
-+*
-
----
-base-commit: 71641219a506ac62bfa231592394265ca812670e
-change-id: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
-
-Best regards,
---  
-Ernest Borowski <ernest.borowski.git@proton.me>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] btrfs: avoid memory allocation in split_item()
+To: Filipe Manana <fdmanana@kernel.org>, Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org
+References: <5f88019f485ed995ddc45d3cf783e7163264e386.1796376015.git.wqu@suse.com>
+ <CAL3q7H77So15x-ZHjNkg6b6Z-vr4aUCcRF5tiYmK7hOGOUAxcg@mail.gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <CAL3q7H77So15x-ZHjNkg6b6Z-vr4aUCcRF5tiYmK7hOGOUAxcg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:rwATIfRKvLTGPEfGi6m1N0OcM8ecsk1rPjYJ+0Q3Aef/XikMOxS
+ 0YGWUrJjfLqRCrkh92/tFaG+jK7MlJd355/gZXiDgtD1Yln0djmEC7F6qN5aiF2sIt8VutI
+ CcnW3L2YNpRNquf+pEX32UOyUfImgp/ZC2QFYbbg1K9SIuwg2OHJPVzQ4dO2sHQQbmUZmve
+ udLS4ywDiP3FyqrFwdBNQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:cAziGkveE04=;NRERJcte9BhqsQjiXeKYC5Q58+l
+ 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
 
 
+
+=E5=9C=A8 2026/12/4 20:53, Filipe Manana =E5=86=99=E9=81=93:
+> On Fri, Dec 4, 2026 at 9:20=E2=80=AFAM Qu Wenruo <wqu@suse.com> wrote:
+>>
+>> split_item() allocates a temporary buffer, as large as the item being
+>> split (up to almost a node size), only to rotate the data of the two pa=
+rts
+>> of the item.
+>>
+>> That allocation has proved to fail more common than one would assume.
+>> Before commit b2ba99cf6f7b ("btrfs: use kvmalloc() for b-tree
+>> split_item()"), the allocation can fail due to high order allocation fo=
+r
+>> 64K node size.
+>>
+>> Even after that commit, it can fail due to pending fatal signals.
+>=20
+> Well, Sashiko has a point that this is confusing, because we already
+> have Boris' patch on for-next which passes __GFP_NOFAIL to kvmalloc(),
+> so it can no longer fail due to pending fatal signals.
+>=20
+> Unless your intention is to replace Boris' patch, which I think is a
+> bad idea because that patch is simpler and less risky for backports.
+
+Initially my plan is to replace the NOFAIL patch. As NOFAIL always=20
+leaves a bad taste.
+
+But indeed the small NOFAIL fix is more backport friendly.
+
+I'll update the commit message change the words here.
+
+[...]
+>>                                   baseline            patched
+>> dense  x86_64 (4K ps 4K bs)      1.14                4.31
+>> sparse x86_64 (4K ps 4K bs)      2.23                12.1
+>>
+>> dense  arm64 (64K ps 4K bs)      1.86                2.90
+>> sparse arm64 (64K ps 4K bs)      3.05                7.75
+>>
+>> The cost is there, but still at the lower end of 10us, thus it shouldn'=
+t
+>> really be obvserable.
+>=20
+> obvserable -> observable
+>=20
+> What if MEMSWAP_CHUNK is increased from 32 to some higher value? 40,
+> 64, etc. Does it improve significantly?
+
+Initially the value is 16, increasing to 32 did improve the runtime but=20
+not too much.
+
+I prefer not to go 64, because that increases the stack usage over 100=20
+bytes.
+
+>=20
+>>
+>> Furthermore, considering that the runtime of split_item() is also
+>> depending on the kvmalloc(), the new method should be way more reliable
+>> when the system is under high memory pressure.
+>=20
+> Instead of "way more reliable", it should say just "reliable", since
+> it can no longer fail due to lack of memory; otherwise, it gives the
+> wrong idea that it can still fail with ENOMEM.
+
+For the "reliable" part I mean the runtime is more deterministic, other=20
+than relying on the kvmalloc() NOFAIL retry behavior.
+
+Thanks,
+Qu
+
+>=20
+> Thanks.
+>=20
+>>

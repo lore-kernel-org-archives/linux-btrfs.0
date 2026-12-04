@@ -1,49 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425863;
-	b=j8vpjXbqOyqgq92YXkd/DBUED/fMNaJOJwjpyi7gRrTule9YiLy1JRltppktrTmZJIeZ
-	 pACP3cZDP6DR3DuPIdVieyOmOSKWq4vgtKYAF8OklWXEWZ7oTiKdE0D2xPuwDOrsfonUO
-	 qekudTTmlSs785NQl7Xb5aO2godBiBaKracHAZsNXZCFIRJI2xlOz2VoTXPBkHGEfG5Zs
-	 ufSfE2agBSlKJUglAH1JMqnYj45LUZUQ61S0v2SdjSkK3eCW8nMyTyT2S3Gej5Uh9SYxK
-	 FG31bgRdS800C4cvG5rG1PryFoK85h6cpj8AltLvh43P2eAY7tpIYJGxvcg0nU5TjIg==
+	t=1796426035;
+	b=PisgtKTbIxC+M//FCM7Wi/BxHmOWaPPfz15XalVAR7llC8l7bJTRtXDZkedXYWC8F04/
+	 XpczmNsfP5PdbiUo9NhdW9R4s1+HR25AnGdphc0i4BZdnBAFeI5CV/uYrt9XhBbAL3EXK
+	 4lER7yvUNtzscjwJ9Ov7s1NsdTUcrYhRBjT7zYbIlA73ahea+PjXqPzGt2aWW8+JrELpR
+	 /DI7O3cr2SEHFzlaY+OF/QFhnB7s3/pexzUzNWcKWT3eElNpwhfGdE6dt2s0xYHvLb2Kb
+	 Xfqua80MY6gQDRBvFl5nyNIuHmoU2/+kv4itkLJ4bb82tFUy4Xsw5IKidAheFKBmnYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425863;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=JJzHHj410WgtbL/vVxDpYemn9mRlvQj9L6f1Me0eZUo=;
-	b=kfSFKJFtLTwT0FZowbQHWQJkt+etI/vrToVTfNlJcrYJuBgzLbw6WtTdj5J0qdwS97Io
-	 c/ze+61a1wAMWW0fCXG9B8EZBC2cjs7azXdpLf0N4T54LW6LIfl0eifWNz73i1f1aZuqn
-	 vDmGMitp4jbsxcFII4uqpTweBWqococrdAiL1QUkDIUa7hx1WCBH08tb1EKFYjkHHHqMQ
-	 NhF8MMamUgqniDCcapgJMzfBL/CL69xEnH/geItOyMkdIZVzjeIZ/HOh9roJLa32dtGUW
-	 FQk7WDs8uNjIGbD2KJo/PmwpYochlqMJP95IskQXG3DAxoIL+Qj9YM8Zl4V0JQGc9jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426035;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
+	b=I6mMIWQYh4ja3m8R6Z3icLbY5wc/Nzoh//+Qu1sBu8RaECo+byUsn9YvoOgJIzYEl7F4
+	 VsMIMNJhMVQkb2kpzHBDV+QUE4nMWf8lg8hKZrZuV5uw4YrB0kEhfXkm7DlHUMRyd1J6D
+	 1sSjuvTFVAdAjP2O1q/RuNANGIv6o1ZhC5+VgfBRRrUAUF7oEE40KnWmGyisIEfWVWyhR
+	 Wo6jSwzMHzLZ4CZ2zsYnKObDI7dsbbSWXYWS08N4g82lFF0MHzQQ4mosiAHJS5HUus126
+	 A5qRfaN/GUz8jAW4vwuAhjXsdyQmw0aqHA0Gh16TRDeD2dUQCChbnZt5KhHluH2SLLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i05SUObI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E97606A322;
-	Fri,  4 Dec 2026 23:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D87606A32C;
+	Fri,  4 Dec 2026 23:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i05SUObI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFDE1F0093B;
-	Fri,  4 Dec 2026 23:11:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RwJ74S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06BB1F00936;
+	Fri,  4 Dec 2026 23:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796425862;
-	bh=JJzHHj410WgtbL/vVxDpYemn9mRlvQj9L6f1Me0eZUo=;
-	h=From:Date:Subject:To:Cc;
-	b=i05SUObI3Hjx42a+pj0eu1EXOyrhSUlfA7FT6yNp9IMOuxISuCQxrooet9/u4GUgz
-	 4xgvQppejPAR5ut+tkodkY23hepGmyOiIDPjbvKCR9XV18xae+/akeNTnPIG4y0zDx
-	 5+p4vUfZTd6Q+vjcJ3DZDLQlfahDQ80YVXsIdUM4j4OUG8mAyjnbQqaamDIQJqlTY9
-	 GA/bMbz1CBC1IC91iv2CSCbT/FXM6SN9g3iWTx/ErdPT3tCdzvSFgJ9xGRX+kEpzCU
-	 F5lX7Xe/9fWzvvuq9v+qHPBW48henZJmcC7lDFf2fd3Nm6cbjLikqhZ0D6Ur47PulN
-	 wRkQ7eG0Kq4Fg==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Fri, 04 Dec 2026 23:10:52 +0000
-Subject: [PATCH] btrfs: subpage: do not end writeback of blocks owned by
+	s=k20260515; t=1796426035;
+	bh=eW9cQOkv6tdDS0Jj/VYXbBR5PDv+IbNXu8Hck/HyZDY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=O5RwJ74S0i/+vLf2h3sLMYGIKrEVo42/FQEyEl21pWr79m1WO12067Do8dFeihqom
+	 NCfTNVkhnQRG4iwDiEqNsmvJOKb7RHdgFdjLT01VbnSHbiJH/VTipGECfy5PvQzEFI
+	 n3Z0yGin6N3FB5sRAixmob3mPzPjR1zN2bLRerJdHcFp+GJXjvHwD4SnhjQs5v+1OS
+	 pBtTLR8UbBILrg8cEv7ehjFc/JgIH6uPHRHnSztfXEk23kox5j+tKc0gU+PMtMtU8i
+	 2UAZb8HzA6Y2T6BIdTKb4XjW8R/vw8CFc4gDlvz68ulkc0yFHRzDXMILkYALuE4c+7
+	 HTv4mje4UlKLg==
+Date: Fri, 4 Dec 2026 23:13:53 +0000
+From: Harry Yoo <harry@kernel.org>
+To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+	Nick Terrell <terrelln@fb.com>, Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, Boris Burkov <boris@bur.io>, 
+	Leo Martins <loemra.dev@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] btrfs: subpage: do not end writeback of blocks owned by
  async submission
+Message-ID: <axNIwlzzwmQye-QE@thinkstation>
+References: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -53,181 +58,209 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAHtIE2sC/yWMSw7CMAwFr1J5jaUmpaHiKohFEhwwSKWyw0eqe
- ndcupz3NDODkjApHJsZhN6s/BwN3K6BfIvjlZAvxuBbH5xv95iqFEV9pSna+RGulGJ+YOEvdqk
- LJbhDH+IAVpiEbP7XT+eNTbxTrmsSluUH5/C1nn8AAAA=
-X-Change-ID: 20261204-btrfs-subpage-writeback-fix-3b36f61756a8
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Nick Terrell <terrelln@fb.com>, Qu Wenruo <wqu@suse.com>
-Cc: kernel-team@meta.com, linux-btrfs@vger.kernel.org, 
- Boris Burkov <boris@bur.io>, Leo Martins <loemra.dev@gmail.com>, 
- stable@vger.kernel.org, "Harry Yoo (Meta)" <harry@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-btrfs-subpage-writeback-fix-v1-1-89e375d29668@kernel.org>
 
-In the Meta fleet, we observed hung tasks on ARM64 hosts with 64k
-pages, where a task waits forever for writeback (btrfs, 4k blocks,
-compression enabled).
+Hi, I wrote this patch with LLM assistance while debugging a problem
+in production. I should add that I have a limited background on btrfs
+(I am an MM developer!).
 
-While it was observed on ARM64 systems, it also reproduces on x86
-systems with large folios (which was introduced in v7.2) on btrfs:
+However, I invested quite a lot of time to review and refine the patch
+and make sure it is readable by human.
 
-  INFO: task repro:246 blocked in I/O wait for more than 30 seconds.
-  Call Trace:
-   folio_wait_bit+0xda/0x1e0
-   folio_wait_writeback+0x34/0xa0
-   truncate_inode_partial_folio+0xa2/0x3b0
-   truncate_inode_pages_range+0x240/0x480
-   truncate_pagecache+0x49/0x70
-   btrfs_setattr+0xd1/0x330
-   notify_change+0x380/0x570
-   do_truncate+0xc9/0xf0
-   do_ftruncate+0xa2/0x1a0
+Huge thanks to Leo Martins for providing a second eye and invested time
+to investigate and discuss the problem.
 
-The task hangs because the folio has the PG_writeback flag set but
-nothing clears it, ever.
+How to reproduce on x86
+=======================
 
-This happens due to a race between 1) a truncation, 2) writeback of a
-folio, and 3) the async compression worker writing back other blocks of
-the same folio.
+It reproduces on an x86 VM when data folios are large, which needs
+CONFIG_TRANSPARENT_HUGEPAGE=y and either v7.2 or later or
+CONFIG_BTRFS_EXPERIMENTAL=y. With CONFIG_BTRFS_ASSERT=y the assertion in
+the changelog fires within seconds. Without it, the truncating task
+hangs in folio_wait_writeback().
 
-When extent_writepage_io() doesn't submit any block due to a truncation
-(as every block subject to writeback is beyond i_size), it clears the
-dirty tag of the folio without actual writeback:
+Kernel config:
 
-	if (!submitted_io && !found_error) {
-		btrfs_folio_set_writeback(fs_info, folio, start, len);
-		btrfs_folio_clear_writeback(fs_info, folio, start, len);
-	}
+  CONFIG_BTRFS_FS=y
+  CONFIG_BTRFS_ASSERT=y
+  CONFIG_TRANSPARENT_HUGEPAGE=y
+  CONFIG_DETECT_HUNG_TASK=y
+  CONFIG_DEFAULT_HUNG_TASK_TIMEOUT=30
 
-However, the task performing writeback on a folio can race with the
-async compression worker writing back other blocks of the same folio,
-when both find all of their blocks beyond i_size.
+With virtme-ng, from a directory that has repro.c and run-repro.sh:
 
-Task A (writeback)             Task B (compression worker)
-----------------------------   ----------------------------------
-extent_writepage()
- writepage_delalloc()
-  blocks 6-10:
-   run_delalloc_compressed() -->
-                               compress_file_range()
-                                blocks 6-10 >= i_size,
-                                not compressed
-  block 12:
-   cow_file_range()
-  submit_bitmap = 0x1000 (block 12)
- extent_writepage_io(0, 64K)
-  block 12 >= i_size,
-  submitted_io == false
-                               submit_compressed_extents()
-                                submit_uncompressed_range()
-                                 extent_write_locked_range()
-                                  extent_writepage_io(24K, 20K)
-                                   submit_bitmap = 0x7c0 (blocks 6-10)
-                                   all blocks >= i_size,
-                                   submitted_io == false
-  btrfs_folio_set_writeback(0, 64K)
-    wb bitmap 0x0000 -> 0xffff
-    folio writeback flag set
-                                   btrfs_folio_set_writeback(24K, 20K)
-                                     wb bitmap stays 0xffff
-  btrfs_folio_clear_writeback(0, 64K)
-    wb bitmap 0xffff -> 0x0000
-    folio_end_writeback()
-                                   btrfs_folio_clear_writeback(24K, 20K)
-                                     wb bitmap already 0x0000
-                                     folio_end_writeback() again (!)
-                                     ^ PG_writeback is set and never
-                                       cleared.
+  $ gcc -O2 -pthread -o repro repro.c
+  $ truncate -s 10G disk.img
+  $ vng -r <linux>/arch/x86/boot/bzImage --cpus 16 --memory 8G \
+        --disk disk.img --user root --exec "./run-repro.sh /dev/vda 120"
 
-With CONFIG_BTRFS_ASSERT=y, an assertion failure shows up:
+On another VM, run "./run-repro.sh <scratch device>" as root. It
+prints "REPRODUCED after N s" and the splat.
 
-  assertion failed: folio_test_writeback(folio), in fs/btrfs/subpage.c:494
-  kernel BUG at fs/btrfs/subpage.c:494!
-  RIP: 0010:btrfs_subpage_clear_writeback.cold+0x20/0x22
-  Call Trace:
-   extent_writepage_io+0x45d/0x480
-   extent_write_locked_range+0x1db/0x380
-   run_delalloc_cow.constprop.0+0x6c/0xd0
-   submit_uncompressed_range+0x82/0x110
-   submit_compressed_extents+0x309/0x500
-   btrfs_work_helper+0x138/0x370
+run-repro.sh:
 
-This supports that the folio's PG_writeback flag has already been
-cleared when the async compression worker clears writeback on its
-blocks, which matches the scenario above.
+  #!/bin/sh
+  # Run inside the VM as root: ./run-repro.sh <scratch-dev> [seconds]
+  # Expects ./repro (gcc -O2 -pthread -o repro repro.c) in the current directory.
+  dev=${1:?usage: $0 <scratch-dev> [seconds]}
+  secs=${2:-60}
+  mnt=$(mktemp -d)
 
-This has become a real problem with commit 1d2fbb7f1f9e ("btrfs: allow
-compression even if the range is not page aligned") in v6.13 (and under
-CONFIG_BTRFS_EXPERIMENTAL until v6.16) as it allows compression for
-non-page-aligned ranges when the block size is smaller than the folio
-size. Before the commit, all blocks of a folio were written either by
-extent_writepage() or by the compression worker, and no folio had blocks
-owned by different contexts.
+  mkfs.btrfs -q -f -s 4k "$dev" || exit 1
+  mount -o compress-force=zstd:3 "$dev" $mnt || exit 1
+  dmesg -C
 
-It has become easier to trigger with commit 59615e2c1f63 ("btrfs:
-reject single block sized compression early") in v7.0 as it made a
-single block delalloc range inside a compressed inode take the
-synchronous path while the rest of the folio still goes through
-compression.
+  ./repro $mnt 1 "$secs" 0 16 2 &
+  pid=$!
+  start=$(date +%s)
+  while kill -0 $pid 2>/dev/null; do
+  	sleep 1
+  	if dmesg | grep -q -E 'assertion failed: folio_test_writeback|INFO: task repro'; then
+  		echo "REPRODUCED after $(($(date +%s) - start)) s"
+  		dmesg | grep -A 24 -E 'assertion failed|INFO: task'
+  		exit 1
+  	fi
+  done
+  echo "not reproduced in $secs s"
+  umount $mnt
 
-To fix this, set and clear writeback only for the blocks in
-bio_ctrl->submit_bitmap. Blocks owned by an asynchronous submission keep
-their writeback bits and the folio writeback ends exactly once when
-the last owner clears its bits.
+repro.c:
 
-Fixes: 1d2fbb7f1f9e ("btrfs: allow compression even if the range is not page aligned")
-CC: stable@vger.kernel.org
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
----
- fs/btrfs/extent_io.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+  // SPDX-License-Identifier: GPL-2.0
+  /*
+   * repro: aim writeback at one large folio holding a clean block 0, an async
+   * (compressed) delalloc range and single-block sync delalloc ranges, right
+   * after a truncate-down made all of them >= i_size.
+   *
+   * Usage: repro <dir> <files> <secs> <tail_folios> <nsync_blocks>
+   *              <syncers_per_file> [bblocks=5] [folio_kb=64]
+   */
+  #define _GNU_SOURCE
+  #include <fcntl.h>
+  #include <pthread.h>
+  #include <sched.h>
+  #include <stdatomic.h>
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <string.h>
+  #include <sys/stat.h>
+  #include <time.h>
+  #include <unistd.h>
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index d92dee95b290..3c1e8ec1e2fc 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -1993,15 +1993,27 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
- 	 * cleared but PAGECACHE_TAG_DIRTY is not cleared (only cleared
- 	 * by folio_start_writeback() if the folio is not dirty).
- 	 *
--	 * Here we set writeback and clear for the range. If the full folio
--	 * is no longer dirty then we clear the PAGECACHE_TAG_DIRTY tag.
-+	 * Here we set and clear writeback for the blocks in submit_bitmap,
-+	 * which clears PAGECACHE_TAG_DIRTY if the folio is no longer dirty.
-+	 * Do not touch other blocks in the range as they may be owned by
-+	 * a different context, e.g. an async compression worker.
- 	 *
- 	 * If we hit any error, the corresponding sector will have its dirty
- 	 * flag cleared and writeback finished, thus no need to handle the error case.
- 	 */
- 	if (!submitted_io && !found_error) {
--		btrfs_folio_set_writeback(fs_info, folio, start, len);
--		btrfs_folio_clear_writeback(fs_info, folio, start, len);
-+		unsigned int start_bit;
-+		unsigned int end_bit;
-+
-+		for_each_set_bitrange(start_bit, end_bit, bio_ctrl->submit_bitmap,
-+				      blocks_per_folio) {
-+			const u64 block_start = folio_start +
-+				(start_bit << fs_info->sectorsize_bits);
-+			const u32 block_len = (end_bit - start_bit) << fs_info->sectorsize_bits;
-+
-+			btrfs_folio_set_writeback(fs_info, folio, block_start, block_len);
-+			btrfs_folio_clear_writeback(fs_info, folio, block_start, block_len);
-+		}
- 	}
- 	return found_error;
- }
+  #define BS 4096
 
----
-base-commit: d7a35bfad47f033380f6f6d42d186adc1d9fe406
-change-id: 20261204-btrfs-subpage-writeback-fix-3b36f61756a8
+  static int nfiles, tail, ns, nsy;
+  static int bblocks = 5;
+  static int folio_kb = 64;
+  static atomic_int stop;
 
-Best regards,
---  
+  static struct fstate {
+  	int fd;
+  	atomic_int trunc;
+  	atomic_long cycles;
+  } *fs;
+
+  static char *mkbuf(void)
+  {
+  	char *b = malloc(1 << 20);
+
+  	for (int i = 0; i < (1 << 20); i++)
+  		b[i] = (i / 64) & 1 ? 'a' + i % 13 : (char)rand();
+  	return b;
+  }
+
+  static void *cyc(void *arg)
+  {
+  	struct fstate *f = arg;
+  	char *buf = mkbuf();
+  	int fd = f->fd;
+  	int fb = folio_kb * 1024;
+
+  	while (!stop) {
+  		ftruncate(fd, 0);
+  		/* One large folio, all dirty. */
+  		pwrite(fd, buf, fb, 0);
+  		sync_file_range(fd, 0, fb, SYNC_FILE_RANGE_WAIT_BEFORE |
+  				SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
+  		/*
+  		 * Re-dirty: block 0 stays clean, [1, bblocks] is the async
+  		 * range, then a gap, then ns single blocks separated by gaps.
+  		 */
+  		pwrite(fd, buf, bblocks * BS, BS);
+  		for (int i = 0; i < ns; i++)
+  			pwrite(fd, buf, BS, (long)(bblocks + 2 + 2 * i) * BS);
+  		for (int i = 0; i < tail; i++)
+  			pwrite(fd, buf, BS, fb + (long)i * 2 * BS);
+  		atomic_store(&f->trunc, 1);
+  		ftruncate(fd, BS);
+  		atomic_store(&f->trunc, 0);
+  		atomic_fetch_add(&f->cycles, 1);
+  	}
+  	return NULL;
+  }
+
+  static void *syncer(void *arg)
+  {
+  	struct fstate *f = arg;
+  	struct stat st;
+  	int fb = folio_kb * 1024;
+
+  	while (!stop) {
+  		if (!atomic_load(&f->trunc)) {
+  			sched_yield();
+  			continue;
+  		}
+  		fstat(f->fd, &st);
+  		if (st.st_size > BS)
+  			continue;
+  		while (atomic_load(&f->trunc))
+  			sync_file_range(f->fd, 0, fb, SYNC_FILE_RANGE_WRITE);
+  	}
+  	return NULL;
+  }
+
+  int main(int argc, char **argv)
+  {
+  	char path[4096];
+  	pthread_t t;
+  	int secs;
+
+  	if (argc < 7)
+  		return 1;
+  	nfiles = atoi(argv[2]);
+  	secs = atoi(argv[3]);
+  	tail = atoi(argv[4]);
+  	ns = atoi(argv[5]);
+  	nsy = atoi(argv[6]);
+  	if (argc > 7)
+  		bblocks = atoi(argv[7]);
+  	if (argc > 8)
+  		folio_kb = atoi(argv[8]);
+
+  	fs = calloc(nfiles, sizeof(*fs));
+  	for (int i = 0; i < nfiles; i++) {
+  		snprintf(path, sizeof(path), "%s/n%d", argv[1], i);
+  		fs[i].fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+  		pthread_create(&t, NULL, cyc, &fs[i]);
+  		for (int j = 0; j < nsy; j++)
+  			pthread_create(&t, NULL, syncer, &fs[i]);
+  	}
+
+  	for (int s = 0; s < secs; s += 10) {
+  		long c = 0;
+
+  		sleep(10);
+  		for (int i = 0; i < nfiles; i++)
+  			c += atomic_load(&fs[i].cycles);
+  		printf("t=%ds cycles=%ld\n", s + 10, c);
+  		fflush(stdout);
+  	}
+  	stop = 1;
+  	return 0;
+  }
+
+-- 
 Cheers,
 Harry / Hyeonggon
-

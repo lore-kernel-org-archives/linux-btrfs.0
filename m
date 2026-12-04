@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345530;
-	b=abeUk+LpSpuOEV/bPCH2Sm5A4ixPDqVV4682jZswQfQBLi8IKdxfqRe2zsy8seLj0GMu
-	 AUUkoJq2oRetllajkKTqa91OxD3lhAyqcRRnSQrzYjzhZKKg6CeRcFfZq6CPGNIVv8wNG
-	 nVc6B2PvEOERIjRVsTlQjH6hz1cECnz+IjQsfBSr37TZ/6RpbbHXeqmuGRxErMd+cdGhW
-	 D4o2rH2kLmtWa6oFZOIOM6XhX0hTpsJ1k/Yj1EgFVSoF4Q0bN6Gyk3TRRpOdfcPZCTzg7
-	 +D9+80ZYlWCZHd6EA2INBolw8UfUPPCxz8rgbkqRRgmIhFAH1ZKQ62cRzjcoGTaXk3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
-	 References:In-Reply-To;
-	bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-	b=5trto03yA43D6s8mOZQB5JpXRjp5BOF3FrahiXN0fRZT/+qPgzBhH6wkmQ+cqQfpGl+V
-	 QRTpq63+roWj7ynSfYWmxruG6U7Bsb3ho7+u1lqjQrnVsHn3wyQUto8ERGeUTS25X3zA5
-	 xAkHR+qfMtghvf/Z/9Fe42JlE9/ZMJuGbaNgEF/Ahe4WGoPqQEOyqiWLEJjpYv012E5yG
-	 Xn+mNBDKS59JqifFwgHzSNsTrT3iZdQt4gaB528wmQSjUHnL30bUtDbmagJePxOINMIEZ
-	 lquGZUlINv4pYUmmRqaaVEH146oF60KGpdSSm7rfCnImGCkNNGUNHWJYIaqcCCnmJgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796345950;
+	b=2XFVEFiZFdRCOFoqGI6BL7Y6WqLaPCC6LYS3SmaKWhn+VNoQEB8VrdHuLftMw0KVLMAb
+	 orYFfliESoi1136oka6HvDMR/9wJPJND6wDZhJa3r5J7s2r0aI/grl4WFZLPaNHSoBnHQ
+	 X3bKf8DiAHh27ATcLJyjbrmPHHFHx+GnUNDHwp4btJVnDILIbnGRnhsE1IGPGovzkHOjj
+	 4H08wb7GORwWt6afI4R2KBE+yPWwy4BLL7T9JpPlFubZl3bmhXzjO+m+5i8DR9PJMzP6y
+	 EFDt2l0iEpEqJOpwr4Le+oBKkBvhFgzOZoMRNv954CB8++oaa8DOa7o27cWZKINooXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345950;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=B/RpboP66RoI1QtWWygwgxpYyNfCIGa1oHbQT0Dr7VM=;
+	b=dQ3LdF8rJCF78Msulq8d76j5DpppMcCxLlJoIqMdAdpWN6EI+PaGEpTAtmq8aDIUvPnA
+	 nzPV8ds7ZnIfhEBv9QI8EbtS9FK4ynhKZGVZ4HYvDtV8e2Ir3PcCVDVzQdfGmyBWq64AV
+	 QLEsx3hqATTOgHlTkBAecYqQcLMJOIapnAz02rCRG+XImfU05ndjJZ8JXC5mwHIafl/fC
+	 eoHuVqaEyx4oSAlYfBxKx6e6f5y8579Ot7rpKu5/CHIjnnBJuTAD7zbf6BJ11HwMjFuVl
+	 Yd/2nGHiHGuPV9QBf2GN7lvpCX7OHyp+fQDsUmQf/EXDvmeetsXUg/HO59ZaO0FIwag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgzJT3+h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B48606A332
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 00:59:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgzJT3+h
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796345949;
+	b=x8OU/WvrtOu4npwc9uAgYoioHvgU/EW1J38FuaxNmql0ItQFwmcL4XuGwXpMiPxBH7xn
+	 UN0VOfrjO1UNoDMAqBMN1WWmY9bKUAf+ki3yRyKEfTCu++gTTFMCIEIG0sHNHNZg9uVHD
+	 lXaKCEA32a2zITd7phTZ0U+ec+k1UR/CSDohw16x7/8J9DmmDY8IAagsWWRwYoy/Stwwj
+	 bIctPzHTUuPMeISo6wGnw5GAOY9XOxGSVaY5i2womo3ZI05jdfS8cPIfEDybqpVDMb3tA
+	 Pfp8n3/WgQ1iF3AH6hiOLosqlkjUPsxkph62oVVbAjAGpVDwvaYuxmCrMf556xbn9kQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796345949;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=B/RpboP66RoI1QtWWygwgxpYyNfCIGa1oHbQT0Dr7VM=;
+	b=kYBvK6gUansF5Tp4dJ1dXWJRompdpsM02i0/8OMrx+5yztqgpm6MAtnnO5KqW2TwN2jG
+	 cMx0+ZEdFm1GKcr1ArFhvs7GSosqTP79sHpAoWtCCrVd+GqlLwoUoQgFJo04hqMnTWuln
+	 voK2RtmthnC3kpyjXtITk3GSsItABLAfaO7higcB+gV95q4s0CcDn3dABpod56WSCzobc
+	 k3gG/9Lgu0ZnzsVVMG2MYxEk3cboUTPJkWEdebsaeET0uunFHTv7BJqT1REZPqieSsCRt
+	 uys83e7kuCCyUuAaqPW428JW3z/P761dBe7rjTw9nokyqKlyq6ZSRurStE94FIPcaOQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB838606A32C
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 00:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB838606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so3068455e9.2
-        for <linux-btrfs@vger.kernel.org>; Thu, 03 Dec 2026 16:52:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796345528; x=1796950328; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-        b=u4aim3WROmAOyuIr754992DZ1jST75kWxrWPTFFIRnZh3ilKFSQnOFkglgyrnXnk8f
-         L5pu03jJGAp7Kyh1cIdocFvz7ZvjX3G64542FbI77xb920u45FyuVjvqEv2u+6+He6WX
-         x8BluRnLH7iL8ElMqZSjqY21Ax2mh8xIbj7sgXjPRDUEVQzz68htgTknBPHw4tgW033B
-         d3Shhf/HCraXEMMAIlNX62dCMlaQi2g2QY2AONyy2Q9D248vGZP7pWhduqDstFlNzBSE
-         Ea48vscwr0tcnhvLEMmRuRH2axYQowACBaSs/CBqBevBfzhfgxF+ixAa6LMbAuypf1x4
-         1ZSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345528; x=1796950328;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-        b=BHxYmNor1YP1kakODciprQDDr5gF0E4UAYAnljZDZ+LQOR/GRwZdO0Hfl8+b3dKP43
-         HeRPjnDKUPkMQF+hH9TSJgjTqVwv9E6XTpKQKUwi83YKenMdNvmJL/kEqfo+sr7/3QDH
-         R9XwLy9VcBAppb+MGRsadMFVvPBHPswagw5OluwMcEE3PntiRd4Fo3qa6bBenlCZ2HxZ
-         DkrQSm0uqPXCpsQEXxvZvI4xA550ibDhH96sWgg8MtgjHq1Z/+AoC+P031dEUIPlp/6G
-         EIiemwuW/7T8zw/n3P9LFWSg6mKecOvIIugGbdHCvhCLglBF2tfrlXR0MpK6BXezUrL+
-         gavQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkcekwvIYqmGScyiBg1zN5McuJ1Syh0Z7vONv3ixe9nzbFXQfSTxn08aPOnDap3artH8t4CZYWuRMgWw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LIxb8yniUU3PD09JytPKMGitELFqG34S3kG5GaoxkJTNY/04s
-	QmAXiHZWBf+BIMYrZeTop6cFQ55COm0NS8spJqXLaKS+Oxxh8ZDsaO0y
-X-Gm-Gg: AZFdTZcA+lWJGx8PcQZH1cM+9pZN4Cn2NqwELSt9S4Mwb80VxdrUliq/BftuB4/CezM
-	ze8NRb+zjevILJvAgwMePy7XJSHqWRwrhmTzCiHDgJAAMjvZi/PTz3EMqrM6hsLeflmKhU2zbrs
-	99sie6IDiHwEOel5qHhWoctb+7mgQKQcAAZ1IL6ZErwMvcihciZVn/P7rKrLAPx6oxt2c3U7lKE
-	yvZncdEsehklKFGODdttZZxPtMyqt+5F9bry8y5Us8uT3rbSgZgkY2hRhefymy9m4V3y+56PIAs
-	2sqdKUej4GWZMpzHEJKk1lJ8iVN46cf+PhczO0JaSIcWSjK1rtZ27vlZ1M/ay3+cUlVrcah8ftW
-	75NU29sdUVaw9qAkYRsJgiT2lDN96SLNyyTGmEhp/bLxmIHJkoj8JpCgopjqBZx7daTE0LLfwhg
-	xSwND98TawdawvTE+1DyxByEfXu2fZDOC48L78IGTNTb4s114n6ZdnBJQKJvdPywj+YsoMs8mo3
-	gJs95PKKZyqlNScRv+lDaY4eza5hAwVpiB45mUlgvthRMrGJXX64saSYREefHIMRDQN/ROTTOJM
-	GxnTb1nwjN1ecO9TSYDbqlv4LA==
-X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr5843575e9.31.1796345528400;
-        Thu, 03 Dec 2026 16:52:08 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm28793635e9.1.2026.12.03.16.52.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:52:07 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B6DB1F00897;
+	Fri,  4 Dec 2026 00:59:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796345949;
+	bh=B/RpboP66RoI1QtWWygwgxpYyNfCIGa1oHbQT0Dr7VM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HgzJT3+hvwuVXU7ycX2Rajq2k8ptr7hv1FhCD8VUaMRIKmxsqtPeNmrI2gj0/T4+D
+	 3VpoggnATmLb10ngM52i7muXht6vpNmmwp7qb0B5eDkUOj4yssGgQSIrJO50D3jVwI
+	 D2DtaKOj/kndGDbSfKQ/sSLTtyiX48F46IW9xDf8GJ6PqeXZ05v57Y/PdD3PUMDKl7
+	 S0LcrYBZf8V3JAr1aoqCQ9k34UDh3B9LzwJWfHPw0mC60UMu7szkURq5AC0enfKgTj
+	 1ocVL+YdTcwLpPXuMGBVUrKbuYt17pGWuoms4yUBNj7zZnRU1lDmYflpUjfxyyMJ4w
+	 4Wn5Lu2nkexMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 80506417FE;
+	Fri,  4 Dec 2026 00:59:08 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Thu, 03 Dec 2026 18:59:09 -0600
+Subject: [PATCH] btrfs: send: only skip the exact security.capability xattr
+ name
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -86,107 +82,81 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 01:52:03 +0100
-Message-Id: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-From: "koraynilay" <koray.fra@gmail.com>
-To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
- <amir73il@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
- <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
- <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
- <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
- <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-In-Reply-To: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-kbug-l1999-v1-1-d786c2c1a2a3@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFwQEmsC/yXMQQ5AMBBA0avIrDVpR5C6ilhUDQZBWkQi7q5Yv
+ sX/F3hyTB6K6AJHB3te5gAVR2B7M3ckuAkGlJgplIkY670Tk9JaC5unqsEc0UgLIVgdtXx+s7L
+ 67fd6ILu9B7jvB+X+7dZuAAAA
+X-Change-ID: 20261203-kbug-l1999-c751d2722a0c
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
+ Marcos Paulo de Souza <mpdesouza@suse.com>, linux-btrfs@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796345948; l=1739;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=nFQ0P4wDhDw/jggfzpEm+4a/+0D8ezsUhkOJPjBdIJI=;
+ b=5dz9luQXge0VA0LYcm6XrYiXKTlA/gqwfeQs9RyjNmK+CEWx3avTO2ReBJwnzy0hr+bkKrK8x
+ JpmKN+FXu0dDAfXA4pSBWYnP7n7ol3FHX4squJkxuzg62L/5b+BN28g
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: Weidong Wang <weidongw@illinois.edu>
 
-On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
-> On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
->> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com>=
- wrote:
-...
->>
->> We are talking past each other.
->>
->> I didn't mean to remove any INFORMATION that you included in your
->> docs, I just proposed a compact format for the same exact
->> information that was in two bloated tables inside one compat
->> table, so I ask again: what information is missing in the table
->> format that I proposed?
->>
->>> >  | ``NOCOMP``       |   -   | RW  |  ....
->>
->> is a non converted old flag entry
->>
->>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->>
->> is a readonly converted flag
->>
->>> >   | ``BTIME``          | MRW | -  | Birth time.
->>
->> a masks only flag
->>
->> What information does it not describe that you want another table or mor=
-e
->> columns to describe?
->
-> Ah, I'm sorry, yeah I understand now, that makes sense.
-> Basically it's "concept" "xflag support" "flag support" and if someone
-> wants to see the actual macros they can just grep the concept string and
-> find both, right?
+__process_new_xattr() skips xattrs for which strncmp(name,
+XATTR_NAME_CAPS, name_len) is zero, because file capabilities are sent
+later by finish_inode_if_needed(). The comparison is bounded by the
+length of the stored name, so any name that is a prefix of
+security.capability, such as security.cap, also matches. That xattr is
+never sent, since finish_inode_if_needed() only emits the exact name,
+and it is missing on the receiving side.
 
-Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+Compare the length and the bytes so that only security.capability is
+skipped.
 
-What do you think?
+Found by a static analysis tool.
 
-Thanks,
-koraynilay
+Fixes: 89efda52e6b6 ("btrfs: send: emit file capabilities after chown")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
->> Thanks,
->> Amir.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/btrfs/send.o; no new
+  warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/btrfs/send.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
+index 3cc7749f0452..611baab803d3 100644
+--- a/fs/btrfs/send.c
++++ b/fs/btrfs/send.c
+@@ -4862,7 +4862,8 @@ static int __process_new_xattr(int num, struct btrfs_key *di_key,
+ 	struct posix_acl_xattr_header dummy_acl;
+ 
+ 	/* Capabilities are emitted by finish_inode_if_needed */
+-	if (!strncmp(name, XATTR_NAME_CAPS, name_len))
++	if (name_len == strlen(XATTR_NAME_CAPS) &&
++	    !memcmp(name, XATTR_NAME_CAPS, name_len))
+ 		return 0;
+ 
+ 	/*
+
+---
+base-commit: b693d14c8bd748cc06c23375c146bc1a3c0cc22f
+change-id: 20261203-kbug-l1999-c751d2722a0c
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
-
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIOswAKCRDmj22qf5IG
-XBCIAQD5mbQZY3sAxv055Q7JBxvGGg6q+pZAyxbg37Rn1CQ6ewEAqyesgk/WcS8y
-g+vBpo3ZWJqVI5WH3CGhroLJScoTqgk=
-=bNwK
------END PGP SIGNATURE-----
-
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff--

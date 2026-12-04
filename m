@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796410820;
-	b=oR1c8pEKkdmAKk8CCZVpimAxnbU8OKmR/smXovOv695PoXtWmPzxQojj6CHTwPTCjwGn
-	 lF1HNaaL1YXFq6SCPKA6ITzYoE65OnnCxFTLaFNEkfZv5uCD6WTOD2AAOXf5Rb1js/klI
-	 AF0k/VofpzIOcFFt/i2e8iWHu0hxYA969s2kMNPa4uJG7nTVbs39wDASOVX+vx5HdwY0x
-	 oQHCpmUCD2Mg+NKAbJvcWSmOpkJZ6tG5UqjjNNDw8VC0BwvhvNsyeqMzv+7Q5Eg+4G+xA
-	 MQJke0hlo2p689bGw3y7imwjvE/WUvPSxCz6k696tEqG54qytEmyjVFKgncvond2sbw==
+	b=3QjjyrjCpVTsDDOJUN5HmXUAafLuD5zAjIDtTtxHZtg6fI1zYSYeE8OSbLfQD54aT8uO
+	 FTCRQbiPBCa+z7tEP1dWnD+dTvpDwaNK3M2rcbhNhvx0sSZAdXtXiMy8gaOApV8vBwlUt
+	 /ja0tb58e555xu7xnjrKdIOpsP0d8BOdFho3FMwkV+3/sv9Z7LQHUHzjHJ/PiKxTQLAX5
+	 yqAs3F5Jj/RPRUW6qyDTUBRpNVT8i/caKnogveH2BpeiRNJRMMp0Q34RXgCa6wpZKO1Zm
+	 gU86m6lWkO1KJJf+srJt2zTewuyZbjIlcU4Do/nIf6wv7q1hTOmFWCzDVNA0EkY1IdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796410820;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zNCXM+S8Hl/q0b3NQdqgr703RE/82hRlB/DQd57IGTA=;
-	b=DoQaqnvb9hs0thD+s7Jistcv+RD0AT/I/OzPmsm9eE1/8SzbTZvQDAlcaMfB4ToavIwA
-	 6DcbgI+TydiU2QU8rTw7Xfu7akiz3hoSsnnGXKcvLH2XZUUyXsZwCv4LjYpXqIkgXvXN2
-	 d2g4pcr5g0EY/ceNpVFbOmeINTnOqDIEKMcNVqRAHkW752hFnrjrEr1zjkYMXXcTmbp/s
-	 X3RHBGk8QvKfLGbLxLtksznpBeyMRsZbfqwMHJkI15+W+6jihnx6ZU6w2JiuCqqwurFkV
-	 o08A8li24Xj16sd18sRF6NjMlUG+n+P6JwAc4jmW7rioqmKGN69BovIt48cqlF94h7A==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SkHkKF796DWlqVDLoRyuC6b+b0RfACJUvDzHda5ptr8=;
+	b=HzrB5md8B8wQ7eWrodo5deAkWFrduBFtrHKeQ+uRDdPBDuWAvFWzGSA2fYS53Jtcz4Kk
+	 GomYLX8SG5d7roO6bME54hEcjjKpGzddLcCZh9DTj0z7pNiA0UDQBbJXYzHM1qgNJww46
+	 8zKQfm0Qfpc9wyaGnlx2J4Ruvi+TvSYuFJpXnWJ6WWcb/LNnSbRJE8IiKUCPEY9g7bFbH
+	 Pt0g5iU2yZ+LFofp+xbqzLqP2fL2AoKJQ/06h9/fZw5g7i4s4Rv1hcysX6vwXXb7tklJR
+	 Zv3WfthMrpKXQ2T26Iz8og3HbXTEPoW2Pgnpb0RpWq3hypXWLx/+M7uL0JXtBy0Bdbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=g434f+3s;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=l2tijaNF;
 	arc=none smtp.remote-ip=185.70.43.172
 Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318EF606A33E
-	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 19:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318EF606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD114606A334
+	for <linux-btrfs@vger.kernel.org>; Fri,  4 Dec 2026 19:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD114606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=g434f+3s
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=l2tijaNF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796410816; x=1796670016;
-	bh=zNCXM+S8Hl/q0b3NQdqgr703RE/82hRlB/DQd57IGTA=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=g434f+3szJVqGRMplAJ0deTwG/E5i7pCfIEpAg+pRdW7y64T8MMaCXbuCfJKQN+DL
-	 +V1bKO+EFEP8FXX2fFYLAZglP+NJy8V0azYRS0rClKIRDZ1FqhoRQlSjlEhADtL/xM
-	 o10KOCPq1W/Eyuj+7g2CgymvCqIHYt2UX63IjRDqLPlBSCmm3kZQO78Rm4SzzTbrg+
-	 U5pUu7NpLztHXZ/cl0eqlvMkYwFxlDtQn7HgKh9lHyqbUhNTre6qokM7VxkqxyAE5x
-	 iqOoaw3uPhT0zHQoVbfTKkIjkSzOqxRdEISUd8xLPAZwWTsS7JGkN+xf4ImF5T3vCB
-	 QK1FOgJF9dYVA==
-X-Pm-Submission-Id: 4jh15m2l8Qz2ScdN
+	s=protonmail; t=1796410809; x=1796670009;
+	bh=SkHkKF796DWlqVDLoRyuC6b+b0RfACJUvDzHda5ptr8=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=l2tijaNF3iv39w4mtiVUsD9q3U2ZocyZld5uSaIWGCk8w7Kcx7Pb16YnOimgICzy0
+	 Mt01fmD6oznyhR97Hd3CU93ubUEtQ/UXtJ9qjSXtHraA/csXBnW7e5G/xipL7qsZ4z
+	 H1wHfHgSugQz93UBveW6DbwpVJteVN7WHGbqBIwQLHMyNWMq8JQD2wb+AqBdIhYfoB
+	 DYolA1vYnaSfhOa7n95gMiA2PaO2Up7W5hV6cILXQX2zQHy0v/BaqDTnB/uZ3V920e
+	 HcKnNGFV5aqBx9Bk+bgkYuCSdMRpgFHUf+92hoauVn25EfdhbVM4fpJqSBI/dIV9HN
+	 GrPvwFCkACLkw==
+X-Pm-Submission-Id: 4jh15d59RRz2Scmb
 From: Miroslav Cimerman <mc@raidlab.org>
 To: linux-btrfs@vger.kernel.org
 Cc: David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	Naohiro Aota <naohiro.aota@wdc.com>
-Subject: [PATCH v3 2/3] btrfs: zoned: wait for zone finish works at removal and unmount
-Date: Fri,  4 Dec 2026 18:59:56 +0000
-Message-ID: <20261204185957.313982-3-mc@raidlab.org>
+Subject: [PATCH v3 0/3] btrfs: zoned: unwritten copies of mirrored data writes
+Date: Fri,  4 Dec 2026 18:59:54 +0000
+Message-ID: <20261204185957.313982-1-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204185957.313982-1-mc@raidlab.org>
-References: <20261204185957.313982-1-mc@raidlab.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -68,155 +65,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btrfs_schedule_zone_finish_bg() finishes the zones of a full metadata
-block group from zone_finish_work. The work holds a reference to the
-block group, and nothing waits for it at unmount. When unmount starts
-shortly after a metadata block group became full, the work can still be
-queued or running when close_ctree() frees the block groups:
+On a zoned filesystem, a mirrored data write can lose a copy, or fail,
+without any problem on the devices. The bugs fixed by 1/3 and 3/3 need
+writes to one zone to arrive out of allocation order, which parallel
+writers do.
 
-  close_ctree()                     zone_finish_work
-                                    waits for the last extent buffer
-  btrfs_free_block_groups()
-    empties zone_active_bgs
-    ASSERT(refs == 1) fails
-                                    do_zone_finish()
-                                      drops the active_bg_list
-                                      reference a second time
+1/3: since 7.0, every copy but the last is a regular write. A regular
+write that arrives before an earlier one fails.
 
-Without CONFIG_BTRFS_ASSERT, the work then drops its own reference on a
-freed block group.
+2/3: since 5.19, unmount does not wait for the work that finishes the
+zones of a full metadata block group. 3/3 uses that work for data too.
 
-Wait for the zone finish works of all block groups once no metadata
-write is left, in close_ctree() and in the error path of open_ctree().
-Also wait in btrfs_remove_block_group(). A removed block group is no
-longer in the tree that unmount walks, and its zones are reset after
-the removal.
+3/3: since 6.7, with the raid stripe tree, the zones of a block group
+are finished when the extent at its end completes. Zone append writes of
+other extents that are still queued then fail.
 
-Fixes: 56fbb0a4e8b3 ("btrfs: zoned: properly finish block group on metadata write")
-CC: stable@vger.kernel.org # 5.19+
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-v3:
-- Also wait in btrfs_remove_block_group(). A block group removed before
-  unmount is no longer in the tree that unmount walks (Sashiko).
-- Reviewed-by from Johannes.
+3/3 relies on alloc_offset of a full block group not moving back. [2]
+fixes the zoned allocator, which could move it back.
 
-Found while preparing v2 of 3/3. Tested with a test-only delay of 3 s in
-the work and an unmount right after the writes. Without this patch, 4
-of 4 runs on the metadata path hit ASSERT(refs == 1) in
-btrfs_free_block_groups() and then
-ASSERT(!list_empty(&block_group->active_bg_list)) in do_zone_finish().
-With it, unmount waited for the works in 6 of 6 runs, metadata and data.
-With the delay at the start of the first data work, deleting the data
-and unmounting right away hit a use-after-free of the space_info in 2
-of 2 runs with v2 of this patch, and in none of 2 runs with v3.
+Changes in v3:
+- 1/3: unchanged.
+- 2/3: also wait in btrfs_remove_block_group(). A block group removed
+  before unmount is no longer in the tree that unmount walks (Sashiko
+  on v2 [1]). Reviewed-by from Johannes.
+- 3/3: split the assertion into ASSERT()s with messages, and assert that
+  delalloc_bytes does not underflow (Johannes). The data relocation
+  block group on RAID0/RAID10 has an older problem of its own
+  (Sashiko). I will send a fix.
+- Rebased on for-next.
 
-The flush runs after btrfs_zoned_release_dirty_metadata(), so no later
-metadata write can queue a work. It runs before
-invalidate_and_check_btree_folios(), since a queued metadata work holds
-an extent buffer.
+Changes in v2:
+- 1/3: Reviewed-by from Johannes. Stable tag 6.18+: the fixed commit
+  is in 6.18.y too. Rebased on for-next.
+- 2/3: new.
+- 3/3: no new field in btrfs_block_group (Johannes). zone_finish_work
+  finishes the zones once every extent that zone append writes to the
+  block group is written or freed. Rebased on for-next.
 
- fs/btrfs/block-group.c |  7 +++++++
- fs/btrfs/disk-io.c     |  7 +++++++
- fs/btrfs/zoned.c       | 19 +++++++++++++++++++
- fs/btrfs/zoned.h       |  3 +++
- 4 files changed, 36 insertions(+)
+Tested on for-next d7a35bfad47f with [2] applied, btrfs-progs 7.3 and 8
+active zones per device. Without the series, 8 direct writers on RAID1
+with the raid stripe tree hit zone append errors in 2 of 2 runs. With
+the series, 13 runs showed no failed write and no assertion, and
+unmount waited for every zone finish work.
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index dd13856c4b0d..e217500c618d 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -1200,6 +1200,13 @@ int btrfs_remove_block_group(struct btrfs_trans_handle *trans,
- 		goto out;
- 	}
- 
-+	/*
-+	 * The zones are reset after the removal, and unmount only waits for the
-+	 * block groups in the tree. Wait for a zone finish work first.
-+	 */
-+	if (block_group->zone_finish_work.func)
-+		flush_work(&block_group->zone_finish_work);
-+
- 	write_lock(&fs_info->block_group_cache_lock);
- 	rb_erase_cached(&block_group->cache_node,
- 			&fs_info->block_group_cache_tree);
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 377fc4b46f6c..24ad23808efd 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -3853,6 +3853,7 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
- 	 * kthreads
- 	 */
- 	filemap_write_and_wait(fs_info->btree_inode->i_mapping);
-+	btrfs_zoned_flush_finish_works(fs_info);
- 
- fail_sysfs:
- 	btrfs_sysfs_remove_mounted(fs_info);
-@@ -4624,6 +4625,12 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
- 	 */
- 	btrfs_zoned_release_dirty_metadata(fs_info);
- 
-+	/*
-+	 * No metadata write is left that could queue a zone finish work. Wait
-+	 * for the queued ones, they still hold extent buffers and block groups.
-+	 */
-+	btrfs_zoned_flush_finish_works(fs_info);
-+
- 	/*
- 	 * We must make sure there is not any read request to
- 	 * submit after we stop all workers.
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 23c79191a7d8..27c304429b6e 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2931,6 +2931,25 @@ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 	queue_work(system_dfl_wq, &bg->zone_finish_work);
- }
- 
-+/*
-+ * Wait for the zone finish works of all block groups. Unmount calls this before
-+ * it stops the workers and frees the block groups.
-+ */
-+void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info)
-+{
-+	struct btrfs_block_group *bg;
-+
-+	if (!btrfs_is_zoned(fs_info))
-+		return;
-+
-+	for (bg = btrfs_lookup_first_block_group(fs_info, 0); bg;
-+	     bg = btrfs_next_block_group(bg)) {
-+		/* The work is initialized when it is queued the first time. */
-+		if (bg->zone_finish_work.func)
-+			flush_work(&bg->zone_finish_work);
-+	}
-+}
-+
- void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg)
- {
- 	struct btrfs_fs_info *fs_info = bg->fs_info;
-diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
-index 2c17c31437ca..78433afacf8e 100644
---- a/fs/btrfs/zoned.h
-+++ b/fs/btrfs/zoned.h
-@@ -92,6 +92,7 @@ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
- 			     u64 length);
- void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 				   struct extent_buffer *eb);
-+void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info);
- void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg);
- void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info);
- void btrfs_free_zone_cache(struct btrfs_fs_info *fs_info);
-@@ -261,6 +262,8 @@ static inline int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info,
- static inline void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 						 struct extent_buffer *eb) { }
- 
-+static inline void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info) { }
-+
- static inline void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg) { }
- 
- static inline void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info) { }
+Found by an LLM while testing a fix on zoned RAID1. The analysis, the
+fixes and the tests were done with the help of an LLM. I reviewed
+everything.
+
+[1] v2: https://lore.kernel.org/linux-btrfs/20261129235226.459661-1-mc@raidlab.org/
+[2] https://lore.kernel.org/linux-btrfs/20261130163800.175298-1-mc@raidlab.org/
+
+Miroslav Cimerman (3):
+  btrfs: zoned: use zone append for every copy of a mirrored write
+  btrfs: zoned: wait for zone finish works at removal and unmount
+  btrfs: zoned: finish raid stripe tree zones once all data is written
+
+ fs/btrfs/bio.c         |  1 +
+ fs/btrfs/block-group.c | 30 ++++++++++++++++--
+ fs/btrfs/disk-io.c     |  7 +++++
+ fs/btrfs/inode.c       |  6 ++++
+ fs/btrfs/zoned.c       | 71 ++++++++++++++++++++++++++++++++++++++++--
+ fs/btrfs/zoned.h       |  3 ++
+ 6 files changed, 113 insertions(+), 5 deletions(-)
+
+
+base-commit: d7a35bfad47f033380f6f6d42d186adc1d9fe406
 -- 
 2.53.0
 

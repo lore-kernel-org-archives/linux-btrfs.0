@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444533;
-	b=neCnxGlmytZKGP4s2dglEEvb/ENiN+TMkjo1xY6UDs0yUl2byD67X9JQkJ10WhKMawcZ
-	 PotD45dXH1+dLXB7jYRvfzR9KMRC+Te48hXfPPJRnOYIn4aF8e4Ea7aNiFhVdGipJ7B+W
-	 GQO2qkrDsagnc3UG5cL18IAQUeHnTM1iIayEWRW75rICw8eiI7saLNx7UlHzCyXveTMkN
-	 9zT3DnNotWXY04UqecDo0R5+oSOS1rzCQ2Dh5LfJwMW4GxXXA9ni73NfGhbV30GbuL4wn
-	 zK8FdIVK0sYpEv/W2Z8h8RPb/5si8oXbq1tyu8cP215lhYGAoz1BLEdMOIqGuC/gyxg==
+	t=1796455103;
+	b=mHIpNM6Zp6CIn8wwXE5sdq5++FPHAJLLyVGfNDZDZbliIdk+D7vvMUsdEHNTpLmhgQyg
+	 i+KCPpmKik9rkuV7wWIzgSgUMVnoPRUBrIOJKEF3KsoJrANj+CVq16vdGMwFjQRdGj6Pn
+	 hD1bhZ302HsNNBQaJIAocoXVvM3IPWmpETUCFBiawoEhmybSWHTwxXBWHFbEU/jhc4lpy
+	 04bDCWaJvDYMNj+sH1MX45B82JPjoALOFssIf7lNqEayIhP7lLj2oVOh8plp6eHzDAfQd
+	 beUoY+EFME/2Hs1HNGLEY+msRpXpisvINtH2YyYGad12L3KtIdg5+WDBRansj+/G42w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444533;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=bC3B8gWgZjey6Gi8o0g00jOx1xkjd+QgUC/hsZF3BWo=;
-	b=Td751e1HPZH0Ae4Kh89YJXehCo4zwSmTjRzpUsWErNTqEvdCRj2yOTn5Rsjq6/de7bhr
-	 I2S50WvmKiNvlAX9hJBZylOJXvk4IDMCk/bPQN8CtyFBil3jB3Dbiduvmlqo7nej8CHq4
-	 JIOuJ8EvGaX3bODj3t3HY07LdTYHS6lSkVC8wLeMxyMXf0UzE2uz7Ha96Qo1dGfbAaWhf
-	 ju7/Q8nm9eHZ9948JwiHDwM5HPwV4sNHliqsm+1h+gZherN919wl2RxE4TSWDkh3yeD2j
-	 YeBmYjxI9UmTaJqZfk5H8ecdmPqGFgV+LNnU+2Nu9HSkgAcqXWxYMDqFPTxFQrY+PqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455103;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Yl1uDhNoiYYesh3FNcEKGohzqKJwp3z4EenYvjTfhX4=;
+	b=ITm6pQxHfP8y/1vimUe5Wjg9wyKOpqJ0zmgEiCN2QmHKOI+0VdUe2sKZ8ZZJ5btUP8WN
+	 w+PIuvximT0DeLPuQAB3xHrArNkAQ8FZLuhur5AJMolRmZfJQOSCd9POeZHSugUihRxSA
+	 FVR6Fp1vr1Au1JClm2VfcvPKK8MNZ23ene+LYw97RRT5/GT5tXBkpJBb9N/nYraLXXCTn
+	 gyTOP7RMoBKmrj4Mc/lPhzzz0adz7XL34LcrM6/HTjQrwc7aPNVsHeVAAxKL2ESV+kJJq
+	 pY4FRCK/Uae5am5ZQ48GflkURZNG2uVBQLjrn8ejX5bk0tNxtCyWYplmlIqrN/jyeUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKTQCTf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S1Zt7Ojt;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F04606A322;
-	Sat,  5 Dec 2026 04:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C1C606A322;
+	Sat,  5 Dec 2026 07:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C1C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJKTQCTf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6E4F1F0092B;
-	Sat,  5 Dec 2026 04:22:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444532;
-	bh=bC3B8gWgZjey6Gi8o0g00jOx1xkjd+QgUC/hsZF3BWo=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=kJKTQCTfrDxfORlofzJ9tiHs0adYXH7iyhe9L5tGDUkBg8+Kqbj8oWYnYIb8m0zzS
-	 znrl3HLuNI7o1qlYb/a2wkl0Qz298kLE+XiGUpdwseUfLd0WBrSY6i9O+Hkrszz5/A
-	 3bvJABSyLsnwKZzAFbrjC3scJM81s7Gl4uupwXfNuZ7VgpDggJQJKRKLn7toFmmabo
-	 XLpYVePj3I09Eouzd6D3EAPOtxOCPgyc/sjyZhJgQclJKuhnOMPiuzSnC/FsTzfwb6
-	 F1KlZ2akc4FAv74cW9INVb7jT6gpIlS10N5tbxH9N91Bac/mvTAafXBwa2jSmtNgfP
-	 hW2wXwpZIGjyA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BD53809A12;
-	Sat,  5 Dec 2026 04:22:12 +0000 (UTC)
-Subject: Re: [GIT PULL] Btrfs fixes for 7.5-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <cover.1796316282.git.dsterba@suse.com>
-References: <cover.1796316282.git.dsterba@suse.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <cover.1796316282.git.dsterba@suse.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux.git tags/for-7.4-rc5-tag
-X-PR-Tracked-Commit-Id: 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 28a23309c8e40d651faf4cc3cc9b71458a11b987
-Message-Id: <179644453116.2062402.16666611146114253964.pr-tracker-bot@kernel.org>
-Date: Sat, 05 Dec 2026 04:22:11 +0000
-To: David Sterba <dsterba@suse.com>
-Cc: torvalds@linux-foundation.org, David Sterba <dsterba@suse.com>, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S1Zt7Ojt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Yl
+	1uDhNoiYYesh3FNcEKGohzqKJwp3z4EenYvjTfhX4=; b=S1Zt7Ojttl4zs1wq3R
+	sf7EguF2N9U9hsTG3D0wsgVdk4wAhECtGN1KuNYmWD3CdBqH3c0oRgYgFz3iLRJq
+	qteL7Dwi8Pz3aH2565d+xFgnC2nfAb5rVoMIcFqNVl6dmkHgSppzOAz+6+UOz122
+	ikjYDlKHN3TVE9bgkgL7oamac=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnL4CiuhNrAmjbMg--.46486S2;
+	Sat, 05 Dec 2026 15:17:55 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Naohiro Aota <naohiro.aota@wdc.com>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
+Date: Sat,  5 Dec 2026 15:17:29 +0800
+Message-ID: <20261205071730.77541-2-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205071730.77541-1-zihengw03@163.com>
+References: <e7b96c5c-aeef-4168-9dfa-a912326706cf@wdc.com>
+ <20261205071730.77541-1-zihengw03@163.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -67,16 +67,57 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnL4CiuhNrAmjbMg--.46486S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFW7JrWkZrW7CF1UJrWfGrg_yoW8CF1DpF
+	WY9rWfKrn5Xw1kJrWUua4rtw4fWFn7GF4xAFn8trnxua93Xr17Ar92yr1F93y2qrW8uFWj
+	gr1qqrZFqF1kAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j9Ma8UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QN2xmsTuqPiowAA3+
 
-The pull request you sent on Sat,  5 Dec 2026 01:13:01 +0100:
+btrfs_split_ordered_extent() passes ordered->flags to
+alloc_ordered_extent(), so the split-off head ordered extent inherits
+BTRFS_ORDERED_TRUNCATED with new->truncated_len initialized to (u64)-1.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux.git tags/for-7.4-rc5-tag
+When ordered->truncated_len > len, the split-off head [file_offset,
+file_offset + len) is completely before the truncation offset, yet
+BTRFS_ORDERED_TRUNCATED was left set on new with new->truncated_len
+still equal to (u64)-1.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/28a23309c8e40d651faf4cc3cc9b71458a11b987
+When ordered->truncated_len == len, the else branch set
+new->truncated_len = len while keeping BTRFS_ORDERED_TRUNCATED set.
+btrfs_finish_one_ordered(new) then computed unwritten_start =
+start + len = end + 1 > end and hit WARN_ON(end < start) in
+btrfs_drop_extent_map_range().
 
-Thank you!
+Clear BTRFS_ORDERED_TRUNCATED on new and subtract len from
+ordered->truncated_len whenever ordered->truncated_len >= len, so only
+a genuinely truncated split head keeps BTRFS_ORDERED_TRUNCATED set.
 
+Found while testing a zoned partial-truncation reproducer in QEMU+KASAN.
+
+Fixes: 52b1fdca23ac ("btrfs: handle completed ordered extents in btrfs_split_ordered_extent")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ fs/btrfs/ordered-data.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/ordered-data.c b/fs/btrfs/ordered-data.c
+index df74c75d6..1df12fee7 100644
+--- a/fs/btrfs/ordered-data.c
++++ b/fs/btrfs/ordered-data.c
+@@ -1309,7 +1309,8 @@ struct btrfs_ordered_extent *btrfs_split_ordered_extent(
+ 	}
+ 
+ 	if (test_bit(BTRFS_ORDERED_TRUNCATED, &ordered->flags)) {
+-		if (ordered->truncated_len > len) {
++		if (ordered->truncated_len >= len) {
++			clear_bit(BTRFS_ORDERED_TRUNCATED, &new->flags);
+ 			ordered->truncated_len -= len;
+ 		} else {
+ 			new->truncated_len = ordered->truncated_len;
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.43.0
+

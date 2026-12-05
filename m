@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508626;
-	b=fm5CWWIRtcMYnxsTZs55gCwcb3rL+BFZNbYc6+PXPkeQSoTavvwy84qFoXGCqMDMD4mY
-	 O/Ns6+1Zmh/lehjOhg0J2aEzJlV+CPXySDMW6wi7VQ0fOZupXJ9uszxPqmxd9f7Eki84W
-	 IolLxQ49nQCZ2zx2sgx0KOupNc6G3aW3PvemdeSJ6cSwhCl/aKaR3tVY7Uxyu/sxkVjHy
-	 4sY0+6bD4Jkp8bJv1SWjejiShevPK/a0Qt4cPRmcRHxzj1/E1JYPPzyRLhw67F3Rv23Ur
-	 ddAKQKyx5/cI5O7rRnm9R+utgVnpueohd18cXQ3edbnY6/mdtcurUss8o5EQ8frdNTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508626;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796508925;
+	b=E9SDZjgPqxIaFJTTnI0b36jMO0PzwLRFJ+oZygG9P/rujlBdOgREx6XbYEEJTybjyUvN
+	 knoUnhJ9NO5B3+A7wFps96C+X3FBukScMiCZNujqe6jhoQHlK8xwxbIjF2ZUysEOjD7lh
+	 cWntSp23xiEfzzX+1gA5JND4KY+VtHBdBoQi+yJ5KmXvo2Wl4843GlxihcY8S6Wu3cqyt
+	 xwxcy4jd5VYrpu5SZVem2sMxRJhcl0r02aqTwlem+ORCid2aDay+uB0c9tl7tjT7Gzrpv
+	 Dg74jAToFSv4yjcqscOhS2CgbRCYBe2U4byJUqxB77YEdliK2wZUZFd+yynK00ZQr4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TxvVAEe9CHXTYucoYkTStcaGdCCjtKdRcfYWZyYF/Vs=;
-	b=jnyiZtLQx9Jjqfbg7b1tdFcdNUPZI/LXSVB2hOcssXG+tIDYteDDscmclwsDOc8E664p
-	 Q/lDI5Huo/8VWCwGknzXY8sHpEBdYNB/oo9r5UhRgwvmApmyNiv/dwXfFCjiBJKONNgeA
-	 +dwsClRndh+GrnUwwwE+gylhCeCIvVvylWUM8gw5NQxUsavKqQkEm9CIBPaPpHNZpnqBa
-	 TEyomqTqcDaZdIi1odTSyoHbE3p+46KfoGSPpI61wSJ6JN8VRVGLNop6TQ14vsb3mFfeQ
-	 R/wxhTFg3V7Q0aCljJPneJc5shlHWUD+OESR9rn+qlHkKCj1YnBoXllnWm0Bwv9yLGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=V2SYL6oo;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=58+RPrbz0WbidIPhVoqY0ImXNnyW+CLoEx6TxifBC8M=;
+	b=lArh47lghJLMU0BO4S1KDfbhnY3AUgJMPPVitiY4FbZmtRe0qktIBeXQFqpzH9RQM/77
+	 Xvk6awROAsJq/9228cJ8iOuaNDzGxYnaRANcJGrss6HIMts1Nhb+THiWyR1DW4jFUc0Zk
+	 zmG2aqtWThNehzv0CQ6r0lfqzxDj6EXxSHs85uQYojstB0ltV/FwaPZS5oSKv9ri7GiQm
+	 4OiXPCvngVMsOPv6s6aDV84HdXUxBYAjkNX/Kf7gLGkaT/WJ8WC5VtC09r7mYDaUmSc4v
+	 uqhy1YADXsE/jPYdIpRMbvZTxLOnkdTQjXt+FrGIuJfEEuXFTHnWN1kFHvbonYZnrVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXivDgd3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A546606A31F
-	for <linux-btrfs@vger.kernel.org>; Sat,  5 Dec 2026 22:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A546606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC1F606A332
+	for <linux-btrfs@vger.kernel.org>; Sat,  5 Dec 2026 22:15:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC1F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=V2SYL6oo
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c554563b826so57881266b.1
-        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 14:10:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXivDgd3
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so3005210a12.1
+        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 14:15:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796508923; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QcZEX4KgtVwXwGCIfOpAkbPZc3eOm9Tjkc/ir3JVD8Q7RVeU7GVd8DTWw77uwkpe0o
+         iCe1ps23fxXwjT3RlPT5Zt9e4ZyQXaDvkUWborS6AE0SOwJmhkooD2jPQ6IkZ4tCA9WL
+         4x8cHiUuLN/ZGqweWhz5MshEHfRaV4JPBYhJiise5LQz8g4D9QS/+DpKXZpQQmnV6Hdk
+         mtIq38oOpNvL63oV5gkc1PkQ66bAMa0ZSISXNtjmzofRQhE9axArs/aphgkWH1ZVRMPq
+         1O4fvIhId5eoQCIS4S5Aa/qxx7OVIjiDe5F0+7tWl3bTpwYiUQtGzIM8FiW3BIBb+ncc
+         F6mQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=58+RPrbz0WbidIPhVoqY0ImXNnyW+CLoEx6TxifBC8M=;
+        fh=uC7J3bC74mPsF5WTJPkHHdgFbpo4gxJnulj26HllOJo=;
+        b=GSsthc/jTBT0vVRmkRWfgl+vGgAzja6g96Hg1MptSnSqxZNmrx3umSj1NwsW2j2Ckd
+         Bxv0CsLWzHYsNg3Dpfn7DCeJWv5jaI9ck0WmwMWtJWeUoU63dQOoP1TZAy2/r0MwUBZw
+         3Nb+vnux2oPANn1WMz19+jQI+AZD+5NM5BqwtoEfh4CmHL9h6RvacfQfbk0fKEGe1UVz
+         aKeDlLKy/yvRSAsB98GAADND+bMRw0sZrkd+YlViE6R7ywE0q4jYlovW00YWGW9j4FY9
+         7RP7k12PYWxgPG5t8N2wF6jCKcN19lvAE/aN08j5PdZsAt6ZLCjRwhkKG/o8mZMTAx8T
+         kBpg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796508624; x=1797113424; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TxvVAEe9CHXTYucoYkTStcaGdCCjtKdRcfYWZyYF/Vs=;
-        b=V2SYL6ooQEnqIp8Zt+lCNgJYkUKWrVypgSBN4qX1J98vYl/O+BPwFwOZl8BYDAeP2x
-         8KWFSoQTLDTC09o3sDn3zLmBsDNTYvRnfv2Odikq3mlI4ZTGjGSmPeJWBhmIkax+im7i
-         875HuRRyx5bk5tKtqvnha4kAbVgW1jrNMkaK4HnK3NTxuGWeLfgURq3cYeuihMGy1Qfo
-         yQTE5K5djAFXLDkCP1JUaMK4bj6o4OkDfm5odAi4sZelSTuG0qXfhkg8GM+O/FFbqUSc
-         SlFaT+COjM+HtehrggHALxl6tUV5bCrW2cDtpvL497vf6KSiUj7/G82SCEyYgrfZMGe8
-         jIcQ==
+        d=gmail.com; s=20260707; t=1796508923; x=1797113723; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=58+RPrbz0WbidIPhVoqY0ImXNnyW+CLoEx6TxifBC8M=;
+        b=nXivDgd3Vm7cyhMY0g/kwqEhYT4D0zdsM8UgK+9l/pBrhV0YVWOVJJBiFDhPAh+2MI
+         L/KCoihm/WEjYkWT4w0IjCriLZMgytTUImIO1xDngE89BFa+RU8Ei5oWqQ/3K+y7eAbo
+         6Gvi3N1/SjViJ7l/hmLo41OzJzpQfmj3/kelQqnHMSf1lVbtZYq+zXGXLBWIMfTtMBvY
+         Qutx+nUI95Y4aVkrUwGUef90rOKoi+1PRYEtJoVygdtJI7Z8ZABrYQggQHkYjPCo+42o
+         8qxNVS6j97a+4j1oYTTdwGODot2e2pjtyeAqxnwTwigqY4VI4PBQ7m1hLeGA7dPhzGic
+         KdGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796508624; x=1797113424;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TxvVAEe9CHXTYucoYkTStcaGdCCjtKdRcfYWZyYF/Vs=;
-        b=KfmR7eFM7Pibr1/r6cbhyBbM+0cPOKj+68kDagip+FMBT0BLx5NCAN33t3u/M89Pnk
-         eaL6XBYXDAn6cVYUeh/25T2VP1gOxtx9Vy94LqSHhQphovJhaoqAySfZ6mGd6QrKme55
-         Q4QsHE5SwyH76bV5q2F1BC02qbsyZub/g6+ZmZ1iXevjaoJcT6olRbs6zXb7N0a9s4w4
-         rGFCFay+wfAixHlaRV/RUjmGlGkvRbdJi5XC7EWUKRbnc+DzeKhT3CBquoIdc1FQsrMs
-         Iuc3V5X9diIoHqDG6zsUGQaNd3fxtFtTJMDatuR9u0eNIsYyGFxzL9pf2Ef9oqMfoz3R
-         VwTg==
-X-Forwarded-Encrypted: i=1; AL+hErGabrGVp2expX4uG7aTICIf78Uu2WndrDOBpngNEVtDcEVtLP68qxKJjqvEPJXeBhIE9y5XxI+/02kIFw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3ipQLARJr7fkMbCl9l5CM1huSELC+4R6H9QxQ/OSi9SwGlFcF
-	pXCs1jBqDKbPuMXjph5WFlp41YwKSlOto2I+qFh5KSy3f8k4ABisguh6XhCFHZIDmKk=
-X-Gm-Gg: AZFdTZdlLKxMZM6QMDDH5511B18WioQra5+0KcL6u3vVCPjk0ou7SdCKuyKB0tHZo8t
-	PEez6jf460LGQwR3M5YFLSl86i7AM4fZsagWeCSMZFy3eExunrlBVrqV9l9NVjMo7NzX8Z4WDv7
-	PaT9LlrE/hHR2oyuqAw/LgBCeTBCIpjMTcQxbXr9xo46OlXlvjA6DE/Yt3EjVMiSk0J3GONU9hT
-	UGsGyhRFVr3cKUf4AytEJfLLUKVPqDWscyBtuRNoLvyDPWuGJoDFJNZTlmMe8D3rAY7F4WmkXuq
-	OsZinQK/IklPsEXUrPXZG2/ugJ/waEsJI8K1mU8zsffr4iySvKoP8m+d7y/Mxv0PikwsJmltiuk
-	SKDIC+lizofyBQon7eVuF5yDyam0NgwTHkgl1mqSGAHDG/yD5rhnx4uGXqL3VDHDxdqHr3T4eqs
-	iqV9sRlBY8fu0VJLEcmN6m0uXPWfSVP/HLKsibcaI+zUiEdXbkyomRZF9y/0xTasWqyjDcebbSF
-	pxes4miaZ178BgllClYpPSXFwtx+qmaDHEOygJWvubJs5T4qCphl2eRTmPhwc9Sz+AhAhE/wwy+
-	awPMU+sNSEVLEUnRljXb
-X-Received: by 2002:a17:907:3e1e:b0:c51:5384:eb0a with SMTP id a640c23a62f3a-c5248f58683mr680920466b.3.1796508623964;
-        Sat, 05 Dec 2026 14:10:23 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54cc1sm9933366a91.12.2026.12.05.14.10.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 14:10:22 -0800 (PST)
-Message-ID: <68efd4e3-bf51-4f2f-a43c-8db5b7065c11@suse.com>
-Date: Sun, 6 Dec 2026 08:40:16 +1030
+        d=1e100.net; s=20260707; t=1796508923; x=1797113723;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=58+RPrbz0WbidIPhVoqY0ImXNnyW+CLoEx6TxifBC8M=;
+        b=nzTnVDE6X2TCJxrDEIjn/ABLf9+/qlDJJzo/nIy55KA15i+1AMKiCPrJJFgwqtkmS3
+         7rSACJ0dKL6pkJq6lYQLIyfqG0JBbbH/aYpRtqZgW5wTuncUZHDXVVPqAjqMtFUNLaLG
+         AfIduTVZaatFjNVTCWp6UbKZWcydhyutAQ+5SNzmhQj1uKcJjmn6hGVAWbcQbFmkzUqK
+         8lfTERJ3Y7klFYqzkZO/t8FQystScwAJMzRkVP0lqYNAapW6e/tJ5imUmAz+YGmV26p2
+         RJVgsq1sw9DejuUXrUYQqv/rxpT7bVI7UaGtwOabSvDqu3ksJIVtSKyIwmkW9x16UDAN
+         YTXA==
+X-Forwarded-Encrypted: i=1; AL+hErEg2nE8Wf9X9LshPWmpTf3T0ApGo82kca+1XnDUvEp8pzTWQPibv69T6iSpZvOkQoEV95t/2NymeuHe3g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEprNl+4HtUlE951NPE3buA5IRg6FBf/BElyzF1O3sYWCbavOGF
+	TKgqd51hq/iYPs55pnR0xpqgoIOe8BRTzRS2gS+qd9oHnDYJFaBSQykHDyS7A/1dgQsPqGOPRUI
+	aRn8l1ZAFCiyG6ibDEIHjhn+0j5TK5bU=
+X-Gm-Gg: AZFdTZeZczIQbm24t8WzSTq8ldmAD/sboHGi2EBRYonGQ0QXszuJmIIs5IJ6mCP9meD
+	0v1bciZ2nWNs9yW11mfkH4oTPWQNMiptnXHB3eSb5yVfIzcHDUnEfhHt2er1zmT2OSdtMfNyffP
+	Nh28mbvVKxWoEvYKqePm7vUUh7hzj7hYusZ35ABLOXLL7poXX/Fu2MCzgCaS7pDCvdoQXEY2VG2
+	iZkD7yEJqIVJLTLLTVU61r6EGj3mLu78oB1gZH2o+/q2GQWuJf41pIps5pvFCjTl0b/P4bNRiRn
+	syw7jCQLiCPEVdPCEuXOc1qtimnK0LFxQCN35sroaDgDCMQl1hxWJA6Pe3Uvjjo5aJ44b9+CBsj
+	CGOmxTklkLF1PJ7XkdXckh4Et+Ana8VIKvARlwvDFAkOBKDsZ1nUTaA29bclOBL7hpM1uJQ==
+X-Received: by 2002:a05:6402:1952:b0:6bc:786e:7cfb with SMTP id
+ 4fb4d7f45d1cf-6bcc125e79dmr3573997a12.33.1796508923162; Sat, 05 Dec 2026
+ 14:15:23 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,158 +104,142 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: remove pointless prealloc in
- btrfs_add_inode_to_root
-To: Linus Torvalds <torvalds@linux-foundation.org>,
- David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>
-References: <CAHk-=wj=0HmkDTTNoa-BrzVs3cTM_S8r=NnabGGRw35Pbrfy-A@mail.gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <CAHk-=wj=0HmkDTTNoa-BrzVs3cTM_S8r=NnabGGRw35Pbrfy-A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-4-koray.fra@gmail.com>
+In-Reply-To: <20261205142411.164484-4-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 5 Dec 2026 23:15:12 +0100
+X-Gm-Features: Aa3M54polua73kDQsENCUFsmLgu8k9-cM1zwNi3a8stLrEqnvxJKQ1_-UgkUgwI
+Message-ID: <CAOQ4uxiuzwfhXMNFFvKL6ad43VU3pD7goY-SvntruazWEB9D3g@mail.gmail.com>
+Subject: Re: [PATCH v5 03/12] fs: move fileattr sizes out of uapi and factor
+ out set_preserve()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Move FILE_ATTR_SIZE_* constants from the user-facing
+> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
+>
+> Move old flags preservation from vfs_fileattr_set() to a dedicated
+> helper in preparation for the addition of masks to the fileattr API.
+
+This is a combination of two very random unrelated things so no.
+
+Please move the move of flags to the definition of VER1 unless
+you have a good reason otherwise.
 
 
-
-在 2026/12/6 08:00, Linus Torvalds 写道:
-> From: Linus Torvalds <torvalds@linux-foundation.org>
-> Date: Sat, 5 Dec 2026 13:20:14 -0800
-> Subject: [PATCH] btrfs: remove pointless prealloc in btrfs_add_inode_to_root
-> 
-> That pre-allocation only exists because the function used GFP_ATOMIC
-> when inserting the xarray entry in the past due to running under the
-> btrfs inode_lock spinlock.  See commit 310b2f5d5a94 ("btrfs: use an
-> xarray to track open inodes in a root") that introduced the code.
-> 
-> But that spinlock was then removed in commit e2844cce75c9 ("btrfs:
-> remove inode_lock from struct btrfs_root and use xarray locks") and the
-> separate xa_reserve() call makes no sense any more.  Remove it, along
-> with the now pointless 'prealloc' argument.
-> 
-> This was found because the code got the the xa_lock spinlock twice as
-> much as it really needed, and it showed up in profiles.
-> 
-> Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
 > ---
-> 
-> I have not done any scientific testing of the result, but a quick
-> test does seem to say that spinlock contention drops with this patch
-> on my 32-core (64-thread) machine.
-> 
-> Testing was done by doing
-> 
->    echo 3 > /proc/sys/vm/drop_caches
-> 
-> to force cold-cache behavior and then doing "git status" on the
-> kernel tree and doing profiles. Don't ask why I do these things.
-> 
-> I'm not going to claim this is worth it, and I don't really know
-> this code anyway, but I did the profiles, wondered why the heck
-> btrfs did what it did, and now that I wasted time on this, I felt
-> I should send out this patch.
-> 
-> It does seem a worthy cleanup: simpler code and (maybe) faster.
-> 
-> The patch seems completely obvious, but somebody who really
-> knows btrfs should still double-check me.
-> 
-> Because even CompletelyObvious(tm) can be CompleteGarbage(tm).
-> 
->   fs/btrfs/inode.c | 15 ++++-----------
->   1 file changed, 4 insertions(+), 11 deletions(-)
-> 
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 95c9530554d0..65e1c9cd7f2b 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -3946,7 +3946,7 @@ static int btrfs_init_file_extent_tree(struct
-> btrfs_inode *inode)
+>  fs/file_attr.c           | 26 +++++++++++++++++---------
+>  include/linux/fileattr.h |  4 ++++
+>  include/uapi/linux/fs.h  |  3 ---
+>  3 files changed, 21 insertions(+), 12 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index cc1621d3b710..77e2f1bc22ad 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -175,6 +175,22 @@ static int copy_fsxattr_from_user(struct file_kattr =
+*fa,
+>         return 0;
+>  }
+>
+> +static void fileattr_set_preserve(struct file_kattr *fa,
+> +                                 const struct file_kattr *old_ma)
+> +{
+> +       if (fa->flags_valid) {
+> +               /* FS_IOC_SETFLAGS */
+> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FSX_COMMON;
+> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
+> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
+> +               fa->fsx_projid =3D old_ma->fsx_projid;
+> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
+> +       } else {
+> +               /* FS_IOC_FSSETXATTR or file_setattr */
+> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
+> +       }
+> +}
+> +
 
-This line wrap breaks the patch.
 
-Similar line wraps happen for several more locations, thus neither 
-Sashiko nor git-am is able to apply the patch.
-
-Although the change looks good to me, would you please re-send the patch 
-in a correct format so that Sashiko can give it one extra review?
+Excellent way to make the code more readable and break into
+understandable pieces but this non trivial helpers needs a comment to
+explain what it does, similar to the not trivial comment that you added
+above FSX_COMMON.
 
 Thanks,
-Qu
+Amir.
 
->   	return 0;
->   }
-> 
-> -static int btrfs_add_inode_to_root(struct btrfs_inode *inode, bool prealloc)
-> +static int btrfs_add_inode_to_root(struct btrfs_inode *inode)
->   {
->   	struct btrfs_root *root = inode->root;
->   	struct btrfs_inode *existing;
-> @@ -3956,18 +3956,11 @@ static int btrfs_add_inode_to_root(struct
-> btrfs_inode *inode, bool prealloc)
->   	if (inode_unhashed(&inode->vfs_inode))
->   		return 0;
-> 
-> -	if (prealloc) {
-> -		ret = xa_reserve(&root->inodes, ino, GFP_NOFS);
-> -		if (ret)
-> -			return ret;
-> -	}
+>  /*
+>   * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values an=
+d reject
+>   * any invalid configurations.
+> @@ -289,15 +305,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, =
+struct dentry *dentry,
+>                 goto out;
+>
+>         /* initialize missing bits from old_ma */
+> -       if (fa->flags_valid) {
+> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FSX_COMMON;
+> -               fa->fsx_extsize =3D old_ma.fsx_extsize;
+> -               fa->fsx_nextents =3D old_ma.fsx_nextents;
+> -               fa->fsx_projid =3D old_ma.fsx_projid;
+> -               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
+> -       } else {
+> -               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
+> -       }
+> +       fileattr_set_preserve(fa, &old_ma);
+>
+>         err =3D fileattr_set_prepare(inode, &old_ma, fa);
+>         if (err)
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index 79371aa93a61..d9e89e171f3e 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -3,6 +3,10 @@
+>  #ifndef _LINUX_FILEATTR_H
+>  #define _LINUX_FILEATTR_H
+>
+> +/* Version UAPI's struct file_attr based on size */
+> +#define FILE_ATTR_SIZE_VER0 24
+> +#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
+> +
+>  /*
+>   * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either=
+ UAPI
+>   * flavor. They must NOT include flags that are read-write via one API f=
+lavor
+> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+> index a13c7b32a1bd..f77e2b929f6d 100644
+> --- a/include/uapi/linux/fs.h
+> +++ b/include/uapi/linux/fs.h
+> @@ -240,9 +240,6 @@ struct file_attr {
+>         __u32 fa_cowextsize;    /* CoW extsize field value (get/set) */
+>  };
+>
+> -#define FILE_ATTR_SIZE_VER0 24
+> -#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
 > -
-> -	existing = xa_store(&root->inodes, ino, inode, GFP_ATOMIC);
-> +	existing = xa_store(&root->inodes, ino, inode, GFP_NOFS);
-> 
->   	if (xa_is_err(existing)) {
->   		ret = xa_err(existing);
->   		ASSERT(ret != -EINVAL);
-> -		ASSERT(ret != -ENOMEM);
->   		return ret;
->   	} else if (existing) {
->   		WARN_ON(!(inode_state_read_once(&existing->vfs_inode) &
-> (I_WILL_FREE | I_FREEING)));
-> @@ -4186,7 +4179,7 @@ static int btrfs_read_locked_inode(struct
-> btrfs_inode *inode, struct btrfs_path
-> 
->   	btrfs_sync_inode_flags_to_i_flags(inode);
-> 
-> -	ret = btrfs_add_inode_to_root(inode, true);
-> +	ret = btrfs_add_inode_to_root(inode);
->   	if (ret)
->   		goto out;
-> 
-> @@ -6791,7 +6784,7 @@ int btrfs_create_new_inode(struct
-> btrfs_trans_handle *trans,
->   		}
->   	}
-> 
-> -	ret = btrfs_add_inode_to_root(BTRFS_I(inode), false);
-> +	ret = btrfs_add_inode_to_root(BTRFS_I(inode));
->   	if (WARN_ON(ret)) {
->   		/* Shouldn't happen, we used xa_reserve() before. */
->   		btrfs_abort_transaction(trans, ret);
-
+>  /*
+>   * Flags for the fsx_xflags field
+>   */
+> --
+> 2.56.1.dirty
+>

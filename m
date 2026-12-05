@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430276;
-	b=QQNsSo1a2Bed2CNdROzPEPV/jPNF1fr/4QTcUWj3297oLE4eRhKsSuOUark7ZEHGkyU3
-	 5hWBzlRBSQh/l7OgBPY1s4EQjWZIYBGxTs9QJHPuHadEsBQOB8ff7MD2Se/fMbyKzhMeJ
-	 OalkTrrXGjuaK9RFCHDDZAe6dHO9nizHD0aTLDwU9yoMzP7vFj+SsatuYdSpdfGqaktn8
-	 rVcNPvsyKhMcoHWdLac7CAUzoTg1Rp+KWuJc5CjPTEMFsbNTKe/hDEAQhlGumj+jqAVri
-	 7ocmTUdCFsgaH+cxTfWPsB/4AaKSj/XDxN381DTii73T7WwE8sN6DfCY5RTg0yfv6tw==
+	t=1796443607;
+	b=V5gji5zaZOZnUvpg8nPjga1UnBaKcqRjCBkHVABZu9B+KdjeFDE4Ddr7nxH7+q1b1P1a
+	 dE862JFoH2GKCA03Ts/LyKViMg5e/1IjtV7NYmGthJs/v6MpGfZfyIZZqaEZiwb90qg5n
+	 3jeA+gLvvfdVQ+2HYegdjqlbH24XEVFDFWnPiIkUx6Mwbi8XyjyzcIns6YZKLD3kwnQHo
+	 DkF3SBr4mXwbMbRjfu5mWIim+1Y3KMJ/hFhCX23bpsycEqR0cMMfW3BZ8YZNwnzQ2uYEH
+	 BZLnIdv7bNogvzV9NSlb63loO7wGQHoWmNRI7NututnCUX6VpNXgTRRjdLT0WGn582Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=e+CqAu8eHbS+FF5lgF6NHiMM92i1fu/8MsAfMObqv9U=;
-	b=gpBrDb4b/SJvd6ZH7M+oG7bVDkr8NXOyWg2PKud8EtTmpSDRplkI3WGS4IAOx/RCKgtz
-	 TPsnuAhi5fZPNkZnBLKGrzDyFLPeX0pkTWB11DkL/lYiGMMtmhCcvHsAG1MvH2YlsUB94
-	 Czc2YVW7AlU+uvKIztnc45ubPGxuyUcFGq8YhR/kkuvfOahCzFErAsm/8KkFMQzZv2Nm/
-	 MbnBKohOqGSBF789B22aTNi1Cw1FJ6diUd2JjsEPsJgVskJ1l3DdyQL36y17Xp7bpCKSk
-	 EW5qZXMeMHRtHnB/BMajKwITs4aP6zJZKJbrY1FwdiQ3IyZbihwQieUr+FtF5HddaCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443607;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=;
+	b=vunxI460oEdbIQ3tegp2watB5P2C01IkiOc6M1NF8gVGL2SB01GhktOxokGZoooiZ0aO
+	 ai2Q6pJaYdD0J2r3B5r56LTONSV5jXQZ4zgBwScJ8uW7PaJT+K3iMudPucB90RqA7M+bJ
+	 JiSNXgrBmXMspdofZ9leVxnOuyUke/AjrNrX1ZKjrjbbCv3/vHZj5R8DHa26eiWsoN1WL
+	 bAm55wEFFUEeyYRfcvwHCN21g8vJaHmvZqkmkNeveJJWLS3sSkPwHdSlpMe7IDaHDGTnK
+	 iphPVdrJTJ/na+PNxBeWsluciWjIbsQgILGdqpWlWKqds8tHXQam3pgo84nZqH3VKrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQAE3I+y;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F3C606A322
-	for <linux-btrfs@vger.kernel.org>; Sat,  5 Dec 2026 00:24:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F3C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQAE3I+y
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1aefd1bf74aso993079c88.1
-        for <linux-btrfs@vger.kernel.org>; Fri, 04 Dec 2026 16:24:35 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FA73606A690;
+	Sat,  5 Dec 2026 04:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA73606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796430275; x=1797035075; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e+CqAu8eHbS+FF5lgF6NHiMM92i1fu/8MsAfMObqv9U=;
-        b=YQAE3I+yczRYy45FgBS/bI1QqmyowMt2lq3spjaMxmjaOn5TJnYWKv5M7qNv//3pVA
-         Dk2Ao9jZVP3odvrUAfirk1YtOrmjo9nbR+ztirhpQl1wDFdtnFlXgxuLVXfQC+9VX6fn
-         Y8Z7H5InKi4AmTkO3SfTCWi0k9aS3Yzq4Ngk2Tza3vEl9kRC71u+U9/mIwT30LzwqgKe
-         7FTaVxGHA81PYDSO+vYAMDJTCIvMXSvkG5VBivxofgVXYzBB7W2mDxAJiCMGEG+54lZG
-         38r+vvBB8+/k+YLIadjKOrChaOf1uZ53suF8EYltt2d8tnQQ5wAwd8bHWheNY5U76tZJ
-         SCbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796430275; x=1797035075;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e+CqAu8eHbS+FF5lgF6NHiMM92i1fu/8MsAfMObqv9U=;
-        b=pDhna3hM3o0n8JIpnZ/eiYEQ5/hNlkOhap9JQPqG2hZXd1a81jNL6XK5v2hOKQk5A1
-         arIdp9DGp0FrJu2JS8h1So6t1qUCt9ZNUvA90jUaunc6Wt/hc8oVFq+J7/Dy5pjIMlbS
-         HsDyq43EZ72cu3Cite1uBuUnxWN4pBUUk35dtIAvofNjQAWYsA+WB2k/3shjxyfVLQYs
-         37gOSTVrl+mvwE4jgIuQs/23UCVrlLKQNHJDpnHXPd0cibBwTOO2uHvJAX3XKEeZGp+Y
-         UfDDkbn52IQiUIq1BR7ul5FVLyGFCMWult4ejBMdOtj0FSjZBFOF9MiMogJ3CR/Hh6/+
-         2abw==
-X-Forwarded-Encrypted: i=1; AL+hErH0Wivtnrmc+Yfy5Qiylrvzawy9bSuWTO+tXjr8eT+DjlVwKD7gsRg+r2QudkS7zbAgZb4EdMyvgYUdgg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z87xE+uqIca01hHAAW+HUsMrylMWnJuolMK+D1FtyU3iARfRd+g
-	2nFvEuVzTlBLUcxwridMEL0s9TYyezb686N9DdE3PNouDGIN7FvSYpl1
-X-Gm-Gg: AZFdTZc+VxvUptt99cpPwhkHA7e8ZezvEtKeO2R50fXFKWJk6cE06eUnndA74TtBGpP
-	1fAAf8h4PKTRsJCUpXQ5JHSzeEUk0mFL4rMzUG40z5kmS4b7FILAPV4TL/UqFe48xm6F/+lAit3
-	McwRVNxLFtQA/mttXFsx50WY31p0tblmLW2n60NgbFXWbGRN0t1HahHNRbetZTZFp4d9lCkwLq5
-	gkokF3Po6LqWYjtIeOcLGT7S28qvvAmUB1kK7b+1gaV9XlCNiEKdsGgTc05nv9ZYn5V3My3QdYT
-	BJA5q/gT0ljMZnputUfRAi0VuufhiXvkRZpmkhhPyQYYRLBvNElZnIH2RruXsrFBkVi4u0/5nfd
-	VC04F/oxutXIicJPh7PD9iS9Onal2rKYmEWmyiKIZqfMH2nmORPHwryucMPfLAa3pSFZ8Ad5ToN
-	35Wi8dhj/GjFBDq15KDwHaD4qDPujSoBzdCkZ+G1+nTTCuJhW09R0x/OjiIwnen4Yb0FefTyEw6
-	tvOb5E+KFXsJKcmRUbTRnC/LHSveqJGRnFiKRJWh3tAlk9sakCtYQVTIMlm2Gx23iSbwVysjolQ
-	A+hxHj97Aij1SUikMBJ0zkQGePDB+mNDzTr131CHbjxdTDqEmgFX123OlDX7WD/OtTJR+dk7Cye
-	mg1I4OYutX5DnIaykaEA=
-X-Received: by 2002:a05:701b:240d:b0:1ae:d447:6c84 with SMTP id a92af1059eb24-1b5cedcd9bbmr5577200c88.19.1796430274635;
-        Fri, 04 Dec 2026 16:24:34 -0800 (PST)
-Received: from asvkarthick.localdomain (c-73-235-217-33.hsd1.ca.comcast.net. [73.235.217.33])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm10883009c88.6.2026.12.04.16.24.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:24:34 -0800 (PST)
-Date: Fri, 4 Dec 2026 16:24:33 -0800
-From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-To: Filipe Manana <fdmanana@kernel.org>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	Boris Burkov <boris@bur.io>, Eric Biggers <ebiggers@google.com>,
-	linux-btrfs@vger.kernel.org
-Subject: Re: [PATCH] btrfs: release path before ending transaction in verity
- item helpers
-Message-ID: <axNZwSs0IhXPwMv_@asvkarthick.localdomain>
-References: <20261204-btrfs-verity-release-path-v1-1-4ff9dd47f8e5@gmail.com>
- <CAL3q7H5TGLy1k9yLOSkc8L6kroufxROKkzE1cj6E-bmUNk9eiQ@mail.gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Njvh9hyv7fZf+g48ehcWsIZ8+mECUNCoElqUmBa+GnA=; b=P2SSakkhWxX0V
+	p+/p6qgTh0jvt0Bl+TdGBDyMmSZXscFoNLWH3F6Wh4touO0tkFKCCppOKaCo2Ivs
+	JiRjMcKNGIWwajI95F9O8uhDGTij5vpNwyw3gx+fiIDNr2er0fmtgBCrHbRr9lN/
+	43j8NTwId4Rx/MOHoeS6wwGytBgTbM=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8411:b67:b89f:b740:9ffc:43e])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCWtfvEjRNrj4eRAg--.8942S2;
+	Sat, 05 Dec 2026 12:06:29 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: dsterba@suse.com,
+	mason@kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH] btrfs: grab delalloc inode before dropping lock
+Date: Sat,  5 Dec 2026 12:06:25 +0800
+Message-Id: <20261205040625.15636-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -101,141 +59,65 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL3q7H5TGLy1k9yLOSkc8L6kroufxROKkzE1cj6E-bmUNk9eiQ@mail.gmail.com>
+X-CM-TRANSID:BrQMCkCWtfvEjRNrj4eRAg--.8942S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tFyrKF1kXrWDAw1UGFW8Crg_yoW8ArW3pF
+	WxWryDKa95tr1qgF4v93y2gw4093Z2g3y7A398ZF4vvws3Aw1ayrs7tr1UZasIkryIyF1j
+	qF45A3WUXa98Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9G14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr
+	0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
+	0VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVCI4VW8XwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
+	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxK
+	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
+	0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7sRifHU3UUUUU==
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUSEWsS2c1VWAAAsk
 
-On Fri, Dec 04, 2026 at 11:24:06PM +0000, Filipe Manana wrote:
-> On Fri, Dec 4, 2026 at 11:15 PM Karthick Kumaran via B4 Relay
-> <devnull+karthickkumaran.asv.gmail.com@kernel.org> wrote:
-> >
-> > From: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> >
-> > drop_verity_items() and write_key_bytes() use a BTRFS_PATH_AUTO_FREE
-> > path that is only freed when the function returns. Both release the
-> > path before btrfs_end_transaction() on their normal per-item path, but
-> > not on every exit:
-> >
-> >  - drop_verity_items() breaks out of its loop when there are no more
-> >    items of the given type (path->slots[0] == 0, or the previous key is
-> >    for another inode or key type) and calls btrfs_end_transaction()
-> >    with the leaf, and possibly upper nodes, still write locked from
-> >    btrfs_search_slot(..., cow=1). This is the normal way the loop ends,
-> >    so it happens on every fs-verity enable and on every cleanup of a
-> >    failed or interrupted enable.
-> >
-> >  - drop_verity_items() does the same when btrfs_del_items() fails.
-> >
-> >  - write_key_bytes() does the same when btrfs_insert_empty_item()
-> >    fails with -EEXIST, where btrfs_search_slot() found the key and left
-> >    the path locked.
-> >
-> > Tree locks must not be held across btrfs_end_transaction(). It may
-> > insert pending block group items, which searches and locks other trees,
-> > and it drops the handle's writer count, which lets a waiting commit go
-> > ahead. The commit write locks every dirty extent buffer to write it out
-> > (lock_extent_buffer_for_io()), and the leaf we still hold is dirty in
-> > that transaction, so the committing task blocks on our lock. Today the
-> > functions return right after, so the commit only stalls until the path
-> > is freed, but it is the same lock inversion that turns into a deadlock
-> > as soon as anything that waits for the transaction runs before the path
-> > is released. Lockdep does not report it.
-> >
-> > Tracing drop_verity_items() with the function tracer during 100
-> > fs-verity enables shows btrfs_end_transaction() called with the leaf
-> > still write locked, which is only unlocked later from btrfs_free_path(),
-> > on all 200 drop_verity_items() calls; with this patch on none of them.
-> >
-> > Found by the Sashiko automated review of linux-btrfs patches.
-> >
-> > Release the path before ending the transaction on all of these exits.
-> > In drop_verity_items() funnel the error exits through the common exit
-> > so the release is done in one place.
-> >
-> > Link: https://sashiko.dev/#/bug/linux-b28e7923-735f-4781-b6d9-ce76311edb53
-> > Fixes: 146054090b08 ("btrfs: initial fsverity support")
-> > Signed-off-by: Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> 
-> This was already fixed in for-next by:
-> 
-> https://lore.kernel.org/linux-btrfs/78a91fbf251780a13130fbebbf09784c26d0b3ff.1795717429.git.fdmanana@suse.com/
-> 
-> As I told you for the other patch you sent days ago, always develop
-> against the latest for-next branch (github) and check the mailing
-> list.
-> 
-> Thanks.
-> 
+During transaction cleanup, btrfs_destroy_delalloc_inodes() removes an
+inode from the delalloc list while holding root->delalloc_lock, but drops
+the lock before calling igrab(). Inode eviction can then clear the
+delalloc state and free the inode before igrab() has acquired a reference.
 
-Understood, thanks for pointing that out and for the remainder. I will
-make sure to base future work on the for-next branch and check
-lore.kernel.org/linux-btrfs
+Call igrab() before releasing root->delalloc_lock. This serializes the
+reference acquisition with the delalloc cleanup performed during
+eviction. Keep page invalidation and iput() after unlocking, as they may
+sleep.
 
-> > ---
-> >  fs/btrfs/verity.c | 22 ++++++++++++++++------
-> >  1 file changed, 16 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
-> > index 79ace98714ad..4ef2390355ce 100644
-> > --- a/fs/btrfs/verity.c
-> > +++ b/fs/btrfs/verity.c
-> > @@ -154,8 +154,7 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
-> >                                 break;
-> >                         path->slots[0]--;
-> >                 } else if (ret < 0) {
-> > -                       btrfs_end_transaction(trans);
-> > -                       return ret;
-> > +                       break;
-> >                 }
-> >
-> >                 btrfs_item_key_to_cpu(path->nodes[0], &key, path->slots[0]);
-> > @@ -171,15 +170,20 @@ static int drop_verity_items(struct btrfs_inode *inode, u8 key_type)
-> >                  * items
-> >                  */
-> >                 ret = btrfs_del_items(trans, root, path, path->slots[0], 1);
-> > -               if (ret) {
-> > -                       btrfs_end_transaction(trans);
-> > -                       return ret;
-> > -               }
-> > +               if (ret)
-> > +                       break;
-> >                 count++;
-> >                 btrfs_release_path(path);
-> >                 btrfs_end_transaction(trans);
-> >         }
-> > +       /*
-> > +        * The search above can leave the path holding write locks on the leaf
-> > +        * (and possibly upper nodes). Release them before ending the transaction.
-> > +        */
-> > +       btrfs_release_path(path);
-> >         btrfs_end_transaction(trans);
-> > +       if (ret < 0)
-> > +               return ret;
-> >         return count;
-> >  }
-> >
-> > @@ -257,6 +261,12 @@ static int write_key_bytes(struct btrfs_inode *inode, u8 key_type, u64 offset,
-> >
-> >                 ret = btrfs_insert_empty_item(trans, root, path, &key, copy_bytes);
-> >                 if (ret) {
-> > +                       /*
-> > +                        * On -EEXIST the search succeeded and the path still
-> > +                        * holds write locks, release them before ending the
-> > +                        * transaction.
-> > +                        */
-> > +                       btrfs_release_path(path);
-> >                         btrfs_end_transaction(trans);
-> >                         break;
-> >                 }
-> >
-> > ---
-> > base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
-> > change-id: 20261204-btrfs-verity-release-path-58fac8d80c2f
-> >
-> > Best regards,
-> > --
-> > Karthick Kumaran <karthickkumaran.asv@gmail.com>
-> >
-> >
-> >
+Fixes: fe816d0f1d4c ("btrfs: Fix delalloc inodes invalidation during transaction abort")
+Reported-by: syzbot+9b287ab048073bea5a2c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9b287ab048073bea5a2c
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+---
+ fs/btrfs/disk-io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4470,10 +4470,10 @@ static void btrfs_destroy_delalloc_inodes(struct btrfs_root *root)
+ 		btrfs_del_delalloc_inode(btrfs_inode);
+-		spin_unlock(&root->delalloc_lock);
+
+ 		/*
+ 		 * Make sure we get a live inode and that it'll not disappear
+ 		 * meanwhile.
+ 		 */
+ 		inode = igrab(&btrfs_inode->vfs_inode);
++		spin_unlock(&root->delalloc_lock);
+ 		if (inode) {
+ 			unsigned int nofs_flag;
+-- 
+2.43.0
+

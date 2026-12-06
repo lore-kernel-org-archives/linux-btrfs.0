@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586221;
-	b=gE6CZ6ocsDzg70Lg3g5JmEk9nlf9RIu4nN0THTRvoTJOCg7BulxhPu622B1Y5m+0c685
-	 GnEctruGMTcBoCbjx3ou89g5wU5kIUxtfWwLDRgsFNUOmFWDRZOC3AwRyjJuovEkGGskn
-	 WIO3K/XnqhaI8vcJwNYKs5Nw5/SG9TUBNnz7J4PfHCWww0jjkXeTaUOxmN5CmXJ31s/Dd
-	 wOGose1QApjhKbn+R4VCLMa0jNhHC1e5xHKlppzuo2tFqFNjz2HGT+eUvfxymq91OSsKx
-	 7yiR7uQUzvWEE0qj+HUvWUcGrBYKtgyKWrXZrazcYffR3FgFQGHWBCvcd7XCTRv6reA==
+	t=1796586222;
+	b=twmKQ113WEwNA04jOo/rohIBmn5cxCgZPMO1KynEtqBjUim57l8iykInTrgdpEEiduzp
+	 FpCiuLhQ+Rozxo1idl4tD0H3T6aldmWxib4n21/F74fVxGRmeHRLjZ3E4CLsawJaY/Huo
+	 TrGv+dvYwlyz2fPHgdqaOrQbfdeRgFD9MXd7IgAMWWRQTLi+LALFq5MpgZPaA94UzBjYe
+	 ahoCxR5RcnTQ3tF8WUhcQ5k9LhRH7JTUPuabLNDsmXO0YiP+HFfQtsqLwY/HqnP34+NrV
+	 GU7HNAjk3UJ1EsRyvoaHHBoNzsQFXUZuta9ue8QpO6mGW+bpTT81w+5OlTWbyFf/FbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586222;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/aoRHy5yVkrejyqF7jvuTGBvOlGSL3zqjpHFCXTqaF8=;
-	b=AuV4SjPxHG0K/uy68Ri4dqIxzKNchY/lwfc8gdsLInh3YpkU5U5xb6bshG1r0tmUXAXb
-	 HsN4AY3mEc8ku7T1Z71mrpD9AGDV0Kt9aeEmSOyyM4KPqpOZb9u89Qc1Jkhs3sKDI6Z4o
-	 eWYoPcqRqBiCgB1UuOD6PvC215GiPSBjwBuUGkfvmBx7pB4LAGYCJGYFgWVV2HW/Z3Bib
-	 qhBYQ/qWfWz7Iv7zopFOP1S7EJBOTc7HVK5QXDDXVazw6SxJpjbqFefKcZwHTY7+w3Lcp
-	 WSdBxYHf9NEv7Aj7kNPqkEN0UR/V4LIqHGwZK+o4uSIYS4Sqk1uOtH4VVwEN6joe9SQ==
+	bh=UoSAONLV8m4We3kV+pvleDW8CqedDGO9++dsyKoLHtE=;
+	b=WzoBGSWEui5Wv8mx8FOOQmrwn+3xkA50JGhFxL7ZmsRUUI3L2HDXsukmvNmLDJfQnJ6M
+	 JwRO3w7+xYdkC0g5I1+Z0BWMBYhqlHK5DnroM5/pq/0L9mk/sKD6xAWHjE4p/1F4ZlfrW
+	 vrcU0m+nVsvev9zQCiqz9k4PeDaQweSxXZXziVHJVE2RGVIC5OeLn3OI7lAPBKZXOhwXv
+	 9tVF6p2OsIIXF2AoIlQJWKC+KAkdLay6p2QV2Rp9l0ARdQ99TkPIAPWeJP00377dkbvtd
+	 cC8DuamzWaRlmYDn+T4767ebzmWks5jkV7poNLNOEbxmUenwdciNPLO8rnuDLY1FnCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1iCRfgw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1KWpmQC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A65606A332
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9143F606A336
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1iCRfgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E461F00A07
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1KWpmQC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3871F00A07
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586221;
-	bh=/aoRHy5yVkrejyqF7jvuTGBvOlGSL3zqjpHFCXTqaF8=;
+	s=k20260515; t=1796586222;
+	bh=UoSAONLV8m4We3kV+pvleDW8CqedDGO9++dsyKoLHtE=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=L1iCRfgwiN2rfo5weeOhUHkPT2RDPEWIEi+VLoRv2fqhwcyGjvo2FXzBP7RGHJWkA
-	 vvYWi4MmFwNFbyyF9BYDgUPllacJlyo2pe3ZpWp1+lcwHE5u5MCaXppz51jN1OJsc7
-	 S/G1CPW+u6AqRG/frE5GTE1qg/+Rpp8ruuoGLwbMQHlTgcFuUJmjaWKC9PBK3ZoEjL
-	 wfCSoG8xYwwHuGwurC58lVnUj5+jJdpE4SUyUhOEJZQytsFVFKoyhyhCQxBk3F5rOR
-	 qXA2ABEmcl1qByMADGVzKEAofGvqYRa33hcARtElSicBKW9AXP3E4RyuPs9bGpO1aI
-	 yp1tlZSp9oJdA==
+	b=Q1KWpmQCGpmfz3QACSyidUD/aAsCJxap2qrr53quzZ0unKoDOHcWM7RXmcoi0KLI8
+	 4p6YaCne24pA9G3bn347neqSUhkXRAKDVDw+ymjb2IMZWVq4DrA7vMaHZOvicUgf2q
+	 ecl54HamsGt510K2rTjx/HSzm1ex1n/ZgYMiy9USxUefk+JYQNERWCuBruRlZf36Iz
+	 1/wv+n//3l1YUiJoyKqMHGzgJY0mXqvBQlyM9fo+zfjCCAYRlIabgT82X1GEC6o/7y
+	 0MMtNbd+V4K5tUmYC7fJ+VITwLVIQO3YDJwIqGMixfsjGUwW4+mtegzPf4N0NrUrzM
+	 j52hFQkKekPbA==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 6/8] btrfs: avoid page cache walking with no page ops extent_clear_unlock_delalloc()
-Date: Sun,  6 Dec 2026 19:43:29 +0000
-Message-ID: <e021c7cba0e11a7c23a2388a621cc774491a4a8f.1796517648.git.fdmanana@suse.com>
+Subject: [PATCH 7/8] btrfs: avoid page cache walking for single folio in extent_clear_unlock_delalloc()
+Date: Sun,  6 Dec 2026 19:43:30 +0000
+Message-ID: <c590ff3468631c6856aaa1c951d21fa36b2766ba.1796517648.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796517648.git.fdmanana@suse.com>
 References: <cover.1796517648.git.fdmanana@suse.com>
@@ -60,34 +60,44 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-If extent_clear_unlock_delalloc() is called without page ops (page_ops
-== 0), it still calls __process_folios_contig(), which walk the page
-cache to get folios, using filemap_get_folios_contig(), and do nothing
-with them, just wasting time. We currently have two such callers, that
-can pass page_ops == 0, for common (non-error) paths:
-cow_file_range() and nocow_one_range().
+If extent_clear_unlock_delalloc() is called only for the range of the
+given locked folio and the only page operation requested is PAGE_UNLOCK,
+then it calls __process_folios_contig(), which walks the page cache xarray
+to get a reference to the locked folio and then do nothing, since the
+locked folio is skipped for PAGE_UNLOCK operations. Such case happens
+in cow_file_range() and run_delalloc_nocow() for common, non-error, paths.
 
-So change extent_clear_unlock_delalloc() to call __process_folios_contig()
-only if it received page ops.
+So change extent_clear_unlock_delalloc() to do nothing if the requested
+range falls within the locked folio and only PAGE_UNLOCK is requested.
 
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
- fs/btrfs/extent_io.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/btrfs/extent_io.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index 448071339d62..d6ad5d4e1d95 100644
+index d6ad5d4e1d95..a69e1b4c448a 100644
 --- a/fs/btrfs/extent_io.c
 +++ b/fs/btrfs/extent_io.c
-@@ -495,8 +495,9 @@ void extent_clear_unlock_delalloc(struct btrfs_inode *inode, u64 start, u64 end,
+@@ -495,9 +495,20 @@ void extent_clear_unlock_delalloc(struct btrfs_inode *inode, u64 start, u64 end,
  		btrfs_clear_extent_bit(&inode->io_tree, start, end, clear_bits,
  				       cached);
  
--	__process_folios_contig(inode->vfs_inode.i_mapping, locked_folio, start,
--				end, page_ops);
-+	if (page_ops != 0)
-+		__process_folios_contig(inode->vfs_inode.i_mapping, locked_folio,
-+					start, end, page_ops);
+-	if (page_ops != 0)
++	if (page_ops != 0) {
++		/*
++		 * If we only target the locked folio and the only page op is
++		 * PAGE_UNLOCK, we don't have anything to do, so avoid doing
++		 * page cache folio lookup
++		 */
++		if (page_ops == PAGE_UNLOCK && locked_folio &&
++		    start >= folio_pos(locked_folio) &&
++		    end < folio_next_pos(locked_folio))
++			return;
++
+ 		__process_folios_contig(inode->vfs_inode.i_mapping, locked_folio,
+ 					start, end, page_ops);
++	}
  }
  
  static bool btrfs_verify_folio(struct fsverity_info *vi, struct folio *folio,

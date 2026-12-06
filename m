@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796537226;
-	b=mlrqwwYkRuyi3Qx+0QdJqerRIIP3eVyEKuT0mKK7prVkUqsFLdpvRzCZkngmM/q5+83/
-	 BbYH6OxmZwMgXAiVTTHrfOCMLjpB2e73cuoLSOH65cuyyXECh9jaXEdfOG8GX07aZLJ49
-	 1tWDNR1z13xxK8eaJ3ebDaoU74pgi86CBz7ZnHRdhsjhJlOFyvZZqDC2NVtyMnuIS5sAF
-	 TBS/G5FATUC9QQGeiopOyanXMfwzZ71PGe1g2aHau06eDJ3FWbXlCRZAmKEcdqdLLnap9
-	 7Pv+ZXLhhjTED6WRc+SkQSeaL/1WFe7xmvwhVegZLy27zwV8Rl0HtTCouYYbJwS3q1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796537226;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796538042;
+	b=T009QIjxvizNFc6MYJffn0om/PW77WR6/PtOtg7M5j5djt+XvI/Ah/4r4AvxckDqG6lg
+	 nhh0UCv/xMurWfhGUGNyvIGzVyugqYeVuoCs3+oilB5e0ocXVA+mX5pF3ZfHjd95OaeDG
+	 ySS2T7FYca+4+TIh0eVC65HbXhQFPkShIYiT00KNoWDcJGV1FWkNFcKDafJSz7XQ5zCHY
+	 AcBstv2OIzwLjZ1nNrCJCsoXW+7hp15zCFGJpX/zZ3vAazbrY6OjdaHt2O0hZssE4+aM8
+	 a+bJ3Vx2J1O8UrDn25dGxfvSZDzNrPYO6kjK/fmjf0qRxWxCroaqobKb5d1v1mC4NqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-	b=I2b3I2Gv21AtNtUXQjAu1264bcE3aL/fzN3ttO8hgUC4zARtnq7fDKoDRLcc7Ws9K8b5
-	 k1ULF6YgzqnLQUX/dH/tr/If/pu0RLYA+vG+gL18p2D5MynqI74wwveLNwtGpQk2DwJln
-	 KQLoczFL+5ETENtLGsDRpXPtd3ak6Op3dnCdX1ZIwsxOVTDAPEEpHuWV9r9AzZOpaf00p
-	 xrZqyTG9LrrcmOYf3WbwXI3sDYOaGYqVPZmiQVxht8s46U3JNlBvg+Aj2zGWp2mBlq8Vy
-	 NTocslC5KOkj2Eelzyn+lWrrUYpfgDQMj+3m/UJY/i9cdqQxD18XqZXEhzC0FogSs2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2a5eZBm8ziPfFiFhhydQe+vlXrqBvOKWfXpZsCyK8Bo=;
+	b=lkoHdFva5sM/x+KqVCnEqnFdN+w2pTPlEBv0PLYhO6xbQfXeRBju/JONbFVpyFlqAw4m
+	 FhT8eog29bqZPCNyzLB58D4bcWRiTcNSnKUOO6Lvvd1AhjRFx+XVpDw2P4ugkZwYm2iJP
+	 wxKRCuPHnlAC7YQkOXfaF6PF6A93GcY4NgrRIYJTvx9JSkZvwzYrIUJ72QHKTB6sfK37k
+	 sWYy4Uejzblj3idIWMTEKgEKVsgSL3x1ZX6/E/RjTQPBJUM7CbyP0eWO3J8HzTVnvb0Kw
+	 m5QYu44ZUp0aghDKNip4Hw8Np5z1Mv4Vy6YSf2W9Y3/1tqFbd6Fk/m6wXOqU7brqQnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zn1BfUtf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FE1606A31F
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 06:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FE1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EB4606A31F
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 06:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03EB4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaRB6IPY
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso1234073a91.0
-        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 22:07:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zn1BfUtf
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c52640e8b95so291072166b.1
+        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 22:20:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796538040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JEFhXPW1AIr9i3bFIz++BMW34DZhQvoNI8FRV4yMfH4HIhGWLWF3RQ5Zzz2PxrzXQw
+         mF2PykeZesBkItW0k1MKn6E2LX2DCvc7jEsH+gUUX1/JbtqpJut1Wkilr65KYTyiAUpt
+         lmVPR1CxzdAeYGELsrXzqvzf9a8ik1DTNKl8D7voJSVOTCQjXbLUtcitqG8bqbnqF1dz
+         O7uoi6tyfhF1WqkLdfffFP495BNKegxJLuhWqZJU8mTqjCCeNG3Fw2Rql1MUUhRvV7Qg
+         omxQ8F+eHZXcjLdQtpDJRoCeNqFAt+z9HZ1M3XKImaImIzSG2dmjBv9nED31vDuzYUhW
+         YrcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=2a5eZBm8ziPfFiFhhydQe+vlXrqBvOKWfXpZsCyK8Bo=;
+        fh=q3UYbTa5L9xWHxsJEl68zmFkAY/N+9igHMPhkDBJ86E=;
+        b=bnBaGi6qlslXRQuHmsD9+SF+IaPtBQg0b4iYvWahE/Vo5lDMC1tlA+IwpqklUvrjfc
+         1bmlWluJyIPWP13z/ohsLS+VXa86p8Ibmrg6UltNnx0pNdMzNY4zNYzO6pErbDMSmxyT
+         YpTOC/1lzWJ5Nng18qOO4AmeScQHsZTtsukEwTCiWCQQy60cobChOH84Ukbqo01YE967
+         M7q3AnmUcGZFWWNz5+Ymijo4Llh+ubdRyhaRrJ1HqWA0dn3OcbFcO+uRm7Kt1VLjh1V2
+         elK0S48DiSm2arlvv1UcNQQ4VrUQRJ7+KBoeTYtxvGI/2NOhB3J8NcpOYLaMDyFpf7Yf
+         ug9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796537225; x=1797142025; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-        b=IaRB6IPYhcwhUTzbuLclA+s9febA2WTvhga0q8rhniFmkOBMiZvWINv5A1RhqBGYU3
-         gTwDZ0qDcXlVVIh71xP1m8mmqTC698umZpAfz2rVLG0IBDI7fWfERqxklRSZPpKScU1Y
-         gUoA3Voxw0RB0v9y20YfaN7GyIltIuk4HZ2qEVvpLVNxW4CoLJAoq0+fwDfbwrXOXlbE
-         olVw4SXiEG677Kj2sioqFq+Vgow9L+iyqebwyYZPGl1hrltSrLvvu25oB8kpjSK1W1UF
-         D1nGo/Wbj6zm6YJAfziM5b7LBSn6d62MLz8BuAvovoqncN7j+MJfda4ebIY6MTkQPsCj
-         +rBQ==
+        d=gmail.com; s=20260707; t=1796538040; x=1797142840; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2a5eZBm8ziPfFiFhhydQe+vlXrqBvOKWfXpZsCyK8Bo=;
+        b=zn1BfUtfeq6wdLLCtHjIvjwQM+5wn7s+HeYPPufFDFXlzq1rinXN9pNyrpxSQb4Owp
+         oQ3vA+d0KRSdOtj3Cif+vTOpNzv6H5gKcwDDhhGCWzlHaVcZGj6TmKMX0F45+RCxMWVQ
+         NeUJvJzrg6Mr1VKHgb6KHxxqIH65mdys1K5oHwWRskS4NB10iuEGR6rz7DCNhLjTezHH
+         H06SUNBamAAZp6f6f0UtEFaq65vn1YpxgvPNuGMbJsBAoZczY90JT4r5vSmMZSiWsoHO
+         2OlDGcPBs7i9j9HpOLRS+VbuY2zc8A09mHvyvP2E5ryg5TxowIrktbD0vg8Nxurw9I06
+         F+7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796537225; x=1797142025;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQqnJOhEr+x1eHrNwvo3raih9d+USRWMci+nU0Rv2Cs=;
-        b=aCgPpPU/b72zUEvYT8PFD8h0eymrAV9BZE9c2wfXKpdtAOf9zYrILrog/z3vDHjjOo
-         6KTZyMF1gAxKRBPynvp8IC6uGMkw8PPk3EjWQ+aA4jLN5SiFZI/AtMWrO9Tyhshe2HhC
-         tOnzKHXRkMKc7N/DPUYKCUMc63d8f7IEl0uuVlAdu+p7Q7QSFwgCF2N0QV+ssp2IzU0C
-         d9n4JNRNdUtKEwgIeHTa7x3xvyE9yyZ2EfBk2+FtONbVNwBEaF4Zqf/KP3OqyPM6jXeA
-         8K/iGTbRPTCfXUwZ5G+RAgJdLeqd7zccvRYmj543HsihvJu1HBeiNz86u9xj4Jt8ABJg
-         DVNw==
-X-Forwarded-Encrypted: i=1; AL+hErH7TzLR4alUOQ3oBEcLlg8hoKmyVamjvD+qf0aEHhscMKREuUlv9vmo1AmQsWNG0X4Slwcr1y0WivjPEQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKQK8+PlecemVGVpTB2MscB9lsMCi9I6PgbcA/TsB+V/SY0hqW
-	5pMR1xHCbZBermKrFkEGwizsonCZzG4PkfZEmBxhuXwdfjWVkzcNxOnK
-X-Gm-Gg: AZFdTZfvyaoOtQJtrgza0m8GAsz7epbKbBvc0F2KzSSCejl4/h9GUevlZxpORNWUnqw
-	A9ZfJ4sSRmQUlZwY64LunDqEwXqoIQTfMp7XTFo8dpwHTr1i1boEzgAQNy5YjiCGpLG7cSxOt/g
-	23ByfHgcGsUac3hvoSfb/zsekX8gLnu9KGOgCyGTwC+1xF06gfNGUppLoEbrZwFGmf5tmqXJF65
-	iIavzI5A121D6UATpG8DCGhiAgUac/9ZmUeBkWU/CIIOvWJmRvichIZtoyI7Nhlwvr5quwZMw5N
-	3ngZEavketv0fCEgs1HC+qicPTO+gSb3Lroo6bvbGp1B/wvwTz+SSG6Wj9nSgC2xquWHzOMcS72
-	3LY2qjy0kaGgHymGm2nG8KLPimn0XA25SUSguJ4uClxbv10XyFDyZNAtrr7L3+b9sB0xCZ6ET/w
-	n4G+U6W/fW5EcwduUjXsui2pK+vcesP/q7vFlJHQR8YSqdYGUakYRxo5hbbLefSgST/bhauCKPR
-	wbnqp/26rQCrYe93WcKwOnNdOIScCV3cB/jelB0d5KhX+GCyhLHXGNeyUwWlE3zNld5SatLh6HL
-	ePeqqc8wEFhaMxKlLc9u1JOdM5Q7+LD55tiYoOtp4QA=
-X-Received: by 2002:a17:90b:4cd0:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b5e047a18amr4608106a91.0.1796537224746;
-        Sat, 05 Dec 2026 22:07:04 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13397305sm4177700b3a.44.2026.12.05.22.06.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:07:03 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	linux-btrfs@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	Daniel Vacek <neelx@suse.com>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] btrfs: free old device name after releasing device_list_mutex
-Date: Sun,  6 Dec 2026 14:06:52 +0800
-Message-ID: <20261206060652.4101624-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796538040; x=1797142840;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2a5eZBm8ziPfFiFhhydQe+vlXrqBvOKWfXpZsCyK8Bo=;
+        b=m3aVQyvsC/IMIH64pOTzYMJXTDdWHoJLki69S4V+cyc1RLQ66kz5Mn6dtVCMih/oGA
+         1sX6SRzfmQWnerUkfZlEg4/fA0IkbluLaeiSE/POoO1UqAhArs0cwK7LSGCtr6HFXtuf
+         aLAFjH3WZrp8TL440H4NftNjOzxYAgWQcp9qU/GFvOTydzuZaRxCDbdabmv1SSdmEmzK
+         itCJv8qwcbcQraaX1cufPYvgK18oiQbFtRhv50rHoTQY7+CAiaz8bC2iYmvppF4dvT15
+         gksBqHLdtP0WHZN2+PWdA4tQr5qlh5aOQ6SVbv8UXl3pHcO0TOQ78gy4oNiGlmRliOor
+         0yHQ==
+X-Forwarded-Encrypted: i=1; AL+hErE408FGrjkfICgacB7eYmJbcMiVrRwaxJeNErQtecteC+PQJTPgwVMZK40+Iu+WcqyiCJOaqezER9YKDA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gzM7cx5rE/S7mbxC8KDz4HvDu9JDvZKJ3NgYC3MSoJ4NwzLq2
+	anMAWfWVdj7L5YKd8E553VSTpkP5BMXpTHJCIfNzdX7N9pDx4J1W+ruruK0gTa7vkNxzlOQHEUm
+	i/ksBzzniQFneH9kLhhsy0L6lskewQq/nJFtoWfxHZauy
+X-Gm-Gg: AZFdTZeTv+yo9UKpQAXRZIqgdyILjgWFhc76TVacFvc1RKEsZLmh2BcXx1k4cefsma/
+	PVz/6KbEt3TcnmSh6oUO20Svwk4c+4nC/vF08PpQax/I0FOW+FeCrfzjpZzKe4BVbRmBflW12gu
+	oUIAcFt7spL2MThOgWdjyUkZoiRfZQD2dqgz/neih1qpjOBNB/u+qgjDZ4JGrfuqpOwTkBisWiP
+	z7Ud3/3nQRdB8R/6hfOznCwkYdC27Q8Be1RsqJ2HKkIfcxMFcqytQ4Gzt3/PIc0QPCyPKCIZnjc
+	8MBcoCCt0V5uIZYezlKI+aDqBiGFR4efK7XJQ8Sydjgw1h7VKAGaCiGE3f0xvv7Fe57q9oY90Dn
+	0hT6zrg2DqYVKKGIxAqzRQ2sFxl5ej1PriwNp2w==
+X-Received: by 2002:a17:907:8e08:b0:c52:7182:a6ed with SMTP id
+ a640c23a62f3a-c527182a749mr366172966b.30.1796538040250; Sat, 05 Dec 2026
+ 22:20:40 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -98,94 +101,210 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Sun, 6 Dec 2026 14:20:04 +0800
+X-Gm-Features: Aa3M54oQ9OfGhmYXJ1M5EhqsXGLAeDrORg0Sh6q5eJPkBz0XFPxL1UlZUEg5xas
+Message-ID: <CANypQFZOAxbWH+p6CmeNDX0pX9MYhNqfQ7AqVpxJZuvA=3s52A@mail.gmail.com>
+Subject: [Linux Kernel Bug] INFO: task hung in btrfs_writepages
+To: David Sterba <dsterba@suse.com>, Nick Terrell <terrelln@fb.com>, linux-btrfs@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Jiaming Zhang <r772577952@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When a device scan updates a Btrfs device's path, device_list_add()
-replaces device->name under RCU while holding device_list_mutex.  Since
-commit e8d58aef119a ("btrfs: open code RCU for device name"), it frees
-the replaced name string with kfree_rcu_mightsleep() before dropping
-the mutex, assuming that sleeping there is safe:
+Hi Linux kernel developers and maintainers,
 
-	rcu_assign_pointer(device->name, name);
-	kfree_rcu_mightsleep(old_name);
+We are writing to report a hung-task issue in the Btrfs subsystem,
+reproducible on the latest version of Linux (v7.4-rc5, commit
+fe6ff8d5d675).
 
-However, device_list_mutex cannot be held across GFP_KERNEL allocations
-that may enter memory reclaim (fs_reclaim).  During reclaim, evicting an
-unlinked Btrfs inode in evict_refill_and_join() joins a transaction and
-takes the superblock freeze lock (sb_internal), while write_all_supers()
-locks device_list_mutex under sb_internal to write superblocks.
+It is triggered by mounting a Btrfs image with zstd compression
+(requiring CAP_SYS_ADMIN to mount) when memory pressure causes workspace
+preallocation to fail, then writing and syncing a file while workspace
+allocation fails again.  Below is the kernel report:
 
-Unlike two-argument kfree_rcu(), single-argument kfree_rcu_mightsleep()
-passes a NULL rcu_head to kvfree_call_rcu(), allowing a tracking page to
-be allocated in add_ptr_to_bulk_krc_lock().  When kfree_rcu_sheaf()
-declines the pointer (e.g., KFENCE or remote-NUMA) and the bulk-page
-cache is empty, it calls __get_free_page(GFP_KERNEL | ...).
+INFO: task kworker/u10:0:28 blocked in I/O wait for more than 5 seconds.
+      Not tainted 7.4.0-rc5 #62
+Workqueue: writeback wb_workfn (flush-btrfs-78)
+Call Trace:
+ <TASK>
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x165/0x2b0 kernel/sched/core.c:7529
+ io_schedule+0x80/0xd0 kernel/sched/core.c:8201
+ folio_wait_bit_common+0x6cf/0xce0 mm/filemap.c:1327
+ folio_lock include/linux/pagemap.h:1216 [inline]
+ extent_write_cache_pages fs/btrfs/extent_io.c:2786 [inline]
+ btrfs_writepages+0x96f/0x2540 fs/btrfs/extent_io.c:2965
+ do_writepages+0x32e/0x550 mm/page-writeback.c:2562
+ __writeback_single_inode+0x130/0x1210 fs/fs-writeback.c:1809
+ writeback_sb_inodes+0x93f/0x1860 fs/fs-writeback.c:2120
+ __writeback_inodes_wb+0x111/0x240 fs/fs-writeback.c:2196
+ wb_writeback+0x43f/0xae0 fs/fs-writeback.c:2307
+ wb_check_start_all fs/fs-writeback.c:2433 [inline]
+ wb_do_writeback fs/fs-writeback.c:2480 [inline]
+ wb_workfn+0x983/0x1060 fs/fs-writeback.c:2518
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xca5/0x1900 kernel/workqueue.c:3580
+ worker_thread+0x8a3/0xda0 kernel/workqueue.c:3661
+ kthread+0x38c/0x480 kernel/kthread.c:436
+ ret_from_fork+0x509/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+INFO: task repro.out:9443 blocked for more than 5 seconds.
+      Not tainted 7.4.0-rc5 #62
+Call Trace:
+ <TASK>
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x165/0x2b0 kernel/sched/core.c:7529
+ zstd_get_workspace+0x25a/0x3a0 fs/btrfs/zstd.c:317
+ get_workspace fs/btrfs/compression.c:876 [inline]
+ btrfs_compress_bio+0x2de/0x470 fs/btrfs/compression.c:1021
+ run_delalloc_inline fs/btrfs/inode.c:2323 [inline]
+ btrfs_run_delalloc_range+0x198f/0x2080 fs/btrfs/inode.c:2410
+ writepage_delalloc+0xeee/0x1990 fs/btrfs/extent_io.c:1685
+ extent_writepage fs/btrfs/extent_io.c:2081 [inline]
+ extent_write_cache_pages fs/btrfs/extent_io.c:2834 [inline]
+ btrfs_writepages+0x1363/0x2540 fs/btrfs/extent_io.c:2965
+ do_writepages+0x32e/0x550 mm/page-writeback.c:2562
+ filemap_writeback mm/filemap.c:386 [inline]
+ filemap_fdatawrite_range+0x1a5/0x250 mm/filemap.c:411
+ btrfs_fdatawrite_range fs/btrfs/file.c:3872 [inline]
+ start_ordered_ops fs/btrfs/file.c:1492 [inline]
+ btrfs_sync_file+0x377/0x1240 fs/btrfs/file.c:1574
+ vfs_fsync_range fs/sync.c:186 [inline]
+ vfs_fsync fs/sync.c:200 [inline]
+ do_fsync fs/sync.c:211 [inline]
+ __do_sys_fsync fs/sync.c:216 [inline]
+ __se_sys_fsync fs/sync.c:214 [inline]
+ __x64_sys_fsync+0x12a/0x180 fs/sync.c:214
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
+INFO: task repro.out:10074 blocked for more than 5 seconds.
+      Not tainted 7.4.0-rc5 #62
+Call Trace:
+ <TASK>
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x165/0x2b0 kernel/sched/core.c:7529
+ wb_wait_for_completion+0x405/0x7b0 fs/fs-writeback.c:227
+ sync_inodes_sb+0x224/0xbc0 fs/fs-writeback.c:3072
+ __iterate_supers+0x24e/0x3d0 fs/super.c:953
+ ksys_sync fs/sync.c:102 [inline]
+ __ia32_sys_sync+0x94/0x100 fs/sync.c:111
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
 
-This creates a deadlock cycle and triggers a lockdep circular locking
-warning: a device scan holding device_list_mutex can enter direct
-reclaim and block evicting an unlinked Btrfs inode on a filesystem
-freeze or committing transaction, while an fsync() or transaction commit
-blocks waiting for device_list_mutex.
+Showing all locks held in the system:
+locks held by kworker/u10:0/28: 3, last CPU#1:
+ #0: ffff8880422a6148 ((wq_completion)writeback){+.+.}-{0:0}, at:
+rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #0: ffff8880422a6148 ((wq_completion)writeback){+.+.}-{0:0}, at:
+rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #0: ffff8880422a6148 ((wq_completion)writeback){+.+.}-{0:0}, at:
+process_one_work kernel/workqueue.c:3462 [inline]
+ #0: ffff8880422a6148 ((wq_completion)writeback){+.+.}-{0:0}, at:
+process_scheduled_works+0x95e/0x1900 kernel/workqueue.c:3580
+ #1: ffffc900004ffc40
+((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at:
+rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #1: ffffc900004ffc40
+((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at:
+rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #1: ffffc900004ffc40
+((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at:
+process_one_work kernel/workqueue.c:3462 [inline]
+ #1: ffffc900004ffc40
+((work_completion)(&(&wb->dwork)->work)){+.+.}-{0:0}, at:
+process_scheduled_works+0x95e/0x1900 kernel/workqueue.c:3580
+ #2: ffff888020f60100 (&type->s_umount_key#56){++++}-{4:4}, at:
+super_trylock_shared+0x23/0xf0 fs/super.c:642
+locks held by repro.out/10074: 2, last CPU#1:
+ #0: ffff888020f60100 (&type->s_umount_key#56){++++}-{4:4}, at:
+__super_lock fs/super.c:62 [inline]
+ #0: ffff888020f60100 (&type->s_umount_key#56){++++}-{4:4}, at:
+super_lock+0x2a7/0x3a0 fs/super.c:124
+ #1: ffff888020f66870 (&bdi->wb_switch_rwsem){++++}-{4:4}, at:
+bdi_down_write_wb_switch_rwsem fs/fs-writeback.c:397 [inline]
+ #1: ffff888020f66870 (&bdi->wb_switch_rwsem){++++}-{4:4}, at:
+sync_inodes_sb+0x208/0xbc0 fs/fs-writeback.c:3070
 
-Triggering this requires CAP_SYS_ADMIN to update a mounted device path
-via BTRFS_IOC_SCAN_DEV or BTRFS_IOC_DEVICES_READY (for example, udev
-renaming /dev/root after boot without an initramfs) alongside memory
-reclaim evicting an unlinked Btrfs inode.
+Following is the root cause analysis for this issue.  Note that the
+analysis was performed with the assistance of an LLM, and we have tried
+our best to ensure its accuracy.
 
-Move kfree_rcu_mightsleep(old_name) after releasing device_list_mutex in
-device_list_add(), initializing old_name to NULL at function scope since
-kfree_rcu_mightsleep() ignores NULL.  Because old_name is already detached
-from device->name, deferring it needs no lock and also avoids holding
-device_list_mutex across a fallback synchronize_rcu() wait.
+The hung-task report triggers because a writeback worker in
+btrfs_writepages() waits forever for a folio lock held by an fsync()
+task.  That fsync() task sleeps permanently in zstd_get_workspace()
+waiting for a zstd compression workspace, while a concurrent sync() task
+blocks waiting for writeback to complete.
 
-Fixes: e8d58aef119a ("btrfs: open code RCU for device name")
-Closes: https://lore.kernel.org/all/CANypQFYW2+Bph9unThdrYXsfHBF_-pQZjB4ry+_mNS8GGAX7Og@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/btrfs/volumes.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+In Btrfs, zstd compression uses scratch memory buffers called workspaces
+managed per filesystem by zstd_workspace_manager.  Higher compression
+levels require larger buffers, so Btrfs protects a single maximum-level
+workspace from reclaim as a fallback that any lower-level request can
+reuse when allocating a new workspace fails.
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index d297acfcf2fa..a78001fdf273 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -791,6 +791,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 	struct btrfs_device *device;
- 	struct btrfs_fs_devices *fs_devices = NULL;
- 	const char *name;
-+	const char *old_name = NULL;
- 	u64 found_transid = btrfs_super_generation(disk_super);
- 	u64 devid = btrfs_stack_device_id(&disk_super->dev_item);
- 	dev_t path_devt;
-@@ -899,8 +900,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 
- 	} else if (!device->name || device->devt != path_devt ||
- 		   should_rename_device(device)) {
--		const char *old_name;
--
- 		/*
- 		 * When FS is already mounted.
- 		 * 1. If you are here and if the device->name is NULL that
-@@ -982,7 +981,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 		old_name = rcu_dereference(device->name);
- 		rcu_read_unlock();
- 		rcu_assign_pointer(device->name, name);
--		kfree_rcu_mightsleep(old_name);
- 
- 		if (test_bit(BTRFS_DEV_STATE_MISSING, &device->dev_state)) {
- 			fs_devices->missing_devices--;
-@@ -1006,6 +1004,7 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 	fs_devices->total_devices = btrfs_super_num_devices(disk_super);
- 
- 	mutex_unlock(&fs_devices->device_list_mutex);
-+	kfree_rcu_mightsleep(old_name);
- 	return device;
+Since commit 330f02b136a8 ("btrfs: add workspace manager initialization
+for zstd"), zstd_alloc_workspace_manager() preallocates that fallback
+workspace at mount time, but if allocation fails it only logs a warning
+and still returns 0.  The filesystem then mounts with no maximum-level
+workspace in the pool.
+
+Later, when zstd_get_workspace() cannot allocate a workspace during
+compressed writeback, it puts the task to sleep in TASK_UNINTERRUPTIBLE
+on zwsm->wait to wait for the fallback workspace.  Because
+zstd_put_workspace() only wakes zwsm->wait when a maximum-level
+workspace is returned, and none exists, nothing ever wakes the task.
+
+The fsync() task remains asleep forever while holding the folio lock,
+even after memory pressure clears.  This permanently blocks background
+writeback in btrfs_writepages(), sync(), and unmount on that filesystem,
+and triggers a hung-task report.
+
+To fix this issue, we can fail zstd_alloc_workspace_manager() and return
+the error when preallocating the maximum-level fallback workspace fails,
+ensuring every mounted Btrfs filesystem has the fallback workspace that
+zstd_get_workspace() relies on:
+
+diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
+index 588d7af2953f..fe0fe3d79ba4 100644
+--- a/fs/btrfs/zstd.c
++++ b/fs/btrfs/zstd.c
+@@ -196,15 +196,16 @@ int zstd_alloc_workspace_manager(struct
+btrfs_fs_info *fs_info)
+  INIT_LIST_HEAD(&zwsm->lru_list);
+  for (int i = 0; i < ZSTD_BTRFS_MAX_LEVEL; i++)
+  INIT_LIST_HEAD(&zwsm->idle_ws[i]);
+- fs_info->compr_wsm[BTRFS_COMPRESS_ZSTD] = zwsm;
+
+  ws = zstd_alloc_workspace(fs_info, ZSTD_BTRFS_MAX_LEVEL);
+  if (IS_ERR(ws)) {
+- btrfs_warn(NULL, "cannot preallocate zstd compression workspace");
+- } else {
+- set_bit(ZSTD_BTRFS_MAX_LEVEL - 1, &zwsm->active_map);
+- list_add(ws, &zwsm->idle_ws[ZSTD_BTRFS_MAX_LEVEL - 1]);
++ btrfs_err(fs_info, "cannot preallocate zstd compression workspace");
++ kfree(zwsm);
++ return PTR_ERR(ws);
+  }
++ set_bit(ZSTD_BTRFS_MAX_LEVEL - 1, &zwsm->active_map);
++ list_add(ws, &zwsm->idle_ws[ZSTD_BTRFS_MAX_LEVEL - 1]);
++ fs_info->compr_wsm[BTRFS_COMPRESS_ZSTD] = zwsm;
+  return 0;
  }
- 
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
 
+The kernel console output, kernel config, and C reproducer are available
+on Google Drive:
+https://drive.google.com/drive/folders/1Rzi0mqFJKhABYjizpImIgFy182RRwk1T?usp=sharing
+
+Best regards,
+Jiaming Zhang

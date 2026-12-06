@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796580850;
-	b=zpd7hwNR82jU1tSe6BBcI2BHu2rAEGKegE/jmJ4axY+54cHoYS+ZvMmOSZpueufnsza2
-	 mBelLzeNL1QYx7hEVRggMcuwCa6lF+EfRjoXcPiuiH5P3tr3pgLy3zXBVmy14+SUczCTR
-	 bQsINdOa/Oe8AO5c9HIJFpv3dUOC50eJHkL4+Gso+Cf2WMsKwnA2eZRoHWxpgPA20n0ME
-	 n3D+Q5HTF/nW9uyyWbmxmd9mJUoRbIwbVgOBVmrFCa+l8Tmtorshmy0PrsnIUgBBEr7kD
-	 2sR7EB2c8jQjSC6mO+/8ZblbsvBVl2ZGNnf6w+FRxYVcQNq8CkwipaG3K7aeAzZQlbQ==
+	t=1796580849;
+	b=jSb0YdmxLmPhichyOxvZSBUiVeOIg3Mao/7UZhXrEi7acZ5B2jzFSXmdsGWzJHcPd+4Y
+	 vBcXRZK1h7bbz6poLgf62m84NzWpqpwJa+Ezl7O6SF3n0Dz+HVqCuSsOIFvwdeVU/dP1+
+	 44HC0YHHs00UPhKX7Y5wESXtIZo3XQOoDzkwj+QB5lc1ZJ4Ly9pLCR7sFAGdSNo3k8aD1
+	 Arsb/sFLkfrmfSpbFvHD+dhB2kdjGR/DiydSXSsEZGW0coV0+UW+DDozxdE2ZWXe9IHtS
+	 ok3uFD4/Vt/x/uFpDVwPTudbAI5xgqHwOXdhAzGwrwgnZfpgju/IIyUUxMwG04SWyYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580850;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
-	b=rVedVguG2EAFKIB7eKJfVPbqJg/OXq0cFnBotY7B/6ZFkY6offgMWzn+Skwa34ntGUNC
-	 SZUkc/Q34CtQoLXs7X7u3icKqD3uJT1LiftIvNGMdakgB+O20I3cjvJ2IdUw9IzEnyLB1
-	 9Hvo+i18RwAOiJ49oHGst6h0cf+SzxlJcnIlyblJQLoUad7Le7hkSyWhomMulrRqAZh7f
-	 2lKyZS5a7fOddrB7gvZAkK2IiJ+tJkTsO+gU67gF182jqzdX/YrZTwAJ1l+f0IizYLTAx
-	 klX6BusuEP6J0J3p9heOsB8j8UI/Wu3UxLtjjaWx8L/wxkObxY+ebRN/FfDixmbGnZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580849;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UK+eZNZbWSpTLaHqC5vOgU04bT3ASJjtYstW5qr9K8Y=;
+	b=edHJZeDwD+DJHqJ28G26QNcl1Xhjt2kT44M3bR+4mcIOiL1az1h7luY6ri5jpo0C+s2o
+	 EBWuHQu5Rgs9r+1yL/3w4vKFueldoKWijsSUygGMhYW+QQTpX2fd0fU8yhQyVlz6k1Gpr
+	 wCO0hobcaY+bA6mdDqs+kirtzh76ZAA9VnnO0450X35q8g5v82SoR8xxeqOfx6SuxWePz
+	 E2oUCGJ+QMiGjn/nUzKVfBQFVKkYTVJ+CMgSl//OHUMp/AhU/kSE2CiDaqbN0Q4BiWgfI
+	 LDEJTtZCyrInt7ckMPH8QDYg3zDTqN2kHgGD4CYd2foTLfWZam83yRtO/Nw+Xehmw0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FJYR/VFt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/wXNLdH";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2FD606A338;
-	Sun,  6 Dec 2026 18:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F64A606A31F;
+	Sun,  6 Dec 2026 18:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJYR/VFt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/wXNLdH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796580850;
-	b=q9Xz0hqRm6uIPqPrxwZarXU03mqILF8Eo2N0rZxZ0NE/21zHU00ENg0KaSsCOAuYjcjd
-	 wjvpEEEAuFSUh/Ma5EewJYdnf5Y06JQBnjGg/LRumfmkkCJOfLjc63bE242KpShiTOZNh
-	 fv7GfblxPTC92foVeNRR0g1vbZgpCMNed+LjzDFx0Z1PKdiB7QDwBeobI2rJCxiwk0hRx
-	 BQwBkxea2UB45+Cx0RUU1aflB6nBGadsg994kb7pLGjm7J1j6CEXwLW8lvDLLXBQYoVvn
-	 8tpD+Iceeq43WRIT0ioUCnjPsppc8KdAVnN1tjJqP6Ijz+GpEaD6XD3yqM+s+aiHdwQ==
+	t=1796580849;
+	b=GjCN5hWLv3yll4ElHlbsX9+5SgoEVMNWlVOGqIZFfP/V1Yf7vTp9AepJlklFwKm41g+W
+	 bZVh601YBOlPqvyu9ClRGdnP8PDN8t7C6mq0iv5IXHqFOtdsitV+IziI9WoXe34b2AhRx
+	 KA7Su34LOu0r3eotbAaWIR2LP52dOVVSlOn6fOKS+VDpzsrw6IqXnE/7PG0NIeSQfUx1C
+	 VwCr+8RnuusNtE/7JEO9OCe2WrN44tJEr/nqroEAXFJ/Ihs3Pag2+KaR+BznwCY8evuom
+	 yNLXXBUlEz49ruOanS3F/Vu+lo9a5Wg70jkehlooqoXATj7fiGZup6S9JGg9bDSA5XQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796580850;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
-	b=eoSDbxzm2I9rxtThduM5IkGzMUXnsP/BPIWf5E87F8nT0fFixE2c/Az8tuBZ50wu1bST
-	 Vt798XgfIHVM+CUEp/Pb2DFINTERBgvVt5DRcnWukUijEJUUCbpT3YbDSLV2VWd1wvcbQ
-	 /5Q3QwVTCVni1ufUNXVAWRzuarRYa3WoG1/jg2mRoFF8aTe5w/FUElC1ZrC01V7WOPz/q
-	 SvLLd3ZSmxm9PLDI2bUEQbsOJYhIuF8Mn8yjMsGk3LDlxeZyKJqXm4T1HSGqyxdQd18Hu
-	 UJTcHqh+SrSNN2ddS5bT1JX7JtE2Z8Lg+S14wmyqAFdDhh2uI2Wb2bMJ7PnlBb9CPvQ==
+	c=relaxed/relaxed; t=1796580849;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UK+eZNZbWSpTLaHqC5vOgU04bT3ASJjtYstW5qr9K8Y=;
+	b=ni+tDmdBEr2y1sgVMs0sFJpmXZz/lXZRTiASTIQUI/jJWfH2WR4ck5vqj3Nb+lZiGX2X
+	 7Nzgj9rb/OOFGJ3lkLDTJa89ikPaL6id6fYK4r1ydnQhb0ByLRUCsqnZlI0PnZbMjmEL2
+	 fyg6WRK8D3lfFspvVzYQJyKbjIe2zq/js/Sgmhqd/OzVk+0l2cUAxxOvqxyrQLvP61gPx
+	 aOAWuB1Aax4jyI+q/EtruYyyxqseCi5qsdxQ7I9MQrWouxdh07DRvDC6/6FgT3WE/0YZo
+	 vXMYql5M1jb4vMd6ph00pT+ABJncPmfoj1tJ8cCNPwsMTt82HSyfy5QnYyrZ0zMp9xg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 637101F00A10;
-	Sun,  6 Dec 2026 18:14:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B706F1F0092B;
+	Sun,  6 Dec 2026 18:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796580849;
-	bh=hhQA5vklcp0rgYmToACcjGyR8UOJmnZW7NRO+/p4y5M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FJYR/VFtJ7jWgxGu5dEJ1/3ILouU3LIDooiOEbH0xALfJzyHf9SYLlpng16QOZPjf
-	 jBem9nEZaLCzzbUMYvrKmh/eTEK/x7nSygsNkJgWqwBN0kZJoC3494gLMpsdxc1hQT
-	 1gilOWbuxM1TULmx+z5YpT0dLC+sr8GsLgKgkFoN8Vi0mk13mBz4Yc6CSXj4HGisYw
-	 /L1Vc+Mvu3ydcv5l8AzbcGZPyGk8Ld/cJ5jaupIQwA4usGguUX0fjV7sXCDuC8MbzN
-	 MRo3xigfUBP/MLh5SJacapVimDZBTuzEkPRIQGGGwOOWcj68uXMSFkZpJ1Zk3Fgw8l
-	 y3Xl0+EsPWgTA==
+	bh=UK+eZNZbWSpTLaHqC5vOgU04bT3ASJjtYstW5qr9K8Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=K/wXNLdHrsqWiI5jcVwkySbXXRw8nciAzHicHORMbXsLfBWfJpaGMMjnWXqI0ekHV
+	 QpqvNgJnUGEDYOTHbnnwkgtktkQlg/41+zqpDUZH6qiOKENRytrwhzVYSPIXJ3qG83
+	 Mu8I6o6iEgiH3tAiv/QLCiq9/W/9QNuj25TUONaF1N3OmJHkc4+OVaTe0dAsDFl0tD
+	 c2quGEF9wNEnmEm4tdO74erAky7wZPlc75hN0ZoIOfaSIAKOcV812aO+Ph/p5IieKz
+	 IFaAaFvh6pBkr8UDye7vk6JjH2a+wEn0gLVtJrgUNztIznwsIcq105bc2v615cmx0n
+	 A+NUNZ4Reo+oQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E721750845;
+	by lkml.kernel.org (Postfix) with ESMTP id 46DA050841;
 	Sun,  6 Dec 2026 18:14:08 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Sun, 06 Dec 2026 19:14:08 +0100
-Subject: [PATCH v3 2/3] btrfs: do not enforce qgroup limits on truncate
- transactions
+Subject: [PATCH v3 0/3] btrfs: fix two nbytes over-counts, do not split COW
+ direct writes
+Date: Sun, 06 Dec 2026 19:14:06 +0100
+Message-Id: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,102 +85,97 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-btrfs-cow-dio-extent-split-v3-2-cb9e447989c9@proton.me>
-References: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me>
-In-Reply-To: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OQQ7CIBQE0KsY1n4FqjW68h7GBR8+FqPQANYa0
+ 7sLunFlXM5k8jJPlig6Smw3e7JIg0su+BKa+YzpTvkTgTMlM8llKyRfAeZoE+hwB+MC0JjJZ0j
+ 9xWVQreVGoeBoDCtAH8m68Y0fjp+cbngmnatYF6gSAUbldVerj33qljZE8MWum86lHOLj/XAQ1
+ frrzCBAwMZw3JBEibrd9zHk4BdXYvXMIL+p9U9KFoo3eiWw2Sq7xm9qmqYXLh0oi0UBAAA=
+X-Change-ID: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
 To: linux-btrfs@vger.kernel.org
 Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
  Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3168;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3014;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=FkuwKfdtCSW1a3eOXhfKPJ+3ISwHyXlVW974t4ruCic=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzRpe//BFfZvLG29bzifOkmC+uWhDk3Yzj4d3nNvh/d9
- WXDp21aHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZgI0zmG/9EbWBwN4i/73Agt
- Y/V36w14uDONy3FxiFu43XbTC9lf+xn+iv/yvTGb3dGS906ejhvvLvOgpe/Va39cubl6M9/VO3u
- 4mAE=
+ bh=0Z0vPzDnVwW8GyyOs6GHMHAb/mVv2sCUUoGtgEXQTGA=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzRpe8/BvLly3w77eU13fvOjoKO49vXJ3YseWbU+KH5+
+ sYJpw91d5SyMIhxMciKKbJ0/L8R4hPy7dOyOK0+mDmsTCBDGLg4BWAiLeqMDL3+195/sMqdn3FT
+ dEcZ2z1DLg9G9VdNFdy9TJWLC/LO3mb4n7Tjvm3272odmTcpgey3VuUJsRUn2v1Qrnv2u9S9KuI
+ 3NwA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
  with auth_id=1589
 X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
 Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+v3 adds two nbytes over-count fixes before the direct IO patch of v1
+and v2. Both make "btrfs check" report "nbytes wrong" and date back to
+commit 2766ff61762c ("btrfs: update the number of bytes used by an
+inode atomically").
 
-btrfs_setsize() calls truncate_setsize() before btrfs_truncate().
-btrfs_truncate() then writes back and waits for the ordered extents at
-and past the new EOF, whose completion calls
-btrfs_inode_safe_disk_i_size_write(inode, 0) and lowers disk_i_size to
-the new i_size. If btrfs_start_transaction() then fails with -EDQUOT
-near a qgroup limit, no extent items are dropped, yet btrfs_setsize()
-resets i_size to the lowered disk_i_size. The inode is left with extent
-items past EOF and no BTRFS_INODE_PREALLOC flag.
+Patch 1: a reflink whose source starts with a hole drops destination
+extents across several transactions; the bytes dropped in a
+transaction that inserts no extent were never subtracted.
 
-btrfs_set_extent_delalloc() and btrfs_dirty_folio() assume such an
-inode has no extents past EOF and mark writes past EOF with
-EXTENT_DELALLOC_NEW without searching the tree. Since commit
-2766ff61762c ("btrfs: update the number of bytes used by an inode
-atomically"), buffered COW completion adds EXTENT_DELALLOC_NEW bytes to
-nbytes without subtracting the extents it drops, so "btrfs check"
-reports "nbytes wrong" (seen in 11 of 360 btrfs/232 runs).
+Patch 2: a shrinking truncate failing with -EDQUOT can leave extent
+items past EOF, and a later write past EOF then over-counts nbytes.
+btrfs/232 failed 11 of 360 runs without it and 0 of 384 with the
+series.
 
-Like unlink, truncate frees space and should not fail on qgroup limits.
-Start the truncate transactions with
-btrfs_start_transaction_fallback_global_rsv(), which skips qgroup
-enforcement and falls back to the global reserve. Rarer failures (an
-ordered extent I/O error or an exhausted global reserve) can still
-leave extent items past EOF.
+Patch 3: the direct IO change from v2, updated as listed below.
 
-Fixes: 2766ff61762c ("btrfs: update the number of bytes used by an inode atomically")
-Cc: stable@vger.kernel.org # 5.11+
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Tests on fstests@: btrfs/366 (patch 3), btrfs/367 (patch 1) and
+btrfs/368 (patch 2). Each fails without its patch and passes with it.
+
+Tested on btrfs for-next 14c2fa7e3d in QEMU with KASAN, lockdep and
+CONFIG_BTRFS_ASSERT: 953 tests (the quick group without btrfs/142 and
+143, which hang here, plus btrfs/366 to 368) across 16 VMs. Only
+btrfs/366 to 368 differed between the kernels; no KASAN, lockdep or
+assertion reports.
+
+A COW write still stops at a compressed extent and falls back to
+buffered IO. A full-block write does not read the old data, so it
+could extend past compressed extents. Is that worth a follow-up?
+
 ---
- fs/btrfs/inode.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Changes in v3:
+- New patch 1: update nbytes in every round of
+  btrfs_replace_file_extents().
+- New patch 2: do not enforce qgroup limits on truncate transactions.
+- Patch 3: cap a COW mapping at fs_info->max_extent_size.
+- Patch 3: after a short allocation, cap the later mappings of the same
+  write at that length (a 128 MiB rewrite into 4 KiB free space holes:
+  35318 extent map lookups, against 294169 in v2 and 32768 unpatched).
+- Patch 3: cond_resched() in the extent map walk.
+- Patch 3: extent counts instead of throughput in the commit message.
+- Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-split-v2-1-03c41b39af5b@proton.me
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 906b1cf3860..42a6d3ce06b 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -7877,8 +7877,14 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
- 	/*
- 	 * 1 for the truncate slack space
- 	 * 1 for updating the inode.
-+	 *
-+	 * Like unlink, a truncate frees space, so do not enforce qgroup limits
-+	 * and use the global reserve if needed. Failing here would leave the
-+	 * file extent items past the new size in place, while btrfs_setsize()
-+	 * resets i_size to a disk_i_size that the ordered extents we waited
-+	 * for may have lowered to the new size.
- 	 */
--	trans = btrfs_start_transaction(root, 2);
-+	trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
- 	if (IS_ERR(trans)) {
- 		ret = PTR_ERR(trans);
- 		goto out;
-@@ -7928,7 +7934,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
- 		btrfs_end_transaction(trans);
- 		btrfs_btree_balance_dirty(fs_info);
- 
--		trans = btrfs_start_transaction(root, 2);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
- 		if (IS_ERR(trans)) {
- 			ret = PTR_ERR(trans);
- 			trans = NULL;
-@@ -7963,7 +7969,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
- 					   inode->vfs_inode.i_size, (u64)-1);
- 		if (ret)
- 			goto out;
--		trans = btrfs_start_transaction(root, 1);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 1);
- 		if (IS_ERR(trans)) {
- 			ret = PTR_ERR(trans);
- 			goto out;
+Changes in v2:
+- Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
+- Shorter commit message; no code change.
+- Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
+  in 6.16).
+- Rebased onto for-next 14c2fa7e3d.
+- Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
 
--- 
-2.56.1
+---
+Ernest Borowski (3):
+      btrfs: update nbytes for every round of btrfs_replace_file_extents()
+      btrfs: do not enforce qgroup limits on truncate transactions
+      btrfs: do not split COW direct writes at old extent boundaries
+
+ fs/btrfs/direct-io.c | 83 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ fs/btrfs/file.c      | 14 +++++++++
+ fs/btrfs/inode.c     | 12 ++++++--
+ 3 files changed, 104 insertions(+), 5 deletions(-)
+---
+base-commit: 14c2fa7e3ddfa035a7c1521050bd8d94c3d37f05
+change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
 
 

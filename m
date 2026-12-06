@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538970;
-	b=LfKD7PU4LTwE1OCHGuEnKjd8N1MNsdgDIVg/cWnouk1gn5ORj5lLm3ue9FJgnAebM0VH
-	 6gWg8nfWeiPhh6QLJ2DKGzDT5QMRCBMB/BiCuavMxiU6RD75/cljiN6JsS6ieJjs5A/tF
-	 FWF+ul9lZ2fUVOCl7ZZizl+e7iIdJgaQLyZf1O0RDwWPZaK2mqe6Fluh7lc2SwWnce5/T
-	 sQRHyd+gGuIAqGRmj9XnCgZyS4Ho6k7Xvn6tpsXrgYVwHpA5Ll/9HgwnA6s/B3qicSSXi
-	 tTsUqqqxPk8yxmXoBKT+FTvQt9vcFStcAD94SHTD/VNWibSkPF5Ucjdc/qbY8YPJC0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538970;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796559524;
+	b=dh2kq9gVHVzAqlwdxgPWlAYRjnijhZK7jZeiGbdmOPEUwa3FLooJOm54U+ANjuG7z4VW
+	 IOGacOWv73SXs3oNUDB8+IEJtxBP8OyALj/BZ6TVlgchjxaPKuDwfNfaINDx31USy2yeu
+	 hoHPB8BGLS/w7EqhOgpqqzsiHl5YszMfjMgU6emuAGCR4GxrrEG9yvC0Dwy83XCMdLKaq
+	 ELYbXIAOoY7PmyMzaT27bPoBsvLUoKGX6JAkocsLbtz6nH0eBl+jAUlWdWqBBuZJusHn7
+	 8xzkvPuD+lceiOGW/lDs0uj0QsLdADgJHiFDyWwC4TaqU8Z6s4//XzRJPCoVjcE4iaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rkMWnW/1i922YKoE/gbu6EX2roySc9QFMZh1itxxDzY=;
-	b=yWz7kzzTyMR7P6EAv0iJlpu2QJwCRvKln9feCqwHplUXo1bJRaziyDgLm+KWIyf2O6es
-	 siQTuMk9kYafps7qkSWCnRxyih/Ry95ZAWp0vPMifqrJiZrnWluUhagB7ihu1sUk0zRNJ
-	 n97b9M1pgzK81Cv5aUFM6uo0NoZQ1LZ7xgedfbgBjeOW820rPkwVMLmscrDWTAF7dY3qN
-	 W03IvhtZU9C1FKmLwpKLRCYLn2khQBzgvyoytfaWUcGUJHTJp6jcFK9Dir5BFggK1xQzA
-	 Hkcx/PkI8qfhXRwFNoH3gExo+FYVt+XKvgZyBp+gdHhwQKPIs4ThAx7cLApLbhQQXjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BaN2Mjke;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=o2wxbvdtzq2FKd3KdY6MfR+iW4cAc1aSBhaDkvdj5qE=;
+	b=xh1lEx26NMIf3gaAUBn3YxYtBzOWmLxmbXmQ9Qu4EsJGbkSrpKZbOyugOOP3KHdufkjZ
+	 sphQ/eTnf3jzfOlGpRxkSuNq9xaFjrrr1g9u8uDVOgawSCb/ATXtX/aCwGHqokwf/XyuJ
+	 CMcDi7/Hi9szOI7xJV0siULW0Yld0EnA5SCNl1H+3kBowLy1vhgZFcejXneqfmLGQp1Xf
+	 0zS6ebi2YyMtMqs0CySTEgbvWb9W1SJrwiEGMnYXoFIkQCr10sq/9tnuqGNekyldnLIDQ
+	 RP3dl+YWFNcOJQyXJ9mfjXktSZycRS894dQvS391LlruJEeJMiSztkzraeOBaB8HhUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+AfVmpN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3144606A31F
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 06:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3144606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A243606A333
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 12:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A243606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BaN2Mjke
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso2478054a12.1
-        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 22:36:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+AfVmpN
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c54f99933e8so122654566b.0
+        for <linux-btrfs@vger.kernel.org>; Sun, 06 Dec 2026 04:18:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796559523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TDEPYw7nqdJt3lDQ7KVMgX/d4LhlTNQ0LdgsR5RHZBQUGTeA8GHVzpS+4kl8/M/RQr
+         xP4VFK59bjoqlV7BxvwTtI3UrkIi/5+wK/VKuttZ9x5FR3teV0L5aMVS1o2rJOMt92bT
+         48rlIJPe3Is4lZ4nByRbqVectvAQa67zugxGwzFPffZSWKznvdYoaOosPdz2zQbrXO+d
+         K4KKMdB5Y9bJo1DbVwI8qTBbFWIJT5lNQfMqC55s+7jmg2DRNMIwjF04hK/KJeV7vn6G
+         n1W0ZvkKwEJEv2JlP64ucinbfOY5yCpqx+5JiPvYMWcAfl2Oy1gTDqU0QCY4+iErys+7
+         3+aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=o2wxbvdtzq2FKd3KdY6MfR+iW4cAc1aSBhaDkvdj5qE=;
+        fh=LNKepEH+wHgJ1m5fa6jIJCd/vU+YxDJ2dHtWynqbHxk=;
+        b=Xr8M4P29/0vfnNjyx4bOUSsy4x5cvRxOSM2dad3IdwsuknHP7Tt4U8d0zHTSfxUFsB
+         Z56JlOy4EmkrQhA1mT/MOF7GbmpK45FbOrtiDLCpvMVHJd26OpfeJ6Ixn/PLvD99+EF9
+         fW4ngLV+2xuDR80o7/M9AAeqAWEmCkpfEPx4tTXeHg6e9UhYIFf9bl1WmlpAMsscMcfM
+         y0LkX8f6PvfGHdFxsDeCs0dqJjeuEZkw435pkzpRKTsIoWm8ltz0/ZZ4zvyI1SxP4Z18
+         9xn/Z0Y82gbL3JYChdfl+OHeCHM3QgZ9TsZjKTKyDNGO8XymvDtq25j08p3tabKofJVw
+         okHQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796538968; x=1797143768; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rkMWnW/1i922YKoE/gbu6EX2roySc9QFMZh1itxxDzY=;
-        b=BaN2Mjkeq9469eaSZdBTK73H0O0922e9CZfeS/lxpbXQeqNeIWgBpni+bfSw7h7fRY
-         XVAds66/qo2cT2eLB+HXNkzFzv8p6dO+cuS4OWwuTs9xSxboG0r/u1WMIYQu5lpzFidx
-         OxRQR04YHQviNhuH84h+fxXE3tMXsa3G7+U3tzgVJROSGa03ttcsz8WnAZFBdte1v/jK
-         B4k41ETJsCRggftwxxybM4Sna/zRYfDvFnc2D/sjTJWHiL9w9KMHH3000K1a7ic+iSWD
-         vol5Eoxi8SHneJO/V6NCAlksHviIFILl8vbwh7SPB9IYnH/4W/kmhCupmOxQHS1JOCtg
-         IfVw==
+        d=gmail.com; s=20260707; t=1796559522; x=1797164322; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o2wxbvdtzq2FKd3KdY6MfR+iW4cAc1aSBhaDkvdj5qE=;
+        b=v+AfVmpN1GBicUNflhpiZS0AqWG+P3mgudrGnzM0vZWnNOl5Gw/sHCUo1VXIMeJn47
+         4FEx8uVbY239lEuwpj8ipw2fiIOYPaAqRg2gjJ+oN/7m8UX9cFiMcsKiyEsWa5BlXulA
+         wVLqoeLG5iYo+lRa1GCi9JxVwtIGRouShA+AlXlZnT3rMPYDrs0Jf5FpLCMP5TmcpY9X
+         jhWxjKzV5+HAxgeMmYRwZ8AYXn++vnUFa5YHOB2H/OJPEp20OOaKWvRGvSXu+hUKN5cB
+         Fy7Pnlwpd/1nMuBhFuZyGk9HcL5ysrCgnD85WQ277j91pv66LrvSf3hhQ38wHI9Gks/a
+         IRQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796538968; x=1797143768;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rkMWnW/1i922YKoE/gbu6EX2roySc9QFMZh1itxxDzY=;
-        b=QtYY9dz4vDbRq0P8Il/n8EH0IrMyoiq1f2FZbASMC0QLJMDZ+TZXblPHorVRv8EAde
-         2UUycZm/xTZTglqv4QylW/IHsO6m+OEpBpadWGJJ+d0Uw28tckfFJj7b9Sr6njLRwr5s
-         n9lg8c+X2M2gFpCFDOFCkbaDwc0H5gLz3PhGKXzxqAAFXg8KeDtvdF94Oc+bQfvDW/YS
-         /Kk89EOABh41EdPod3NdG0Dd3dY66AmkDOuRzzLLZSWV5iuRQMt+5777wbWmnOG+tc48
-         vV7wc2VzSRwxq5Bp7WNtNqtE4rwVCDU9SkLDzV+UUf+SIvQmtUIKArX6+cS1N4vo6jK7
-         pqAg==
-X-Forwarded-Encrypted: i=1; AL+hErE/cpv0o9+u5LPFdlOROZm/+I+sL7+oBdQncdN2D98hXSShVnN7LBC+hiIHBzd0Cv8HNfXh8FJWWgG86Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEths//vNik36Z4AikN0TDZjgbhAgL1Pdn+wslEtBArin1wAT8F
-	193Z6bn9zCY2pXq+MitNgxnElseUALSBqVjM1Fg5j/IkYcjsc2IwhOQH+B9+/ExJy7U=
-X-Gm-Gg: AZFdTZcEATT+babHyohTDoYJqtWEkc0QkJCdY9Y52C8fkt11OzxhFZQiBEpDbkzTKBd
-	e9iAwDrEZVgWgSrRg5GRNfxwVBWuDDcjHfze7GGQ2Rmw6qjo9nlUfVRlpOrQWGT9m9bdkeYrg0A
-	2R9xXRFR/i/wnBcQrw0hCb3i307gg6pm/7TY0I3PSNGCfHL2iD2ciZ829B6yE30AJMUqhla9fUc
-	65KJG1+ClO9o9NY9eX1KPHztp9MBMkMZHSx064AHqGYXzqfVOD3ZrtxCARBBKKGL3P0A85+ZiOR
-	ssEAgktRMiTiZiJVULjhzUC9nA2h+vGJqMs0rckfqwaw/608uesZqirvQjH7eC7lI6Cp0ZpcxN3
-	h5v0xI4loyUn/1CBaO6XHpmzb+ojWJmqROuxEud1eCDM/rb40008fLKVQ5X+rwQHnElg3Sojgg4
-	1wbHYE/iMRz/OKZXptgGJeMAAJ6xUIcGI8brtkIsFtv4phPAYKbwdBgtyde7/NNzb1pCUFiSEgU
-	Gk4+Aap+VIcLv/btQhhnPqjw8AEmkhi/NzNwKErd7qEtXfk8XEHK9GlzQWJB4aXGd4gi1vcd62p
-	/RNt8qtNZzi7JVOrF1xU
-X-Received: by 2002:a05:6402:1f02:b0:6bb:3e3f:52ec with SMTP id 4fb4d7f45d1cf-6bcc1645ebcmr3809411a12.22.1796538968198;
-        Sat, 05 Dec 2026 22:36:08 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm17574440a91.7.2026.12.05.22.36.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 22:36:05 -0800 (PST)
-Message-ID: <606006f9-f96d-4ee4-8876-c6902e925fb7@suse.com>
-Date: Sun, 6 Dec 2026 17:06:00 +1030
+        d=1e100.net; s=20260707; t=1796559523; x=1797164323;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=o2wxbvdtzq2FKd3KdY6MfR+iW4cAc1aSBhaDkvdj5qE=;
+        b=ThcvMjc/rUO0uCrf7tDXOZn5LR6ISQb10UCQ5FkWrpPKbuNVMvL8R3vRkf3nV9EgOu
+         qp6MNle2dGxT1LPTWwk/qSV+FwAuMvbB1tBo6KBDXWxjeWhaAnfejSCa4Fut2KMtUmPl
+         RQf/VbNF810cuWAjGKib/lVVVFv0+koO2Kw54g40Okl1EGDkosFF0ig07kKGVfY0rOym
+         ueVXYrGzYYoPAnO04DNGBuEDEi/NA8Zdk2AR0+6ol6UHbPxCfcNXIO3Byz2/9LHXqxn5
+         fAyUE3pYXnZ6PLsNIfyXtXjsJFptcci977aWA7m8C3q8+FkNJyVBKKxVYZQbwtgztqEd
+         spNA==
+X-Forwarded-Encrypted: i=1; AL+hErHFzFMpW+p0BFtcYbu2wNG2XMfedLPsGQSOvoWfN3nm26c403BryDeqahaasFg/hpQyH/M6kwnz/e4LIA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FavB0vt7RNxr4lfkIIxGB8ql18pRsQ8o8IMAHr2RNztzdWioj
+	BoAoKrlh3KmeAua2kC9go1priQ6EbbllMiwMLn/3mMeaPJIws3Rsn88i1t7REyeufwpxnd2oDeB
+	xleHDtoTJAna+Np8AaMJ2li95NreLznI=
+X-Gm-Gg: AZFdTZd1E9h2RHUU3MEiUslLcWVf8fINdkG3CrSLEhhwKZe1flIN1MnpxNE5AhKFtjy
+	zzROBUMxD5BDm2lTijGVaBF1+slsJ+g4+JqHQRggT9dDZ4x6Y2ffA/tmZOMwSeUlfzMW0mRD481
+	EDvFNCE7W9DQoVhRn4SZvFVhTUed5x3iQt2e7XozsZIxLJLaZbVZVTlTZCewb8cS5wmJF7mBDpy
+	ZETsrfQp/4Vf32//Hwtm+AtnqscF9lJuzo8V4kZjCb53+HdXdeEGyQHOcuku8JEi/PHDC7CLLQn
+	TNxwmxHALVfkfZOuUvb5OaTzASRb1TWhnOIMLBZxgjNCeLoYNc/anDINuBp3ZdTPTFsJo19L8aJ
+	pH0ALV6mxTOv8isnoGMkKKCLsaqqrd0GSh+/l4g==
+X-Received: by 2002:a17:907:d24:b0:c52:7560:ba91 with SMTP id
+ a640c23a62f3a-c527560beddmr403755366b.44.1796559522367; Sun, 06 Dec 2026
+ 04:18:42 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,66 +101,161 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [Linux Kernel Bug] INFO: task hung in btrfs_writepages
-From: Qu Wenruo <wqu@suse.com>
-To: Jiaming Zhang <r772577952@gmail.com>, David Sterba <dsterba@suse.com>,
- Nick Terrell <terrelln@fb.com>, linux-btrfs@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org
-References: <CANypQFZOAxbWH+p6CmeNDX0pX9MYhNqfQ7AqVpxJZuvA=3s52A@mail.gmail.com>
- <a92b9c06-109c-441b-8dda-57451c51ade4@suse.com>
-Content-Language: en-US
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <a92b9c06-109c-441b-8dda-57451c51ade4@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Sun, 6 Dec 2026 20:18:05 +0800
+X-Gm-Features: Aa3M54qXPC8DYAAjg2CQb6XUw3Qwcsc7TtsIlwupZwZEhV0DNfEquJUkV5Qlwas
+Message-ID: <CANypQFaT-R48PR04tTZRETT+QHN2T4rUD2vfg2Si5gb4_W2eCg@mail.gmail.com>
+Subject: [Linux Kernel Bug] WARNING in alloc_eb_folio_array
+To: David Sterba <dsterba@suse.com>, linux-btrfs@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Jiaming Zhang <r772577952@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Linux kernel developers and maintainers,
 
+We are writing to report a warning issue in the Btrfs subsystem,
+reproducible on the latest version of Linux (v7.4-rc5, commit
+fe6ff8d5d675) and btrfs/linux for-next branch (commit dd710377456a).
 
-在 2026/12/6 17:03, Qu Wenruo 写道:
-> 
-> 
-> 在 2026/12/6 16:50, Jiaming Zhang 写道:
->> Hi Linux kernel developers and maintainers,
->>
->> We are writing to report a hung-task issue in the Btrfs subsystem,
->> reproducible on the latest version of Linux (v7.4-rc5, commit
->> fe6ff8d5d675).
->>
->> It is triggered by mounting a Btrfs image with zstd compression
->> (requiring CAP_SYS_ADMIN to mount) when memory pressure causes workspace
->> preallocation to fail,
-> 
-> Test again on the latest for-next.
-> 
-> There is a patch changed the zstd workspace behavior:
-> 
-> btrfs: zstd: use a dedicated hidden max level workspace
+It is triggered by mounting a crafted Btrfs image containing directory
+entries whose inodes have link count zero (requiring CAP_SYS_ADMIN to
+mount), caching those dentries via lookup, and driving memory pressure
+so kswapd shrinks the dentry cache.  Below is the kernel report:
 
+current->flags & PF_MEMALLOC
+WARNING: mm/page_alloc.c:4837 at __alloc_pages_slowpath+0x129f/0x12c0
+mm/page_alloc.c:4837, CPU#1: kswapd0/94
+Modules linked in:
+CPU: 1 UID: 0 PID: 94 Comm: kswapd0 Not tainted 7.4.0-rc5 #62 PREEMPT(full)
+Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,
+1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:__alloc_pages_slowpath+0x129f/0x12c0 mm/page_alloc.c:4837
+Call Trace:
+ <TASK>
+ __alloc_frozen_pages_noprof+0x3f8/0x450 mm/page_alloc.c:5523
+ __alloc_pages_noprof+0x10/0x100 mm/page_alloc.c:5545
+ alloc_pages_bulk_noprof+0x6d5/0x8f0 mm/page_alloc.c:5362
+ btrfs_alloc_page_array fs/btrfs/extent_io.c:691 [inline]
+ alloc_eb_folio_array+0xfc/0x410 fs/btrfs/extent_io.c:715
+ btrfs_init_eb_prealloc+0x1de/0x3c0 fs/btrfs/extent_io.c:3790
+ alloc_extent_buffer+0x1538/0x26f0 fs/btrfs/extent_io.c:3863
+ btrfs_init_new_buffer fs/btrfs/extent-tree.c:5264 [inline]
+ btrfs_alloc_tree_block+0x27c/0x1110 fs/btrfs/extent-tree.c:5377
+ btrfs_force_cow_block+0x573/0x1d10 fs/btrfs/ctree.c:501
+ btrfs_cow_block+0x3cf/0xa80 fs/btrfs/ctree.c:696
+ btrfs_search_slot+0xd49/0x2ca0 fs/btrfs/ctree.c:-1
+ btrfs_truncate_inode_items+0x44d/0x1ec0 fs/btrfs/inode-item.c:498
+ btrfs_evict_inode+0x91d/0xe50 fs/btrfs/inode.c:5650
+ evict+0x66b/0xb90 fs/inode.c:829
+ dentry_kill+0x22e/0x9b0 fs/dcache.c:857
+ shrink_kill fs/dcache.c:1317 [inline]
+ shrink_dentry_list+0x209/0x310 fs/dcache.c:1334
+ prune_dcache_sb+0x10e/0x180 fs/dcache.c:1416
+ super_cache_scan+0x36f/0x4b0 fs/super.c:225
+ do_shrink_slab+0x6e7/0x1100 mm/shrinker.c:452
+ shrink_slab_memcg mm/shrinker.c:569 [inline]
+ shrink_slab+0x7f4/0x1170 mm/shrinker.c:647
+ shrink_one+0x2fa/0x780 mm/vmscan.c:5327
+ shrink_many mm/vmscan.c:5388 [inline]
+ lru_gen_shrink_node mm/vmscan.c:5466 [inline]
+ shrink_node+0x57f4/0x60a0 mm/vmscan.c:6472
+ kswapd_shrink_node mm/vmscan.c:7265 [inline]
+ balance_pgdat mm/vmscan.c:7436 [inline]
+ kswapd+0x1496/0x2eb0 mm/vmscan.c:7712
+ kthread+0x38c/0x480 kernel/kthread.c:436
+ ret_from_fork+0x509/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
 
-And update the memory file for your agent to test against the 
-development branch, fetched from MAINTAINERS file, before sending any 
-report/bug fix.
+Following is the root cause analysis for this issue.  Note that the
+analysis was performed with the assistance of an LLM, and we have tried
+our best to ensure its accuracy.
+
+The warning triggers in __alloc_pages_slowpath() because Btrfs allocates
+folios for a B-tree metadata buffer with __GFP_NOFAIL while kswapd is
+performing memory reclaim (PF_MEMALLOC set), and low free memory forces
+that allocation into the page-allocator slow path.
+
+During memory reclaim, kswapd (or a direct-reclaim task) runs with
+PF_MEMALLOC set and shrinks cached dentries via shrink_dentry_list(),
+dropping their inodes and entering btrfs_evict_inode().  When an evicted
+inode has link count zero, btrfs_evict_inode() truncates its B-tree
+items via btrfs_truncate_inode_items().
+
+Truncating items modifies the B-tree through copy-on-write, which
+creates a new metadata buffer in btrfs_init_new_buffer() and
+alloc_extent_buffer().  Since commit d1b5c5671d01 ("btrfs: Prevent from
+early transaction abort"), extent buffer allocation and page-cache
+insertion have passed __GFP_NOFAIL without checking PF_MEMALLOC.
+
+Because btrfs_init_new_buffer() leaves supports_nowait false,
+alloc_extent_buffer() calls btrfs_init_eb_prealloc() with nowait false,
+which sets __GFP_NOFAIL when calling alloc_eb_folio_array().
+attach_eb_folio_to_filemap() likewise passes __GFP_NOFAIL to
+filemap_add_folio().
+
+A PF_MEMALLOC task cannot enter direct reclaim to free pages for itself,
+so a __GFP_NOFAIL request under PF_MEMALLOC can loop indefinitely in
+__alloc_pages_slowpath() once emergency reserves are exhausted,
+triggering the page-allocator warning.
+
+To fix this issue, we can omit __GFP_NOFAIL in btrfs_init_eb_prealloc()
+and attach_eb_folio_to_filemap() when PF_MEMALLOC is set, and return
+errors other than -EEXIST from filemap_add_folio() so reclaim-context
+eviction fails cleanly instead of issuing __GFP_NOFAIL allocations:
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index b2739838c646..12918ecd331f 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -3646,6 +3646,7 @@ static int attach_eb_folio_to_filemap(struct
+extent_buffer *eb, int i,
+  struct address_space *mapping = fs_info->btree_inode->i_mapping;
+  const pgoff_t index = eb->start >> PAGE_SHIFT;
+  struct folio *existing_folio;
++ gfp_t gfp = GFP_NOFS;
+  int ret;
+
+  ASSERT(found_eb_ret);
+@@ -3653,12 +3654,16 @@ static int attach_eb_folio_to_filemap(struct
+extent_buffer *eb, int i,
+  /* Caller should ensure the folio exists. */
+  ASSERT(eb->folios[i]);
+
++ if (!(current->flags & PF_MEMALLOC))
++ gfp |= __GFP_NOFAIL;
++
+ retry:
+  existing_folio = NULL;
+- ret = filemap_add_folio(mapping, eb->folios[i], index + i,
+- GFP_NOFS | __GFP_NOFAIL);
++ ret = filemap_add_folio(mapping, eb->folios[i], index + i, gfp);
+  if (!ret)
+  goto finish;
++ if (ret != -EEXIST)
++ return ret;
+
+  /* ret == -EEXIST: a folio already lives at this index. */
+  existing_folio = filemap_lock_folio(mapping, index + i);
+@@ -3751,9 +3756,12 @@ static int attach_eb_folio_to_filemap(struct
+extent_buffer *eb, int i,
+ int btrfs_init_eb_prealloc(struct btrfs_fs_info *fs_info,
+    struct btrfs_eb_prealloc *pa, bool nowait)
+ {
+- gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS | __GFP_NOFAIL;
++ gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS;
+  int ret;
+
++ if (!nowait && !(current->flags & PF_MEMALLOC))
++ gfp |= __GFP_NOFAIL;
++
+  ASSERT(!pa->eb, "unexpected non-null eb: %p", pa->eb);
+  ASSERT(!pa->bfs, "unexpected non-null bfs: %p", pa->bfs);
+  pa->needs_prealloc = false;
+
+The kernel console output, kernel config, and C reproducer are available
+on Google Drive:
+https://drive.google.com/drive/folders/1eHY4rw7P-2EZz0WdlDfZterVglLdY2bU?usp=sharing
+
+Best regards,
+Jiaming Zhang

@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796559571;
-	b=lyRkDg3aY5X6NB0e/qxmrjFffJutsEO24x/sjCXdoxTWvtY7QGJ6sj0sninE61N5aBi+
-	 kl1m+Q09TmJRV7+E9XgigGD4wHDwLzf6MagQEA8AFKoy/GNhRNvspPujJCY/vOhQfuCRq
-	 F6PQ5sYlEKnOW2T0oNm+FENI9+obrfhA9xiITCjnO3/H/6t38/0aMedcYgmdxXhu6sfle
-	 7SIuTpT29Rm3Yh9dHpAyDjWcplknDK8lLO+WApbMwaEmRdtl564MCsQ7wqiCHv+k7psDG
-	 mQufYnG7TzhIecdBwd5LnKHnDwjNSqSENO0LGRmjZyL0k44+LQoDrilZ11dftZN0l8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559571;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796559623;
+	b=UKhmDhOJvOgoD8QZaYx8jAZ7C/j23e990o2zFd5d+/I1GcSR9k/TzdNzvfDwWclqlkf2
+	 d4UB5tQu9keGAYg9deRPPIs0ntIZUVJRqkgYH1EazBZeHyvLRwAmGD4mqy4Ibf4tlOrcR
+	 y91lu5AEttaV2LHUeJt38k8Oe1rhleX8MawsMVXgNExsBE7wwpYkSj9W67kdnZao7O2Fn
+	 WVPpHnqOwBwvMUQ9LnIN9kqeO0y0O3swgWCL+h3+bjDbZv7KeYpcI+noo2co8RDfxNOb8
+	 bHsspA0El/I+UX00KRfNXz4seLU5Tb01UrjAjucRvuvTu1z9vLuOV3Iexc9FucIhWqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
-	b=K6HWb+Tqmy3ivAHMNl230whjhX/Yf4syj9z6P7kbHNpn3/d5272h5SwAj9S9WfuurK9e
-	 Q4OE+t3ocU4PUHhlPPiiMxNk9bnj7i/eymRfBexaa20P8Z+M0P5jjDKcyeGuXtmry6cha
-	 U7LT/PdjIP3whRFAepyKa/u8JrvurAvaL88pcBa9qoR+XfBvnFVBD7VVlzWSD7Fhgrm/b
-	 OBujIRrBv1sucyAj6P9Xrbiw9jU5LK/GdGaKXgUTtLFBkp6rBh8NmENcImk+XePnFfRI+
-	 zhIqDyaYgY1WQhCyC3HWq8YQk9IVDZqAqz/Q8lY1aSYMBuat+3n0yQxS1TPAm4KHvmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tJidGOReTvjkDMP09JH1r2n/v3RdO8gMKdc44hZFQOQ=;
+	b=3RAn5UDJGNjv1ocdAa6xeQ8sTYrCSedFM7Z7otParEEkpnecNR5Tuic3PjlSPjFcZy29
+	 BGD4sUBwUym8ClM64ep7CC50FU9aXgbqazwXu/wfoWBWUzbq5BZRU17YEMV7pZu0v6ZY3
+	 MewoRfJ87LC+6uAafdJtXLtWD4yTi2NBiP+fy8DnPuKKHxiP0ZySzFDmz/f2T18Etqlpc
+	 Xh0UOZCZZe8XyUDU2pWSFCB4epk0THBSRj2M78kfOPQjvSVT45++P4w2nfG3yHqEa0BGV
+	 HDAh4dUf3VwoUl0UlonkZ8MGYsLe68HeKxeUY9P6E+uJVkQjUqDzPY2uuQOp9xZYpOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVvsu+V7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTRS5qnz;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA12606A322
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 12:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA12606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB95606A321
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 12:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB95606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVvsu+V7
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so2812785a12.2
-        for <linux-btrfs@vger.kernel.org>; Sun, 06 Dec 2026 04:19:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796559568; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pLXyd4aUpkEg85x7g0qGl0xn87u0Yv/RWwYwTv2tMuEUsQxNtKTebeAKHEDMeGPaNX
-         wkB2irAiqE2lyCnkXxXEcgzo/96BhEH4KuqEGggk4dwk+b6QyPMsVYK/NW0ENr23biGK
-         z8AJgSYaVL+Y45z09l2piO7eKFFDTvZ46me2Z2baylYXwyG7J7ucgGell8HMar5cyODb
-         uEO9nOhHT37DKOAgmUF0e2Cll67K55Xp0z5WfA2FJ7bG7K0g5SW6QmtxI0N7UHAfftP+
-         qCLhdEO2HtkOlLo9Gb49z0wCenJ1HXcfqVQQV5Bv8GP2APKoEkaqENyDYVOEnaHK+7vK
-         pbcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
-        fh=QHPeT9DpOUf29b5tpeLygCH/ks7ToI0zgS3uE2MOurA=;
-        b=fO0dTv6gEaiWvGTJYVooGdL+Tw+HUNHLutmLycbIBGuKtOEFxE0SpbhkpRER71EiYq
-         3yHQ20nVGorDHFjWRdeDStY49OYJp15Jsa2TgRLRPLRUdHfOpK1JdEuk7WzpI8gXyE94
-         WGebsULBndT3dzF/RL7IaBShOYjQEWEh6q89IHij9PYCQIzjPkFEFCDe+TVhve3dlXvP
-         rLms2b5w8n65hrXTrmkyiZvcq1m+Kn9327GrQlGjskyY1xQRtf4PqrREe8J0tGEeY2FS
-         zUer0CnnQlRHmbLyHtw4pwtu+Y0PqxcUDutt3aj8SBiyLorH+ZeFb6I371t5Lnxfvw0F
-         gBPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTRS5qnz
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso337079b3a.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 06 Dec 2026 04:20:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796559568; x=1797164368; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
-        b=UVvsu+V7TENASsy+gY1aA0T4imbu/LUgWcsFneQzXGfg6zzA2S7YEpZ3zAFXmAe+33
-         COQ4wooeonXO9fyEq8L72LW9rAgl1BUXenfFaiNPxyKt0+l76fS7wha/PXh/bB868Sc/
-         z+y576R4VgIev2zlmcwX/LRm630G2Mvd2qRdPtAHV3Zwrv/3nAzwM4EzoEk97Fd4ARaa
-         hxR195XNERSLIpD3UZpkWYlLBgTaPAtgqA+TVCM6PskIfMwxyS3TkWn7h0GikLjKeJ+U
-         HFZzCrCTs4iR3zCu1GFVj51mfu0+IRBHRNeivDZrbqVYQNA2Nn0s6TCYKJVyrnRm9Coy
-         w8Eg==
+        d=gmail.com; s=20260707; t=1796559622; x=1797164422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tJidGOReTvjkDMP09JH1r2n/v3RdO8gMKdc44hZFQOQ=;
+        b=KTRS5qnzKv0lu84nlSZFjyGmXJLP+GvZdFluTfJ7E5I5pPDYq9n8i2+tRNyIPSJv6R
+         2w86jKGCrtYLSN67hfwGt/idrfzO4JX0GugzllRDvIVATlW1Jn6merOzb7voEfA7B/EB
+         mVDJGv4uSuo/k7R6GL0eLwaOLTv3QKFbp95QlqlNIjdsWg64aGsV05wju73+VMUZ3i0y
+         Qgw9dRRVXBqJPConVihsxVZFKvSLZt6SDz3DKODpIuv+gXi5AVQmiNY5Etz81uwTnxwH
+         swhu726XsJSmMjOVq0DnedZUcpHecj8XzmxaOHOnAbQ76VpJGVUygwt6Dlvyu3SnG6sk
+         6/Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796559568; x=1797164368;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
-        b=xCuB4i7Dr4PHMboCNtPwsbSEVwtaBdl6mISm2iPggSjhLxPWsWsnYtznpJHoCniW76
-         ad8u0HRns5kEKczZwU92bO8mHnPisBVZriTMxIRsaDphSJiZzHbFkCykRW+tg6ebMEaZ
-         m59A30dch2JqDRqQbxTRxh7+/WEvrSgu9LQ4o3jw8h4+ueAWKT7psZBZm1dxp0xoOSBf
-         RaMnmMNHbCpKYNUJNZJRzzGe5QGGX9bJmbokFNQr5TsZdCWU4lSQvlH1Lu+tPY22lAdB
-         WnJexNTLYBniR4Xv8HZgVX1QZnut+XLDrknyT+8Kwweut+x+W1eIWm/NuQdZCxI5+CoS
-         ZQyA==
-X-Forwarded-Encrypted: i=1; AL+hErGrMjZtVr0GcrC8KHfMt0gHRNfzzwiEIOP19QSrflhdjePY8VODA1MzJJ+p5IaWW2f1kjsj5JUttY7qHA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVdGwSDKPgKWJFbBz7kwxHTjpv4/1Kbz8JrJADqXi4+amV2NuO
-	Ymkoq+hVrTk6DIinLD+FOT6+Ginuzj9RgvjCS8nH1H/km4+wEiPoH9W0tonz9VuVNQhKmjxRQ1+
-	euI5Or3ntvtxuQpkhwUhEZxryqCXIFO0=
-X-Gm-Gg: AZFdTZe3Xp+2JNMXoGmHhzY0YPkWyY/6S4iRRrvVpeAy4INS3xQgBdmg3MS0uGCsNrS
-	+yy++pU5HXY944yIRMkphO96HqQkhP6O+a/27gcrPeA8LS6a3HJkmHLfWTp4VMt9z1sEGW5Um3P
-	3Op7GjAa7urWLQvofumE2FYuEVs5I/zFysRGXmkKQWvlwS/PXiPruRy4U6z8q10/RVXS2eGC0R3
-	jWL7XmsDlJP82vR/Rm5GhoQ9N4z1g60xcFO1JKcDS4LW2CSdXYQJW6/KZ4VTfmisBU08N+13e4S
-	aOslpSstar5IWkDwHDvYAoISuKALr3KaL+25kGNC/+3P+uWohbX1vz68/Y0pjvD+InZq6LCshsV
-	3yd/VieRHjNzLMZz42qDVnZIiUewY+vviauCvgTZM4JQL3tKia5QagGeCbf6M2/22fY/cNzQ=
-X-Received: by 2002:a05:6402:1d52:b0:6bc:9242:fa82 with SMTP id
- 4fb4d7f45d1cf-6bcc163db13mr3738075a12.34.1796559568332; Sun, 06 Dec 2026
- 04:19:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796559622; x=1797164422;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tJidGOReTvjkDMP09JH1r2n/v3RdO8gMKdc44hZFQOQ=;
+        b=SINDv5JP96RQpVsUN2Tx/glKn8dvsl72jN7dI6l/RVf2ajJjoBBsfP9i/AY2tx+UA+
+         5ftaWMOJ4yi6FCzYFb5IY6+lTK2GMTHGz0S+xoUCEDbXblGqUmU7mbPUv8bg2e1mGGjH
+         0hAQe8K1Xy/pE43QBXUyk2wcg3lU4tXpGQwkXNwyZNJI9oX3Dnbrbngme2SuwzUVT3A2
+         gMlnq7J1+3kWiR1y8nZQ1h8LKe8cS7NbCCt3qiH/6SvMUda14KsBRvolStv0bIj4/r1C
+         mW5RSQBAgZ1agXqUb7naMhb86/DVyN1kr5BlGakPlhNkxN5B0Jusovg2R3Lkjkue1GCG
+         OBOA==
+X-Forwarded-Encrypted: i=1; AL+hErEhPY+Rgqj4DroqjyZqGfy9ORHc1Yt6wPDKVjGPbUJr/0c6GzYG0CQQlzcodF0gXu4IDQ9aL1IDjcwDzA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv+Gd38z3pRWpnGyxbWOeIDZvT1Il5HtgKdyEsnnHemvIN2Dwx
+	qYO4Di/L/RHc3W+AjEAOzUpMUiiqO+wAqg5pbtN4N1azbqMuNjhkhMPC
+X-Gm-Gg: AZFdTZec3d+2djbFF/EQipKU2CTLs3GHVDxc3Ybp8Q4vckMLhsdgsoDmx87BtIDNTjC
+	lQ/IIpsLnfcETLmMhHRDsmLkgIOezvI/EkHLvNNIwgADeBtoZ28AOEHsTjvAzHOzV7f1huFusmH
+	BVtLEKr+5zvUj4eD3KwjnTvxqODTuQ2LloFYh8Z10qFQPt6nzFLySula0egnvnXhDjal/dd9tLK
+	nqZ8TJ2saFpW7KP1GVgNEmzgdmZH0Ng0JtNibHwz094Kbn07wg5POj1f9w82OGCWBlYmmC+4ADd
+	qFrhCwa7iFJnPjyW7OZ16fAEtJb9w6iOoeuVxav4PCDJGlkefspRkDOpKbKQlKfiKz9PiH1saQa
+	CvoMNwilk2YAD0BVNR+QmRMOMsWHScI0VXxjhVT0I4DSMmZgWtP2fAH83Z1XF6bulSwNm362s83
+	KwzRuXQl/gJsCuiponXmuHbK1ElpxILs2ZKBCKxwobf40RUrnckZQS20nWzNcFhg+ASbY8e/YZM
+	5QugOoAxPI3zWLPNlR79hOY6BqVLvI7xLUOB3+agLg3jxOUkqBkYd18b9ghUkvW4qjfor5KDikH
+	VWI3dy63CIvFqrvQsasfjrnLHx5K0lzJQZ50MVzyqw==
+X-Received: by 2002:a17:90b:53c3:b0:3b0:9a1b:b709 with SMTP id 98e67ed59e1d1-3b5e06de08bmr7000461a91.54.1796559622405;
+        Sun, 06 Dec 2026 04:20:22 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm17950307a91.0.2026.12.06.04.20.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 04:20:21 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] btrfs: drop __GFP_NOFAIL for extent buffer allocs under PF_MEMALLOC
+Date: Sun,  6 Dec 2026 20:20:13 +0800
+Message-ID: <20261206122013.496614-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -104,100 +98,95 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-5-koray.fra@gmail.com>
-In-Reply-To: <20261205142411.164484-5-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sun, 6 Dec 2026 13:19:17 +0100
-X-Gm-Features: Aa3M54qt4cDok51z--rXmiZUfWmxMeYRWty-a7l5nSyem--5QseD-PMRatuN0iI
-Message-ID: <CAOQ4uxj3aP3pc7hhBe7FeQvcAuhq0HpHqKjudLYfEQT553actA@mail.gmail.com>
-Subject: Re: [PATCH v5 04/12] fs: switch fileattr_set_prepare() to xflags and
- refactor projid check
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> In preparation for the addition of masks to the fileattr API, switch
-> fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
-> xflags and refactor project ID value check to be cleaner.
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  fs/file_attr.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 77e2f1bc22ad..c1a0272f1a83 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -74,6 +74,14 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags)
->  }
->  EXPORT_SYMBOL(fileattr_fill_flags);
->
-> +static u32 xflags_to_flags(u32 xflags)
-> +{
-> +       struct file_kattr tmp =3D {};
-> +
-> +       fileattr_fill_xflags(&tmp, xflags);
-> +       return tmp.flags;
-> +}
-> +
->  /**
->   * vfs_fileattr_get - retrieve miscellaneous file attributes
->   * @dentry:    the object to retrieve from
-> @@ -201,17 +209,20 @@ static int fileattr_set_prepare(struct inode *inode=
-,
->                               const struct file_kattr *old_ma,
->                               struct file_kattr *fa)
->  {
-> +       u32 changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_FSXAT=
-TR_MASK;
->         int err;
->
->         /*
->          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
->          * the relevant capability.
->          */
-> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_FL=
-) &&
-> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
->             !capable(CAP_LINUX_IMMUTABLE))
->                 return -EPERM;
->
-> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags)=
-;
-> +       err =3D fscrypt_prepare_setflags(inode,
-> +                                      xflags_to_flags(old_ma->fsx_xflags=
-),
-> +                                      xflags_to_flags(fa->fsx_xflags));
+To prevent early transaction aborts under low memory, Btrfs allocates
+extent buffers in btrfs_init_eb_prealloc() and inserts their folios into
+the btree mapping using __GFP_NOFAIL whenever blocking allocation is
+allowed, assuming the caller is not running memory reclaim:
 
-Why is this needed?
-fa->flags and old_ma->flags are kept in sync with fsx_xflags by the
-VFS in all paths,
-including the masks conversions,
-and fscrypt only cares about a newly set CASEFOLD flag.
-I think this hunk can be dropped and xflags_to_flags() can be introduced
-in the patch that first needs it.
+	gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS | __GFP_NOFAIL;
 
-With that changes you may add
+Since commit d1b5c5671d01 ("btrfs: Prevent from early transaction
+abort"), extent buffer allocation and page-cache attachment have passed
+__GFP_NOFAIL unconditionally (now in btrfs_init_eb_prealloc() and
+attach_eb_folio_to_filemap()).  However, kswapd and direct-reclaim tasks
+run with PF_MEMALLOC set while shrinking dentries in shrink_dentry_list().
 
-Reviewed-by: Amir Goldstein amir73il@gmail.com
+When dcache reclaim evicts an unlinked inode (i_nlink == 0),
+btrfs_evict_inode() truncates its B-tree items, triggering copy-on-write
+via btrfs_init_new_buffer() and alloc_extent_buffer().  Because
+btrfs_init_new_buffer() sets supports_nowait to false, both
+btrfs_init_eb_prealloc() and attach_eb_folio_to_filemap() use __GFP_NOFAIL.
 
-Thanks,
-Amir.
+A PF_MEMALLOC task cannot run direct reclaim for itself, so low free
+memory sends that __GFP_NOFAIL request into __alloc_pages_slowpath(),
+hitting WARN_ON_ONCE(current->flags & PF_MEMALLOC) and risking a lockup
+if reserves run out.  Triggering this requires memory pressure while
+reclaiming unlinked Btrfs dentries (CAP_SYS_ADMIN to mount an image).
+
+Omit __GFP_NOFAIL in btrfs_init_eb_prealloc() and
+attach_eb_folio_to_filemap() when PF_MEMALLOC is set on current->flags,
+and propagate non--EEXIST errors from filemap_add_folio().  Callers
+already handle -ENOMEM, and btrfs_evict_inode() stops truncation cleanly
+so mount-time orphan cleanup handles the inode later.
+
+Fixes: d1b5c5671d01 ("btrfs: Prevent from early transaction abort")
+Closes: https://lore.kernel.org/lkml/CANypQFaT-R48PR04tTZRETT+QHN2T4rUD2vfg2Si5gb4_W2eCg@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/btrfs/extent_io.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index b2739838c646..12918ecd331f 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -3646,6 +3646,7 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
+ 	struct address_space *mapping = fs_info->btree_inode->i_mapping;
+ 	const pgoff_t index = eb->start >> PAGE_SHIFT;
+ 	struct folio *existing_folio;
++	gfp_t gfp = GFP_NOFS;
+ 	int ret;
+ 
+ 	ASSERT(found_eb_ret);
+@@ -3653,12 +3654,16 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
+ 	/* Caller should ensure the folio exists. */
+ 	ASSERT(eb->folios[i]);
+ 
++	if (!(current->flags & PF_MEMALLOC))
++		gfp |= __GFP_NOFAIL;
++
+ retry:
+ 	existing_folio = NULL;
+-	ret = filemap_add_folio(mapping, eb->folios[i], index + i,
+-				GFP_NOFS | __GFP_NOFAIL);
++	ret = filemap_add_folio(mapping, eb->folios[i], index + i, gfp);
+ 	if (!ret)
+ 		goto finish;
++	if (ret != -EEXIST)
++		return ret;
+ 
+ 	/* ret == -EEXIST: a folio already lives at this index. */
+ 	existing_folio = filemap_lock_folio(mapping, index + i);
+@@ -3751,9 +3756,12 @@ static int attach_eb_folio_to_filemap(struct extent_buffer *eb, int i,
+ int btrfs_init_eb_prealloc(struct btrfs_fs_info *fs_info,
+ 			   struct btrfs_eb_prealloc *pa, bool nowait)
+ {
+-	gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS | __GFP_NOFAIL;
++	gfp_t gfp = nowait ? GFP_NOWAIT : GFP_NOFS;
+ 	int ret;
+ 
++	if (!nowait && !(current->flags & PF_MEMALLOC))
++		gfp |= __GFP_NOFAIL;
++
+ 	ASSERT(!pa->eb, "unexpected non-null eb: %p", pa->eb);
+ 	ASSERT(!pa->bfs, "unexpected non-null bfs: %p", pa->bfs);
+ 	pa->needs_prealloc = false;
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+

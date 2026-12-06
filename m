@@ -1,90 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515342;
-	b=0jxh9IlvKR55QBBdTK3pD35Q2r85Gsh/qVXk7aIAyLNaMNcdzOaVX95SKNJ7FuM1yinD
-	 1FhRWsCIgiorf1wGxdbvMPdRJblez9XOHoY1ImCsipMd8BqEnBx8Wcb+XOaNRIgV4/uYY
-	 PmZc7srwTM6Z4z0BMu/TQpLix7zTKl/0AIAOO92drurWHd3jV+ghegHuwJy6WrarR3kIQ
-	 tbzGUwBaH8dpB0Kuz+8nnowIE35xbxSWGurJJVCvth1fSm4wnMMfgzA1Fu6LVjs1ygK0r
-	 AKHLi1e3d5eq4azti3dZxMIb2intgkBk2q6NICKJYT5LvmrD6dD4LXgiTKZgXbThKfg==
+	t=1796536263;
+	b=g1Sn/S1ZwpyQZ7TkGeLgYsn4qy3FV+aTegaCg7IK+epyqTgjB1djycYHx0NqCHV228KJ
+	 hQxr/cj/BxCz8VHb0gNwyN+aJHJAVNlyoEjoMaJkmJ1Jwq8c7+CPS91O4cPuF8kGUO7ae
+	 V/ZCZmH/FWA6GLAZqz28rH4rWksPooWQ8wxF9m1PM1h+2bNoy2vFuOl+8/9dlhrL0qCiP
+	 Qgv2WROUGved3/Ycp5Y6Je2FJGikP4Wvm7F1ZhdjV0yYyYfAbHl8XBB9La3Y+lBAYtNxj
+	 hS588jh6RaA4rE8ZaRP4L8uqxwK1FKeS7WCWLx8aDjea9bjGpmAY8F6zlPT9640zI2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=LWtV90b3+d+gC3dyaFxlilxjreQSxC/EG9Ta5WS6gCo=;
-	b=grhv947Hetnvzg6R0aR6/BtF/au3t7N1mPXehYY/EPNkYAbKjsULdlFqskFNWNx4Bp1b
-	 ZZA2WmwoNEf+5lUTrI+nQoyDXRbUTRh8HddwI780gXlZtT8+cILoeb+zg87dbxvWn+hUA
-	 Du2H7iDj5xHacb1Mi3fMsP50aUYgXeLSFpGMl6ruocZX/DJErf8IKAiC1ZPBJlfnECj7L
-	 d5J54pQxKi91ykI+H1wtmpaguSFbfJOMSakKUKzoKVx/x6hS4mRjy1YzYHqSeEuwz9keB
-	 KyNEc9qSc/pd9kUWTE6vizG062wkFyODFa+3dm48nkbHqgjKBab8POb2MpiXu7Ctu/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536263;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7e0vapaMwl7avLuTUQxJYfEd9ZzrdAtyRGnuG0J01Kk=;
+	b=CBa8iO/eSvO5ukWeSXAJ+UYvxVRCcjJSwl+zScRmH5lROTzJZE/bh41vjd3H79sfl9nc
+	 Ov4S51vMKg60FgBScpEU/uqluhGu7L+toVhtvMAiQafCqDLbPw1QKMhxEhlHcxQBIEcLy
+	 9kixqr5jHgobhIXfQrf+gflGSz5ZjRd+aN4a235TPr4JEkUgTLuHAGHPojVB+Lu2uiOCK
+	 hmhJY7OfZjUh18vOUT1PENapNlNbDyJMAgGOvJhmW55j4toyTQm6V64zFcYJnXCDNPsCK
+	 JpHfS0+FRKyl2mKdKgrgkl7BO3MVM1cDugiFWvBmPPjuDtjCYjlCNzd1cSLd91vMWcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=IceKDbP1;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdNjq8OP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14125606A31F
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 00:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14125606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8A3606A31F;
+	Sun,  6 Dec 2026 05:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=IceKDbP1
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso2618539a12.1
-        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 16:02:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796515339; x=1797120139; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LWtV90b3+d+gC3dyaFxlilxjreQSxC/EG9Ta5WS6gCo=;
-        b=IceKDbP1tM33PvGbn6gA2zWMetz+uGikYw9t5RbVieEt4T7k+Xc6O0Qn7v7dDS+mm4
-         0ZDrovwFRJrm6ILG+ReYGVwKlwsrXUGOc/ZG82mPkzhL6s2hcemH71nHF9ooHlsSlX2g
-         JX+1Gw7b5qGgvW/sQZ1DHFJ/zYPRztT/Rys3I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796515339; x=1797120139;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LWtV90b3+d+gC3dyaFxlilxjreQSxC/EG9Ta5WS6gCo=;
-        b=yzmZ5TgNLjsqyQHYef29yyeW0RrPaQshWhzC8mJGsa/cBRj2pYSXTBCtGz2Ga9LFps
-         ZcRDDJfYK38YuRTGmw4M5p66Vcz2wLhtaXW8k+cLGYdjEWK4dOroSP53mp00rpA3+mxl
-         sBjGpd31SFomPgMA+v+k6wfwC8aPMgF/sjll3hd1ky4HT/Fk7I6aO5K64dg+WAf3Qj3i
-         c+tj6Z6BwTocGn0t0jGZOGv1A6KMN53t0EGNwOrSK9EhtDPl0sTl9MPufaub9QdEE6a1
-         EBYB2h/lkmR71+o1cNj9qzuuMsFwSfhWDsRNME1g7K7qQlgMMbb2eavWK/5qC0dmVm5q
-         qJsw==
-X-Forwarded-Encrypted: i=1; AL+hErG6ujeMcrzBrhah+hR9pV+oEZ8IBQkuR//qtAfsy7x9SA0Myngj18ax5iYpkbJJrr4JbW6Fx57UJXY1UQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MWX7CSIdGk0l09edHF0fsjUCyR8KGz0Q666swRrdUi5uWdf9p
-	hnc1cGuPvX5pZjH8H8JXC7KTozj0tlH/vIFruOPF10TdWIg5hzuGCkiZcxY4qqy4O/5By3Aedei
-	hrkbAqr0=
-X-Gm-Gg: AZFdTZd2IYIDTpttqpb1KeqH6or6r4JNqKHB0wQQvxKPHgq77+MaDutb72vI9XM+Ake
-	2fBMbR1C4py/2SytvlffSyih+ihl0sTcIpOXAfxRHJDjYFPLW9ijk09tdo8XxHdHeqapkDgqhMd
-	YOQp5eUI8HfI6Df2qVmj6+g4i3pI8Y65tmvpbVMoI6C7rEh9FH16M8xBvyEJtBnl5Ko/F+johVV
-	kLKkFYO1CNsiWvKoN1fVo2gyiyohyS2c1CdD4eseMOB9ET3kXNB+oAUAtEpOzVKXbdswR40enJC
-	hYqR34gBBt4ybx/Ly2kweSe6sPhA7neLAf8kgQtZclf3lGzocUcLonwgNwjLHJFKwsu02pDvI+t
-	y9pl8X6E3H5gb03n13zBprb638nYSvfGCCPiUKV0IfjCWjB2XgFfGCo2eh8KH3y/tEzqqQRp6z/
-	tnM2TIo7FEgKIKhYDXQuw14xzXqUUd8e9OUjXfCmLhLIySNHgBPwXEgxrGIFwhyJxbkPZ2Metnf
-	o4wPfKffvoYRs/+DbhXD7mEoEXQmCPaOaBaU1CQRgxw+eoOSATc2hls7IDqXrbPZ7ebZHWErsUI
-	Q6lrwrajK6RTy/T70A89HW4XdAsxHiGHFKUYPhTU1HxP2fkCJWnzWBQzmd9NxDxqey9d+FMPsY0
-	Krw==
-X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id a640c23a62f3a-c5276ec9e81mr309795266b.34.1796515339505;
-        Sat, 05 Dec 2026 16:02:19 -0800 (PST)
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5543fa04cdsm54669366b.86.2026.12.05.16.02.19
-        for <linux-btrfs@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 16:02:19 -0800 (PST)
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso2830632a12.3
-        for <linux-btrfs@vger.kernel.org>; Sat, 05 Dec 2026 16:02:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHIm+lg96WuyxQKKTtpL57EVHnWfZt0GyDuE9duw84ROldctl5R3I0yGG1eQbEhNtOcucWun7PSuwSZ9A==@vger.kernel.org
-X-Received: by 2002:a05:6402:5418:b0:6b5:7d7b:8e9b with SMTP id
- 4fb4d7f45d1cf-6bcc1a237a7mr4291444a12.39.1796515338864; Sat, 05 Dec 2026
- 16:02:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdNjq8OP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7661F0093B;
+	Sun,  6 Dec 2026 05:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796536262;
+	bh=7e0vapaMwl7avLuTUQxJYfEd9ZzrdAtyRGnuG0J01Kk=;
+	h=From:To:Cc:Subject:Date;
+	b=KdNjq8OPhLgo9O8YZIqkHao2x04/rHGMcU9/MzHlKU6G//RJbUYZn5x+jWMfGL4Ta
+	 RZet3bGy5xMk4QUa2PS8vX2cqaHuVZwCV0RJ2CgY0pSciAEe1hjjcR2Ro8LrHtpU6Y
+	 6RpRhPF2mM9C9QlsRiRPoUzLkcbO7wOJ6NfgI73jzGBISocVd/UGLgkJZebvjlMUgk
+	 Cyr1bxv7IOWx20d7/AqueLaOE0AgqnJmeNXZQMLj66io7M58KEczUbFzV/+kWKjUKe
+	 ynoRsu9NcHqJzo5p3OLfpQLkZ/lsfCyQIHm+5niwbL54Mf3lv0/Ly4sZX9ayUBy0Jk
+	 WPnMqxyFpeyqQ==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-fscrypt@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] fscrypt: Defensively clear dangling crypto_buf pointer
+Date: Sat,  5 Dec 2026 21:50:45 -0800
+Message-ID: <20261206055045.320196-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -94,37 +56,55 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHk-=wj=0HmkDTTNoa-BrzVs3cTM_S8r=NnabGGRw35Pbrfy-A@mail.gmail.com>
- <68efd4e3-bf51-4f2f-a43c-8db5b7065c11@suse.com> <CAHk-=wgjkTp3HkMxgECWqGFRDWshvUnErW1h_+A95R2ED7Zcww@mail.gmail.com>
- <CAHk-=wjBDw4fSAkFjJhqnF55i0Nim6exWqTbWBcWiddwDhH8Ew@mail.gmail.com>
- <CAHk-=wjm7K060OUBcTW15043NoOA58R0MTcupNDwnNo_k-xswA@mail.gmail.com> <40b6a315-a8d3-4586-89b8-e3fd9a66f419@suse.com>
-In-Reply-To: <40b6a315-a8d3-4586-89b8-e3fd9a66f419@suse.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Sat, 5 Dec 2026 16:02:02 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg2kW16CZdSNvkcX2HmyUpiU652JBsprehdrAzR_Uzn5w@mail.gmail.com>
-X-Gm-Features: Aa3M54phtdtVOO4FRI-1cgU5tAKwJ2BZTwRY4A3i2yYRfcqv6fZuLCK1Ey9nI6Y
-Message-ID: <CAHk-=wg2kW16CZdSNvkcX2HmyUpiU652JBsprehdrAzR_Uzn5w@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: remove pointless prealloc in btrfs_add_inode_to_root
-To: Qu Wenruo <wqu@suse.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
-	linux-btrfs <linux-btrfs@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sat, 5 Dec 2026 at 15:37, Qu Wenruo <wqu@suse.com> wrote:
->
-> And unfortunately still wrapped.
+After fscrypt_name::crypto_buf.name is freed by fscrypt_free_filename()
+or by the error path of fscrypt_setup_filename(), set it to NULL.
 
-Grr. So the only thing that gmail doesn't touch is the unreadable
-"text/x-diff" base64-encoded thing.
+This doesn't matter for any current code.  However, this prevents double
+frees from accidentally being introduced in the future, such as if
+fscrypt_free_filename() is called after fscrypt_setup_filename() returns
+an error.  In fact, btrfs_link() does exactly that; the only reason it's
+benign currently is that btrfs encryption is not finished yet, so the
+IS_ENCRYPTED() path never gets taken on btrfs.
 
-Lore is happy with it:
+Note: most calls to fscrypt_free_filename() are on a stack variable
+that's going out of scope.  The NULL assignment gets optimized out from
+those anyway.
 
-   https://lore.kernel.org/all/CAHk-=wgEhAYcd=9TUFgi57=xYZQXpU9o53H7oeGqX7ipE1zJTA@mail.gmail.com/
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ fs/crypto/fname.c       | 2 +-
+ include/linux/fscrypt.h | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-but the whole email is just one single annoying blob.
+diff --git a/fs/crypto/fname.c b/fs/crypto/fname.c
+index d8c9d442c7fbb..be2a7e2b7e86d 100644
+--- a/fs/crypto/fname.c
++++ b/fs/crypto/fname.c
+@@ -407,7 +407,7 @@ int fscrypt_setup_filename(struct inode *dir, const struct qstr *iname,
+ 	return 0;
+ 
+ errout:
+-	kfree(fname->crypto_buf.name);
++	fscrypt_free_filename(fname);
+ 	return ret;
+ }
+ EXPORT_SYMBOL(fscrypt_setup_filename);
+diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
+index f6c462e70f01a..ecf825cafa6a7 100644
+--- a/include/linux/fscrypt.h
++++ b/include/linux/fscrypt.h
+@@ -421,6 +421,7 @@ int fscrypt_setup_filename(struct inode *inode, const struct qstr *iname,
+ static inline void fscrypt_free_filename(struct fscrypt_name *fname)
+ {
+ 	kfree(fname->crypto_buf.name);
++	fname->crypto_buf.name = NULL;
+ }
+ 
+ int fscrypt_fname_alloc_buffer(u32 max_encrypted_len,
 
-.. and for the readable version gmail actually explicitly *temoved* my
-"format=fixed" from the content-type line while forwarding it
-internally.
+base-commit: 481f4e477b715a5c4e3f4fe81551e0bb68007679
+-- 
+2.56.1
 
-            Linus

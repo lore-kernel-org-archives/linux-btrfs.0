@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796586220;
-	b=BaaNpb5XPCrYlR6gEFF8uGVpb/qsldZT4AejsFiZdknLz0yvN978G/qGxM0Bd5D5aJZ+
-	 kHpCA6mDWvb2Z06bS321+CSsOMkA4S5unRWJfggsBGZK56OXYk5CdPpwVjzXNKVkxJ+Tz
-	 K8s+QxSY1+Oh3rb3EovX1sjdGP2kezWhRnUwenRHewWtncZGiaxPCpVh6t0WJBoLbtRC6
-	 1qsPi6e2hvpan3x5vb7PhN+KFYDqoIJuajHviLpXnzUDzRvAkFVCz27gOy+D0aIxAEoOD
-	 UNVXckoGQqrjS6wZ7201RUeXAdwSA/b9dbEFCcB/li6EadeGyR4zlFBmQaIkk6iK1Iw==
+	b=rnYo1Kfo43QhIFNkXhWDEp5NmS2P8gqWDH1CDzQyaO0wc02jj6/QWWF/prgt8dO3q1nL
+	 byYop2WJ0g3i6RlztUtYWQgWAjKdkclzHI8UaDRgVdQmIaFYuWWzW8/tslcip8SU3eIbQ
+	 GDfGx/cTY7daD64D7vkNe/HMPoU8CFAtOmyfcu2pXm1UfEhuyN+1zLaI8Ovfbb8MQAzUD
+	 My0ZvCMTFvlLu9Jl41EDpf9xkvthA/7vLtoDvyj/09c9+SYNl12TUUz3wk0JNGDDKjqTY
+	 gAXkpsSuswoottypmJEgmRF/lLLH8VQsaFcvWTeFa5od7Sb/N9iMRBYRd/Ma4GN10tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796586220;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+uOVw1ZrDaJ8ijAAu4vlFqxpFA+AXbugs4bbVGc/qC8=;
-	b=Y4qk1xqpxW9cG+qXo/mmM+xdVU8+yww35+mG9WXXrfhjoLeZMFqhRCrM2LvTzXcHsqGb
-	 o1bsV47vhdFu/dU8Tua2NbOttjbc6V5rWL/1moUvN175iCED9D1YGYoD83OGpTWX/TPok
-	 W8ZZAtYN+7NQeSe/+kYVLzwu2EnqEiwp8ctVjYS50gvcfVYWz/9Rhx9m8PkZ2t1WHV++x
-	 CNeOWuBj6sClG9DwrQDZQmqQqp8aHKB22qlD5ZVGbR9zRoqPJ758ja/WaYfuWR0nY6D0e
-	 OES3OhnSFgMf+yysqNb9X7gPPko40Fo54dP1rU2/lHo86qXIwSUvJ81Vtss2007aTQA==
+	bh=vpS3L4YrVuPsB1HaJ3Ma4hMr8uBuJbRtvilwtPOqJS4=;
+	b=yW9wpP1SKA7hP8KWH8YenUHACe7ACJ9iQnzEpqhxA2Ljw73slNhz9FWSUKsv0ENuUF1I
+	 UBnpN0fmpYTR6bOJ0By6YUH+qE6ABhfG9+y47kGu0gpGlod+Uw+QBsY6quS2EMJbgMqul
+	 nAytsmq9Dj7pOP0w3hiKygv1ga9tua6wIR1eWJnK8W+0pr/4SUvE/DQ/nHbrACOxYjoUZ
+	 4jk6j3tponZowwB3grVn9MKBoM9+cNx0Rn8TxFZ82FZl1RajA5HTosKdr/M8GYMySXeJv
+	 sVzI3XvJ0znAnKDtJVb/310tTrbPmiJ60Y+qLgvHTjVHRDoYE+oc2Un+aEbBQ5x5JdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djseDjLc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsoighsl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1432960A2600
-	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4A3606A681
+	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djseDjLc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C28D1F00A14
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsoighsl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270641F00A21
 	for <linux-btrfs@vger.kernel.org>; Sun,  6 Dec 2026 19:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586219;
-	bh=+uOVw1ZrDaJ8ijAAu4vlFqxpFA+AXbugs4bbVGc/qC8=;
+	s=k20260515; t=1796586220;
+	bh=vpS3L4YrVuPsB1HaJ3Ma4hMr8uBuJbRtvilwtPOqJS4=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=djseDjLcea2DNAbj/m/qLl+kjBK5poRKxpCw96REbKHOjjcyFSP+5i4/7rDUYhfGn
-	 p1vov8FARiLmi8+hFCMjcxCzMVWjiYDs/HskttmsntB9nmcy8UbaTgHqve5lOEfPFw
-	 q/DZOV1iP7HehZjMWtBWCysj3beCXMxFoGyGCHMiQZfOAJ1ILWFS4azLedYNBdS0pB
-	 Y14FOrYyTckbky4mjv23xLga8Bn+lzejnNGOt82xVNPCjLY7NMpwPlW/VHwXxJRr6i
-	 LmW+ULfsnf/kasGMTiL4XUkYMe+NnOxtUKptgP7CoZJXhcJhUd2WN3hXhV/YeNxXaB
-	 D6z9N6MM+n4Yg==
+	b=dsoighslLIV7t4lW1wIix9xM/lg48C9SA7ZT6GgKRpwyM9rDwtPv8z85IVeMgLtNL
+	 mghAw0C17rzuJ7Zxi2C+Z/dTQ+MZy7JB88/kd/PPvthgere6H7WcZlEOcr/oBYdzuw
+	 07itCOZ/dC1dQ92srJfBm+ayQkWKDUSW0RQxPx7Y1XG/s0a2MPvcwAn0sxrI5PoAvV
+	 gaQe9TrgS5BBXwfeQQEp0v5Zwb/dB2RksVgYt2l6a6P/BpKc813DC2lsOSVIyDU+8g
+	 BtBU4bBF1jCWZtv0W/k4SWHMTHCflEBEXHej+Jl7gN2lOWVgtl1q4coBvgvy9SaGNE
+	 e+hbANkp/e3Bg==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 4/8] btrfs: fix extent range cleanup on error in run_delalloc_nocow()
-Date: Sun,  6 Dec 2026 19:43:27 +0000
-Message-ID: <890ac9c1f18695e882103479435f764a98e68f36.1796517648.git.fdmanana@suse.com>
+Subject: [PATCH 5/8] btrfs: avoid iotree ops when not passing bits to extent_clear_unlock_delalloc()
+Date: Sun,  6 Dec 2026 19:43:28 +0000
+Message-ID: <653e131e81ad96ccb0cf5e1afefd0c3d4faf5cc2.1796517648.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796517648.git.fdmanana@suse.com>
 References: <cover.1796517648.git.fdmanana@suse.com>
@@ -60,40 +60,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-We should not clear EXTENT_LOCKED and EXTENT_DELALLOC from the inode's
-iotree range in case we had an error because nocow_one_range() and
-fallback_to_cow() already do that regardless if they succeed or fail.
+We have two callers of extent_clear_unlock_delalloc() that don't pass any
+bits to clear in the inode's iotree. Both are in run_delalloc_nocow(), one
+of them is for the non-error path, very common, and the other for an error
+path. While this is not a problem, it's currently not efficient because it
+results in locking the inode's iotree and search/iterate the underlying
+rbtree for nothing.
 
-By clearing them we risk clearing a range that in the meanwhile was
-already locked/marked for dellaloc by another task.
+So make extent_clear_unlock_delalloc() skip the iotree operation if its
+clear_bits argument is 0.
 
-Fixes: 737852c060fb ("btrfs: keep folios locked inside run_delalloc_nocow()")
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
- fs/btrfs/inode.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/btrfs/extent_io.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index bd8ce7c6eea6..14ef268e0f9d 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -2268,10 +2268,14 @@ static noinline int run_delalloc_nocow(struct btrfs_inode *inode,
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index d92dee95b290..448071339d62 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -491,7 +491,9 @@ void extent_clear_unlock_delalloc(struct btrfs_inode *inode, u64 start, u64 end,
+ 				  struct extent_state **cached,
+ 				  u32 clear_bits, unsigned long page_ops)
+ {
+-	btrfs_clear_extent_bit(&inode->io_tree, start, end, clear_bits, cached);
++	if (clear_bits != 0)
++		btrfs_clear_extent_bit(&inode->io_tree, start, end, clear_bits,
++				       cached);
  
- 	if (oe_cleanup_len) {
- 		const u64 oe_cleanup_end = oe_cleanup_start + oe_cleanup_len - 1;
-+
- 		btrfs_cleanup_ordered_extents(inode, oe_cleanup_start, oe_cleanup_len);
-+		/*
-+		 * EXTENT_LOCKED and EXTENT_DELALLOC were already cleared by
-+		 * nocow_one_range() or fallback_to_cow(), so don't pass them.
-+		 */
- 		extent_clear_unlock_delalloc(inode, oe_cleanup_start, oe_cleanup_end,
--					     locked_folio, NULL,
--					     EXTENT_LOCKED | EXTENT_DELALLOC,
-+					     locked_folio, NULL, 0,
- 					     PAGE_UNLOCK | PAGE_START_WRITEBACK |
- 					     PAGE_END_WRITEBACK);
- 	}
+ 	__process_folios_contig(inode->vfs_inode.i_mapping, locked_folio, start,
+ 				end, page_ops);
 -- 
 2.53.0
 

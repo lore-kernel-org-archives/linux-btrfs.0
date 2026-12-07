@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660353;
-	b=bV3wig0p1QL2GQXVEXWu3TAR2X4NMn6jYyQi1Mk02gwVeqadRr9zbczdNl1UhVDDpKg4
-	 NfHuTn44VwsUmuH+sVjnKLFl+GKvI/Wy4SZXucsjrZokpodng6sBvHmiSWhjWK3r9vnuQ
-	 M2Cj8Ug3Td/EHeqZo5NihDQkNH0lPL8hTvVzCtwRCMhwigIDn3cZ5z300ZkP3QUkYrcHP
-	 /3x5lD1E/jjFJdFn19NMOweua8lj6LEi9MfVKV7BjX+Vm/EGqVn53LxChyu+pxBJ0xmN1
-	 aK53XPwZMyGgBdmJLjK+lTvy8KAS7W47+dCtCLM4VGWx1sVk5u3DA3OiuoaM/CTVP0g==
+	t=1796660354;
+	b=AxJd589kcXPqyCUZZHt4yogTCIvGtX2M8n2cofSrA748TJgsTW75GVht4nxv6luFeSFo
+	 8wnkrVbZpoN/+uamzfoCCm1PQXc/BJuj+d7E2trqepHYUgjA2VkkcASVRF8YG5pRO52fi
+	 XXOfcjpjNtiprb5/e9hyq3Wg3xWMn1T/VHAGmLsiB86YMTuexg7dtGPqHsN4uoF4ZqWet
+	 D2ONgFZmnIujwH6g97i4D/5InvAfA2HciO7nC6a7CnW6y0RitFR8F1hhdHDPVOv+0urcI
+	 ahzZ36LqCLTXn+pTvt8hEkhZHTUBSSso3ZrO6H5N+MUz68QSVlcEOcAPLKBfGHmntew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660354;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3iI7gWzV6sRc892PsDN8mn1HVp7VSMXsosp84IVgDnk=;
-	b=t1PdUPbsHqH3AER4dL0UoZERQnwbZNTGH1ZK7/IdaySzUbcZ5SllAAhhh2V6j1b8TT6S
-	 sOS6w/jM2nBv1cyZtBTXM1VIRDDtLw5N0TScGAT0hH1oXOlED8BifxT9AtYeY91ULsOKT
-	 dNFCzv+kSCIDTNrcBZ5/F0mqqsy0CszSkWTvUpshOSsEKn/EBN8wjYyXXv7vSPdwH6AhY
-	 YUwpqJcDNWfTMdVZRuMgnS0WtuG/zLuXXAdX4aOO8J35CRtHs3L6LS8C/7AHsHCvMW5K1
-	 8maooHjP5/0shrBcXQnc4gSGxZS8/I6CEnWetGeZyI092DwHU45tk1kpu/aIknw8Tpg==
+	bh=8IEAdDfRRPaAXfl3517G2SRv0IKMhxXBhlkhXyDKg7Y=;
+	b=y3PVdr5uzrGmIWAYsdKp6+NcuqWhW032PvPYOXXObC80KjQ8+mxBS0pVX/Fd6SeM6MY8
+	 v4+sZPDaWzq6sxf4KVGm8f097ccG3UGf+lOoyezdVMgQlJ+hB7y2zrSCPYKY4yeMnN/q6
+	 xu/INN5G7SmhjAC7agdHKpnCASEebNad/tm6QOnASqRrjx1pQlyRLCbGrKwVEzuhMH9Gy
+	 AItQ9KyJY9J/7tmmVB4OFL/F6t79SQoNpifabi1H8auxHzSN9ATh2jXXPucxKZs80v8R8
+	 1WuwOEgnhdGP35KA5tTWZ2ah+a6gnHbOjjPtxkzu3o1E7pRAUmjZS7/twFaHvz3/IgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjWode+n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9nL8CiW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC42606A332
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98625606A321
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjWode+n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A71F1F0093B
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9nL8CiW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0365C1F0093B
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660353;
-	bh=3iI7gWzV6sRc892PsDN8mn1HVp7VSMXsosp84IVgDnk=;
+	s=k20260515; t=1796660354;
+	bh=8IEAdDfRRPaAXfl3517G2SRv0IKMhxXBhlkhXyDKg7Y=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=NjWode+nnU4VWdyT2o8kSA58ogSQ1esRoRYc/hwDsOo1shfzhG+bnTH9DXsxVvxCf
-	 H0ib1DiJPgY5TszETGI2aGRTavzGaWEryJPpRKpxEC3R7gb8oRzqetESjZodS+USh4
-	 h2ry3IxpFZLj2LSqqgIMOaNYRkHTTb5VbhJ5KGvHJm3Aq4gjCvqpId/JYnqStd6dEe
-	 ovfeJgzbR2g1aWprFZVSNamuy2ICc2MFQNuTZgQEswUtykVoTOwP56UIVjEEJlvfm/
-	 gt1BKYR05tm3wd7HY/BiGVvTnseWuFY1EGIp4dwK69xS6e1BfovcGeZ0qqt6OtVcJc
-	 okhQYl/B6iaAA==
+	b=f9nL8CiWJRApaHMegT9DcdZrg56uWFz6M8qpjm/53wMWc5XINsqDhMpdsMtL651KN
+	 WuE560G5Uoh9ihbT+HYilkDatBRT+8DkoeVGukrcx/11PCOWaSSsRMj45ZX/K5eRij
+	 SEss77unaA1LS/1fgVJX14At+qzDkwD6puxVbHg3qNI+OBmHHhDeol2qy3jpRzYFmG
+	 +jK8Yd+4tC1y0mJFJt9slF2ZYiOJHd4MP8t+6QTUANz+UD+HbT9c5QdcSH8Y2JVaka
+	 EDUsxO7wDnK1wJhTnhe40JmqbOi/sdkZ1kT+8mjdG6p0n1qFwL18XVpMA0Sl4gnG8X
+	 Tle3FsnpF4rBg==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v3 5/6] btrfs: warn when we don't find all the csums we need to log in the csum root
-Date: Mon,  7 Dec 2026 16:19:03 +0000
-Message-ID: <c5d3159f26015c591ec31c433e41534575e0ca8c.1796660254.git.fdmanana@suse.com>
+Subject: [PATCH v3 6/6] btrfs: warn when we don't find all the csums we need to log in an ordered extent
+Date: Mon,  7 Dec 2026 16:19:04 +0000
+Message-ID: <ae7fd5ff77e83d545cfa34a2bb6ad3ff4d286778.1796660254.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796660253.git.fdmanana@suse.com>
 References: <cover.1796660253.git.fdmanana@suse.com>
@@ -60,55 +60,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-If we can't find all the csums for an extent from its csum root, warn
+If we can't find all the csums for an extent from its ordered extent, warn
 about it and fallback to a transaction commit.
 
-We've had some bugs in the past where for one reason or another we were
-not logging all the csums, and this was happening silently.
+We've had some bugs in the past where we were not logging all the csums,
+and this was happening silently. For example, due to not waiting for the
+IO from ordered extents from async direct IO writes to complete before
+we started logging an extent (so the csums were not yet added to the
+ordered extent).
 
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
- fs/btrfs/tree-log.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ fs/btrfs/tree-log.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 5c740c53b799..74a35ca1e9b8 100644
+index 74a35ca1e9b8..d898e97a1c64 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -4783,6 +4783,7 @@ static int log_csums_from_csum_root(struct btrfs_trans_handle *trans,
+@@ -5063,6 +5063,7 @@ static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
+ 					 struct btrfs_ordered_extent *ordered)
  {
- 	struct btrfs_root *csum_root;
- 	LIST_HEAD(ordered_sums);
+ 	struct btrfs_ordered_sum *sums;
 +	u64 logged_len = 0;
- 	int ret;
  
- 	csum_root = btrfs_csum_root(trans->fs_info, start);
-@@ -4803,12 +4804,24 @@ static int log_csums_from_csum_root(struct btrfs_trans_handle *trans,
- 		struct btrfs_ordered_sum *sums;
- 
- 		sums = list_first_entry(&ordered_sums, struct btrfs_ordered_sum, list);
--		if (!ret)
-+		if (!ret) {
-+			logged_len += sums->len;
- 			ret = log_csums(trans, inode, sums);
-+		}
- 		list_del(&sums->list);
- 		kfree(sums);
- 	}
- 
-+	if (unlikely(!ret && logged_len < len)) {
+ 	list_for_each_entry(sums, &ordered->csum_list, list) {
+ 		int ret;
+@@ -5070,6 +5071,17 @@ static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
+ 		ret = log_csums(trans, inode, sums);
+ 		if (ret)
+ 			return ret;
++		logged_len += sums->len;
++	}
++
++	if (unlikely(logged_len < ordered->disk_num_bytes)) {
 +		/* Be noisy so fstests reports failure if it triggers this. */
 +		DEBUG_WARN();
 +		btrfs_warn(trans->fs_info,
 +"did not find all csums for inode %llu (root %llu), wanted %llu bytes found %llu bytes, falling back to transaction commit",
 +			   btrfs_ino(inode), btrfs_root_id(inode->root),
-+			   len, logged_len);
++			   ordered->disk_num_bytes, logged_len);
 +		return BTRFS_LOG_FORCE_COMMIT;
-+	}
-+
- 	return ret;
- }
+ 	}
  
+ 	return 0;
 -- 
 2.53.0
 

@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660350;
-	b=pjzpAagNAHLRa4/qa0M6y4B2hB6Ywm/bdevWo9bsl82VNzsqo7/BMfIUKTR0rOG6sg/U
-	 tyCOp0JAT7V+gPvTOKbIwBdqINKT4o7gIN8aWhjvMqFTqWkxU/Z9sB6VIgMdkVpUyWbkA
-	 BCtb8F3mrerMclAeECPxyjI3KWMXQPrZSkjfbbH9wuCJAIwLDC0F69wBPlsDkPiPj5eQv
-	 iRFwqnDRHlaREo6U1ieEiRhZA1/n7vfa9ko0I4/lKgjmTHCtDwmOa8Hyn2aXAj7AQaMEU
-	 /c4rXMhGJnhXEYJO/LJmjawElZJYcl2Q2QZUgGt9JQlEggrnbataSpQQIzfF9hOtruQ==
+	t=1796660353;
+	b=HON2qngGD4IC6K1zYK2ZFWMxCBYVHUCnNqe7eWeXGhAVjnyUDCXk6N10Rx/TItrYqpZB
+	 YesWkPowDoOQwKjyIVOb4wbU64uxlyWz1ceeVjxglMAV4q3pU0Nsjxr0ttscwZfAqZerm
+	 xlLZBmXscGd84/bgVwU1YDV481mOFWJ+QSq/B2Y98HCKGGtPg83tQ260jD1+MrLMiB2hO
+	 yj0RykRrCA9FOC1dneZIxaVZTZxeKMaOBlUgBT55h38qW/iYFXFPe4gfV4vWwETaYoKuR
+	 VqN8P3SDRfd1iuCu4/MWzG92nPFXNrcPVqXz34oQX32qi9ZqU3QqOwTZ5BpGkJy8nXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660353;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qZOVCl6IR4Friwka5voNXsaGleG59Dw5Wnd8g/Xmwy8=;
-	b=dcu4JPaOyQOKdEnYF01RvZR77XxzLVhzfwfn4u944V2UBJ7DXzsi6x6j+SshVZp0M31w
-	 fFsEhmHno6GYqWDlMK//wf9V9741eBchO/vA1HXde/pMqlERvqh6xVY5SLU59H/cTYRHs
-	 H9IDLFtNSALMJsEP9q98rAj1Jpe/wo3ViNSjHuvW3uN2EapSZIJRojVgykOsL/W8zj2jA
-	 A9Qa9l62ykTjcldd3jxGm5HjMAAUGy5nEwxKtL9oRrmnxiHa1ii2s0fhPuK8UYHtl1xiH
-	 02xv7EwT25Ta/6emPtdJSCkin5oH/YAwDAk68vOzzwsvNr9sWyGiXj07jYk6e+f03qQ==
+	bh=ZpjZ7qkiVZRs0oqxwUqdT4ksUSLD3IcPHiFYIB09CYc=;
+	b=jOGwz6kF0UaRGyhxu89gRU+yKqYTA7hf6iIJsxJoczBQ+Hp+Y9rwZOn4YJbd9j/prtOt
+	 yfaayttJbz0W2U4jj2UAqTRoKpxp/Qm6QN/miCVOjCd68wvdGJ8JIB1n0ERLu2IczFDDx
+	 kFmEXRgH3wIBSYXva2l6YaOMUWg1LiOPiaW57anVws2Ux42KxpN6regg1DF7VZ7prcHbr
+	 JrPtbQTozE0c6Ku8jCuEATApWQ1o+bvW4HVfYmCI15awMNH1pAJCX9MWWEcB1uL1UCmeA
+	 PVWeyrYsPxWKLeY4lxCQLLQ03efFH+KDj+0IdRBI8hWD4GTdZjYR1pgpU1qbK7hnJtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xf0e72u+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrdNn9BP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408D4606A32D
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8AD606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xf0e72u+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 785751F00936
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrdNn9BP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322691F00936
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660350;
-	bh=qZOVCl6IR4Friwka5voNXsaGleG59Dw5Wnd8g/Xmwy8=;
+	s=k20260515; t=1796660352;
+	bh=ZpjZ7qkiVZRs0oqxwUqdT4ksUSLD3IcPHiFYIB09CYc=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=Xf0e72u+Y6fEIK0nOtt2JE7CjjmtokbvP2x/+ty4ENj+M8pnbLuN9oKX8VOuSv5hP
-	 JlubCrRXWTihIYF1jLCkLPC24fzLjL01p78nhiYZVlkyU8qgl558TkxwqY840DwRHT
-	 gHXsCfzdFO6+rattiX2sMnaNvyWl4PRMQ/qDABsfBWC0dSjjXZflHG8sEkyxnsH9x7
-	 TW42ZR0e82yGxf2NAVmy92sbj4xLNxMGfbVZ/iYFjbqAHDQ9sszKJmjcaiyBWPT9vY
-	 G1Ax3R+LKrVzvlhrR9IUxoWqeAeXCCFeM5tVxLq6rAk3/BpIpfV0DP2gs0u3hND4wT
-	 w8XW1ZqQsOl0A==
+	b=lrdNn9BPe3d4raFRljv2dWXjuiJjmJ3rfrp3h6+XqVGpZdi7n4CxeQ3c6Nbj1nvMY
+	 SxGIi6g2WHP7fnmbWjUvP8mtkUDXhZLwem8FlyO/Mbf3I5TECcIqAgzzwL2TVqgyz6
+	 1nuPeA1T6lqi27tvWbhQ90kDThys/0Mv7vnkdaT/XeqJ6EsoxSChgVP4ohCUwXo1bV
+	 BPNIhcC+fuJks/Ap7hOp0k4slLuDpbz1JXsAR02yKm4LPhX6qbuN7tWrVDuqDihq+T
+	 jAtGmqYATOlREO4hoJ7yFLjp1WvY0zK3E3u0joDsIXZ0oMXXrmEC6h6mUmz/F4IMDb
+	 S+M4vcDH/eTBQ==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v3 1/6] btrfs: factor out code to log csums from csum root into a helper
-Date: Mon,  7 Dec 2026 16:18:59 +0000
-Message-ID: <e867adc9c6e6a3f005ae834f18e163e8eb49bf37.1796660254.git.fdmanana@suse.com>
+Subject: [PATCH v3 4/6] btrfs: simplify ordered extent iteration when logging csums
+Date: Mon,  7 Dec 2026 16:19:02 +0000
+Message-ID: <c5385b81a5fb4a78edee006a404543ce3d87c9d8.1796660254.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796660253.git.fdmanana@suse.com>
 References: <cover.1796660253.git.fdmanana@suse.com>
@@ -60,152 +60,131 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-Instead of repeating the same code twice, once in copy_items() and once in
-log_extent_csums(), move that code into a helper function and use the
-helper instead. This also reduces the size of log_extent_csums() and
-copy_items() functions, which are large and complex. It will further help
-avoiding repeated code in upcoming changes.
+The current logic is more complex, and larger, then it needs to be.
+Make it easier to follow and shorter.
 
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
- fs/btrfs/tree-log.c | 92 +++++++++++++++++++--------------------------
- 1 file changed, 39 insertions(+), 53 deletions(-)
+ fs/btrfs/tree-log.c | 78 +++++++++++++++++----------------------------
+ 1 file changed, 30 insertions(+), 48 deletions(-)
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 4c7cd9059ee8..01c4836cdcfd 100644
+index 44c1149f2a3c..5c740c53b799 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -4777,6 +4777,41 @@ static bool log_extent_needs_stripe_tree(struct btrfs_fs_info *fs_info,
- 	return btrfs_need_stripe_tree_update(fs_info, map->type);
- }
- 
-+static int log_csums_from_csum_root(struct btrfs_trans_handle *trans,
-+				    struct btrfs_inode *inode,
-+				    u64 start, u64 len)
-+{
-+	struct btrfs_root *csum_root;
-+	LIST_HEAD(ordered_sums);
-+	int ret;
-+
-+	csum_root = btrfs_csum_root(trans->fs_info, start);
-+	if (unlikely(!csum_root)) {
-+		btrfs_err(trans->fs_info,
-+			  "missing csum root for extent at bytenr %llu",
-+			  start);
-+		return -EUCLEAN;
-+	}
-+
-+	ret = btrfs_lookup_csums_list(csum_root, start, start + len - 1,
-+				      &ordered_sums, false);
-+	if (ret < 0)
-+		return ret;
-+	ret = 0;
-+
-+	while (!list_empty(&ordered_sums)) {
-+		struct btrfs_ordered_sum *sums;
-+
-+		sums = list_first_entry(&ordered_sums, struct btrfs_ordered_sum, list);
-+		if (!ret)
-+			ret = log_csums(trans, inode, inode->root->log_root, sums);
-+		list_del(&sums->list);
-+		kfree(sums);
-+	}
-+
-+	return ret;
-+}
-+
- static noinline int copy_items(struct btrfs_trans_handle *trans,
- 			       struct btrfs_inode *inode,
- 			       struct btrfs_path *dst_path,
-@@ -4844,10 +4879,6 @@ static noinline int copy_items(struct btrfs_trans_handle *trans,
- 	dst_index = 0;
- 	for (int i = 0; i < nr; i++) {
- 		const int src_slot = start_slot + i;
--		struct btrfs_root *csum_root;
--		struct btrfs_ordered_sum *sums;
--		struct btrfs_ordered_sum *sums_next;
--		LIST_HEAD(ordered_sums);
- 		u64 disk_bytenr;
- 		u64 disk_num_bytes;
- 		u64 extent_offset;
-@@ -4921,28 +4952,9 @@ static noinline int copy_items(struct btrfs_trans_handle *trans,
- 			extent_num_bytes = btrfs_file_extent_num_bytes(src, extent);
- 		}
- 
--		csum_root = btrfs_csum_root(trans->fs_info, disk_bytenr);
--		if (unlikely(!csum_root)) {
--			btrfs_err(trans->fs_info,
--				  "missing csum root for extent at bytenr %llu",
--				  disk_bytenr);
--			return -EUCLEAN;
--		}
--
- 		disk_bytenr += extent_offset;
--		ret = btrfs_lookup_csums_list(csum_root, disk_bytenr,
--					      disk_bytenr + extent_num_bytes - 1,
--					      &ordered_sums, false);
--		if (ret < 0)
--			return ret;
--		ret = 0;
--
--		list_for_each_entry_safe(sums, sums_next, &ordered_sums, list) {
--			if (!ret)
--				ret = log_csums(trans, inode, log, sums);
--			list_del(&sums->list);
--			kfree(sums);
--		}
-+		ret = log_csums_from_csum_root(trans, inode, disk_bytenr,
-+					       extent_num_bytes);
- 		if (ret)
- 			return ret;
- 
-@@ -5040,13 +5052,11 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+@@ -5068,12 +5068,12 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
  			    struct btrfs_log_ctx *ctx)
  {
  	struct btrfs_ordered_extent *ordered;
--	struct btrfs_root *csum_root;
- 	u64 block_start;
+-	u64 block_start;
++	const u64 em_end = btrfs_extent_map_end(em);
++	/* block_start is already adjusted for the file extent offset. */
++	const u64 block_start = btrfs_extent_map_block_start(em);
  	u64 csum_offset;
  	u64 csum_len;
  	u64 mod_start = em->start;
- 	u64 mod_len = em->len;
--	LIST_HEAD(ordered_sums);
- 	int ret = 0;
+-	u64 mod_len = em->len;
+-	int ret = 0;
  
  	if (inode->flags & BTRFS_INODE_NODATASUM ||
-@@ -5122,33 +5132,9 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 	    (em->flags & EXTENT_FLAG_PREALLOC) ||
+@@ -5082,72 +5082,54 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 
+ 	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
+ 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
+-		const u64 mod_end = mod_start + mod_len;
+-
+-		if (mod_len == 0)
+-			break;
++		int ret;
+ 
+ 		if (ordered_end <= mod_start)
+ 			continue;
+-		if (mod_end <= ordered->file_offset)
++		if (em_end <= ordered->file_offset)
+ 			break;
+ 
+ 		/*
+-		 * We are going to copy all the csums on this ordered extent, so
+-		 * go ahead and adjust mod_start and mod_len in case this ordered
+-		 * extent has already been logged.
++		 * Log csums from the csum root for any subrange before this
++		 * ordered extent. This avoids double-counting or masking
++		 * missing csums if an interior ordered extent hasn't completed
++		 * yet or completes concurrently.
+ 		 */
+ 		if (ordered->file_offset > mod_start) {
+-			if (ordered_end >= mod_end)
+-				mod_len = ordered->file_offset - mod_start;
+-			/*
+-			 * If we have this case
+-			 *
+-			 * |--------- logged extent ---------|
+-			 *       |----- ordered extent ----|
+-			 *
+-			 * Just don't mess with mod_start and mod_len, we'll
+-			 * just end up logging more csums than we need and it
+-			 * will be ok.
+-			 */
+-		} else {
+-			if (ordered_end < mod_end) {
+-				mod_len = mod_end - ordered_end;
+-				mod_start = ordered_end;
+-			} else {
+-				mod_len = 0;
+-			}
++			const u64 gap_len = ordered->file_offset - mod_start;
++
++			csum_offset = mod_start - em->start;
++			ASSERT(!btrfs_extent_map_is_compressed(em));
++			ret = log_csums_from_csum_root(trans, inode,
++						       block_start + csum_offset,
++						       gap_len);
++			if (ret)
++				return ret;
+ 		}
+ 
+-		/*
+-		 * To keep us from looping for the above case of an ordered
+-		 * extent that falls inside of the logged extent.
+-		 */
+-		if (test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags))
+-			continue;
++		if (!test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags)) {
++			ret = log_csums_from_ordered_extent(trans, inode, ordered);
++			if (ret)
++				return ret;
++		}
+ 
+-		ret = log_csums_from_ordered_extent(trans, inode, ordered);
+-		if (ret)
+-			return ret;
+-	}
++		if (ordered_end >= em_end)
++			return 0;
+ 
+-	/* We're done, found all csums in the ordered extents. */
+-	if (mod_len == 0)
+-		return 0;
++		mod_start = ordered_end;
++	}
+ 
+ 	/* If we're compressed we have to save the entire range of csums. */
+ 	if (btrfs_extent_map_is_compressed(em)) {
++		ASSERT(mod_start == em->start);
+ 		csum_offset = 0;
+ 		csum_len = em->disk_num_bytes;
+ 	} else {
+ 		csum_offset = mod_start - em->start;
+-		csum_len = mod_len;
++		csum_len = em_end - mod_start;
  	}
  
- 	/* block start is already adjusted for the file extent offset. */
--	block_start = btrfs_extent_map_block_start(em);
--	csum_root = btrfs_csum_root(trans->fs_info, block_start);
--	if (unlikely(!csum_root)) {
--		btrfs_err(trans->fs_info,
--			  "missing csum root for extent at bytenr %llu",
--			  block_start);
--		return -EUCLEAN;
--	}
+-	/* block start is already adjusted for the file extent offset. */
+-	block_start = btrfs_extent_map_block_start(em) + csum_offset;
 -
--	ret = btrfs_lookup_csums_list(csum_root, block_start + csum_offset,
--				      block_start + csum_offset + csum_len - 1,
--				      &ordered_sums, false);
--	if (ret < 0)
--		return ret;
--	ret = 0;
-+	block_start = btrfs_extent_map_block_start(em) + csum_offset;
- 
--	while (!list_empty(&ordered_sums)) {
--		struct btrfs_ordered_sum *sums = list_first_entry(&ordered_sums,
--								  struct btrfs_ordered_sum,
--								  list);
--		if (!ret)
--			ret = log_csums(trans, inode, log_root, sums);
--		list_del(&sums->list);
--		kfree(sums);
--	}
--
--	return ret;
-+	return log_csums_from_csum_root(trans, inode, block_start, csum_len);
+-	return log_csums_from_csum_root(trans, inode, block_start, csum_len);
++	return log_csums_from_csum_root(trans, inode, block_start + csum_offset, csum_len);
  }
  
  static int log_one_extent(struct btrfs_trans_handle *trans,

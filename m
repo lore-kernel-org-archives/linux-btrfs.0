@@ -1,54 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646816;
-	b=zqZXkqDXwDYEoV2C+tgvzbCnUUBqIYSRnFYUQ70isf5tHRQ9y/ItJRC6vqmUzPAlREB+
-	 7+9nypTe3QOEWv3IdLzGos9NZrW1Nhr7NtJwDxr1z6twmxBlyRoTLBK+64uPOqYaCvEuJ
-	 WOY4h4Vw9/p9ze58mlVGpEhIUkXSLZxLIoiOWTS4gXfe4RWQfBXgQ5aKCUyFqtK7mZQnF
-	 R7+L7t4Ub7VdPVxFvV08tHh1mGWYdlHZbUhKASLnc9z64UTyGIV2/CRRlqT5Fcbe5WoJo
-	 nQ+26r1XqmiffeWsHKpYfbmmoah8AnrNgaYC+mIMzFPV4OOkcyXT63fvRZg5wkITHnA==
+	t=1796651763;
+	b=ebNYZ/28pktfV1EY53Xdw2xAxRFFWHrKdj7F0ibxf0ZmYUn74ldqYus9hdw6+bWUkFly
+	 bGIRfVnCMTBrkI4I4jDFITL8uu60cHvF5rkachZaCS6o1M0wwi7h33HxYybOuL2PAUpga
+	 aPt/7SO5wLBbVou/QsYysnuVyaUrJwv2Oy8iNZ5OBjh5V1OaQRuKXNno/ciaVdtvH2Xq6
+	 vieNOpXEqfTyTt2FwMU8CTdtIcZfazC+S+bo8HfEj83Jggzz9t8wRaSIbwExAUY/8Lkq1
+	 G9Htot24XHR/B+dLEKXE1YyIYhBe9/JF8IPqvM4HQ+t83NdC6pS3I5kAyI4wFcchszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646816;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=SYMsWEM0trzxpQ8XynmxskEGFgRq+5tYfzRTptzPw7A=;
-	b=jjHgaK15bz4wT91mhO2x9UFWL73j1KE8CsiMHkMU+UJ/zrJRg2+WDjlaPUtl5RMhjlqg
-	 h70MH1dDPBzeT4tA9ocNieRH/D+rWdUmdbV1YFZIHD+skzOw6KO4JESa+sb5/XKekW62b
-	 H+m31n175qMrqU73rqJo9ocEEvX8OkHlYK71ckYw160ROnh8cnTOtLsKI5LyjEU8vjiFw
-	 t+ip/MqPifAuXucMih0ABJEFXpggOcI8DHbR6wmNIe4Z+Cv964Y35bt8GgDtGuI3wM3kg
-	 nTRdnWpLy/RpVAuDsJjVJo3wUJu1CpFF+zpuCXiHceK4Ha9d17u4Ubda6WT9Nk4IFfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651763;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9tAcDMRZbzhFugUsKLH//de67Sq1YLrNC/YF4IfMBv4=;
+	b=GpJYhxuiU/cUw+uS5fQOAwdSEPpjydRSQK2l27wUkQC3M7IRQLF3WqkCvUvlyweZmzCF
+	 u9xPIlKzZRXAJqfnwZBWATV6Z+InDq4Ui6XwMXZQCSyStMFpm1A/07qanepgYMe7fTVMu
+	 DEcFYQ+/4oSA0Ps3wqKIefZcq3GTZJ0Ox+ABOSgE7ExhmBhubcF5jc33x5F30dleLC+ew
+	 p1RcWksnqICj4Wtan6fs+KY/DdxRlnRg546SUxLNkyO5u3XqrR2t5a2TyQgB+/X0a65bw
+	 ADiVBKbbh+nCA/pBcmBe4psskJPJccnyckTQCVWD6BxA3aLJeY09lr2GbNWaYWFtI0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWbG8JrK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00D0606A322
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 12:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00D0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ab8b4887d4so1884386b6e.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 04:33:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646816; x=1797251616;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SYMsWEM0trzxpQ8XynmxskEGFgRq+5tYfzRTptzPw7A=;
-        b=PFUGM2eLl7GGZ+tTE6OwGVqROeWY3edJaR2qMIgib/t5KyVlVKjVBATL5vJpc+vb31
-         WZM0NAKhHt/abWBCxUb2iB1XLlI/WBcGBG0QXm3jfhOisyu0hoCtQAZoYLtn/y+Dbc1S
-         rB4QyMARp4FuZCJJNTSvkBkox0NM7l9M2O9xnhgnGSxVqq7bKLQZ2txejrjBcfm3ydtp
-         58BdxLjkL72pIO8uhOeFvd43nZs29D/GgZTlb/8hgV9A9120hy48TnVb3mT8ot6gHqvL
-         u7XgMy4zJTGs37AnlZHr0GejDEbnoLs5GKEMBaFcXA5vxqyiKkBlbPMCz2hOI+UYWwFX
-         mv9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFGdZtL01Xkf3MmHJ5dVRVuVWa1tlIDYNkeey5SgFrRYSCtEpRK43sUXXzd9O87MZkPcbnsEODPj4egTQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lZagCCmXWSxVHgpxg7CN8Gh/PLVosKknVxs+G5TYA/EpYBxcD
-	gRQZD2ejzRMvy99TbcD/weNzMqLMiZ0lgfjmBJhgFBwz31Tjz4QQgcUQDfC6yJ1nCWqeRIjQKPv
-	8U9ED+5hrGK4VI+9T1yZpH1sTfhQXx6RbIWro+xA+zVELbgqSPrHJcZnrb5o=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36385606A33F
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 13:56:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWbG8JrK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63BC71F0093B
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 13:56:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651762;
+	bh=9tAcDMRZbzhFugUsKLH//de67Sq1YLrNC/YF4IfMBv4=;
+	h=From:To:Subject:Date;
+	b=SWbG8JrKRbMCpklrpaUfnNasrNpbIhOqBRfy20YzKC5UAacVzSndSeFF/oDjMS8qF
+	 68EKB2DXO0wmcIWGpd+H05YwiOqWePpYw78j2KA2C5tWQhqSYSSmQUob95EowKgM9f
+	 wtVK+dHsoion3GezeYEAfrmPEBdww4pEYKqd3cEdBF7PireM8x874EuMa+Wsmyhwwz
+	 6O1A6unE6+TexMsnRBYc1fEIArx+Lj9/0bR4+3s/VY++3aG0P8nDZRBu4/O1Uo7veQ
+	 V4zV+kg4he6NKlXlOa5HV5r0w5t3qFWlgHGCQIFTPzXBI++hFVc9oLLq6XkWho+wxc
+	 ka8ihksfKCS1g==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH 0/6] btrfs: check we log all the csums for an extent
+Date: Mon,  7 Dec 2026 13:55:51 +0000
+Message-ID: <cover.1796650570.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,62 +54,32 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2396:b0:4d3:6be7:c64a with SMTP id
- 5614622812f47-57f201c8fd0mr8547065b6e.0.1796646815899; Mon, 07 Dec 2026
- 04:33:35 -0800 (PST)
-Date: Mon, 07 Dec 2026 04:33:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b16a79f.fe9f304b.d2479.019c.GAE@google.com>
-Subject: [syzbot] Monthly btrfs report (Dec 2026)
-From: syzbot <syzbot+list42aefb256228ee08ba32@syzkaller.appspotmail.com>
-To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello btrfs maintainers/developers,
+From: Filipe Manana <fdmanana@suse.com>
 
-This is a 31-day syzbot report for the btrfs subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/btrfs
+Some refactoring and cleanups plus add checks to verify if we logged all
+the csums for an extent, triggering a warning if we did not and fallback
+to a transaction commit in that case.
 
-During the period, 4 new issues were detected and 0 were fixed.
-In total, 29 issues are still open and 122 have already been fixed.
-There are also 17 low-priority issues.
+This is actually the same in the following patch:
 
-Some of the still happening issues:
+https://lore.kernel.org/linux-btrfs/3a6d8884bdf54fd6928297bbb9292313ba86f0e5.1796335078.git.fdmanana@suse.com/
 
-Ref  Crashes Repro Title
-<1>  220     Yes   WARNING in btrfs_run_delayed_refs (2)
-                   https://syzkaller.appspot.com/bug?extid=810ea5febd3b79bdd384
-<2>  117     Yes   INFO: task hung in __alloc_workqueue (2)
-                   https://syzkaller.appspot.com/bug?extid=ead9101689c4ca30dbe8
-<3>  110     Yes   WARNING in btrfs_finish_one_ordered
-                   https://syzkaller.appspot.com/bug?extid=6e54e639e7b934d64304
-<4>  85      No    possible deadlock in kernfs_add_one
-                   https://syzkaller.appspot.com/bug?extid=f50d605480fdec503770
-<5>  42      Yes   WARNING in btrfs_add_to_free_space_tree (2)
-                   https://syzkaller.appspot.com/bug?extid=554a2e08e4abc56984a9
-<6>  38      No    WARNING in btrfs_put_transaction (6)
-                   https://syzkaller.appspot.com/bug?extid=08b7cbf4e9ac1f9139bf
-<7>  27      Yes   WARNING in __add_block_group_free_space
-                   https://syzkaller.appspot.com/bug?extid=6931616d57696102d8aa
-<8>  25      No    WARNING in __btrfs_update_delayed_inode (4)
-                   https://syzkaller.appspot.com/bug?extid=768687d6d7c96a124e24
-<9>  21      Yes   WARNING in can_finish_ordered_extent
-                   https://syzkaller.appspot.com/bug?extid=085adc3f91549d11066a
-<10> 1569    Yes   WARNING in btrfs_chunk_alloc
-                   https://syzkaller.appspot.com/bug?extid=e8e56d5d31d38b5b47e7
+But split it into several small patches to make it easier to review and
+also because there were actually separate changes bundled together.
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Filipe Manana (6):
+  btrfs: factor out code to log csums from csum root into a helper
+  btrfs: remove redundant log_root parameter from log_csums()
+  btrfs: factor out code to log csums from ordered extent into a helper
+  btrfs: simplify ordered extent iteration when logging csums
+  btrfs: warn when we don't find all the csums we need to log in the csum root
+  btrfs: warn when we don't find all the csums we need to log in an ordered extent
 
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
+ fs/btrfs/tree-log.c | 205 ++++++++++++++++++++++----------------------
+ 1 file changed, 104 insertions(+), 101 deletions(-)
 
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
+-- 
+2.53.0
 
-You may send multiple commands in a single email message.

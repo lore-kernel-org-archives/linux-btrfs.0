@@ -1,63 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633258;
-	b=ss8X35MJyFT1+VTEHtaf3imu1O9vc9DSbeXl2fZOeHpZhl5Z1gOfuU7ZyJipD9hYGfAl
-	 EOrhOc15nYmQzsinzLzIq9pfLEiXfEh9O0/40r7EN0YyG1Xjjma3ZnEBkuyutkr1CEz8M
-	 U3ziAZ3YAk6DdQjTdzqce5XgSUiFSehDgsiSNNkDALPr5lOgGtuvfolQmCN7QUULnz0rj
-	 hm3aBqhdXO7QjcQeC60U20wZxQuoR4QylKpLq4IHRUD/bKrY1uJzeTttJuZYuIYMu2hkb
-	 tDxMhhOMk9guHmCXXxv1BA1qIyOv8E2uchwvE9cLxT5zzDKFyJwgNKUnWEO+D2RR3IA==
+	t=1796635626;
+	b=wRDTvc35duBmos4kxHGM3hOPeZZcp06/eS47vOcYPkUsO/+s6hv5EQrVmjx1Tai5f0ge
+	 OZCP+38D2xl0Q/ofUCiXuorATgDUHEHwc5N+iE7c5v7tYWfbwn82IfecyGFkWMSQH70D/
+	 rpk4UOgEpbsTrCsaeMg2KGbXVCJ+DWZmJR3ExxEo4u5jwtBNM4MxaFZdmAluWv1pFoz4g
+	 on1QYAw32ketYrQbogJX2B1jbX83ZHzuD8/ZXpK/ry7fsbobKEW4r7iE8+Ou1lreUaYs7
+	 FfeKdRdId+w9+dSfCsh/86nhWHhmkjbt6bJELRneUMv52wb5UIWXwINnv/+VlhQRGmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633258;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=IW+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=;
-	b=hUmWo23/WjZg7MlSU6Mo+1CtRjzIA29Fmy1zkS4SIumsBysCU2AbQnD4bgbhFxsUJenH
-	 4bvASq7ccTX2ddTF3MUltNU7h0fnWcER+O8fFprSAvPcsSVRbhnC2QMkLV3Ne25W9oB2n
-	 SxQEtAQktHL3kKnrsqBM6s0HCDeb6REX/hoNjZxBYUmojVvWzx7xvxY2IIP3OZYx57017
-	 tfadYd+nNnig/9TVadMFTcmCjLHdr9bqII6b1JPCS5G+bpvTiNcfbS8iIc82GviqH+Lak
-	 wXT+WXdeZTMnqM/vOVa2yg+5R/r4+btdpuJfU+nC92SIerLik/ytzHrJaRGdyJcQqfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635626;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=bwq8M53nXl4HeFiZ3zBqG97lL+TdUB9WhuESG2Qo6tQ=;
+	b=VRC2XV0TjtT7zRJDin8oa26hvfPBXlqHciKeMzqAUw/rZnjB4uCC430A0LZIyeIy9oB5
+	 uBXiDDBmcnh/7nQ5RdoHgqI/83uzH4bbwZyz2xVYhZJp5yImLJQQek+aDxoN2ylpAF5Jk
+	 aaRya9Bgh91tkbIK4weIK7jyits3X7lTks7BnmjTlaSOeHsZ9JaMxGmEk5hjlyiJDLtnt
+	 +ZoEc+8s7ajdAzPW3abwJcu/Wb2gz5CSFu48AFziAWLjxaEK7eACtcfW4YK6jf/EGoA33
+	 nioQj4N15WpNM79yvirhW4+vmMi8q1IJRjHxvXgzoZ+6NY24mCceQmm+TVRNNYbFLBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="CjjGNqF/";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="CjjGNqF/";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACCB606A31D;
-	Mon,  7 Dec 2026 08:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB3E606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 09:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=IW
-	+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=; b=PKXIIAdBB60p8Ox6dn
-	mLk8mMGK75Itw0KtX5vPjOPzR1nyqiYUjrUsuBXVB7+ntcSe2S/RvEElkGooimdQ
-	92xyfvcpQVbaYq6pBhlH+JIgxEfqMr7Yf70tPMsDyi1oGjjySYIki6ax1XfgyrGk
-	2PD8hy03NPuzT8/3sR28fiZF8=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCX+TWHchZr3KwVKg--.21949S2;
-	Mon, 07 Dec 2026 16:47:04 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Naohiro Aota <naohiro.aota@wdc.com>,
-	Christoph Hellwig <hch@lst.de>,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
-Date: Mon,  7 Dec 2026 16:47:02 +0800
-Message-ID: <20261207084702.10238-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
-References: <20261205071730.77541-1-zihengw03@163.com> <20261205071730.77541-2-zihengw03@163.com> <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CjjGNqF/;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CjjGNqF/
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6205767516
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 09:21:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796635275; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bwq8M53nXl4HeFiZ3zBqG97lL+TdUB9WhuESG2Qo6tQ=;
+	b=CjjGNqF/Y+C6ZPRNZjVwp+n49M+gYdXikMxLy++1rK455jz0foCgjLlCTczX0vN5HD7TfO
+	nIS9RpVPAQ0p+o85wbo19myWYPQQF7ZFdXWNjThkxlFA6Tcv00JTsUSZ7JBOVisC9fe6I+
+	9wIJC1WuaCXFO/PeknwJmjj0auka2H4=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b="CjjGNqF/"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796635275; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bwq8M53nXl4HeFiZ3zBqG97lL+TdUB9WhuESG2Qo6tQ=;
+	b=CjjGNqF/Y+C6ZPRNZjVwp+n49M+gYdXikMxLy++1rK455jz0foCgjLlCTczX0vN5HD7TfO
+	nIS9RpVPAQ0p+o85wbo19myWYPQQF7ZFdXWNjThkxlFA6Tcv00JTsUSZ7JBOVisC9fe6I+
+	9wIJC1WuaCXFO/PeknwJmjj0auka2H4=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 47BDD1352B
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 09:21:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id oZrbAoZ6FmtnKQAAD6G6ig:T3
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 09:21:13 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v2 2/3] btrfs: qgroup: do not account twice for qgroups already reachable from the child
+Date: Mon,  7 Dec 2026 19:50:47 +1030
+Message-ID: <73ba4baa5d0585abee4753ec07f24b9fb57c963e.1796634429.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796634429.git.wqu@suse.com>
+References: <cover.1796634429.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -68,65 +92,171 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCX+TWHchZr3KwVKg--.21949S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trWxKrWUtFyfWrWUtw1UJrb_yoW8KFW5pr
-	1akrWftF48Jw1kKr4qv3WrJr1fK3Z7AF17AFy5Krn5Za45Ar1jyFyIkrWFk3y7XrykZF42
-	qr1qqFZFqr1DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOJ5rUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ggfb2sWcojVlAAA3Q
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	DWL_DNSWL_LOW(-1.00)[suse.com:dkim];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_ONE(0.00)[1];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+];
+	MIME_TRACE(0.00)[0:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.com:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 6205767516
 
-On Mon, Dec 07, 2026 at 09:06:43AM +0100, Johannes Thumshirn wrote:
-> On 05.12.26 08:17, Ziheng Wei wrote:
-> > When ordered->truncated_len > len, the split-off head [file_offset,
-> > file_offset + len) is completely before the truncation offset, yet
-> > BTRFS_ORDERED_TRUNCATED was left set on new with new->truncated_len
-> > still equal to (u64)-1.
->
-> This paragraph doesn't parse in my head sorry. Maybe s/completely/completed?
+[BUG]
+If we have the following qgroup layout already:
 
-I meant the byte range, not completion.  When ordered->truncated_len > len,
-the truncation point lies after the split point:
+         1/1 -\
+ 0/5 -         - 2/1
+      \- 1/2 -/
 
-  |<---------------------- num_bytes ---------------------->|
-  |<------- len ------->|<-------- num_bytes - len -------->|
-  |<------------ truncated_len ------------>|<-- truncated ->|
-  ^                     ^                   ^
-  file_offset      split point       truncation point
+Where qgroup number and rsv of 0/5 is already charged into 2/1 through
+1/2. And qgroup 1/1 is also a child of 2/1, but it's empty.
 
-Thus, the split-off head new covers [file_offset, file_offset + len) and
-lies entirely before the truncation point; only the remaining tail ordered
-is truncated.
+Then assigned 0/5 to 1/1 will leak the reserved space:
 
-However, alloc_ordered_extent() initializes new->truncated_len to (u64)-1,
-and new inherits BTRFS_ORDERED_TRUNCATED from ordered->flags.  On the
-normal COW completion path, insert_ordered_extent_file_extent() then uses
-(u64)-1 as the file extent item's num_bytes.  The extent-map cleanup also
-sets logical_len to (u64)-1, resulting in:
+  BTRFS warning (device dm-2 state I): qgroup 2/1 has unreleased space, type 0 rsv 8192
 
-  unwritten_start = file_offset + (u64)-1
-                  = file_offset - 1 (mod 2^64)
+[CAUSE]
+qgroup_try_excl_accounting() starts from the parent @dst and updates every
+qgroup reachable from it.
+It never checks if @src already reaches some of them through another path.
 
-So this is not merely a stale flag: both the file extent length and the
-extent-map cleanup range are computed from the uninitialized sentinel
-value.
+So if one parent, 2/1 in the above example, is already reachable from
+the @src (0/5), then the qgroup_try_excl_accounting() will update 2/1
+again, causing the above leak.
 
-The ordered->truncated_len == len case is separate: the else branch sets
-new->truncated_len = len and keeps BTRFS_ORDERED_TRUNCATED set, so the
-cleanup computes unwritten_start = start + len = end + 1.  We directly
-hit this case in QEMU while testing patch 2/2:
+[FIX]
+Collect all parents of @src (excluding the parent being changed) into
+an @existing list first, then only update the parents of @dst
+that are not in @existing.
 
-  WARNING: fs/btrfs/extent_map.c:820 at btrfs_drop_extent_map_range+0xbb9/0x14c0
-  RDX: 0000000000000fff RSI: 0000000000001000 RDI: ffff8880063324d8
-  Call Trace:
-   <TASK>
-   btrfs_finish_one_ordered+0x554/0x1d90
-   btrfs_finish_ordered_zoned+0x298/0x970
-   btrfs_finish_ordered_io+0x10c/0x150
-   btrfs_work_helper+0x175/0xcd0
+A qgroup can only be in one iterator list, so qgroup_iterator_add() skips
+those automatically.
 
-Here RSI is start (0x1000) and RDX is the inclusive end (0xfff), matching
-unwritten_start == end + 1.
+This only handles the case where @src is a subvolume qgroup.  For a
+higher level @src, its descendants can also be shared with a sibling
+under the same parent, which needs a different solution.
 
-I'm happy to send a v3 with this clarified explanation and trace in
-patch 1/2's commit message if you prefer.
+Fixes: 429d6275d501 ("btrfs: qgroup: Fix wrong qgroup reservation update for relationship modification")
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+ fs/btrfs/qgroup.c | 57 ++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 44 insertions(+), 13 deletions(-)
+
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index 55cc40344035..725470139534 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -1506,20 +1506,53 @@ static void qgroup_try_excl_accounting(struct btrfs_fs_info *fs_info,
+ 				       u64 dst_id, struct btrfs_qgroup *src,
+ 				       int sign)
+ {
++	struct btrfs_qgroup *dst;
+ 	struct btrfs_qgroup *qgroup;
+-	LIST_HEAD(qgroup_list);
++	struct btrfs_qgroup_list *glist;
++	LIST_HEAD(existing);
++	LIST_HEAD(new);
+ 	u64 num_bytes = src->excl;
+ 	u64 num_bytes_cmpr = src->excl_cmpr;
+ 	bool fully_owned = src->rfer == src->excl;
+ 
+-	qgroup = find_qgroup_rb(fs_info, dst_id);
+-	if (!qgroup)
+-		goto out;
++	dst = find_qgroup_rb(fs_info, dst_id);
++	if (!dst)
++		return;
+ 
+-	qgroup_iterator_add(&qgroup_list, qgroup);
+-	list_for_each_entry(qgroup, &qgroup_list, iterator) {
+-		struct btrfs_qgroup_list *glist;
++	qgroup_iterator_add(&existing, src);
++	/*
++	 * @src can already reach some of the parents of @dst through
++	 * other paths.
++	 * E.g. before the assign of @src -> @dst
++	 *         @dst -\
++	 * @src -         - 2/1
++	 *       \- 1/2 -/
++	 *
++	 * Since 1/2 and 2/1 are already parents of @src, we should not
++	 * charge numbers/rsv again to them.
++	 *
++	 * So first collect all parents of @src into @existing, which do not
++	 * take the relation to @dst into account.  Then only update the
++	 * parents of @dst not in @existing.
++	 */
++	list_for_each_entry(qgroup, &existing, iterator) {
++		list_for_each_entry(glist, &qgroup->groups, next_group) {
++			/*
++			 * Skip the relationship between src/dst, which
++			 * is just recently changed.
++			 */
++			if (qgroup == src && glist->group == dst)
++				continue;
++			qgroup_iterator_add(&existing, glist->group);
++		}
++	}
+ 
++	qgroup_iterator_add(&new, dst);
++	/*
++	 * Since a qgroup can only be in one iterator list, all qgroups in
++	 * @existing will not be added to @new.
++	 */
++	list_for_each_entry(qgroup, &new, iterator) {
+ 		if (sign > 0)
+ 			qgroup_rsv_add_by_qgroup(fs_info, qgroup, src);
+ 		else
+@@ -1536,20 +1569,18 @@ static void qgroup_try_excl_accounting(struct btrfs_fs_info *fs_info,
+ 			qgroup_dirty(fs_info, qgroup);
+ 		}
+ 
+-		/* Append parent qgroups to @qgroup_list. */
++		/* Append parent qgroups to @new. */
+ 		list_for_each_entry(glist, &qgroup->groups, next_group)
+-			qgroup_iterator_add(&qgroup_list, glist->group);
++			qgroup_iterator_add(&new, glist->group);
+ 	}
+-out:
+-	qgroup_iterator_clean(&qgroup_list);
++	qgroup_iterator_clean(&new);
++	qgroup_iterator_clean(&existing);
+ }
+ 
+ 
+ /*
+  * Quick path for updating qgroup with only excl refs.
+  *
+- * In that case, just update all parent will be enough.
+- * Or we needs to do a full rescan.
+  * Caller should also hold fs_info->qgroup_lock.
+  *
+  * Return 0 for quick update, return >0 for need to full rescan
+-- 
+2.56.1
 

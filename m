@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664034;
-	b=wS9451k06THjRptniiIg2t0djYzGr/4Zscz6ZDZOyxGcc7ieDgVha+yTFXdMNNxRGkJZ
-	 s6675aRB0AOKnj28/jfuR4iQ5Q5nM7OjnQ0S1WqqJA6DTyRSDL8l0Le2jbvKsl7mw/bQ8
-	 TJZ7YkpUGOOkYvvDqll5e65M/yhkQi5cGA13iVuvJncfDgaTGgPWZEeLdTrUqbeIJyaS8
-	 j3RJJKSuhqdkkX526Ij/wiP4Fo7RZ9tIrO5ZFdIwt6hYrWFHXNKfCEepvBx8QPk7pk03k
-	 jTXZFlha+jCq/sbL9L8jbiVMetCdcgFab4C72rf0NzAgB9K1VW0sfpDjoySSKUTa9nQ==
+	t=1796664259;
+	b=xTS66X3Q1qHqOa1rgfLwXfmCat5rpcHVFRHiWUDT7oQCu4jHgtewQB2+929MIywwcSVe
+	 DAxjstIS60E3ipK3dAYSkU2a0Ru6meOLLZU59K2I+4zf2l41dv2mD7tdDnP2oKIgO00au
+	 12faOhUnrGd+mewRRqwNdXZVy+ETqIkrFo8QnrFQcMZ4mv+mLjqC40ivN7wPCqu0aShdY
+	 sQ+Uh3k934+/0YRhE/CntwR5uliHQSsnjqRCdIe6egkf7p53Bv5/zA963uhWnPtHwhCJw
+	 TvbxTLtbvLKMENKipu4tmGYpPOTMQX/yba2On8UkVcupbw3Q8LbQf4FUkHdPBpmrOlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664259;
 	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=sfRFtt0WUVwrgba4sCQS68H/HftmDnC2XpKtrJumJyM=;
-	b=JP44A4ZQS/1MzlCZVY9NWwq3oUN1QtPKoXI+9X0/OOpMQ1vhBoL/9Xq6HP2ZrWYdmn3x
-	 Q4uQa2ijzv8ZfCRevbr9q8HADx/kPLL6mqkkZ1X61IEZUWuGb404R7ljm2J1tN2M/1/AS
-	 MhgRO32VOyMraXYQ+1d4M5YIU32d3cguoIFfApG6gh/DpjkJjj0RULRAX/8VYB0hZGdve
-	 AqvPWFCPXwIINaMpjntVyfUlWVQq/4tfxptuo17/7cMJlUY8ivxDDC3S1XDgfKq94OsFJ
-	 yQjCJNyt1hVR8MYzZhWREgj1RrSFojGujD+vkl9zPFRZdBkL0gdslSTV+Uv+1BuerIg==
+	bh=u0tzDPsjbBiI6EyZHRu0aCDdNa7aggknHa6llQTbx4k=;
+	b=qcT/RD8Oj48FsosCmmzFDK7Xv5ZnQ+8ueVDZw6zM1W4A0NC8XC/UJ3haPXNOLWJP5/5Y
+	 u3mY2VenOp84V+1r6fZjvHccqGzWcVrJqlGZcRE+01+tGUva9h7nbU037SCmfVmuPmcB7
+	 T51zBTzxYBu01zivRCspC0dQRMhRUNcYaitUknVa6iUp3ZaHQav3OEArHlFuXHAsmWRwf
+	 YC0R8b+Jl00RyntCfqorVdybDWqsTbwSvFu+hyeeGwa1pflvi+U/SrxqmS+PpR8Y4Urae
+	 66H+dTirCS0fv1qryWApzTILHTARg4pK5y9B9VJeOE6KqWL4JdGoHTuWChSxLoecqeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jl++e+gZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d98gW3Ts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF20606A33F
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF456606A321
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jl++e+gZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23A31F00A12
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d98gW3Ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518DC1F00A12
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664034;
-	bh=sfRFtt0WUVwrgba4sCQS68H/HftmDnC2XpKtrJumJyM=;
+	s=k20260515; t=1796664259;
+	bh=u0tzDPsjbBiI6EyZHRu0aCDdNa7aggknHa6llQTbx4k=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jl++e+gZsfo86XXYn7ZrfSY/WldsOAcCnK4UfB8Dx6EGUtcJpHEL/p6j3LcMXQaaC
-	 kdJ5TN5h1PPBl1AE6wb/3VkbKERJEzSPXe3gEWh+3ik0evhiiqwbjJBh9S/6GBUZQO
-	 2QLudSlA6QMPIQ6Fjv9laJ7/qqgzvYpfHSVAdjS7AEzfibcmi70JDfasaatkmREpUG
-	 26eQj98Hewr/8if+GEm7m/82473+G1aEcb8nbGEkawGlsmBbi2BorKfb9OnH6LxIK/
-	 j3qu/DocX9ryHoWGlul3+6sGelJSKOMIhutPg83+MmehsmkF43O6G9xSjo06IhiTLv
-	 g2cczFEtbeCWA==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso95677e87.0
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 09:20:33 -0800 (PST)
-X-Gm-Message-State: AB4q+uHlWGKYiPKQtlnsa1biMj4TB+d7ZXJLyWiNmGm3q2BMPTybKvci
-	UZJ80V63PaNHGSO7Bl8cVp3qsAjWuZi3bF7Qij7Vrd/5JDWYfS0E12SkqGRPjK/jCoGQNc+vCsy
-	lBwTe4BHn2b40pJSekFmz1Mr/Bc72F6A=
-X-Received: by 2002:a05:6512:3d9f:b0:5bf:a209:f81f with SMTP id
- 2adb3069b0e04-5c386182f4cmr2453386e87.37.1796664032230; Mon, 07 Dec 2026
- 09:20:32 -0800 (PST)
+	b=d98gW3TsKl0gFFvX+Dmb763uBMnjqojO5KAqwPIY0Cd6EHAp9b74/zFxUNMxcOFU8
+	 5vVjrmV8PZZ8kfBLpniuKxe/qkFbe8Bj4EsG/nf+1AyZOAexRpyAzKn/fFD/FcZ5Qq
+	 cWOIbc8dhU204jUfBP+miuM1Z0CVos69UbNwPTudlyfZ+SkQUFjflx+lIYT/gGt4qS
+	 jqvx49lPdbPjS3O6hxs0D+OB9etZlHfy9NDzjSZEzy/AOLk3DASxp8qQycEczD3S4p
+	 dbOPEVo/kgakEG7e0NL6FcKZf/REwHyTe3CxLGtCb5mfH16s7HvMgTcUHI1P+dY4gt
+	 y0g9eIyXkz7Ag==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so6519321fa.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 09:24:19 -0800 (PST)
+X-Gm-Message-State: AB4q+uFvBHCOq/TGmwgnMcTOhIq6grxpN+v8ROao4/j8Met0BJamCUiq
+	7HPR0A2+RwRoofE+Tg8sM8k87Su9XA1fo/lE2rDI3GkkZGhvrImuply8WmWs7G1P66pOPCpoBRt
+	TlUgm2TtoYkg3vNrgsUksDyQciSqxgIk=
+X-Received: by 2002:a05:6512:4405:b0:5c3:98ac:32ab with SMTP id
+ 2adb3069b0e04-5c398ac3404mr1090774e87.33.1796664257749; Mon, 07 Dec 2026
+ 09:24:17 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -61,10 +61,10 @@ MIME-Version: 1.0
 References: <20261207162756.2533351-1-vlad.wing@gmail.com>
 In-Reply-To: <20261207162756.2533351-1-vlad.wing@gmail.com>
 From: Filipe Manana <fdmanana@kernel.org>
-Date: Mon, 7 Dec 2026 17:19:55 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4Q0987MivjEtdBWh+R9BxMVc6jZJtFcuW4UB+9LnRWBw@mail.gmail.com>
-X-Gm-Features: Aa3M54rChk-ZymsqwftRltd7CGFrGjW-6zsiXr2hghch6hpqmpW02Ihd1qD87vQ
-Message-ID: <CAL3q7H4Q0987MivjEtdBWh+R9BxMVc6jZJtFcuW4UB+9LnRWBw@mail.gmail.com>
+Date: Mon, 7 Dec 2026 17:23:41 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H4cm=i3C2YzJ+9xQb56ePKC4aDRnsnp0wkRp5G=ncoY7w@mail.gmail.com>
+X-Gm-Features: Aa3M54qVGbQjXv5YVyZ1QgfJCL6BBrQfo0yhNGVDO3C8-C987UQekQP_yx6jxAM
+Message-ID: <CAL3q7H4cm=i3C2YzJ+9xQb56ePKC4aDRnsnp0wkRp5G=ncoY7w@mail.gmail.com>
 Subject: Re: [PATCH] btrfs: pass the extent map to btrfs_submit_compressed_read()
 To: Vlad Poenaru <vlad.wing@gmail.com>
 Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
@@ -128,17 +128,6 @@ caller
 > -void btrfs_submit_compressed_read(struct btrfs_bio *bbio)
 > +void btrfs_submit_compressed_read(struct btrfs_bio *bbio, struct extent_=
 map *em)
-
-This can be made const.
-
-The patch looks good to me.
-If no one else has any review points (and Sashiko too), I'll push it
-to for-next after finishing fstests (and making the argument const).
-
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-
-Thanks.
-
 >  {
 >         struct btrfs_inode *inode =3D bbio->inode;
 >         struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
@@ -224,6 +213,11 @@ e
 >          * covered by the same extent map.
 > -        * Just extent_map::start will be enough, as they are unique
 > -        * inside the same inode.
+
+Why did you remove this part of the comment?
+
+Nothing in the patch changes how last_em_start is used.
+
 >          */
 >         u64 last_em_start;
 > +

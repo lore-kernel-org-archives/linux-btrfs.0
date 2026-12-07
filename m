@@ -1,117 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796644090;
-	b=StIySkwUHCrr6MQwJpwPZXf4L8nucRYT/K6JjGuMyrLbLd+v9lh9dJUXGT9LIe18dTJy
-	 Eazn13U+EnxHTnE1XHKDzvQYLmRCSoQArvazB6OkW7syVXw32KUwgmCQZniZtUL6jiDJX
-	 M3PC7f/ELRLaB9tjzqfiBDZOLo4yexwLW3Sm6/KITe86N6MlCfSEyFnxC9BEeAmLAwAiv
-	 edGinPQxpXzn06w4old+AVOaZ3kWGoqjPSJfMXjCkKNMMZecQt5Vb3Pvs39WXI1Y6XweN
-	 Yh21uqPHjCXRBWOMZMrZnVrZ4AY42OvhL7IW1u7Nky5ST8j6K5KYDIwjJQXBybIjo+g==
+	t=1796644182;
+	b=IyQcWjvV4bWSLxAAPyrxj4fpofCd3cxIv6SGYFOFsYU832KUXQ5o8rCzfGrrC16q3wia
+	 ahTOnK9vloQgXBcAeQ/OJXZ8gdWPbt5eRUadxSnf8x7NfB4pJFBpRgrqJrO+TX2HCh2x7
+	 oRce+xrGfpBxsuc+Tul1Q3P2homldZVjmEpD4a8qP14oCfg6/NLYqEW3f1BzZPqXcdXn+
+	 KLbMrHNaWXJvQM2WZ9uUKBSnm++aXfYJPdp1stT9mYCutz/OmGKzpJcY+lPzihhz0ohWl
+	 BhMstYWOxE4Lnk8t6SfmbyqVlwxYAbrq5HAREtDllxl/D9zvGrYMqQ3VTVf81PAK4EA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644090;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
-	b=RLiRal+VexhJy52Y4gl9tHvVETzDRYPlfTy9GQqUdo/L/wKRN4geWJedHuGnPaAybiiz
-	 ckrhYaHXBDfe0UW0PcMnM7e+8wZHg2xR2nehzkWC9lX5Y8JmTwHrlL/eFeDRq0z1MJE/A
-	 OMDkOwWuFtnQSO82/fHI9Y7ED+pOT6aWcw72LIofKtWtTPg93LXXW2sdF66HQ+OKtSCmu
-	 POvR9zU5bIF4GnD4RTRV6X8hPo3gTVvrZx3Q0NRFYoK54OcAWSCKLyHJ2/PsWOr3pakFP
-	 iv08u0yptLmX6N4HuuV4BXeEemmbxjIXVuZGDypwhCWYe8mTz3YkQcL4BaCfOm2WQ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wyi/JwS9Rxdopx09Hs7CNRbrGdX78DiaSGrQiUJWEoY=;
+	b=XhAmIrnkRWXyQge84tfsJCwrZnKsjcn3uapCxhZvSINRoQh+NHSuMzOUAQI/PF7JmZBF
+	 rQNb4QdBhrGpwRp2vepBiQOL3l/CYzqIQRdLebCD7WWhz/O3+piMFDimKI3K09r6TLkkp
+	 LKsOh8mjqFHasapuGuvPhPLyEsXqv2zawXbOmuQ/B4QjUYQkZhOjs4oJO6lw1zMBY70Hk
+	 VRjSI6l1VFpsZ/kK+wKsXDldJRDTEdMp94Nqe1pXIGZ4zfgW1etAmIwyCb9IQUyBPoWeP
+	 rZ+b7NrYQDPw5g8GQxNcIEs/jlExQMzlDofPNEVhymf7aTevy4FHr/kLst9LXs+zVYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b="HwWle7P/";
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=XRsGw2lE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MP/JxV2H";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2932606A31D
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 11:48:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2932606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CAA606A326
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 11:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CAA606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=HwWle7P/;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=XRsGw2lE
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796644098; x=1828180098;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
-  b=HwWle7P/fy4DBwm+aqy0R5YZ/eZvN++s1LQA/ureZ71+vsx9+cvVUgL3
-   ET9gFt/G/QTOHF7ZeSiwKog1iNCA40DIKvvnSRVTv0Zcj/KB+7pTtnTV6
-   sdW3yPRjrVeVbbO31dBZWKmpIdGQ4txbUlyGqZMqvDgxROLAjoK0PEjyF
-   iWZK//hinqBEfFj86j7TFNdx9Bz+6zaTb4Esp45GNMBu7iBw2ju6iMo7j
-   pLueYKDIJPwrb/qfG0nkUtKFTFP9JbiuubAicVx1jAjXEXe8IDAjeNV1Z
-   1EPy8oOsKbiLJLKdJfzbuhAEzTmSclmLEzSjcVhN3Q/fvfQmjuaD8B+Iz
-   w==;
-X-CSE-ConnectionGUID: K/G/DofCQv6P/RDHiXUXig==
-X-CSE-MsgGUID: jfHIDUwWSp2hKEN+pRyw6Q==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794844800"; 
-   d="scan'208";a="162671108"
-Received: from mail-westcentralusazon11013016.outbound.protection.outlook.com (HELO CY3PR05CU001.outbound.protection.outlook.com) ([40.93.201.16])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 19:48:12 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EOuZTTm45KS5O+ODYHqzUMSDTnFiJS9sfY3ZljKa2Up5KU8ZRvQ2cUSb94ySfuhuESIWGxb6FQ+TixJjg8WvRh2Qn++XVTqq8lkPmfTjwYolmNNY18iqnvYQyMXtUZQGte7EZqYSKhEge53jTqvGTus0YGJSdIGEVClssYZI3bowMN5BxRVxfowDtTBbtIbn2A+O5tJMDVKWF1MKQN5zADr8Y1L0WcgfxxThrVyPx2LGgTmd3FvuheC4q8y+rhot3TfO0cGrXU6EhBLv9eHAjRbWoKdfRjz+KlOjGDsST0w5YIrQC2n12kN6BmkSbgRgsk9T3QKvZay+0krjRaMFig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
- b=Xt2JTkhbSbRG0AXtJ8nFSAnPYS3ddYTbz5hxnxOmI/0WyCtKm/S/Mk7ydk5UEgHs6++7vvPCUXTLf8SqaEvKFtY4aMVA58UCubmEE1jQ1wjHVFoMOZbJFnpGx8gZ8HLK1fGJZtfbm4FF8hNuz+GhOofBlDjCEoRt7SVxAwV1piaeVtJf4nvyVe9HDcfDW9X7RasrE1MbgWGhhruPm/J1hz4c62HKF5WV6bntBjkxxDqgM+9U4mEV341wiZXRUTvdjbe1KVN9SA+dQpQPT+3aUKOa+i9Qe+ghOMaq+u//xdwTBQzG2qBBL+ywfSCruq3W4BigxQbCCFrOP8FN8VtVMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MP/JxV2H
+Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67eb1a27e56so1232039d50.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 03:49:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796644181; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M5kXkbBzYczmeGHRj0BLOa07IfHz84Q7YUvA2BPln8DuKnFEWyVg6Ju2ens6EfbYfd
+         GEHm50ZMcgKfvNIgjA72ae23weh9DpNpgOx8h5BMH+vNgGoslAJxdWs9xttboqj+XtME
+         eIn9kIlgxyw0+3dBRd8NecG1qDrj4QlQWkllLdO5bxjZGHZu8liR1lDaM+z9Q8aos5pY
+         6Jt0Ih3TbHYwjFmUxTJe3C3wEMrcxy5N9c6thD/PAbWcsWcTF8U+5n6LB0fS/mdkkMZC
+         1yg79ZWmBKlx+9Msmv2tjqN7w9OSTs8UQPVcelz8HDlplTkTM9qHb7oRpTmNQsLldx2c
+         UJDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=Wyi/JwS9Rxdopx09Hs7CNRbrGdX78DiaSGrQiUJWEoY=;
+        fh=KmFjKixD4DUm8X9pg4JD9VPOtaVYGmDIHKqO5m3qeY4=;
+        b=kFMnmNUhbZaOItKO/Xn5fPmhQjuefJzw+934a1pT0M73NsT98L7k9MZ8FD8UCMUHgP
+         PIaZkgWEteVrXUIXpdEGa7JoOyUAuV2eiWYClernwVTcatxiNwpbFL6LFAwbSkSmiGGl
+         aE5w2cIc/8c8qdJvmtBI99qb+7IBzJ3Fd/gu2fXC8wHCS6anoar5IBC66IWewEqmckoC
+         hxLdV9jgu7XWo9PnFroPIgQo8zh8LBEH3oPzljU5ugPTit3q68fEq5snFvV061TUs2MN
+         +VclBAfJBmgqrKzrPWGAMP4B3BlKVPre7z6wISWOB9Fiwe7wR4YwmaX1qiH1w2GkauSo
+         eyJA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
- b=XRsGw2lEfcE5cZEj+gbCubA7D+Z3PkK1Sho1Ydm5VDeA/J9TnMlg11ZE0Du5iouNT7Spk8GKHkpoVG84Mecb7pUNI/CwYTq2EH88mu4RYGIRpcRhpkuMuWvEbfzjoY5Vlgl+kBTMJCEISGL+FOlxwbwkAqlYdRY5Sc/GGHiLBPs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
- by LV3PR04MB9257.namprd04.prod.outlook.com (2603:10b6:408:26c::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 11:48:00 +0000
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 11:48:00 +0000
-Message-ID: <f99b30a4-ab05-4014-80a1-9e1800af6f61@wdc.com>
-Date: Mon, 7 Dec 2026 12:47:55 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: verity: skip next leaf search if we have no more
- key bytes to read
-To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <3636618220774b7abba6312c9070030290efe8b4.1796319948.git.fdmanana@suse.com>
-Content-Language: en-GB
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-In-Reply-To: <3636618220774b7abba6312c9070030290efe8b4.1796319948.git.fdmanana@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0159.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ba::10) To SA6PR04MB9447.namprd04.prod.outlook.com
- (2603:10b6:806:436::21)
+        d=gmail.com; s=20260707; t=1796644181; x=1797248981; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wyi/JwS9Rxdopx09Hs7CNRbrGdX78DiaSGrQiUJWEoY=;
+        b=MP/JxV2HX+ovEI1EV7Y9yUJVKn0lCgTthpWqAOmiBsSfRD0HNXfaj7J3Pdh72tHehF
+         ewiaWhZftVQ4LVpFm0UQNTHSYtMSKdIgRDjcX7VWrXCNWzXuC8/SBLsnOA3Jl7y+wakL
+         PF3xpaDl/dImgr+F4CkcDm3/ybZ/GHlOtwzCzUJzkP7BO8yxN8lANcqcqWVB8rZ+3dsi
+         xVgCcfEp2ZlXqtK1wz/f/lU8+aMAh05oq8ZkJgGQDrieapyK9NLHm0mLTIOK/3Dfy+PR
+         PC6pKrN7UexF2dUj2sQFizRNP7HCEjI5nuKvRUtIedhaPdFgtpkgrgUx39yTj5FFxCyz
+         ecjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644181; x=1797248981;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Wyi/JwS9Rxdopx09Hs7CNRbrGdX78DiaSGrQiUJWEoY=;
+        b=X7ax+KLOFFwx/2T6AdBAO41VUHa9efwzMtcUufpEdByt0bUsVFqAY9Hxdk8hXh+MlV
+         k/jAwsfSz2AQuWqi/tAS6Hwy6R4PgsS9nF80JYA/aB7BVX25Fe7G74k6RC9Ypz8hdZxl
+         MMkGpdKyFaQElqqe0vvGx5T83sFo9ScQJi6VBL7tk0pzDOC+fmMY8Thk45G6+2UKHaTu
+         zHx0gpgckThPsFrfyPRyPtFs1mfBrD1H2bBqzhRb1w+tAsg0kqE2zaNw16UyVwfZvxpC
+         RWfFfKBfQjkhCdUKuzL7w8rmzPW6r2bL6CKFSt/Fji7vO0sPqDJwo0e7FcyxQUIixPhq
+         0M4g==
+X-Gm-Message-State: AB4q+uF1etnS2RfTx2oIcIJtjt0rEon0Y15CPZh3c1vjg29xcXcpHgq2
+	qQd75Qm5/wTeWDDBj00h2xr5KWJNP6JxkL2NOJQKn6P2D2QnDkqLoEQ1JGKQ4cDCOkZ6Pfa6fQT
+	d5a1Hha2I5fzNtWXrrM7OqOkrsG82nDFnlW0O2iQ7M8Hp
+X-Gm-Gg: AZFdTZeofYvnoHrESV1lxPmX1e/TaRZiqT+SvUuTymUjpegz8i5WMaz3wtVL3iGmcqi
+	HLvo0Lpoc46G/IpbfsEWXdaWjYxtmFUmlKTASBFw89tVJNWXb4NulGsFz3H1cB4iXk5Vul75tw/
+	+cCTLjH9nrhgTzE6RR7gn0lG+AWWUoQ4W1a9S395LiOVWYWT/pA9sz+IaFTPCk6+l6jaxQ/gzrQ
+	LzJUmRnnVFIMMFt6Ie2G8Inos9kjWB+MofT8XL/P0fb0n/SspiFUj4awDzXsLo8M5qBcPEz5ytt
+	YGCgRy0lP4m50N0Sn/I6O3kBOUSrrYzoRdV841fLvGL1PFVuIRuQy52amPuz4tPLFDwGKeMY7Sa
+	kRwiTmpz9s28bO7yF/EjebUoHQkFVcuO9KKuBz4vd3cnAYGpCtHUGUwlI1YAyV8m6iMp0GoU719
+	gkvj6iTpOdfTVEe+WfQu5gRmulQDqUOYkc+n+ghOm1Ll73kbHAsjPxQiEPjtf/lrlWQsXdF85YY
+	pAFFBcl66Q=
+X-Received: by 2002:a05:690e:488b:10b0:67d:a6fc:6bb5 with SMTP id
+ 956f58d0204a3-67f72413574mr3086992d50.57.1796644180674; Mon, 07 Dec 2026
+ 03:49:40 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -121,77 +104,161 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|LV3PR04MB9257:EE_
-X-MS-Office365-Filtering-Correlation-Id: aa878840-6550-41f1-897e-08df5457f152
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|19092799006|376014|10067099003|56012099006|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	JNgZQzq2vSwUlv8OqPf47n73jL9daYH0W5b3vyEPWCoS5n+M/bhCRUH81qrNWdPXOhNzwB2rCu0cg1ryt467J0jQo7Em3e0A+IP/MfBOwtWCDeP4jwjIhwWsMYYAwo+f2pzBQOSysq6UP8ViOPQK0qGdXT9dYUSe/TKUvWFuotZaYEwg6AveDkcyPYUINPkjQ6jIkuMlzSNyT+BMXaR+Bs1VsQHDXIPXm9pNEDW/8n48KAgYF+0Lw4ziYiYFo0J80jI95NrnZPgoTg6CVzhq6nQqC0NtQe9tj+r+omGw32dfl5/bAent0bvp7n7eMwQG7XQjaAlNoOKuFMoLAQjb4SD7A9kXfm80+ipxJfvVXLT1mjxdil3sm2eAhUzVHLVpFCD+NXN8wHka6nQKx6OCx2m6AIrsEYrghhQePAxv7PlCeoORens4vZZvuNN3gCS1JFi44fFvu/M0Tr+TiODMRFFt95v49aG2MsdHT6np7bOY/v13/IQJ9lhv6XH72kH4c1HT09bx65dLosTiiyE/AlUFajejdwYrjtI7H8vF3BB5c98Rz4XAmTKfPpPPB+XTZ5v9u2CrESswBngGQ06IFI1wrdUwSGxukwXno31Medk8nzVXddzQeTW4keojgIMWMlvU7dv8145msvYCtsh/TVK5swOETQJVx1azaekBg9s=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(19092799006)(376014)(10067099003)(56012099006)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aVBKV3N4NVJ4bVlVUEd1eTNxVDNtd2dKeHZrU0dOemw0TlpXeGd1Rzl1b3po?=
- =?utf-8?B?cGw2eGJua0hvZmFUTzBVU0J6Wk43V2U5dWd0MzRqUEN3SisvNStpL2RuZ0Vx?=
- =?utf-8?B?dVBjWld1VWNod0t3dXJKd1N4ZlNsRlk4dDhQcTF2WnF6bVZPSHdBRExFUUFt?=
- =?utf-8?B?a3lwNXZRZHp4U1pvQmtGenV1aUxHdHJmZGtKSkUwWjdPK0gxR1lyaWJVdk9p?=
- =?utf-8?B?Um5oeHRncGUrc01qczNabFV4S3dPK3BxV2svU1cvTFZNNUp4Rm9XTWs1ZEhy?=
- =?utf-8?B?bTFYNWIyOWJZZk41U1JTdzNuZWlnYUNSMGl1VStsM0Flc0xtN3Rra0puQUVV?=
- =?utf-8?B?bTRxenBzeStSN1N2YkphbjcrdFhyVk5WU1FhdjN0K3ZnbzJWZ0FURTBKMnlY?=
- =?utf-8?B?dDVlaTlTSVhTNmVjQy9UOTRtWUpIZ01RQVRyMW1FT0QxdmlPQXJ2d1RLT2dp?=
- =?utf-8?B?cGFub3ZaK09TZXFiZ0lPTWZyYVAxTkxlQ2JRQmdSM09DM0dlb1pMUmd0bU43?=
- =?utf-8?B?MTBSdVdNQ0tLUzlGc1k1dk9BbFgzay9Mek11c2lLcHJsQ1VKK010ZUJqbkU0?=
- =?utf-8?B?RktpRUJ5WFFLQ0xBNUhabXBvNTFLbVlwNkg4RXpMZTJXK1dVQjFIMnBtUytr?=
- =?utf-8?B?RW9sSzFOeThTRDZwWWdaWHNIS2dwRlBNQk1VL2NrTzVhSzRQTTM5c2gvV2V5?=
- =?utf-8?B?dWtFWmh6MGRLb0tOYWlIUjhqUHNiWmlKWDhqMkcrOFF2SEtBam5pdyttVzhC?=
- =?utf-8?B?bjd6UjBPcHVYakxWSTlHelBkK1lRTnZwQy9UV3MwTVJjU1YzeDgrZS9OZFh4?=
- =?utf-8?B?WktyWGh5bERLb0Nidjlza2VsK0k5SXBXUTFiWklhakhxNnYrRWVtYjB3Lzdo?=
- =?utf-8?B?aExQSit6c1dCeHphcWVuSWc3TlFITGJDRHpXWU9ZZzk1WFVGRk1ScnVsUFBp?=
- =?utf-8?B?TW9mQWNybWlUZEVYYlk4YmQvcGtiWVJiQVFIS29xYnNTWDBzellQMFpxZ0Vl?=
- =?utf-8?B?ZU9KUFZGK3dWMlBYbUEzaGF1YkhLb21WSXQ1aW5OeDNsV0VUMVN4bHZSNnJ1?=
- =?utf-8?B?c0FPMyttalh6NjFiL2JkaVA1M0tUSkxBekk0V3JKSkt0RmVoZm9OdzJ3Q2d5?=
- =?utf-8?B?dzZlMDFwUFgxbkk3MnZ1OThaeTZHb0FVMFcxbjY2ejNndHd0aDRUclYvRXVQ?=
- =?utf-8?B?U2czNE5hNExubjB1QWljTWVlMDIrYnlENkVmdHdDcERuK3hxazA2Q3M2N3ZN?=
- =?utf-8?B?Mk9RWUZDTjlTWTQwUDhMNWdpQmhVdnMzYjA0ekM3Wm1BRWtzS1BJcFluWnMx?=
- =?utf-8?B?RFZYb2d2eC9jbXQrQ3BCaTdUYUtpY2N5b1puWVBDUXhtMnhreFdpNmlFS3B1?=
- =?utf-8?B?VmRCcVJXZlJOMUFEMWxPWENva2I1aVFad2dwY3didW80a2tIeUp2RWRHMy93?=
- =?utf-8?B?cmExRENTYWM4bEtpVlBTdFlzNnNyc3o1Y1crQ2dmcm05M3JpMFVaYXNuczgz?=
- =?utf-8?B?cndGZUI5MTQvNmRpeTFuTGRjU2thZkdldk9POUlEWEczSVBNOWFqTnJ2Q09h?=
- =?utf-8?B?cE5BNHJaSUdHQmJHUkZRT1UzZnVLd0F3U3plcU1XWEQ0RG5VNjNLc0FMbENV?=
- =?utf-8?B?ZVlYQ3cwd01OUlBYMytyank5WWtidFVXVk43VTByRkhDWlJTSm5JaCtIeEI3?=
- =?utf-8?B?RjhsT0hOQ3l2bm5pc2hBdWp2dXhBQVFKaEdSU2VrTlZScE5FcndqOVlpcS9E?=
- =?utf-8?B?Uno4TjlZaWRWYVNFZnN6N1AvTVNvM0NNL010c2d3a3plUXhmSXhmMHpGbzZW?=
- =?utf-8?B?SUc4V1M3S2orVStnZGdRMUpqNkJSdnROQlZtdVBUVGxSSW1jcHJ3K1ZZL1dK?=
- =?utf-8?B?UlRqWmpJWnV3d3ozM0tWZEREbEhLZFVMV3Z1Y09adHczZWFESUFJZzYwYTBl?=
- =?utf-8?B?cXpyS0o3NEgxNTNqYTY3UU5yVnFWenQxbTdvc0hPVU1JcmY2QjJQQ2gwN1B5?=
- =?utf-8?B?K21obHNrN0h1c01aY0pDaVVRQ0djSUY5RmY1VnkvTjhvQXhGdjlkaGNaMHc1?=
- =?utf-8?B?em1QcWZ5em5aWXg3SGU4aVhHVlJ5cWUvSElSeVZqaUVLaEdjYnk0OUgvUlpP?=
- =?utf-8?B?bnZZQUF3Q1Z6RElMeUVRdlI5dEFDc0hEYXdIbDVrTjA5VjFjblNSV1ozOWFD?=
- =?utf-8?B?ZmdtRE1mNzRFVXBZY2EyMWhYSFJXdkt3TnIyN3VhWk8xbW9hU0NSWkJjbDg0?=
- =?utf-8?B?VkdPd2RGY0svSXkwNTJ2eDJlbWhtaWx1ZlVQS2NFejlWdHlnVjloclpUNmhK?=
- =?utf-8?B?UVRxektwbDlDRStCMmJsaEdLaVJBQmVDOTUyUGhGTDZkWHltb1o2WHlRWlhV?=
- =?utf-8?Q?+KoWyG4fb9bRvTmnbp7LknK/x3VIZeJ55RsnWw7V6avfB?=
-X-MS-Exchange-AntiSpam-MessageData-1: gLyqhRRQdImztPP5o8HqVegPaQ2LuupmtXs=
-X-Exchange-RoutingPolicyChecked:
-	iWfd9dzSi6OZBB7TOzAfAS17H64w/mU67d/DNRXOkYGXaDWbicKOZ5GimSvuk8ibJsgselqztk4GnWeBsjDiTnOfj70ISmTYeGbm9V0KgrAbvWaPFgl48c2KyVdOegp33shr9rXotxdxJljOENWnn+wuIdq1SAFaCyzfuzubkApuwgIYIaEEvl9Nk+ui+xB0qYwKhxvs7usk86DEGGh9EmJPy4PJi6fFKWj6SAzOjGFc9nevC9agNX8qfcsRwmzy2/qddXKQ+Z1gm3gJAvRMpN3rpXVcvv4XXRi8NBudQ69HFhIwUgJLuspZq094ykfxpScRW3DVzfiKfrJP5qJdZw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	iRYSlmZNBQeEM+yaTup00OwJIPa8K3e1jcoAziNpW0xry6tuh3z4aQrhT/589WX4yRvzRWcLl+X6NXD6v6NLi25GbjylEILHQ882lljq+LQ+NB92G+PEaW9cB5wBP3zUrU0202jgyZ2MBpR0Ul8DcHd8DXED9h/AgBTcrKzXSgpIDEH6fjpVeD/DZlBPjHBIAEBtMdhKHozfAoo3G2fMCHNZTojvEt+DZ1snhiFFPqrp2OPw1zehM2W0CAcIW2k+5RRCub5ZbMk9LvMPbxTmHRPBvQT8XWjHWcMyqTmhC7sgF6ibLCi5KmHqQGWaNBC73uuMegn05v/Rc4ODik9Zcsm4FF22dHIx8FhffaWMc6jG5jU2d6X0RUARE9mEDkxLjVGurfM9h4H3nrIaE+h64hbFfiwLjzDfBNe6pKFMBien4AT51hkiFBP2Gcc+KARvs4A0P+CfUJhd6HHxqWoEpaqe1z1hdnjd01abYSkQ43V0R1YOssCJZOGW4r4E5dyS6LJoX97FzYIt5RrLqTx42bBTlnGnkW7m/VDU6h1D3B1MnyROPmvWgaeorAvmX8lhive8vNhzJyhmUEPGTWmvnbqUh8zTC6HlZOlpkUyf0yHSMbVdgigkdIaY4HtDO60h
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aa878840-6550-41f1-897e-08df5457f152
-X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:48:00.0541
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SvL515UpMd0TRTk+6fp6M5D98qWrEtG3shBPnDLJJM0vqvC4Zbh3AS1MGTwD8gBH1+eIP/wkn8xu6FRPxheVA9pvrw+/6t98RjJPgUP5EiE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR04MB9257
+From: Yifan Deng <cucdylandeng@gmail.com>
+Date: Mon, 7 Dec 2026 19:49:29 +0800
+X-Gm-Features: Aa3M54rUxlfuT-AukpgXXfH0qdOFmGdTK7UjDELsmgMCDOnlU3yyhqj5LRTQmgU
+Message-ID: <CAK7HTmLbZaS1oyVydNe+Gqy3TqVCATcwZ8v=YCcEeCK-P1FW9A@mail.gmail.com>
+Subject: Re: [PATCH v2 0/3] btrfs: qgroup: various fixes to complex
+ multi-level qgroup corner cases
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, aisec@cuc.edu.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Looks good,
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Hi Qu,
+
+Thanks for the quick v2 series! I applied all three patches onto
+v7.4-rc6 and tested them in QEMU (with KASAN enabled) across a matrix
+of cases:
+
+- Original rfer !=3D excl reservation leak and underflow reproducers
+   (using top-down hierarchy setup for the leak case)
+- Top-down diamond DAG (0/5 -> {1/1, 1/2} -> 2/1) rsv add/del,
+   excl add/del, and level-skip shortcut (0/5 -> 2/1)
+- Combined shared-extent (rfer !=3D excl) + top-down diamond DAG rsv
+   add/del
+- Non-leaf childful assign and remove rejection (-EINVAL, existing
+   relation preservation, and clean unmount)
+
+All reserved-space (rsv) leak/underflow tests and the childful -EINVAL
+checks passed cleanly with zero unreleased-space warnings across
+unmount/remount.
+
+Feel free to add:
+Tested-by: Yifan Deng <cucdylandeng@gmail.com>
+
+While testing edge cases, I also noticed one minor corner case and two
+small nits, sharing them in case you'd like to fold them into a v3 (or
+handle the corner case separately):
+
+1. Stale childless qgroup rfer/excl underflow when INCONSISTENT
+
+Patch 3/3 checks !list_empty(&member->members), which ensures @src has
+no children, and patches 1/3 + 2/3 properly clear @src's rsv when its
+children are detached. However, if @src's leaf children are detached
+while having shared extents (rfer !=3D excl), @src becomes childless
+while still retaining stale non-zero rfer =3D=3D excl under INCONSISTENT.
+Subsequent parent removal still performs rfer/excl subtraction in
+qgroup_try_excl_accounting():
+
+   1) Assign 1/1 -> 2/1 and 1/2 -> 2/1; write a 64K file in 0/5 and
+      rescan (0/5: rfer=3D81920, excl=3D81920).
+   2) Assign 0/5 -> 1/1 and 0/5 -> 1/2
+      (0/5, 1/1, 1/2, 2/1 all have rfer=3D81920, excl=3D81920,
+      INCONSISTENT=3D0).
+   3) Create a snapshot (0/256) of 0/5 and syncfs
+      (INCONSISTENT=3D1; 0/5 becomes rfer=3D81920, excl=3D16384; 1/1, 1/2,
+      2/1 remain 81920/81920).
+   4) Remove leaf relations first: del 0/5 -> 1/1 and del 0/5 -> 1/2.
+      Since 0/5 has rfer !=3D excl, rfer/excl updates are skipped, leaving
+      1/1 and 1/2 childless with stale rfer =3D=3D excl =3D=3D 81920.
+   5) Remove parent relations (allowed by patch 3/3 since 1/1 and 1/2
+      are now childless):
+      - del 1/1 -> 2/1 drops 2/1 to 0/0.
+      - del 1/2 -> 2/1 hits both WARN_ON()s in
+        qgroup_try_excl_accounting() (inlined into
+        quick_update_accounting()) and wraps 2/1 to u64 underflow
+        (persisted across unmount/remount):
+
+        WARNING: fs/btrfs/qgroup.c:1565 at
+quick_update_accounting+0xab7/0x1200
+        WARNING: fs/btrfs/qgroup.c:1566 at
+quick_update_accounting+0xac6/0x1200
+        2/1 rfer=3D18446744073709469696 excl=3D18446744073709469696
+
+(The same underflow also reproduces if {0/5, 0/256} are placed under
+both 1/1 and 1/2 followed by a clean rescan, and then the leaf
+relations are removed before 1/1 -> 2/1 and 1/2 -> 2/1.)
+
+Note that rsv is NOT leaked or underflowed here and qgroups are already
+INCONSISTENT, so this is a fairly rare corner case. Still, skipping the
+rfer/excl arithmetic when INCONSISTENT is already set would avoid these
+WARN_ON()s cheaply, e.g. in qgroup_try_excl_accounting():
+
+   bool fully_owned =3D !test_bit(BTRFS_QGROUP_STATUS_BIT_INCONSISTENT,
+                                &fs_info->qgroup_flags) &&
+                      src->rfer =3D=3D src->excl;
+
+(with the matching check in quick_update_accounting() for @ret).
+
+2. Two small metadata / commit-message nits:
+- Patch 2/3 doesn't have the Reported-by / Link tags (and 0/3 & 2/3
+   didn't Cc me -- just mentioning in case you spin a v3).
+- Patch 1/3 commit message says "Rename @ref_root to @dst for the
+   parameter list of qgroup_try_excl_accounting()", while the actual
+   parameter is "u64 dst_id".
+
+Best regards,
+Yifan Deng
+
+
+=E5=9C=A8 2026/12/7 17:20, Qu Wenruo =E5=86=99=E9=81=93:
+> [CHANGELOG]
+> v2:
+> - Two new patches handling more corner cases
+>    The last patch will even introduce a new rejection to handle cases
+>    where we can not easily handle.
+>
+>    The second and third patches will address the review from Sashiko and
+>    the reporter.
+>
+> - Update the reporter's name in the first patch
+>
+> v1:
+> https://lore.kernel.org/linux-btrfs/ec6d89c8443c906939f472483bfb17027803f=
+39b.1796621784.git.wqu@suse.com/
+>
+> Multi-level qgroups are never really proper tested, nor even evaluated
+> for its usefulness in the real world.
+>
+> For most users, the only higher level qgroup usage is from snapper's
+> default 1/0 qgroup, which accounts all snapshots, and easily mark qgroup
+> inconsistent.
+>
+> However btrfs can support more complex layout, especially when more
+> qgroup levels.
+>
+> One example is:
+>
+>          1/1 -\
+> 0/5 -         - 2/1
+>       \- 1/2 -/
+>
+> Then assgined 0/5 to 1/1 will cause all kinds of problems related to
+> qgroup rsv.
+>
+> Patch 1/2 are going to fix problems involved in the above example.
+>
+> Another example:
+>
+>       /- 1/1
+> 0/5 -         - 2/1
+>       \- 1/2 -/
+>
+> Then assigned 1/1 to 2/1 is also going to cause problem.
+> But this time it's more rare, and we can afford to reject such
+> assigning.
+>
+> So the third patch completely rejects such assign to make my mind a
+> little more peaceful.
+>
+> Qu Wenruo (3):
+>    btrfs: qgroup: do not leak reserved space for
+>      quick_update_accounting()
+>    btrfs: qgroup: do not account twice for qgroups already reachable from
+>      the child
+>    btrfs: qgroup: only allow assigning or removing a childless qgroup
+>
+>   fs/btrfs/qgroup.c | 145 +++++++++++++++++++++++++++++++++-------------
+>   1 file changed, 104 insertions(+), 41 deletions(-)
+>

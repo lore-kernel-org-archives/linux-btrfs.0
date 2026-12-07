@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660352;
-	b=F7iYfd6u0rEerlGk0DmBbVjIjvfFkLkJkxovItuN0JeQGavGR7n6ZYAEs4rkA8w3wrn0
-	 3n83QBAPe8ldVNZnyppv5ZfOI0ZlBrvzsED2qnHqHvHNFUk78Iyo1qk97Zm+4OBBhacnX
-	 TJ0usE2fLWuYnd0JRvsBNtpyhy1MIjBK1qpXpzJUVaQ8si6PbZGsDj3sjsafuupCiAFZa
-	 wKcFmrGiZeB10Rg+jfpUML1V9YhhcDEe8tIh7EN+bPVNHjHWjXgyVni9CgKzuHWVcHRE8
-	 O7iFJ5ojktYfCAm7frEkekxmHT76rA0gKLG92IxHzZA1S+JXE7oipTjoCeyh1r1LkpQ==
+	t=1796660723;
+	b=S2Mk6+drFOI96d+oWh0LXhUcdA8Av8PM6cZm6VMy893aLJ4M2UqWNH1OY+eCKffpAwq9
+	 +gVscHCTra+kqIdnQMUCcX53BGJlyjMLKe8puFtaWMIdcN0O0IFCwl1sGmVA380PkT2SW
+	 SUyXhwz0coH0bA/fDPCEKRkCgmekwJgbAVntGJLagRfhv1A6dB79wPzPUUnVPT16v7Zr7
+	 SJQ2NkAayLpY+hERUkO9yDWz1MCQ36eluww4wF2AR4rmKk6R/DQXpu3pwDjP1r+PohDQB
+	 SCB1uRFldor00+GxEAFoZMcU9wcs7EtEpMhdlb1Ar1pkPjq5yBylXXfjuA5mK/+am7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660352;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RZ5+3AZoAYzfZbx7SQJOx38C76vGd/xR8vgGrv1WyLg=;
-	b=I+BRY94PDmoPpkXeor1cubfyfXb9JVZgVLhPnbo2Rg89X1OadpxevoSGrb6gXeWHWmpk
-	 nDnRXefVK0OWFzN347VuNQbKpgK0bGbXyTz7lZyq6MY17QESwZAWeEu42tL4r821zzeuC
-	 BOLCc3GzswFgpejFAm1+ojbYKxpg4YNj+/Eu47jd66zyGKI7qRxk1MDWLOxrTmIKvAshH
-	 2mIXgOvunC+c78LA/2vyfVV1Ri1XrtI8avoiroG03k7PD2qUtZtluDzaMZ6OQZv62lrO7
-	 qkA2cB6WV8VXpElxGp5+1a+CAaet7taczs7HI84c3JBd7YhrgfMamNLWpJaxMqbEQxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660723;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=A8QBGY9e0WfEnc1d8VDYwYbBoZmwb2UhJe/dvNQqCfU=;
+	b=O63xUuJQBVq5D2jqu3CL4ZyxirP1TsmQbWHFgtOqq78Rtix5DxCSYKe9xjWuzwygRu+y
+	 HcoydNu5VvSJyxjHpW4kDLbNti8YDQWYEYR9lEoHtadmFw5J8TpSurasZYqZWPu68HSQm
+	 c0yRHE1EvW2cfO1gMkVcBs7XvOfdTk9lCwbt0WTytaDtiwcpSHdCW6oCqVq8ChH/OI1gg
+	 aRREGTvZIxEFIJArDYHPqFlXl+FddqwooUXk2HVsn2RNrzPuSq5NKl45FrjaKX40Zqiqv
+	 dTj81AnpnAP5pUy+mqpjcDI2bvOB4zTbseR8vFkdJIqiX+tQxQOLy+ip7ZgeAOTZJdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHlC0uiE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXBixet9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF756606A334
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17DA606A33D;
+	Mon,  7 Dec 2026 16:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHlC0uiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48CF71F00936
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXBixet9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A651F00A12;
+	Mon,  7 Dec 2026 16:25:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660351;
-	bh=RZ5+3AZoAYzfZbx7SQJOx38C76vGd/xR8vgGrv1WyLg=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=PHlC0uiEMb04eEQWJ5Rw8CwwKXm1bCz5Dne1vt7AdNKHsPC8rGY9ngf3rUizU2IUw
-	 QARqIbiApW3si4bRorjn6Fs4811hgyhQIJBLODFh7kzeDJ1sRfNNelzuhVvrclbWVl
-	 zfDFxCtZCGKxX2bc7s98wMOJog3uUrktJDQ8PJD3bOgyF3wRJOdKsfotWW28zTFDjq
-	 IX8dOhWZ85crDSXtsN8+mC+IhiAfA7EKuhWHEMSHHD4UwRMCIr5GOeKpnAadYSf+GV
-	 YyAvsjzYmTi47VJT4fb0SS9cwwErhM7a2iT+azYX0GzJmiqTJRjU01tvezR8xz4eBs
-	 pJLVGcFCYUvdg==
-From: fdmanana@kernel.org
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v3 3/6] btrfs: factor out code to log csums from ordered extent into a helper
-Date: Mon,  7 Dec 2026 16:19:01 +0000
-Message-ID: <710675bac9edfab38d6a9204b581f02f9eea5509.1796660254.git.fdmanana@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796660253.git.fdmanana@suse.com>
-References: <cover.1796660253.git.fdmanana@suse.com>
+	s=k20260515; t=1796660722;
+	bh=A8QBGY9e0WfEnc1d8VDYwYbBoZmwb2UhJe/dvNQqCfU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kXBixet9ZtO/9gpp8GdNzfUiduFBE+44nYjtBZtYNNim3+7gZyxQgWP7t+4Wq6dsU
+	 MwtZcJDTP9Hp0U9Y8qcoafTfZDSmeLdQK+9VyJPOk1L9+VwIB6vUywndfs+Nv3G2GI
+	 phWqiQlIcIru7X+uXDSTHy0YWHhKi9ekZgfK3jGQheY8P2i5OikW8ClglzqlfvNasq
+	 V3Yb3DA9Uc+/Sd02Oko4Glz8BDc1MTLY6R7mKpOKv4CBWbqEYwJ5orja1vnNyKtCLs
+	 s8LaAjddj60mL/cmUMy1/u62wb5I3F9aZFIcLtyrP0yJTe9ryfvT66+Sf8V3S7TAnL
+	 S3g/s3MxYCIGg==
+Date: Tue, 8 Dec 2026 00:25:08 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Anand Jain <asj@kernel.org>
+Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [PATCH v2 05/20] fstests: add _require_fanotify
+Message-ID: <axbM16fiAy7QN4Co@zlang-mailbox>
+Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+ <20261130-f_fsid-v2-5-c11fd1a5eaeb@kernel.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -56,70 +62,177 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-f_fsid-v2-5-c11fd1a5eaeb@kernel.org>
 
-From: Filipe Manana <fdmanana@suse.com>
+On Mon, Nov 30, 2026 at 07:03:07PM +0800, Anand Jain wrote:
+> fanotify support may not be compiled into the kernel. Add
+> _require_fanotify to skip tests when fanotify is disabled.
+> 
+> Signed-off-by: Anand Jain <asj@kernel.org>
+> ---
+>  common/rc     | 16 ++++++++++++++++
+>  src/Makefile  |  1 +
+>  src/feature.c | 42 +++++++++++++++++++++++++++++++++++++++---
+>  3 files changed, 56 insertions(+), 3 deletions(-)
+> 
+> diff --git a/common/rc b/common/rc
+> index 83a371fd7f48..47079bc0c60e 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
+>  	esac
+>  }
+>  
+> +# this test requires that the kernel supports fanotify
+> +_require_fanotify()
+> +{
+> +	$here/src/feature -F
+> +	case $? in
+> +	0)
+> +		;;
+> +	1)
+> +		_notrun "kernel does not support fanotify"
 
-In preparation for upcoming changes, move the code to log the csums of
-an ordered extent into a helper function and use it. This will help
-reduce the size and complexity of log_extent_csums().
+When HAVE_FANOTIFY_FID is not defined at build time, feature -F also returns 1,
+so "kernel does not support fanotify" is a bit misleading here. Maybe simply
+"fanotify not supported" (or "fanotify FID not supported")?
 
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
----
- fs/btrfs/tree-log.c | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+> +		;;
+> +	*)
+> +		_fail "unexpected error testing for fanotify support"
+> +		;;
+> +	esac
+> +}
+> +
+>  _require_fanotify_ioerrors()
+>  {
+>  	local x
+> diff --git a/src/Makefile b/src/Makefile
+> index a1fc38d88b8a..a6cfafd57878 100644
+> --- a/src/Makefile
+> +++ b/src/Makefile
+> @@ -108,6 +108,7 @@ endif
+>  
+>  ifeq ($(HAVE_FANOTIFY_FID),yes)
+>       LINUX_TARGETS += fs-monitor
+> +     LCFLAGS += -DHAVE_FANOTIFY_FID
+>  endif
+>  
+>  ifeq ($(HAVE_LIBBTRFSUTIL), true)
+> diff --git a/src/feature.c b/src/feature.c
+> index 7df36acf4caf..8f73499bc799 100644
+> --- a/src/feature.c
+> +++ b/src/feature.c
+> @@ -19,6 +19,7 @@
+>   *
+>   * Test for machine features
+>   *   -A  test whether AIO syscalls are available
+> + *   -F  test whether fanotify syscalls are available
+>   *   -r  test whether mount_setattr syscall is supported
+>   *   -R  test whether IO_URING syscalls are available
+>   *   -o  report a number of online cpus
+> @@ -46,6 +47,10 @@
+>  #include <liburing.h>
+>  #endif
+>  
+> +#ifdef HAVE_FANOTIFY_FID
+> +#include <sys/fanotify.h>
+> +#endif
+> +
+>  #include "vfs/missing.h"
+>  
+>  #ifndef USRQUOTA
+> @@ -68,7 +73,7 @@ usage(void)
+>  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+>  	fprintf(stderr, "       feature [-v] -c <file>\n");
+>  	fprintf(stderr, "       feature [-v] -t <file>\n");
+> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
+> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+>  	exit(1);
+>  }
+>  
+> @@ -224,6 +229,30 @@ check_aio_support(void)
+>  #endif
+>  }
+>  
+> +static int
+> +check_fanotify_support(void)
+> +{
+> +#ifdef HAVE_FANOTIFY_FID
+> +	int fd;
+> +
+> +	fd = fanotify_init(FAN_CLASS_NOTIF, O_RDONLY);
 
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 593e24b310b9..44c1149f2a3c 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -5045,6 +5045,23 @@ static int extent_cmp(void *priv, const struct list_head *a,
- 	return 0;
- }
- 
-+static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
-+					 struct btrfs_inode *inode,
-+					 struct btrfs_ordered_extent *ordered)
-+{
-+	struct btrfs_ordered_sum *sums;
-+
-+	list_for_each_entry(sums, &ordered->csum_list, list) {
-+		int ret;
-+
-+		ret = log_csums(trans, inode, sums);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int log_extent_csums(struct btrfs_trans_handle *trans,
- 			    struct btrfs_inode *inode,
- 			    const struct extent_map *em,
-@@ -5066,7 +5083,6 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
- 	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
- 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
- 		const u64 mod_end = mod_start + mod_len;
--		struct btrfs_ordered_sum *sums;
- 
- 		if (mod_len == 0)
- 			break;
-@@ -5110,11 +5126,9 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
- 		if (test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags))
- 			continue;
- 
--		list_for_each_entry(sums, &ordered->csum_list, list) {
--			ret = log_csums(trans, inode, sums);
--			if (ret)
--				return ret;
--		}
-+		ret = log_csums_from_ordered_extent(trans, inode, ordered);
-+		if (ret)
-+			return ret;
- 	}
- 
- 	/* We're done, found all csums in the ordered extents. */
--- 
-2.53.0
+You're guarding this with HAVE_FANOTIFY_FID, which checks for FAN_REPORT_FID,
+yet here you only test FAN_CLASS_NOTIF. Since your later test cases actually
+require FAN_REPORT_FID, isn't this a bit inconsistent? Do you need fanotify or
+fanotify FID?
 
+> +	if (fd >= 0) {
+> +		close(fd);
+> +		return 0;
+> +	}
+> +
+> +	if (errno == ENOSYS) /* CONFIG_FANOTIFY=n */
+> +		return 1;
+> +
+> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
+> +		strerror(errno));
+> +	return 2;
+> +#else
+> +	/* fanotify support was unavailable at build time */
+> +	return 1;
+> +#endif
+> +}
+> +
+>  static int
+>  check_uring_support(void)
+>  {
+> @@ -279,6 +308,7 @@ main(int argc, char **argv)
+>  {
+>  	int	c;
+>  	int	Aflag = 0;
+> +	int	Fflag = 0;
+>  	int	cflag = 0;
+>  	int	tflag = 0;
+>  	int	gflag = 0;
+> @@ -295,11 +325,14 @@ main(int argc, char **argv)
+>  	int	oflag = 0;
+>  	char	*fs = NULL;
+>  
+> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
+> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+>  		switch (c) {
+>  		case 'A':
+>  			Aflag++;
+>  			break;
+> +		case 'F':
+> +			Fflag++;
+> +			break;
+>  		case 'c':
+>  			cflag++;
+>  			break;
+> @@ -355,7 +388,7 @@ main(int argc, char **argv)
+>  		if (optind != argc-1)	/* need a device */
+>  			usage();
+>  		fs = argv[argc-1];
+> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
+> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+>  		if (optind != argc)
+>  			usage();
+>  	} else
+> @@ -383,6 +416,9 @@ main(int argc, char **argv)
+>  	if (Aflag)
+>  		return(check_aio_support());
+>  
+> +	if (Fflag)
+> +		return(check_fanotify_support());
+> +
+>  	if (rflag)
+>  		return(check_mount_setattr_support());
+>  
+> 
+> -- 
+> 2.43.0

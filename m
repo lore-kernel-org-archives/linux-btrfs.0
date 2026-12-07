@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646400;
-	b=En2hTHiVSZH6Us8ze1KAtQt1D4DpIeGB6gklUJ5HGxMU32atHpvP6Wioq1PWLi7+BgRs
-	 XiHC4+cyj4nxbeQRpfPhbgA/br5yytb/if/lPbb4nP+w4qeDv8zISHwP3GBjiHkXiY9tY
-	 zmSLIBhdugvpkuLE0aG+yEKrm16r7CIZVi4v+wmLkxaDwrE5gpD0uxAlvW29B4R49PuvL
-	 Fx0JYP31kHv6YiFDUQysQKI2LnaZNXqK/ri0lGOcyEP1nEjNQfp3+ggGZU6+C0XsOg493
-	 xsVDEjZMNybs2ENelZ0DuuoLhewTFbKR58AIp7IiRzfPAvU1Hr8lF3p3Mc8dAb2NXag==
+	t=1796646401;
+	b=wZFdFsuMlINXfaQTj5BAtAsUc69097G9oRtl6W6XtU+5fV8B3cX/OIGgnyTJWW9prJHi
+	 p1+QvMHg/WcfX50TaTq/o4YA+RNaFmc1hBH6mm8r+MumS59uyBrHIW3+9eucWIsNpcASI
+	 q8CBiUACLKEtozisCrY+wq/skOdPuQ98xoMId7UJypblhPPKJvxvjIxIpOiRsCPOapxkF
+	 fS+acm3M1iAaf+QoBzyEUZCcyP462KoAAeUNHzWtRGGpV3OUIGOXAblpjEJ+gjiq1GeHh
+	 RUQJjGgTKAnaj6voYvliUlkflg3FWhnDSumWnvYJnipBeQMtDdeVecGBiIibQd0AAaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646401;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=+6iqfcnOzvLXJ/JX+TsFh3zz0x0ihMq0XThxOpfG7bk=;
-	b=XOvSOBpzpFIZXpIy792Abs7/GvxQvLVgrFyOZRQgbwPnvnPEjUcpEv2Dx7usEwJMQxlp
-	 iO+IR6dx8ndg96qCoRXyoIdBh/zBZsLOJ3rYHjgaMDoG5gZtaJGPir1zCDRwMyxea56CR
-	 WgKTUrpZ8jnIMExKSrjLWFHzYIZA9BnK0YFxsxUiXoA7+/fhj+WSEMQhA+Gb5q9YuOj81
-	 +cB3bRb9Wa72Ub5FiGayIRq+BK5L4uThalqCjtaUYGin4oyRyw8xYIWj78tGR3ywfLPvB
-	 2wN022LqSaBmC53y4c/jf2wYqfl0oa9tH02PXYoU6HSf4mZT0ykQDriQ7y9EGqCeBgQ==
+	bh=shrY43DDgiDTVrKBWVObsszmu8eGreJpkVCJ7KJLxPE=;
+	b=EImM0piLDku3NNwhDykvlo05h9/kEkv9glq1n02oWKyLodckf7KMGmjSq0RAj9c7F714
+	 J8Cy3IKWd8NlVF6OIWHGRmkjolvOqVLpcuXj4JYFRmfea61xzurNNeHpQb0cQKxPXsWng
+	 s+VzyxZXRoLIinNAUnaTsf6H/234qu2qXCIaa4Nr4BwEtO0N5qCk1zutV8qdYHJT1jGr+
+	 Gh8xvu5sPqkKAuTBnTwzbvogCVj3qkKrcJ/OPb/yok+cuyZcBG/xSm/xgYBa9yQLXROuJ
+	 nlJ8zFyRJZmnXEiRv77FYLJyNScXK+41zNaI65f8JnmP5t3KqBt2yxtc+flWAvidEUA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.beauty;
 	spf=pass smtp.mailfrom=linux.beauty;
-	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=any94QHW;
+	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=ftqPbdpE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
 Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A87606A332
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 12:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A87606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED30606A330
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 12:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED30606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.beauty
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.beauty
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=any94QHW
-ARC-Seal: i=1; a=rsa-sha256; t=1796646397; cv=none; 
+	dkim=pass (1024-bit key) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=ftqPbdpE
+ARC-Seal: i=1; a=rsa-sha256; t=1796646398; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=IexYfIm6hhVWLtRvh7ME3lxeQ7aI1UFN7+lgVh5t9a+U6y2k9lJHcMGvp/c260cnE7SjaTsTejIaghHMaXYdy7XxQXjROQEV4x3/9Q2wK3wh3jfRn/2VEidSCq22mpVNrTA1HrC1k0Nma+eBlNAjMyQSQx0tWnqIq98g5Q8zf6Y=
+	b=nHYW3UEw4HEvq9uJGSbFNHzRSIZbib98OwWku2afd3V01HAHBC+G6ivO4j3XXcy8qd4wP1WH7EY5jL0uslRXrmrjS0exedDB/BZ6/o7CgdHRBmDSdrvlbFyrhE1AaJSk2tdvqjs75r+ECy3yYLHWWGriP0AjwqriEl21GAlCA5I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796646397; h=Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
-	bh=+6iqfcnOzvLXJ/JX+TsFh3zz0x0ihMq0XThxOpfG7bk=; 
-	b=Zppgd4c/9w8G9LW24tbBGiQG5NFYF42jy6BnD2nRmkgaD3V5IQQQ1bRQyxs18T/S4sQxbCss6x0WTC4qSMZxkv+J5VFNKR+3jQq30wFGfKzWRaOb81mwYO0vAU10nqufpYrwSzltYXxgZaUSvP2H67Q3Lk3sX1dGxGU2Xn1jI80=
+	t=1796646398; h=Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
+	bh=shrY43DDgiDTVrKBWVObsszmu8eGreJpkVCJ7KJLxPE=; 
+	b=hDb2LWXOwS6ndiVGR0r4qSkzbRSupddzgdaBpmVQRMPwbAln/+fxwl5W7B2WlQtKp1dqsE6oUiAIOoHz4UBP8VC0y9H4CrKKubdNWWDUl2BHlo/9JdEL6zKAgBTe1IUBvkSQ2PRHcwnkU8tLbhacgdakRTH4gFPKL97XHjxy+kw=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=linux.beauty;
 	spf=pass  smtp.mailfrom=me@linux.beauty;
 	dmarc=pass header.from=<me@linux.beauty>
-DKIM-Signature: a=rsa-sha256; b=any94QHWcJtEwgJtKaIVjb84yWXzs9S9H6TwdagA6+bXMM83uyFccHKB2G2XXkixVbWqwQ64j4kinIjIe2kQf6MfECi/B0Yng9XrbE//7aP7xcvee7RJQp09fU/RO5dvOpJdFPBqjtUMd2QZoGGZdjR/gepdIj+LmahXFmb86CM=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=+6iqfcnOzvLXJ/JX+TsFh3zz0x0ihMq0XThxOpfG7bk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796646394878950.0926429367039;
-	Mon, 7 Dec 2026 04:26:34 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=ftqPbdpE20g7GYApEf5QGi3wv+ERf6EHPSySQiREP9ZYB6IA2iINIZ+GRXUIa5qgjjqTdCbYDs7hD0KMDLHv8MLwj0fiPC+iz1Q7KmY3GTgAltBdC8xg4FbbV8dMmHn4dkHqm1m2rFZ83ArAh3mElWkANwbUTr9NxMTkpwbnPDs=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=shrY43DDgiDTVrKBWVObsszmu8eGreJpkVCJ7KJLxPE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17966463969673.9037563349346556;
+	Mon, 7 Dec 2026 04:26:36 -0800 (PST)
 From: Li Chen <me@linux.beauty>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 1/3] btrfs-progs: raid56: free the zero buffer after data and P recovery
-Date: Mon,  7 Dec 2026 20:26:28 +0800
-Message-ID: <23f19b7ea9255be3caa4c2849410898eded25497.1796645586.git.me@linux.beauty>
+Subject: [PATCH 2/3] btrfs-progs: bitmap: count set bits in the final partial word
+Date: Mon,  7 Dec 2026 20:26:29 +0800
+Message-ID: <ed93816c4847ba7a964654a2ff0128aefde184b6.1796645586.git.me@linux.beauty>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <cover.1796645586.git.me@linux.beauty>
 References: <cover.1796645586.git.me@linux.beauty>
@@ -67,30 +67,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-raid6_recov_datap() allocates a zero-filled stripe to generate the
-syndrome. It restores the caller's stripe pointers but leaves the
-buffer allocated. A checksum scan that reconstructs many stripes can
-therefore exhaust memory even when all the data is readable.
+bitmap_weight() adds the numeric value of the masked final word to the
+weight. A three-bit bitmap with only bit 2 set thus has a reported
+weight of four. read_raid56() can reject a recoverable stripe because
+this count exceeds the profile's failure tolerance.
 
-Free the temporary stripe before returning, as raid6_recov_data2()
-already does for its two buffers.
+Count the set bits in the masked word with hweight_long(), as for each
+complete word.
 
-Fixes: 008bbd884203 ("btrfs-progs: raid56: Allow raid6 to recover data and P")
+Fixes: 2aa4085bf778 ("btrfs-progs: properly handle degraded raid56 reads")
 Signed-off-by: Li Chen <me@linux.beauty>
 ---
- kernel-lib/raid56.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel-lib/bitmap.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel-lib/raid56.c b/kernel-lib/raid56.c
-index 1414944a..0b32ad4c 100644
---- a/kernel-lib/raid56.c
-+++ b/kernel-lib/raid56.c
-@@ -279,6 +279,8 @@ int raid6_recov_datap(int nr_devs, size_t stripe_len, int dest1, void **data)
- 		*p++ ^= *dq = qmul[*q ^ *dq];
- 		q++; dq++;
- 	}
-+
-+	free(zero_mem);
- 	return 0;
- }
+diff --git a/kernel-lib/bitmap.h b/kernel-lib/bitmap.h
+index d71474e7..0d190c5d 100644
+--- a/kernel-lib/bitmap.h
++++ b/kernel-lib/bitmap.h
+@@ -37,7 +37,7 @@ static inline unsigned int bitmap_weight(const unsigned long *bitmap, unsigned i
  
+ 	/* The remaining unaligned part. */
+ 	if (nbits % BITS_PER_LONG)
+-		ret += bitmap[i] & BITMAP_LAST_WORD_MASK(nbits);
++		ret += hweight_long(bitmap[i] & BITMAP_LAST_WORD_MASK(nbits));
+ 
+ 	return ret;
+ }

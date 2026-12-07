@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796654321;
-	b=Pq6F7IerM5XhPmQ1Cq6TiHJAmjMBocQQTw5/rl48v1j/Ggb2c346J5YJc78CCXNS6HaU
-	 K0z8J2x/2YNrOaP/gKbvJ3it7QnVudSNLtTvYzDH3Y54IEXn2WKHe8aeCcvbnqIzQYzyZ
-	 m/RGUz+R/vNsjD6w5QMsXVwtLII1pszIyjFGCO+X4tgJkEFb/1T8e0iIBda+eDfoCLE1z
-	 G+jeQE3AOrnGU1WvTqWMwQ8CLkZgTIOcClflvrQEqmJLTos8+tfNOG53oQJqu3V0ukUig
-	 gY3FapBhc3+xK//dgNDH3S13bNNtKRnFLpsR3WZwTY80MQvgxyOWDMe9rDNZeBxAHPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654321;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=fbH4/k/U27BGsVP26Yzzp0B4bctSMhNO7yF43ootvSY=;
-	b=j6nyT1V6Z5OtSON29AW1B0PNUN1G2DVsabmdnjMjicjS5+0ELAozrufCGAPXKpNTUFpc
-	 U7/ab5cPq9nI48A5O9rOCwfR1Yxh4XzcL4Vvpw9jBcj0PDtao8HEK9CkMCdjDUGwaI01a
-	 u6wWWtGe9K5/R5R8qML95dGs0gfXlE2v8DE5VbRuJ/U4hV5BNzdgIjzzLyvmjcOCsLkjc
-	 7KNTyspd15GdY0fjLBoBtwZ8g4IJ5YZciwfBToSI+OWUNqik5JnULvv8Tt7qtGeF34/S3
-	 N7ShlLLPYjta3LhI/Rd15tEdpEtE7m7yOCPl2WZ9PyU3oMSx1RFHOVUUOS9rb7WQfSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.beauty;
-	spf=pass smtp.mailfrom=linux.beauty;
-	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b="g4kJVjh/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796655401;
+	b=ReWdvyUgr1DXhlBycsjFZeJIsEGfsZNuJIljhe6MSsvC/uL3gD4WFT1K/Gv+3toAPzXu
+	 kjFnJeKViH2nTXYhaoIXTPgQ0KqbWg/ubcZVSFP+0E0zOxmNPWSRAWvUckbdgnqBiLisE
+	 gQOH9RK49Mh1/Jl0xfs611r61lf3iMDs0GT4mRaoUzKIpxL1K+YwqseJUoGPeLfwkHatC
+	 QfbtCtnmB03sGLtxNM3loBv8iBCoGW+N896WG2wbv9Gr/EOUo1weGXX0RFX/ITafEHscq
+	 JHeRJWqdLgpnInhjSZ3w5Qt3579FqIM1ZIRKyBdzWyOP7SqjcaVpqyv38/QH+Ox7oKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AK7qNycamRUTge3tox2QapDMPZJ5Fd9eJpJZ5Ck5GeA=;
+	b=Gi6PnUNTZJsqdWhhni7Z7RzBoig7hiuOVIX3KtS2bSVMCCkFq0+vcwE5vfEJzo6X0KEP
+	 9Ylp2+UDmBhZVBoo9qgvmB4C2m+skHPpxgPdsfRNwwXkEibnjSRpnznT98EMXdaLkKUrj
+	 OGNFIhzGKwuSVKMbm8rvhs+QsSFl7OC52nRa5M6NIGo3DnlWhovQqGEPuf9HbZ2My0L4W
+	 0lmCmh/GCRP7PtOvV+4USVBDl7HobYZZwXcMy1vrlaWF55xMjU76xjiRjhH8tNMv7/4tX
+	 XSGI4bd1fr4K2O7BDkIMDhoKqqOkcEQcVkCsninLv0AaIZe4WjzKWHoYdvJfX9l42Fw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iVmVwivI;
+	arc=none smtp.remote-ip=74.125.227.199
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82D9606A31D
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 14:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A82D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.beauty
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.beauty
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE17606A69B
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 14:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE17606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=g4kJVjh/
-ARC-Seal: i=1; a=rsa-sha256; t=1796654304; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=EIfnGyWv0yhUh591TT2SEJDXWX95pHPYUBzD9SldrH7Qu/zl3PBBWrwV9fetL70KUhAbthy9Io98wDr5ozicpaJeu+3+LeJNr0tqo4rLaINqG/GNbr4vCupsnq9veolpTjgV6/66bdcPZNGQxxjbs2BjTRjakCRiGLpdpJvEvhc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796654304; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fbH4/k/U27BGsVP26Yzzp0B4bctSMhNO7yF43ootvSY=; 
-	b=C6g8QrR/zGou8C32UlTqwGsEArxDj+P32VJsLBErV2PtfkNDuB8TsH9df3RJQ3Kf5UF8Qs/kAQv7EQ+eMpxVhw2TK3ohZEZo7RLZxHtf9GJ559USJi6N2aNivqp8Zluqz1bwnbXdZ3KhTML2GiAIzf0rIRa5W3QBQgZSoLVOQdo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=linux.beauty;
-	spf=pass  smtp.mailfrom=me@linux.beauty;
-	dmarc=pass header.from=<me@linux.beauty>
-DKIM-Signature: a=rsa-sha256; b=g4kJVjh/mg4to3hXJjR5WlAa9z+8k1eGvglJkZJSydHPBuplv8Ysv6fvduQG7G7pK7EqFcAsIni+IPGoT96NaPORz5evmYfftObPQrKVZm5wHWzNvHRaUZtXznKqBChZyEYf+CPH/gGTvDMkQn4QNGI+ksuYjuH5EBCIGC8b9nQ=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=fbH4/k/U27BGsVP26Yzzp0B4bctSMhNO7yF43ootvSY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796654301198611.6097028945028;
-	Mon, 7 Dec 2026 06:38:21 -0800 (PST)
-From: Li Chen <me@linux.beauty>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Subject: [RFC PATCH 6/6] btrfs: use the metadata allocation profile for remap tree chunks
-Date: Mon,  7 Dec 2026 22:38:03 +0800
-Message-ID: <5353f547d6e2147dcbe7719d9b617468b2e3e253.1796633338.git.me@linux.beauty>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <linux-cover.1796633338.git.me@linux.beauty>
-References: <linux-cover.1796633338.git.me@linux.beauty>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iVmVwivI
+Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce14f6ba48bso203341a12.1
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 06:56:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796655393; x=1797260193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AK7qNycamRUTge3tox2QapDMPZJ5Fd9eJpJZ5Ck5GeA=;
+        b=iVmVwivIY0zwl0XQQBpO8cmGRPrumVC0iMgKHel2FReniT9++hhD13DJAcQ2Fa8Xj4
+         8Wan1cw663y956lsEyS7VMSwnVmPUeSkdsqOJonUfJ9r6G089dqVjC1tg2Ycgpn2SOYO
+         f/l1sa9HavZS/VbmtWKOrk1csc2VBFArcfJgPziZJkSdqZ+8r6es6dRtdZEgRnGIMegH
+         /+5Pm/0/tJl7W3evbrG1L/MO15EVY2yzhnbW7/Qsg2p2cJcO6XGj5xyKbCN1LPbGAcIr
+         nP8fCdkoOPZXMxEaB4ZZdox2G7dOgoznax1C7hTmFhEyenJ9CaBgz38fodpbYzcsyqMh
+         W5MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655393; x=1797260193;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AK7qNycamRUTge3tox2QapDMPZJ5Fd9eJpJZ5Ck5GeA=;
+        b=NCSyZenjfSpoR7ZAbeA7mYvxhi2NCkYIi4XFTrSQeVbJlZJTLvrGGrybmcEuZGOacg
+         Sm8vwq00RoiF+Qk1zjtAayGUeGzYjw8KqTCD4FJBPmdthz/7Qf/iI28uvhg/fu9nZJE7
+         zAios/cHKEDq8jr8fj7PJhLN3/qjo+GLJRsCbEVdXlXxSzw4uAmDjjAQp5NZrjE6viFm
+         NdQZmV/Yd9MP9ss14k87NrUmynM9drbB0uUHkRa7wk74GYCCYXOPg5Ms0BQUAoL4VTKA
+         lVD9jKJGrqTt7sX3AzGC2AhQenL/5gOZe3OkKt6RFoXZWhi3Jj1XsG0EEe6PSIlDq//h
+         ClvA==
+X-Gm-Message-State: APuU4Z+ygoksjEeKhozjj4REUY9p4Zx8Tlo8M3IQTH6QnD21kbvdm90P
+	GPFLbK0fRoYnD9XPDP8dpkXEF6+9voKhTlRT1A4e17aHT64Jr3Ur/cfQ1UYnML3YFLM6EA==
+X-Gm-Gg: AZFdTZf6xya4QKyXDuUcF+k7mQMFHFq2d2dq2BsSMqF0m9t5v3qVz8Fv85KMndSto5X
+	897gQy4C1IEexmRyxcHaDBzSQwddva+fuKofkxFjsVSIIIZqhpGg8jO/83jHCwJcso+5vkvUFYg
+	h6JWTkATsb0XrJ5riFQ+FZQ+9sNXGbsPzhzLjxJTY6ioBqrQuRmpYvdq0z8vhV8u1dUZYlePmGe
+	8c5BeS7VRoExq6HK01AJrSq2UTxz3k1GdVVGKaHl3AzXbyKZqb6PsVLnH1UxCFDLagc5IbZYPtN
+	b08adQ6EQ4/2BYQ1XEFbYRS4KKeISkj65AKNK0RAj6g3DXGuGb9NiajnrjOl4Rz2lbW0VD/KI1Y
+	qS3d8IwBp2EdwrBGLxLFxVg44+tUngDncrxGWwpd0meC7L/qMFAEBmwEKTQlVCeoWON/RiKIEZA
+	IQT0ONcO9rMSqbGGUxK1I3dlZZ6j0dGLegqE4JAxgzWYiaDmMD1YTQLGRo3ZtV5Rrc4Vxzwsd5J
+	OXCfvg5dH/02SIPUzOklJZ32I8fm38KMDEin+yqSNGVGrHs0e6rGae+M0lZzTAqg+B0C9AHI4zm
+	kJOT3QK7SvFGqSBQp4LihaRzXQ==
+X-Received: by 2002:a05:6a00:909b:b0:89f:b415:5f0f with SMTP id d2e1a72fcca58-8de2e9c4463mr9880505b3a.50.1796655392572;
+        Mon, 07 Dec 2026 06:56:32 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:a53:3a01::663])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fee41sm6253602b3a.12.2026.12.07.06.56.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:56:32 -0800 (PST)
+From: W A <waautomata@gmail.com>
+To: linux-btrfs@vger.kernel.org,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: Dongjiang Zhu <zhudongjiang@fygo.io>,
+	David Sterba <dsterba@suse.com>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] btrfs: zoned: btrfs_commit_transaction() aborts with -EAGAIN (-11) when active zones are exhausted
+Date: Mon,  7 Dec 2026 22:55:44 +0800
+Message-ID: <20261207145544.21051-1-waautomata@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <51050f1c-5677-4ca4-afaf-ece6d887397b@wdc.com>
+References: <20261206161017.50644-1-waautomata@gmail.com> <51050f1c-5677-4ca4-afaf-ece6d887397b@wdc.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -67,53 +101,34 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-The remap tree has its own space info, but its blocks are needed to
-read the other trees. Allocating a METADATA_REMAP chunk without any
-profile bits defaults to SINGLE even when ordinary metadata uses DUP.
+(Resending because linux-btrfs rejected the previous copy due to a
+quoted To: header. Sorry for my mistakes.)
 
-Consult the available ordinary metadata profiles when allocating a remap
-chunk. A metadata balance already selects remap chunks for relocation.
-Honor its target when allocating the replacement and retain the remap
-block group type. This also lets a soft metadata conversion upgrade an
-existing single-stripe remap tree.
+On Mon, Dec 07, 2026 at 09:18:03AM +0100, Johannes Thumshirn wrote:
+> Hi these are known problems and Dongjiang Zhu and me have sent patches
+> for this as well. Can you try Dongjiang's series at:
+> https://lore.kernel.org/linux-btrfs/cover.1795600611.git.zhudongjiang@fygo.io/
 
-Signed-off-by: Li Chen <me@linux.beauty>
----
- fs/btrfs/block-group.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Hi Johannes,
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index d6dff35fcb9d4..c031a85849827 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -84,6 +84,7 @@ static inline bool has_unwritten_metadata(struct btrfs_block_group *block_group)
- static u64 get_restripe_target(const struct btrfs_fs_info *fs_info, u64 flags)
- {
- 	const struct btrfs_balance_control *bctl = fs_info->balance_ctl;
-+	u64 meta_type = flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_METADATA_REMAP);
- 	u64 target = 0;
- 
- 	if (!bctl)
-@@ -95,9 +96,8 @@ static u64 get_restripe_target(const struct btrfs_fs_info *fs_info, u64 flags)
- 	} else if (flags & BTRFS_BLOCK_GROUP_SYSTEM &&
- 		   bctl->sys.flags & BTRFS_BALANCE_ARGS_CONVERT) {
- 		target = BTRFS_BLOCK_GROUP_SYSTEM | bctl->sys.target;
--	} else if (flags & BTRFS_BLOCK_GROUP_METADATA &&
--		   bctl->meta.flags & BTRFS_BALANCE_ARGS_CONVERT) {
--		target = BTRFS_BLOCK_GROUP_METADATA | bctl->meta.target;
-+	} else if (meta_type && bctl->meta.flags & BTRFS_BALANCE_ARGS_CONVERT) {
-+		target = meta_type | bctl->meta.target;
- 	}
- 
- 	return target;
-@@ -174,7 +174,7 @@ u64 btrfs_get_alloc_profile(struct btrfs_fs_info *fs_info, u64 orig_flags)
- 			flags |= fs_info->avail_data_alloc_bits;
- 		else if (flags & BTRFS_BLOCK_GROUP_SYSTEM)
- 			flags |= fs_info->avail_system_alloc_bits;
--		else if (flags & BTRFS_BLOCK_GROUP_METADATA)
-+		else if (flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_METADATA_REMAP))
- 			flags |= fs_info->avail_metadata_alloc_bits;
- 	} while (read_seqretry(&fs_info->profiles_lock, seq));
- 
+Thanks for pointing me to Dongjiang's v4 series! I applied all 4 patches
+on top of v7.4-rc6 (9d6d8bdd5ad5) and tested them:
+
+- QEMU/KVM: the minimal reproducer script from this report passed
+  cleanly (12 rounds without -EAGAIN / forced read-only) with no dmesg
+  errors or warnings.
+- Production NAS: booted the patched kernel on the NAS with three 14TB
+  HGST HC620 HM-SMR drives (including the previously affected drive).
+  All zoned filesystems mounted rw and are running normally under
+  ongoing writes, with active zones well below the device limit and no
+  Btrfs errors in dmesg.
+
+Many thanks to Dongjiang Zhu (CC'd) for the patches, and thank you for
+the quick response! I will keep running this kernel on the NAS and
+report back if any issue shows up.
+
+Tested-by: W A <waautomata@gmail.com>
+
+Best regards,
+W A

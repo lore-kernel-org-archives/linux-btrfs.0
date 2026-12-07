@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624286;
-	b=e3yW1JwPv/KAF0ENbNXQRZoTNNSAF5jeLXjCyr7f6HEQkaKhc1kD4ZSzO9xe/TsUCstK
-	 1ZYTIV8J0K6xrTwJ0KfmFsQR54dPJGEFBtUGUMin2djDb5or96RXgYQjnrNs+BkL2NwLe
-	 9ANlOo5nAfPlLrTpgMsXctxi4qVUmMAKDkMyYxGFmGzTwb57ZcRacptfMOckA7W/ir3gq
-	 hKvDieLK434oUmyjlbf+4o3tkUfw/UlDx0YLIgRTuT93fEDuEDgtKTpSa9M/NW0haoB/X
-	 c82CbpLrcdjMmpozKUv9ruabhlzRK1yl2EyGXXo5KaPsrKB+cSgEPhay4sRwm1F91Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624286;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.130
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796625858;
+	b=HOhMnLOQl5PFOf02nv+IC6eUiq5qHiJcXluqNGj5aOKvwOqlVf8qZE6JcGcyghbgIhJR
+	 5dGWIIMcckpiFIZUSaiDXEawo3ou6qhuz/5QcwyXbswFacCwbG6C9JM+WTcmulxYtvK9U
+	 nhpcZAhGx4SUimiA++Uwa0ff/lcGhUohOMEojSPVRJcpCZip1IeJqNjZRMeOBVZcOqZAU
+	 gSfKfSn/fERUfDuoRcVID10I4lcY9PkqTzwoKkCLeSYDjR5WrXRxQShvwxhIMqGW8uR1N
+	 JAwrAQi1YUxsjRNcKYUlrf6S19XBaNJ0pzA0iin+DGICZqHcTBwAIJhdoWNAD0EyOCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=f3XqQuUcLuTzIBj526ed9LrnfT6ilmgck9I9NfFheoc=;
-	b=BMpMwL81SVhiSyC5inxHhL5K5otG78gdLgnUiZXqmLNYnFfVg+MrKHgWUL4yRqg280iX
-	 ftQonqSZ/xLIQJ8s5/ZVn+AHbGxNDHr6qF5Rl+3XX3fQN/ZJCoyMDa5NLOWpp8pjYTaI0
-	 soORkK3vWJUsS2UsYq9UQBLImNnH+dJC4GR/jPK9Fn6tjmtlAPxj0vJMEqn3W7DnzEnip
-	 62eHOWlCwDwLOdyU9NPU6+ULhDiWtQJy0oap30PnKiJ55La3m71cXUkZIVaEUsn1vOGKu
-	 SmUtKj7izjFQak7WSH4jgaaGTA/TjvHP5qfEYFqyQ4Hs8JmWpfEICSuldJOLJLy9ZWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DeU2sYa0;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=l1lOvHIGn3bfbA8Cmrv/qne2axYU+Jd/0gFhg1NCliw=;
+	b=yGizsFBd/x0R7YDK6UbQjH2wo0kAYzvQEgOPgH883pkNbv2v9nz/DY8LN1ifyGQQ/VT7
+	 8ubJxgCP3ymR2+voGEQ/CwZJKosGyu2AI6zJyVEfKtWFCvZqN0NA4oJerd9XU9v+q7jTt
+	 NAMaAydazcnpklD9/qxYG1Byeq/JX/oUURVuegBAI/xXZ0q0jZQ+hS9kb/IgzUjFGixFN
+	 Npr8bfnYHOEKXh+ycP+B+DuxSjvN8u9Qy13sRSLyNhCfqHS1ZsEacRxT0BBEIsdGdYwpF
+	 h6FIaGuhodTFjzmhoIyXMu6h+y7wFK/bxMvdjsaEkbxVBYmktTJ/OommFCr7UbziuzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=huvA1CIg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.130
+Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C2C606A31D
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 06:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C2C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DD4606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 06:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DD4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DeU2sYa0
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so3606983a12.2
-        for <linux-btrfs@vger.kernel.org>; Sun, 06 Dec 2026 22:18:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=huvA1CIg
+Received: by mail-yx2-f2.google.com with SMTP id 956f58d0204a3-67ec6215f4bso1262227d50.0
+        for <linux-btrfs@vger.kernel.org>; Sun, 06 Dec 2026 22:44:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796625857; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R+JoshiYpppGPW08/jA+2kIsUG/eqnJEVF49/yP5fYLdQ4u46j1xNsOlqc31xy/tFn
+         bkrRmetlc8LqWANrxHSev0vN1ZmACTv0qYRXxSZt1HlYavYvc3g8MaprjmIlAK1jqsKE
+         nTJGD9Kxb6XdG0BcMtEp60FijQj+H0r0drTzXsG1NC/taH82J3boc3cxNvq7J+2Cd0dR
+         DP6ieiWIEqEgC177e4X/58q0Qy70NKXGDIRTlz3lUnIXDve4cTLGj2eWjklecbO2jrb7
+         OeAvpeFniqAEEuOuzHL5T6wD/OuxlTrae6za/BL4y6QP3nVeriAGlTI+EqbJZC8DRrR8
+         Jp5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=l1lOvHIGn3bfbA8Cmrv/qne2axYU+Jd/0gFhg1NCliw=;
+        fh=KmFjKixD4DUm8X9pg4JD9VPOtaVYGmDIHKqO5m3qeY4=;
+        b=svQbFPdGt17CZiI7ekjpwiDXLcKc33szF8uczmAFAh/jTz21XbnrBBML6iYsP9NQlB
+         58J3c5thHNrYfEe23U1nig2fLkSfX2JRjunyTHh97ZbKZ/Nx8h+vmTGSxb2PDB3inA6r
+         wWdRfWAzQZt9t4O2SyUU/xZoXut4G82Wtbu4mlaM/MxjiOk+jBUT3IN75tQF2BYEyCLJ
+         jUkPr9az+q0MU0UeybXQGGB5gHpcdjveC3ecigrW3SE65X5P7u7F6LJ5ZKpp1aWwK8Oz
+         ZgVw6WkwVOsKDsQsyvKClowd4Ax4HdP0dScu7ogLgk0Fn5Y6799b/fdxtNh6o//8818E
+         4A9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796624284; x=1797229084; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=f3XqQuUcLuTzIBj526ed9LrnfT6ilmgck9I9NfFheoc=;
-        b=DeU2sYa0cir40drREhisixb9zGQ32mDqtY46Rayo3KKn+XZNcG2N0pvRTN7v4BmFuO
-         ci7Iz8gboPfmSSVJS7EEsCfc+bveFFPqQUJyOH2efGYVSDK3vq3gFBOTNgmeTV2ELh5Q
-         uvKDPomIvqG1MYSfx23tZA9A0WnSzkrHOmVESEaAkGOB0MUdfA/oTR9CzsjmLVnvgy/k
-         mOmn6hXM7Eq9guoaFofDKYg+g8yDkubt/CdzVZeyvokEC6/drCXzSgkIEkH9h3i+OQn3
-         krVWvZAZclO0bzqdZAD447d3V688/+Q+WhcHVF58ruEz/csAeKYM68rFPaiDB3iaPybd
-         0Mqw==
+        d=gmail.com; s=20260707; t=1796625857; x=1797230657; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l1lOvHIGn3bfbA8Cmrv/qne2axYU+Jd/0gFhg1NCliw=;
+        b=huvA1CIgQg9p8W0pAnVY2EuXWljDu0Kn8W9QlMgZLyqan5uNs3goBvnwevsPhd6lP1
+         Ath6W+xySmPJbg1HOYbDABwZcDcsiYiIiHt4Pcd1f7EJCy+zygMbbXSyvRga6RPVaU6T
+         XCccwiACocQhHhoDtlBuONkZZ4/hul/gWhhha5DqkX/9m0+UXk0uKP8J6Yoxz/NOun9s
+         PBbPE9lxCxzJMB+vgy/pUSzP3VMydcRG3TguquL4Alo7Qcet8Q33L7d1YLLAXX+urCEH
+         hAiw4nEqgFzfG4GKvCtAMzIa/HKlr38A/H0Duue08biC6MIhRE1tD11vHDUt5mp1I8PS
+         FRCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796624284; x=1797229084;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796625857; x=1797230657;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=f3XqQuUcLuTzIBj526ed9LrnfT6ilmgck9I9NfFheoc=;
-        b=Sgm5sbH3xMG53f+ulX/nVe6oRRQsf392lgSokP/M5+VbSyduGFOKy8xBNP5PLcnwYN
-         JG/XMA+lOdmFbUknDzgRZPei8FDDIeB29k9XuthOafdGbZRYTii/1z85mFf7kdcGmAW3
-         bj6dSW+uLYLqSg2CaT4GOdi3uTy498gUISUtaiQHF38hfInwcebkFWibYyTm5x869ZUd
-         5y/ET66URGDW8K+Ntb0Qtj0GO3dbWRwIQmSWv/zmmTu6oCWIM+VOf8UA2AjkwGsMYEJo
-         aqGa6Vik1Kop6Tl3PpWNeQlYIV/sQOdFkR1gtQRyMq47Xx7/17jsp/0mi+tZ3JCXr5PR
-         zENA==
-X-Gm-Message-State: AB4q+uHBPVymhv9/eg5bXrzhilcmDfiDZpJmUPgOIRwHv1LT0zuPaAtj
-	iwljTGVgbaGCfH7g98+5MjT1Ks9Q4EzU1scp7GZK0GrS/N2i8zso3mHZ5pPAZi9vuMw3JbF+xk8
-	ah8I/Ibw=
-X-Gm-Gg: AZFdTZc+Jkn+A3/E0bRSyRnjLwCQFo2cpDOA+cTT0Q83z0JbxBZhR/dz+iHxsuDp0GQ
-	4quOxjG54lorH60P7kQSyIqVXr0dNPPnMdXrKzg4uL99vibS6j0cGK/Z/5aM9lKYACawKAInHDK
-	qvGdjFJEwkLGBAj/Wj9QrxZVzGWBEnF+rZ0CBN5fLyYJL6KO3mvIJA5egyGf4kfR5t9aZHD1oMM
-	qUSPFRM5D2JJfugYK/YJqJt+AwvOJcWSLapvyV77eQforsxGbOATO13y5jO9/AEzb4vODCaf4Ea
-	mgjPjMArH4LTfVTmVwdCg/0rGt7lix/UML7jaIQLnba7EIwwoUOiJwH/kyIe3q7pxEOVNYvL8bW
-	CV7iwXaqelwtVrPYrvPWziTsKBOkwztCdkYwzSbOFMScA9YfXS5gavr2eOuzwaHIeiK2qsNLOR8
-	b2dp7NWZYFVaMWJuknqd23uSp5c5ZPS+2jpPft9YJt0rSiuCVf7vD1ghGbQlt9w1uyJIIqmCg+C
-	MgXLVgP5Cb+OlA6PL2ICgsvkCyGOZZ0lw8Z7FiUYcq5q43kN6pjuEy0nWoJ0y3u2AVjdbVT2xVY
-	8DZtrSaZMrDQk0F7Qv5myp0GR31q+f3CT5/QtTNSh08=
-X-Received: by 2002:a05:6402:3719:b0:6bc:6c5c:c83e with SMTP id 4fb4d7f45d1cf-6bcc192c338mr5468822a12.38.1796624284382;
-        Sun, 06 Dec 2026 22:18:04 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c186sm43176575ad.31.2026.12.06.22.18.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 22:18:03 -0800 (PST)
-Message-ID: <a2b1fd21-3369-47c3-8b2b-8652ce45f55f@suse.com>
-Date: Mon, 7 Dec 2026 16:47:59 +1030
+        bh=l1lOvHIGn3bfbA8Cmrv/qne2axYU+Jd/0gFhg1NCliw=;
+        b=CRqLScZq8Uo0BSGZW4EOwaaGp+pn5JCj/871UlQFOhlbGD3lu0mvu+VW3OeXGywrpb
+         GTSibD84bG38EkwE3jyQSPasdm/nTPWJqCDjcg++FnTG7b++KdKvHJVYIBkJrQPK+ovI
+         dRIGHbSUdQMeh/mzRkSgQx6E6M9h5ObRGxMfWUO4w6QSrzwN+m6nROcZF5tdvjx4V321
+         /SCR44pS2sGjLrIVqATXlagHy5e4FI9/NKU7sAqULqpS2IAUuMFEfI++iWJ6Vh+u3Xee
+         /ytsvQooRgeOZ87lPfhq6qxvAeJt09+GNs2ngYOpfvK4EgL6J+KhwkAEfQwX+wImBh5o
+         FIHA==
+X-Gm-Message-State: AB4q+uHiI4QVobep+mQJ3ewt1O04cTyJPRet+tZt/Xp3pbj2/tF3/5ro
+	sWKeU0qgSKUhMGglHUHvMeUJlPMR09ogLQ3ZDE8EKzrWiM4zs6xPmvFcDEDlv3o4v9bjGkH4cqM
+	+T2ePvjl1FF1CxiefwG6qc5+uPYprWVwu8LZvMYSkhngeUjY=
+X-Gm-Gg: AZFdTZco9Ht1rT8hGl+MtAkHgWY/VMlHT9QcZFSZo90HkQgnkXJ8QhuSVDm8QUfn6hy
+	M3t5/qp/zAQvFNx8YrsPKBnzIVulk8mv6nOxL72PiFIPN0c/PidnW/ZLzWIgRlAbW+SLWNBN7wg
+	YKJpjiEcB+XMdLyWqYI8Jyg7Pgb1zMpdORQHMCYo5BUKQUAUcydXQavtlRB75d7GBzsuRGmkuT1
+	sT8ICN+tiuAcd0//UV4/EugBh2YjvQrzMkBv8xtDaok+q9o1TR6JsxGI9ZbUQP20sgK36X1O8pf
+	pBHOQD60vZ3tEIao9i9AdvCY3IgJKJECiLPokDqcYGHVkdZPxtMzb4N2cXpmndhX7LfSBjplZpL
+	YBwGGDVqU/DHTpq7M0meuYs+zJo25Y1v/TNG5Qu0gRixGhEAAr0XYQk4XxdG11qyaslPADuTKEG
+	zoZc+bCBnPs+iJ7XnTG34OfyJhO0TeO+mgjAG7Le8ruJuFJmIPhc1RPrLfIQZDWLFllBjNfwZTp
+	og+iFDz2CtnBwsgGW2n76mAOsRb0rI=
+X-Received: by 2002:a05:690e:a45:b0:67c:2984:5b64 with SMTP id
+ 956f58d0204a3-67f6ec5e5f8mr3551524d50.51.1796625856794; Sun, 06 Dec 2026
+ 22:44:16 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,103 +104,258 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: qgroup: do not leak reserved space for
- quick_update_accounting()
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Dylan Deng <cucdylandeng@gmail.com>
 References: <ec6d89c8443c906939f472483bfb17027803f39b.1796621784.git.wqu@suse.com>
-Content-Language: en-US
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <ec6d89c8443c906939f472483bfb17027803f39b.1796621784.git.wqu@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+ <a2b1fd21-3369-47c3-8b2b-8652ce45f55f@suse.com>
+In-Reply-To: <a2b1fd21-3369-47c3-8b2b-8652ce45f55f@suse.com>
+From: Yifan Deng <cucdylandeng@gmail.com>
+Date: Mon, 7 Dec 2026 14:44:04 +0800
+X-Gm-Features: Aa3M54out1GhNMvpST-Ze9RZplfgqh4EuOIGVHhud5xKd86V_45ATgtM6DUwAOI
+Message-ID: <CAK7HTmKFQNTBAD0A4bSaXiw67C0t80VZ8cZ_rB=5qbxDoZzOcQ@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: qgroup: do not leak reserved space for quick_update_accounting()
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, aisec@cuc.edu.cn
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Qu,
 
+Thanks a lot for the quick fix!
 
-在 2026/12/7 16:06, Qu Wenruo 写道:
-> @@ -1555,7 +1554,6 @@ static int __qgroup_excl_accounting(struct btrfs_fs_info *fs_info, u64 ref_root,
->    *
->    * Return 0 for quick update, return >0 for need to full rescan
->    * and mark INCONSISTENT flag.
-> - * Return < 0 for other error.
->    */
->   static int quick_update_accounting(struct btrfs_fs_info *fs_info,
->   				   u64 src, u64 dst, int sign)
-> @@ -1566,12 +1564,9 @@ static int quick_update_accounting(struct btrfs_fs_info *fs_info,
->   	qgroup = find_qgroup_rb(fs_info, src);
->   	if (!qgroup)
->   		goto out;
-> -	if (qgroup->excl == qgroup->rfer) {
-> -		ret = __qgroup_excl_accounting(fs_info, dst, qgroup, sign);
-> -		if (ret < 0)
-> -			goto out;
-> +	if (qgroup->excl == qgroup->rfer)
->   		ret = 0;
-> -	}
-> +	qgroup_try_excl_accounting(fs_info, dst, qgroup, sign);
+I applied this patch on top of mainline v7.4-rc6 (292ac9b693fa) and
+verified that both the leak and underflow cases from the original
+report no longer reproduce across 3 trials each (0/6 warnings).
 
-Sashiko had a review that this can lead to double accounting with the 
-following qgroup layout:
+Tested-by: Yifan Deng <cucdylandeng@gmail.com>
 
-       /- 1/1 -\
-  0/5 -         - 2/1
-       \- 1/2 -/
+One small request: could you please update the Reported-by tag to use
+my legal name "Yifan Deng <cucdylandeng@gmail.com>" instead of
+"Dylan Deng"?
 
-But that review is just wrong.
+Also, regarding the diamond qgroup hierarchy check:
 
-The sequence inside qgroup_try_excl_account() would be:
+> The sequence inside qgroup_try_excl_account() would be:
+>
+> - 0/5 added to qgroup_list
+> ...
+> qgroup_iterator_add() has ensured the same qgroup won't show up in
+> the same list twice, so no double accounting.
+>
+> In this case, Sashiko is just incorrect.
 
-- 0/5 added to qgroup_list
+Actually, Sashiko's concern on a diamond hierarchy does happen in
+practice, though for a slightly different reason than single-walk
+deduplication: quick_update_accounting() calls:
 
-- Update numbers/rsv for 0/5
-- Add parents qgroup (1/1 and 1/2) into qgroup_list
-   Now the remaining items in qgroup_list are 1/1 and 1/2.
+  qgroup_try_excl_accounting(fs_info, dst, qgroup, sign);
 
-- Update numbers/rsv for 1/2
-- Add parents qgroup (2/1) into qgroup list
-   Now the remaining items in qgroup_list are 1/2 and 2/1.
+which starts its BFS from @ref_root = dst (e.g., 1/1), not from src
+(0/5). While qgroup_iterator_add() prevents 2/1 from appearing twice
+inside this single walk from 1/1, it does not check whether 0/5
+already or still reaches 2/1 via an alternate path (0/5 -> 1/2 ->
+2/1).
 
-- Update numebrs/rsv for 1/2
-- Add parents qgroup (2/1) into qgroup list
-   But 2/1 is already in qgroup_list, so nothing is changed.
-   Now the remaining items in qgroup_list is 2/1 only.
+For example, when 0/5 -> 1/2 -> 2/1 and 1/1 -> 2/1 exist and 0/5 holds
+an 8K pending delalloc reservation from qgroup_reserve(), 2/1 already
+carries that 8K. Assigning 0/5 -> 1/1 then walks {1/1, 2/1} and adds
+the same 8K onto 2/1 a second time; later btrfs_qgroup_free_refroot()
+uses qgroup_iterator_add() from 0/5 and only releases 8K once, leaving
+8K leaked in 2/1.
 
-   2/1 won't show up twice in qgroup_list.
+I empirically tested all three diamond (0/5 -> {1/1, 1/2} -> 2/1)
+modes on both unpatched mainline v7.4-rc6 (292ac9b693fa) and v7.4-rc6
+with this patch applied, and observed the same failures even without
+snapshots:
 
-- Update numebrs/rsv for 2/1
-   No more parent, and 2/1 is already the last item in qgroup_list.
+1. Add-relation rsv leak (rsv_add_leak):
+   With 0/5 -> 1/2 -> 2/1, 1/1 -> 2/1, and a pending 8K pwrite on 0/5,
+   assigning 0/5 -> 1/1 causes umount to hit:
+     BTRFS warning: qgroup 2/1 has unreleased space, type 0 rsv 8192
+     BTRFS warning: qgroup 2/1 has unreleased space, type 1 rsv 65536
+     BTRFS warning: qgroup 2/1 has unreleased space, type 2 rsv 16384
+     WARNING: ... close_ctree+... (fs/btrfs/disk-io.c:4603)
+     BTRFS error: qgroup reserved space leaked
 
-qgroup_iterator_add() has ensured the same qgroup won't show up in the 
-same list twice, so no double accounting.
+2. Del-relation rsv underflow (rsv_del_underflow):
+   With 0/5 -> {1/1, 1/2} -> 2/1 and a pending 8K pwrite on 0/5,
+   unassigning only 0/5 -> 1/1 releases 2/1's rsv prematurely while
+   0/5 -> 1/2 -> 2/1 remains, triggering underflow warnings on 2/1
+   (562949953421313) at qgroup_rsv_release() (fs/btrfs/qgroup.c:100):
+     meta_prealloc: have 0 to free 16384
+     meta_pertrans: have 16384 to free 81920
+     data:          have 0 to free 8192
 
-In this case, Sashiko is just incorrect.
+3. Persistent u64 underflow even with excl == rfer (excl_u64_underflow):
+   With 0/5 -> {1/1, 1/2} -> 2/1 and 81920 bytes exclusive in 0/5
+   (2/1 already starts at 98304 / 0x18000 due to setup double-adding
+   0/5's initial 16384 node, with INCONSISTENT=0), unassigning
+   0/5 -> 1/1 drops 2/1 to 16384 (0x4000). Unassigning 0/5 -> 1/2
+   then triggers both unconditional WARN_ON()s in
+   __qgroup_excl_accounting() / qgroup_try_excl_accounting()
+   (fs/btrfs/qgroup.c:1527,1528 on vanilla v7.4-rc6; :1532,1533 with
+   this patch) and wraps 2/1 rfer/excl to 18446744073709486080
+   (0xffffffffffff0000) with INCONSISTENT still 0, persisting on disk
+   across umount and remount.
 
->   out:
->   	if (ret)
->   		qgroup_mark_inconsistent(fs_info,
+Note that this diamond DAG issue is pre-existing when excl == rfer
+(inherited from __qgroup_excl_accounting() since commits 9c8b35b1ba21
+and 429d6275d501), and with this patch the rsv part also applies
+when excl != rfer. It is not caused by this patch (your fix
+completely solves the single-path excl != rfer leak/underflow from
+the original report). I am happy to either file this as a separate
+thread or test a v2/follow-up patch if you'd like.
 
+Below is a minimal standalone C reproducer (run each case on a
+freshly formatted and mounted loopback mkfs.btrfs image):
+
+  gcc -O2 -Wall -Wextra -Werror repro_diamond.c -o repro_diamond
+  ./repro_diamond /mnt rsv_add_leak && umount /mnt && dmesg
+  # also: rsv_del_underflow; or excl_u64_underflow + remount + query
+
+=== repro_diamond.c ===
+#define _GNU_SOURCE
+#include <endian.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/btrfs.h>
+#include <linux/btrfs_tree.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
+static void die(const char *m) { perror(m); exit(1); }
+static uint64_t qgid(uint64_t l, uint64_t i) { return (l << 48) | i; }
+
+static void qctl_wait(int fd) {
+    struct btrfs_ioctl_quota_ctl_args a = {
+        .cmd = BTRFS_QUOTA_CTL_ENABLE
+    };
+    if (ioctl(fd, BTRFS_IOC_QUOTA_CTL, &a) < 0) die("QUOTA_CTL");
+    if (ioctl(fd, BTRFS_IOC_QUOTA_RESCAN_WAIT, 0) < 0) die("RESCAN_WAIT");
+    if (syncfs(fd) < 0) die("syncfs");
+}
+
+static void qcreate(int fd, uint64_t id) {
+    struct btrfs_ioctl_qgroup_create_args a = {
+        .create = 1, .qgroupid = id
+    };
+    if (ioctl(fd, BTRFS_IOC_QGROUP_CREATE, &a) < 0) die("QGROUP_CREATE");
+}
+
+static void qassign(int fd, uint64_t on, uint64_t s, uint64_t d) {
+    struct btrfs_ioctl_qgroup_assign_args a = {
+        .assign = on, .src = s, .dst = d
+    };
+    if (ioctl(fd, BTRFS_IOC_QGROUP_ASSIGN, &a) < 0) die("QGROUP_ASSIGN");
+}
+
+static void show_2_1(int fd, const char *tag) {
+    struct btrfs_ioctl_search_args sa;
+    struct btrfs_qgroup_info_item info;
+    struct btrfs_qgroup_status_item st;
+    size_t hsz = sizeof(struct btrfs_ioctl_search_header);
+    uint64_t q21 = qgid(2, 1), rfer = 0, excl = 0, flags = 0;
+
+    memset(&sa, 0, sizeof(sa));
+    sa.key.tree_id = BTRFS_QUOTA_TREE_OBJECTID;
+    sa.key.min_type = sa.key.max_type = BTRFS_QGROUP_STATUS_KEY;
+    sa.key.max_transid = UINT64_MAX;
+    sa.key.nr_items = 1;
+    if (ioctl(fd, BTRFS_IOC_TREE_SEARCH, &sa) == 0 && sa.key.nr_items) {
+        memcpy(&st, sa.buf + hsz, sizeof(st));
+        flags = le64toh(st.flags);
+    }
+    memset(&sa, 0, sizeof(sa));
+    sa.key.tree_id = BTRFS_QUOTA_TREE_OBJECTID;
+    sa.key.min_type = sa.key.max_type = BTRFS_QGROUP_INFO_KEY;
+    sa.key.min_offset = sa.key.max_offset = q21;
+    sa.key.max_transid = UINT64_MAX;
+    sa.key.nr_items = 1;
+    if (ioctl(fd, BTRFS_IOC_TREE_SEARCH, &sa) == 0 && sa.key.nr_items) {
+        memcpy(&info, sa.buf + hsz, sizeof(info));
+        rfer = le64toh(info.rfer);
+        excl = le64toh(info.excl);
+    }
+    printf("[%s] flags=0x%llx 2/1: rfer=%llu (0x%llx) excl=%llu\n",
+           tag, (unsigned long long)flags, (unsigned long long)rfer,
+           (unsigned long long)rfer, (unsigned long long)excl);
+}
+
+int main(int argc, char **argv) {
+    int mfd, ffd;
+    char buf[65536];
+    const char *mode;
+    int is_query, is_leak, is_uf, is_excl;
+    uint64_t q11 = qgid(1, 1), q12 = qgid(1, 2), q21 = qgid(2, 1);
+
+    if (argc < 3) {
+usage:
+        fprintf(stderr,
+                "Usage: %s <mnt> <rsv_add_leak|rsv_del_underflow|"
+                "excl_u64_underflow|query>\n",
+                argc > 0 && argv[0] ? argv[0] : "repro_diamond");
+        return 2;
+    }
+    mode = argv[2];
+    is_query = !strcmp(mode, "query");
+    is_leak  = !strcmp(mode, "rsv_add_leak");
+    is_uf    = !strcmp(mode, "rsv_del_underflow");
+    is_excl  = !strcmp(mode, "excl_u64_underflow");
+    if (!is_query && !is_leak && !is_uf && !is_excl)
+        goto usage;
+
+    mfd = open(argv[1], O_RDONLY | O_DIRECTORY);
+    if (mfd < 0) die("open mnt");
+    if (is_query) {
+        if (syncfs(mfd) < 0) die("syncfs");
+        show_2_1(mfd, "AFTER_REMOUNT");
+        close(mfd);
+        return 0;
+    }
+    qctl_wait(mfd);
+    qcreate(mfd, q11); qcreate(mfd, q12); qcreate(mfd, q21);
+    if (is_leak) {
+        qassign(mfd, 1, 5, q12);
+        qassign(mfd, 1, q12, q21);
+        qassign(mfd, 1, q11, q21);
+        ffd = openat(mfd, "f0", O_RDWR | O_CREAT | O_TRUNC, 0644);
+        if (ffd < 0) die("openat");
+        memset(buf, 'C', 8192);
+        if (pwrite(ffd, buf, 8192, 0) != 8192) die("pwrite");
+        qassign(mfd, 1, 5, q11);
+        close(ffd);
+    } else if (is_uf) {
+        qassign(mfd, 1, 5, q11); qassign(mfd, 1, 5, q12);
+        qassign(mfd, 1, q11, q21); qassign(mfd, 1, q12, q21);
+        ffd = openat(mfd, "f0", O_RDWR | O_CREAT | O_TRUNC, 0644);
+        if (ffd < 0) die("openat");
+        memset(buf, 'B', 8192);
+        if (pwrite(ffd, buf, 8192, 0) != 8192) die("pwrite");
+        qassign(mfd, 0, 5, q11);
+        close(ffd);
+    } else {
+        qassign(mfd, 1, 5, q11); qassign(mfd, 1, 5, q12);
+        qassign(mfd, 1, q11, q21); qassign(mfd, 1, q12, q21);
+        ffd = openat(mfd, "f0", O_RDWR | O_CREAT | O_TRUNC, 0644);
+        if (ffd < 0) die("openat");
+        memset(buf, 'A', sizeof(buf));
+        if (write(ffd, buf, sizeof(buf)) != sizeof(buf)) die("write");
+        if (fsync(ffd) < 0) die("fsync");
+        close(ffd);
+        if (syncfs(mfd) < 0) die("syncfs");
+        show_2_1(mfd, "BEFORE_DEL");
+        qassign(mfd, 0, 5, q11);
+        if (syncfs(mfd) < 0) die("syncfs");
+        show_2_1(mfd, "AFTER_DEL_1_1");
+        qassign(mfd, 0, 5, q12);
+        if (syncfs(mfd) < 0) die("syncfs");
+        show_2_1(mfd, "AFTER_DEL_1_2");
+    }
+    close(mfd);
+    return 0;
+}
+=== EOF ===
+
+Best regards,
+Yifan Deng

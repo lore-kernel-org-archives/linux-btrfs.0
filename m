@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661187;
-	b=R0845X+4vh42wKFKnoF4ohYn4+sDq/rgeSINq3MJYQ/mpeU41zRJEalQ/r0jzGuvkM8O
-	 WvXvg5DoZC8LExhi553Cw1ZV9uK74tr5NRcin3NH0CTNNXkHAH9MuSw8/cqk8EnaeHnZa
-	 ETyAG8t+t3kxiBoHSNyiPdwO2pd/G8NURc30NYMClCxc6PieUm3esZZoEB31cJsGnGER1
-	 jA4KzdHHXEuEYJOAF5C7xOtB9xv64eLpxCgBbIPmUl1qGTN6RECNEopRbfZ7Ikx4akWi8
-	 LJLTcyTIveyRggMmhr5jkvYeT0i3oaffD4dw6Y8947WVFf+NcZIPZyQji53R45K0dNw==
+	t=1796661764;
+	b=iOsxw/+BOpAB6PA6uMesm4ZlxaTbv1s0O+qawXy/UtsLvzdXyyZb9zXhnV2zqe2QZiZz
+	 gFqJ3fnYv9OPG3v91Uxuu7Y1iGgEa5wORs7uY6l/qp3bP4L61UDF+gtHljwRbH8HZFZpK
+	 2K8PDOfMIsF+cXYDQk5gcaVvLHRBTeCu9EXbEgOOdXvAwZzH7RMSaQl34xiZ4MzFTwgfL
+	 92rRXuWAp6wY6p2keYthVo9GxJlis1pATmvsvXKLFZCzESunwgnGhUVjsAI1u8PIvXExW
+	 awgb+4ODRAjJtiM9+sbdbuukUyP29XEX+1w5A2Lx0uSrdviKRXry3dAx5lYII9ctBbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Lq6pzhkj5BYM2hrHagGtYcX55m5vmtx4mareAPQIXtA=;
-	b=tMBBTgvPAeoMMMegb0YEzSiyfaG95UhTandn3xchc4Nk36kQNZTZ2SLJwVhKn3RvGndb
-	 or0aQau94RY6/f1SMrNUjRtktUHwSkgcp2siYw9/JGUbHVP20qtvEZcT/PxdqNLn39iAL
-	 WcNvelJY0WZ2uQepeR2a36BftS1YxQijE5x7p5M/v0sDNdyjipjYq12cyGDW27FCaA6gi
-	 fY6l0p+eUYqpAQSbCEktMQ3Ca6qBCujeXsNAE7mMHnpfjCP+sFOccz/NTlv0911HjjfMK
-	 fntYt5j/zlNlZYjo9DLyg3TQRHch0067KxtN2dZzQ9/2chjDJ7dC3JdQ83RZuDFJaDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661764;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SbWSdEXJNb3GJO0UwTySmpWTIs5mdBF8bZ7Z7m9b1Q0=;
+	b=GonOwuS7zvzNFI9hGhCdW3pJvhIEGUyLLi3/+N5iwmR7BwdcV2oWFFczNN4qcX3X2pfF
+	 I6KLkS8vcwnI5m6l6WT5gMHivM81xOgx8XlnoMAXC53Rlzm9zHm+2ZiHUun5UQ4aoWVEk
+	 e5qlVzTcuPUQ5pZHX/GCWNDllCveQ7TYa57jEY+EcBXdL/CH89K/U4lNYH/FlUfDaJwXX
+	 rYuZ2JizByojla7bYORLzkhpbucHWn7/3txb+VrGjxjFyw6Jw4Vl5fptT+JsVMuMNO+eK
+	 orWs7I9R/J1MRK87VajDTX/EEQFLRo/hdj1v9nVTPswmcvZQpMlwayy3UXfAPNOGzfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORvi9iWr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8VXi50U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D70F606A32D;
-	Mon,  7 Dec 2026 16:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C983606A321
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORvi9iWr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819A11F0093B;
-	Mon,  7 Dec 2026 16:33:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8VXi50U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08BE1F00A1A
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 16:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661186;
-	bh=Lq6pzhkj5BYM2hrHagGtYcX55m5vmtx4mareAPQIXtA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ORvi9iWrQCNkpjTH8NU7LkLzWlvGBf+i/e1LLsZ5WCB96Oa7LKxGvKfcmlMpHxuSA
-	 1vOXhNlXAuS9xZC1PgBB2Cu0MZtG85lbwSZl0z4ue8SFK+dUY8yIlRbPTx3mzanN6r
-	 1PFsnE4n189H74lCnHtGJJuptQO/uxks4cLyPfVGtUrg6V4RUXrtWrFlmPLeOLNfCV
-	 obx65tkxnJn7x1EnoYEeQnHo3Uy+tIxkt0QuUH5f6wNWb5Lp7P2zMzULc4PPmU6HmJ
-	 wlvBz1p2PeB5K3FrtXd3aqGhctvG9yxG++CHrISdd/+bp56ltYmvnw0XBb55lGh64k
-	 4bsE5fVivX8Og==
-Date: Tue, 8 Dec 2026 00:32:58 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Anand Jain <asj@kernel.org>
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net
-Subject: Re: [PATCH v2 16/20] fstests: test UUID consistency for clones with
- metadata_uuid
-Message-ID: <axbfpLDe22_Peg2f@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
- <20261130-f_fsid-v2-16-c11fd1a5eaeb@kernel.org>
+	s=k20260515; t=1796661763;
+	bh=SbWSdEXJNb3GJO0UwTySmpWTIs5mdBF8bZ7Z7m9b1Q0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=N8VXi50UmhVyKI7BrQjLbYtp4KnsU4dPgBPD6rirDAUUn2e7XeQbdWJI9Xj1YQ+qD
+	 j92Pa5UefPJhLkPNUgK7KOW8fsEqTX+mvLvxEsxEAAvALB+OfawD1GBN8sgT8D1rDl
+	 Pb1Hu234qN0ina9DBJnjLP2PgQmWmLyujMAieIWHJfo7dcLVbItwY3qC9j5WFnyHt/
+	 CbHufD0aN+boui2l6LWyYcXZ8FL/zW70usK3gQD+ykKUzI2P5OkGy4OTyXxUOINe5+
+	 ZLndmRT0jRIX1ruJYzbJw2OQUZpqqYDPhUPKGZ0Tp07cXcLHLo82D1YKgGibMLS2qn
+	 Djww/NsxMOB2Q==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso6678871fa.3
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 08:42:43 -0800 (PST)
+X-Gm-Message-State: AB4q+uFauQ0me93jc1N+JdpBuqlS1T2cTTapRqTv7TarQPqeoSMxHLpS
+	3bM4P+sFeOv32jKiuyvdsS3O9nK9qZz1jMEqtJcOL17BLq1dMu8IfUB5nisyhOtSZBi1PuyGMG2
+	b3aCNUTFGOkwrjuN89g9mfxu3JOt2n4I=
+X-Received: by 2002:a05:6512:3d27:b0:5bf:dc47:e4c5 with SMTP id
+ 2adb3069b0e04-5c3861ce618mr2782587e87.28.1796661762206; Mon, 07 Dec 2026
+ 08:42:42 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -63,119 +58,106 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-f_fsid-v2-16-c11fd1a5eaeb@kernel.org>
+References: <20261207155606.2837507-1-johannes.thumshirn@wdc.com>
+In-Reply-To: <20261207155606.2837507-1-johannes.thumshirn@wdc.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Mon, 7 Dec 2026 16:42:05 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H66xamCM129O9fW_FMQwp-a9vazdsG8X7=Mi9JwYSxDuQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qk1AdNBDLZaXRuE_KNYAccLHvT7tY1AgW4TUpu5w-ilbxn1-I6tv0sV-g
+Message-ID: <CAL3q7H66xamCM129O9fW_FMQwp-a9vazdsG8X7=Mi9JwYSxDuQ@mail.gmail.com>
+Subject: Re: [PATCH v2] btrfs: zoned: don't double unlock folios when
+ cow_file_range fails
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-btrfs@vger.kernel.org, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>, 
+	Damien Le Moal <dlemoal@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 07:03:18PM +0800, Anand Jain wrote:
-> Btrfs and xfs uses the metadata_uuid superblock feature to change the
-> on-disk UUID without rewriting every block header. This patch adds a
-> sanity check to ensure UUID consistency when a filesystem with
-> metadata_uuid enabled is cloned.
-> 
-> Signed-off-by: Anand Jain <asj@kernel.org>
+On Mon, Dec 7, 2026 at 3:56=E2=80=AFPM Johannes Thumshirn
+<johannes.thumshirn@wdc.com> wrote:
+>
+> When cow_file_range() fails halfway through submitting a range,
+> extent_write_locked_range() already unlocked locked_folio for the
+> submitted part, so the caller must not unlock it again.
+>
+> cow_file_range() recorded the error and cleaned up the rest of the
+> range, but left the blocks of locked_folio in it locked. End and unlock
+> the locked range.
+>
+> Fixes: 898793d992c2 ("btrfs: zoned: write out partially allocated region"=
+)
+> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 > ---
+>
+> Changes to v1:
+> - Handle the case where locked_folio =3D=3D NULL (can come from
+>   submit_uncompressed_range())
+> - Handle case where async compression already unlocked the folio
+>
+>  fs/btrfs/inode.c | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+> index c857884b5155..0a9c5f429c3a 100644
+> --- a/fs/btrfs/inode.c
+> +++ b/fs/btrfs/inode.c
+> @@ -1657,20 +1657,33 @@ static noinline int run_delalloc_cow(struct btrfs=
+_inode *inode,
+>                                      struct folio *locked_folio, u64 star=
+t,
+>                                      u64 end, struct writeback_control *w=
+bc)
+>  {
+> +       const u64 orig_start =3D start;
+> +       const u64 locked_end =3D locked_folio ? folio_next_pos(locked_fol=
+io) : 0;
+>         u64 done_offset =3D end;
+> +       u64 unlock_end;
+>         int ret;
+>
+>         while (start <=3D end) {
+>                 ret =3D cow_file_range(inode, locked_folio, start, end,
+>                                      &done_offset, COW_FILE_RANGE_KEEP_LO=
+CKED);
+>                 if (ret)
+> -                       return ret;
+> +                       goto error;
+>                 extent_write_locked_range(&inode->vfs_inode, locked_folio=
+,
+>                                           start, done_offset, wbc);
+>                 start =3D done_offset + 1;
+>         }
+>
+>         return 1;
+> +
+> +error:
+> +       if (start =3D=3D orig_start || !locked_folio)
+> +               return ret;
+> +
+> +       unlock_end =3D min(end + 1, locked_end);
 
-Good to me,
+Btw, we can get rid of the locked_end variable, initialized with the
+ternary operator, with:
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+unlock_end =3D min(end + 1, folio_next_pos(locked_folio));
 
->  tests/generic/906     | 74 +++++++++++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/906.out |  6 +++++
->  2 files changed, 80 insertions(+)
-> 
-> diff --git a/tests/generic/906 b/tests/generic/906
-> new file mode 100644
-> index 000000000000..66cdc1f23168
-> --- /dev/null
-> +++ b/tests/generic/906
-> @@ -0,0 +1,74 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-> +#
-> +# FS QA Test No. 906
-> +#
-> +# Verify that the cloned filesystem UUID remains consistent, even when the
-> +# `metadata_uuid` feature is enabled.
-> +#
-> +
-> +. ./common/preamble
-> +. ./common/filter
-> +
-> +_begin_fstest auto quick mount tempfsid
-> +
-> +_require_test
-> +_require_loop
-> +_require_metadata_uuid
-> +
-> +_cleanup()
-> +{
-> +	cd /
-> +	rm -r -f $tmp.*
-> +	_unmount $mnt1 $mnt2 2>/dev/null
-> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-> +}
-> +
-> +filter_pool()
-> +{
-> +	sed -e "s|${devs[0]}|DEV1|g" -e "s|${mnt1}|MNT1|g" \
-> +	    -e "s|${devs[1]}|DEV2|g" -e "s|${mnt2}|MNT2|g" | _filter_spaces
-> +}
-> +
-> +rm -rf $TEST_DIR/$seq 2>/dev/null
-> +mkdir -p $TEST_DIR/$seq
-> +# Create base loop device and its clone, applying the metadata_uuid tuning
-> +# callback to the base filesystem before the copy occurs.
-> +devs=()
-> +_create_cloned_loop_devs devs _change_metadata_uuid
-> +mnt1=$TEST_DIR/$seq/mnt1
-> +mnt2=$TEST_DIR/$seq/mnt2
-> +mkdir -p $mnt1
-> +mkdir -p $mnt2
-> +
-> +# Get the uuid from the source device
-> +fsuuid=$(blkid -s UUID -o value ${devs[0]})
-> +
-> +# Mount both clone and baseline
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +
-> +findmnt -o SOURCE,TARGET,UUID "${devs[0]}" | tail -n +2 | \
-> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
-> +findmnt -o SOURCE,TARGET,UUID "${devs[1]}" | tail -n +2 | \
-> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
-> +
-> +# Cycle mounts and reverse the initialization order to ensure UUID tracking
-> +# doesn't mismatch or flip when metadata_uuid optimization is active.
-> +echo "**** mount cycle ****"
-> +_unmount $mnt1
-> +_unmount $mnt2
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +
-> +findmnt -o SOURCE,TARGET,UUID "${devs[0]}" | tail -n +2 | \
-> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
-> +findmnt -o SOURCE,TARGET,UUID "${devs[1]}" | tail -n +2 | \
-> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
-> +
-> +_exit 0
-> diff --git a/tests/generic/906.out b/tests/generic/906.out
-> new file mode 100644
-> index 000000000000..b484c86d8e7f
-> --- /dev/null
-> +++ b/tests/generic/906.out
-> @@ -0,0 +1,6 @@
-> +QA output created by 906
-> +DEV1 MNT1 FSUUID
-> +DEV2 MNT2 FSUUID
-> +**** mount cycle ****
-> +DEV1 MNT1 FSUUID
-> +DEV2 MNT2 FSUUID
-> 
-> -- 
-> 2.43.0
+Anyway:
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+
+Thanks.
+
+
+> +       if (start < unlock_end)
+> +               btrfs_folio_end_lock(inode->root->fs_info, locked_folio, =
+start,
+> +                                    unlock_end - start);
+> +       return 1;
+>  }
+>
+>  static int fallback_to_cow(struct btrfs_inode *inode,
+> --
+> 2.56.1
+>
+>

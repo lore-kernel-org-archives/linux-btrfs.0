@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664259;
-	b=xTS66X3Q1qHqOa1rgfLwXfmCat5rpcHVFRHiWUDT7oQCu4jHgtewQB2+929MIywwcSVe
-	 DAxjstIS60E3ipK3dAYSkU2a0Ru6meOLLZU59K2I+4zf2l41dv2mD7tdDnP2oKIgO00au
-	 12faOhUnrGd+mewRRqwNdXZVy+ETqIkrFo8QnrFQcMZ4mv+mLjqC40ivN7wPCqu0aShdY
-	 sQ+Uh3k934+/0YRhE/CntwR5uliHQSsnjqRCdIe6egkf7p53Bv5/zA963uhWnPtHwhCJw
-	 TvbxTLtbvLKMENKipu4tmGYpPOTMQX/yba2On8UkVcupbw3Q8LbQf4FUkHdPBpmrOlg==
+	t=1796665363;
+	b=3GFgg8U/K9KVRzNWfFZIRL1MEAeuvnvLDKq3bt6UdEDyC0BFjw907zmoQT7Rqd5emY3F
+	 pJVEb6TJTGv2qNjGVUKtq6r0YqqEh7uePBKVguMl3wyQG9R6rmvjAo1vWzmN9MuleQPGB
+	 axGdFD/0lM5bVgxxn+jANx0KIl1iLWCZhpCLCW3pluTpor/+7AhP0gWjyiXHhQvLo09Lt
+	 K4MgxCpSCIRORtVFJwYTamfxT/3wYQYJCy3ZqldgoORKgoHjyreEeDLNbwymhwEIEz6Ds
+	 uhVV8/tluVGzp9ZmQv9pUh6o63EqBiihw20YEZBMGHWuVTWn4ZTMZs4yZUErlat9Adw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664259;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u0tzDPsjbBiI6EyZHRu0aCDdNa7aggknHa6llQTbx4k=;
-	b=qcT/RD8Oj48FsosCmmzFDK7Xv5ZnQ+8ueVDZw6zM1W4A0NC8XC/UJ3haPXNOLWJP5/5Y
-	 u3mY2VenOp84V+1r6fZjvHccqGzWcVrJqlGZcRE+01+tGUva9h7nbU037SCmfVmuPmcB7
-	 T51zBTzxYBu01zivRCspC0dQRMhRUNcYaitUknVa6iUp3ZaHQav3OEArHlFuXHAsmWRwf
-	 YC0R8b+Jl00RyntCfqorVdybDWqsTbwSvFu+hyeeGwa1pflvi+U/SrxqmS+PpR8Y4Urae
-	 66H+dTirCS0fv1qryWApzTILHTARg4pK5y9B9VJeOE6KqWL4JdGoHTuWChSxLoecqeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665363;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IHA/0HnzNw1m865mAn1aYsaKDCD/9lPXJCoQxTVBLKQ=;
+	b=CII0QATgmRdsL1XA+AsSiugQIGdJxDX7uFp359CocOFd9d+UJsIWQ48zZGf/10yP6fuw
+	 y33XxWya6txAJlbyKMgRx14Ff6B3MiHLCP0PScy+RyOOFQrZPR4Oowa97lyd036knxJQb
+	 Ywa9V3/no0PabeNi6vHR4rTrZP3LvXlYscvS1POKJPI0S0R5OcM3kNlGL4Y7Hr0sbnH3z
+	 QmF+cF6Ra/vdeQWcUpWTm6x7avBslNI415OXjDhH7k6LpjZWEA5BlGLX9UasLAWbJKmN/
+	 jp3Iqha5NbaJRA8yS9aYXAghQsqOIETFTs1gdoyIr2szQPx6zJg/8JnbQUAh41QadjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d98gW3Ts;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QqdhxNuv;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF456606A321
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C893E606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C893E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d98gW3Ts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518DC1F00A12
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 17:24:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664259;
-	bh=u0tzDPsjbBiI6EyZHRu0aCDdNa7aggknHa6llQTbx4k=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=d98gW3TsKl0gFFvX+Dmb763uBMnjqojO5KAqwPIY0Cd6EHAp9b74/zFxUNMxcOFU8
-	 5vVjrmV8PZZ8kfBLpniuKxe/qkFbe8Bj4EsG/nf+1AyZOAexRpyAzKn/fFD/FcZ5Qq
-	 cWOIbc8dhU204jUfBP+miuM1Z0CVos69UbNwPTudlyfZ+SkQUFjflx+lIYT/gGt4qS
-	 jqvx49lPdbPjS3O6hxs0D+OB9etZlHfy9NDzjSZEzy/AOLk3DASxp8qQycEczD3S4p
-	 dbOPEVo/kgakEG7e0NL6FcKZf/REwHyTe3CxLGtCb5mfH16s7HvMgTcUHI1P+dY4gt
-	 y0g9eIyXkz7Ag==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so6519321fa.0
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 09:24:19 -0800 (PST)
-X-Gm-Message-State: AB4q+uFvBHCOq/TGmwgnMcTOhIq6grxpN+v8ROao4/j8Met0BJamCUiq
-	7HPR0A2+RwRoofE+Tg8sM8k87Su9XA1fo/lE2rDI3GkkZGhvrImuply8WmWs7G1P66pOPCpoBRt
-	TlUgm2TtoYkg3vNrgsUksDyQciSqxgIk=
-X-Received: by 2002:a05:6512:4405:b0:5c3:98ac:32ab with SMTP id
- 2adb3069b0e04-5c398ac3404mr1090774e87.33.1796664257749; Mon, 07 Dec 2026
- 09:24:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QqdhxNuv
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3866a784546so5084783eec.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 09:42:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796665361; x=1797270161; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IHA/0HnzNw1m865mAn1aYsaKDCD/9lPXJCoQxTVBLKQ=;
+        b=QqdhxNuvPKTiTnU5MEvm2SbYFmcsYrtkd9fXmPN9b0QDlQ6JYzJA8uiQCECfvH05iy
+         yTIysqCLTVnapJksf5LI70ubMLbDcQwfes4f3HYvWviX89YBrie6G3TfzwAlHVGDJt4z
+         t5D2b2EJJupB730BGjdzxsklgfiuMfTFMiItI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796665361; x=1797270161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IHA/0HnzNw1m865mAn1aYsaKDCD/9lPXJCoQxTVBLKQ=;
+        b=PadN+k+KWCbImK0wFV1bKqaWiMCnJyQxji0vUIYwU3Anya/SiMo/VfaFawpAVuCN2r
+         AIkzwPDTkoP8FACvJYo0Z8z7cAp/AzQz/2B2OQBD2ptscqM1hDgJ+BY/h52L4fvD9y7w
+         i1e49E3pIcLttP8lyuJcb1Ghx2vg8KguDzpzZtOaEyY3psbG+NVyoBVHJs2zdz0PJ6Q2
+         m2i9LrWgzpGpaAaWsmy1bmB2omW6rLQ/w7ZbSmFwFyfXbzd+jwcQKIpvUHuBDcXjN7pn
+         wxP3uORLYvG7uL8sZuMNn0EVao3hPNqxlJXEisv6MgUAa5kgfA+BCPp/kkIjVsRlGeQ3
+         5Hkg==
+X-Forwarded-Encrypted: i=1; AL+hErFRn54n4+o4y3yfcCQCDydcNFvfCvR36wyMmHnGCrv4okArgUKp2NVYqZZhnKoEDJC29MgscZ7gHeLbDw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uESkaTm1NWH60r0EHHrvUNMd8PgYpbnmMtYZ+89uiTupt5Vl7Cb
+	tPJpoXeJXaKuIpz/G+jU2ROeMu9dRs3kUxLpkAQg0ndv8fcFJmh34fZyPAbfkaopaRs=
+X-Gm-Gg: AZFdTZciYTbxdZLu3QqNMlQNB2TAYuHvkr20we7i/Xgo7zh5WACXIT6XiAf0GR1zZ8T
+	j2G/6ej6f11oVcw0gttNOIg2YLKlr/+p4PVKERD9IB6fTKterqvVqQZvdNoHdueyk8dAgK68Ns2
+	qGQgQuT2LqhSqZVCz5zqcNlbJExD1hitNrX9MJghs+/OaCXHmmzgN6O0CdzZXXlBeHeyg8pfMub
+	j36kuaGRXg1mvVJg9N220D1CQctu9Nq/atDakLOBDjp0Hgnwh+u5YdhaDc94xzIx0hON3oC7mho
+	/+rbQUSU6HN4IqUTk48IEMuDxDDSkLAYioPGE6+BVI/3SElU3nVy0xZe8pCzpF54IjLtBMbgcV5
+	iXmhoZLxdKR8f5WO48sX80WfmJH67w54uGixBKSwc5NginyPlXi5KWjNQSlV/jVF7QSVBpO3G6t
+	zGyw3AOvn+s3KFlchm3vA3i9womklcZlGI0Lvw5y0LWK736GOSExrLdf1K7kTUPqOgS+damilud
+	9jwxzLTTt9tiZHkNQ15IuPCuz3BJo0L8VRVFEgONQMkH4egxAbkDQXeeyXrfVmUtjfyAspy7v2X
+	LojbnldoEKmHcNdeHC7iLeHW8rjtwTjffviAmAv4hm0SzRjBRxTiYa9txnI8oyR9ZJC+UzL+Vbj
+	35UILM2Btbc9DeqY1W54zzOpJe/AjSDjU2GZQJmO82celpmCLdxYDW+eKCKlUBnT9
+X-Received: by 2002:a05:7300:ac90:b0:387:4916:5f47 with SMTP id 5a478bee46e88-387521443ddmr13064647eec.30.1796665360813;
+        Mon, 07 Dec 2026 09:42:40 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm41159611eec.29.2026.12.07.09.42.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:42:40 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>,
+	Omar Sandoval <osandov@fb.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] btrfs: free-space-tree: reject items past the block group on conversion
+Date: Mon,  7 Dec 2026 23:12:35 +0530
+Message-Id: <20261207174235.2950703-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,251 +95,145 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207162756.2533351-1-vlad.wing@gmail.com>
-In-Reply-To: <20261207162756.2533351-1-vlad.wing@gmail.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Mon, 7 Dec 2026 17:23:41 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4cm=i3C2YzJ+9xQb56ePKC4aDRnsnp0wkRp5G=ncoY7w@mail.gmail.com>
-X-Gm-Features: Aa3M54qVGbQjXv5YVyZ1QgfJCL6BBrQfo0yhNGVDO3C8-C987UQekQP_yx6jxAM
-Message-ID: <CAL3q7H4cm=i3C2YzJ+9xQb56ePKC4aDRnsnp0wkRp5G=ncoY7w@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: pass the extent map to btrfs_submit_compressed_read()
-To: Vlad Poenaru <vlad.wing@gmail.com>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	Filipe Manana <fdmanana@suse.com>, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 4:28=E2=80=AFPM Vlad Poenaru <vlad.wing@gmail.com> w=
-rote:
->
-> btrfs_submit_compressed_read() looks up the extent map of the bio's
-> file offset again to find the start of the compressed extent, and ends
-> the bio with an I/O error, without a message, when it finds none.
-> Nothing keeps the map in the inode's extent map tree after
-> btrfs_do_readpage() added the blocks to the bio, and the extent map
-> shrinker or the release of a clean folio can drop it before the bio is
-> submitted.
->
-> Readahead failures are retried and go unnoticed, but a failed
-> btrfs_read_folio() returns -EIO to read(), and to write() or
-> copy_file_range() when the write needs to read a partial block first.
-> With compress-force on a 64K page system under memory pressure,
-> stress-ng's hdd, seek and copy-file stressors hit this.
->
-> Keep a reference to the compressed extent map in struct btrfs_bio_ctrl
-> and pass it to btrfs_submit_compressed_read() instead of looking it up
-> again. Submit the bio whenever that map changes, since a map dropped
-> and read again keeps its start and the last_em_start check misses it.
->
-> Fixes: ac325fc2aad5 ("btrfs: do not hold the extent lock for entire read"=
-)
-> Fixes: 956a17d9d050 ("btrfs: add a shrinker for extent maps")
-> Cc: stable@vger.kernel.org # 6.12+
-> Signed-off-by: Vlad Poenaru <vlad.wing@gmail.com>
-> ---
-> Tested on arm64 (64K pages) in a VM with a loop btrfs mounted
-> compress-force=3Dzstd and the stress-ng hdd, seek, revio, copy-file and
-> readahead stressors: most 20-minute runs failed without the fix, and
-> every run passed with the same change applied to a 7.1 kernel.
-> ---
->  fs/btrfs/compression.c | 17 +++++------------
->  fs/btrfs/compression.h |  3 ++-
->  fs/btrfs/extent_io.c   | 27 ++++++++++++++++++++++-----
->  3 files changed, 29 insertions(+), 18 deletions(-)
->
-> diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
-> index b12b7f1b31fdfa..fceb553de3690a 100644
-> --- a/fs/btrfs/compression.c
-> +++ b/fs/btrfs/compression.c
-> @@ -518,12 +518,14 @@ static noinline int add_ra_bio_folios(struct inode =
-*inode, u64 compressed_end,
->   *
->   * After the compressed pages are read, we copy the bytes into the
->   * bio we were passed and then call the bio end_io calls
-> + *
-> + * @em is the extent map of the compressed extent that @bbio reads. The =
-caller
-> + * holds a reference to it until this returns.
->   */
-> -void btrfs_submit_compressed_read(struct btrfs_bio *bbio)
-> +void btrfs_submit_compressed_read(struct btrfs_bio *bbio, struct extent_=
-map *em)
->  {
->         struct btrfs_inode *inode =3D bbio->inode;
->         struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
-> -       struct extent_map_tree *em_tree =3D &inode->extent_tree;
->         struct compressed_bio *cb;
->         unsigned int compressed_len;
->         const u32 min_folio_size =3D btrfs_min_folio_size(fs_info);
-> @@ -531,7 +533,6 @@ void btrfs_submit_compressed_read(struct btrfs_bio *b=
-bio)
->         gfp_t gfp;
->         u64 em_len;
->         u64 em_start;
-> -       struct extent_map *em;
->         unsigned long pflags;
->         int memstall =3D 0;
->         int ret;
-> @@ -547,16 +548,10 @@ void btrfs_submit_compressed_read(struct btrfs_bio =
-*bbio)
->         else
->                 gfp =3D GFP_NOFS;
->
-> -       /* we need the actual starting offset of this extent in the file =
-*/
-> -       read_lock(&em_tree->lock);
-> -       em =3D btrfs_lookup_extent_mapping(em_tree, file_offset, fs_info-=
->sectorsize);
-> -       read_unlock(&em_tree->lock);
-> -       if (!em) {
-> +       if (WARN_ON_ONCE(!em || !btrfs_extent_map_is_compressed(em))) {
->                 ret =3D -EIO;
->                 goto out;
->         }
-> -
-> -       ASSERT(btrfs_extent_map_is_compressed(em));
->         compressed_len =3D em->disk_num_bytes;
->
->         cb =3D alloc_compressed_bio(inode, file_offset, REQ_OP_READ,
-> @@ -571,8 +566,6 @@ void btrfs_submit_compressed_read(struct btrfs_bio *b=
-bio)
->         cb->orig_bbio =3D bbio;
->         cb->bbio.csum_search_commit_root =3D bbio->csum_search_commit_roo=
-t;
->
-> -       btrfs_free_extent_map(em);
-> -
->         for (int i =3D 0; i * min_folio_size < compressed_len; i++) {
->                 struct folio *folio;
->                 u32 cur_len =3D min(compressed_len - i * min_folio_size, =
-min_folio_size);
-> diff --git a/fs/btrfs/compression.h b/fs/btrfs/compression.h
-> index 1022dc53ec51ea..6ccbcfaf3280e9 100644
-> --- a/fs/btrfs/compression.h
-> +++ b/fs/btrfs/compression.h
-> @@ -20,6 +20,7 @@ struct address_space;
->  struct inode;
->  struct btrfs_inode;
->  struct btrfs_ordered_extent;
-> +struct extent_map;
->
->  /*
->   * We want to make sure that amount of RAM required to uncompress an ext=
-ent is
-> @@ -94,7 +95,7 @@ struct compressed_bio *btrfs_alloc_compressed_write(str=
-uct btrfs_inode *inode,
->                                                     u64 start, u64 len);
->  void btrfs_submit_compressed_write(struct btrfs_ordered_extent *ordered,
->                                    struct compressed_bio *cb);
-> -void btrfs_submit_compressed_read(struct btrfs_bio *bbio);
-> +void btrfs_submit_compressed_read(struct btrfs_bio *bbio, struct extent_=
-map *em);
->
->  int btrfs_compress_str2level(unsigned int type, const char *str, int *le=
-vel_ret);
->
-> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index d92dee95b290f5..b369216675fa60 100644
-> --- a/fs/btrfs/extent_io.c
-> +++ b/fs/btrfs/extent_io.c
-> @@ -148,10 +148,11 @@ struct btrfs_bio_ctrl {
->          *
->          * So here we need to do extra checks to only merge reads that ar=
-e
->          * covered by the same extent map.
-> -        * Just extent_map::start will be enough, as they are unique
-> -        * inside the same inode.
+btrfs_convert_free_space_to_extents() copies every bitmap item into a
+bitmap sized for the block group, and btrfs_convert_free_space_to_bitmaps()
+sets every extent item's bits in one.  Both check that the item ends
+inside the block group only with ASSERT().  The tree-checker compares a
+free space key with the block group's FREE_SPACE_INFO only when that is
+the previous item, and the loaders' validate_free_space_key() only fails
+the caching: freeing an extent of that block group still updates and
+converts its free space tree.  With a crafted image whose second bitmap
+item runs 64 MiB past its 128 MiB block group, the first free there
+copies the item past the bitmap during mount:
 
-Why did you remove this part of the comment?
+  BUG: KASAN: slab-out-of-bounds in read_extent_buffer+0x270/0x2c0
+  Write of size 2064 at addr ffff888048cdc800 by task poc/9457
+   read_extent_buffer (fs/btrfs/extent_io.c:4461)
+   btrfs_convert_free_space_to_extents (fs/btrfs/free-space-tree.c:409)
+   update_free_space_extent_count (fs/btrfs/free-space-tree.c:513)
+   modify_free_space_bitmap (fs/btrfs/free-space-tree.c:713)
+   btrfs_add_to_free_space_tree (fs/btrfs/free-space-tree.c:1047)
+   do_free_extent_accounting (fs/btrfs/extent-tree.c:3187)
 
-Nothing in the patch changes how last_em_start is used.
+With extent items instead, le_bitmap_set() writes past the bitmap the
+same way.  This is on a kernel without CONFIG_BTRFS_ASSERT; the mount
+succeeds and nothing but the caching error is logged.
 
->          */
->         u64 last_em_start;
-> +
-> +       /* Referenced extent map of the last compressed range added to a =
-bio. */
-> +       struct extent_map *compressed_em;
->  };
->
->  /*
-> @@ -188,7 +189,7 @@ static void submit_one_bio(struct btrfs_bio_ctrl *bio=
-_ctrl)
->
->         if (btrfs_op(&bbio->bio) =3D=3D BTRFS_MAP_READ &&
->             bio_ctrl->compress_type !=3D BTRFS_COMPRESS_NONE)
-> -               btrfs_submit_compressed_read(bbio);
-> +               btrfs_submit_compressed_read(bbio, bio_ctrl->compressed_e=
-m);
->         else
->                 btrfs_submit_bbio(bbio, 0);
->
-> @@ -1160,17 +1161,17 @@ static int btrfs_do_readpage(struct folio *folio,=
- struct extent_map **em_cached,
->                 bio_ctrl->last_em_start =3D em->start;
->
->                 em_gen =3D em->generation;
-> -               btrfs_free_extent_map(em);
-> -               em =3D NULL;
->
->                 /* we've found a hole, just zero and go on */
->                 if (block_start =3D=3D EXTENT_MAP_HOLE) {
-> +                       btrfs_free_extent_map(em);
->                         folio_zero_range(folio, pg_offset, blocksize);
->                         end_folio_read(vi, folio, true, cur, blocksize);
->                         continue;
->                 }
->                 /* the get_extent function already copied into the folio =
-*/
->                 if (block_start =3D=3D EXTENT_MAP_INLINE) {
-> +                       btrfs_free_extent_map(em);
->                         end_folio_read(vi, folio, true, cur, blocksize);
->                         continue;
->                 }
-> @@ -1182,6 +1183,20 @@ static int btrfs_do_readpage(struct folio *folio, =
-struct extent_map **em_cached,
->
->                 if (force_bio_submit)
->                         submit_one_bio(bio_ctrl);
-> +
-> +               /*
-> +                * A compressed bio must read a single extent map. A map =
-read
-> +                * again after being dropped keeps its start, so compare =
-the map.
-> +                */
-> +               if (compress_type !=3D BTRFS_COMPRESS_NONE &&
-> +                   bio_ctrl->compressed_em !=3D em) {
-> +                       submit_one_bio(bio_ctrl);
-> +                       btrfs_free_extent_map(bio_ctrl->compressed_em);
-> +                       refcount_inc(&em->refs);
-> +                       bio_ctrl->compressed_em =3D em;
-> +               }
-> +               btrfs_free_extent_map(em);
-> +               em =3D NULL;
->                 ret =3D submit_one_block(bio_ctrl, disk_bytenr, folio, pg=
-_offset, em_gen);
->                 /* Read submission should not fail. */
->                 ASSERT(ret =3D=3D 0);
-> @@ -1412,6 +1427,7 @@ int btrfs_read_folio(struct file *file, struct foli=
-o *folio)
->          * bio to do the cleanup.
->          */
->         submit_one_bio(&bio_ctrl);
-> +       btrfs_free_extent_map(bio_ctrl.compressed_em);
->         return ret;
->  }
->
-> @@ -3012,6 +3028,7 @@ void btrfs_readahead(struct readahead_control *rac)
->         if (em_cached)
->                 btrfs_free_extent_map(em_cached);
->         submit_one_bio(&bio_ctrl);
-> +       btrfs_free_extent_map(bio_ctrl.compressed_em);
->  }
->
->  /*
-> --
-> 2.53.1-Meta
->
->
+Check the items with validate_free_space_key(), moved up for this, and
+abort the transaction with -EUCLEAN; such a mount now fails with EUCLEAN.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: a5ed91828518 ("Btrfs: implement the free space B-tree")
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN and CONFIG_BTRFS_ASSERT=n on d70570cf8003 (fs/btrfs
+identical to mainline c3500c5ef648; the patch applies to next-20261204):
+both forms overflowed in 4 of 4 mounts before, 0 of 6 after (mount fails
+with EUCLEAN); with the last item ending at the block group's end both
+mount as before.  They also overflow with next's e2869114a1de applied.
+A 128 TiB block group (u32 bitmap size) still overflows with this alone;
+e2869114a1de rejects that image.  Reproducer available on request.
+
+ fs/btrfs/free-space-tree.c | 60 ++++++++++++++++++++++----------------
+ 1 file changed, 35 insertions(+), 25 deletions(-)
+
+diff --git a/fs/btrfs/free-space-tree.c b/fs/btrfs/free-space-tree.c
+index b7a4a6ade30f..4b6c7cda5c73 100644
+--- a/fs/btrfs/free-space-tree.c
++++ b/fs/btrfs/free-space-tree.c
+@@ -193,6 +193,29 @@ static void le_bitmap_set(unsigned long *map, unsigned int start, int len)
+ 	}
+ }
+ 
++static int validate_free_space_key(struct btrfs_block_group *block_group,
++				   const struct btrfs_key *key, u8 expected_type)
++{
++	const u64 end = btrfs_block_group_end(block_group);
++
++	if (unlikely(key->type != expected_type)) {
++		btrfs_err(block_group->fs_info,
++			  "block group %llu has unexpected free space key type %u, expected %u",
++			  block_group->start, key->type, expected_type);
++		return -EUCLEAN;
++	}
++
++	if (unlikely(key->objectid + key->offset > end)) {
++		btrfs_err(block_group->fs_info,
++			  "block group %llu has invalid free space key (%llu %u %llu)",
++			  block_group->start, key->objectid, key->type,
++			  key->offset);
++		return -EUCLEAN;
++	}
++
++	return 0;
++}
++
+ EXPORT_FOR_TESTS
+ int btrfs_convert_free_space_to_bitmaps(struct btrfs_trans_handle *trans,
+ 					struct btrfs_block_group *block_group,
+@@ -248,7 +271,12 @@ int btrfs_convert_free_space_to_bitmaps(struct btrfs_trans_handle *trans,
+ 
+ 				ASSERT(found_key.objectid >= start);
+ 				ASSERT(found_key.objectid < end);
+-				ASSERT(found_key.objectid + found_key.offset <= end);
++				ret = validate_free_space_key(block_group, &found_key,
++							      BTRFS_FREE_SPACE_EXTENT_KEY);
++				if (unlikely(ret)) {
++					btrfs_abort_transaction(trans, ret);
++					goto out;
++				}
+ 
+ 				first = div_u64(found_key.objectid - start,
+ 						fs_info->sectorsize);
+@@ -395,7 +423,12 @@ int btrfs_convert_free_space_to_extents(struct btrfs_trans_handle *trans,
+ 
+ 				ASSERT(found_key.objectid >= start);
+ 				ASSERT(found_key.objectid < end);
+-				ASSERT(found_key.objectid + found_key.offset <= end);
++				ret = validate_free_space_key(block_group, &found_key,
++							      BTRFS_FREE_SPACE_BITMAP_KEY);
++				if (unlikely(ret)) {
++					btrfs_abort_transaction(trans, ret);
++					goto out;
++				}
+ 
+ 				bitmap_pos = div_u64(found_key.objectid - start,
+ 						     fs_info->sectorsize *
+@@ -1554,29 +1587,6 @@ int btrfs_remove_block_group_free_space(struct btrfs_trans_handle *trans,
+ 	return 0;
+ }
+ 
+-static int validate_free_space_key(struct btrfs_block_group *block_group,
+-				   const struct btrfs_key *key, u8 expected_type)
+-{
+-	const u64 end = btrfs_block_group_end(block_group);
+-
+-	if (unlikely(key->type != expected_type)) {
+-		btrfs_err(block_group->fs_info,
+-			  "block group %llu has unexpected free space key type %u, expected %u",
+-			  block_group->start, key->type, expected_type);
+-		return -EUCLEAN;
+-	}
+-
+-	if (unlikely(key->objectid + key->offset > end)) {
+-		btrfs_err(block_group->fs_info,
+-			  "block group %llu has invalid free space key (%llu %u %llu)",
+-			  block_group->start, key->objectid, key->type,
+-			  key->offset);
+-		return -EUCLEAN;
+-	}
+-
+-	return 0;
+-}
+-
+ static int load_free_space_bitmaps(struct btrfs_caching_control *caching_ctl,
+ 				   struct btrfs_path *path,
+ 				   u32 expected_extent_count)
+-- 
+2.34.1
+

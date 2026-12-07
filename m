@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676803;
-	b=D42NosgWT7fNPzuNauejkff7pOAyBrjKbU1LDJJ+LTLPHUE70XNKpdC7eXbUbrXkr1Zd
-	 nB7kpTS2BkUUXJ/JCa4NRUm4EEbl2UTjZq72AJnYhWyjKBg/jEC5bkh65tABZja3nadzr
-	 14QLfNFcuax097KEAnf8dRqYdXXS7w2HArmXWuCSqZJzv49p/O6240ckFlX9rQjZWa/OT
-	 ADkFdTo8TkPLGO0rFIl9dARbEmuPiZ1cYanelvouyTIh8bQUY90XqpW4Lkw3gaX8/sjEH
-	 QT70gNh9OFGqay6kRj8YQdp6pJO9YdZAwo8igZFpwG/CTLcNFskgSo87zVoJ+oBGNOA==
+	t=1796677715;
+	b=iuRAhWZz4J1TY1P8oYpl2wXj4f7UjkGvQs+zxiRm24CJ0mvJM9xnuOVHeSoLznlV5jhx
+	 WxvbFM9P0ntMNbKkS/mYXVn+vWVJp0SyiUaYTQ5A/jODy29xQk1NY1WJVZHwisSq77ZSv
+	 T6n1Jw1HS/AATvN07X/yJOykAV5Z8BnhWieqIvi6C45CJbW8NyArl91NL76ICfrb2vri+
+	 8P9SjRFFPTSl4dt6t426h3qqlsVMEO8MF1/oliX4XZLCLhXSOJvbHMhNqyvU+p11k8SSv
+	 ll6+8Z0do9RZFGGk9mg1w0YcTb2NVnD/bZGfl3cCQl3W9VlycDH/kHnFWwOYJfmLT+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676803;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=Yja4INghDuenIOluilkLzyDy9Ic4VFVxrR1h7noRZgk=;
-	b=1r/D++E1GT77ZLvEMRlbYFw5i5C0orDGMha8lGgxiU5/YbJLrDmI5c67GW206/CUBw6Z
-	 cmamw1A2JmDiHoZieZPjFAH44ytA8cxE1Js0rMFbrbxjP0nFfJEXViexmdXm6vsha0i1V
-	 CUbKYpjOpoPM9i8JMpBGyDK8HvJ2S/vOVWcDeUOXIC7pDxpXWoO4NwTZJTHsqLhCgNQKZ
-	 9abND8qWRhh3sphV0asaLzgJ5WCtJulJZBnZqja2FgiiKSEBqnL4ZG99fcuVJfyAElUN/
-	 3fS3GUQC60czzhsX+9Fmtlfe4kJ7s+HHodlZP6JNxNeVoD4aXN4xvSO3cOTg5W6BVhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677715;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Xo6YxpqvsfS6Szme21Kb5IDshIXdTlfw/SUnLdsQ01g=;
+	b=wqTtfwQF7JOAPOC/o1zmrWK4FoRndaK+yoUvkK694VeXRVtHXgdWbl+1/GMGhzMsT1M4
+	 PBgcBVWu+mdD9l5oWaLaUr9giSBaGn4dZbdx+wgbsGL2TrijZAj0iHUNDIVR9zye0C2Ds
+	 t4eHo2h8GgJrgu5OomSN13AKXF151Bjd3vXhpUNXwLJQDMp9i2feHI1+PKxurYCyNBsfV
+	 P0QNii+uAJfqHjlrGoh3batTaXEgZCk2NDUzVSQkWeyvgMKRu0gDmkh4km7wINUN5QW9h
+	 snufHxoWaia7JFxhB0rP6GF3uX+T9nNsh8DwOq5a0j71unI3NILoiGFw25KfKX24I/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.com;
-	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=P7cROTvD;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B635A606A31C
-	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 20:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B635A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=P7cROTvD
-DKIM2-Signature:  i=1; m=1; t=1796676800;
- mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
- rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.com;
- s=s31663417:rsa-sha256:hkkLnYv1mH5vIdd/SEMiYdW7rvmU
-   skc6Alpd4oEapIWa7iXRcxjldz7hAIlrsR5oDj3xaQnbFLlWsCTnI4sgmH3rH45mhxPkVuZD094
-   k0rhOPfoaRbWFzuryJCQw/57Sl7SsnYZEFtjEdtbVceWQKn4AwlfjARKv1BkCygJbFyY9ByZkzN
-   YVAYNad+++eyf47tezOsEZ+bYdznraTtrKIJcKZ+a58ZWkpkytfvFiANnYTjb5v56tYdxNyzpY2
-   Xb+eH46wND+0CY5flrTPk7Kcjij7P+fY1nPFhOfTivPEj01jNPYlF6mc/TTWiQsAinS8mNOc9H7
-   zJdcR1ZAgQ2MyQ==;
-Message-Instance:  m=1;
- h=sha256:
-   8+aYB2cHJIGxW/NeUh3dyUvl0b3KTW0lG212d0HUDoA=:
-   +WTLRixeNcNRSLzNgOCKPBWCEol4fqhf19215fPw/g8=,
-  sha512:
-   ev6Yge6IPogH1gaSgpu+ab8JyL2pcj8TtQOxD60viSRsSXa4YS9mqDsp8bZydWrwl4Q4hUksHHfF3z8oNRCQKQ==:
-   Aeo7FaXNm1/r+StoClpXEXMX5i8mzH/rUeovNrRC1DSdQKEA1YaRBkSPncA8f/cHf6l9ck3rRVWscXfKODu2Gw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1796676797; x=1797281597; i=quwenruo.btrfs@gmx.com;
-	bh=Yja4INghDuenIOluilkLzyDy9Ic4VFVxrR1h7noRZgk=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=P7cROTvDB8f4hJYJPR6EuL/thBwoNaubgzZQIqD0Qqguvpg2XFMMcPbdnEt4B7Bk
-	 MWMVi8DW9u1XHshl+ToafkqBMRleAzmoQNCTpr+q/GZ4AxHCi1DHOdDPF8ugv9JJO
-	 XN2owZyYvSn2aJUuaKtRTmIjZYUQv0MIT3G6loLxlmfKPDfefLmTL1qG3tN45eByv
-	 MXhyAtMWFf5/59vWbwaraC+qF8HrrxfX8+WICOrjnpJ0QN7LVqbwkzeZo7HfTBy+l
-	 yLulc+dBwl5Cxcb2KbZKYblrEjsKvAKRE6x4hNwQD0cDyeTkQtqy391HBhSfViiuD
-	 KB5hDx5R5Np5Lp5V1g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1N1wpt-1ycQQn1zSr-016hA7; Mon, 07
- Dec 2026 21:53:17 +0100
-Message-ID: <2b7baed2-5545-4b10-a15a-09513002f8e6@gmx.com>
-Date: Tue, 8 Dec 2026 07:23:11 +1030
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F40E606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 21:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F40E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e4dso4784253b6e.2
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 13:08:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677714; x=1797282514;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Xo6YxpqvsfS6Szme21Kb5IDshIXdTlfw/SUnLdsQ01g=;
+        b=j/1jdZ1dE2Y81zgrRsKa+rUTdwj68+68xJVBMlmwAajCrCuGIkRcJtrb6iWyWdxp7x
+         lHCvXiaxrCos9YegGTtW9imlhU7EGi2w4Ffr/l80L/ZlMLDuKLHj/+qBrPJYp8nSTDXb
+         qHbR6cwUImk6bdhDMPv+KlpWMe1UFXZB5CjMQKjaT9eTMWS4p0cu6Nzn/azQ2rIyOH7z
+         7ozRglqf/mRVPfroq0dECS3kv4xCqgZRF8IAQ4vVIn7E0s6MdWJ6uCXlWO+tLrPXJJ3n
+         E6lXK0f1TS0WxAbRzFfJ6FwcrGdPrnL3OU63Tav1A8Cx4Dyv5bZ3cBZA0bGuiH+5Qldk
+         FSiw==
+X-Forwarded-Encrypted: i=1; AL+hErF/aresbChctuiAaH2jsnB7enguzvsuFedWa+BLxZMoTfrcX6U8vijM6H/JYmsQKvjmuI8+DQikHelytw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9ZH12uGV4DHPwX1rDZ3+tvyc69eutjlPtt0NxAgSnm6CeNt3L
+	A0cz3aMmpKrWbOWONxGzd2laiMcDKX2fiehSk8G4nvC1IEAttR1X8ChksSWdXHeevNQ7UFzjkdp
+	4tt5jn/Ru/trWjGeSGS08/gs2IxM+zLfIlD1RCRVtUHp7v2zsProlCiTdU/M=
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -81,276 +58,386 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/6] btrfs: support three-copy DUP on one device
-To: Li Chen <me@linux.beauty>, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>,
- Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
-References: <linux-cover.1796633338.git.me@linux.beauty>
-Content-Language: en-US
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <linux-cover.1796633338.git.me@linux.beauty>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:TGb6x+2IqU29tQLzvU6cixzVGmW5QD1ASFOJbMEEtJBYo4fJuZx
- o1EIikWd4bBLZSTId6vEkLZlpqtJvhQJyANLvaknBpN1g1gngEN0bdu4tfeKu9H6ECULCUQ
- yemetcU18/Iv2c2/gRWGc+lUm1cbGG76Mn4qu1BJxYkyrzlZ7vBbYjWW06z0jXSpz9HUbXB
- 8poxtsCHcdZ1TvRjRwpsQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:7pztGbg0OL4=;VJewqdteAoG/mrN8L7sucfl3ORd
- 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
+X-Received: by 2002:a05:6808:124a:b0:4f6:5279:5c89 with SMTP id
+ 5614622812f47-57f20849a35mr9604915b6e.47.1796677714394; Mon, 07 Dec 2026
+ 13:08:34 -0800 (PST)
+Date: Mon, 07 Dec 2026 13:08:34 -0800
+In-Reply-To: <6aa84f4a.a211d2ce.1a5198.029a.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b172052.7375a9b9.1d867b.1505.GAE@google.com>
+Subject: Re: [syzbot] [btrfs?] possible deadlock in join_transaction (4)
+From: syzbot <syzbot+e394e20544a6531e8243@syzkaller.appspotmail.com>
+To: bigeasy@linutronix.de, clm@fb.com, dsterba@suse.com, 
+	gregkh@linuxfoundation.org, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com, tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+
+syzbot has found a reproducer for the following issue on:
+
+HEAD commit:    292ac9b693fa Linux 7.4-rc6
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=1205b089580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d07b2352498f5906
+dashboard link: https://syzkaller.appspot.com/bug?extid=e394e20544a6531e8243
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12fa3fbd580000
+
+The issue was bisected by AI to:
+
+commit 9aab10a0249eab4ec77c6a5e4f66442610c12a09
+Author: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date:   Thu Feb 13 14:50:21 2025 +0000
+
+    kernfs: Don't re-lock kernfs_root::kernfs_rwsem in kernfs_fop_readdir().
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=0c7efaf1-9b75-4c7e-ba84-5a0fc5db3f2b
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+e394e20544a6531e8243@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9aab10a0249e ("kernfs: Don't re-lock kernfs_root::kernfs_rwsem in kernfs_fop_readdir().")
+
+BTRFS info (device loop32): use zstd compression, level 3
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor563/6038 is trying to acquire lock:
+ffff88802f1fe4a0 (btrfs-tree-01){.+.+}-{4:4}, at: btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+
+but task is already holding lock:
+ffff88805c4966a0 (btrfs_trans_num_extwriters){.+.+}-{0:0}, at: join_transaction+0xc4d/0x1030 fs/btrfs/transaction.c:327
+
+which lock already depends on the new lock.
 
 
+the existing dependency chain (in reverse order) is:
 
-=E5=9C=A8 2026/12/8 01:07, Li Chen =E5=86=99=E9=81=93:
-> One intended use is spacecraft storage exposed to radiation-induced bit
-> upsets.
+-> #10 (btrfs_trans_num_extwriters){.+.+}-{0:0}:
+       join_transaction+0x180/0x1030 fs/btrfs/transaction.c:346
+       start_transaction+0x7a6/0x1870 fs/btrfs/transaction.c:755
+       btrfs_dirty_inode+0x9f/0x190 fs/btrfs/inode.c:6386
+       touch_atime+0x2f8/0x670 fs/inode.c:2347
+       file_accessed include/linux/fs.h:2288 [inline]
+       btrfs_file_mmap_prepare+0x172/0x1f0 fs/btrfs/file.c:2010
+       vfs_mmap_prepare include/linux/fs.h:2078 [inline]
+       call_mmap_prepare mm/vma.c:2986 [inline]
+       __mmap_region mm/vma.c:3103 [inline]
+       mmap_region+0x1191/0x2820 mm/vma.c:3201
+       do_mmap+0xe0a/0x1300 mm/mmap.c:573
+       vm_mmap_pgoff+0x27a/0x520 mm/util.c:581
+       ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Typical LLM overstatement.
+-> #9 (btrfs_trans_num_writers){.+.+}-{0:0}:
+       __lock_release kernel/locking/lockdep.c:5627 [inline]
+       lock_release+0x1a3/0x3c0 kernel/locking/lockdep.c:5964
+       percpu_up_read include/linux/percpu-rwsem.h:114 [inline]
+       __sb_end_write include/linux/fs/super.h:14 [inline]
+       sb_end_intwrite+0x26/0x190 include/linux/fs/super.h:101
+       __btrfs_end_transaction+0x237/0x640 fs/btrfs/transaction.c:1126
+       btrfs_dirty_inode+0x14c/0x190 fs/btrfs/inode.c:6400
+       touch_atime+0x2f8/0x670 fs/inode.c:2347
+       file_accessed include/linux/fs.h:2288 [inline]
+       btrfs_file_mmap_prepare+0x172/0x1f0 fs/btrfs/file.c:2010
+       vfs_mmap_prepare include/linux/fs.h:2078 [inline]
+       call_mmap_prepare mm/vma.c:2986 [inline]
+       __mmap_region mm/vma.c:3103 [inline]
+       mmap_region+0x1191/0x2820 mm/vma.c:3201
+       do_mmap+0xe0a/0x1300 mm/mmap.c:573
+       vm_mmap_pgoff+0x27a/0x520 mm/util.c:581
+       ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-In that case, your storage controller is the weakest link. With it down,=
-=20
-no matter how many copies there are, it will be not recoverable.
+-> #8 (&mm->mmap_lock){++++}-{4:4}:
+       __might_fault+0xcb/0x130 mm/memory.c:7602
+       _copy_from_iter+0x100/0x1680 lib/iov_iter.c:271
+       copy_from_iter include/linux/uio.h:236 [inline]
+       copy_from_iter_full include/linux/uio.h:253 [inline]
+       skb_do_copy_data_nocache include/net/sock.h:2346 [inline]
+       skb_copy_to_page_nocache include/net/sock.h:2372 [inline]
+       tcp_sendmsg_locked+0x244e/0x57c0 net/ipv4/tcp.c:1324
+       tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1467
+       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:801
+       __sock_sendmsg net/socket.c:818 [inline]
+       sock_write_iter+0x2de/0x3e0 net/socket.c:1269
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-> A bit flip in stored data can remain latent between scrubs. With
-> two-copy DUP, a second error in the other replica of the same sector can
-> leave both replicas failing their checksum before the first is repaired.
->=20
-> The dup=3D3 profile allocates a third range on the same Btrfs member. In=
- a
-> software fault-injection test,
-> two data replicas had the same bit flipped
-> at the same offset. The read recovered the original data from the third
-> replica using the stored checksum, and scrub repaired both bad ranges.
-> This requires readable checksum metadata. All three ranges share the
-> member device and its controller.
->=20
-> OpenZFS offers a similar option on a single-disk pool. Its per-dataset
-> copies property accepts 1, 2 or 3. For example, zfs set copies=3D3 tank/=
-fs
-> stores three copies of newly written file data on that disk. Btrfs lets
-> the user choose the data and metadata profiles separately.
+-> #7 (sk_lock-AF_INET){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3914
+       lock_sock include/net/sock.h:1717 [inline]
+       tcp_sendmsg+0x21/0x50 net/ipv4/tcp.c:1466
+       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:801
+       __sock_sendmsg net/socket.c:818 [inline]
+       sock_sendmsg+0x1ca/0x2d0 net/socket.c:841
+       __sock_xmit+0x233/0x510 drivers/block/nbd.c:585
+       sock_xmit drivers/block/nbd.c:614 [inline]
+       nbd_send_cmd+0x87a/0x1cc0 drivers/block/nbd.c:724
+       nbd_handle_cmd drivers/block/nbd.c:1177 [inline]
+       nbd_queue_rq+0xe25/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3507 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-I don't think it's really useful.
+-> #6 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3507 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-DUP is already making metadata space calculation more complex, 3-way dup=
-=20
-is only to make things worse.
+-> #5 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3507 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
+-> #4 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-Finally, I no longer trust any new feature purposed by LLM.
+-> #3 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elv_iosched_store+0x50e/0x630 block/elevator.c:831
+       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-So NACK.
+-> #2 (&q->q_usage_counter(io)#69){++++}-{0:0}:
+       bio_queue_enter block/blk.h:95 [inline]
+       blk_mq_submit_bio+0x7c6/0x2eb0 block/blk-mq.c:3149
+       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+       btrfs_submit_chunk fs/btrfs/bio.c:823 [inline]
+       btrfs_submit_bbio+0x132d/0x1ee0 fs/btrfs/bio.c:882
+       read_extent_buffer_pages_nowait+0x747/0x860 fs/btrfs/extent_io.c:4381
+       read_extent_buffer_pages+0x22/0x100 fs/btrfs/extent_io.c:4390
+       btrfs_read_extent_buffer+0x9d/0x730 fs/btrfs/disk-io.c:236
+       read_block_for_search+0x67e/0xa40 fs/btrfs/ctree.c:1569
+       btrfs_search_slot+0x147a/0x2d20 fs/btrfs/ctree.c:2198
+       btrfs_init_root_free_objectid+0xf5/0x290 fs/btrfs/disk-io.c:5071
+       btrfs_init_fs_root+0x204/0x3b0 fs/btrfs/disk-io.c:1114
+       btrfs_get_root_ref+0x3d2/0x980 fs/btrfs/disk-io.c:1367
+       btrfs_get_fs_root fs/btrfs/disk-io.c:1428 [inline]
+       open_ctree+0x2d07/0x4140 fs/btrfs/disk-io.c:3818
+       btrfs_fill_super fs/btrfs/super.c:971 [inline]
+       btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
+       btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
+       btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
+       vfs_get_tree+0x92/0x2a0 fs/super.c:1881
+       fc_mount fs/namespace.c:1282 [inline]
+       do_new_mount_fc fs/namespace.c:3941 [inline]
+       do_new_mount+0x325/0xb00 fs/namespace.c:4017
+       do_mount fs/namespace.c:4381 [inline]
+       __do_sys_mount fs/namespace.c:4608 [inline]
+       __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
->=20
-> The kernel uses the existing DUP mapping and repair paths. A RAID
-> attribute entry describes three stripes on one member for allocation
-> and space accounting. A three-copy chunk sets the DUP bit along with
-> bits 16 and 17. The dup3 incompatibility bit covers on-disk block groups
-> and saved balance requests. Creation and recognition require experimenta=
-l
-> builds.
->=20
-> The six patches cover device replacement, the format, allocation in
-> fragmented space, inline file placement, mirror lookup after remap and
-> the metadata profile used to allocate and relocate the remap tree.
-> The btrfs-progs companion implements mkfs, balance and offline tools.
-> The fstests companion exercises scrub with two damaged stripes and
-> space accounting while DUP:3 and RAID1C4 groups coexist.
->=20
-> I'm posting the kernel patches first for feedback on the DUP:3 profile
-> and its on-disk encoding. The btrfs-progs and fstests series are ready.
-> I'll post both if there's interest in the proposal or if anyone would
-> like to try dup=3D3.
->=20
-> I compared this series with OpenZFS 2.4.99 (0d51cb602628) on the same
-> 4 GiB partition of an NVMe-backed virtio disk in a four-vCPU KVM guest.
-> Btrfs used 16 KiB nodes and the same profile for data and metadata.
-> On these small filesystems mkfs.btrfs initially allocated 256 MiB of
-> metadata for DUP and 32 MiB for DUP:3. OpenZFS used one vdev with
-> ashift=3D12, compression off and recordsize set to the request size.
->=20
-> The table gives medians of four fresh formats per configuration, with
-> the run order rotated. fio 3.41 overwrote and read back 128 MiB files
-> using one direct I/O job, io_uring with force_async=3D1 and queue depth
-> 16. Each job ran for five seconds after a one-second warmup.
->=20
->                                Two copies       Three copies
-> Workload                      Btrfs  OpenZFS    Btrfs  OpenZFS
-> 128 KiB seq read (MiB/s)      3,047    2,430    2,613    2,641
-> 128 KiB seq write (MiB/s)       862      802      506      685
-> 4 KiB rand read (IOPS)       40,124   28,343   42,831   28,725
-> 4 KiB rand write (IOPS)      17,378   14,781    2,093   13,330
-> 4 KiB sync write (ops/s)        149      286      141      271
-> 4 KiB sync write p99 (ms)      13.8      7.3     13.4      6.8
->=20
-> The sync test issued 192 buffered 4 KiB overwrites, each followed by
-> fdatasync. The rate includes a final filesystem or pool sync. The p99
-> is the latency of one overwrite and its fdatasync. On this single-vdev
-> pool, OpenZFS uses one copy for its intent-log blocks.
->=20
-> The largest difference was in 4 KiB random writes. Going from two to
-> three copies reduced the median IOPS by 88% on Btrfs and 10% on
-> OpenZFS in this workload.
->=20
-> Li Chen (6):
->    btrfs: size replacement I/O for the stripes on the source device
->    btrfs: support experimental three-copy DUP on one device
->    btrfs: allow three-copy DUP stripes to occupy separate free ranges
->    btrfs: place inline data only on sufficiently replicated metadata
->    btrfs: use the mapped profile and run length for remapped I/O
->    btrfs: use the metadata allocation profile for remap tree chunks
->=20
->   fs/btrfs/Kconfig                |   2 +
->   fs/btrfs/bio.c                  |   2 +-
->   fs/btrfs/block-group.c          | 106 ++++++++--
->   fs/btrfs/block-group.h          |   3 +-
->   fs/btrfs/defrag.c               |   4 +-
->   fs/btrfs/disk-io.c              |   2 +-
->   fs/btrfs/extent-tree.c          |  11 +-
->   fs/btrfs/fs.h                   |   1 +
->   fs/btrfs/inode.c                |   2 +-
->   fs/btrfs/reflink.c              |   3 +-
->   fs/btrfs/relocation.c           |   5 +-
->   fs/btrfs/scrub.c                |   4 +-
->   fs/btrfs/space-info.c           |   2 +-
->   fs/btrfs/super.c                |   5 +-
->   fs/btrfs/sysfs.c                |   2 +
->   fs/btrfs/transaction.c          |   2 +-
->   fs/btrfs/tree-checker.c         |  87 +++++++-
->   fs/btrfs/tree-checker.h         |   2 +-
->   fs/btrfs/volumes.c              | 359 +++++++++++++++++++++++---------
->   fs/btrfs/volumes.h              |   7 +-
->   fs/btrfs/zoned.c                |   2 +-
->   include/uapi/linux/btrfs.h      |   1 +
->   include/uapi/linux/btrfs_tree.h |  19 ++
->   23 files changed, 491 insertions(+), 142 deletions(-)
->=20
->=20
-> base-commit: dd710377456af54e4b11a7932a8b98c673f8e8ba
+-> #1 (btrfs-tree-00){.+.+}-{4:4}:
+       down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
+       btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+       btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
+       read_block_for_search+0x617/0xa40 fs/btrfs/ctree.c:1563
+       btrfs_search_slot+0x147a/0x2d20 fs/btrfs/ctree.c:2198
+       btrfs_init_root_free_objectid+0xf5/0x290 fs/btrfs/disk-io.c:5071
+       btrfs_init_fs_root+0x204/0x3b0 fs/btrfs/disk-io.c:1114
+       btrfs_get_root_ref+0x3d2/0x980 fs/btrfs/disk-io.c:1367
+       btrfs_get_fs_root fs/btrfs/disk-io.c:1428 [inline]
+       open_ctree+0x2d07/0x4140 fs/btrfs/disk-io.c:3818
+       btrfs_fill_super fs/btrfs/super.c:971 [inline]
+       btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
+       btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
+       btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
+       vfs_get_tree+0x92/0x2a0 fs/super.c:1881
+       fc_mount fs/namespace.c:1282 [inline]
+       do_new_mount_fc fs/namespace.c:3941 [inline]
+       do_new_mount+0x325/0xb00 fs/namespace.c:4017
+       do_mount fs/namespace.c:4381 [inline]
+       __do_sys_mount fs/namespace.c:4608 [inline]
+       __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
+-> #0 (btrfs-tree-01){.+.+}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
+       btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+       btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
+       btrfs_read_lock_root_node+0x3f/0xd0 fs/btrfs/locking.c:267
+       btrfs_search_slot_get_root fs/btrfs/ctree.c:1740 [inline]
+       btrfs_search_slot+0x66c/0x2d20 fs/btrfs/ctree.c:2070
+       btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
+       btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
+       __cow_file_range_inline+0x270/0x1000 fs/btrfs/inode.c:638
+       run_delalloc_inline fs/btrfs/inode.c:2354 [inline]
+       btrfs_run_delalloc_range+0x1932/0x1e80 fs/btrfs/inode.c:2410
+       writepage_delalloc+0x10a4/0x1c60 fs/btrfs/extent_io.c:1685
+       extent_writepage fs/btrfs/extent_io.c:2081 [inline]
+       extent_write_cache_pages fs/btrfs/extent_io.c:2834 [inline]
+       btrfs_writepages+0x15df/0x2830 fs/btrfs/extent_io.c:2965
+       do_writepages+0x338/0x560 mm/page-writeback.c:2562
+       filemap_writeback mm/filemap.c:386 [inline]
+       filemap_fdatawrite_range+0x1ef/0x2f0 mm/filemap.c:411
+       btrfs_fdatawrite_range+0x54/0xf0 fs/btrfs/file.c:3872
+       btrfs_wait_ordered_range+0x59/0x260 fs/btrfs/ordered-data.c:910
+       btrfs_fallocate+0xbc8/0x1df0 fs/btrfs/file.c:3162
+       vfs_fallocate+0x65a/0x7e0 fs/open.c:338
+       ksys_fallocate fs/open.c:362 [inline]
+       __do_sys_fallocate fs/open.c:367 [inline]
+       __se_sys_fallocate fs/open.c:365 [inline]
+       __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  btrfs-tree-01 --> btrfs_trans_num_writers --> btrfs_trans_num_extwriters
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(btrfs_trans_num_extwriters);
+                               lock(btrfs_trans_num_writers);
+                               lock(btrfs_trans_num_extwriters);
+  rlock(btrfs-tree-01);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor563/6038: 6, on CPU#0:
+ #0: ffff88802b5a0478 (sb_writers#12){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2767 [inline]
+ #0: ffff88802b5a0478 (sb_writers#12){.+.+}-{0:0}, at: vfs_fallocate+0x5e0/0x7e0 fs/open.c:337
+ #1: ffff888072234fa0 (&sb->s_type->i_mutex_key#24){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #1: ffff888072234fa0 (&sb->s_type->i_mutex_key#24){+.+.}-{4:4}, at: btrfs_inode_lock+0x51/0xe0 fs/btrfs/inode.c:365
+ #2: ffff888072234e38 (&ei->i_mmap_lock){+.+.}-{4:4}, at: btrfs_inode_lock+0xcb/0xe0 fs/btrfs/inode.c:368
+ #3: ffff88802b5a0668 (sb_internal#2){.+.+}-{0:0}, at: __cow_file_range_inline+0x161/0x1000 fs/btrfs/inode.c:624
+ #4: ffff88805c496678 (btrfs_trans_num_writers){.+.+}-{0:0}, at: join_transaction+0xc4d/0x1030 fs/btrfs/transaction.c:327
+ #5: ffff88805c4966a0 (btrfs_trans_num_extwriters){.+.+}-{0:0}, at: join_transaction+0xc4d/0x1030 fs/btrfs/transaction.c:327
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6038 Comm: syz-executor563 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
+ btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+ btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
+ btrfs_read_lock_root_node+0x3f/0xd0 fs/btrfs/locking.c:267
+ btrfs_search_slot_get_root fs/btrfs/ctree.c:1740 [inline]
+ btrfs_search_slot+0x66c/0x2d20 fs/btrfs/ctree.c:2070
+ btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
+ btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
+ __cow_file_range_inline+0x270/0x1000 fs/btrfs/inode.c:638
+ run_delalloc_inline fs/btrfs/inode.c:2354 [inline]
+ btrfs_run_delalloc_range+0x1932/0x1e80 fs/btrfs/inode.c:2410
+ writepage_delalloc+0x10a4/0x1c60 fs/btrfs/extent_io.c:1685
+ extent_writepage fs/btrfs/extent_io.c:2081 [inline]
+ extent_write_cache_pages fs/btrfs/extent_io.c:2834 [inline]
+ btrfs_writepages+0x15df/0x2830 fs/btrfs/extent_io.c:2965
+ do_writepages+0x338/0x560 mm/page-writeback.c:2562
+ filemap_writeback mm/filemap.c:386 [inline]
+ filemap_fdatawrite_range+0x1ef/0x2f0 mm/filemap.c:411
+ btrfs_fdatawrite_range+0x54/0xf0 fs/btrfs/file.c:3872
+ btrfs_wait_ordered_range+0x59/0x260 fs/btrfs/ordered-data.c:910
+ btrfs_fallocate+0xbc8/0x1df0 fs/btrfs/file.c:3162
+ vfs_fallocate+0x65a/0x7e0 fs/open.c:338
+ ksys_fallocate fs/open.c:362 [inline]
+ __do_sys_fallocate fs/open.c:367 [inline]
+ __se_sys_fallocate fs/open.c:365 [inline]
+ __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f3619e2a59e
+Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
+RSP: 002b:00007ffc94521a68 EFLAGS: 00000246 ORIG_RAX: 000000000000011d
+RAX: ffffffffffffffda RBX: 00005555801d5400 RCX: 00007f3619e2a59e
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f3619db9000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000001000 R11: 0000000000000246 R12: 00007ffc94521dc0
+R13: 0000000000000020 R14: 00007ffc94521d40 R15: 0000000000000004
+ </TASK>

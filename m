@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692000;
-	b=ahZsiePyqx3wOQOnYhrjJq7d2oufGgSrNwBqzXdgq+G4tm5MLZq1SHqpVHCcSIed557g
-	 p9oWfhNVzPJ7AghZdSHDKx9TxFCMBHF5m7z4btTSZLught4rdCo7ofoCc1x0Zigv8luYy
-	 DWc3FIeq2qNzW/svzFq0RHxzPjirKU92eNZeOW6mQJS0pQjF5xh70HYnJ1gew11pOkynJ
-	 WN2YXhG+U8BjMuL0v/oBjTJ4jlly5SLsK14sX/pDODfQSq9st6zyoUYuqC1wPguylRd9w
-	 bjDMnkAIiW1Dh/FSs1KkFvswXLW/yBxxk6p9LFvDop0CLqNI0cHU6effPPuKq959WPA==
+	t=1796692001;
+	b=5MrLjFMCPF+Y0c55aIHRHvzu1NqxojiEiuFyWmel0S6wZaBogEZZA5x41R8jJZnB+ndB
+	 INfGzktEDUe6B1ehdJ0Qshxq3FIFcJf3Hpee5wA66wdAMw6LpvzPxR6uuCWubao8ny50Q
+	 Tj+yOX/VKHjfVopsQQtL8+YMFj3qAohfVRFm+8ERjzW0aGZN3yOgCzocdqBerSxnA1PO4
+	 4goiZ0EONUmEAX9Wtij7FLb3BP/LuBiwXMgEcl/od//nUT/MXZ10CNgCDB+ABOlF94lxI
+	 rLb6+64cvHTubFxM2lIMTZHXCczVT0E4Bguw7V1yda3HjFRzIgv+0rPElA2LHogx9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692001;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Bw8cqBrAbESZGaKNMSdrYDaCdawoZZDFGG11kGu7NVs=;
-	b=5VYfbJlNnr9cJQ9ZMr0DxzKVx75hP4P8i9AFKZe35ZKtFV/e4tQF0DKkFkY1/8C7T0F3
-	 0a2Ztg+1Lv5u8f4DNxedLS1LyljjeWCJ0imKg3042mqZ25O5+Cv40KcfFcpv6Yq5GHd/E
-	 65uhHZUQ/IWq6M8RmEPBgzGk0QVfcu4jVV0IoG9soVB6ym8iFBXFFeTQFTCUSa92cn6qA
-	 l6JVWqjOx890PPi1gs2e6mjzQ+x6qWGgJLyutCUPhvmUQqXe+c+PcORDBEbSTwa2nuUNd
-	 fQRz0cl0dv6wxSqVXWzGCm6oS86FgNk0Gg0J3KEgNdpjm0cgKTsGrvpQMCFm0VvPULg==
+	bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
+	b=tUy0YWHnIOqixZN/bkey1zDZ9zK2F4qT/v0lTrNC4cophnZ1kgtLnzsEPRpvpZU51XlJ
+	 dRlLWZbBgPWeQQ0KEBYCOEuzRo3I5b8HXn8ONi05IEIZKVoxJVE4YK0MG7L8DOjwS0VUT
+	 CkcciFvqEdXuxgWxLU1cSE2Q2bqJTueWBt93iZtkdXgCrmSFYQcQq7WO6PfgdvHJhb118
+	 Z6m4r7Jm1RNgj4DWdE4ti4tbVcwl490YCC/ETy+RAIKmYTtiAPQ0bc8ah9bNxzJPsQcBF
+	 Va/bOT+AhcYsofdw1mKndnSev2YFIPBM5ylhbnyQf8nyR/qqbQR736I5Fmc7kmNR1/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="V00XN/9c";
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pXM+wEbi;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E5B606A33B
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E5B606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250E6606A339
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:06:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 250E6606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V00XN/9c
-Received: by mail-oo2-f8.google.com with SMTP id 006d021491bc7-71702e8143cso1375223eaf.0
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 17:06:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pXM+wEbi
+Received: by mail-oo2-f2.google.com with SMTP id 006d021491bc7-71ad760fdddso1053670eaf.1
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 17:06:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796691999; x=1797296799; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796692000; x=1797296800; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Bw8cqBrAbESZGaKNMSdrYDaCdawoZZDFGG11kGu7NVs=;
-        b=V00XN/9c/wdwHVIjfWGcN2E3qENtNXgulImGr1n8AwSGacesQijI7lxm5UPBB/YCss
-         brVosa53ZXNVxv555le/TaoxaFPe0BXR72LtEz44KUeCu1BkbMpVtbHHs2Sv0N0Fh9m3
-         XfrEYt9JYDtrebWhTJWPCRJ52DxUAPX31ghr2eVkWwZ6V+YWvE2vs4ic5EbpmJjot9PV
-         4qWj+IwZw64DIHgjplkx2Sw3aYGJXxTeuCLqCXv34WCsgdaeMBxKuBbucU3S5KJxKVf7
-         psnY/Yj49RWv5ittFodYblhZuaD0nBAGP9CWNc6p5OSngfBIfTASvlc9mZKYj3WepsER
-         rxuQ==
+        bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
+        b=pXM+wEbi098KNX22e4zADC4EaKJEk9w4arYn7puv9wsyXUXtYEkwUjzehr9gb38KZE
+         1xQsOW4Ly1XIgRIwfBTUvt0Dzd8Jy1z/cGyZxn93PSoV1j4TAhe+jVK5q8qohfFkE0oR
+         kg+MOwrufP5LbqxNCQClx6jUDuY+SZuPLgjOMC3fUrnWapKcsh5FR58DJKBy4C+cv642
+         8RwwPP8ve7jvtho+DhQ3Pnax28YYl6nWddjGdXS3vym5Ke2qE8hRop2qmmk5BZ6ZrG2R
+         nQ3ST9ZjooTSrTO742DjYlXlnrTBiQAisu2qUtHvQdaNCyJtxoV4gXMWLvNydwHlZ37P
+         Sk3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691999; x=1797296799;
+        d=1e100.net; s=20260707; t=1796692000; x=1797296800;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bw8cqBrAbESZGaKNMSdrYDaCdawoZZDFGG11kGu7NVs=;
-        b=WZzrC1Pmrc3EkVBz4bfyciA4VcmOW3Fgj7MiBVoXKO4QGJWGWinzE1Zd6Ux7C70Yxe
-         0W4tVNDPPAPhudXBpjaIO9ZSkrYW0mKN7/tZSXDQROvLml5adv+JYx9hwr629BtY9QvX
-         Ecc+s/hfQz03RAkihpRPEc2AqlHqbRCR30+5iITV0hqzTZUn7EtbpP9fo4DrwGIVtQ13
-         TPAX+af4xPxYQOKMyPNo9DlMV1RNJLSU0dmKJ9sJ2PeVvcvbp9ph2RUV1/Xafi3i9fCJ
-         p83YbX0Vw4lJH9DxmiA6T0gNpL7+UaqLkQ+MSImRH894huFS3gSp3nNO1DBdFQmpqNwn
-         bgVg==
-X-Gm-Message-State: APuU4Z/WY0YBk+i2FTMdaTMw8TCxSBkRyk6q5GyXjELHIWLXiMFowcqA
-	0QDMxx5irstBrh7GnD5ktOzjzwmUBBtG24OfasCe3uertAo0Y33mb7ZlP4OY7egq
-X-Gm-Gg: AZFdTZeslIts2wiiQHwxNPzPwJNTj5V7TEBuV+CKAFr8eo6DgbWc7u6sPJCl2A691J7
-	/81yEbhFY03ibDwm+Y/CsEV3IkuVsWPlmx4e30eZBWmNfq4jpEvE36dgswf6hf1wUmxDcssFHTL
-	ZhRPsaiO0itVhr1ojIMQncReo3xR2wIh3kJXydI+ri/uFmHgFBq6BkvvAUBBBLE56NpvheI1pTk
-	AP4qK3wpzEkCu7KIcpvE+4uHgTgQ7grsbalZ2/NmOEoLqeRcsj+OQ4PUSxQmqbQzf/FyO6hS43C
-	3gaypEukeLlHDQHBIMoH7v5ENuRpcI5Brm/ZK2X//EGlorLvTmNFRi/J1DZTrzFdDeWlUZlWWpn
-	8e404voXywaTUnQUjC80gkDwubOZgGWgFQZBwv2NBQ4PDanlEGK1rKoxHyp6QknJMKtoTwH6zmU
-	N9YoU8d3P+zUQAw9owiBHmbqlU2/g0Ul74gPsU8baTMqjJZhOOIeNCOStlBrTPy3vaC2U9sx3Z0
-	k7KKedKicc9me50e8rY/yQuputwBxqjDyxPk8DzFzOiRl+3MlZj+OZNIttaVlzpd3ssrMYjMw06
-	n55DuWYQmmUBmfo9Ap0WxZIj
-X-Received: by 2002:a05:6820:2226:b0:702:31a1:9049 with SMTP id 006d021491bc7-71bf20874ffmr10563656eaf.36.1796691998447;
-        Mon, 07 Dec 2026 17:06:38 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c0973d43sm8162395fac.11.2026.12.07.17.06.37
+        bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
+        b=dTSLhCfz2d9rf5OgZMFlFMaatTxR2lJKrtiZ0Z/ATSDOKQvJ4Ksfr7pJFDtF9p90pC
+         5ezPDtnBBqaHp5wSRRNywOULVCTwgBt2UW4HsJa49+LmWfOi53kwDVN1Dn7OdudbBNYs
+         jI52UaOhMAPVJWkv1cUsiNaU0Hr1luXtxpYSRqsg2wSUwJL0WHyQ0OqUjBn/8iHKDCy2
+         WEdjDbjmetSETBqKKqPgMJJNrlss1vi3/z+u1tE3eR1E0ZVO0ZvzNIFOcfHPFpzb86kq
+         K3dnR70VOcJVgE3+51l172o9FD+Bdbb9bWZ6593ODGPX+cb2+zIpMZaoRDaF4VkpcNnR
+         caTQ==
+X-Gm-Message-State: APuU4Z+0px879oNjibKOFfSrjO8C/iky8vhLgjYXj5pEysPOv9qHgLNT
+	rRTQ8mmYG+g6tKZzXafvfTLeLuH847FEnj/XpG+5IQP2xFL4TrJb0UYfMYSsDJ4L
+X-Gm-Gg: AZFdTZeG1e4Nd07wAkkhor9nhzQT3pleb5ngu0MLm1xiOKX68t2a9jdV2EUCchUbKxS
+	m8WQgEF63EgdVYIVFoP0ALCw/GdKPDu52vlc9Vq3vS8qT6UNjYTStU3Xv2EnxdNJ4zt2KClQqh5
+	kF2x1g6R5gCmtzao/D2Z4in9wPDkGIdHVWJupQT4aNklXRIfjKTKH8OQBzYA8gs1Xsp+so4uNcB
+	MRn92VDD3NoIZZctr8gVLS8FOxagifOyoyerj4E5kJLetFSdP77YXkvVNuxWt8GOfpN3R55o1lt
+	dWS2nqrqfzWiuSfTVi/BjS4G3DURqdY2VO76uTkrIx6iKwPJ55O1tCfIWePWlwivjDESYzBq8LF
+	h1P/V+iyf7itfE8J5dLObNhz73YPdvLvRDb32iy11ofXYHhxSQD52lhcYwLaQSpQqkQgQVHuGcB
+	ilQV3jwMpfpCR3sVnecqpzNqxzxBw15/KSUzhc+1NmdPlgz6cFcmM8iK7iPGH0Hxt7tq5DG3jLs
+	yM41zBhKiVVnsH7KEjphJpRLqVdOAtZ6zKMhjnnYlRhYbQdBvaMqW55wBDnxoisrrh1oY/xirQw
+	r23QUxfwmvKbx+rbeR2J9YI=
+X-Received: by 2002:a05:6820:8594:10b0:719:204c:fae2 with SMTP id 006d021491bc7-71bf203dc11mr6756274eaf.28.1796692000110;
+        Mon, 07 Dec 2026 17:06:40 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:7::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef14b2b4sm11676968eaf.13.2026.12.07.17.06.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:06:37 -0800 (PST)
+        Mon, 07 Dec 2026 17:06:39 -0800 (PST)
 From: Leo Martins <loemra.dev@gmail.com>
 To: linux-btrfs@vger.kernel.org,
 	kernel-team@fb.com
@@ -85,9 +85,9 @@ Cc: David Sterba <dsterba@suse.com>,
 	Filipe Manana <fdmanana@suse.com>,
 	Josef Bacik <josef@toxicpanda.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/3] btrfs: fix loss of fsynced data when ordered extent completion fails
-Date: Mon,  7 Dec 2026 17:05:59 -0800
-Message-ID: <e6101b86abf4462a909abf2d54691f4ba93d3780.1796691770.git.loemra.dev@gmail.com>
+Subject: [PATCH v3 3/3] btrfs: refuse NOCOW writes after a filesystem error
+Date: Mon,  7 Dec 2026 17:06:00 -0800
+Message-ID: <be5b44413ae89cb08271cac3743633b5ca15a8a9.1796691770.git.loemra.dev@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796691770.git.loemra.dev@gmail.com>
 References: <cover.1796691770.git.loemra.dev@gmail.com>
@@ -102,254 +102,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A fast fsync waits for the data I/O of its ordered extents, but not for
-them to complete. It logs the new extents from their extent maps, with
-the checksums attached to the ordered extents, and syncs the log. For a
-COW write, the file extent item and the checksums are inserted only when
-btrfs_finish_one_ordered() joins a transaction to complete the ordered
-extent. Until then, the synced log is the only on-disk record that maps
-the file range to the new extent.
+The first write into a preallocated extent writes its blocks in place,
+with an ordered extent of type BTRFS_ORDERED_PREALLOC. When its data I/O
+finishes, btrfs_finish_one_ordered() still has to mark the range written
+in the subvolume tree and insert the checksums. A fast fsync can log the
+range as written, with the checksums attached to the ordered extent,
+before that.
 
-If the transaction aborts after the log is synced but before
-btrfs_finish_one_ordered() joins it, the join fails and the error path
-returns the new extent, X, to the free space cache while the synced log
-still points to it. Writeback keeps running after an abort, so writeback
-of another dirty page can allocate X and overwrite it:
+If the transaction aborts at that point, the ordered extent fails and
+the subvolume tree still has the range as a prealloc extent, with no
+checksums in the csum tree. The blocks still belong to the file, so
+keeping them out of the free space cache, which protects a logged COW
+write, doesn't help. A later write to the same range waits for the
+failed ordered extent to complete. Then its writeback, or the write
+itself for direct IO, finds the prealloc extent without checksums,
+passes the NOCOW checks and overwrites the logged data in place:
 
-  fast fsync            ordered extent completion   writeback
+  fast fsync            ordered extent completion   later write
 
   wait for I/O to X
-  log file range -> X
+  log X as written,
+  with its checksums
   sync log, return 0
 
   ------------------- transaction aborts -------------------
 
-                        join fails
-                        return X to free space
-                                                    allocate X,
-                                                    write X
+                        join fails,
+                        X stays prealloc
+                                                    NOCOW write
+                                                    into X
 
-At the next mount, log replay points the file range at X again, with the
-logged checksums, and reads of the fsynced range fail checksum
-verification.
+At the next mount, log replay marks X as written with the logged
+checksums, which no longer match its data, and reads of the fsynced
+range fail checksum verification.
 
-Fix this in btrfs_finish_one_ordered(). If a COW ordered extent that a
-fast fsync logged (BTRFS_ORDERED_LOGGED) fails, release its space
-reservation, but keep X out of the free space cache and skip the
-synchronous discard, as clean_log_buffer() does for a log tree block
-when it has no transaction. Log replay allocates X again at the next
-mount. Until then X is neither free nor reserved, which is fine because
-the filesystem has an error by then, as described below.
+Make can_nocow_file_extent() return -EROFS once the filesystem has an
+error. Writeback then fails the range, as all writeback does after a
+shutdown, and direct IO falls back to COW, so the logged blocks stay
+intact for replay. The later write waits for the failed ordered extent
+to complete, and by then the filesystem has an error: either the
+transaction aborted, or the ordered extent set the error itself because
+a fast fsync logged it.
 
-The transaction that logged X must not commit either, because its commit
-drops the log. It can't commit before the ordered extent completes,
-since the fsync registered the ordered extent as pending and the commit
-waits for it. Any failure after joining the transaction aborts it. If
-the filesystem has no error yet, for example because allocating the
-transaction handle failed, call btrfs_handle_fs_error() before
-btrfs_remove_ordered_extent() wakes the commit. With the filesystem in
-error, the commit fails to write its tree blocks and never writes a
-superblock, so the superblock written by the log sync keeps pointing at
-the log.
+Refuse NOCOW for every extent type, not only prealloc extents. After an
+abort, the cleanup destroys the aborted transaction's delayed refs, so
+btrfs_cross_ref_exist() can miss a reference that only existed as a
+delayed ref. If a range of a NODATACOW file was cloned in that
+transaction and the clone was fsynced, the log references the shared
+extent, and a NOCOW write to the source would change the data that log
+replay gives the clone, with no checksums to catch it. The cleanup runs
+in another task, and it destroys the delayed refs only after the error
+is set, under locks that btrfs_cross_ref_exist() also takes. So test the
+error after the lookup: if the lookup missed a delayed ref that the
+cleanup destroyed, the test sees the error. A test before the lookup
+could pass just before the cleanup runs.
 
-A logged PREALLOC or NOCOW write needs the error too, although its
-blocks are never freed. Until the ordered extent completes, only the log
-records that a PREALLOC range was written, and only the log has the
-inode update of any write: the new i_size of a write that extended the
-file, and the new mtime and ctime.
+After an error, ordered extents can't join a transaction and fsync
+fails, so data written back then can't become durable. Writeback fails
+the range rather than falling back to COW, which would only allocate
+and write new extents for data that is dropped anyway. No write that
+was reported as durable is affected.
 
-Ordered extent completion can also fail while fsync is still logging. If
-the error path checks LOGGED before fsync sets it, it frees X although
-the log tree already points to it. To close that window, have
-btrfs_log_changed_extents() check BTRFS_ORDERED_IOERR and set LOGGED
-under ordered_tree_lock. The error path sets IOERR before it checks
-LOGGED under the same lock, so either it sees LOGGED and keeps X, or
-fsync sees IOERR. In that case btrfs_log_changed_extents() returns -EIO,
-which makes btrfs_log_inode_parent() mark the transaction for a full
-commit, so the log is never synced and fsync returns the error.
-
-The failed ordered extent keeps LOGGED clear, so its error path doesn't
-force the filesystem read-only. A failed NOCOW write relies on this: a
-fast fsync doesn't wait for it to complete, so without the check a plain
-write error would force the filesystem read-only. Ordered extents that
-fsync logged before the failed one keep LOGGED, so if one of them fails
-as well, the filesystem still goes read-only, although the log is never
-synced.
-
-This relies on "btrfs: make fsync wait for all incomplete COW writes"
-and "btrfs: wait for ordered extent IO in fast fsync". With them, a fast
-fsync waits for BTRFS_ORDERED_IO_DONE, which is set after IOERR if the
-write failed, and when a write that isn't NOCOW fails, it waits for the
-ordered extent to complete instead of logging it. So a plain write error
-can't reach the new error path with LOGGED set. Stable backports need
-both commits, which go back to 6.10. They also need "btrfs: don't hide
-logged ordered extents from fsync", without which a later fsync can skip
-the ordered extents that fsync logged before the failed one and return
-before they are durable.
+This depends on "btrfs: fix loss of fsynced data when ordered extent
+completion fails".
 
 Fixes: 487781796d30 ("btrfs: make fast fsyncs wait only for writeback")
 CC: stable@vger.kernel.org # 6.10+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Leo Martins <loemra.dev@gmail.com>
 ---
- fs/btrfs/inode.c    | 75 ++++++++++++++++++++++++++++++++++++---------
- fs/btrfs/tree-log.c | 26 +++++++++++-----
- 2 files changed, 79 insertions(+), 22 deletions(-)
+ fs/btrfs/inode.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 402bbba0b11a..aa3888a896aa 100644
+index aa3888a896aa..e79603259ad9 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -3173,6 +3173,23 @@ static int insert_ordered_extent_file_extent(struct btrfs_trans_handle *trans,
- 					   update_inode_bytes, oe->qgroup_rsv);
- }
+@@ -1841,6 +1841,31 @@ static int can_nocow_file_extent(struct btrfs_path *path,
+ 	if (ret != 0)
+ 		goto out;
  
-+/*
-+ * A synced log may point to this extent. Release its reservation, but keep it
-+ * out of the free space cache, so it can't be reused before log replay at the
-+ * next mount allocates it again. The caller has made sure the filesystem has an
-+ * error, so no transaction commit can write a superblock that drops the log.
-+ */
-+static void keep_logged_extent(struct btrfs_ordered_extent *oe)
-+{
-+	struct btrfs_fs_info *fs_info = oe->inode->root->fs_info;
-+	struct btrfs_block_group *bg;
-+
-+	bg = btrfs_lookup_block_group(fs_info, oe->disk_bytenr);
-+	ASSERT(bg);
-+	btrfs_free_reserved_bytes(bg, oe->disk_num_bytes, true);
-+	btrfs_put_block_group(bg);
-+}
-+
- /*
-  * As ordered data IO finishes, this gets called so we can finish
-  * an ordered extent if the range of bytes in the file it covers are
-@@ -3192,6 +3209,7 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
- 	u64 logical_len = ordered_extent->num_bytes;
- 	u64 unwritten_start;
- 	bool truncated = false;
-+	bool logged = false;
- 	bool clear_reserved_extent = true;
- 	unsigned int clear_bits = 0;
- 
-@@ -3352,10 +3370,32 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
- 		if (ret)
- 			btrfs_mark_ordered_extent_error(ordered_extent);
- 
-+		/*
-+		 * A fast fsync may have logged this ordered extent and synced
-+		 * the log, which is then the only record of what the ordered
-+		 * extent should have added to the subvolume tree: the extent of
-+		 * a COW write, the written state of a PREALLOC range, and the
-+		 * inode update of any write, such as a new i_size or mtime. A
-+		 * transaction commit drops the log, so if the filesystem has no
-+		 * error yet, set one, which keeps any commit from writing a
-+		 * superblock.
-+		 *
-+		 * IOERR is set by now. Testing LOGGED under ordered_tree_lock
-+		 * pairs with the end of btrfs_log_changed_extents(): either
-+		 * fsync sees IOERR and never syncs its log, or we see LOGGED.
-+		 */
-+		if (ret) {
-+			spin_lock(&inode->ordered_tree_lock);
-+			logged = test_bit(BTRFS_ORDERED_LOGGED, &ordered_extent->flags);
-+			spin_unlock(&inode->ordered_tree_lock);
-+			if (logged && !BTRFS_FS_ERROR(fs_info))
-+				btrfs_handle_fs_error(fs_info, ret, NULL);
-+		}
-+
- 		/*
- 		 * Drop extent maps for the part of the extent we didn't write.
--		 * On error the written part is freed below as well, so drop
--		 * its maps too.
-+		 * On error the written part doesn't make it into the subvolume
-+		 * tree either, so drop its maps too.
- 		 */
- 		unwritten_start = start;
- 		if (truncated && !ret)
-@@ -3371,23 +3411,30 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
- 		 * If we made it past insert_reserved_file_extent before we
- 		 * errored out then we don't need to do this as the accounting
- 		 * has already been done.
-+		 *
-+		 * If a fast fsync logged the ordered extent, keep the extent out
-+		 * of the free space cache instead, see keep_logged_extent().
- 		 */
- 		if ((ret || !logical_len) &&
- 		    clear_reserved_extent &&
- 		    !test_bit(BTRFS_ORDERED_NOCOW, &ordered_extent->flags) &&
- 		    !test_bit(BTRFS_ORDERED_PREALLOC, &ordered_extent->flags)) {
--			/*
--			 * Discard the range before returning it back to the
--			 * free space pool
--			 */
--			if (ret && btrfs_test_opt(fs_info, DISCARD_SYNC))
--				btrfs_discard_extent(fs_info,
--						ordered_extent->disk_bytenr,
--						ordered_extent->disk_num_bytes,
--						NULL, true);
--			btrfs_free_reserved_extent(fs_info,
--					ordered_extent->disk_bytenr,
--					ordered_extent->disk_num_bytes, true);
-+			if (logged) {
-+				keep_logged_extent(ordered_extent);
-+			} else {
-+				const u64 disk_bytenr = ordered_extent->disk_bytenr;
-+				const u64 disk_num_bytes = ordered_extent->disk_num_bytes;
-+
-+				/*
-+				 * Discard the range before returning it to the
-+				 * free space pool.
-+				 */
-+				if (ret && btrfs_test_opt(fs_info, DISCARD_SYNC))
-+					btrfs_discard_extent(fs_info, disk_bytenr,
-+							     disk_num_bytes, NULL, true);
-+				btrfs_free_reserved_extent(fs_info, disk_bytenr,
-+							   disk_num_bytes, true);
-+			}
- 			/*
- 			 * Actually free the qgroup rsv which was released when
- 			 * the ordered extent was created.
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 3ce497e2db4c..0f60560f9d5f 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -5460,18 +5460,28 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
- 	 * An ordered extent that an earlier fsync logged is already pending in
- 	 * this transaction, which can't commit before the ordered extent
- 	 * completes, so count it only once.
++	/*
++	 * After a filesystem error, a synced log can reference this extent in
++	 * a way the trees in memory don't show, and a NOCOW write would change
++	 * the data that log replay restores. A failed PREALLOC ordered extent
++	 * that a fast fsync logged leaves the range PREALLOC in memory. If a
++	 * clone (reflink) shared this extent with another file that was then
++	 * fsynced, the cleanup of the aborted transaction drops that file's
++	 * delayed ref.
 +	 *
-+	 * btrfs_finish_one_ordered() sets IOERR and then tests LOGGED under the
-+	 * same lock. If we see IOERR, its completion may already have found
-+	 * LOGGED clear and freed an extent we just logged, so this log must
-+	 * never be synced: return an error, which makes
-+	 * btrfs_log_inode_parent() mark the transaction for a full commit.
-+	 * Leaving LOGGED clear also keeps a failed NOCOW write, whose
-+	 * completion a fast fsync doesn't wait for, from forcing the
-+	 * filesystem read-only.
- 	 */
- 	list_for_each_entry_safe(ordered, tmp, &ctx->ordered_extents, log_list) {
--		list_del_init(&ordered->log_list);
--		set_bit(BTRFS_ORDERED_LOGGED, &ordered->flags);
--
--		if (!test_bit(BTRFS_ORDERED_COMPLETE, &ordered->flags)) {
--			spin_lock(&inode->ordered_tree_lock);
--			if (!test_bit(BTRFS_ORDERED_COMPLETE, &ordered->flags) &&
--			    !test_and_set_bit(BTRFS_ORDERED_PENDING, &ordered->flags))
--				atomic_inc(&trans->transaction->pending_ordered);
-+		spin_lock(&inode->ordered_tree_lock);
-+		if (test_bit(BTRFS_ORDERED_IOERR, &ordered->flags)) {
- 			spin_unlock(&inode->ordered_tree_lock);
-+			return -EIO;
- 		}
-+		set_bit(BTRFS_ORDERED_LOGGED, &ordered->flags);
-+		if (!test_bit(BTRFS_ORDERED_COMPLETE, &ordered->flags) &&
-+		    !test_and_set_bit(BTRFS_ORDERED_PENDING, &ordered->flags))
-+			atomic_inc(&trans->transaction->pending_ordered);
-+		spin_unlock(&inode->ordered_tree_lock);
-+		list_del_init(&ordered->log_list);
- 		btrfs_put_ordered_extent(ordered);
- 	}
- 
++	 * The failed ordered extent makes sure the error is set before it
++	 * completes, and later writes to its range wait for it to complete.
++	 * The cleanup runs in another task and sets the error, or has seen it
++	 * set, before it drops the delayed refs under locks that
++	 * btrfs_cross_ref_exist() also takes. So test the error after that
++	 * lookup, not before: if the lookup missed a dropped ref, the error is
++	 * visible here.
++	 *
++	 * Return an error rather than 0: nothing written now can be committed,
++	 * so writeback fails the range instead of allocating new extents.
++	 */
++	if (unlikely(BTRFS_FS_ERROR(root->fs_info))) {
++		ret = -EROFS;
++		goto out;
++	}
++
+ 	if (args->free_path) {
+ 		/*
+ 		 * We don't need the path anymore, plus through the
 -- 
 2.53.1-Meta
 

@@ -1,80 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691352;
-	b=t48Tw2TcBsKDXpsXQXrhJ89Fw36doG+2UN85TVaR/aBUrTJcNjqNbTFJVTgLwwSW7rw3
-	 M1V+ElZk2xGjNjZ62kbPuG3LczN0vtl4tZg14WcUlnanHhFAB3HPkq7YwlyVX9BHZpfdR
-	 6m3B1yaqPZW/q2wFRgYOqvEMHY1KyIVuuLicDfS6Wn/Sk6sfyfeZWsErjZZn37rbo9YQb
-	 tiREUZ9/65ZlmxcRJY4ZPid20dsdNMeK5vGyIdCyLvGYoO9T32RFxuVg3f9ImrLk/+hHy
-	 7Lyp/xQqk/0MdhXwuYoSlVJ36kJN6nTR+8j9n5m18V4G05RI+QRg0+xhes5m7olazbQ==
+	t=1796691996;
+	b=SMJQ7T3aJvz8BGZ+SXvcH6GEYu/UL6dJgIhsSUjRyc7pBhpNGp3ugb4IYTh3X0Qz6gsq
+	 zAGBKopoUDT0VX1OSNiV2j124pfdyMZKPG01FIK3RTsGhGTk1x9Y59UXIzD6DG+lVwafk
+	 D9LXpE5MD3/TwGRQnNwESksnliw49nrrSBU1Z0JSTPwhAxfqQLwnBEgcfQr3WJjhnuVsE
+	 8VGPNO9LwzOsS068yI/6vJMvCUzxBxgz5TfwPwFMd0xwNZeuzdIFpn6aqM2GTaVC7OJYK
+	 DV6EEQwzWh8KTn14XUz182tKExek7isN4Yz6QdskCEaEf8z+viAtglzQJ4N/BNfGS0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691352;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=a0KusLXENM2J1DWgCwxYeCFpKsOfOCe9N76ZEN0QucQ=;
-	b=ukeXkMFFf/PgIjJFg12Phl+h0Uqz5nWgwj4ISAWK4P+UzVvS2FXzCDjq9FZ9KMgB/lbJ
-	 B6bO1Y4tRLVDdUnf4oMjCu3NlNfQiYgpOB9kqjlB0quESDbwhKiVojvakMc63YvXDxrd+
-	 kro+/zbHqGGNBnwe8+Y40em4WmcwpOVSXodk8DBqMd+n0+MDM05kN2MI+SlT0yZc7l2nv
-	 +WD22hA1ngsArqDC0ictdF+HBo9I5Knb2NDSjTBecnmWrwP3RB0kb63x3cJTgoOdJC9p4
-	 C81MMcKwTdae7A2RKnHgbL2dyc0l2It+wU4MF3rOby4gaw//HCT24jWSej46ZhfsSHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=l1Q+uuUFhUb0NrIRs0FovfMkZgEE4GVsUEqHOyygHcA=;
+	b=FDrbgds4YbPvXWzGeSPmkBh6BVyMwlHmsrWlUhhkPYNa2gKHDYn583YBpibfx79kZVJn
+	 9wtjVdw9tM/y3ruYrvIG9wLRWYPlp/4cwTKu6Mu9KJz4SoQSQpofbeWSHoxPygKAdpcq9
+	 lfed/Gu8aU6gymaTfZwRLOyb5rkGnvPfmpSyDMW/rDyt8QbcjMaCoQyPETAr6x/gdcXpq
+	 +fUO002LGr5ms5lT2wCCcF75GOvni24cleBYkcHad1xoIMhZNswN1qBkrbossTcphHVXp
+	 f7thvM1m6A5UC+reRS56HDGWhzFUvbW8cG6wPC+EBoWSJBHYWD57MVNIgjQudFKk64Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P3UWC3K7;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P3UWC3K7;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5Lnjusj;
+	arc=none smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E728C606A31D
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 00:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E728C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCC7606A32D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFCC7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P3UWC3K7;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P3UWC3K7
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B36C522370;
-	Tue,  8 Dec 2026 00:55:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796691349; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=a0KusLXENM2J1DWgCwxYeCFpKsOfOCe9N76ZEN0QucQ=;
-	b=P3UWC3K70IWxF/S63fAINujRiBZKQIrwULd494tlO7NIiLqo35VKp9BZXeKKoX47OFBMIj
-	qaFzg7+w8eFUXqa7RODox0773mwmo/R4yLcDCBSsRc2/k4jCmiUcMeRk7AjwhwrGAXIL97
-	IZo26W1ZiVWvsoUSRRJr67trdUX81aY=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796691349; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=a0KusLXENM2J1DWgCwxYeCFpKsOfOCe9N76ZEN0QucQ=;
-	b=P3UWC3K70IWxF/S63fAINujRiBZKQIrwULd494tlO7NIiLqo35VKp9BZXeKKoX47OFBMIj
-	qaFzg7+w8eFUXqa7RODox0773mwmo/R4yLcDCBSsRc2/k4jCmiUcMeRk7AjwhwrGAXIL97
-	IZo26W1ZiVWvsoUSRRJr67trdUX81aY=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42A72134C6;
-	Tue,  8 Dec 2026 00:55:47 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4dxrJJNVF2slYgAAD6G6ig
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 00:55:47 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Piyus Kedia <piyus@iiitd.ac.in>
-Subject: [PATCH] btrfs: tree-checker: ensure chunk stripes layout matches the profile
-Date: Tue,  8 Dec 2026 11:25:29 +1030
-Message-ID: <350846decc0347590653eb56ecffede712aedfb1.1796691328.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5Lnjusj
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-4ad654ea104so1037722fac.1
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 17:06:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796691995; x=1797296795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l1Q+uuUFhUb0NrIRs0FovfMkZgEE4GVsUEqHOyygHcA=;
+        b=l5LnjusjAHKcrVQ9EsCBSRTaBuXDHQ139Egu6REV5YOz+cEqsWxwEzKxdZaV/xmX5C
+         n+CENEwq5LyzDmfd3yiSQkIFWoh0sV7piTVi6cxUHstJn5BXYlyR+2di0/RaJbXdtjNg
+         no8fF73Vg6zm3SMTDqJdTOGTbRYJ3bm//yMZjnx+j5im8pfU2h1FH3Ynqr+zh6E92KGy
+         pN2QgWH03Zbd9uxt35noZvL/kEUIH0VLj4RMwRXBRE/u0Q9lBsy2Pr2wVjPiOVXGx7du
+         cqnDQcljtbYB4bGO49bnQcKThEfHYo2QHPiLDPDAfEuqa79dIXDAhkaevYBhZt3Ct1sQ
+         q/zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796691995; x=1797296795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l1Q+uuUFhUb0NrIRs0FovfMkZgEE4GVsUEqHOyygHcA=;
+        b=P/cV7u8zpeI0xACKc/LqePo5f8Nc8kBRxcsO6HHO6npJWiF2XYXtEaweOPFgWmvkvu
+         UjTOfzze+kH+XqtwrrLyfg2LOmLA3h3y+xAAEu+r6esPT6iOG6tmNQzjgXHmoWSF+ECI
+         fcg9qLF3loj+6/w/7lDBI3yJZmVUU8KUcqYdQ3KS1rhd25eEb4pQLZ4lS3/i7XvaCTUg
+         ti13+1bnWXXLjs953iIjZmeUFmr7X0EEb3M05RVUroSEtel1cwwI1BQWELqwW+SJAL90
+         Q3hIpbmzoRGwCh7d7qzWBYPQYtg2hZueWc0jVkFrZGEuyrsOB+nk0o66qFCBbV2lOJem
+         gtPw==
+X-Gm-Message-State: APuU4Z+Eg6IqoldJMCgPZTEnA5KcjHPH3NRsl9vDP4jnzLDAmIo540wy
+	ayLSd2htB29/wbbN0opve4z7T+0g5e/H6A1JTNZ1X355ZLbwlGuCDWofsLkqK0xX
+X-Gm-Gg: AZFdTZfw0txk9eRe9Ip0MPrVIkEoiw2tXcBP/hFLy8iw3ed9YYttfxgX+J95D2k1iUg
+	e3q7UmUFBOm8kCAN7vzyixHmGqYdoyknmVEnaWcRC7UUalfOYthbLhR/V0eT0qaCToKIjY0w/XP
+	DVKx2IExEzGMXHXGUhT9ZXzKc2TRQ0jg1SXX1qiuQEs1T7OQ0cg5NH3XRUle+cQ3qvY+hsqsbhh
+	7oaE62Of76a9LWuiBcNlebwT+uojBwep5feNs0FB+Zj/HbLkLJSDsXL/OhrenCd/6o9lSZo0KYH
+	SsruEMBlCIzaaVCA28bh5g/T7hPZYIR6AsEJw0MPWgYiJEDtSvm1nQ43qtBQg5+t3XFSGvzPSao
+	A5zm+B70L19ejRUkeYO6G7tLTMp3QYa/BwttxLWhsptglRo4k1PYTVJ2sdqhij33VbH7qEZKGTC
+	lTEpkqL73paZf4+wlN6XiMeshR3gCOQ64gzGTzbQ3bhITENZwcAPIgjBpnjeNi125IwkxOMlLJq
+	QzDdKDCPJc4QTsR1W4cRoK7l/vWQ1Wf6E56pzQxk1r6IMSEN3Q3GaE88ok4KfO8hHnwLpWN7QgE
+	NdPeO2rcGbemmU3oz4FMRSg=
+X-Received: by 2002:a05:6870:21ca:b0:49d:c9b9:7509 with SMTP id 586e51a60fabf-4e3d5a435b3mr10288618fac.13.1796691994830;
+        Mon, 07 Dec 2026 17:06:34 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:a::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c097ada5sm8452279fac.12.2026.12.07.17.06.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 17:06:34 -0800 (PST)
+From: Leo Martins <loemra.dev@gmail.com>
+To: linux-btrfs@vger.kernel.org,
+	kernel-team@fb.com
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH v3 0/3] btrfs: don't lose fsynced data to a transaction abort
+Date: Mon,  7 Dec 2026 17:05:57 -0800
+Message-ID: <cover.1796691770.git.loemra.dev@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,135 +96,53 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.999];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.80
 
-For multi-stripe profiles (everything other than SINGLE), they all have
-some requirements on where the stripe can land:
+Fast fsync can sync a file extent item and its checksums to the tree
+log while the ordered extent is still waiting to update the subvolume
+tree. If the transaction aborts in between, replay can restore a file
+mapping whose blocks were overwritten after fsync returned.
 
-- For DUP, all stripes should be on the same device
+Patch 1 fixes an older fast fsync bug that the error path in patch 2
+would otherwise make worse: an fsync that runs while another fsync's log
+isn't on disk yet can skip logging and return 0, because the ordered
+extents the other fsync logged are hidden from it. If an ordered extent
+that fast fsync logged fails to complete, patch 2 preserves the log for
+replay, and for a COW write keeps the new blocks out of the free space
+cache. Patch 3 refuses NOCOW writes after a filesystem error, so they
+can't overwrite logged data in place. That covers a preallocated range
+the failed ordered extent left unwritten, and an extent shared by a
+reflink that the cross-ref check can no longer see after an abort.
 
-- For RAID*, all stripes should be on different devices
+The series is based on for-next, which has Josef's "btrfs: data
+integrity fixes" v3 [1]. Patch 2 describes the fast fsync prerequisites.
 
-Add such check to tree-checker, so that we can reject stupid chunk
-layout, e.g. RAID1C3 with all stripes on the same device.
+Changes in v3:
+- New patch 1, for the problem Sashiko reported on v2 1/2 (Filipe):
+  once the IOERR check returns -EIO, a concurrent fsync could skip the
+  ordered extents marked logged before it. The same skip happens without
+  this series while an fsync's log sync is in flight.
+- Patch 2: declare disk_bytenr and disk_num_bytes in the branch that
+  uses them (Filipe).
+- Patch 3: add Filipe's Reviewed-by.
 
-Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
-Link: https://lore.kernel.org/linux-btrfs/20261207140632.2586581-1-piyus@iiitd.ac.in/
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/accessors.h    |  4 ++--
- fs/btrfs/tree-checker.c | 47 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 49 insertions(+), 2 deletions(-)
+v2: https://lore.kernel.org/linux-btrfs/cover.1796341585.git.loemra.dev@gmail.com/
+v1: https://lore.kernel.org/linux-btrfs/54da67463c57f41302f8456a8a7a1190dcb65ae2.1794266796.git.loemra.dev@gmail.com/
 
-diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
-index 8938357fcb40..4f35c46bf1a1 100644
---- a/fs/btrfs/accessors.h
-+++ b/fs/btrfs/accessors.h
-@@ -187,7 +187,7 @@ BTRFS_SETGET_STACK_FUNCS(stack_chunk_sub_stripes, struct btrfs_chunk,
- BTRFS_SETGET_STACK_FUNCS(stack_stripe_devid, struct btrfs_stripe, devid, 64);
- BTRFS_SETGET_STACK_FUNCS(stack_stripe_offset, struct btrfs_stripe, offset, 64);
- 
--static inline struct btrfs_stripe *btrfs_stripe_nr(struct btrfs_chunk *c, int nr)
-+static inline struct btrfs_stripe *btrfs_stripe_nr(const struct btrfs_chunk *c, int nr)
- {
- 	unsigned long offset = (unsigned long)c;
- 
-@@ -215,7 +215,7 @@ static inline void btrfs_set_stripe_offset_nr(struct extent_buffer *eb,
- }
- 
- static inline u64 btrfs_stripe_devid_nr(const struct extent_buffer *eb,
--					 struct btrfs_chunk *c, int nr)
-+					const struct btrfs_chunk *c, int nr)
- {
- 	return btrfs_stripe_devid(eb, btrfs_stripe_nr(c, nr));
- }
-diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
-index 89eaf7e724a5..4c559bedf273 100644
---- a/fs/btrfs/tree-checker.c
-+++ b/fs/btrfs/tree-checker.c
-@@ -956,6 +956,48 @@ static bool valid_stripe_count(u64 profile, u16 num_stripes, u16 sub_stripes)
- 	}
- }
- 
-+static u64 get_stripe_devid(const struct extent_buffer *leaf,
-+			    const struct btrfs_chunk *chunk,
-+			    u16 stripe_nr)
-+{
-+	if (leaf)
-+		return btrfs_stripe_devid_nr(leaf, chunk, stripe_nr);
-+	return btrfs_stack_stripe_devid(btrfs_stripe_nr(chunk, stripe_nr));
-+}
-+
-+static bool valid_stripes(const struct extent_buffer *leaf,
-+			  const struct btrfs_chunk *chunk,
-+			  u64 type, u16 num_stripes)
-+{
-+	/* Dup stripes should be on the same device. */
-+	if (type & BTRFS_BLOCK_GROUP_DUP)
-+		return get_stripe_devid(leaf, chunk, 0) ==
-+		       get_stripe_devid(leaf, chunk, 1);
-+
-+	/*
-+	 * Other multi-device raid profiles should all have their stripes
-+	 * on different devices.
-+	 */
-+	if (type & (BTRFS_BLOCK_GROUP_RAID0 |
-+		    BTRFS_BLOCK_GROUP_RAID56_MASK |
-+		    BTRFS_BLOCK_GROUP_RAID1_MASK |
-+		    BTRFS_BLOCK_GROUP_RAID10)) {
-+		for (int cur = 0; cur < num_stripes; cur++) {
-+			const u64 cur_devid =
-+				get_stripe_devid(leaf, chunk, cur);
-+
-+			for (int prev = 0; prev < cur; prev++) {
-+				const u64 prev_devid =
-+					get_stripe_devid(leaf, chunk, prev);
-+
-+				if (prev_devid == cur_devid)
-+					return false;
-+			}
-+		}
-+	}
-+	return true;
-+}
-+
- /*
-  * The common chunk check which could also work on super block sys chunk array.
-  *
-@@ -1143,6 +1185,11 @@ int btrfs_check_chunk_valid(const struct btrfs_fs_info *fs_info,
- 			type & BTRFS_BLOCK_GROUP_PROFILE_MASK);
- 		return -EUCLEAN;
- 	}
-+	if (unlikely(!remapped && !valid_stripes(leaf, chunk, type, num_stripes))) {
-+		chunk_err(fs_info, leaf, chunk, logical,
-+			  "invalid stripe(s) found for type 0x%llx", type);
-+		return -EUCLEAN;
-+	}
- 
- 	return 0;
- }
+[1] https://lore.kernel.org/linux-btrfs/20261120-b4-btrfs-data-integrity-v3-0-4de4b91b826e@toxicpanda.com/
+
+Leo Martins (3):
+  btrfs: don't hide logged ordered extents from fsync
+  btrfs: fix loss of fsynced data when ordered extent completion fails
+  btrfs: refuse NOCOW writes after a filesystem error
+
+ fs/btrfs/file.c         |   3 +-
+ fs/btrfs/inode.c        | 100 ++++++++++++++++++++++++++++++++++------
+ fs/btrfs/ordered-data.c |   9 ++--
+ fs/btrfs/tree-log.c     |  31 +++++++++----
+ 4 files changed, 116 insertions(+), 27 deletions(-)
+
+
+base-commit: 418f7723b545cf064fc584529710b28d1347188e
 -- 
-2.56.1
+2.53.1-Meta
 

@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772198;
-	b=qkfM63Qp7JqOZSlf+W5+4Pjd6v7+yes9wzqEugDId/mQmI2f6M4wXzebi9lxptQEXPOI
-	 GSJgprSv43gL9y2zN7qSa9bTkeUJmDsO5Y7frKy9R6ifenj/Uh7y3aEqEPVnk+QGcloA/
-	 XUcP8+fgv23J7zwv+CZQwS9akNuBfZTpK3Y6U0tU1I7lgRX1hoyBHUxxZ9B5Jog7J5oF5
-	 klymwGKp6m/eAFK4sOJGCp2RYT2V0aCZO0VTPK39pTq3qAnbHHMEHMaerjrWLPIS57fQq
-	 SS+uDvF9f0zbY/Bk+lA3+0dn/l3+GReF/pg0Q7GxlXCRLPmcrF1RpYC+2YdLNrQVO6g==
+	t=1796772738;
+	b=h1sm+U1AdADlpb36eGdzkvvGQtkhD/201usTFtklawaJpGZbSjQMC8M2BPI9uBlwnUsV
+	 TnzSwMdq8voIVlh0GKntKkmfCWDSRJpDSbS1mspPTXvH4LsMmZuz5n+gWvj7ph95Z7yCw
+	 W6Xd2ybnLtmL3L3mPVgARmlbWUQ0dMi2AlN83MRZibEKzESjMwh1bsGxoaiRJ17dRjKno
+	 v0WBKVrN6VMosTTux9UJfWYnpa0f7ISi/cOSQaVQ2NCAcUjCbZg/DoKW+l3wKUB3+S9wg
+	 gOaQHNhv8JFKTK9ieFWPcgFtExKSj7/wxFkIG9jjX+SqkV/CDNgTRJw7YZMB/qxA8Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772198;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:References:Content-Language:
-	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
-	b=sqEngbYo6L5qV95rRNPQ0fRjoKyz/8i/VoG872zNLzj2BS4CKz8hCRPdIx3Uw4VGCexp
-	 JJbGAgSAMrgJdgI7lhFl19HvHJkwzuuvVOK76Dn0pGYpaOSCvwjL7AaLkzrda07XPwUun
-	 iBeEVhLW0BK7BSanxGOIVMXYxjqbv+HZSBV9yZrQaJ2Nfam+IamOjeOup07nUQ80+S8Yy
-	 TBwcFFvoQl0bM1pabifasC49GVYbwtOrXEXBeEJKqvoQb617SkDev0XvsOMQB96w2y28f
-	 a4VkYegnecu9peoWFjVSaJDilHG32NeUjSQBbXMU2dxqUkHsjWzf2fnnLQb+I+zgjWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772738;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
+	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=ED/C/ApDe5at6Q5kDvTUrI3O09ei/irt619q8Mt2foU=;
+	b=hQJcXj8RASsMJ9k3cqr2AMF24y1NOANnpF47A7RFX+rMHmzISaFSn+ZGl9uqVKfdGCLn
+	 3JiFuqNqh2MQOZcZsn1iRE2xgNzUbn7L1htsrge6eQeOPehHu8B7Lc6BklSdwjySQSUIc
+	 8ukMFvHWuGE493QLtNYj5N8RdDx+XrIfL47K4NBupzchg9NjLrYx2kJraVzmBCwSObLqn
+	 NSuiGELCzu5ZakUL2dttYHgc2uUqFdZKETgTojJ2JrSJkdMjs3M17bzjuYS9MyKT5Pqni
+	 ADBBK6yBw1xNlAtaZryJSCJGjQkauHfswi/tOcpRYbcpZTxEnNiAnoaSqn+T3n6zuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OdGp3prA;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=tEVj+Her;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=tEVj+Her;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BD1606A688
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 23:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5BD1606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72863606A33C;
+	Tue,  8 Dec 2026 23:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72863606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OdGp3prA
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so2423627a12.1
-        for <linux-btrfs@vger.kernel.org>; Tue, 08 Dec 2026 15:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796772196; x=1797376996; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:to:from:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
-        b=OdGp3prAFuWsGFBa8puRjtGN2JqJ/80EQ3CVlUUFYuahS+7/CNjld5nCDruny0eQwV
-         /Sv9pJKYk04Bcz9VAgUElhrtOe28GsSnA6PVJSpW2RziPwxFxbBTsK68x6NsH+4fQQ8q
-         urh1HoOhH3J3KPQc2HD4bneKv21iFWclsbeINzLQSuQRgRNu3xK5E+HUvNd/zxQhOVMK
-         ZjJEz2QeiVsmG8UKNgEDHgEJRqwoXebb2q9x46T1bQ0D/l5z4tFTHE8TiTqUQHXzYR3u
-         DiF2egj9hQDDCZFoKtbKtYTsMpi0bFhUc0PKXviqj/Az6lj7XCiiLBPqRjX2IqBjPGmQ
-         MsyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772196; x=1797376996;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:to:from:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
-        b=X2sUVS1Ve5YZyHegeaa9v2NjCI/qzrJvwAKkaemfRnDOqyf/L0reZ9lfKJSU+sRSo2
-         rvSA/uYGzMlabjHDeRLVKgP25brlz8V8XGSrBqMDRGMj34I4KrQnRf7CHryP5H3NYuSm
-         2cJV0EPXo3lCfuozS2adlFMnSIxK3j2y474RkAryUOHqAMKGeIUvQVRIhT1EoLV/TT16
-         sGSP3S0bbfqLZvNn9NFR0i965BrmmSp0JdVjAFIKPiwX5FNHW4IGsFYgyZbonwMWD7Qs
-         /A6D6qbEF9IL6PPZbjZMYFXqcZHai1CQgcfifFYobPNL16JEJw9eD/axWifZrJPIJX8A
-         80fg==
-X-Gm-Message-State: APuU4Z/DmCIOKpuGm0+VYaNvPGGD5+ZoqwSTaFxkyLt2xefudf9s4nW4
-	QTUJ193qdJB8bEohou+lD29x5rxu3nYcdDFPToccc04ZV+ObX69kugtqKyesKKA6tJW22SFjDBj
-	//YrNCEnJ7w==
-X-Gm-Gg: AZFdTZfoQrTWWL6WRbOc/PwxIYFyvIo6O4C7ZRX0OvOFvDMPQbSXApifxUH4KL20HT/
-	V4PD8cbyH4txD58gps7YCrjCsJxW4VLm/RPvTmteOYrvyTXverCUqiBsEFraSugABIjHgwuNrgY
-	I/u48eNYthn80nK8+7WegygW6krDXaqBPVd7qq0OygKXOhnTPLrpuXKIcWtDfy4IkQhfJA4iv7l
-	/MjIuf5m03NkZPKgFc1+SoX/TtSaKxDdkMHFAMKME9EXfg0P0eMdDuf9LzWI5D9IMNurRPpAz2W
-	OHiRfL9GqzzOWF7lIsOZqLInCIy5jgchFjSJU8yg05qNPtJj1wETZUxR552HuxXVzcaWAcQbxgq
-	yjsCrJDQ8XeyZbLOVW5IORlDPxgII7grWutNR9tHz16eRmkLFBsHBljoDbyV5Q5ym+xCJaSBZ+G
-	djkrbuNU1HKgUOGeYz36VPPP6x9bubQY8rPqPZCISNf62aS0w4pmiubmsxHR92PbJOKg5kwFwCl
-	HbwBgoEnyFUicvJ1YVy+vE5u7scgVHwGN5Kmvzv5SzUt9W0cgIE9B440FOlIPD7DFBB2zCudSTK
-	4XmrWaJc1ARtubNB0BDs
-X-Received: by 2002:a17:906:d54a:b0:c25:5159:6a25 with SMTP id a640c23a62f3a-c5576f7b4acmr320085066b.6.1796772196001;
-        Tue, 08 Dec 2026 15:23:16 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873440280sm258254a91.3.2026.12.08.15.23.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 15:23:15 -0800 (PST)
-Message-ID: <1a79d045-41e1-4e52-9151-f5e793d39d20@suse.com>
-Date: Wed, 9 Dec 2026 09:53:10 +1030
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=tEVj+Her;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=tEVj+Her
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B16E21FEFD;
+	Tue,  8 Dec 2026 23:32:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796772735; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ED/C/ApDe5at6Q5kDvTUrI3O09ei/irt619q8Mt2foU=;
+	b=tEVj+HerMQhxLhlHIrHOWAIaZJWT0Y1eGacNbX50NzueCrgDjAtQg0hlSu635ee54HgMnL
+	QjrXtR9xMyf7fQrZPPouNxyalAc1rBvG9rDqYZ8728Nx27gJI7/2Cp2qirUld0Am7kId3t
+	YH6gtzejkxa0QkzqO5pwLsTW0Ip3NBw=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796772735; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ED/C/ApDe5at6Q5kDvTUrI3O09ei/irt619q8Mt2foU=;
+	b=tEVj+HerMQhxLhlHIrHOWAIaZJWT0Y1eGacNbX50NzueCrgDjAtQg0hlSu635ee54HgMnL
+	QjrXtR9xMyf7fQrZPPouNxyalAc1rBvG9rDqYZ8728Nx27gJI7/2Cp2qirUld0Am7kId3t
+	YH6gtzejkxa0QkzqO5pwLsTW0Ip3NBw=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EFEF41339F;
+	Tue,  8 Dec 2026 23:32:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 8vE+AnuTGGvrfwAAD6G6ig:T2
+	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 23:32:13 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: [PATCH v3 1/2] iomap: don't rely on bi_vcnt when copying back bounced reads
+Date: Wed,  9 Dec 2026 10:01:52 +1030
+Message-ID: <5106ca7b00ca37b9b9f2db15a142d346598a9631.1796772463.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796772463.git.wqu@suse.com>
+References: <cover.1796772463.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,65 +91,164 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] btrfs: always bounce direct reads for inodes with
- data checksum
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org
-References: <cover.1796766946.git.wqu@suse.com>
- <f6ee4c839b499a55b74425ab554b775b3386e4fc.1796766946.git.wqu@suse.com>
-Content-Language: en-US
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <f6ee4c839b499a55b74425ab554b775b3386e4fc.1796766946.git.wqu@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.999];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,sashiko.dev:url];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
 
+After commit 641864314866 ("block: don't initialize bi_vcnt for cloned
+bio in bio_iov_bvec_set()"), we can have a bio with bi_vcnt as 0, if a
+bvec iov_iter is passed in for dio:
 
+ iomap_dio_bio_iter_one()
+ |-bio_iov_vecs_to_alloc()
+ | Returns 0 for a bvec iov_iter
+ |
+ \-bio_iov_iter_get_pages()
+   \-bio_iov_iter_set()
+     Only points bi_io_vec to iter->bvec, bi_vcnt is still 0.
 
-在 2026/12/9 08:49, Qu Wenruo 写道:
-[...]
-> @@ -541,6 +547,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		goto unlock_err;
->   	}
->   
-> +	/* Bounce buffer allocation can block, only needed if we really read from disk. */
-> +	if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(inode)) &&
-> +	    em->disk_bytenr != EXTENT_MAP_HOLE && !(em->flags & EXTENT_FLAG_PREALLOC)) {
-> +		btrfs_free_extent_map(em);
-> +		ret = -EAGAIN;
-> +		goto unlock_err;
-> +	}
+Then if the bounced read is split into multiple parts, e.g. the original
+read is 128K, but split into two 64K ioends due to memory allocation
+pressure and bvec size limits.
 
-Sashiko is being unreasonable recently. It previously rejects the early 
-check, mentioning hole/preallocate reads should not be rejected.
+Now we are ending the second 64K ioend, which is backed by 16 bvecs,
+each contains only a single page (caused by memory pressure where we can
+not allocate large enough folios):
 
-Now with the new check it complains about this check is too costly.
+ iomap_bounce_read_end_io()
+ \-iomap_ioend_unbounce()
+   |-iov_iter_bvec()
+   | nr_segs = bi_vcnt = 0
+   |
+   |-iov_iter_advance(size = 64K)
+   | \- iov_iter_bvec_advance(size = 64K)
+   |    Never go beyond nr_segs bvecs, so it never leaves bi_io_vec[0].
+   | Now iov_offset is 64K, but bv_len is 4K.
+   |
+   \-copy_to_iter()
+     \-_copy_to_iter()
+       \-iterate_bvec()
+         |-p = bi_io_vec[0]
+         | p->bv_len is only 4K
+         |
+         |-offset = p->bv_offset + skip
+         | Now @offset is 64K
+         |
+         \-kmap_local_page(p->bv_page + offset / PAGE_SIZE)
+           Now we are mapping the a page that is 16 pages after
+	   the bv_page, out of the bvec boundary.
 
-What the heck is going on?
+Fix it by walking the original bio with a bvec_iter built from the
+ioend (BVEC_ITER_IOEND()), which does not depend on bi_vcnt, and copy
+into each single-page bvec with memcpy_to_bvec().
 
-For now I'm ignoring this review comment, and I still believe this is 
-slightly better than even rejecting hole/prealloc reads.
+Also enhance the error handling so that unexpected cases are hit, e.g.
+the bounced read is before the original bio range, error out and mark
+the original bio as error.
+
+This is exposed by Sashiko when reviewing a btrfs patch, where I was
+implementing something similar to iomap_ioend_unbounce(), with exactly
+the same iteration code.
+
+Link: https://sashiko.dev/#/map/288515
+Fixes: df7ed21685d5 ("iomap: better read bounce buffering support")
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+ fs/iomap/ioend.c | 44 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 14 deletions(-)
+
+diff --git a/fs/iomap/ioend.c b/fs/iomap/ioend.c
+index 4da248ff99f8..b50fc89f5d66 100644
+--- a/fs/iomap/ioend.c
++++ b/fs/iomap/ioend.c
+@@ -525,36 +525,52 @@ void iomap_bounce_read(struct iomap_ioend *orig_ioend, unsigned int minsize,
+ }
+ EXPORT_SYMBOL_GPL(iomap_bounce_read);
+ 
+-static void iomap_ioend_unbounce(struct iomap_ioend *orig_ioend,
++static int iomap_ioend_unbounce(struct iomap_ioend *orig_ioend,
+ 		struct iomap_ioend *ioend)
+ {
+ 	struct bio *orig_bio = &orig_ioend->io_bio;
+-	struct iov_iter to;
++	struct bvec_iter iter = BVEC_ITER_IOEND(orig_ioend);
+ 	struct bio_vec *bv;
+ 	int i;
+ 
+-	iov_iter_bvec(&to, ITER_DEST, orig_bio->bi_io_vec, orig_bio->bi_vcnt,
+-			orig_ioend->io_size);
+-	to.iov_offset = orig_ioend->io_bvec_offset;
+-
+ 	if (ioend->io_offset != orig_ioend->io_offset) {
+-		WARN_ON_ONCE(ioend->io_offset < orig_ioend->io_offset);
+-		iov_iter_advance(&to, ioend->io_offset - orig_ioend->io_offset);
++		if (WARN_ON_ONCE(ioend->io_offset < orig_ioend->io_offset))
++			return -EIO;
++		bio_advance_iter(orig_bio, &iter,
++				 ioend->io_offset - orig_ioend->io_offset);
+ 	}
+ 
+-	/* copying to pinned pages should always work */
+-	bio_for_each_bvec_all(bv, &ioend->io_bio, i)
+-		WARN_ON_ONCE(copy_to_iter(bvec_virt(bv), bv->bv_len, &to) !=
+-				bv->bv_len);
++	/*
++	 * Walk the original bio with a bvec_iter instead of relying on bi_vcnt,
++	 * which is not set for bio_vecs borrowed from a bvec iov_iter.
++	 */
++	bio_for_each_bvec_all(bv, &ioend->io_bio, i) {
++		u32 copied = 0;
++
++		while (copied < bv->bv_len) {
++			struct bio_vec dst;
++			u32 len;
++
++			if (WARN_ON_ONCE(!iter.bi_size))
++				return -EIO;
++			dst = bio_iter_iovec(orig_bio, iter);
++			len = min(bv->bv_len - copied, dst.bv_len);
++			dst.bv_len = len;
++			memcpy_to_bvec(&dst, bvec_virt(bv) + copied);
++			bio_advance_iter_single(orig_bio, &iter, len);
++			copied += len;
++		}
++	}
++	return 0;
+ }
+ 
+ void iomap_bounce_read_end_io(struct iomap_ioend *ioend, struct bio *orig_bio,
+ 		int error)
+ {
++	if (!error)
++		error = iomap_ioend_unbounce(iomap_ioend_from_bio(orig_bio), ioend);
+ 	if (error)
+ 		orig_bio->bi_status = errno_to_blk_status(error);
+-	else
+-		iomap_ioend_unbounce(iomap_ioend_from_bio(orig_bio), ioend);
+ 
+ 	bio_free_folios(&ioend->io_bio);
+ 	if (bio_integrity(&ioend->io_bio))
+-- 
+2.56.1
+

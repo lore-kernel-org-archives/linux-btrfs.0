@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731064;
-	b=k4JVMY613MzXhLFeXE1gBwGDhQhk/IJ2OR3wkvxcHqeZibYJ3gnPItxQdmavP0jHpUa/
-	 rPH8Q7J9KjZkypbF4H+IBm0wZbt9dnCAeJagzVDdxysgqJRBQUJ77vFUsCSozxX5Hclu7
-	 X//NlwtBvA/LrhL65TYIsjXBBFJfRRf9MpkmHBXHOgXLxCe3Gxh/UWMCGgxQu++X+f41s
-	 Yxe2HNVvWoQWbQVy5p+yEiO6TEuf5dixyhscPd2DwpNSaKQNkYZfT1sAJPHUKjAglzlNM
-	 c5h7jwBNFp8O65ieTFuToQH5ejHjxmslGgDnnALauflzEe03SheYcRmNkqeynho+Uag==
+	t=1796731067;
+	b=PBK6T1a3BEEFteBhwtF5ZIVroBumCOobbPgh3ioHExooGGKwYxmqwTasQjvR51vvPBgV
+	 syNAm4W7vdWs/m7MYbeJ9EZ7cVzzsfIz/MhRsx7MBwAVf9tnQnRMEEXYmRImLWTywiQd+
+	 NvBJC1nFZ0Ueh/Low3HsbXtJAip3ChgOong8dcBV2CQCLXmlZ7lfEq7yw2+rnvC/bqruZ
+	 Lf0Mu1GmrxCDgdZXAlzIqbQe7y4xKlKQZFGDM7CJ1w+zI+mxWzCYSlOozCjPn4vTT5fUT
+	 VtkYtVJ3RCR9jtk/PEkux+HK9FTUIGD0BGxlZASfshxE7Oz2ryu9hDUSlIVMhVfv1Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731067;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=/V8zdbIGIWlgcUOTwn9ZSfMr/eA8BvMpCm+SyOFTpkE=;
-	b=QAGtDdNYQXsBf3kZjxcRLAT4YPuDUIf2Rka8T55wmoSAyjNBdq5LVWl0eVODz0oWfMvb
-	 QuD6UGTWO1S/wLiKgkeuAa7wGgiKMcRZbdTqzQm80YbqF69w+cTaKB6VE2y18oI9gdhno
-	 kRQRvhffksaXQNRrqYOcYeFR2Tv9cMPGNHEbUGZDhvX1XY55zZv91HBx1yIdmnzLysgxi
-	 YNNqMNtdjJ/anReUxh36En9+J++uwbIm9NAwu8OY0rQEh2f52demmAzi31z8GRGpsZBRX
-	 MPrKIwDuqhlgYuf93lQp4U0+Whlic4A5KcXjwtAgYWD+B29HbHxoNFrNRM+ronX69dQ==
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=Lldhv1NnQCAZiR5BwM+4q6eCRzKd4/QFmPiZzuPKhd8=;
+	b=zAaVnMzpdgObmejLJD8Zz16WruqTRRe4nnQNJH7v0GKUI2SBGnIzryGpalFXSfToWmH1
+	 Aaw7/G8Zx0ZFVpVfcpJYoTUY0FoSYjUHJDhLyIiGj81UPkmeHV7tPMCPFYYx9a29aYSMz
+	 XL3yEFi7lEAzCzJoYC/w34giVj4qs7ns1bhMGjl2Ex8VUelxzivwMfT8rmAfKJGpHKJZ5
+	 b5Y8cK11j29Z0rT6YW5b7xSmNabsg0OY5otpyxR48oidWh3UqQythKBTj00YWMkXKdEe7
+	 MzDGLhwVmj8++9CIGz2QtPqr44OzzndJVFT89sr8Wo8o9RHTpxi6JpQtll0SZFzDKxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=c0h+HYHz;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=SxV6Xviu;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932DC606A335;
-	Tue,  8 Dec 2026 11:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932DC606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C11606A33B;
+	Tue,  8 Dec 2026 11:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C11606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=c0h+HYHz
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=SxV6Xviu
 Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jkHXH1PKQz4yjSh;
-	Tue, 08 Dec 2026 19:57:35 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jkHXT2666z8Xrrd;
+	Tue, 08 Dec 2026 19:57:45 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796731055;
-	bh=VBV0NxUfY37RbJZbFWPZK/SZLhaHqoACAvSqzjEL36U=;
-	h=Date:From:To:Cc:Subject;
-	b=c0h+HYHzH50VEhpNrc9+NLsCMUbBO9sf3ltd+XBUcHOpR+irAFqkBRVf08qqxcvQu
-	 9HGji2Pb3HSvfG/gxMl6fc4b/NpE0ZXFOZVTD83xctd5soNMHQdOCT9XtBO0wMgXcw
-	 lo5mbmNn5IXDosrnGuOByvZ9vITHDsYyX4+yP5/weaexBncX+0nsDnMt06Ipd+c2hk
-	 p0FjQ+6HJ60Xgtn1g1ffVzawfLvUaoaiFO9Rr3MpIymOG6g4zI1+FvCidYG79HkyeQ
-	 L6sbbGRm8PXKkp3Wg3uSjqz/ZKgNGq1JjvMp5Cy2BBFDIh14q6hd1AD0JyCmGK/NMj
-	 3baOqC/aw2LSw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl1.zte.com.cn with SMTP id 6B8BvTqq033505;
-	Tue, 8 Dec 2026 19:57:29 +0800 (+08)
+	s=z202610; t=1796731065;
+	bh=ekreDLDMQKUvbLxkrpgZ4FxFEkvqdtgLKiZRLWWWAc8=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=SxV6XviutY0e3HyPqRD7CAXMoehi+rpKDmJ+XGEJrzoKbvXi6i60aWosMIFoJDFKf
+	 WvGUCUaYi6jvecNZDKvzvaETe8qObgE7Ze6WmDYaJ3Ai+C0r7glnGTmZRCxaWgE13M
+	 x4mX5pq9OjiJPXsGCmvnc9dGo4or82mf4sjg42jDVYYy4kgLYbwiQ5Q67r8l7adHSX
+	 RHIdZgsKw4vJDvwGSQzd/D/5gIo/TMqAOYi6CLc0Lt0ki5GozYFJHyDGS+epNXKAn6
+	 EI8nw20NhSYFi4G64Qe/saHyAi/oQChXBnZGwpvPbc08GJVwnV2JlIFs3AiPG08iy9
+	 bFD2lYL1nxxtQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6B8BvdD7033603;
+	Tue, 8 Dec 2026 19:57:39 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
+Received: from mapi (xaxapp02[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Tue, 8 Dec 2026 19:57:32 +0800 (CST)
-X-Zmail-TransId: 2afc6b17f0acfd4-2cdb9
+	Tue, 8 Dec 2026 19:57:42 +0800 (CST)
+X-Zmail-TransId: 2afa6b17f0b6119-2eefb
 X-Mailer: Zmail v1.0
-Message-ID: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
-Date: Tue, 8 Dec 2026 19:57:32 +0800 (CST)
+Message-ID: <20261208195742041QL-je2BSMR-AuETz0bZPy@zte.com.cn>
+In-Reply-To: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
+References: 20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn
+Date: Tue, 8 Dec 2026 19:57:42 +0800 (CST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -73,60 +76,69 @@ Mime-Version: 1.0
 From: <shao.mingyin@zte.com.cn>
 To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
 Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
-Subject: =?UTF-8?B?W1BBVENIIDAvNF0gYnRyZnM6IHNtYWxsIGZpeGVzIGZvciBkZWZyYWcsIGZzbGFiZWwgYW5kIHN1YnZvbHVtZSBzeW5j?=
+Subject: =?UTF-8?B?W1BBVENIIDIvNF0gYnRyZnM6IHJldHVybiBhIE5VTC10ZXJtaW5hdGVkIGxhYmVsIGZyb20gRlNfSU9DX0dFVEZTTEFCRUw=?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B8BvTqq033505
+X-MAIL:mse-fl1.zte.com.cn 6B8BvdD7033603
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:35 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:45 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B17F0AF.000/4jkHXH1PKQz4yjSh
+X-Fangmail-MID-QID: 6B17F0B9.001/4jkHXT2666z8Xrrd
 
-This series fixes four independent defects in btrfs.  Each patch is
-small and self-contained, and there are no dependencies between them,
-so they can be applied in any order.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-The patches are ordered by importance, with the two two-line fixes
-first; the one that needs the most context is last.
+btrfs_ioctl_get_fslabel() copies the label to user space with the length
+returned by strnlen(), so the trailing NUL byte is not included.  The
+FS_IOC_GETFSLABEL contract is a NUL-terminated string in the
+FSLABEL_MAX-sized buffer, which is what ext4 and xfs return, and callers
+are not required to pre-zero their buffer: the bytes after the label
+keep whatever they contained before the ioctl, so a caller that prints
+the label reads past its end.
 
-Patch 1 fixes a defrag with BTRFS_DEFRAG_RANGE_COMPRESS_LEVEL.  The code
-that sets the compression incompat feature compares the raw union value
-(type | level << 8) instead of the decoded type, so "defrag -c zstd:9"
-writes ZSTD extents without setting COMPRESS_ZSTD in the superblock and
-the feature set no longer describes the extents.  Regression from
-fc5c0c582587; two lines.
+The same problem was fixed for erofs in commit d6250d49da4d ("erofs:
+include the trailing NUL in FS_IOC_GETFSLABEL"), which describes the
+uninitialised memory read.  Fix btrfs the same way: copy len + 1 bytes
+and, in the too-long case, terminate the label at BTRFS_LABEL_SIZE - 1,
+where the byte is not a NUL either.
 
-Patch 2 fixes FS_IOC_GETFSLABEL, which copies only strnlen() bytes and
-returns a label without its trailing NUL, leaving the caller's buffer
-unterminated.  ext4, xfs and erofs all copy len + 1, and erofs fixed
-the same bug in d6250d49da4d.  Two lines.
-
-Patch 3 fixes the swapped PEEK_FIRST and PEEK_LAST of
-BTRFS_IOC_SUBVOL_SYNC_WAIT: the two peek modes read from opposite ends of
-the FIFO dead-roots list, so a caller that waits for the id returned by
-PEEK_LAST returns while newer deletions are still queued.
-
-Patch 4 makes BTRFS_SUBVOL_SYNC_WAIT with WAIT_FOR_ONE return success
-when the waited subvolume has just been deleted; it reports -ENOENT
-today, which is indistinguishable from an id that never existed and
-breaks the delete-wait-reclaim flow of backup tools.
-
-Testing: each patch was verified with an unpatched and a patched kernel
-under QEMU/TCG on next-20261204 (7.4.0-rc5); the observed values and the
-test setup are in the individual patches.  Patch 2 was also re-run
-independently with a second setup.
-
-Shao Mingyin (4):
-  btrfs: defrag: set the compression incompat flags with a compression level
-  btrfs: return a NUL-terminated label from FS_IOC_GETFSLABEL
-  btrfs: fix swapped PEEK_FIRST and PEEK_LAST of subvolume sync wait
-  btrfs: return success when the waited subvolume is gone
-
- fs/btrfs/defrag.c |  4 ++--
- fs/btrfs/ioctl.c  | 36 ++++++++++++++++++++----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
-
+Fixes: 867ab667e743 ("Btrfs: Add a new ioctl to get the label of a mounted file system")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=-1) with a 512 MiB
+btrfs image created by mkfs.btrfs 5.4.1, using a static init as PID 1.
+The init mounts the image, sets the label "LBL0182" with
+FS_IOC_SETFSLABEL, fills a 256-byte buffer with 0xAA, calls
+FS_IOC_GETFSLABEL and prints the returned bytes:
+
+  base:  4c424c30313832 aa aa ... (7 label bytes, no NUL)
+  fixed: 4c424c30313832 00 aa ... (label plus the trailing NUL)
+
+Both runs returned the label correctly and printed exactly one RESULT
+line; the base kernel left the byte after the label untouched, so a
+caller that does not pre-zero its buffer gets a string that is not
+terminated, while the fixed kernel returns the NUL-terminated label that
+the ioctl contract (and ext4, xfs and erofs) promise.  Neither run
+produced a kernel warning or crash.
+
+ fs/btrfs/ioctl.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 570f794d3fa2..813ed284683d 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4148,9 +4148,10 @@ static int btrfs_ioctl_get_fslabel(struct btrfs_fs_info *fs_info,
+ 		btrfs_warn(fs_info,
+ 			   "label is too long, return the first %zu bytes",
+ 			   --len);
++		label[len] = 0;
+ 	}
+ 
+-	ret = copy_to_user(arg, label, len);
++	ret = copy_to_user(arg, label, len + 1);
+ 
+ 	return ret ? -EFAULT : 0;
+ }

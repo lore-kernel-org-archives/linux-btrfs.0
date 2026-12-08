@@ -1,96 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692001;
-	b=5MrLjFMCPF+Y0c55aIHRHvzu1NqxojiEiuFyWmel0S6wZaBogEZZA5x41R8jJZnB+ndB
-	 INfGzktEDUe6B1ehdJ0Qshxq3FIFcJf3Hpee5wA66wdAMw6LpvzPxR6uuCWubao8ny50Q
-	 Tj+yOX/VKHjfVopsQQtL8+YMFj3qAohfVRFm+8ERjzW0aGZN3yOgCzocdqBerSxnA1PO4
-	 4goiZ0EONUmEAX9Wtij7FLb3BP/LuBiwXMgEcl/od//nUT/MXZ10CNgCDB+ABOlF94lxI
-	 rLb6+64cvHTubFxM2lIMTZHXCczVT0E4Bguw7V1yda3HjFRzIgv+0rPElA2LHogx9FA==
+	t=1796692055;
+	b=xBVXg2VaRHK797Ain0cOwOZLlZCZtFgim9cNqtKhgPWOKN5OcLJveVhaeyBohPFYXimg
+	 Ld9MmpwX1nHa+tZjP4XtsF07d0tIfKmgBMvdBtNjISQHCMd3+sG3hLbUjQeDsVd9HvoC7
+	 TsxKStGWNCu2GMEGek1DdJ2NzsB65B7ZrGNLZe6ybrahU4uhbNlp4F74XAjoQRAtP5+Ud
+	 mgeN7ZmNACqSggV5YzL/bUIOXrWt5fqootk3KJVdDJxVsymuymUAk/hzMa6Qx9opCDX00
+	 Xfy3rRNMz9OMmXV8CtCNQ0SANFv2uo+5ui9QwOuhocc1V9VBvDdV7z9FFrZFQ3l+waA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692055;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
-	b=tUy0YWHnIOqixZN/bkey1zDZ9zK2F4qT/v0lTrNC4cophnZ1kgtLnzsEPRpvpZU51XlJ
-	 dRlLWZbBgPWeQQ0KEBYCOEuzRo3I5b8HXn8ONi05IEIZKVoxJVE4YK0MG7L8DOjwS0VUT
-	 CkcciFvqEdXuxgWxLU1cSE2Q2bqJTueWBt93iZtkdXgCrmSFYQcQq7WO6PfgdvHJhb118
-	 Z6m4r7Jm1RNgj4DWdE4ti4tbVcwl490YCC/ETy+RAIKmYTtiAPQ0bc8ah9bNxzJPsQcBF
-	 Va/bOT+AhcYsofdw1mKndnSev2YFIPBM5ylhbnyQf8nyR/qqbQR736I5Fmc7kmNR1/g==
+	bh=lVJ7c6NDSvbv/k8uUnKICpIIhwCqtLQFX/0lRjz3FKU=;
+	b=lAl7W1qpmSRQJZhdaC9PlXzFZBNHcpKYTEvjTDwWzXD1u9O327eR5heJpgrtxFgbRZHY
+	 dZBnlhurqfO9X1CK48cPQJ5XqQP7TbCSyr5C/srLSN2v1MHUIZzndJ9YuIGe64n98BiKH
+	 Qq7Tk9HCjax7nPFcDESEYDWY3406u8sdXuFz0igUbAftjRXlE+ThHePaLeGx5x68Q9U55
+	 jjnA8w0z58yHb/F+Z3cRYXrIMREKgSH2qOT+rocDhQLFyw5IgpOUbehjssXaIUIdgLxrs
+	 L4UEfnz1QEpHyDEPHeWct2OdCSdMFOTRgnarpiockc/9RfIrcyF7EodO4RAyXiTmbBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pXM+wEbi;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=aBuC6nWL;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xWcEbHnT;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250E6606A339
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:06:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 250E6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8193606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8193606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pXM+wEbi
-Received: by mail-oo2-f2.google.com with SMTP id 006d021491bc7-71ad760fdddso1053670eaf.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 17:06:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796692000; x=1797296800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
-        b=pXM+wEbi098KNX22e4zADC4EaKJEk9w4arYn7puv9wsyXUXtYEkwUjzehr9gb38KZE
-         1xQsOW4Ly1XIgRIwfBTUvt0Dzd8Jy1z/cGyZxn93PSoV1j4TAhe+jVK5q8qohfFkE0oR
-         kg+MOwrufP5LbqxNCQClx6jUDuY+SZuPLgjOMC3fUrnWapKcsh5FR58DJKBy4C+cv642
-         8RwwPP8ve7jvtho+DhQ3Pnax28YYl6nWddjGdXS3vym5Ke2qE8hRop2qmmk5BZ6ZrG2R
-         nQ3ST9ZjooTSrTO742DjYlXlnrTBiQAisu2qUtHvQdaNCyJtxoV4gXMWLvNydwHlZ37P
-         Sk3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692000; x=1797296800;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qIaGGaqQZdA3bV0VGZzgdOgo3JsKZ/GAqGQjvPRc9kk=;
-        b=dTSLhCfz2d9rf5OgZMFlFMaatTxR2lJKrtiZ0Z/ATSDOKQvJ4Ksfr7pJFDtF9p90pC
-         5ezPDtnBBqaHp5wSRRNywOULVCTwgBt2UW4HsJa49+LmWfOi53kwDVN1Dn7OdudbBNYs
-         jI52UaOhMAPVJWkv1cUsiNaU0Hr1luXtxpYSRqsg2wSUwJL0WHyQ0OqUjBn/8iHKDCy2
-         WEdjDbjmetSETBqKKqPgMJJNrlss1vi3/z+u1tE3eR1E0ZVO0ZvzNIFOcfHPFpzb86kq
-         K3dnR70VOcJVgE3+51l172o9FD+Bdbb9bWZ6593ODGPX+cb2+zIpMZaoRDaF4VkpcNnR
-         caTQ==
-X-Gm-Message-State: APuU4Z+0px879oNjibKOFfSrjO8C/iky8vhLgjYXj5pEysPOv9qHgLNT
-	rRTQ8mmYG+g6tKZzXafvfTLeLuH847FEnj/XpG+5IQP2xFL4TrJb0UYfMYSsDJ4L
-X-Gm-Gg: AZFdTZeG1e4Nd07wAkkhor9nhzQT3pleb5ngu0MLm1xiOKX68t2a9jdV2EUCchUbKxS
-	m8WQgEF63EgdVYIVFoP0ALCw/GdKPDu52vlc9Vq3vS8qT6UNjYTStU3Xv2EnxdNJ4zt2KClQqh5
-	kF2x1g6R5gCmtzao/D2Z4in9wPDkGIdHVWJupQT4aNklXRIfjKTKH8OQBzYA8gs1Xsp+so4uNcB
-	MRn92VDD3NoIZZctr8gVLS8FOxagifOyoyerj4E5kJLetFSdP77YXkvVNuxWt8GOfpN3R55o1lt
-	dWS2nqrqfzWiuSfTVi/BjS4G3DURqdY2VO76uTkrIx6iKwPJ55O1tCfIWePWlwivjDESYzBq8LF
-	h1P/V+iyf7itfE8J5dLObNhz73YPdvLvRDb32iy11ofXYHhxSQD52lhcYwLaQSpQqkQgQVHuGcB
-	ilQV3jwMpfpCR3sVnecqpzNqxzxBw15/KSUzhc+1NmdPlgz6cFcmM8iK7iPGH0Hxt7tq5DG3jLs
-	yM41zBhKiVVnsH7KEjphJpRLqVdOAtZ6zKMhjnnYlRhYbQdBvaMqW55wBDnxoisrrh1oY/xirQw
-	r23QUxfwmvKbx+rbeR2J9YI=
-X-Received: by 2002:a05:6820:8594:10b0:719:204c:fae2 with SMTP id 006d021491bc7-71bf203dc11mr6756274eaf.28.1796692000110;
-        Mon, 07 Dec 2026 17:06:40 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:7::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef14b2b4sm11676968eaf.13.2026.12.07.17.06.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:06:39 -0800 (PST)
-From: Leo Martins <loemra.dev@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=aBuC6nWL;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xWcEbHnT
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id F30761400044
+	for <linux-btrfs@vger.kernel.org>; Mon,  7 Dec 2026 20:07:33 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Mon, 07 Dec 2026 20:07:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
+	:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm2; t=1796692053; x=1796778453; bh=lVJ7c6NDSvbv/k8uUnKIC
+	pIIhwCqtLQFX/0lRjz3FKU=; b=aBuC6nWLc3OQTJuWYtZ2TcuT4p47TLCQM/2Lx
+	/CNlyosrylK6FhqB8Z3Umt8dyrVcWJX7JvRVu53L69FH7N8zyYkySTVaZoAXPfsn
+	24/qFbITU9JhBVG9ZrPi5zTDK2bGZjSr0I22hxO8Xh4x2lax4NBF12qlmUpJ2VPD
+	24bwdzM9XzL9QQD2yDs2LAxESDFkQC2xhY4fAu0LAFvYhbXlacQH/0g6oF2mvQRL
+	4FhXVJzPRZWmrpQPNpEZ+kNI6VimxuMYDyCOa+ckFkIEvuGH+RuLmPQnXGN2Hl2m
+	GlqaI+VJQFfN6MVkkCNg8DJrQmh5Z2cRsKkO9WhgCIaTCJx3g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:date:date:feedback-id:feedback-id:from:from:in-reply-to
+	:message-id:mime-version:reply-to:subject:subject:to:to
+	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796692053; x=1796778453; bh=lVJ7c6NDSvbv/k8uUnKICpIIhwCqtLQFX/0
+	lRjz3FKU=; b=xWcEbHnTmn2xBkRduG5vCNJ8PcW1p6FtIwyB1lzFedzOBMWtVAz
+	33rL1BTD+Zac/YrZbGMN2I7ECSlmJMtdDyDPIEnAaCfjYyMqcs+X5nXJhXR9iS1S
+	bMzZ26IhcN+fsC18rY5d4lx1FKju1hGgkx+guYhLFuPe43VEWIU8IO/eCUfm8Sj0
+	sPkmtsPpnLqqVp5XMED9NalEnpEFdSnBAs3swqO+vj/26Jb+7omdy7evOa0BdOt4
+	uHaXhflb8gsDYJAfAZ4+u2Q/biIDmZWlIDtToXoJhsU+AqwctdTwZLk+cdyUqmlT
+	VcMw6N81J1JINMa/QAOPNfJmUee0H1qB5cQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796692053; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:tAJGlDeoYv3lhVbvvyJWZPFbUP6+m5NFrKoY4qw52miscFV
+	gaXt3ZrPXLrB3HyFD7K2omHKYllqCCdWkfDdzzw1Dlj0bIyAldNtGP25Oj/FkcZJ
+	9etqE0GukYF+dMjSKP41X+eKM8kcLDA4lRATT/+TSND5qLF3Uz2CcdA2zx9UH+r6
+	GLI3abnzCh+lYrxlI/7w1vXfd+3XHawdVf43JjYU/XTfsbRH7xtpgRmN3rz4zxZz
+	IcyZZ8ewaanW2HFnAYOgxxLZkbrXW6nuYlp0YTE0gLsQBcC8mM0XY1neSKaSuDL0
+	9T1m9zZqH1CFdwtPzLwECHj9k5bxGOlXn1cXf9Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=8;
+	hn=content-transfer-encoding,date,feedback-id,from,message-id,
+	mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Z7gzc0v0skKO8VSc6c4Fst3JONzL4JT9JsoANWxN8WI=:B3oVZP1JszDswZomSsIJbcgpsqxPIAnEu1UXnlQR61o=;
+X-ME-Sender: <xms:VVgXa6Q8dinlV6OE0Ie3ilm-DMGXV7M5T_PET_X6obtMZ6-vPn5Hww>
+    <xme:VVgXa1zJltlbY9jbLARLNAM5xd8Ke5TT6Stj3_tUwwnv14t_IPqlG5yoLpuIbjda9
+    Y067yT6aYFjfjuL-bFRGtWWtiggMt8kvklvMSiDP-07yhlPeeI6TAE>
+X-ME-Received: <xmr:VVgXa1daNbtAZ1TZ4y3J7Q8aXTxVb7f7L4PkdNSY0Mb1w97yI_Z0Jfpj>
+X-ME-Proxy-Cause: dmFkZTGVjF3gitHwFPD3KaciBruXq7Q8Cpimant8DKGRoXwGxqImvQtKKPj2tkXiflb244
+    WxnLCJ7doNaQcnhB/nq0/DeFlLwpven+Eul3tKOPXX+rZLkOg+F/TOG6R/G0X66p/AOrLC
+    ZhkLAHbBDFRiOjsMa52uAPMJLBiuPqGHbBIWvCtc5XjEqh/+JOTW0wiTd0DppZ7Cd5EXZE
+    zACSz2FavMkEsRlecjfyZF2LwIp0i5QjVetBvXuo28e5ZlZWoLvurhHTTK4rBsuVpodhB4
+    hd6FDPowPycFjXoNM3Pl90Kz847Pg351hBu5Ow+28TWeSoLhyY3zymGACljMk4T8awv2XR
+    z9ci7dn9A9y6HYLX29PPNmzhhwUlona12fFUzfBKLni5TCVeKFsoemNGHfPHuux58TpJdU
+    klsYuCSRNlVRgvnYdLBsxq7+zDKkEM5qmR2ARU9vDDtunwN1D858Fi8Fvt+toUpsJe8am2
+    mcDO89+ayFMNb0ilwr9SsXOvhJNVzFBlGLQjJiu2h08+SmoQpfWrOinDtXC5YgnR9rmuDe
+    wbkG4eX/VMmfabyeWK4gjOs50ztgB2qexoQa4j4Ony0hnsByzhluWnPzqh1P6qdygycJj2
+    7dFUMdwRfaiR0nbf6y4GcHOr44tOqAyDNOcV/ArKNp+dXgbg0m8L9XZeMHvA
+X-ME-Proxy: <xmx:VVgXaxLq74bp5fhSIzNBDlG-VZGPm3M6t2YtRvv5kZwIhn2OduzHTA>
+    <xmx:VVgXa2FT0U4aYgLR0k3QPCNHBD1aWF9XMHk-kaJStyUZCKrGJBE7HQ>
+    <xmx:VVgXa7qRDTnIXhu8U0w5DySJ5u7VSh-cHQQjZrE-N4gk7ow-uTt_sA>
+    <xmx:VVgXa_TawPpdJWGyfh12VOuFX3IHC7r8kbdY77grwJvzKh75qbXAyw>
+    <xmx:VVgXa2VWxcv7-Mn8mlRheEntJ4kf-si5NU4eRSQgYf7piVlFYUX5ZvP->
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 20:07:33 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
 To: linux-btrfs@vger.kernel.org,
 	kernel-team@fb.com
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] btrfs: refuse NOCOW writes after a filesystem error
-Date: Mon,  7 Dec 2026 17:06:00 -0800
-Message-ID: <be5b44413ae89cb08271cac3743633b5ca15a8a9.1796691770.git.loemra.dev@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1796691770.git.loemra.dev@gmail.com>
-References: <cover.1796691770.git.loemra.dev@gmail.com>
+Subject: [PATCH 0/2] btrfs-progs: a few improvements for csum holes
+Date: Mon,  7 Dec 2026 17:08:24 -0800
+Message-ID: <cover.1796692008.git.boris@bur.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -102,114 +122,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The first write into a preallocated extent writes its blocks in place,
-with an ordered extent of type BTRFS_ORDERED_PREALLOC. When its data I/O
-finishes, btrfs_finish_one_ordered() still has to mark the range written
-in the subvolume tree and insert the checksums. A fast fsync can log the
-range as written, with the checksums attached to the ordered extent,
-before that.
+One fix for check missing csum holes and a new rescue feature for repairing a
+known block csum directly.
 
-If the transaction aborts at that point, the ordered extent fails and
-the subvolume tree still has the range as a prealloc extent, with no
-checksums in the csum tree. The blocks still belong to the file, so
-keeping them out of the free space cache, which protects a logged COW
-write, doesn't help. A later write to the same range waits for the
-failed ordered extent to complete. Then its writeback, or the write
-itself for direct IO, finds the prealloc extent without checksums,
-passes the NOCOW checks and overwrites the logged data in place:
+Boris Burkov (2):
+  btrfs-progs: check: fix missed csum holes in count_csum_range()
+  btrfs-progs: rescue: add new command write-data-checksum
 
-  fast fsync            ordered extent completion   later write
+ Documentation/btrfs-rescue.rst                |  22 ++
+ Makefile                                      |   1 +
+ check/mode-common.c                           |  10 +-
+ cmds/rescue-write-data-checksum.c             | 216 ++++++++++++++++++
+ cmds/rescue.c                                 |  55 +++++
+ cmds/rescue.h                                 |   2 +
+ .../078-missing-csum-before-csums/test.sh     |  33 +++
+ .../077-rescue-write-data-checksum/test.sh    |  59 +++++
+ 8 files changed, 393 insertions(+), 5 deletions(-)
+ create mode 100644 cmds/rescue-write-data-checksum.c
+ create mode 100755 tests/fsck-tests/078-missing-csum-before-csums/test.sh
+ create mode 100755 tests/misc-tests/077-rescue-write-data-checksum/test.sh
 
-  wait for I/O to X
-  log X as written,
-  with its checksums
-  sync log, return 0
-
-  ------------------- transaction aborts -------------------
-
-                        join fails,
-                        X stays prealloc
-                                                    NOCOW write
-                                                    into X
-
-At the next mount, log replay marks X as written with the logged
-checksums, which no longer match its data, and reads of the fsynced
-range fail checksum verification.
-
-Make can_nocow_file_extent() return -EROFS once the filesystem has an
-error. Writeback then fails the range, as all writeback does after a
-shutdown, and direct IO falls back to COW, so the logged blocks stay
-intact for replay. The later write waits for the failed ordered extent
-to complete, and by then the filesystem has an error: either the
-transaction aborted, or the ordered extent set the error itself because
-a fast fsync logged it.
-
-Refuse NOCOW for every extent type, not only prealloc extents. After an
-abort, the cleanup destroys the aborted transaction's delayed refs, so
-btrfs_cross_ref_exist() can miss a reference that only existed as a
-delayed ref. If a range of a NODATACOW file was cloned in that
-transaction and the clone was fsynced, the log references the shared
-extent, and a NOCOW write to the source would change the data that log
-replay gives the clone, with no checksums to catch it. The cleanup runs
-in another task, and it destroys the delayed refs only after the error
-is set, under locks that btrfs_cross_ref_exist() also takes. So test the
-error after the lookup: if the lookup missed a delayed ref that the
-cleanup destroyed, the test sees the error. A test before the lookup
-could pass just before the cleanup runs.
-
-After an error, ordered extents can't join a transaction and fsync
-fails, so data written back then can't become durable. Writeback fails
-the range rather than falling back to COW, which would only allocate
-and write new extents for data that is dropped anyway. No write that
-was reported as durable is affected.
-
-This depends on "btrfs: fix loss of fsynced data when ordered extent
-completion fails".
-
-Fixes: 487781796d30 ("btrfs: make fast fsyncs wait only for writeback")
-CC: stable@vger.kernel.org # 6.10+
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Leo Martins <loemra.dev@gmail.com>
----
- fs/btrfs/inode.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index aa3888a896aa..e79603259ad9 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -1841,6 +1841,31 @@ static int can_nocow_file_extent(struct btrfs_path *path,
- 	if (ret != 0)
- 		goto out;
- 
-+	/*
-+	 * After a filesystem error, a synced log can reference this extent in
-+	 * a way the trees in memory don't show, and a NOCOW write would change
-+	 * the data that log replay restores. A failed PREALLOC ordered extent
-+	 * that a fast fsync logged leaves the range PREALLOC in memory. If a
-+	 * clone (reflink) shared this extent with another file that was then
-+	 * fsynced, the cleanup of the aborted transaction drops that file's
-+	 * delayed ref.
-+	 *
-+	 * The failed ordered extent makes sure the error is set before it
-+	 * completes, and later writes to its range wait for it to complete.
-+	 * The cleanup runs in another task and sets the error, or has seen it
-+	 * set, before it drops the delayed refs under locks that
-+	 * btrfs_cross_ref_exist() also takes. So test the error after that
-+	 * lookup, not before: if the lookup missed a dropped ref, the error is
-+	 * visible here.
-+	 *
-+	 * Return an error rather than 0: nothing written now can be committed,
-+	 * so writeback fails the range instead of allocating new extents.
-+	 */
-+	if (unlikely(BTRFS_FS_ERROR(root->fs_info))) {
-+		ret = -EROFS;
-+		goto out;
-+	}
-+
- 	if (args->free_path) {
- 		/*
- 		 * We don't need the path anymore, plus through the
 -- 
-2.53.1-Meta
+2.56.0
 

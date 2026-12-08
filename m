@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703780;
-	b=3jw8Pdz3j7NU38dUEgmUQUc4iAfYQmnclWFXT6mbmFai9S5Kppgkb2QQn9mmKPvpi1J5
-	 bF10ootZRaWLH7RmZkhwrbpSA21n2pF+TfWg3q8JRB2SCYkPThwONgWUKSdds+HYv/wLl
-	 2QI+Wx/y11lTcPNwxdqHBWsFkCbcw/pLfFwGhEPzU5iQxLqkCUdOwgZTB8MmEF3X8vLu/
-	 18ZXDfhcPL+llNazGb5TEhHJvaRF+LjPQ4VCcSREUfwW4uDNO3xlNTJmOW7t9HGissr9b
-	 ywHLg9aAsU6rKwoCoPPfMvPveek2UlPYuUCv1KT4GmKIOdvu3jGQJfdzIurilQjI0SQ==
+	t=1796704629;
+	b=zdn/IzlTeKE8PpMJntP3GX2uBcsr3zf2NUsvVfCkDOWQ8cH7umq8/KIAOub6E7w4y6e1
+	 NFJHBptB8HduJk6KNDCJE8GaI8gUkjlnO957Ahi/q3T8b8es0Bsn4h9kgfhVkGCPMwacd
+	 Lw7eJmk0ruFwc7/h2RQPyFNpqrn2XIm/J4xGBD8fzw1Kvu/2akIAqkvPEh0oMJ/13LUs2
+	 MHnXV4OQrvFaH531sgsNRTJCMVgBpUNJYNB1NNNIhtJbXakT+bl+DSK9G8F7AyQIwUVNY
+	 ADx8IyRTtN+/32LRS6ydstFFWFWsxqkRX6LTfo1GtHIyhvN1O85/hvLgCsZ7wbH8Erw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QMbENmDN3d5Zdi0oZGZRHWybHh56LgjDNLUDTLNqbgU=;
-	b=svn7TSkcxr/K6DVBw2vBs5fntVzQDidVnaDH8BacyWMwOUQlwiV0PPpJoN15ZD8UEI6R
-	 QzoIVCAglt4AVvrvTdi6AVjzNWt99zFH1NpGNfw5Wim9GDp0G23P/fjH9HItkmfXMwqld
-	 gw6rlABP7pM3skcE+KesGctkXuLiNymBpBM51y10buCfRrsxg4V9husTOCY5W9c22E+NM
-	 ey0FlNJBahfYvXxQDNjquZzEu/rPlUmXpbNeXjboRlXSnANVYAIIxku4FtVnfx6WHHou7
-	 YqBzM+5oQsajHxdQllebds/YUMtEnJHoHE5T22Wpah23bOjBiI/BVOEOvAsEL3gCSSA==
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WC7PG1UlnlfbUmkhcLRA6J1q8F7qvfph8ESTWf1r5fU=;
+	b=ljSCoSk+JynDRWoVYiR9dajM1IE2Se3hWFFzDErg6CZlI9uQrd1J6miCS9sOr0/tcLrF
+	 /qPVNnZENdZSTRlgEU9nP3N9tYOeZYwKpjTs6OEPQd45DNAZznCwPztLsiQi7iWZd/YTZ
+	 F5XfJ2JKvtcX0jlFddru9xi+FKOKk9pVPHl/ZRxtX0DcpfFjvfVP5sJie0Cso3+19PAOn
+	 OSnaO9EEHwgIwztxXG5aseK7W53qXVzgP995PGNWKpmE8HCSp+VxU8l3BKbJ826LXE1Uk
+	 0RrEAZrVSsE3WyY6IAOM7i/R2unKx/I5JmvOfj9BtmrqKx4Z4zFSDNVQZOZQ5yI5eUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="as/uHbby";
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FQm2hDKO;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B1C606A32D
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 04:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2B1C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C114A606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 04:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C114A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=as/uHbby
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so5100844a12.2
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 20:22:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FQm2hDKO
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55435ba668so72668466b.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 20:37:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796703778; x=1797308578; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QMbENmDN3d5Zdi0oZGZRHWybHh56LgjDNLUDTLNqbgU=;
-        b=as/uHbbyNKvGRBBEfv9mb6InB/1bbMVXNda0KgHbdzXAy3O7S/+zZqlduqIYea6fGu
-         ccIrIG/s0hvy9lmX792Sv9Y4TEXW/vehkVplC4zIY365zKyNqO69IDWVHEiEWrSRiCh7
-         pnTlvG7IxBu6MhB5lzpEx3Th0GA6IFPb8j19tkFsqKy+vdJX/6gWZYFsMBQVpgdcG3bd
-         Srn1nQhSRVbb39km8AdW5OtOlVaUkQoHEVBfHSCpdrQXQ54jXiqQbQRYKpU1ZMLqejaI
-         cwexV5u8HnyGrP6g/TsB1kOUTu1vllbE0Y3CQEnmSzOHAPSxqAeb6WktRnUdsj8kewk0
-         thFg==
+        d=suse.com; s=google; t=1796704627; x=1797309427; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:cc:to:from:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WC7PG1UlnlfbUmkhcLRA6J1q8F7qvfph8ESTWf1r5fU=;
+        b=FQm2hDKO7sfPLLhvwgFjc1opp2yNrI9yk8/6XpTewKULMhd4c/2HDqdG/6JcgDAk0N
+         9aMMGmXGrFGtap8kCZHvicHCFBLyhr1kwGPilmNS9qwQnSHdECfasVNDs0MUn1z0lAHa
+         eZpEdfR3BUdo75CXUvCb+nATmNOnNe7heZ8kroJrw4kEtJpqM+oNnChODuywc4LRte5i
+         TXLB+ELUFDQmB5QUlamR999KYO+H6htl/td154xyFq/ecuX9BIh3F43lhdJQo7n/htt9
+         Xiv3//TPVxzflAf5jeIE8wAspvpCiDPKYZHRf6UxhqNHNK6YRsumCeNZdnmYazaUVHgt
+         VBAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796703778; x=1797308578;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QMbENmDN3d5Zdi0oZGZRHWybHh56LgjDNLUDTLNqbgU=;
-        b=hxvBFsSe9g98J2WhVeJrTfy/flOjvHxnBSt71mB5wGLXoxdEl0V6MnTIOtKBnarjPL
-         6UQEUibbM8h4zqitl9p6F/IrfHH2rmIYxogBjiyJyWgP4fMIkwxQ2k2MVfHl7Rr6fAPC
-         QE9VwRhnXqgchDD0nzj5JDH5yqtf2vzWtzpscyvOzwa3GLjdO3jK9Rgn/Ty00IG/SYbP
-         /msip+o6vDaeyeSZRZm1MrLE2hJNLVe6Cd1tD2zngBy4ys6kM0uIddQvocdewdccVdsR
-         bal9zWNAAvdkRAkrJNN4M77Ybb3855/JuOkglEAVaS7nQddzl1H9bTkfR6r9TK1wTdCg
-         uqRg==
-X-Gm-Message-State: AB4q+uFQrXQ62dkJ3gYHjA1OoIqibaB7GO35Xhh/DRvWVCm2OQAmT0IP
-	W9dl34etcKj1Dr+YI2OhJRnNJBuK3oyTfnMFxH8wU5JalZIDuQ1UU9BBFeNSc5Ve3vA=
-X-Gm-Gg: AZFdTZfyzWbdkVTNDEkrlzXcTAdOLzUeZ+DtqdALJ1Bsw07Ek4eJd/SNYKB9dRYNyrW
-	vJP4BRERrKOqTdwXD+IKIj7sl5G4d1RMBjtp5EITf9g8Jxv1uKalOVn3d4oPKM5Mhy5GtaQsrDA
-	p1Xfl6q8euA/+3z3rTzhHC6Xbd0knn2xx68+elZmWFTioi2YGG554dqtFE8QnEpCwKys7IkUP2+
-	/5M/WZtRqQmntwzqVhjA/XhT35n7NPlupPthdd6/m6YEsP1o1Uy6KlHhvD/9RKfCQ+boIJiJL/R
-	WcxupZwlKN6l7q0JkR8NKG0fuqtgQRa/ziIpKtxAJ5/RRHgOmH6wTtV/wxipuE9h+kk1bsEr5Tv
-	GIUN6bwRpR/NpIIMhPbdKiUv2bd/FdTyle8ZyF11KQjN/udvXsQB5fBtpZ+A4X9qkyc1tnkq2sL
-	rM/ljmWprRknmkWQRlXIQOWbP7E5TH/zOy3hbQ6etIjpTHOW0HGxC1sqjIQObne2bhfClbHDhet
-	aRidRoWKe6y6BMlQiOa/HQxLpl2NOxX/IfMXGiM6dqvZ/c7HA8Rk6N5mlbNSDeVvXamyLEl7fYm
-	s6Z+j1/lrUI+SLJ4G7We
-X-Received: by 2002:a05:6402:c9e8:b0:6bb:13af:f613 with SMTP id 4fb4d7f45d1cf-6bcc173d793mr7151643a12.36.1796703778266;
-        Mon, 07 Dec 2026 20:22:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796704627; x=1797309427;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:cc:to:from:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WC7PG1UlnlfbUmkhcLRA6J1q8F7qvfph8ESTWf1r5fU=;
+        b=VYR0WRgIjwh8Z2U3enZpMMFMnE+T//R46xN78tcf5vLyQheiLbM+pA3m8eE6nGjf8w
+         i+u+NBi4ovMckcWXc0wfBPEm4bW7zlydZFs9GdIsWScEYNjsjDvPtJeasx6cyrgXBZQw
+         NK50VcWM5rzt4/JLkSpJd35kRUe7kSKyku5SOEc7AZnAVMEShPgzmFwSePYrFsLLfQC/
+         KocWzE53d/GF3pKBwFkGCH3ifJGCnDpOnwhpp7N9oxvbQpuSc5VdgjaBNMylPtW+j9UV
+         5pivEQW7v5q4GM2WY5UVml4ppTkhrB7hBtHEEcHKCvdvH+aYy+Jm0dywRtggjC4blvcO
+         1rGg==
+X-Gm-Message-State: APuU4Z8OUpqxm9B3QuBtSSX3k722UYw+O6HOiZv+CTOAw6kjgAE4KOB8
+	8+A63iTxMSki4HtQcVsc8+YiaeGtWnGV7SDiEk8KbtEOVk2nS//a7JxHgVGfHwOMNzkRHiiiApe
+	QM3zkQwxGsg==
+X-Gm-Gg: AZFdTZcV2T9bvpdpwxg5Nk9UiXQh4QDRrJEJr1GNgdWontTJHj7wR5kIWX3lJkgIrpf
+	ij9nsqKxY+FUmvD+65HTfZcmurHPkBxZ3lE7bSEH8P5QsyNphmIFS7TMN8HNniRw1OBGd9WhaCl
+	ioHZfOqmtc0GVXD7yti+YbUbEk9Ug2QI4RXh0J9Sr4ZCjI3mlkjCZQ+7qGuFicbTHUZvOp6iC9A
+	0w7dDYPI1qqDpN4afPFF3JpWLd0OzFuo0ARAuHj60r3LIPAsDPjQ9Yl4b/Gxet4gij/lYGvjwWr
+	gAiDiWDJ2a7zaPR75jDWRbYfT1RRen6A3rgmMwbW/qRvkSLezkP7csKGnt0uaOv5RDoGJ0mqzid
+	HPUl0bGshhwvqtrk99pYPNuFrSnTGE1wW6lRiPPpByR6p7TuPzspuFwKqvf6YNB/I7PgLYQNpf7
+	cSU+LL8pLne1LxnATK3ErnOMa8tIo0zG3XzbedUJJ3jaztbXxt4cH4qoKMdAUmzRWHkYkI4JPmF
+	izVcqJmbsadnQ6UNWODoPQ7/Hux339JXLzNf1tyaeTJGYTRqUvvATar2pnlkks5qMbgS8nQ7yj0
+	03P5eYHSkNPXOGt2ipl0
+X-Received: by 2002:a17:907:94c7:b0:c55:5645:dd03 with SMTP id a640c23a62f3a-c555645df56mr325221666b.37.1796704626959;
+        Mon, 07 Dec 2026 20:37:06 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461bb5sm5735095a12.1.2026.12.07.20.22.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7961aa5sm59469435ad.61.2026.12.07.20.37.03
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 20:22:57 -0800 (PST)
-Message-ID: <44779ea8-a952-4a0c-95a5-ace64f1efcad@suse.com>
-Date: Tue, 8 Dec 2026 14:52:50 +1030
+        Mon, 07 Dec 2026 20:37:05 -0800 (PST)
+Message-ID: <d7eeaa5e-08b8-4b13-a2a0-a7ef3ef376db@suse.com>
+Date: Tue, 8 Dec 2026 15:07:00 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,17 +93,13 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/6] btrfs: support three-copy DUP on one device
-To: Li Chen <me@linux.beauty>, Qu Wenruo <quwenruo.btrfs@gmx.com>
-Cc: linux-btrfs <linux-btrfs@vger.kernel.org>, David Sterba
- <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>,
- Zorro Lang <zlang@kernel.org>, fstests <fstests@vger.kernel.org>
-References: <linux-cover.1796633338.git.me@linux.beauty>
- <2b7baed2-5545-4b10-a15a-09513002f8e6@gmx.com>
- <1a253a8d5f6.66c910f71342146.3579424100677445561@linux.beauty>
-Content-Language: en-US
+Subject: Re: [PATCH v2] btrfs: tree-checker: ensure chunk stripes layout
+ matches the profile
 From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Piyus Kedia <piyus@iiitd.ac.in>
+References: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
+Content-Language: en-US
 Autocrypt: addr=wqu@suse.com; keydata=
  xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
  8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
@@ -126,62 +124,134 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <1a253a8d5f6.66c910f71342146.3579424100677445561@linux.beauty>
+In-Reply-To: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/8 13:48, Li Chen 写道:
-> Hi Wenruo,
+在 2026/12/8 11:56, Qu Wenruo 写道:
+> For multi-stripe profiles (everything other than SINGLE), they all have
+> some requirements on where the stripe can land:
 > 
-> Thanks for your reply, and sorry for not giving the full context earlier
+> - For DUP, all stripes should be on the same device
 > 
->   ---- On Tue, 08 Dec 2026 04:53:11 +0800  Qu Wenruo <quwenruo.btrfs@gmx.com> wrote ---
->   >
->   >
->   > 在 2026/12/8 01:07, Li Chen 写道:
->   > > One intended use is spacecraft storage exposed to radiation-induced bit
->   > > upsets.
->   >
->   > Typical LLM overstatement.
->   >
->   > In that case, your storage controller is the weakest link. With it down,
->   > no matter how many copies there are, it will be not recoverable.
+> - For RAID*, all stripes should be on different devices
+> 
+> Add such check to tree-checker, so that we can reject stupid chunk
+> layout, e.g. RAID1C3 with all stripes on the same device.
+> 
+> Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+> Link: https://lore.kernel.org/linux-btrfs/20261207140632.2586581-1-piyus@iiitd.ac.in/
+> Signed-off-by: Qu Wenruo <wqu@suse.com>
+> ---
+> Changelog:
+> v2:
+> - Fix the condition before calling valid_stripes()
+>    As partially remapped chunks can still have stripes, but will skip the
+>    valid_stripes() checks.
+> 
+>    Change the check to "num_stripes" so that partially remapped chunks
+>    will still go through the devid checks.
+> ---
+>   fs/btrfs/accessors.h    |  4 ++--
+>   fs/btrfs/tree-checker.c | 47 +++++++++++++++++++++++++++++++++++++++++
+>   2 files changed, 49 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
+> index 8938357fcb40..4f35c46bf1a1 100644
+> --- a/fs/btrfs/accessors.h
+> +++ b/fs/btrfs/accessors.h
+> @@ -187,7 +187,7 @@ BTRFS_SETGET_STACK_FUNCS(stack_chunk_sub_stripes, struct btrfs_chunk,
+>   BTRFS_SETGET_STACK_FUNCS(stack_stripe_devid, struct btrfs_stripe, devid, 64);
+>   BTRFS_SETGET_STACK_FUNCS(stack_stripe_offset, struct btrfs_stripe, offset, 64);
 >   
-> This use case actually comes from a real-world issue I ran into after recently joining
-> a low-Earth orbit satellite startup, where I've been working on locking down the linux kernel
-> because we're looking to run high-compute SoCs without radiation hardening and heavy workloads on orbit.
-> 
-> You're totally right that if the controller dies for good, all copies are toast anyway.
-> For temporary connection glitches, though, we have an external MCU running our automated
-> recovery (FDIR) that can just hard-reboot the main processor.
-> 
-> Using DUP:3 is really meant for when the drive is still working fine, but two copies of a
-> sector get corrupted. In space, radiation makes bit-flips and data corruption way more
-> common than on Earth—especially as you go to higher orbits. Honestly, dealing with that
-> kind of corruption is still one of the biggest headaches in aerospace right now.
-In that case, btrfs is definitely not your best choice.
+> -static inline struct btrfs_stripe *btrfs_stripe_nr(struct btrfs_chunk *c, int nr)
+> +static inline struct btrfs_stripe *btrfs_stripe_nr(const struct btrfs_chunk *c, int nr)
+>   {
+>   	unsigned long offset = (unsigned long)c;
+>   
+> @@ -215,7 +215,7 @@ static inline void btrfs_set_stripe_offset_nr(struct extent_buffer *eb,
+>   }
+>   
+>   static inline u64 btrfs_stripe_devid_nr(const struct extent_buffer *eb,
+> -					 struct btrfs_chunk *c, int nr)
+> +					const struct btrfs_chunk *c, int nr)
+>   {
+>   	return btrfs_stripe_devid(eb, btrfs_stripe_nr(c, nr));
+>   }
+> diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+> index 89eaf7e724a5..eee3c089129d 100644
+> --- a/fs/btrfs/tree-checker.c
+> +++ b/fs/btrfs/tree-checker.c
+> @@ -956,6 +956,48 @@ static bool valid_stripe_count(u64 profile, u16 num_stripes, u16 sub_stripes)
+>   	}
+>   }
+>   
+> +static u64 get_stripe_devid(const struct extent_buffer *leaf,
+> +			    const struct btrfs_chunk *chunk,
+> +			    u16 stripe_nr)
+> +{
+> +	if (leaf)
+> +		return btrfs_stripe_devid_nr(leaf, chunk, stripe_nr);
+> +	return btrfs_stack_stripe_devid(btrfs_stripe_nr(chunk, stripe_nr));
+> +}
+> +
+> +static bool valid_stripes(const struct extent_buffer *leaf,
+> +			  const struct btrfs_chunk *chunk,
+> +			  u64 type, u16 num_stripes)
+> +{
+> +	/* Dup stripes should be on the same device. */
+> +	if (type & BTRFS_BLOCK_GROUP_DUP)
+> +		return get_stripe_devid(leaf, chunk, 0) ==
+> +		       get_stripe_devid(leaf, chunk, 1);
 
-A lot of features are definitely not useful for your usage, but you 
-still have to pay tons of extra maintainance overhead. E.g. metadata COW 
-overhead which can greatly reduce your flash storage lifespan.
+Sashiko had a comment on that for partially remapped DUP, the stripe 
+number check is bypassed thus we can have a partially remapped DUP with 
+more than 2 stripes.
 
-There are things like FTRFS or even fsverity over other fses for 
-read-only files.
+This is an existing problem, not introduced by this commit.
 
-Finally, without radiation hardening, the main memory itself can easily 
-be the cause of all kinds of errors.
-Without exposing to the low orbit, computers on earth are already 
-reporting memory flips.
+Ignore it.
 
-We know this because btrfs is already reporting it thanks to 
-tree-checker, but that also means btrfs has tons of metadata to corrupt 
-in the first place.
-And no profile can detect/repair such in-memory corruption.
+> +
+> +	/*
+> +	 * Other multi-device raid profiles should all have their stripes
+> +	 * on different devices.
+> +	 */
+> +	if (type & (BTRFS_BLOCK_GROUP_RAID0 |
+> +		    BTRFS_BLOCK_GROUP_RAID56_MASK |
+> +		    BTRFS_BLOCK_GROUP_RAID1_MASK |
+> +		    BTRFS_BLOCK_GROUP_RAID10)) {
+> +		for (int cur = 0; cur < num_stripes; cur++) {
+> +			const u64 cur_devid =
+> +				get_stripe_devid(leaf, chunk, cur);
+> +
+> +			for (int prev = 0; prev < cur; prev++) {
+> +				const u64 prev_devid =
+> +					get_stripe_devid(leaf, chunk, prev);
+> +
+> +				if (prev_devid == cur_devid)
+> +					return false;
+> +			}
+> +		}
+> +	}
+> +	return true;
+> +}
+> +
+>   /*
+>    * The common chunk check which could also work on super block sys chunk array.
+>    *
+> @@ -1143,6 +1185,11 @@ int btrfs_check_chunk_valid(const struct btrfs_fs_info *fs_info,
+>   			type & BTRFS_BLOCK_GROUP_PROFILE_MASK);
+>   		return -EUCLEAN;
+>   	}
+> +	if (unlikely(num_stripes && !valid_stripes(leaf, chunk, type, num_stripes))) {
+> +		chunk_err(fs_info, leaf, chunk, logical,
+> +			  "invalid stripe(s) found for type 0x%llx", type);
+> +		return -EUCLEAN;
+> +	}
+>   
+>   	return 0;
+>   }
 
-So again, you really shouldn't consider btrfs for this low-orbit 
-environment in the first place.
-
-Thanks,
-Qu

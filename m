@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759647;
-	b=DgAT8aVXpGVn7azldW54xHREDKFaTOdkPueu9PrsikI66jpQ7qD4hZa6bwpHolvR+1mx
-	 7UCSU2b4xefloNd7XwIuufUIo95jRHnuKxh92xjaE2xInCf9aXa/Ho0YNnLEBIUbilY8D
-	 H44ZiUPc9L4zRpS4vYMpnJPlaJg4pwwSGhSMlwEKwmXznMxMBhgkiSShlmvlmrKdYKMqJ
-	 E3QmATqJhgAfLCGwRxeO4S9x6nF5jAgUjJpVVxNWhyH27GcIUoydZU0kFzDQBCd9IRAKj
-	 cJA+90OtJ/zeCnHtE5FlenJsA+SJYxqHW4SYSLzMTpC80Hmaf5ymsSFRv2JrSBVm3pg==
+	t=1796768406;
+	b=WumxdbWU2V5dGtB5VtMELZ9+2s5ExcE1pMY63cJmQQ9FNBWFkyPzTMhl8YOY0LvshZrA
+	 64o3KKhh7Ikkk5pujVcSa/5NX7B9rfjxxxGV4iirMoDEZSaN85DmpXLnLRc2XCGgVj/Jj
+	 H67S4XBI0n3bRNq0cj9HAU051dr255MZAiC24ZpdZBrTQzg2t7waWIf8qqDwuopYbDTfy
+	 JuMf3GibyANW9jDBcLGkYtIu3rE3Q3SpDtvGReerZ+2J9nAesnCDpI2YJRmaqud0tYe0Y
+	 Pv3MRaxe1NJ+/kjdzBRaJzYd6S7YGELpjpZpmwrNRyjOMBZxCYwMx/O2dgH7YKqr3sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759647;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-	b=HNCJCGRDKve198s6pY3YVV/5fnih8W/2MLZKKu2rWsS8aADLiwKcl6kjVhK/GTg2idBi
-	 CRruBJAkwLo5qBhV749Ao4j7Get6tw/p/PFfhua6XOIziPIN8LeVPjYYB3OM8zvY3VU+Q
-	 wFkgoVx+/sWYU64aJFvecYQfiEiaYv58lIacQSCW13Z/7m/Xi1jWOLuMHSlUPRAvtQ8nh
-	 Mwm9BYhWifO01UI34c+FY2XZTEgscO9jadgdsc2iU7hlVUulQeNwrzdEdMU86sR7o6fxY
-	 TLyFED+sOEjBVTPKxUblVVx09ty0sIouqDy9FuL9A7vjtUAMnXdoP72XfRy4dJiORqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768406;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=LJcCkJYMbbtmmASs0XPxqraIuZBpTvSx6cwosFHrUd8=;
+	b=BFD5uNKnclz/jkyGXnhZllGZlkSgGPy085Fh8Za+NkT+2/W5sDPQrOOqI8mV7so/0/Qh
+	 xZBrRQvOeAggJCenx6G3xQqW4G+R5y3V1t20KQvqXYl0JR9bhCNCv8FrQodmKV1YeJHuj
+	 jUFPelvp4+mkig6HYwBLsbNIcWxBgQm1jIJOytxPf2nZXJNJnJ0Ctqa+pD2zUkZAgvozC
+	 D0lkmXuMVM65XKFBgZvBeGP0P/u8nSnrNxs7FHPCQE8xNb1ihwS+DYXb/rAoUH9MIIecn
+	 aGyWRqR/Yzzdb+KKcjXBa2aUSRTZYjkuff9UCsuFQgJtew11LiicSoGatORNTH7x5TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CNXioiRI;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ffUmEeRT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7533D606A334
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 19:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7533D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7BE606A31D;
+	Tue,  8 Dec 2026 22:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so938855e9.2
-        for <linux-btrfs@vger.kernel.org>; Tue, 08 Dec 2026 11:54:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759646; x=1797364446; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-        b=IaPRil0Ng/YAEvyYllfqek+eCSU70MLzzjPX9fyX556RVRKCQjVmtoYrYDyVEyHjsn
-         BVZ4qtryL8xpJn9sGc0EFIwvk5WuGiT0IqeE/+e/bI2IHBDpt9jmDEiRIMa6SFYX4Wql
-         Hst6kn/hgouOVo4mPXunW1lLMUC8a+dw/ZeU/UfurHZJpSgWvbesLhlLlV5WfDSgbZpt
-         H784DmMvRIPGKJNmeSfqaNec2LFMgpfq987mJLg4JdWyq9W2XdokmkBjFeAZIEkKQ3pm
-         CsvR9sWgvW+Q6OZSTZkdYE/pGVyJ2Y4chDu6IVAQHbB87J5+r7Wyj82Cq1pPoO0jm4xV
-         fPYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759646; x=1797364446;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-        b=yRixqJym9e8I7iwhAjgYURuQrc2U/G4pkViH+kSBvB8fyOQ7Z4YkWJ1wJ21RYKpiis
-         4oCnx2WsJk54QAuWYDL2prwIWAh1qYWs2WbJ3lykzbep8pzvczQg3V5Y6yo+OavYxJzO
-         9zVOKgi+C2AgfV2hoceNfbLalqs/NmNg01jxLDpxsizlek2IvDzJ0Ltgl5DsZ3VRSRz3
-         ZSvOiBl0bQto9jUv+3khwGCtyXEI2s8DWbsxrmVhKNoiUrbMWUgRLRe9MYHGvA5JKwKW
-         CC44O4nlTYMu1wiNiU4kP65NSq0rmzArmMAo+wHu47DTJhhTFZ3gM6C0QWXsyOiHyy6k
-         m32w==
-X-Forwarded-Encrypted: i=1; AL+hErHSwZ2z0wcyTq2s0c/vIJOs2tSPUBvYU7KLwsLdiH86+VlZAwvLYNLkpy1qOV1EevXeNVuKznuMi5j0lg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8j5Y1PEOTmEQ1if7VskSJ3kUGifi4ojbws3zouImAicAOtSLN1
-	rwLFHllkzxGN3El6/fV6LFcNG91xZtFtk/plwrYs4KzzGAJ5YM7wD0Oy
-X-Gm-Gg: AZFdTZdSMwgEORBgtF6EshDdslCdg2fsORnYQ/YqMrPf3Qszd6fsIKuTv3gxjere5t7
-	kurjR0GaI3ZkP3COjKSisz/wb+h070AWZmlLK63ll87JoguJ9ICmyFjREsDaWJLvRknFcG/h5eT
-	fVeA/lADr3VlA20A/mJg0zSQOXnW6HRKCzElEzBwz6Elgluqjq6MFh8YHIpEhxVc+kyfW5GBTp5
-	wgMMYaU/K8hsQQspHBIk+CEKghBxPbibLWJaAtJwhemM98EpTFKOGdOaYyn+5PnPA6NjBKG0v4j
-	sn5Wxez2L7+d1K79jjTIpQrQhRs+UdfS2lvzZkuE24d3x635CX3lTtoxpPJ63l5TSNuEuLgmFN8
-	QQbJ1UISxIpJLD2GYXY0Y1siQpOUUJmAQnPusE0QqB1nUvFFp6wC5VmZoNdTep3eyrHbA87CgbR
-	yudaKe5dM+ufjo+9foawXDYEGjHoUnRT3zpK8TYp9VKiw2Az8O8pS/EFYJISM6FZwChPPx5J0ui
-	+1r7b35iYow3HAmx+eI0nDSY0ORsr2ZwfmWD6anLEQWKRmoU0mrOr7HKomp+chiU2p6FHldC3KB
-	sHjJ2Et3ZYn8+4iEm9NQKLG7Lg==
-X-Received: by 2002:a05:600c:3489:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bc0ecc5628mr7053525e9.2.1796759645540;
-        Tue, 08 Dec 2026 11:54:05 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm870728f8f.19.2026.12.08.11.54.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 11:54:04 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CNXioiRI;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ffUmEeRT
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B40AD202C1;
+	Tue,  8 Dec 2026 22:20:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796768404; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=LJcCkJYMbbtmmASs0XPxqraIuZBpTvSx6cwosFHrUd8=;
+	b=CNXioiRIdt6Tn6djl+NhRouyadJdYdtG3YV9vvzTRgeFzlYwUhjy78xga4f+bhBdWs/Iga
+	MVEHlHYsv4w/nukPto7OC3+b3kr27LNjm8f4BMNAdOgqtcxGLsF6UEtWXAAPR7f3LqDyEK
+	6FNyHo5P+fcOVLNuIbyO7ymwTFx7rmM=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=ffUmEeRT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796768402; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=LJcCkJYMbbtmmASs0XPxqraIuZBpTvSx6cwosFHrUd8=;
+	b=ffUmEeRTPNq7wLXY82wXeccp6pRfu2z023dC9RlT1sRKDmk1P1rIUFfJa3mz3/5o8CHaUn
+	+o7Tihq72l/MlxJl0+un/tVbwLWEshjaP+XTnvLWL+eoAtqR5LWVFbdUnRA9LUryDrQAnl
+	DkPK/kU8kvYsasUuFEZU17PzxjW6as4=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 75B52134C6;
+	Tue,  8 Dec 2026 22:20:00 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id mBw/KI+CGGstOQAAD6G6ig
+	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 22:20:00 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: [PATCH v2 0/2] btrfs: always bounce direct reads for inodes with data checksum
+Date: Wed,  9 Dec 2026 08:49:39 +1030
+Message-ID: <cover.1796766946.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -86,77 +85,79 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Tue, 08 Dec 2026 20:54:01 +0100
-Message-Id: <DNFM4W2RM276.UN05XYTP6XMG@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Theodore Y .
- Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander Viro"
- <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan
- Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J
- . Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
- Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
- "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
- <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
- <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Eric Biggers" <ebiggers@kernel.org>, "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <20261207213003.GF1010416@google.com>
-In-Reply-To: <20261207213003.GF1010416@google.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+];
+	TO_DN_NONE(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: B40AD202C1
 
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+[CHANGELOG]
+v2:
+- Fix an out-of-boundary bug in iomap_ioend_unbounce()
+  This is exposed by Sashiko, where previously I just implemented a
+  btrfs internal version of iomap_ioend_unbounce(), using the same
+  iteration code, and Sashiko reported the out-of-boundary bug.
 
-On Mon Dec 7, 2026 at 10:30 PM CET, Eric Biggers wrote:
-> On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
->> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> _masks API upgrade for fs/ntfs ([1] and newer versions).
->
-> Do we really need yet another way to request the same information?  To
-> check whether a file is encrypted we already have FS_IOC_GETFLAGS,
-> statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
->
-> Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
-> for fscrypt,
+- Use iomap helpers instead of implementing everything inside btrfs
+  Now we only need to clone the bounced read bio into a btrfs_bio to
+  submit.
+  No more need to use internal functions like bio_free_folios() and 
+  bio_alloc_bounce_folios()
 
-Yes, sorry, I missed that detail in the flag table, I'll fix it in v8.
+- Reject NOWAIT reads only for non-hole/prealloc reads
 
-Thanks,
-koraynilay
+- Also check BTRFS_FS_STATE_NO_DATA_CSUMS
 
-> yet this patchset makes ntfs return it for NTFS encrypted
-> files (which are unrelated to fscrypt).  If it is intended to have a
-> filesystem-specific meaning then the documentation should say so.
+Unlike XFS lazy bounce, a failed checksum verification in btrfs will not
+only output a wanring, but also increase the error counters of the device.
 
+This means a false alert can have long-lasting effects, and in the real
+world it's not hard to trigger either.
+Just a simple Windows VM, with cache=none libvirt option, then regular
+usage will trigger the warnings.
 
-> - Eric
+Between the slightly dropped dio read performance (~7%), and increased
+error counters, I think we can accept the performance drop.
 
+Qu Wenruo (2):
+  iomap: don't rely on bi_vcnt when copying back bounced reads
+  btrfs: always bounce direct reads for inodes with data checksum
 
+ fs/btrfs/bio.c       | 17 ++++++++++
+ fs/btrfs/bio.h       |  3 ++
+ fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
+ fs/iomap/ioend.c     | 30 +++++++++++------
+ 4 files changed, 117 insertions(+), 11 deletions(-)
 
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
-Content-Type: application/pgp-signature; name="signature.asc"
+-- 
+2.56.1
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxhgWQAKCRDmj22qf5IG
-XObXAQC1EML+WkIwRSIwpunYTDXuZGtP61IEuCtVSlgtWrUdRAEAr0ykZyqSbM9m
-yXV2fYhSqXGPCMdejOai0l1IFTTvzw0=
-=WXzj
------END PGP SIGNATURE-----
-
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1--

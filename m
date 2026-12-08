@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755758;
-	b=n+KoxLDqsK/DxF7dX67LDv3A0pWD1Exo6HkssFyuPUcpN/9FxmSDH47jun9pBOMvDDp+
-	 /pFsFGcGaj05OAbvvJ2Sc57NmS7l6OBjPhbTKKrgmvq0jF3vUYIdPa3bBsx4e5mpC8wRf
-	 f5f/360IPG60Pums1qcXlETT7Ie75uok12tKp2A2WXw/TPPQiGwKad+lQDVtQ3QHQVY+Q
-	 yhO4r47bjz8/heNpjTWhByDo4XV6Xj4PTnAEi82BMofxVlS8HuvH2pKcpEYoFyVk0HsgV
-	 Pf+xWEXMMeh0zLTODKFh0Wa4PxiL5GszT5TCjofjTi32+MeaUOjsKJ85JeQabJ7Ewmg==
+	t=1796757802;
+	b=nALwYQsGrcNCz+w3P1ze527Rq7uLWoFlXDDHvsEnERxrL5xh/03YsJKHX3YscGdeqLe4
+	 pJ+5YRW/yQSOHqK1wNOxgTIwpXoNQSciSCydIcHnIni/6Uc+UHcw1MBV0Trukh0cV8GU3
+	 NH8+bLtvqilbu/lQn0ekgbLmxCp0JNl5XxeR/LZlXdU9ZoqetU/nkbNZSWnsuCj+v6ljY
+	 p5bAnXJj3rSl136CERlP4tOwIUqX7MOH7vFZCkYQ6j25p+FKhR7gLY27cYNpiAEojaXcs
+	 duSP4eJ7f1HHTQnvZ6ZuNZbClLzR5OfPRhzOGJs5Au+sju0t1uTYqD8G3XhjapjD+/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755758;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bNZpAbVfpoRiaWYka0d60DzZQ0DIZO+3BlM1p4GLtjc=;
-	b=hLl9Km8SSsiYf3ouZ5/JkNJqR4fdHJL4VQfBGgTq/YDWR3/6Ae+t6S4uPcG/sLy4KsZ/
-	 xxsHjLps+T5voeLSpxM3FgzsrV0QqKtx/HWUJlt/WYYVGwXbdB/QY4lgd1T8unYZ/xbjP
-	 22xm0uklp5IoplI65tUX4ZZJi9DpHsa/rXYXVPVsP68M6FrIxRsBpIXKNAnNeSpfuK8MM
-	 nMWGI83RYcUcYYJYyUNCXkNkoZ0L5QvsRaUqn3NVY7o8ha4ZZMtXhDSCmwhJPez0DnOjK
-	 utd0Qzkwn5AsSaB57xVHWcb95pGqgPYsEBxrfxnewAOdysHzAoxCWCJKtRxhJpmfWtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757802;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6AciQW/lWQCLQNPdStwkXhAB9CK6zDqBcZVEdT+zM/g=;
+	b=iYRWgSFrw7vwBAa8HN9zMfocXhd8L+nQTf+y6V2+Fp3mPdV613u5LUay2cwW6WkYNqar
+	 o6f8r3Kr+zjhn8pDx7Q61OPtULWss/c0NLz6e6XiL6EBXsqxWj4EYjchnCMeyWqwlR4+E
+	 i+9QN+x3/O6751vOS6ksErnXSw+TVixTe+QhnfOCMk87PdpAiQZx6Yw8x3wQaifRUTWAE
+	 /amiDxirHdvOTNHOOhPkaAEWKPjnO2Kk9y9ruAoOnGn93lRGkpnFUU+/MD8XUxOIvjqZi
+	 eEht7nm1F3q1QL83teWFkZQPMNaJpiKlQqe/pUTZeCmF2iAJB+dN9UAan2hiR9QF0bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=f89Zchcn;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bohdSg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49178606A684
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 18:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49178606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6866606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 19:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=f89Zchcn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796755754; x=1797014954;
-	bh=bNZpAbVfpoRiaWYka0d60DzZQ0DIZO+3BlM1p4GLtjc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=f89ZchcnVG41SEiXsCQ5waH/HuGUK3+lA6RR/k5kBN7hdzRAeL70WZrEAvKEA1EvE
-	 FpGnk8ewR6T8JgXvYeUDOu4RwfAv1ODbuJLv5Km6jQU4bJkHLIbFTYsaeA+efQ7swz
-	 wWWZZFGn16s6cYLEQNLd82RdGQvF76eMtrpSAr1UOXSOtB/uPQVYWR8yTBScHIufGL
-	 MVVb6FZqfoF6I+A+hf+u4eIs4nLezDKOMy/6CLLz/YY4dPbv3iZ8YcHEqnfZYmPosF
-	 cVzKDrRoKcTYiqXeYhoViTq/ltYb1vO3ccUX8ngqqFBSny5adWRsU+0Q0pGaubDFHn
-	 Ryg81yPLh/xAw==
-Date: Tue, 08 Dec 2026 18:49:07 +0000
-To: Qu Wenruo <wqu@suse.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4] btrfs: do not split COW direct writes at old extent boundaries
-Message-ID: <179675574146.3153615.12580142480486620272.b4-reply@b4>
-In-Reply-To: <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-References: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me> <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: ef56ffa5ee943f72c357ca46e3f6cdbebd5a2f24
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bohdSg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59A81F0092B
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 19:23:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757802;
+	bh=6AciQW/lWQCLQNPdStwkXhAB9CK6zDqBcZVEdT+zM/g=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=n6bohdSgtWYfHu7INgl15QsoZUv7oRVGp3UaWzwvvRAcMZ7ncVziGASS4vuAMMkf0
+	 GnUWH20ARDzumS4vc+ANfPcEdGuX3Up35YrpMejDhbgDLryl6cCq2NNlT/VGNBGo1D
+	 gU6MVJU6Q6ke72u0KKTjTCeMMQoysIi7skGjf8waMZ4k7IkPPanyaEvRkrknOEeari
+	 rGx1YdHqkjD5nvUSCoiX6ACW87bM70I1Obvx5NN2rRX8E/kVyvFP776Zg+d8KI0pf5
+	 jHXI9xw/FSlH0QB5gaORWpHCl7e2iUPF5o03HaROe/7OzNyBWkU2ySjmtk+EsXUX/5
+	 7FpvUPj0RzqEA==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v2] btrfs: don't clear dio locked bit when releasing folio
+Date: Tue,  8 Dec 2026 19:23:08 +0000
+Message-ID: <85ac548dde8bb2e117e4544c3e658d2a3648f8fb.1796757701.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <45501f183616df847c8228b52cf12ef43f6ad0b2.1796754885.git.fdmanana@suse.com>
+References: <45501f183616df847c8228b52cf12ef43f6ad0b2.1796754885.git.fdmanana@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,35 +56,58 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Qu,
+From: Filipe Manana <fdmanana@suse.com>
 
-Thanks, v5 addresses all three points.
+Early when a direct IO write starts, at __iomap_dio_rw(), it invalidates
+any pages in the page cache with kiocb_invalidate_pages(). From there we
+end up at btrfs_release_folio() and try_release_extent_state(), where we
+accidentally clear the bit EXTENT_DIO_LOCKED from the inode's iotree for
+the folio's range:
 
-The cap at the previous allocation length is gone. When free space
-is fragmented into 4 KiB holes, a 128 MiB rewrite now takes 0.21-0.25 s
-instead of 0.18-0.19 s.
+  clear_bits = ~(EXTENT_LOCKED | EXTENT_NODATASUM | EXTENT_DELALLOC_NEW |
+                 EXTENT_CTLBITS | EXTENT_QGROUP_RESERVED |
+                 EXTENT_FINISHING_ORDERED);
 
-The comment is cut to its first paragraph, plus a short comment
-at the PREALLOC check.
+  ret2 = btrfs_clear_extent_bit(tree, start, end, clear_bits,
+                                &cached_state);
 
-Compressed extents later in the range no longer stop the mapping.
-v4 stopped there to match the existing fallback, which is needed because
-a read must decompress the whole extent. A direct write replaces whole
-blocks and needs no read. I also dropped the inline check, since
-the walk only sees extents after the first one and the tree checker only
-allows an inline extent at offset 0. A new test rewrites alternating
-uncompressed and compressed chunks with one direct write. v4 left
-30 compressed extents, while v5 leaves none.
+That's because we forgot to add EXTENT_DIO_LOCKED to the mask.
 
-Your example starts on a compressed extent, so it still falls back
-to buffered IO. The compressed-extent check in btrfs_dio_iomap_begin()
-runs before the COW path, for both reads and writes. Letting a COW write
-start on a compressed extent would be a separate patch, which I can send
-as a follow-up if you want.
+So we can end up removing EXTENT_DIO_LOCKED set by a concurrent task
+that is doing a direct IO read or a direct IO write and waiting for an
+ordered extent in lock_extent_direct().
 
-Thanks,
-Ernest
+Also a folio may be released through memory reclaim, so we also end up
+in try_release_extent_state() and clear EXTENT_DIO_LOCKED after being
+set by another task doing direct IO.
+
+Fix this by replacing EXTENT_LOCKED with EXTENT_LOCK_BITS, which
+ORs EXTENT_LOCKED with EXTENT_DIO_LOCKED.
+
+Fixes: 7e2a59508472 ("btrfs: introduce EXTENT_DIO_LOCKED")
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
+
+V2: Update changelog, per Sashiko's review.
+
+ fs/btrfs/extent_io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index 892f9a6f35a8..38fc842e5975 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -3038,7 +3038,7 @@ static bool try_release_extent_state(struct extent_io_tree *tree,
+ 	    !(range_bits & EXTENT_FINISHING_ORDERED))
+ 		goto out;
+ 
+-	clear_bits = ~(EXTENT_LOCKED | EXTENT_NODATASUM | EXTENT_DELALLOC_NEW |
++	clear_bits = ~(EXTENT_LOCK_BITS | EXTENT_NODATASUM | EXTENT_DELALLOC_NEW |
+ 		       EXTENT_CTLBITS | EXTENT_QGROUP_RESERVED |
+ 		       EXTENT_FINISHING_ORDERED);
+ 	/*
+-- 
+2.53.0
 

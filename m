@@ -1,88 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723533;
-	b=Q6zsjTw/+E8tz7phRjKORNgR3Fqj3pbMLlsC/Hb71YJe+/C4RwkTMH3ax8QpKUUIBqL/
-	 17JmHkJLTFS9nO1fDrE4g5LdFs0wToc8HIVSzNwAQLXYPJh4KbERKaiFUaw3Y80H1RGAl
-	 Fl6oLMwdIQANfi3hC2wducboeK3j8g4MgDwO7hVqUvLXs6IlmXIrroD5Oof2iw6Y2Eig8
-	 26VtOKc61kbWK5CyF23w7ORc8QaU37LV/qxORNWCmKRskGFhbCbfjtcEvII4RWrDPr2Wn
-	 Kgmq07DayiRxn7H5It+pwT+e/WAn7uPx5w9IGdJyWyQ97sNuUI5p+eBCSSIfj/RFljQ==
+	t=1796724689;
+	b=bFF6tjHWjzrdF+oAC11c/0gEUitX4jATAaBunxYXbOzwnS2VYKZxID/+h+8/V0rrkFyt
+	 iUk7fBXs/YAIa01haw8AAZ5tze3Broq1vVrnC5PwjOefx5jS+L6As45T/Gc+sHgv1vxhs
+	 nCZGf1UP2yybPzoDNvoDsCKxWcPXh1jokeP0TNun0hbuFL8q7u7ugMVl/EFzewihISldH
+	 OeARkTjYnr7vKI/gqU0aH/cresQXSLfOFPvBaBEzngZ8VKwH1q9Xn+Wuoz8fIXb9nWAPx
+	 BDlW+lFlY3CVAig4rOJ2CzUt+DTlIj5OH4JXWHfAqLHEgVq/NfytzHqcQ49MwSsMf3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:References:Content-Language:
-	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ar2f5jWHUNbHtiWs9XRPCrJ0zj1L9FTEnkXc/coHL+A=;
-	b=bY89ailfOVFf+tbaxNKQuwu6Meou0riVYrmC6luTCk2fXDVNH0dgV+FVRFTNpMi6MFdx
-	 0M63WCQKvjdqRCvN/3WQgyFjFn9punLti2Y6g+4aVminWavvw8q5DKpSMsYXId0k4DmEi
-	 naJtH6QTpkH9LLRUN/j+dsfjQDKRmuMLmRsWMjbCoRUKJQi58nVUb9bcPKktQ+1Jznj9p
-	 pLC1xoTMMBGPPciHziw6xTLS2MXKAAzbkev06zb31XTfurMYSnHgIR4jfN9oDlLLAQLba
-	 yqF8PuMCtI/6MYyzsjDP2FSCOjkNPQuFMTuouhcE2VVQ5U4eraFSi+fV5vQ5Le6e8Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724689;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=iZiAyUeArgN/E3E1ROrmaYKUyHcoPbYPnF/zDtcIdUg=;
+	b=zXlu1CUJYMP+LVr0tGPEHozMPutY9hlcYNiiuyHD7qb+wJXDgUn4cFghvlT+ya9BIftt
+	 feXw0UwgBPqrWPr8eaY2cPj/lQ8FjbdLD53vlrlEUvopzYn9aApku6dgEfkh6XrMztLlM
+	 62XG24a7oB1udOZDU9FTj8QoSqM2zzicfSbGMhKeUrMocPcSc2p+vlBx33oHtLOo6qPdz
+	 TxC2IGgSIeXL2m8UM7VpUTI1Dg+fcVceOBpe/5tsHO8jQSpyDYY8ijCbU1/eQV55DNSI4
+	 zi+aW9uB7C0uMg0CHE+i3b0VfDz64xvY90RsqZtUu05x2ED3UDcnjtWpsdQjJ8lFGMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=V9LT2wt5;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/CTDZrA";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C50606A31D
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 09:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED4F606A31D;
+	Tue,  8 Dec 2026 10:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=V9LT2wt5
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c530a7692bcso410182666b.2
-        for <linux-btrfs@vger.kernel.org>; Tue, 08 Dec 2026 01:52:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796723531; x=1797328331; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:to:from:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ar2f5jWHUNbHtiWs9XRPCrJ0zj1L9FTEnkXc/coHL+A=;
-        b=V9LT2wt5iZIK+67zNRag85BrJmmAjdOARkjvyencZqUx3fLLxx6oNu4gwL/2/hKTcm
-         ydHeNAYiBrJmblm+qH2dd5BX9nyT50AR/b0dOPK26NdAjnBvPH5PStlFEjREROLCi/oq
-         BiwfwS8GoUGMJvJ2q2dP5cdzQv++SW+/5gFMIoHRtadbk7nw53WZ+5yNC7Gvpnq0o857
-         ZXqrg40F5MVlRPCFu/9OA3zX4QYMIXpyzaZc/JoN1ZGzi5ZueXNm/vNKDzVP/LT52KU3
-         vw4jn0z4DQ3T2yCXIHy5X+X1xWhbj/6pnxiiGJ6K1ie8h6m3G9BA+7C4PANDAq4ZZxI2
-         S0bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723531; x=1797328331;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:to:from:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ar2f5jWHUNbHtiWs9XRPCrJ0zj1L9FTEnkXc/coHL+A=;
-        b=gaYEBwE14DfSbY5r2ALVAeQuGugMp95o5VAbpacNZXdA9RCSc3NTVxmLt26pJiM4Pn
-         oWCyfrtSh61W3Q8EuGSpu2jk/7GXuu6ZIH/g2VJTYT45G7SOuaMIWLxv7SL7L/uLxUCU
-         20uf1pqhQln6cBCRk4jwNPt8vOsvPCRdjYH21xxtZEkDxROLEFXigNgF2FPf74w8mkDl
-         r9n26qqZ3rssiAR/tb6K3fpIrDxWxse35DggQucMoPDvEt4uCSEBQ8wgzHfv7RSRdsWU
-         VKqu7hrBSqWGZkRmln1AEcs7Bq963pFgqJyyqYIYg8Vl33JQwUFtbQQMbG1WzL4X6nIY
-         Gjjw==
-X-Gm-Message-State: APuU4Z/PNirUL3vrRQLjLkMenXin8A3fkUBpdDtqoWLzQq9SldmY7Scx
-	XqLzDQGa7TFN8I9whsmL80pPXolcKDGfMnwCx5Lt1M6275HfSgtcxwNme6v73baXAZQcaxz7pMn
-	uZ3S+jrg=
-X-Gm-Gg: AZFdTZeybZzKmd4DfnGBeuctPfvSWWfoGAYz5k8u9nYuT1UjtX0gXO0UH/AHefA8lxU
-	CnU/+ZCf9IFwZSkNtOD4a5poSCF9jpXN7tQdPv6nYhZBEMujEF2J6Vnqfcm1AuJH4J2R4xQbWTF
-	lmrKltROeKtdLZNwbnzH5q3jvuIr3u3AtlYFyBuO3yTEXVIKPkGkGjf8b2t1qBKyujl62sH1TfL
-	8Mp6kJjKDZKprPjb4KFvFK17cjZKjTxaEuctH7onJeRZJcb6tBkzwql0TgchKiTeZ36ZC/ynMHY
-	IoH4mv8DokZsiBzjc4r7FBlilh26JzOO+cAVRD+jTDkWS0WaRKXrzwsgtY0ONC+/XZ/YzwhoArw
-	u76siwCfqDvyYuZhWbJOjZq6bESWAU0ZvZUMtG+YUC44mnoW794ws/l8iewiBZUZr2CNuz49zlk
-	59lMRlLjczLr8TVKJ7QU+uF5J9+orX22pnQoINeo26OELf7nqVyHuIob6ir5A9ULamzSyqExTQL
-	ptQjRDYnBiAq202uwvojKyO5PAM1ct2mk2bOFjcltyMifwi219TPY3dqX/iDyB0jJQvMUpQDh+2
-	+9qB+oJf5JhzLYlAfpA3
-X-Received: by 2002:a05:6938:a00d:10b0:c55:4874:e8e8 with SMTP id a640c23a62f3a-c557291f82amr144158866b.9.1796723531251;
-        Tue, 08 Dec 2026 01:52:11 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd2066asm3523503a91.7.2026.12.08.01.52.06
-        for <linux-btrfs@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:52:10 -0800 (PST)
-Message-ID: <7ed8e085-d0b2-406c-8e7d-8aab062d2ecc@suse.com>
-Date: Tue, 8 Dec 2026 20:22:03 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/CTDZrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6831F0092B;
+	Tue,  8 Dec 2026 10:11:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724688;
+	bh=iZiAyUeArgN/E3E1ROrmaYKUyHcoPbYPnF/zDtcIdUg=;
+	h=Date:From:To:Cc:Subject;
+	b=W/CTDZrAiPXz3QzNWpcc+Q1cy02vMZXfWOT2qfa/b42NAlcZ2RC+fW4uyjDf0IX+O
+	 jg16tewhARqskXvBxbLm/vFuxj8SGQok6wZXMUsA0/98o5kc80GLK6PDzu6aDa9G2U
+	 3xqdhl1BkJgA+QP9HJFsIMG728p5iCsaWbPlHIirPBFB30o5LBfokATK930hZ3bVaa
+	 qkHCqrKYCZpm7xMpvrrxd2ogrXcoKTpuAhY3GjlWaQLBmfdQOJ87DvGrZo24AV+fAw
+	 kHK9PQIppTLwCQzoeRAyLeYecufHGWe0EVrwSSl4PPEa/CuCcjJ5e09ocNdICaWrj3
+	 HPQzQ3xTsDImw==
+Date: Tue, 8 Dec 2026 11:11:24 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: David Sterba <dsterba@suse.com>, Qu Wenruo <wqu@suse.com>, 
+	Filipe Manana <fdmanana@suse.com>, Boris Burkov <boris@bur.io>, Josef Bacik <josef@toxicpanda.com>
+Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Subject: btrfs: random 4k overwrites stall on tickets with order-0 folios
+Message-ID: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,143 +56,233 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: always bounce direct reads for inodes with data
- checksum
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-References: <95ab7e00c65fe7ecc21278a359b0173a631d94bb.1796717222.git.wqu@suse.com>
-Content-Language: en-US
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <95ab7e00c65fe7ecc21278a359b0173a631d94bb.1796717222.git.wqu@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
+Hey everyone,
 
+I've been chasing a slowdown I encountered while getting libuapi16 ready
+for 0.2.0 release. Essentially, it is a tool to generate uapi16
+filesystem or image manifests:
 
-在 2026/12/8 18:37, Qu Wenruo 写道:
-> Currently btrfs direct reads go directly into the user pages. If user
-> space modifies the buffer while the read is in flight (e.g. a Windows VM
-> with cache=none), the data checksum verification may fail even though
-> the on-disk data is fine.
-> 
-> A false csum mismatch does not only output warnings, but also increases
-> the device read error counter, which is persistent thus should be avoided.
-> The write side is already handled by IOMAP_DIO_BOUNCE.
-> 
-> Avoid such false alerts by:
-> 
-> - Always bounce direct reads for inodes with data csum
->    Unlike the XFS lazy bounce, we can not afford a false alert to
->    persistently increase the error counter.
-> 
-> Some extra changes to support the bounce of direct reads:
-> 
-> - Reject NOWAIT direct read with bounce
->    The same as bounce write path.
-> 
-> - One extra bioset
->    The original bio is from btrfs_bioset until the bounced read is
->    finished. Utilizing the same bioset for bounced read can drain the
->    bioset and block forward progress.
->    Use a dedicated bioset to avoid draining the same btrfs_bioset.
-> 
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
-> ---
->   fs/btrfs/direct-io.c | 119 ++++++++++++++++++++++++++++++++++++++++++-
->   1 file changed, 118 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-> index ca0311e352a5..48f86737e234 100644
-> --- a/fs/btrfs/direct-io.c
-> +++ b/fs/btrfs/direct-io.c
-> @@ -35,6 +35,12 @@ struct btrfs_dio_private {
->   
->   static struct bio_set btrfs_dio_bioset;
->   
-> +/*
-> + * Separate bioset for bounce bios, as the original dio bio is held until all
-> + * its bounce bios finished, allocating both from one bioset can deadlock.
-> + */
-> +static struct bio_set btrfs_dio_bounce_bioset;
-> +
->   static int lock_extent_direct(struct inode *inode, u64 lockstart, u64 lockend,
->   			      struct extent_state **cached_state,
->   			      unsigned int iomap_flags)
-> @@ -737,6 +743,101 @@ static void btrfs_dio_end_io(struct btrfs_bio *bbio)
->   	iomap_dio_bio_end_io(bio);
->   }
->   
-> +static bool need_read_bounce(const struct btrfs_inode *inode)
-> +{
-> +	return !(inode->flags & BTRFS_INODE_NODATASUM);
-> +}
-> +
-> +static void btrfs_dio_bounce_end_io(struct btrfs_bio *bbio)
-> +{
-> +	struct btrfs_dio_private *bounce_dip =
-> +		container_of(bbio, struct btrfs_dio_private, bbio);
-> +	struct btrfs_dio_private *dip = bbio->private;
-> +	struct bio *orig_bio = &dip->bbio.bio;
-> +	struct bio *bio = &bbio->bio;
-> +
-> +	if (bio->bi_status) {
-> +		cmpxchg(&orig_bio->bi_status, BLK_STS_OK, bio->bi_status);
-> +	} else {
-> +		struct iov_iter to;
-> +		struct bio_vec *bv;
-> +		int i;
-> +
-> +		/*
-> +		 * The original bio is never submitted, thus its bi_iter is
-> +		 * still untouched.
-> +		 */
-> +		iov_iter_bvec(&to, ITER_DEST, orig_bio->bi_io_vec,
-> +			      orig_bio->bi_vcnt, dip->bytes);
+https://uapi-group.org/specifications/specs/file_manifest/
 
-Sashiko has a review on this part using orig_bio->bi_vcnt.
+It's a Rust library with a C shared library and a tool called fsmanifest
+that can be used to write, sign, and verify uapi16 manifests. See
 
-> +		to.iov_offset = orig_bio->bi_iter.bi_offset;
-> +		iov_iter_advance(&to, bounce_dip->file_offset - dip->file_offset);
-> +
-> +		bio_for_each_bvec_all(bv, bio, i) {
-> +			if (WARN_ON_ONCE(copy_to_iter(bvec_virt(bv), bv->bv_len, &to) !=
-> +					 bv->bv_len)) {
-> +				cmpxchg(&orig_bio->bi_status, BLK_STS_OK, BLK_STS_IOERR);
-> +				break;
-> +			}
-> +		}
-> +	}
-> +	bio_free_folios(bio);
+https://asciinema.org/a/1275864
 
-And this is duplicated code of iomap_ioend_unbounce(), which also 
-require exporing bio_free_folios().
+which illustrates how I'm currently integrating this into mkfs.erofs so
+that mkfs.erofs can generate erofs images from uapi16 manifests.
 
-Will instead use a different iomap_dio_ops for the bounce read instead, 
-and use iomap_bounce_read()/iomap_bounce_read_end_io() instead.
+Or a quick demo using the command line tool appended below.
 
-Thanks,
-Qu
+Basically the library was written so these manifests can be as large as
+they want and perform linearly. So I have a external merge sort
+algorithm, a hardlink table, all in an O_TMPFILE scratchfile.
+
+/* End of Preface */
+
+Part of that pattern is random 4k buffered overwrites of a large NOCOW
+file that has been written back once. This is v7.4-rc6 with HZ=100 on a
+fresh 16G btrfs.
+
+What makes the difference is the folio size in the page cache. Same
+file, same extents, same writes: if the overwrites land in the 256k
+folios left behind by the 1M writes that wrote the file, a million of
+them take 7.6s. If the page cache is dropped first, so that the
+overwrites create order-0 folios, they take 51s to 78s. Nearly all of
+that is spent waiting on reservations (77.8s of 81s in a traced run).
+Reproducer below.
+
+As far as I can tell every overwrite becomes a delalloc range of its
+own and holds btrfs_calc_insert_metadata_size(fs_info, 1) (so 256k with
+16k nodes) until its ordered extent completes. On a 16G filesystem a
+couple thousand of those use up what we may overcommit and the writer
+starts waiting on reservations. That's the same for both folio sizes.
+What differs is how much the ticket reclaim writes back per round.
+
+shrink_delalloc() asks btrfs_start_delalloc_roots() for
+(delalloc_bytes >> 3) >> PAGE_SHIFT pages per loop. extent_writepage()
+charges nr_to_write one per folio:
+
+	bio_ctrl->wbc->nr_to_write--;
+
+whereas writeback_iter() charges folio_nr_pages(). And
+writepage_delalloc() raises nr_to_write to the number of pages from the
+start of the folio to the end of the last delalloc range in it:
+
+	delalloc_to_write +=
+		DIV_ROUND_UP(delalloc_end + 1 - page_start, PAGE_SIZE);
+	[...]
+	if (wbc->nr_to_write < delalloc_to_write) {
+		[...]
+		wbc->nr_to_write = min_t(u64, delalloc_to_write, thresh);
+	}
+
+So with 256k folios a single dirty block near the end of a folio lifts
+nr_to_write back up to almost 64 and the flush keeps going: about 8200
+ordered extents per flush round in my traces. With order-0 folios the
+flush writes back what it asked for, an eighth of the outstanding
+ranges, and sleeps a jiffy before the next loop: about 740 ordered
+extents per round.
+
+IOW, the large folio case only does better because the accounting
+overshoots. And the order-0 case is slow because the budget is computed
+from data bytes while each of those 4k ranges holds 256k of metadata.
+
+On a fresh 1T btrfs both take about 3s (2.6s vs 3.0s) because the
+writer practically never waits on a ticket there.
+
+I'm not sure what the right fix is. Boris reworked the pacing of
+shrink_delalloc() in [2] and reverted it again after generic/027 and
+generic/224 broke, so I'm hesitant to suggest anything there.
+
+For now I can work around this in userspace by writing zeroes over a
+block in one go before the random overwrites start, so btrfs keeps it
+in 256k folios. But that relies on two implementation details I'd
+rather not depend on.
+
+Is this known? Am I misreading something?
+
+Thanks!
+Christian
+
+[1]: https://github.com/systemd/uapi16
+[2]: https://lore.kernel.org/r/cover.1775756789.git.boris@bur.io
+
+Demo:
+
+    $ PATH=~/src/git/uapi16/target/release:$PATH
+    $ cd "$(mktemp -d)"
+    $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+          -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+          -days 365 -addext keyUsage=critical,digitalSignature \
+          -addext extendedKeyUsage=codeSigning
+    -----
+    $ PATH=~/src/git/uapi16/target/release:$PATH
+    $ cd "$(mktemp -d)"
+    $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+          -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+          -days 365 -addext keyUsage=critical,digitalSignature \
+          -addext extendedKeyUsage=codeSigning
+    -----
+    $ mkdir -p tree/sub
+    $ echo hello > tree/hello.txt
+    $ echo world > tree/sub/world.txt
+    $ ln -s hello.txt tree/link
+    $ fsmanifest generate --private-key=mldsa.key --certificate=mldsa.crt \
+          tree tree.manifest
+    $ fsmanifest check --verify=mldsa.crt tree.manifest && echo verified
+    verified
+    $ jq --seq -c 'if .data then .data |= .[:40] + "..." else . end' tree.manifest
+    {"gid":1002,"mediaType":"application/vnd.uapi.16.manifest","mode":509,"order":"codepoint","uid":1002}
+    {"gid":1002,"mode":436,"name":"hello.txt","sha256":"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03","size":6,"uid":1002}
+    {"contents":[{"literal":"aGVsbG8udHh0"}],"gid":1002,"name":"link","size":9,"type":"lnk","uid":1002}
+    {"gid":1002,"mode":509,"name":"sub","type":"dir","uid":1002}
+    {"gid":1002,"mode":436,"name":"sub/world.txt","sha256":"e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317","size":6,"uid":1002}
+    {"data":"MIIjwwYJKoZIhvcNAQcCoIIjtDCCI7ACAQExDTAL...","key":"259b6064ae89a041391dc0d969348aae67e710b8c7b830ad8e41ab1258a3b17f","mechanism":"pkcs7","mediaType":"application/vnd.uapi.16.sign
+  ature"}
+    {"mediaType":"application/vnd.uapi.16.trailer"}
+    $ jq --seq -r 'select(.data).data' tree.manifest | base64 -d |
+          openssl cms -cmsout -print -inform DER | grep -A1 signatureAlgorithm
+            signatureAlgorithm:
+              algorithm: ML-DSA-65 (2.16.840.1.101.3.4.3.18)
+    $ sed 's/"size":6/"size":7/' tree.manifest > bad.manifest
+    $ fsmanifest check --verify=mldsa.crt bad.manifest || echo refused
+    fsmanifest: bad.manifest: no pkcs7 signature verifies against the keys of mldsa.crt
+    refused
+
+Reproducer:
+
+  # truncate -s 16G /var/tmp/btrfs.img
+  # mkfs.btrfs -q /var/tmp/btrfs.img
+  # mount -o loop /var/tmp/btrfs.img /mnt
+  # gcc -O2 -o rw4k rw4k.c
+  # ./rw4k /mnt/f keep
+  # ./rw4k /mnt/f drop
+
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Random 4k overwrites of a 1G NOCOW file. The file is written with 1M
+ * writes and fdatasync()ed first. With "keep" the overwrites land in the
+ * large folios those writes left in the page cache. With "drop" the page
+ * cache is dropped first, so the overwrites create order-0 folios over
+ * the very same extents.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/fs.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <time.h>
+#include <unistd.h>
+
+#define FILE_SIZE (1ULL << 30)
+#define NR_WRITES 1000000
+
+static void die(const char *what)
+{
+	perror(what);
+	exit(EXIT_FAILURE);
+}
+
+static double now(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+int main(int argc, char *argv[])
+{
+	static char buf[1 << 20];
+	uint64_t x = 1;
+	int fd, flags = 0;
+	double start;
+
+	if (argc != 3 || (strcmp(argv[2], "keep") && strcmp(argv[2], "drop"))) {
+		fprintf(stderr, "usage: %s FILE keep|drop\n", argv[0]);
+		return EXIT_FAILURE;
+	}
+
+	fd = open(argv[1], O_RDWR | O_CREAT | O_TRUNC, 0600);
+	if (fd < 0)
+		die("open");
+	if (ioctl(fd, FS_IOC_GETFLAGS, &flags))
+		die("FS_IOC_GETFLAGS");
+	flags |= FS_NOCOW_FL;
+	if (ioctl(fd, FS_IOC_SETFLAGS, &flags))
+		die("FS_IOC_SETFLAGS");
+
+	for (uint64_t pos = 0; pos < FILE_SIZE; pos += sizeof(buf))
+		if (pwrite(fd, buf, sizeof(buf), pos) != sizeof(buf))
+			die("pwrite");
+	if (fdatasync(fd))
+		die("fdatasync");
+	if (!strcmp(argv[2], "drop")) {
+		errno = posix_fadvise(fd, 0, FILE_SIZE, POSIX_FADV_DONTNEED);
+		if (errno)
+			die("posix_fadvise");
+	}
+
+	start = now();
+	for (int i = 0; i < NR_WRITES; i++) {
+		off_t pos;
+
+		x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+		pos = (x >> 33) % (FILE_SIZE / 4096) * 4096;
+		if (pwrite(fd, buf, 4096, pos) != 4096)
+			die("pwrite");
+	}
+	printf("%s: %d random 4k overwrites in %.1fs\n", argv[2], NR_WRITES,
+	       now() - start);
+	return EXIT_SUCCESS;
+}
+
+-- 

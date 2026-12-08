@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693241;
-	b=IMJtyqpMR6r0plho7M7WVNef/QPMd3YvwY6vkRI8KOV7NcAqJoIWu5nXkdglnbF7Bih5
-	 +yKi+zP0VAWm5Ugi12ES0CSZcFGfoQW72M3iaMjtiC9CBcdInemSWHVmVnsFTMa4i+MUp
-	 acAZ8pQPpz8gsLSYnBa5xcYSrtuJsjH8ptxH4XTgwXU8CiMHseL7MF6k19m5HsN892qMr
-	 PsudCBwMGfJWOaPoPUemKIlyvzqduf4JEo01kJ+2TkHqd2U5bSaTViO4LjsqhyfuOZWJ2
-	 CneAqYh3DhDYeZYAbQYFPr3OWFttA0no0388x5RCnEbeCkQTt6lxwvPI+UPdtm6prKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693241;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
-	b=b9jg6L5Nsc0tQVVlLbCtNC+9q7W9xNgJK50S4rUgiH+W9Jk5W/P604DCfOCaM7OA3Ymj
-	 pNDGFjlpF8szHzZF8hXJVQ52TCmw6LG066JWZnbqxHDwb5+fg1sM3yWysv1o3WpQj7rwx
-	 EegoSYqYOodXcp48BQZS2aQbFJakGio865uARslhK4pyCCqI5f2OA57D/TjHQ6wgPrJ93
-	 XJMpLaqUBNX3nmzwO7Eiz1r6uJZ4nW0iqT7zm0pE9QtMBurMWkZaT4g9fHWIFX3tfkcVa
-	 BA8vLcjl4PnevtLJ3ucdDX4Bxkfr8vvGrrp1jdNJy7jw0WBmO5ycW2Cj7g0eQpt2/0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KN0Z0vMz;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iAWEhGcO;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796693270;
+	b=ur/xU+NbbrPtqra1Af8+OGqlbcSM/gRe/3MpopbkR+dBH1UrhARRBObfvheUZ9ljTYSe
+	 6yHLyJTk96nu46WYI9F5aClNj28amwhbXe55r5gue9Fs15yg1ZqHzT2VWgYE6W52jFoX5
+	 X2Gku1EW5lAql8DNQzFLY4PbX7k6VZbGmXG377CfcQqU6+Y7rEK2My6+PCKJdAcncBqgZ
+	 RRrMuVGvPJcdih/BbBVGF6W1qtRiMa8WjPsMn5FtQ0oLz2irlquP98KLh8YgmmnT4pYkx
+	 zh1aLc3mGXshwxHmr2t+4icYhhztn8843t4j67DoOBhIu0uiuUJzaWfOjiGPfkK2nBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693270;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bbgG39+P8DosRdB0bc+Q09Wb/qc5AjHv9SWhX0hLYPY=;
+	b=EyoS4b+Q+cyVwmQV2t+0kmF14K8ST/29RPZ973fF9cFpFiE/oYzaXfzgHXyp/Mkd0T5w
+	 xmdXc97+/P5AYb5YAWR+bmLN3Nyvlh5VJhKt1Qi3jkWRd6ja60O0gz2Un4hCB/jH3zij1
+	 nOtaV8XQyqURz6AdhkAtuY8LF9Ts7r/yysNJ7dvQLpsixaITtBiQAy048Khxthysr+E4V
+	 WsJp5NmH430o4gRItbOrRnfkE/3eL3oYvKBlMPI0JUB6e9HizIttrVB63xpnAbRJ45tfR
+	 X60XVQSvENnpx8EopjzppCOkIgUVtNngzGASgn1gcO1ToMgC6UAgqT3aaHsGBxBztIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgCqU7qc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1461606A330;
+	Tue,  8 Dec 2026 01:27:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgCqU7qc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796693270;
+	b=EXSDK6ZVDib7wUj3C7sA42LgmZYc5oEGuflJMWiOFudWfFRI9qMKXWXTGvMsNnsoaoMe
+	 VCsNHxXIHDEDguT9kGtPeFkRZ0kwLhuvbwTt4/Lf1Su5wmc/38F3X1oRxo+tXqejLh0i6
+	 qQMbeXHh1E3iNHe3HdqTtiLbcRRpKlw7JlIQER9Ov7E0DbA268vc2IAltYc6jIEXipNyR
+	 VZ+TmU8Utlwar3lsX+ZqV5D2QChqqNQj6jVbvWhTn+gdFtK1wbkJcQody95SU7bW7Obeq
+	 xUDzvtycQBU5uBPgytuW55c/vvILxlnzT4FuhxFS52ZSWEoyqWkka+K0/5fP+U3fmtQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796693270;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bbgG39+P8DosRdB0bc+Q09Wb/qc5AjHv9SWhX0hLYPY=;
+	b=VX3Fx0OGXeziZXRNa4CGkza5XWxjwHBxFaLPn1FkP7uu8U+1SkeEV23WN49Z8zaYR/dk
+	 YXm1vKE61l/idSLYZrwdkz82iq7xev+aGXA1YxGPN6wuGjsWROYiftIhpIm6r6HJHqMzh
+	 A0qM/IHKqEnZ8D0oM/QD1uYWyjNI7YsnPOycHmfbrJ8ysqxj2RWka7PnBVmEHCCRerkEM
+	 yWE9SbWPLmnLvmuV2Y5BoClNBbAMOhVc+BBsQAg/HYpv9K6mqqSfMZ4D/y5C+FgHwyMad
+	 GHjEG1UJgfUR41dBAg9tL9xuJWqf/tgeBJl9aSIUzIkb8pNImEsnbalbLnAC1z/ZwVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250EC606A31D
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 250EC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KN0Z0vMz;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iAWEhGcO
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 27F7B2287A;
-	Tue,  8 Dec 2026 01:27:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796693239; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
-	b=KN0Z0vMz+94rezd1LB1KvX5DSQj0C0M7XntAi3wyamPS45o8oFCK2SzBIhVp8u12uDnYKv
-	AsZHWWioDj/LsG7Pr0FiGW6TC83wt2ixZpv4jd/MsfmS5XlSoGKFC2iAuExQCYkCoIL+dK
-	jCb44MNj4701y7Q2R82rAwqx8lpTCwQ=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=iAWEhGcO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796693238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
-	b=iAWEhGcOG9NKmkr3sXPSIyWw2gtX0s8T7ZegXz15asyul6qGSUSOsl5QAEyxJOpnSQVUkY
-	M86EmFwEv3/hd83lGGuh4Le67Jj6r8AyvSitRjBe2lKtwQtG+lOFYpPkf4jdWQhcOs219L
-	35vl6gMgtIb62dvl+fHJl+GyIG2asKs=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AD592134C6;
-	Tue,  8 Dec 2026 01:27:16 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id f2nEAvRcF2vwAgAAD6G6ig
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 01:27:16 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Piyus Kedia <piyus@iiitd.ac.in>
-Subject: [PATCH v2] btrfs: tree-checker: ensure chunk stripes layout matches the profile
-Date: Tue,  8 Dec 2026 11:56:58 +1030
-Message-ID: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 0AE5E1F00A04;
+	Tue,  8 Dec 2026 01:27:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796693270;
+	bh=bbgG39+P8DosRdB0bc+Q09Wb/qc5AjHv9SWhX0hLYPY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DgCqU7qcBfdzQGKL9mblbQlBqrd7hi83eZRNEElhIDFKuwsk6dY8osbvdKFkff5Zv
+	 WqWVepvhITGgTdoVtSn8l2fYglv4oIMGYPPLNjpTDN5cmqoTXUHZkws3IRY4xuifm2
+	 DPwZRn5rKdpIG8zyrIiAa1Lg4z14yFHLs+IsGN8VKv1hGyBNDUJdynv9F/Ie8XhRmU
+	 WXGmch7XKo6ODfNwlo/ZxI4iB3i8RbdlfS3Oi7qZ6N8FA7Y+yr3K9/kGRuMBirG9cA
+	 DiIklpLkWkk5jlRB9cKkUqWTVLC28+r4GkDyDzs2T7Wdeyt24YDmVnz8bMcRPflXr3
+	 xw+FeTznxCA9w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8DC7B5103D;
+	Tue,  8 Dec 2026 01:27:49 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 02:27:48 +0100
+Subject: [PATCH v4 1/3] btrfs: keep the size when truncating a compressed
+ inline extent fails
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,154 +83,85 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 27F7B2287A
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,iiitd.ac.in:email,suse.com:dkim,suse.com:email]
-X-Spam-Score: -12.01
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-btrfs-truncate-qgroup-v4-1-e9d91abe72b8@proton.me>
+References: <20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8@proton.me>
+In-Reply-To: <20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8@proton.me>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2488;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=11M74Q5Q0OX9OUqmOvbMCKy5znf4I/YiBYnBboGqwQ0=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzxWJE7LovSWd5Orz0uXvdiCne58bP8C7vnvTt3p4pFm
+ 69ZxaGuo5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABO5XcXI8GmF9cvcutP3Iw57
+ T91XIfmsUPRJz/Ndc9KsM/KFemcfEGH4Z8/X/0Xz4JSoh5LNcm94Uwsvty/fYl7uf3oBR4NVmZk
+ vHwA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-For multi-stripe profiles (everything other than SINGLE), they all have
-some requirements on where the stripe can land:
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-- For DUP, all stripes should be on the same device
+A shrinking truncate cannot shrink a compressed inline extent in place,
+so btrfs_truncate_inode_items() returns BTRFS_NEED_TRUNCATE_BLOCK and
+btrfs_truncate() sets disk_i_size to control.last_size before it calls
+btrfs_truncate_block() outside the transaction. Nothing was deleted
+before bailing out, so control.last_size still holds the new size, while
+the inline extent holds the old data up to its end. If
+btrfs_truncate_block() then fails, for example with -EDQUOT or -ENOSPC
+when it reserves space for the block, btrfs_setsize() restores i_size
+from that disk_i_size: the truncate returns the error, but the file has
+the new size. The next inode update writes that size to the inode item,
+and the inline extent still holds the old bytes past it, which a read
+through mmap of the last page returns.
 
-- For RAID*, all stripes should be on different devices
+Set control->last_size to the end of the inline extent when bailing out,
+so that a failed truncate leaves the file size unchanged. In a subvolume
+16 KiB below its qgroup limit, with the truncate transactions allowed to
+use the global reserve, a 3000-byte file in a compressed inline extent
+truncated to 1000 bytes failed with -EDQUOT but kept a size of 1000.
+After a touch and drop_caches, the 2000 old bytes were readable past
+EOF. With this change the file keeps its size of 3000.
 
-Add such check to tree-checker, so that we can reject stupid chunk
-layout, e.g. RAID1C3 with all stripes on the same device.
-
-Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
-Link: https://lore.kernel.org/linux-btrfs/20261207140632.2586581-1-piyus@iiitd.ac.in/
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Fixes: ddfae63cc8e0 ("btrfs: move btrfs_truncate_block out of trans handle")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
-Changelog:
-v2:
-- Fix the condition before calling valid_stripes()
-  As partially remapped chunks can still have stripes, but will skip the
-  valid_stripes() checks.
+ fs/btrfs/inode-item.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-  Change the check to "num_stripes" so that partially remapped chunks
-  will still go through the devid checks.
----
- fs/btrfs/accessors.h    |  4 ++--
- fs/btrfs/tree-checker.c | 47 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 49 insertions(+), 2 deletions(-)
+diff --git a/fs/btrfs/inode-item.c b/fs/btrfs/inode-item.c
+index a864f8c9972..ea92ea166f5 100644
+--- a/fs/btrfs/inode-item.c
++++ b/fs/btrfs/inode-item.c
+@@ -601,9 +601,16 @@ int btrfs_truncate_inode_items(struct btrfs_trans_handle *trans,
+ 				btrfs_truncate_item(trans, path, size, 1);
+ 			} else if (!del_item) {
+ 				/*
+-				 * We have to bail so the last_size is set to
+-				 * just before this extent.
++				 * We have to bail so the caller can truncate
++				 * the block outside the transaction. The
++				 * extent keeps all its data until then. If
++				 * that fails, btrfs_setsize() sets i_size to
++				 * the disk_i_size btrfs_truncate() set from
++				 * last_size, so last_size must not end inside
++				 * the extent.
+ 				 */
++				control->last_size = max(control->last_size,
++							 item_end + 1);
+ 				ret = BTRFS_NEED_TRUNCATE_BLOCK;
+ 				break;
+ 			} else {
 
-diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
-index 8938357fcb40..4f35c46bf1a1 100644
---- a/fs/btrfs/accessors.h
-+++ b/fs/btrfs/accessors.h
-@@ -187,7 +187,7 @@ BTRFS_SETGET_STACK_FUNCS(stack_chunk_sub_stripes, struct btrfs_chunk,
- BTRFS_SETGET_STACK_FUNCS(stack_stripe_devid, struct btrfs_stripe, devid, 64);
- BTRFS_SETGET_STACK_FUNCS(stack_stripe_offset, struct btrfs_stripe, offset, 64);
- 
--static inline struct btrfs_stripe *btrfs_stripe_nr(struct btrfs_chunk *c, int nr)
-+static inline struct btrfs_stripe *btrfs_stripe_nr(const struct btrfs_chunk *c, int nr)
- {
- 	unsigned long offset = (unsigned long)c;
- 
-@@ -215,7 +215,7 @@ static inline void btrfs_set_stripe_offset_nr(struct extent_buffer *eb,
- }
- 
- static inline u64 btrfs_stripe_devid_nr(const struct extent_buffer *eb,
--					 struct btrfs_chunk *c, int nr)
-+					const struct btrfs_chunk *c, int nr)
- {
- 	return btrfs_stripe_devid(eb, btrfs_stripe_nr(c, nr));
- }
-diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
-index 89eaf7e724a5..eee3c089129d 100644
---- a/fs/btrfs/tree-checker.c
-+++ b/fs/btrfs/tree-checker.c
-@@ -956,6 +956,48 @@ static bool valid_stripe_count(u64 profile, u16 num_stripes, u16 sub_stripes)
- 	}
- }
- 
-+static u64 get_stripe_devid(const struct extent_buffer *leaf,
-+			    const struct btrfs_chunk *chunk,
-+			    u16 stripe_nr)
-+{
-+	if (leaf)
-+		return btrfs_stripe_devid_nr(leaf, chunk, stripe_nr);
-+	return btrfs_stack_stripe_devid(btrfs_stripe_nr(chunk, stripe_nr));
-+}
-+
-+static bool valid_stripes(const struct extent_buffer *leaf,
-+			  const struct btrfs_chunk *chunk,
-+			  u64 type, u16 num_stripes)
-+{
-+	/* Dup stripes should be on the same device. */
-+	if (type & BTRFS_BLOCK_GROUP_DUP)
-+		return get_stripe_devid(leaf, chunk, 0) ==
-+		       get_stripe_devid(leaf, chunk, 1);
-+
-+	/*
-+	 * Other multi-device raid profiles should all have their stripes
-+	 * on different devices.
-+	 */
-+	if (type & (BTRFS_BLOCK_GROUP_RAID0 |
-+		    BTRFS_BLOCK_GROUP_RAID56_MASK |
-+		    BTRFS_BLOCK_GROUP_RAID1_MASK |
-+		    BTRFS_BLOCK_GROUP_RAID10)) {
-+		for (int cur = 0; cur < num_stripes; cur++) {
-+			const u64 cur_devid =
-+				get_stripe_devid(leaf, chunk, cur);
-+
-+			for (int prev = 0; prev < cur; prev++) {
-+				const u64 prev_devid =
-+					get_stripe_devid(leaf, chunk, prev);
-+
-+				if (prev_devid == cur_devid)
-+					return false;
-+			}
-+		}
-+	}
-+	return true;
-+}
-+
- /*
-  * The common chunk check which could also work on super block sys chunk array.
-  *
-@@ -1143,6 +1185,11 @@ int btrfs_check_chunk_valid(const struct btrfs_fs_info *fs_info,
- 			type & BTRFS_BLOCK_GROUP_PROFILE_MASK);
- 		return -EUCLEAN;
- 	}
-+	if (unlikely(num_stripes && !valid_stripes(leaf, chunk, type, num_stripes))) {
-+		chunk_err(fs_info, leaf, chunk, logical,
-+			  "invalid stripe(s) found for type 0x%llx", type);
-+		return -EUCLEAN;
-+	}
- 
- 	return 0;
- }
 -- 
 2.56.1
+
 

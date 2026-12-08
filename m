@@ -1,69 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731072;
-	b=yR3FQierK1uGxqubnRrj2kgj3cl6hKd+LTBF+bdvkUGfA3gQelJeoBrt7RWJAhlGMQ78
-	 WBOiu7yM/cvQOohmPrPjWSLwr/9jTFcPvJsrYFZ19CZi6LhShR3Rf4PNqtRQRLxC8vhDy
-	 +ko2CZot55cUTxanz3nqPTTly4gU6B05xj5GBo6l2eYLzRG9G+UeHcxhJ3P23HQOXvNPL
-	 TiH5h1/vrOLNLujc7bvj8uzwwfYvQCgkmMBaoSpgGbn7MUtE9HeBt3sRQEFXDYsPqojy3
-	 UNsqgmv/M+nE0QPmqkHH9koTZllDS1QARqMALC2Kc322kjSUe4QbWy2cCEbjmDcOiRw==
+	t=1796733872;
+	b=thwlweiXlmrn3AQRCwncikx3MMacjJscluy9SdtEjXvmSGvxPn7OAzWde+U5qoY6LbVU
+	 oAhWCIFpBPBW4cHAC373D291xV5sLhHtLYtJSu4ZzfkO78I8FwEWZvXNS2oVVOAVbTEwK
+	 Rblj+X1/VnsYIRxhgN87191dG3zwxDZY8q6Hp23BSyk6Ap7Tkk5yQLT/EiAHut8FbaHHb
+	 7ukBAU0Prb3JhWvUk9fdMR5bnx3FvPTjRZLV6xsX1rvSp6dH3NEDeznViuRh21yEWHJhT
+	 qjbH6oRPA3qobN+jf3B1QC+iZuul26jnJQcZy+imsHB2UtUUTG1NdV0oCjizSqIWfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731072;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=dmQAssas7TszvacMvORnXDe/gwXMXDGUq7IukpBZRzM=;
-	b=qgHWtDnCa7hMdpe99IydziMOBkx6KH8U+amrjaPx+zNi0D5obdjt6wrHsvYUg0qPpFOU
-	 R9ODasN/pIwz7nd0uAUZV928O4GPlKR5BX5FynuuMwYAqGCXRPmDrJDQgZpcdU+2ActdV
-	 TDR8e27IO9DYfdP7003SUXyxeBzYmtG5EkJqFPXPRYOiwfg4xurnhI5doMbznHSjkNKVc
-	 lmVafQ8Ww/FTtuyQkqEAomgnspZ4Lo7qzkTpmbeKH/y5uNMN5im3UttBNJAvE9DItSZnW
-	 Fg5RQ12q/NU9JBVLeyNw0e74G9GD//4dHLAgeB/zCA2jnaFna09UM6Ed+acjYiMy4Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733872;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yqWXfmr1Et2J+/oM+pqBp3BXroh/n9q0muYNtEzP+KI=;
+	b=mRGhI++YWN/5OtCULGQcQmeeIwLKWBzy+TwNhJs0OFZCtOHg5ctp0ikG5CG7nY/MXDkn
+	 IdZt2PRrkWIqifnkEMWD63THVKGRA4WFg8oOg5jzbZuWSvOT9xfcZ7MM63kkmah3TRree
+	 x1ZgQHx4m3Wv9za2ZQI83tGFKD6tHYBfhGUs201+T+w+LIP7k4lhRUkuwAbC5tn1jIk4e
+	 zc1+hurVNbCuL3uuOTXxHMM62U33xKQ9mdcjOhk/vJQ+b4HdC7q2DGxYHUYq3LkmpEbUc
+	 CyynEBY2m0xyvdlNMH9mfPWWs3221lQxgZ28BrR7t6DMLJJ+PYIadHL0slL/AtX3+hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="fZNm/iLa";
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJoJcrTm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4007E606A681;
-	Tue,  8 Dec 2026 11:57:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4007E606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C03606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 12:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=fZNm/iLa
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jkHXY67Shz5BNRf;
-	Tue, 08 Dec 2026 19:57:49 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796731069;
-	bh=WNpMTHnRd/hKqKEFfO8gN4r+LyYbC9IX+mO7WRF21S8=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=fZNm/iLat3349Djujge7fdybWQZhiibWmJXCrQzBJL4aUHR/Dmj7Ao4eLfys6WX1D
-	 bI7qQCTble/VPqkSJfHtsi0N9NoU1XpMmIRjtRR0JZxE0SoAbuaMMItD0O3PezYgI2
-	 4MfapnQnQ2eeeoLfgNRDPGq3JPmQGpL3CNkchbCNZYjKukT7qt2+MUgxrJZtIGXcac
-	 7vTycCHsmNhodpthKZAJ2I8nOeJ+yjL+YZAo4fo7CL7RJF1mT5kpPTXhmcef/xEK8S
-	 9Y5wQNbQViLMATRloLyo8ZTIESXcBWiXV5pnIpG5ixbO4iH0MiyPIxYpJtQ+63ROhb
-	 J5XBCRI2dL5lg==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6B8BvfHh033605;
-	Tue, 8 Dec 2026 19:57:41 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 8 Dec 2026 19:57:44 +0800 (CST)
-X-Zmail-TransId: 2afb6b17f0b8290-2c075
-X-Mailer: Zmail v1.0
-Message-ID: <20261208195744289Vz-1d4NUTtNDis_gYAnip@zte.com.cn>
-In-Reply-To: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
-References: 20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn
-Date: Tue, 8 Dec 2026 19:57:44 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJoJcrTm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804DD1F00A07
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 12:44:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796733872;
+	bh=yqWXfmr1Et2J+/oM+pqBp3BXroh/n9q0muYNtEzP+KI=;
+	h=From:To:Subject:Date;
+	b=RJoJcrTmw9Zgs+KL9ucjQcJNfTsipbCaZuepi7g+0v3ZUujwmzasmGeD8cOOeeG3J
+	 o1SKKc/ZB0OJ7W/TRUsGxs0N+Z+haeKWPm8o82H+SskvGj92A26AkqNxGW5gDyNlBh
+	 0wPCnWEs4LcK2BrS713g731hbaLjLc2SoIlN3qa4cjbAbupv/UJt1at925QvhjsgqO
+	 8A0PqCOl9pM9b+/AqutnQ7KMWadGZgrIfEcOA72hkxb4znPZgb3/3++mIlnMFDyGH7
+	 MNODjXgE0dzeZbEXm5sccR5KpKL3prXvuKWDyfH+Vgy51yGUx1AXRMBOzzEW9nUPlt
+	 wJIfPOFC6CVOA==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: remove last_em_start from btrfs_bio_ctrl and simplify btrfs_do_readpage()
+Date: Tue,  8 Dec 2026 12:44:26 +0000
+Message-ID: <48d90a0ed495bb7a0d5eb7978ae16ffa7ee29c86.1796733601.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -72,99 +53,179 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
-Subject: =?UTF-8?B?W1BBVENIIDMvNF0gYnRyZnM6IGZpeCBzd2FwcGVkIFBFRUtfRklSU1QgYW5kIFBFRUtfTEFTVCBvZiBzdWJ2b2x1bWUgc3luYyB3YWl0?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B8BvfHh033605
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:49 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B17F0BD.001/4jkHXY67Shz5BNRf
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Filipe Manana <fdmanana@suse.com>
 
-BTRFS_IOC_SUBVOL_SYNC_WAIT provides two non-blocking peek modes so that
-user space can monitor the queue of subvolumes waiting for the cleaner:
-BTRFS_SUBVOL_SYNC_PEEK_FIRST returns the first subvolume in the queue,
-i.e. the one that is being cleaned or will be cleaned next, and
-BTRFS_SUBVOL_SYNC_PEEK_LAST returns the last one, i.e. the most recently
-deleted subvolume.  The documented way to wait for all queued deletions
-is PEEK_LAST followed by WAIT_FOR_ONE: waiting for the newest deletion
-implies that all older ones are cleaned, because the cleaner takes the
-queue in FIFO order.
+We now have a pointer to a compressed extent map in struct btrfs_bio_ctrl,
+introduced by the patch:
 
-The dead roots list is FIFO: btrfs_add_dead_root() appends with
-list_add_tail() and btrfs_clean_one_deleted_snapshot() takes the first
-entry.  But the two peek modes read from the opposite ends of the list,
-so PEEK_FIRST returns the most recently deleted subvolume and PEEK_LAST
-returns the oldest one.  Waiting for the id returned by PEEK_LAST then
-waits for the oldest deletion and returns while newer subvolumes are
-still queued, and a monitor that samples the queue reports the wrong end
-of it.
+  "btrfs: pass the extent map to btrfs_submit_compressed_read()"
 
-Swap the two list lookups so that the modes return what the UAPI
-documents.
+so the last_em_start field is now redundant as it can be used to determine
+if the extent map we have in each iteration inside btrfs_do_readpage()
+matches the previous one.
 
-Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes")
-Cc: stable@vger.kernel.org # 6.13+
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+So remove last_em_start from btrfs_bio_ctrl and the logic that uses it
+in btrfs_do_readpage(), as we already have logic there that accomplishes
+the same but using btrfs_bio_ctrl::compressed_em:
+
+    if (compress_type != BTRFS_COMPRESS_NONE &&
+        bio_ctrl->compressed_em != em) {
+           (...)
+    }
+
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
-Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=-1) with a 512 MiB
-btrfs image created by mkfs.btrfs 5.4.1, using a static init as PID 1.
-It creates a subvolume with 5000 small files, snapshots it 80 times,
-deletes the 80 snapshots so that the cleaner has a queue to work on and
-then samples BTRFS_IOC_SUBVOL_SYNC_WAIT with PEEK_FIRST and PEEK_LAST:
+ fs/btrfs/extent_io.c | 81 +++++++++++++-------------------------------
+ 1 file changed, 23 insertions(+), 58 deletions(-)
 
-  base:  peek_first=336 (newest)  peek_last=257 (oldest)
-  fixed: peek_first=257 (oldest)  peek_last=336 (newest)
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index 46a211460901..892f9a6f35a8 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -135,24 +135,6 @@ struct btrfs_bio_ctrl {
+ 
+ 	struct readahead_control *ractl;
+ 
+-	/*
+-	 * The start offset of the last used extent map by a read operation.
+-	 *
+-	 * This is for proper compressed read merge.
+-	 * U64_MAX means we are starting the read and have made no progress yet.
+-	 *
+-	 * The current btrfs_bio_is_contig() only uses disk_bytenr as
+-	 * the condition to check if the read can be merged with previous
+-	 * bio, which is not correct. E.g. two file extents pointing to the
+-	 * same extent but with different offset.
+-	 *
+-	 * So here we need to do extra checks to only merge reads that are
+-	 * covered by the same extent map.
+-	 * Just extent_map::start will be enough, as they are unique
+-	 * inside the same inode.
+-	 */
+-	u64 last_em_start;
+-
+ 	/* Referenced extent map of the last compressed range added to a bio. */
+ 	struct extent_map *compressed_em;
+ };
+@@ -1055,7 +1037,6 @@ static int btrfs_do_readpage(struct folio *folio, struct extent_map **em_cached,
+ 	u64 extent_offset;
+ 	u64 locked_end;
+ 	u64 last_byte = i_size_read(inode);
+-	struct extent_map *em;
+ 	int ret = 0;
+ 	const size_t blocksize = fs_info->sectorsize;
+ 
+@@ -1082,10 +1063,10 @@ static int btrfs_do_readpage(struct folio *folio, struct extent_map **em_cached,
+ 	for (u64 cur = start; cur <= end; cur += blocksize) {
+ 		enum btrfs_compression_type compress_type = BTRFS_COMPRESS_NONE;
+ 		unsigned long pg_offset = offset_in_folio(folio, cur);
+-		bool force_bio_submit = false;
+ 		u64 disk_bytenr;
+ 		u64 block_start;
+ 		u64 em_gen;
++		struct extent_map *em;
+ 
+ 		ASSERT(IS_ALIGNED(cur, fs_info->sectorsize));
+ 		if (cur >= last_byte) {
+@@ -1135,6 +1116,25 @@ static int btrfs_do_readpage(struct folio *folio, struct extent_map **em_cached,
+ 		else
+ 			block_start = btrfs_extent_map_block_start(em);
+ 
++		/* We've found a hole, just zero and go on. */
++		if (block_start == EXTENT_MAP_HOLE) {
++			btrfs_free_extent_map(em);
++			folio_zero_range(folio, pg_offset, blocksize);
++			end_folio_read(vi, folio, true, cur, blocksize);
++			continue;
++		}
++		/* The get_extent function already copied into the folio. */
++		if (block_start == EXTENT_MAP_INLINE) {
++			btrfs_free_extent_map(em);
++			end_folio_read(vi, folio, true, cur, blocksize);
++			continue;
++		}
++
++		if (bio_ctrl->compress_type != compress_type) {
++			submit_one_bio(bio_ctrl);
++			bio_ctrl->compress_type = compress_type;
++		}
++
+ 		/*
+ 		 * If we have a file range that points to a compressed extent
+ 		 * and it's followed by a consecutive file range that points
+@@ -1169,41 +1169,6 @@ static int btrfs_do_readpage(struct folio *folio, struct extent_map **em_cached,
+ 		 * is a corner case so we prioritize correctness over
+ 		 * non-optimal behavior (submitting 2 bios for the same extent).
+ 		 */
+-		if (compress_type != BTRFS_COMPRESS_NONE &&
+-		    bio_ctrl->last_em_start != U64_MAX &&
+-		    bio_ctrl->last_em_start != em->start)
+-			force_bio_submit = true;
+-
+-		bio_ctrl->last_em_start = em->start;
+-
+-		em_gen = em->generation;
+-
+-		/* we've found a hole, just zero and go on */
+-		if (block_start == EXTENT_MAP_HOLE) {
+-			btrfs_free_extent_map(em);
+-			folio_zero_range(folio, pg_offset, blocksize);
+-			end_folio_read(vi, folio, true, cur, blocksize);
+-			continue;
+-		}
+-		/* the get_extent function already copied into the folio */
+-		if (block_start == EXTENT_MAP_INLINE) {
+-			btrfs_free_extent_map(em);
+-			end_folio_read(vi, folio, true, cur, blocksize);
+-			continue;
+-		}
+-
+-		if (bio_ctrl->compress_type != compress_type) {
+-			submit_one_bio(bio_ctrl);
+-			bio_ctrl->compress_type = compress_type;
+-		}
+-
+-		if (force_bio_submit)
+-			submit_one_bio(bio_ctrl);
+-
+-		/*
+-		 * A compressed bio must read a single extent map. A map read
+-		 * again after being dropped keeps its start, so compare the map.
+-		 */
+ 		if (compress_type != BTRFS_COMPRESS_NONE &&
+ 		    bio_ctrl->compressed_em != em) {
+ 			submit_one_bio(bio_ctrl);
+@@ -1211,8 +1176,10 @@ static int btrfs_do_readpage(struct folio *folio, struct extent_map **em_cached,
+ 			refcount_inc(&em->refs);
+ 			bio_ctrl->compressed_em = em;
+ 		}
++
++		em_gen = em->generation;
+ 		btrfs_free_extent_map(em);
+-		em = NULL;
++
+ 		ret = submit_one_block(bio_ctrl, disk_bytenr, folio, pg_offset, em_gen);
+ 		/* Read submission should not fail. */
+ 		ASSERT(ret == 0);
+@@ -1423,7 +1390,6 @@ int btrfs_read_folio(struct file *file, struct folio *folio)
+ 	struct extent_state *cached_state = NULL;
+ 	struct btrfs_bio_ctrl bio_ctrl = {
+ 		.opf = REQ_OP_READ,
+-		.last_em_start = U64_MAX,
+ 	};
+ 	struct extent_map *em_cached = NULL;
+ 	struct fsverity_info *vi = NULL;
+@@ -3010,7 +2976,6 @@ void btrfs_readahead(struct readahead_control *rac)
+ 	struct btrfs_bio_ctrl bio_ctrl = {
+ 		.opf = REQ_OP_READ | REQ_RAHEAD,
+ 		.ractl = rac,
+-		.last_em_start = U64_MAX,
+ 	};
+ 	struct folio *folio;
+ 	struct inode *vfs_inode = rac->mapping->host;
+-- 
+2.53.0
 
-The 80 deleted subvolumes have ids 257..336 and the first deleted one is
-257.  On the base kernel the two modes return the opposite ends of the
-queue: PEEK_FIRST returns the most recently deleted subvolume and
-PEEK_LAST the oldest one, which is the subvolume the cleaner is already
-working on.  With the fix PEEK_FIRST returns the first queued subvolume
-and PEEK_LAST the last one, as documented.  Both runs used a fresh image
-created in the same way, printed exactly one RESULT line and produced no
-kernel warning or crash.
-
- fs/btrfs/ioctl.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 570f794d3fa2..431827e2a280 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -5124,10 +5124,10 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_fs_info *fs_info, void __user *a
- 		return 0;
- 	case BTRFS_SUBVOL_SYNC_PEEK_FIRST:
- 		spin_lock(&fs_info->trans_lock);
--		/* Last in the list was deleted first. */
-+		/* The list is in deletion order, the first one is cleaned first. */
- 		if (!list_empty(&fs_info->dead_roots)) {
--			root = list_last_entry(&fs_info->dead_roots,
--					       struct btrfs_root, root_list);
-+			root = list_first_entry(&fs_info->dead_roots,
-+						struct btrfs_root, root_list);
- 			args.subvolid = btrfs_root_id(root);
- 		} else {
- 			args.subvolid = 0;
-@@ -5138,10 +5138,10 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_fs_info *fs_info, void __user *a
- 		return 0;
- 	case BTRFS_SUBVOL_SYNC_PEEK_LAST:
- 		spin_lock(&fs_info->trans_lock);
--		/* First in the list was deleted last. */
-+		/* The list is in deletion order, the last one was deleted last. */
- 		if (!list_empty(&fs_info->dead_roots)) {
--			root = list_first_entry(&fs_info->dead_roots,
--						struct btrfs_root, root_list);
-+			root = list_last_entry(&fs_info->dead_roots,
-+					       struct btrfs_root, root_list);
- 			args.subvolid = btrfs_root_id(root);
- 		} else {
- 			args.subvolid = 0;

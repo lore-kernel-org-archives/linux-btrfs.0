@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692946;
-	b=tAbJoyemMqTI+0/OEiTG6BSI1n8pmybMqQys+T7HCakfDSJrpxoA0XXZXnTGAEXjfssK
-	 EuxkRgwz0fAoqGYL+sdOV+SKGnTipCd7gou9hrCVkY6TqzS0pE5hu5jRa1DFoDticADmn
-	 e95bpSc0XXh5P2cMi4MS3EVI/Vh5WjX8kVgw5P1vesBMrBuef8uTgEkJI+RdbNj9aUQK/
-	 VhYvBkZkZN+sr0ifJGRc/UGSpXRuM8YqzfTqQd+IVoCVu22Sg4xBKS6HAg+Vvtdqd9puK
-	 k7zij2zZk8l1bx88KN9dyMCgwrXYdcCDcRNx/F30KTmxYWYM7PM8J0BA7/SBT0qtOsA==
+	t=1796692949;
+	b=x4LFihpbTbxdoIPffa4TIo1aL5+V00hw/jmp0N5byFzRmKRmpspI9EhQUn3dVdMRRG+A
+	 IKzVkJHwb+EkA+s/VDOGK0T9angTVMdXmIQBQGcjfJ7OilIFaHrWlfcovIhpqh8pjLMc+
+	 esm3/6lpvHSbTHCHb4bwjSdGwSFmBp8UARkkI3ZEhwGq0tobdDpNLkmNqpbmYFXSUE2xM
+	 1YPVxoBhEZCc32oH3Tc7REESYAAMn3vBrl1eAvCMG813H1QtH0AZEC1KCWB1ErMAb+rcj
+	 OKaAmkM82xMCJVNm41MPrq8ycqtl7sh45THI6dWgC3garmDyY17U9A9mNgeUNxil/dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692949;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=J4ce5fd/cekfQ7LxsWykQ7jDDoADTOpOnl73CUHl1D8=;
-	b=cdvXXdZHMbxrFfI8avEZIcoGfsObNTcLqOp4o0JuZWwboxy+D83WxFTwnUmGxAWYACmK
-	 tS/dGn3RzSYgdJKhjPPvf9GRpObqWCQ3BR/QxKS0+bz28ln2S60//RGZreXHPS0RTUfBv
-	 Op1w7aT2Cs3+4roX9WfyEjyAZR8W8knLgz5JIDRjEjPSJ00pmoHiyOL2tpW0qgg6eSQ4k
-	 JH2BC6x2WXZjbSHSG2Do0h/Pmjhijc+NAEeed1zwEkYpuobhbgplr+P2wJ/76dnIR0hwX
-	 Y1ofZCl28kaXdK7OX620Fgd7EZq6BeqjN1N+LvrMOi1cnEZskfKcXF1/IhCgL4vRoQw==
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=qPonSTUqsbp6tN0vIANFPkYFtxvgo3RPFblIE74xOuU=;
+	b=LvfZZgb/q29nGlMlwDykOTAVkJCt4WGHTq2QBFmW3JeKrqWytEQwslIfboPHJwGlhQeM
+	 fEHsBFepHlTPbOhdS4sNxMaFLNbiO0JzBd0utuyk2CLKwsfrn+VQeKJn4ZfrF2dR+1x+L
+	 WEVIa9XHaPEPiUdc99NDVY7tA6/oNnVb6sHhM4zokpiHYRlj69TXBHGH7SHlXqLXstuKe
+	 r9ue4kkTOKhGxQgzZL+ruk9ynYLBVJGdzXSCm1MawxGJ5droK0ASPNq5ZsdWWiINi4uTo
+	 6o7JAV8daDBZ7JZdr0a4pwa68lZEW9djMDfLp8vxnb6sh0I6mmWpqEBdpvuthuJcFaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GKcvzQop;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GKcvzQop;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Qd8ytLC+;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Qd8ytLC+;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247B2606A338
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:22:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 247B2606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B46C606A33B
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B46C606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GKcvzQop;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GKcvzQop
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Qd8ytLC+;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Qd8ytLC+
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6670F22582;
-	Tue,  8 Dec 2026 01:22:24 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5F15E1FFB6;
+	Tue,  8 Dec 2026 01:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796692944; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796692946; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=J4ce5fd/cekfQ7LxsWykQ7jDDoADTOpOnl73CUHl1D8=;
-	b=GKcvzQops32dlbVwfnWaIqlkNWrm4GRG67PWkmCb0uUTewDqFZ09V+fZ1plJor5HLHHJqd
-	IjbRaEe+oPpOrF+YmKNBjk+BVH74CYb5np/y9yVzyEyIBn4dPqU59bjvD2Q5puTXqODwzj
-	r51wvI1GEm+3s0AAuMS3cc8ews+CTdU=
-Authentication-Results: smtp-out1.suse.de;
-	none
+	bh=qPonSTUqsbp6tN0vIANFPkYFtxvgo3RPFblIE74xOuU=;
+	b=Qd8ytLC+oDnM6XyBoqwKrtkQ3kaFvAPgMlqixIVSwvp9S6wKoJo9Uc7O1U07qEianWySwJ
+	lE6rAG7EYKWjccFwANVZ2dhasaqZcHmVKrJo5ucuatyR19ioZaSvHjyky0O/BZ9AjAwqo/
+	53Y6eBzTeIx7AocIXQo0Q5xDGk89jDQ=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=Qd8ytLC+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796692944; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796692946; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=J4ce5fd/cekfQ7LxsWykQ7jDDoADTOpOnl73CUHl1D8=;
-	b=GKcvzQops32dlbVwfnWaIqlkNWrm4GRG67PWkmCb0uUTewDqFZ09V+fZ1plJor5HLHHJqd
-	IjbRaEe+oPpOrF+YmKNBjk+BVH74CYb5np/y9yVzyEyIBn4dPqU59bjvD2Q5puTXqODwzj
-	r51wvI1GEm+3s0AAuMS3cc8ews+CTdU=
+	bh=qPonSTUqsbp6tN0vIANFPkYFtxvgo3RPFblIE74xOuU=;
+	b=Qd8ytLC+oDnM6XyBoqwKrtkQ3kaFvAPgMlqixIVSwvp9S6wKoJo9Uc7O1U07qEianWySwJ
+	lE6rAG7EYKWjccFwANVZ2dhasaqZcHmVKrJo5ucuatyR19ioZaSvHjyky0O/BZ9AjAwqo/
+	53Y6eBzTeIx7AocIXQo0Q5xDGk89jDQ=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F319D134C6;
-	Tue,  8 Dec 2026 01:22:22 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id ED064134C6;
+	Tue,  8 Dec 2026 01:22:24 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id vm2HKcxbF2sdfQAAD6G6ig:T2
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 01:22:22 +0000
+	id vm2HKcxbF2sdfQAAD6G6ig:T3
+	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 01:22:24 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
 Cc: Yifan Deng <cucdylandeng@gmail.com>
-Subject: [PATCH v4 1/3] btrfs: qgroup: do not leak reserved space for quick_update_accounting()
-Date: Tue,  8 Dec 2026 11:51:56 +1030
-Message-ID: <e8a5b0dbbb021d04b3785ee9a683f0b80676b4a3.1796692866.git.wqu@suse.com>
+Subject: [PATCH v4 2/3] btrfs: qgroup: do not account twice for qgroups already reachable from the child
+Date: Tue,  8 Dec 2026 11:51:57 +1030
+Message-ID: <69f8c6db06670227e4a819b1a59e7eba2e04ce94.1796692866.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796692866.git.wqu@suse.com>
 References: <cover.1796692866.git.wqu@suse.com>
@@ -91,225 +92,176 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00];
+X-Spamd-Result: default: False [-12.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_CC(0.00)[gmail.com];
+	MX_GOOD(-0.01)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
 	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.com:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.com:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -11.80
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 5F15E1FFB6
 
 [BUG]
-When removing a subvolume qgroup from a parent qgroup while the subvolume
-has pending reservations, and the subvolume is not exclusively owned
-(aka, has shared extents with other subvolumes), the parent qgroups end
-up with qgroup reserved space leaked:
+If we have the following qgroup layout already:
 
-  BTRFS warning (device dm-2 state I): qgroup 1/1 has unreleased space, type 0 rsv 8192
+         1/1 -\
+ 0/5 -         - 2/1
+      \- 1/2 -/
+
+Where qgroup number and rsv of 0/5 is already charged into 2/1 through
+1/2. And qgroup 1/1 is also a child of 2/1, but it's empty.
+
+Then assigned 0/5 to 1/1 will leak the reserved space:
+
+  BTRFS warning (device dm-2 state I): qgroup 2/1 has unreleased space, type 0 rsv 8192
 
 [CAUSE]
-The qgroup 0/5 is already assigned to 1/1, and has some shared extents
-with other qgroups.
+qgroup_try_excl_accounting() starts from the parent @dst and updates every
+qgroup reachable from it.
+It never checks if @src already reaches some of them through another path.
 
-Then the follow sequence happened:
-
-- Buffered write
-  Which reserved 8K qgroup space, charged to both 0/5 and 1/1.
-
-- Remove qgroup 0/5 from 1/1
-
-  btrfs_ioctl_qgroup_assign()
-  \-btrfs_del_qgroup_relation(@src = 0/5, @dst = 1/1)
-    \-__del_qgroup_relation()
-      |-del_relation_rb()
-      \-quick_update_accounting()
-        0/5 has shared extents, so excl != rfer.
-        __qgroup_excl_accounting() is skipped, 1/1 keeps the 8K.
-
-  This leaves the 8K qgroup space still reserved to 1/1.
-
-- Qgroup update
-
-  btrfs_commit_transaction()
-  \-btrfs_qgroup_account_extents()
-    \-btrfs_qgroup_free_refroot(@ref_root = 5)
-      \-qgroup_rsv_release()
-        Only walks 0/5 and its current parents, 1/1 is not one of them.
-        The 8K in 1/1 is leaked.
-
-The opposite can happen for assigning a qgroup to a new parent, which
-will underflow the parent's reserved space.
+So if one parent, 2/1 in the above example, is already reachable from
+the @src (0/5), then the qgroup_try_excl_accounting() will update 2/1
+again, causing the above leak.
 
 [FIX]
-- Always update qgroup reserved space in __qgroup_excl_accounting()
-  Only skip the rfer/excl number update if the @src is not exclusively
-  owned or the qgroup is already inconsistent.
+Collect all parents of @src (excluding the parent being changed) into
+an @existing list first, then only update the parents of @dst
+that are not in @existing.
 
-- Check and pass if the qgroup is fully owned to
-  qgroup_try_excl_accounting()
+A qgroup can only be in one iterator list, so qgroup_iterator_add() skips
+those automatically.
 
-- Always call __qgroup_excl_accounting() in quick_update_accounting()
-  So the parent's reserved space are always updated, no matter if we
-  will later mark the qgroup inconsistent.
+This only handles the case where @src is a subvolume qgroup.  For a
+higher level @src, its descendants can also be shared with a sibling
+under the same parent, which needs a different solution.
 
-Since we're here, also do some small cleanups:
-
-- Rename __qgroup_excl_accounting() to qgroup_try_excl_accounting()
-
-- Rename @ref_root to @dst_id for the parameter list of
-  qgroup_try_excl_accounting()
-  To follow the @src qgroup naming.
-
-- Make qgroup_try_excl_accounting() to return void
-  As it never returns anything other than 0.
-
-- Update the comments of qgroup_try_excl_accounting()
-
-- Remove the negative return value comment from
-  quick_update_accounting()
+This is only for full accounting mode, squota has a similar problem, but
+that will not be addressed in this series.
 
 Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/CAK7HTm+kmxvEK+KAjJ1hA-KHPAP4PncWQ4BMDcsFeZ0wC6ALcg@mail.gmail.com/
-Tested-by: Yifan Deng <cucdylandeng@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/CAK7HTmKFQNTBAD0A4bSaXiw67C0t80VZ8cZ_rB=5qbxDoZzOcQ@mail.gmail.com/
 Fixes: 429d6275d501 ("btrfs: qgroup: Fix wrong qgroup reservation update for relationship modification")
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/qgroup.c | 56 +++++++++++++++++++++++------------------------
- 1 file changed, 28 insertions(+), 28 deletions(-)
+ fs/btrfs/qgroup.c | 57 ++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 44 insertions(+), 13 deletions(-)
 
 diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index ab382f41957f..24b54d1e487e 100644
+index 24b54d1e487e..9492e52247e2 100644
 --- a/fs/btrfs/qgroup.c
 +++ b/fs/btrfs/qgroup.c
-@@ -1491,29 +1491,29 @@ static void qgroup_iterator_clean(struct list_head *head)
- }
- 
- /*
-- * The easy accounting, we're updating qgroup relationship whose child qgroup
-- * only has exclusive extents.
-+ * Try to do the easy accounting.
-  *
-- * In this case, all exclusive extents will also be exclusive for parent, so
-- * excl/rfer just get added/removed.
-+ * If the qgroup is exclusively owned (no shared extent with other qgroup), then
-+ * parent qgroup(s) only need a quick update on their numbers, and also update
-+ * their reserved space.
-  *
-- * So is qgroup reservation space, which should also be added/removed to
-- * parent.
-- * Or when child tries to release reservation space, parent will underflow its
-- * reservation (for relationship adding case).
-+ * Otherwise, only update the parent's reserved space, and skip the number
-+ * update, as the caller would soon mark the qgroup numbers inconsistent.
-+ * This is not the case for squota, which never marks qgroups inconsistent, so
-+ * the numbers of the parent qgroups are left untouched there.
-  *
-  * Caller should hold fs_info->qgroup_lock.
-  */
--static int __qgroup_excl_accounting(struct btrfs_fs_info *fs_info, u64 ref_root,
--				    struct btrfs_qgroup *src, int sign)
-+static void qgroup_try_excl_accounting(struct btrfs_fs_info *fs_info,
-+				       u64 dst_id, struct btrfs_qgroup *src,
-+				       int sign, bool fully_owned)
+@@ -1508,19 +1508,52 @@ static void qgroup_try_excl_accounting(struct btrfs_fs_info *fs_info,
+ 				       u64 dst_id, struct btrfs_qgroup *src,
+ 				       int sign, bool fully_owned)
  {
++	struct btrfs_qgroup *dst;
  	struct btrfs_qgroup *qgroup;
- 	LIST_HEAD(qgroup_list);
+-	LIST_HEAD(qgroup_list);
++	struct btrfs_qgroup_list *glist;
++	LIST_HEAD(existing);
++	LIST_HEAD(new);
  	u64 num_bytes = src->excl;
  	u64 num_bytes_cmpr = src->excl_cmpr;
--	int ret = 0;
  
--	qgroup = find_qgroup_rb(fs_info, ref_root);
-+	qgroup = find_qgroup_rb(fs_info, dst_id);
- 	if (!qgroup)
- 		goto out;
+-	qgroup = find_qgroup_rb(fs_info, dst_id);
+-	if (!qgroup)
+-		goto out;
++	dst = find_qgroup_rb(fs_info, dst_id);
++	if (!dst)
++		return;
  
-@@ -1521,28 +1521,28 @@ static int __qgroup_excl_accounting(struct btrfs_fs_info *fs_info, u64 ref_root,
- 	list_for_each_entry(qgroup, &qgroup_list, iterator) {
- 		struct btrfs_qgroup_list *glist;
+-	qgroup_iterator_add(&qgroup_list, qgroup);
+-	list_for_each_entry(qgroup, &qgroup_list, iterator) {
+-		struct btrfs_qgroup_list *glist;
++	qgroup_iterator_add(&existing, src);
++	/*
++	 * @src can already reach some of the parents of @dst through
++	 * other paths.
++	 * E.g. before the assign of @src -> @dst
++	 *         @dst -\
++	 * @src -         - 2/1
++	 *       \- 1/2 -/
++	 *
++	 * Since 1/2 and 2/1 are already parents of @src, we should not
++	 * charge numbers/rsv again to them.
++	 *
++	 * So first collect all parents of @src into @existing, which do not
++	 * take the relation to @dst into account.  Then only update the
++	 * parents of @dst not in @existing.
++	 */
++	list_for_each_entry(qgroup, &existing, iterator) {
++		list_for_each_entry(glist, &qgroup->groups, next_group) {
++			/*
++			 * Skip the relationship between src/dst, which
++			 * is just recently changed.
++			 */
++			if (qgroup == src && glist->group == dst)
++				continue;
++			qgroup_iterator_add(&existing, glist->group);
++		}
++	}
  
--		qgroup->rfer += sign * num_bytes;
--		qgroup->rfer_cmpr += sign * num_bytes_cmpr;
--
--		WARN_ON(sign < 0 && qgroup->excl < num_bytes);
--		WARN_ON(sign < 0 && qgroup->excl_cmpr < num_bytes_cmpr);
--		qgroup->excl += sign * num_bytes;
--		qgroup->excl_cmpr += sign * num_bytes_cmpr;
--
++	qgroup_iterator_add(&new, dst);
++	/*
++	 * Since a qgroup can only be in one iterator list, all qgroups in
++	 * @existing will not be added to @new.
++	 */
++	list_for_each_entry(qgroup, &new, iterator) {
  		if (sign > 0)
  			qgroup_rsv_add_by_qgroup(fs_info, qgroup, src);
  		else
- 			qgroup_rsv_release_by_qgroup(fs_info, qgroup, src);
--		qgroup_dirty(fs_info, qgroup);
-+
-+		if (fully_owned) {
-+			qgroup->rfer += sign * num_bytes;
-+			qgroup->rfer_cmpr += sign * num_bytes_cmpr;
-+
-+			WARN_ON(sign < 0 && qgroup->excl < num_bytes);
-+			WARN_ON(sign < 0 && qgroup->excl_cmpr < num_bytes_cmpr);
-+			qgroup->excl += sign * num_bytes;
-+			qgroup->excl_cmpr += sign * num_bytes_cmpr;
-+			qgroup_dirty(fs_info, qgroup);
-+		}
+@@ -1537,20 +1570,18 @@ static void qgroup_try_excl_accounting(struct btrfs_fs_info *fs_info,
+ 			qgroup_dirty(fs_info, qgroup);
+ 		}
  
- 		/* Append parent qgroups to @qgroup_list. */
+-		/* Append parent qgroups to @qgroup_list. */
++		/* Append parent qgroups to @new. */
  		list_for_each_entry(glist, &qgroup->groups, next_group)
- 			qgroup_iterator_add(&qgroup_list, glist->group);
+-			qgroup_iterator_add(&qgroup_list, glist->group);
++			qgroup_iterator_add(&new, glist->group);
  	}
--	ret = 0;
- out:
- 	qgroup_iterator_clean(&qgroup_list);
--	return ret;
+-out:
+-	qgroup_iterator_clean(&qgroup_list);
++	qgroup_iterator_clean(&new);
++	qgroup_iterator_clean(&existing);
  }
  
  
-@@ -1555,23 +1555,23 @@ static int __qgroup_excl_accounting(struct btrfs_fs_info *fs_info, u64 ref_root,
+ /*
+  * Quick path for updating qgroup with only excl refs.
+  *
+- * In that case, just update all parent will be enough.
+- * Or we needs to do a full rescan.
+  * Caller should also hold fs_info->qgroup_lock.
   *
   * Return 0 for quick update, return >0 for need to full rescan
-  * and mark INCONSISTENT flag.
-- * Return < 0 for other error.
-  */
- static int quick_update_accounting(struct btrfs_fs_info *fs_info,
- 				   u64 src, u64 dst, int sign)
- {
- 	struct btrfs_qgroup *qgroup;
- 	int ret = 1;
-+	bool fully_owned = false;
- 
- 	qgroup = find_qgroup_rb(fs_info, src);
- 	if (!qgroup)
- 		goto out;
--	if (qgroup->excl == qgroup->rfer) {
--		ret = __qgroup_excl_accounting(fs_info, dst, qgroup, sign);
--		if (ret < 0)
--			goto out;
-+	if (qgroup->excl == qgroup->rfer &&
-+	    !test_bit(BTRFS_QGROUP_RUNTIME_BIT_NO_ACCOUNTING, &fs_info->qgroup_flags)) {
- 		ret = 0;
-+		fully_owned = true;
- 	}
-+	qgroup_try_excl_accounting(fs_info, dst, qgroup, sign, fully_owned);
- out:
- 	if (ret)
- 		qgroup_mark_inconsistent(fs_info,
 -- 
 2.56.1
 

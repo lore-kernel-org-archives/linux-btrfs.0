@@ -1,87 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692950;
-	b=TqY81ULeEXCLNQagdlTrnU8kxIwJWCWDbrgn1rOAcZSjS27bMo44e6PsZ4UCWD7g9jB3
-	 3ZxR6DuG7+szv/v83xXeABfQCTdWWwPsdcHXUSyZ5DDx0hFZBZWHWihrYJ9NgOjX2xjPN
-	 RBPhl4dZYyslv0UlYYaykiQUs88xjIiCeWJ1tQx2ox3gzmqijmh4aoCMXcjML8x2ZtSdq
-	 yjFX/Q6pqu3TGFD9UIzeWtYuGGCC3dqpcINyFtfag/pt71S+c3smzUYpLHbHL4Je3B3SV
-	 qR7tn0QMFXNStuk5S7qai0hjKRjvf1RE1g0Y43NYgKYFzZ7brGE++VcFdStF62H1GqA==
+	t=1796693241;
+	b=IMJtyqpMR6r0plho7M7WVNef/QPMd3YvwY6vkRI8KOV7NcAqJoIWu5nXkdglnbF7Bih5
+	 +yKi+zP0VAWm5Ugi12ES0CSZcFGfoQW72M3iaMjtiC9CBcdInemSWHVmVnsFTMa4i+MUp
+	 acAZ8pQPpz8gsLSYnBa5xcYSrtuJsjH8ptxH4XTgwXU8CiMHseL7MF6k19m5HsN892qMr
+	 PsudCBwMGfJWOaPoPUemKIlyvzqduf4JEo01kJ+2TkHqd2U5bSaTViO4LjsqhyfuOZWJ2
+	 CneAqYh3DhDYeZYAbQYFPr3OWFttA0no0388x5RCnEbeCkQTt6lxwvPI+UPdtm6prKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693241;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=l2IT0ecm+/6ABEimEXGkRAsnjCe8ym7SEPGdLPRP7+Q=;
-	b=K2Jdx84M80rB0uW+se7znjSChN7wOKjHAvIkUh7HHDSy9SH62q4Y3ttSeSs3/eEy3B44
-	 rO0ifr/ytqWFi8/2mP+5G3CkHf5SBvSokn6P9iH1ewO8aDts13E8XJlk5/pWOjfPPJBxO
-	 0KilD2hxmTTtN30tb2jmNsc4H4F+cm4gd45zI1YtyHzPNPmzTQ6M57MBAohTWRZfpB0Ht
-	 eQ+o+OsqzcI2V+adXz1YLT5rYCX2rKAC1QcjWDobentn7PIjgUZYcaHz7itQS39oJEkNT
-	 JLKfOFqbXDyUhZQI8HZ8dxfeCZjklGc/7wpy3B9/V9MRZ9OZCTvDTQdnzqR3TWE5djg==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
+	b=b9jg6L5Nsc0tQVVlLbCtNC+9q7W9xNgJK50S4rUgiH+W9Jk5W/P604DCfOCaM7OA3Ymj
+	 pNDGFjlpF8szHzZF8hXJVQ52TCmw6LG066JWZnbqxHDwb5+fg1sM3yWysv1o3WpQj7rwx
+	 EegoSYqYOodXcp48BQZS2aQbFJakGio865uARslhK4pyCCqI5f2OA57D/TjHQ6wgPrJ93
+	 XJMpLaqUBNX3nmzwO7Eiz1r6uJZ4nW0iqT7zm0pE9QtMBurMWkZaT4g9fHWIFX3tfkcVa
+	 BA8vLcjl4PnevtLJ3ucdDX4Bxkfr8vvGrrp1jdNJy7jw0WBmO5ycW2Cj7g0eQpt2/0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=m500Ao0S;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=m500Ao0S;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KN0Z0vMz;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iAWEhGcO;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0946606A33A
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0946606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250EC606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 250EC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=m500Ao0S;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=m500Ao0S
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KN0Z0vMz;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iAWEhGcO
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 58CAA1FFB8;
-	Tue,  8 Dec 2026 01:22:28 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 27F7B2287A;
+	Tue,  8 Dec 2026 01:27:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796692948; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=l2IT0ecm+/6ABEimEXGkRAsnjCe8ym7SEPGdLPRP7+Q=;
-	b=m500Ao0SXvTT1OC0Z3q8e+wWXnp1aGtoF5pMC6fHxo+9hqo23Q4zCeqhxqkGeMhsFPDFtO
-	Vyjtf8TuFaVmFvclKSVsqODQkfj9KCZTjYJfvgFf7vsbDBZPjmLLW8KoXmAoYBH2MWrqU5
-	QzaMaCxCzHz46jIDjj/MMUE+dvt7cp8=
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=m500Ao0S
+	t=1796693239; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
+	b=KN0Z0vMz+94rezd1LB1KvX5DSQj0C0M7XntAi3wyamPS45o8oFCK2SzBIhVp8u12uDnYKv
+	AsZHWWioDj/LsG7Pr0FiGW6TC83wt2ixZpv4jd/MsfmS5XlSoGKFC2iAuExQCYkCoIL+dK
+	jCb44MNj4701y7Q2R82rAwqx8lpTCwQ=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=iAWEhGcO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796692948; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=l2IT0ecm+/6ABEimEXGkRAsnjCe8ym7SEPGdLPRP7+Q=;
-	b=m500Ao0SXvTT1OC0Z3q8e+wWXnp1aGtoF5pMC6fHxo+9hqo23Q4zCeqhxqkGeMhsFPDFtO
-	Vyjtf8TuFaVmFvclKSVsqODQkfj9KCZTjYJfvgFf7vsbDBZPjmLLW8KoXmAoYBH2MWrqU5
-	QzaMaCxCzHz46jIDjj/MMUE+dvt7cp8=
+	t=1796693238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=m+U/w31VsU+9DuzxP8kcHsYx+5VUmrjc4cvzotVJwmc=;
+	b=iAWEhGcOG9NKmkr3sXPSIyWw2gtX0s8T7ZegXz15asyul6qGSUSOsl5QAEyxJOpnSQVUkY
+	M86EmFwEv3/hd83lGGuh4Le67Jj6r8AyvSitRjBe2lKtwQtG+lOFYpPkf4jdWQhcOs219L
+	35vl6gMgtIb62dvl+fHJl+GyIG2asKs=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E5819134C6;
-	Tue,  8 Dec 2026 01:22:26 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AD592134C6;
+	Tue,  8 Dec 2026 01:27:16 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id vm2HKcxbF2sdfQAAD6G6ig:T4
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 01:22:26 +0000
+	id f2nEAvRcF2vwAgAAD6G6ig
+	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 01:27:16 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Cc: Yifan Deng <cucdylandeng@gmail.com>
-Subject: [PATCH v4 3/3] btrfs: qgroup: only allow assigning or removing a childless qgroup
-Date: Tue,  8 Dec 2026 11:51:58 +1030
-Message-ID: <a57a7f2a4e06fdf148223c5c6a38d28f47bb33f3.1796692866.git.wqu@suse.com>
+Cc: Piyus Kedia <piyus@iiitd.ac.in>
+Subject: [PATCH v2] btrfs: tree-checker: ensure chunk stripes layout matches the profile
+Date: Tue,  8 Dec 2026 11:56:58 +1030
+Message-ID: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796692866.git.wqu@suse.com>
-References: <cover.1796692866.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,7 +86,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 58CAA1FFB8
+X-Rspamd-Queue-Id: 27F7B2287A
 X-Spam-Level: 
 X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
 X-Rspamd-Action: no action
@@ -108,143 +102,137 @@ X-Spamd-Result: default: False [-12.01 / 50.00];
 	MIME_GOOD(-0.10)[text/plain];
 	MX_GOOD(-0.01)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
 	RCPT_COUNT_TWO(0.00)[2];
+	MIME_TRACE(0.00)[0:+];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
 	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
+	DKIM_TRACE(0.00)[suse.com:+];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim,suse.com:email];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
 	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,iiitd.ac.in:email,suse.com:dkim,suse.com:email]
 X-Spam-Score: -12.01
 
-[BUG]
-If we have the following qgroup layout already:
+For multi-stripe profiles (everything other than SINGLE), they all have
+some requirements on where the stripe can land:
 
-      /- 1/1 -\
- 0/5 -         - 2/1
-      \- 1/2
+- For DUP, all stripes should be on the same device
 
-Where qgroup numbers and rsv of 0/5 are already charged into 2/1 through
-1/1.  And 1/2 is a parent of 0/5 only.
+- For RAID*, all stripes should be on different devices
 
-Then assigning 1/2 to 2/1 will charge 0/5 into 2/1 again, as 1/2 includes
-0/5.  If 0/5 has pending reservation, the reserved space of 2/1 is
-leaked:
+Add such check to tree-checker, so that we can reject stupid chunk
+layout, e.g. RAID1C3 with all stripes on the same device.
 
-  BTRFS warning (device dm-2 state I): qgroup 2/1 has unreleased space, type 0 rsv 8192
-
-Removing a qgroup from its parent has the same problem: the parent can
-release something which is still reachable from another path.
-
-[CAUSE]
-qgroup_try_excl_accounting() only skips the parents which @src itself can
-already reach.
-
-For a non-subvolume @src (1/2), its child (0/5) can reach the parents
-of @dst (2/1) without going through @src.
-
-We have no cheap way to know which part of a non-leaf qgroup is already
-included in a parent.  And a rescan only fixes the rfer/excl numbers,
-never the in-memory reserved space.
-
-[FIX]
-Reject assigning or removing a qgroup with -EINVAL if it has any child
-for regular mode.
-For squota mode, it's not touched yet, and all problems are
-pre-existing, will not be addressed by this series.
-
-A subvolume qgroup (level 0) never has children, so it is not affected.
-Removing a qgroup also goes through __del_qgroup_relation(), but that is
-only allowed for a qgroup without children.
-
-This rejects more than strictly needed, e.g. assigning the children first,
-then the group to its parent is now rejected, even when the result would
-be fine.  But multi-level qgroups are rare, and have many corner cases
-which are not covered nor tested, so rejecting the risky operation is the
-safer choice.
-
-Furthermore, the new restriction can be worked around safely. For
-assigning, always assign higher level qgroups first, and assign the
-subvolume qgroups last.  For removal, remove the children first.
-
-So the end users should not be affected too much.
-There will be an update to the man page for this behavior
-change.
-
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/CAK7HTmKFQNTBAD0A4bSaXiw67C0t80VZ8cZ_rB=5qbxDoZzOcQ@mail.gmail.com/
-Fixes: 429d6275d501 ("btrfs: qgroup: Fix wrong qgroup reservation update for relationship modification")
+Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+Link: https://lore.kernel.org/linux-btrfs/20261207140632.2586581-1-piyus@iiitd.ac.in/
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/qgroup.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Changelog:
+v2:
+- Fix the condition before calling valid_stripes()
+  As partially remapped chunks can still have stripes, but will skip the
+  valid_stripes() checks.
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 9492e52247e2..305ea41b2dd6 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1653,6 +1653,25 @@ int btrfs_add_qgroup_relation(struct btrfs_trans_handle *trans, u64 src, u64 dst
- 		}
- 	}
+  Change the check to "num_stripes" so that partially remapped chunks
+  will still go through the devid checks.
+---
+ fs/btrfs/accessors.h    |  4 ++--
+ fs/btrfs/tree-checker.c | 47 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+), 2 deletions(-)
+
+diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
+index 8938357fcb40..4f35c46bf1a1 100644
+--- a/fs/btrfs/accessors.h
++++ b/fs/btrfs/accessors.h
+@@ -187,7 +187,7 @@ BTRFS_SETGET_STACK_FUNCS(stack_chunk_sub_stripes, struct btrfs_chunk,
+ BTRFS_SETGET_STACK_FUNCS(stack_stripe_devid, struct btrfs_stripe, devid, 64);
+ BTRFS_SETGET_STACK_FUNCS(stack_stripe_offset, struct btrfs_stripe, offset, 64);
  
-+	/*
-+	 * Only a childless qgroup can be assigned to another qgroup.
-+	 *
-+	 * Otherwise some parents of @dst may already include part of @src
-+	 * through its members, and we have no cheap way to tell.
-+	 * And reserved space cannot be fixed by rescan.
-+	 *
-+	 * A subvolume qgroup (level 0) never has any child, so it is not affected.
-+	 */
-+	if (!list_empty(&member->members) && btrfs_qgroup_full_accounting(fs_info)) {
-+		btrfs_warn(fs_info,
-+"unable to assign qgroup %hu/%llu to %hu/%llu, qgroup %hu/%llu already has children",
-+			   btrfs_qgroup_level(src), btrfs_qgroup_subvolid(src),
-+			   btrfs_qgroup_level(dst), btrfs_qgroup_subvolid(dst),
-+			   btrfs_qgroup_level(src), btrfs_qgroup_subvolid(src));
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
- 	ret = add_qgroup_relation_item(trans, src, dst);
- 	if (ret)
- 		goto out;
-@@ -1714,6 +1733,25 @@ static int __del_qgroup_relation(struct btrfs_trans_handle *trans, u64 src,
- 		}
- 	}
+-static inline struct btrfs_stripe *btrfs_stripe_nr(struct btrfs_chunk *c, int nr)
++static inline struct btrfs_stripe *btrfs_stripe_nr(const struct btrfs_chunk *c, int nr)
+ {
+ 	unsigned long offset = (unsigned long)c;
  
-+	/*
-+	 * Same as btrfs_add_qgroup_relation(), only a childless qgroup can be
-+	 * removed from its parent.
-+	 *
-+	 * Otherwise some parents of @dst may still be reachable from the
-+	 * members of @src, and must not release the numbers/rsv of @src.
-+	 *
-+	 * Removing a qgroup also goes through here, but that is only allowed for
-+	 * a childless qgroup, so it is not affected.
-+	 */
-+	if (found && !list_empty(&member->members) &&
-+	    btrfs_qgroup_full_accounting(fs_info)) {
-+		btrfs_warn(fs_info,
-+"unable to remove qgroup %hu/%llu from %hu/%llu, the qgroup still has children",
-+			   btrfs_qgroup_level(src), btrfs_qgroup_subvolid(src),
-+			   btrfs_qgroup_level(dst), btrfs_qgroup_subvolid(dst));
-+		return -EINVAL;
-+	}
+@@ -215,7 +215,7 @@ static inline void btrfs_set_stripe_offset_nr(struct extent_buffer *eb,
+ }
+ 
+ static inline u64 btrfs_stripe_devid_nr(const struct extent_buffer *eb,
+-					 struct btrfs_chunk *c, int nr)
++					const struct btrfs_chunk *c, int nr)
+ {
+ 	return btrfs_stripe_devid(eb, btrfs_stripe_nr(c, nr));
+ }
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index 89eaf7e724a5..eee3c089129d 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -956,6 +956,48 @@ static bool valid_stripe_count(u64 profile, u16 num_stripes, u16 sub_stripes)
+ 	}
+ }
+ 
++static u64 get_stripe_devid(const struct extent_buffer *leaf,
++			    const struct btrfs_chunk *chunk,
++			    u16 stripe_nr)
++{
++	if (leaf)
++		return btrfs_stripe_devid_nr(leaf, chunk, stripe_nr);
++	return btrfs_stack_stripe_devid(btrfs_stripe_nr(chunk, stripe_nr));
++}
 +
- delete_item:
- 	ret = del_qgroup_relation_item(trans, src, dst);
- 	if (ret < 0 && ret != -ENOENT)
++static bool valid_stripes(const struct extent_buffer *leaf,
++			  const struct btrfs_chunk *chunk,
++			  u64 type, u16 num_stripes)
++{
++	/* Dup stripes should be on the same device. */
++	if (type & BTRFS_BLOCK_GROUP_DUP)
++		return get_stripe_devid(leaf, chunk, 0) ==
++		       get_stripe_devid(leaf, chunk, 1);
++
++	/*
++	 * Other multi-device raid profiles should all have their stripes
++	 * on different devices.
++	 */
++	if (type & (BTRFS_BLOCK_GROUP_RAID0 |
++		    BTRFS_BLOCK_GROUP_RAID56_MASK |
++		    BTRFS_BLOCK_GROUP_RAID1_MASK |
++		    BTRFS_BLOCK_GROUP_RAID10)) {
++		for (int cur = 0; cur < num_stripes; cur++) {
++			const u64 cur_devid =
++				get_stripe_devid(leaf, chunk, cur);
++
++			for (int prev = 0; prev < cur; prev++) {
++				const u64 prev_devid =
++					get_stripe_devid(leaf, chunk, prev);
++
++				if (prev_devid == cur_devid)
++					return false;
++			}
++		}
++	}
++	return true;
++}
++
+ /*
+  * The common chunk check which could also work on super block sys chunk array.
+  *
+@@ -1143,6 +1185,11 @@ int btrfs_check_chunk_valid(const struct btrfs_fs_info *fs_info,
+ 			type & BTRFS_BLOCK_GROUP_PROFILE_MASK);
+ 		return -EUCLEAN;
+ 	}
++	if (unlikely(num_stripes && !valid_stripes(leaf, chunk, type, num_stripes))) {
++		chunk_err(fs_info, leaf, chunk, logical,
++			  "invalid stripe(s) found for type 0x%llx", type);
++		return -EUCLEAN;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.56.1
 

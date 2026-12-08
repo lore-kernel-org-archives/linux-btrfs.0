@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693381;
-	b=p2vl36zjDeg7L1gAUoG/gjNTwkbxpMDrM5CmLFAbIcCW0mR9pseINsOUYHoWs3DLiT5E
-	 HmHrRexXVenXTARd9owWOx3fv4iBTus5yB3nc0XAE5XPdOwL84G66CN0iFynH04KurFb1
-	 Q0+gqsVXGXc9ynu2cIjOy81HroWQi5A20U2h2tLlBP95+sfpQalPqVSkzt7I73TE3A9UL
-	 pAO8IB9ar+9Pbp+s/Kju9wAyN10GOftHhQeJIL6HzDaVZVWVS9VsLuwFdFdx/WSLum3hD
-	 24g+paM/SFEKRJBD9pIwES5pqIi6UU5W5RjO9ypGS4PLB2zocWzZJMIZl3GDTfjHnXw==
+	t=1796693390;
+	b=EX88pXnuTtXFhnaUstjApj66RZbgItOQibB8fujxZ+mffCzrCHhcsRXj5pmQEmLGcJZC
+	 ICUQ/G8C5qJuv+dwsdqjsovlWkhi7SWQ8z7I0Kkj0CLBGH3grTzxPzit5uohkJe/r99py
+	 Fq7gQc3oMfQbqcBnmOZD0L028Kg/v2qiwyVQlgWhZ2V6g9oxsSUTRNjTAoBrkfBoBNYYR
+	 Q7RWhpyRsiJx96l9slF9C+cTDdS2Ewz7P1Si+WplQLxso3jJARhwdY2ZPuTavxOE8eojb
+	 QoCNnsQed8eyw7Q7E7dmqrkso3iw2ID00iDmgFubt8+Sw3Wcsimh86S9UG1PZGkLy4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693390;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=KpmXvfBLW+bJmaQZBlk0BhGu5rQBZtlBHBImXk7g6Ak=;
-	b=OEsL5CSVs4Ji46xkPR8LTMm5UN6J9hpW4AxlurSVR5n8zb8BzzVDahp2vrGUnuQskVPx
-	 XmASnq3nalYNPN5HXZht7EkdgxlEdHatEQhvqqVSWY28z6W5I6PGBwSAwlemFKRczAVd9
-	 sIwuoPvEoVce+gTEMkG4Gd55WZFq3xqlVXHRfteHUnwgsQPe0Y/K1WlmiM8D+3nZZ6DwN
-	 Gmp6VlAKzeMKKlUNlFwGn01i7BjZxLFQdWTQQfuEDnzHg5zNgKL5+Jo9xCImFDwdiQpCI
-	 C7RqMBhtftOrtwe4SBl7GCa/9JgcJcYBgzGrVs0rziT3/UTrppMNAmWMhUnqb4dDMNQ==
+	bh=b/O3t3HhPm95Kcx71t916kEYyVzTUiWzbFBEh82AJzU=;
+	b=ER+10/YsXaS+PL/vRwAas3kR2+qFKv1UAQxL3OOtJ+4dLZ4bGyk4LA4+f09aTINGf/zh
+	 I2ITXVgBSWJUUpSgo3KBAgU3ECa8O1HXpbGOJqTSN9PBFDTWe6LS0aWa28sb8sFBtxD6N
+	 YdS/g1C1jiWYvwgzJOWm8tkt9L5vuMc2IiBfdPdfAHxRDHxYOl8zLfXfYNrm40yOvMWON
+	 qxcOjwZlqnBElIHhEjA93SsCF/ncBepO1cVJEH0hzXA58yM54ZV8yKhimg28u+8wVSheT
+	 Rwa0I4/2Y9ktXtT1FAdMAQleWzL3oBgg5YsPN8oJHfsMo2cDi7i/VRTyQNl//dVggew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2 header.b=Qn2yICe7;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gFlJMBgl;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397E2606A31D;
-	Tue,  8 Dec 2026 01:29:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397E2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460EC606A32D;
+	Tue,  8 Dec 2026 01:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460EC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2 header.b=Qn2yICe7
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gFlJMBgl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2; t=1796693376;
-	x=1796952576; bh=KpmXvfBLW+bJmaQZBlk0BhGu5rQBZtlBHBImXk7g6Ak=;
+	s=protonmail2; t=1796693387; x=1796952587;
+	bh=b/O3t3HhPm95Kcx71t916kEYyVzTUiWzbFBEh82AJzU=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=Qn2yICe7SPAjyannfRuJvcuLw88qcuv9u60d2lZgCYd5n3dSlzCl185y1k7AER8NT
-	 JuRS/ZhuqVKTgvMafX2/EAt+JRSngqbxivJKC5KZW7c807cZokI6xSEDX87lXq7FIg
-	 AvPn0ivmU5jc6WQQgBLBrOkETLB+Cm8uCW/cM5VZ7wLAEDIJutBddytRQOzMGR5+7q
-	 poyeQiBRjsAxaC7lHsK/aBGXQsph5+AHPy2osp2IuNetSVoNXHDVO14PJ60W+UrMXP
-	 Fb9P1VYwTB/r2qsg/fb9K0QkmG7GAGesu5hkixkLBMzloYWVOjwDd/S/5nsB0S/9nO
-	 Hqk7KSeyTpW7Q==
-Date: Tue, 08 Dec 2026 01:29:32 +0000
+	b=gFlJMBglJYCmlYMSaNpy83y3QbDyHSomPwuFwiejx08mfeaqluHGXcfbLK06y/aYD
+	 Cj8XFTODDjd6jmpjjjSrHgNhlQ9+6wMe/F4kzwBGXbLGrlLsR9bue1ysPUh0mc7OLK
+	 Ff9b1wX08MJ9Y6xaFFLv6anO7uii59xEM2mCgt0Nqf280slWGHGLN49crgBaNuj7/p
+	 f5ieOe97GP4NywPEesGgZDv4S1L5srmfoYdQ48l9bk/Xu6P4x+uGum9zM32wOQDh+l
+	 S9ZEWYlOfWTiirrEkuAZAZxZ6zN8/y16N7rTEkn/FUl2TJ/KIkU7dFOdIFRUWKD/5m
+	 uGB3Jd59Hn1Ig==
+Date: Tue, 08 Dec 2026 01:29:40 +0000
 To: Filipe Manana <fdmanana@kernel.org>
 From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] btrfs: fix two nbytes over-counts, do not split COW direct writes
-Message-ID: <179669337022.405848.1469195507326342985.b4-reply@b4>
-In-Reply-To: <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
-References: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me> <c8977978-218c-4b76-af55-c0116e22bd9d@suse.com> <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
+Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>
+Subject: Re: [PATCH v2 2/3] btrfs: test that a reflink starting with a hole keeps nbytes right
+Message-ID: <179669337398.406500.434318682562689426.b4-reply@b4>
+In-Reply-To: <CAL3q7H7SZEH2k-ye0YBiHtDj3AZ_Q=foPn=ag9Hnwam++Y3qAw@mail.gmail.com>
+References: <20261206-btrfs-dio-cow-rewrite-v2-0-0cf467e5a845@proton.me> <20261206-btrfs-dio-cow-rewrite-v2-2-0cf467e5a845@proton.me> <CAL3q7H7SZEH2k-ye0YBiHtDj3AZ_Q=foPn=ag9Hnwam++Y3qAw@mail.gmail.com>
 Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 7342275db8de8bd029a371f03a4bff36719ff33c
+X-Pm-Message-ID: cdbd2a591215a4f8476ed8b872e770681335c33e
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -67,59 +67,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Qu, Filipe,
+Hi Filipe,
 
-On Sun, Dec 06, 2026 at 09:45:19PM +0000, Filipe Manana wrote:
-> On Sun, Dec 6, 2026 at 9:41 PM Qu Wenruo <wqu@suse.com> wrote:
-> > I didn't see any logical relationship between patch 1~2 and 3.
-> >
-> > Don't add unnecessary patches to an unrelated patch.
->
-> Yep, it doesn't make any sense, as there are no dependencies and they
-> are about different problems...
+On Sun, Dec 06, 2026 at 09:53:48PM +0000, Filipe Manana wrote:
+> > +_scratch_unmount
+> > +_scratch_mount
+> _scratch_cycle_mount
 
-Right, none of the three depends on the others, and each one fixes a
-different bug.  v4 sends them as separate submissions:
+Done in v3, here and in the other two tests.
 
-  https://patch.msgid.link/20261208-btrfs-replace-extents-nbytes-v4-1-97d44=
-bb7ceb1@proton.me
-  https://patch.msgid.link/20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8=
-@proton.me
-  https://patch.msgid.link/20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58=
-f78dd@proton.me
+> Also, why is this test btrfs specific? I don't see why this test
+> cannot be in the generic group instead.
 
-> Sashiko also found problems with these, plus the fstests patchset:
+There is no reason.  It only needs reflink and stat, so v3 moves it to
+generic/819.  Sashiko suggested enabling no-holes at mkfs time, which a
+generic test can't do, but the default mkfs options have included
+no-holes on btrfs since btrfs-progs 5.15.  Reproducing the bug requires
+no-holes: without it, the source has a hole extent item, every round
+of btrfs_replace_file_extents() inserts that item, and nbytes stays
+correct.
 
-I went through them:
+> Don't forget Sashiko's review points, either.
 
-- Patch 2, btrfs_dirty_inode(): it can still fail with EDQUOT after the
-  truncate has committed.  The truncate itself is complete by then.
-  The timestamps and mode bits that setattr_copy() sets reach the inode
-  item only at its next update, and the truncate returns an error
-  although it succeeded.  v4 adds a patch before this one that lets
-  this inode update use the global reserve after a size change, as the
-  truncate transactions do.  The same patch skips the ACL update after
-  a truncate.  A truncate only clears the setuid and setgid bits, which
-  the ACL does not hold, and that update could fail at the limit in the
-  same way.
+v3 syncs before the reflink, so the test does not rely on a
+transaction commit that happens by chance.  It also creates 32768
+extents, so that dropping them takes several transactions even with
+64 KiB nodes.
 
-- Patch 2, btrfs_truncate_block(): on a compressed inline extent it
-  can still fail with EDQUOT.  With the patch, this call comes after
-  disk_i_size has been lowered, so when it fails, the file keeps the
-  new size with the old data past it.  v4 adds another patch before
-  this one that keeps the old size in that case, and fstests v3 adds
-  btrfs/369 for that bug.
-
-- Patch 3: when a zoned allocation is cut short at the end of a zone,
-  the short length caps every later mapping of the same write.  A
-  mapping still never ends before the end of the old extent it starts
-  in, so this is no worse than without the patch, but the cap is wrong
-  in that case.  v4 sets it only on non-zoned filesystems, and its
-  commit message has new item counts, because the btrfs/366 helper I
-  counted them with also matched the key pointers of internal nodes.
-
-The fstests findings are valid, and v3 of that series addresses them
-along with your comments:
+v3 is here:
 
   https://patch.msgid.link/20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38=
 @proton.me

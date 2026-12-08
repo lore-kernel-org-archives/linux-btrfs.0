@@ -1,88 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706853;
-	b=oee0J40SYAybIn+F3c85q0Ar2lRxI4wQD9iMahHD+RR6Ux0OEswoUtQwKUE1kTRBpMaW
-	 YmKiLnw4qq8GUgJxBPrczjj/ey+1mp7FIriHJnDX30JDnQevDcjhPEfAk7ld2CApDHDdG
-	 nU/L2p18ykcQ9A9E96Zh/Mh+ORpLg10by16vI67QqQig8MQLRBc9rAZvEtvNbPgAizZlQ
-	 dKK7RwPOj9YfKbfZxBsipPeq4ov6tIYs9YOVRSwt9sxxS5/v6CUmBv+72RW+gvwimd2fX
-	 /he9gGY5Jk7wpdJEA9yRiZDSxZ3kNAtYYeMhD9Rno8GK6LzHLn/QvWIYWKMMsZanKyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706853;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-	b=jBeeiqTnkXyWe/VO94K/fwfpXNho1xBWBP+rf+Y/2QJW6uf3dogcpLDVsovrlfaa/XLP
-	 QiJUDcjOEg2IYN7Tu4Ewug67ihOquDtoJV5KxvZ9WnPomQJKSPEApWA2ZX5nTlfkQ4hRe
-	 iEl+n3OlcTJnC+VOBShlqOj3h5iT7r5QDMSbjJbLncR00klxSFULFfMfZFSUvKiAvo+Zz
-	 nSNQEuuaNhjEA1X2I1Fq+b/d2+ED4CMuGE8CkV5V9a5I4X/wpFUjQOmKRXIObVt52LOHU
-	 wQveqlebasf/YvhzPQO86fGzhpnmesjrdwY070ALyjSGHroSMBYyEgEZmasUk0qrzxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fUHmVaRw;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713685;
+	b=gCmMzO+P+2ovRc4YPmunE0JaDuWAsk5TD77EuRUPPrT3KMotSjlNhy4zpHek7sHBQ6Bj
+	 xZ7jdlUxZcQ7XjttZpUwtwUJhUM3SX4YMSY35iIA+6YyWRA2G0XcRMFKqGLf7fdq6SyNo
+	 WxDudrupJDSQ9UptaCjGfaz8nnBmfi6YLkAZCwZys2BHz4DtG4MxwtS3QzwDnZ8WlLeqO
+	 sswowDABI0NTr+gBCKWVQUvwBbEmnB5GMJLXjeGVGCbbzwIt1vlDkyQ3f1BhzUKpTFFEs
+	 +BedOBy6zp575hZcWn7GQ0hubFbPNF89A/E4ELo2mLTOqrJFZ0+pY7hSWx4I1KTHXQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713685;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
+	b=eA88ERrdYeHU+NWWV4XqOElb3QNajVZEkgZUvZR28kyGBgdwn5XXWlHLwdZcs4k+xOI9
+	 YBcJKQaUMm/6u2vvf28bQy0LUYqef7YYCM1kWcQM3O/IEtMgp/PqlZgrtwczxLtGUSFUt
+	 CM56SF3LrWsfSgFnfAuNAbwDZJIvIF/YifudNEgZ9nCpmEFCDwfW9H/+gyc3jeSZ6oafG
+	 4tfEpxVF5iH2yEoP2J/6VERzWr4SW5vfS2JgcbarWXJQZfJ1ob0rvjBcL08D1OQxrS4l8
+	 bcY/yobdO16IKGiD9rdhWzjQVAg1cTFia3+w3oBxYacl93T4F8IqP/+nZ33un8urKkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b="j/F8gqeE";
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=IrAc1tdQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
+Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FF5606A33E
-	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 05:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FF5606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09851606A335
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 07:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09851606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fUHmVaRw
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a192844so558547266b.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 07 Dec 2026 21:14:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=j/F8gqeE;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=IrAc1tdQ
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1796713685; x=1828249685;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
+  b=j/F8gqeENcJTc2eBM4gBRvw8MQIAUnI+4JLQEL6w2QcwftOG59zVUKoP
+   xMh2Ril7h55pTFUQSKmYbnkZ3eDwXXp8aCKUBNRHhQZUXu3stPMaO7px1
+   rj35VLMAVcy+tYHjgJM1X2ljJeAkHTEXOM+z7aL6fMfQfrkuScC8cRu7T
+   8nCGdXFnXudiuQXnawuG+MVKnJ9HERclTMMC3heI4x7QqQVEAnu56QSVo
+   9y7MAIU0Pb1uNvL7w1QxvtRSffnOwNJ6uLmLbll3peHSHX2bgtumihuvG
+   DjrSpCD+zzjvdjikurpKXtarysYqteMPOMdWH+LEYYLo7iiNm5u2cLVxr
+   g==;
+X-CSE-ConnectionGUID: gjahdUnqQJKF4ZXaqz3cdw==
+X-CSE-MsgGUID: VmZi8xLVRxS1q++59j5enA==
+X-IronPort-AV: E=Sophos;i="6.29,85,1794844800"; 
+   d="scan'208";a="161770787"
+Received: from mail-southcentralusazon11013065.outbound.protection.outlook.com (HELO SA9PR02CU001.outbound.protection.outlook.com) ([40.93.196.65])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 08 Dec 2026 15:07:57 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WmYLDigKR0Uh1kvlB/naCYddn9J6r7qHMFnHi7PzncQOytMn96VjMxAW7J9oPCjalBKEQc74iKYcbT4lSOu4mAwWiJ/6X9e9XGkGB7ohl+MkzPSWZRilFplDNTWD5sU8dCdw9y4NRaqvuTXqP1jvjCahRhStBF3WoKwW/D59C2lGx0z/oSd1AbJEM8QpS5rw1XF9UqnPfeUsJJ5QOU2RRvaC6ya1/2ed9q9fnJ+0/Lu7fPMO1Qc4dtw2UHUGqqxYaSMywrXhHNl/asHV10kYQxysDzH+GFlEGC1qQU/H4Zmjbphuys7IAZbTenMlw8nKy3qVAxkSh4bXImg5VnG/jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
+ b=r+mfKkwwwO9GBEDW/UMc/p0Ho9+1Va4RWZ34MjXoITDFx4V2lZqq0DPcMHBoIuBvQz91Xia+YMm8NtyCzRJjmct8/SlUlUUj7pdb2mH0lxcnFIqEeC6PNvyRc63JMKtOVaFHLWfTki3Wj90wsEQ3a3c6b6n/fzFrBpcE3A5vQzWafRlPvLyIwiVBotXfkMtBFVU3hR2IQJkCuFRIRFSNn8Z7lOj65KzeODjKbVM58bOAoUkRC6QWqFN36vpGHjO/2VyzzEPSoLZbreGfQVjbZcDa65x7S6eUKmPenQMbQW+mylQ+Pd5/Z4HAoIINseNKLNNqxYPfCm0Hi+l4aNYW+Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796706850; x=1797311650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-        b=fUHmVaRwGvdxoZioAFMxAH+dLCq5jqQg4oIKYHvww/pilrZhT7olGB6VXuIQQJlP/1
-         G1y4D5iRxwjwXMPuRss3H0QYgHVgbUF+rw+Pjwc0mQo0Eg1A86eO7SAsfmd9ScDlslut
-         m0Euf44TBPoDvtuWYdI8HYCju3Ob6zSHHldFXbaR2KpjyhP3ZWDHrGV0cosXh43Mr8IL
-         gU0FKxokp9/pxFRQPWsjrmAiujn778pxI6ujIynomycqpxNAhq3uoEof0jcZnoF/kZJo
-         ZXZ6pIsCtJqajgen0oTvb5at9h48TZqyEvYbdPrBeadmy33OVAYT78L/DoKzYbO2GJUu
-         Kamg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796706850; x=1797311650;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1DUJKb4s8pntqyASyi0HZ+jNaXaCtAZPcd5879Y20Y=;
-        b=AlIiRrSNDgNE0kwkQ1fb+Dg8PngkmeGvLVm0whg1nbBy2c2KXMUoT9KIwP3+CkzFkJ
-         l6uw1Bqh294vDkA73yJHptpuoth3wWsW9sJm1zPENvnqnUosF/PZ7iUGyrspKQhU3Yz7
-         C2/9Sf8T0E/HGBJA50QpsZN5MM2vHP9FDzC2Rb8E0sgyvN45SncT7gT/aIPqh4oTooNN
-         EoFNn5rM2/0UEb1vsGvcMbY1Ia9yibUJWpCijFjjQJuFr16l5hLecGGzI2LhL3Z0v373
-         GoNdvDK931ufavNbNU+C/XBCzwqtFIHa4RJRr6EJP481pfI0RG3YUktOIc5s2SLlkX5a
-         Kl0A==
-X-Forwarded-Encrypted: i=1; AL+hErFMYDfmwVplk7uL92TcHIFP6EfhyCHLuk6o4d/jqtR/To4PbGox30NyfecgvnyEMnN+zsZqll/8vgiNPA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dUT/LXHHSy7N/L1MlYqfTPIxgrqETE4ZtbG5GoKWBoi3FChMD
-	/7sM7sb/8fkm084/oVsn4k9sxtNumjsLUvHd9CMIYQDzf9t0BHLEx714HnHfZ4tiDc0=
-X-Gm-Gg: AZFdTZeDxCBdtggh4MmEc0DIg4gvjXu0QNhOTbSa9M2wx6vjdwlwtXFYCmlswBfSzbI
-	HQ+nNUseWtbXnofQ1c07vIw08dF6pERDUdW+oufMCYVhGH9ftQNY2fDsJ+u/DmusqHfj3AltRai
-	ruEFVGe+k8iWeViysCw77BDAU5F9BMKHgZzBglLHs1dmLjCEoXor3b7E6CkS8D4AR/sO9hMuQiq
-	9qJhwOZRWJxdJuyGaoZSkIXHc3d0gG1mu8D40kVgdzfNp/WVOLGdwwEizwiCELLL0KYGH5skjVI
-	v5yPvlcZuXUSNUTuEJfr9VUoQ2CUrmpRccN0Y07oql8A1Hkplf9CgffJF9qoUDwu8kJkVeIpHtf
-	wgaxk+fKO3cPG5/htnengYVue5Nfz2WS/oo6Cd4mQlA5rPOfZlRtErkBVBYOi0hKgyS6fFWGOiM
-	78HoEgwh4Cfx38mTtWGdOZ8MuojtxGENLfrhHQTGcbRGQWWs10yfjlOb0uU7hg3jnCnJ0Y4sAf7
-	lKob+7jUOI/0JEEeWk/Zb55iCwo0wI9fPrL7bfs48Uu/1kQf9O2Fne+NH+mMRczXE1JCuvyA1HT
-	u3j5BPGIjiR7SKw2zlnr
-X-Received: by 2002:a17:907:96a9:b0:c52:4c65:589e with SMTP id a640c23a62f3a-c52625a9695mr817513366b.47.1796706849863;
-        Mon, 07 Dec 2026 21:14:09 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda893fsm2232455a91.7.2026.12.07.21.14.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 21:14:08 -0800 (PST)
-Message-ID: <c90320a4-8427-423d-a0f8-f9bb28df6122@suse.com>
-Date: Tue, 8 Dec 2026 15:44:02 +1030
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=h1UF7RGtB1Pbog0NUMV8tDJBLwjc+mTRVhKiphrplxs=;
+ b=IrAc1tdQy+4Bv3tcwRdI+6RF8sLVcRHV4fbpJv4vUbEtWnozyY8GzRBicOUKYx2kFHAImbHAlOPg6w2X+ZvUinA9mlFw2+4VP11/utZmAMVf8D1uqnyZfVuYa2F1ZhEU61OlB31C/r+tFtZqYIgODArft/pmm2O9ivTZCEKhYbU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
+ by SA0PR04MB7276.namprd04.prod.outlook.com (2603:10b6:806:d8::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 07:07:56 +0000
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:07:55 +0000
+Message-ID: <b2119b74-7e60-4ff1-a8a7-4d60854585fb@wdc.com>
+Date: Tue, 8 Dec 2026 08:07:52 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: tree-checker: validate num_stripes for partially
+ remapped chunk
+To: linux-btrfs@vger.kernel.org
+References: <ca9475d084b3e258101a8eb199368dfd0e495121.1796705730.git.wqu@suse.com>
+Content-Language: en-GB
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+In-Reply-To: <ca9475d084b3e258101a8eb199368dfd0e495121.1796705730.git.wqu@suse.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0048.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:92::19) To SA6PR04MB9447.namprd04.prod.outlook.com
+ (2603:10b6:806:436::21)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,303 +121,77 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] btrfs: do not split COW direct writes at old extent
- boundaries
-To: ernest.borowski.git@proton.me, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
-References: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|SA0PR04MB7276:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8ad0606e-5119-4da0-d331-08df54f9fbac
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|19092799006|10070799003|366016|23010399003|11063799006|22082099003|18002099003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	mVQPC20fCCVJgF6GmyZDlecFXmlmXCLQq8BYnEYsCHxZZwq1vkO4e9dFG2OJoMwfnQkR8hNr+ra0MLPnq3aE0ieHfIWv6Lyu9xAv3MhYkHAmSYBp9O2DEiIIPmQROAUvILqv6pRYpJoPNtM45g/+02/g4g2MR2eLAp6/R6gcVbiRALHOaDp/+Ta08Rj8NF26pivGZf7m2Q87PLEF5L1pA4MCl56Ox+lHnuXxIwnfFpMs8CDN9OLDmv18Q6SP043yOlTEtyhJSVCFpwGyQ3gn7HyeUKaTeHP1FyktAOuLnLjlNQHpBwK/lsN93IP/YiBx9X7NOLEXIVDuMOlkVD9S6AcvFuafvE4JHGhpXUcH6HuKcb5w3pZGD/wzz1Rc2DN2QjeF5FW8lh4nmX1sflJcCaBw0FR4UNrGJKkdtX926Wi7BqD72/pLibaDOP7/D6n3BVowp7dXWnmMBIdF91YRn1EwwSH+p8eZob28NoXisst4+xZh5lquZp5mH2TtegUsEVGhFarbOAImnk+tbu2LMumFmopgxeX1xeDtEz5vdPJo9LbGgD/EASOF9Pwlzp178LWxq8CTSReRCE0pr6iIKIPi2U5+CJdAah4iSnHdT/YTh27aM/kkr4ly2t5XIdcXQoc2/ibSwh958rWMJsGzj0QzeAvZHJ6pe1WSJbjbj6Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(19092799006)(10070799003)(366016)(23010399003)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VVAwbkV3UFBXYis5UVEvbHdXTkE4VzV2ZjFCNWRQbVV1and2ZDAxM1dqaGRa?=
+ =?utf-8?B?aDBhTWhBNWVGVnpUazY1dnFCcTg3VUtuSS85ZmpkQjR5Yloxa1pVM3lCMWFZ?=
+ =?utf-8?B?a2puQ0c2dXlNM0YrODYrZEFYNWU1WVk3Y2d1aXNTVjZiS2FwSDdKd2drWHAz?=
+ =?utf-8?B?TkhIajY3SXp0aWV1SWcvUEwwc3Q1WU5ZZERsNXJtaFh3bktaVWVIcUFVOWF4?=
+ =?utf-8?B?amVla0FUVUFwMTRkbEM1Qml4WFhPQ3hQYW5HRll2WG5LWmIrWWZ2NWt2ODA5?=
+ =?utf-8?B?OEhVMlg0bkRITTZLOW9UdFJxYm5mRmkxaUVaeFpaaFJ5RGNqcWo2NWIwamJy?=
+ =?utf-8?B?WkZzT1M3US8ra2Q2T0o0QWVZd1loblE3Y21ENC8waFNLT2tWdTBwQ0dHMVk4?=
+ =?utf-8?B?MWhNaEZRNTd5MnVZSnJOZm9oTHRBeHFIWERYMU1XcW5WUGdrMXRiOXZWQk1D?=
+ =?utf-8?B?T3lIUG9zY3p4b0p4ZklmS0xIeEJENE1sVG5JL1pTTDZ0WG1IVzVHUlI0NHJX?=
+ =?utf-8?B?TGhRK3ZrQ1BTRnJRQktBbk9USk1EdlVmU2MvSjRscllMNzZzck11WElHNnpz?=
+ =?utf-8?B?UGhWUWtxaHZzRHR5Qk95eGZlK05PSVVQSU5Sc1hhRXJUem9CdTRrSG80amNJ?=
+ =?utf-8?B?UlA2RjhtRUtiM3YyMER5MjNicmNJOVVLUlZ4aXFPRkFJOE0yMkVJZTJuTWFu?=
+ =?utf-8?B?UnRPbWVNSHNFQTlKY1JxamErWTB5ZzZyUU1ySy9ZQllRWHdsZjkzK09EWkE1?=
+ =?utf-8?B?ME0xMDlLQWkwbjEzY01VQUZDYWZCM1ZJbVJsa2dMRXp2Z3BnUmlGL3J4ZFcx?=
+ =?utf-8?B?VlJQdG56M1NpWFIyT3ZRdDlxNlFTYVFuTjU3Kzh1azUrNTFHcG83N1l5QnBG?=
+ =?utf-8?B?MWdCc0o3SzZjN2FLeFVIQWhzK1l2djlRL05DVWNtb09iNWgzY0gyKys0RTFD?=
+ =?utf-8?B?Wm1OVFVGU1JhRlNzbytZK3B1WEEzeHdYc280aFBGeHRuRVdtWjF6bUVGRjZp?=
+ =?utf-8?B?YUpZb2NSSHNCT0lMWGR2RlArSjdiZm9zU0JvdEZsaDR0c1MrMFZ6OXRVTkNt?=
+ =?utf-8?B?cTB1SHp3WjBtRDdjRlVHS0ZhTmJCMFdXck5qblNLaUw3dldlVnM5OXNKcE1T?=
+ =?utf-8?B?ZVdsMnFPNG1qVk5NNEs5cExOMlltRjRXVFp2eDROZnU5QWU5L1BqdFlmQTRh?=
+ =?utf-8?B?VjR0c1J4Ukt6UFFCRXhHSnBpUDVxYS9MdDQrU3lMeGJZb0twTE5kdVhPTVhC?=
+ =?utf-8?B?eUl6anBZTzNSS3FqZVhVN0ViZGJheVp6QWhqbm9ZNE5ZQ3U2NExrUDFYZEFX?=
+ =?utf-8?B?UTZiU05yVUxWd1I2V0ltRU0vcWw0d1huaTVJdnhFN2pkd2NobTNFRnB6ZmV2?=
+ =?utf-8?B?WkVZNkZNdG5vQmY4a3F0b0wyK2VSR2JUalBKOVhyRHI3R1g4TWNVMmszRjhF?=
+ =?utf-8?B?YzQvdy9qanlwdkFCMEhNNHRNVHZWTjFKazcxYzVGNDJQd3M3OGYzQndZOGkr?=
+ =?utf-8?B?T0hBaWZpNE02MXpDc1dUemVxUzhwSTB6T1lNK0ZBdFNzQk1XMEl4VmhYN1RW?=
+ =?utf-8?B?ZzYrVlo4VjhCQjMxM2lteGYxTWdERE9pajdTdFQ3ZkJoRDF2Wk55NEF0aFRU?=
+ =?utf-8?B?eWxXVTVsc1BDWGYvZTByQlVOVk1zRTdacnFVNlkxZ01NU3o5RUhsclZHNFBq?=
+ =?utf-8?B?dlBTd0RFNEdNOFgzNXNPWUQwVm45eUw0NHhxTkN0b2ZiSE4wVXNueDRnWGpj?=
+ =?utf-8?B?bXJxbGRkcHdKR0JvYjZJRVdUTmVGV0xMTFNGK3dyc2NYMTByRldBaEJ3NHh1?=
+ =?utf-8?B?YmFOWWpqUGVTbEFycDNpaU9TS1p0eDRZcTBDRTdIc1ZoNm5GbWxidWZYVENL?=
+ =?utf-8?B?UkQ4VEFVeE1CTTBJRy83RXA3MCtDaUZRSG9hOWgzQ1h5Wk1pVHk5ZzA5eGZm?=
+ =?utf-8?B?R1hHRlVtdXV3a1dHcXdab1VUSkpHVFFQdXhUZEhVcW5vb3dKa2xUai9iN0p2?=
+ =?utf-8?B?eTdUYkxhVzBCRFdYUWlEMEVtZjFnSnkyVXhid1Vnd2RMbmJJVGdGdmtJKzlq?=
+ =?utf-8?B?bFI3S0Fza0FBWmlpbXZMSXpRUSszanhkcjd3SktZNHFoN3BKc3FPYjF3ODEy?=
+ =?utf-8?B?eEVHOGVwOHp2WW9vN3oyb3NtVUhtUW1Hem4yT3FCaWFDWFBsNVVUZ2JnQTVt?=
+ =?utf-8?B?MFhZWVkwNUU5eXU3S3R5ZzVEVW5DUFlxTFlQUnB2c015Y3pneXdBTnBTd3dQ?=
+ =?utf-8?B?VSs5RTRKbU9UT0V1V3NWb0tOU2tZQlZwU1JGYTlscGFLQVdGSXVnQTJuSDI2?=
+ =?utf-8?B?eVFubjQvNjRFL28vSDBMM0hibGJiby9ocXdkekE5dUZCeFRHQ2FmdEdHdVpz?=
+ =?utf-8?Q?sJxXai1aEZzCbQem1DVSYKZtuWwUGzkfXSFSZUy4jALC/?=
+X-MS-Exchange-AntiSpam-MessageData-1: p42eACf4sL/OANTYSqAxJuI/A8Y9tPM8A2I=
+X-Exchange-RoutingPolicyChecked:
+	l5VbPCD70hBdR+doksy8LHLcrZifD83wJ0l3x8hyHqPu0sorDfnIz/tvIS5u3t5JxFGkmgIwZ90QkEhyjHnIIK2NazL/Pog5YfBQeiruLuYAioYjSFJHIYoAyQyg0C4V3bfk78QTgL0p1oeOEwfeTTAbeK9LYjKxyNBedHx83BuatV3Cu3IW7iqyryXPCaHM3Xi+OwbRnddd6yN4iMa3gZ9q6sJrz+tXRNXrREIRYPplNe5tchCLIbXsZrZOhepL8w0b86TrYUSCPvrWJl4K2lbRxCNYF8XCQnxBTA/ZVdLpuk+7U6zhNAEr2x3Pyjxcbm8/b7aztJXIsiyiD3eJLg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	VpnXeU+j+Zyi+s1ixbwnKZ9eJ2JXowL9lFl8lcxGlisjnFy4C8Zxicy8V+rre5NJf3bhEW0s8MDtngGZavVE6fQ4iKq+AZ/lOpb4n4U7E0LViCTMNFmmkZsans2DUVjU0V85YIZeQZxQDmYjP+MAmLuudNDDBfdUxv/rLvS+CphdySV5q0i1tjDr48ZPmU2EpjWiEMVD3m76be6urLfD8jUAFlLAYI0ZEPM7ZXiTuuS+5+D1URXxnNdKWt50gV5bW017YpKE/zeMI9dIOVLianBYoBtbPAOCmNfB7aHnYaXrYBtz0yc+2xTDVTATcD3g58WT/zgX9Y+ux+xBaVEUdAt7IpayqE2e70rT9cLYqSiSOOSzsRkK4bMinqXMWHWzjTsAhfYIGGRcVuA0qcrjnWqSiH5qOwAh4yxP4Q6Vl3MhXAmN2eYHhc9ECfAnJDPL8mzoKEsxVigbyX4HYaOdQdLBEFyjtmfbL4SXd5c617bRIWa0nPlXZzhWdrFi7zWstXCPe2bnQPd135COyocQ/Afk+CGygQSgKw9VnukswsQauKMMPHaQgxEvpt3sbvtqzia+mO0Y7of0ux+tV50fKzNox9w5qPxvEAkDHT0+mUM4bEUdKI5gd2NAAZsK5uRI
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ad0606e-5119-4da0-d331-08df54f9fbac
+X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:07:55.8541
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YL3hlx8zmTFckNOhQ+bou7ew5UgLTTBkbQuXGKRdMM1QJF41Oz7OTMKpHrcrMLKvD7uI4Zawp/eZ4slNW+VRLoRLUl8KjEdE7MnMNs98LhI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR04MB7276
 
-
-
-在 2026/12/8 11:57, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> btrfs_dio_iomap_begin() caps every mapping at the end of the extent map
-> that contains its start. Reads and NOCOW writes need this, but COW
-> writes allocate a new extent for the whole mapped length. A sequential
-> direct IO rewrite of a fragmented file therefore allocates one small
-> extent per old extent, and pays for an extent reservation, an ordered
-> extent and a bio each time.
-> 
-> Commit f85781fb505e ("btrfs: switch to iomap for direct IO") introduced
-> this limit. Checksummed files avoided it from 6.15 to 7.2 through
-> commit 968f19c5b1b7 ("btrfs: always fallback to buffered write if the
-> inode requires checksum"), and hit it again in 7.3 through
-> commit e9b7b9d9e78e ("btrfs: use IOMAP_DIO_BOUNCE flag instead of
-> falling back to buffered IO").
-> 
-> Allow COW writes to extend their mapping across the following extent
-> maps, stopping at preallocated, compressed or inline extents and at
-> fs_info->max_extent_size. After a short allocation, cap the later
-> mappings of the same write at that length, so fragmented free space
-> does not cause repeated extent map lookups and failed allocations. Keep
-> the single-extent limit for reads, NOCOW writes, and writes without a
-> data space reservation (NOWAIT or no space left).
-> 
-> Rewriting a 256 MiB file fragmented into 65536 extents with 1 MiB
-> direct writes allocates 256 data extents instead of 65536, and leaves
-> 256 file extent items instead of 65536.
-> 
-> Fixes: f85781fb505e ("btrfs: switch to iomap for direct IO")
-> Cc: stable@vger.kernel.org # 7.3+
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
-> v3 put two nbytes over-count fixes before this patch.  They fix
-> unrelated bugs, so v4 sends them as separate submissions.
-> 
-> btrfs/366 in the fstests series sent after this patch tests it.  The
-> test fails without the patch at 16 KiB and 64 KiB node sizes and
-> passes with it.
-> 
-> A COW direct write still stops at a compressed extent and falls back to
-> buffered IO. A direct write overwrites whole blocks without reading the
-> old data, so it could extend past compressed extents. Is that worth a
-> follow-up?
-> ---
-> Changes in v4:
-> - Sent on its own, without the nbytes fixes of v3.
-> - On a zoned filesystem, do not cap the later mappings of a write after
->    a short allocation: the allocation may only have filled the rest of
->    the active zone.
-> - Commit message: re-measured file extent item counts.  The v3 counts
->    also included key pointers in internal nodes.
-> - Rebased onto for-next c1cd84c09d57.
-> - Link to v3: https://patch.msgid.link/20261206-btrfs-cow-dio-extent-split-v3-3-cb9e447989c9@proton.me
-> 
-> Changes in v3:
-> - Cap a COW mapping at fs_info->max_extent_size.
-> - After a short allocation, cap the later mappings of the same write at
->    that length (a 128 MiB rewrite into 4 KiB free space holes: 35318
->    extent map lookups, against 294169 in v2 and 32768 unpatched).
-> - cond_resched() in the extent map walk.
-> - Extent counts instead of throughput in the commit message.
-> - Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-split-v2-1-03c41b39af5b@proton.me
-> 
-> Changes in v2:
-> - Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
-> - Shorter commit message; no code change.
-> - Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
->    in 6.16).
-> - Rebased onto for-next 14c2fa7e3d.
-> - Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
-> ---
->   fs/btrfs/direct-io.c | 89 ++++++++++++++++++++++++++++++++++++++++++++++++++--
->   1 file changed, 87 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-> index ca0311e352a..278ba0d1ac6 100644
-> --- a/fs/btrfs/direct-io.c
-> +++ b/fs/btrfs/direct-io.c
-> @@ -22,6 +22,12 @@ struct btrfs_dio_data {
->   	bool data_space_reserved;
->   	bool nocow_done;
->   	bool updated_isize;
-> +	/*
-> +	 * Length of the last COW allocation of this write that came back
-> +	 * shorter than its mapping, 0 if none did or the filesystem is zoned. It survives the reset of
-> +	 * the other fields for each mapping, see btrfs_dio_cow_write_len().
-> +	 */
-> +	u64 cow_len_limit;
-
-I think the capping-at-previous-allocation behavior is not particularly 
-helpful.
-
-Yes, if free space is fragmented this can help a little, but we never do 
-similar capping for buffered writes.
-
-And it's also possible that between the two allocation, there are some 
-free space added back.
-
->   };
->   
->   struct btrfs_dio_private {
-> @@ -339,9 +345,17 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
->   		}
->   		*map = em;
->   		len = min(len, em->len - (start - em->start));
-> -		if (len < prev_len)
-> +		if (len < prev_len) {
->   			btrfs_delalloc_release_metadata(BTRFS_I(inode),
->   							prev_len - len, true);
-> +			/*
-> +			 * On a zoned filesystem an allocation also comes back
-> +			 * short when it fills the rest of the active zone,
-> +			 * which says nothing about free space fragmentation.
-> +			 */
-> +			if (!btrfs_is_zoned(fs_info))
-> +				dio_data->cow_len_limit = len;
-> +		}
->   	}
->   
->   	/*
-> @@ -371,6 +385,61 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
->   	return ret;
->   }
->   
-> +/*
-> + * Return how much of the range [@start, @start + @len) a COW direct write can
-> + * map in one go, given the extent map @em that contains @start.
-> + *
-> + * A COW write allocates a new extent for the whole mapping, so it does not
-> + * have to end where the extent map at @start ends. Ending there makes the new
-> + * extents copy the boundaries of the old ones: a sequential rewrite of a file
-> + * that was fragmented by small random writes allocates one small extent per
-> + * old extent and stays as fragmented as it was.
-> + *
-> + * The mapping still ends before a preallocated extent, which the write must
-> + * fill instead of allocating new space, and before a compressed or inline
-> + * extent, for which btrfs_dio_iomap_begin() falls back to buffered IO.
-> + *
-> + * It also ends after fs_info->max_extent_size, the largest extent a buffered
-> + * write allocates, and after dio_data->cow_len_limit once an allocation of
-> + * this write came back shorter than its mapping. Free space is fragmented
-> + * then, and a longer mapping would only cost extent map lookups and failed
-> + * allocation attempts. Neither limit ends the mapping before the end of @em.
-
-This comment is overly lengthy.
-
-I think the first paragraph is enough.
-
-If there are special cases to be considered, a short comment at the 
-location would be more helpful.
-
-> + */
-> +static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
-> +				   const struct btrfs_dio_data *dio_data,
-> +				   const struct extent_map *em, u64 start,
-> +				   u64 len)
-> +{
-> +	u64 limit = inode->root->fs_info->max_extent_size;
-> +	u64 cur = btrfs_extent_map_end(em);
-> +	u64 end;
-> +
-> +	if (dio_data->cow_len_limit)
-> +		limit = min(limit, dio_data->cow_len_limit);
-> +	end = min(start + len, max(cur, start + limit));
-> +
-> +	while (cur < end) {
-> +		struct extent_map *next;
-> +		bool stop;
-> +
-> +		next = btrfs_get_extent(inode, NULL, cur, end - cur);
-> +		/* The next mapping will look up the extent map again. */
-> +		if (IS_ERR(next))
-> +			break;
-> +		stop = (next->flags & EXTENT_FLAG_PREALLOC) ||
-> +		       btrfs_extent_map_is_compressed(next) ||
-> +		       next->disk_bytenr == EXTENT_MAP_INLINE;
-
-I can understand that we want to skip PREALLOC, as that range *may* need 
-NOCOW.
-
-But I can not understand why we want to skip compressed.
-
-E.g. we have the following file layout:
-
-|C| = compressed
-|/| = uncompressed
-
-  0     4k     8K     12K
-  |CCCCC|//////|CCCCCC|
-
-Then doing a 12K dio write into one 12K extent seems completely valid.
-
-Stop compression will not help at all, since dio will never be compressed.
-
-Thanks,
-Qu
-
-> +		if (!stop)
-> +			cur = btrfs_extent_map_end(next);
-> +		btrfs_free_extent_map(next);
-> +		if (stop)
-> +			break;
-> +		cond_resched();
-> +	}
-> +
-> +	return min(cur, end) - start;
-> +}
-> +
->   static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		loff_t length, unsigned int flags, struct iomap *iomap,
->   		struct iomap *srcmap)
-> @@ -386,6 +455,7 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   	u64 len = length;
->   	const u64 data_alloc_len = length;
->   	u32 unlock_bits = EXTENT_LOCKED;
-> +	u64 cow_len_limit;
->   
->   	/*
->   	 * We could potentially fault if we have a buffer > PAGE_SIZE, and if
-> @@ -443,7 +513,9 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		}
->   	}
->   
-> +	cow_len_limit = dio_data->cow_len_limit;
->   	memset(dio_data, 0, sizeof(*dio_data));
-> +	dio_data->cow_len_limit = cow_len_limit;
->   
->   	/*
->   	 * We always try to allocate data space and must do it before locking
-> @@ -512,7 +584,20 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->   		goto unlock_err;
->   	}
->   
-> -	len = min(len, em->len - (start - em->start));
-> +	/*
-> +	 * Reads and NOCOW writes (into a preallocated extent or an extent of a
-> +	 * NODATACOW inode) use the existing extent and must stay within it. A
-> +	 * COW write gets a new extent and can go past it. It needs the data
-> +	 * space reserved above: without it (a NOWAIT write, or no space left)
-> +	 * only a NOCOW write can succeed, see btrfs_get_blocks_direct_write().
-> +	 */
-> +	if (dio_data->data_space_reserved &&
-> +	    !(em->flags & EXTENT_FLAG_PREALLOC) &&
-> +	    !(BTRFS_I(inode)->flags & BTRFS_INODE_NODATACOW))
-> +		len = btrfs_dio_cow_write_len(BTRFS_I(inode), dio_data, em,
-> +					      start, len);
-> +	else
-> +		len = min(len, em->len - (start - em->start));
->   
->   	/*
->   	 * If we have a NOWAIT request and the range contains multiple extents
-> 
-> ---
-> base-commit: c1cd84c09d572ac1c202d1b196c48bc7b1b5ca9f
-> change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
-
+Looks good,
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>

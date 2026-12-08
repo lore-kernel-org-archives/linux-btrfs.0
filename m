@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693332;
-	b=O63JIUFOr5USa8asp0l0YQ29P7VtuIrGp2X3rjB/nv/yRVPxLJ2gepPNWne5BD6VZYst
-	 erUedQZzPV+o4603f37e/8R2UZL0pusfgF24dbqMVfstMzs+wMX1oJm8kZ3sF41qcvQGr
-	 L8UJKvO3r76OrFULuNQlobSz6DwYpDn6rfLofFIlv9ZQSj6nihh6L1tp8KEizeyOsqtm1
-	 /F19LRkpA6aZmizyNUPmLU50ecfUfIUPtLD1Cftv5+EPU0kq/5Fgik1QSwMUaBRlhGy2g
-	 hfbSwb71/eqlAYFz09RMqRk2NWQFGgmjL6Z/QTDOlMwkv5Q1gVmSvFTKB5iKxf7I+0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693332;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o831Hix9fjWCJM8FMZEpzK4QvLbyiBz9OwjECQieA6Y=;
-	b=3oF2YT3ibyfG4xr4iPJYFCMpOQ0QGtFKEtpCbkpUux0u4N/zguL8AGfkIvHUooDcXABC
-	 0Wcl9I0DgaQScVnzECLqijMjw0KesQy367lMzvA4U0yDrK1CXrkDCRG2Gk5HPr5iCo+5M
-	 QfGGw2e1lqTyFli69xXm5tgy4TK1swncW436NBuKPxSs5M581LHk5Li0rdEoTdqELjnCT
-	 4BAMP+JPS9jyV6xgBI8PkDA/hnG3d1uNP7zkucagQ9OmJ9t3Fmo+5ZxiWi3hSepDZx/UT
-	 F04dQRbKtHymtFoYG/Nj6HnaEX5Lcim0PorI5oWjA8jZefs+9xxie0E8PIA1LC4qRGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+efGWE8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692F3606A689;
-	Tue,  8 Dec 2026 01:28:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+efGWE8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796693332;
-	b=VOC2vjTeqzcuhjPEDwvhZEPs6jwTHkZjMurosGve0ueEsHGQcJAD+oqhH3p0HXxp4Uxi
-	 e0NHeetlFVBYhSeH2jTvtp+XwAXfC3eN0H9vuHobSEDa5ESJikGx4+RJ0tJVmolHoq64+
-	 qMWqzNqW33JpJNnxdc497XVk/t9BvJ4Rh6eJGZy7LtDPMX+/wrTgbdn5Lm6N6QH0VtQ8j
-	 xLkyX0IlCKUiO5elAzRzbdkTCUTioQl+vndXn/a72PtBTyAtIkrt9TIueCjt2pOmq0/IQ
-	 ubk3DcvgODl+4noYsLwWiz5K+ZKukKKLUNeAYAgAI344X623vO6k24aszCqhYtUG6YQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796693332;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o831Hix9fjWCJM8FMZEpzK4QvLbyiBz9OwjECQieA6Y=;
-	b=oK4wCIGPELJReztlJSbv+gDfKQe8Uqd+/f31jucUOpQenmglWgCxq2vHaPpM7VvGWc0h
-	 kYoiIU5t4Wt56Jxg5rdNWOE5uGttAQ2vYVmrzSvrQc6lSVIW7W4kSSXE2pY83wp9lZKpl
-	 HyzxkdbKUxTOHasTT6z5+iCHClGx7hlIfkbU06vNYIWMxZaY7hp+OP/TJFdYq4A88HFre
-	 v+MJGtX5loWfEkalh2wf60rs0iUzDzO0CDQhlgMy58kRRxonLH+Npthh/s8trzSGw0M/9
-	 gghLvDjmyE0Joie00R37n6ZuPDeivKkNfNYLIwsdXtUY8kE9HJjHYT0nsl7/ZbIFstg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796693381;
+	b=p2vl36zjDeg7L1gAUoG/gjNTwkbxpMDrM5CmLFAbIcCW0mR9pseINsOUYHoWs3DLiT5E
+	 HmHrRexXVenXTARd9owWOx3fv4iBTus5yB3nc0XAE5XPdOwL84G66CN0iFynH04KurFb1
+	 Q0+gqsVXGXc9ynu2cIjOy81HroWQi5A20U2h2tLlBP95+sfpQalPqVSkzt7I73TE3A9UL
+	 pAO8IB9ar+9Pbp+s/Kju9wAyN10GOftHhQeJIL6HzDaVZVWVS9VsLuwFdFdx/WSLum3hD
+	 24g+paM/SFEKRJBD9pIwES5pqIi6UU5W5RjO9ypGS4PLB2zocWzZJMIZl3GDTfjHnXw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693381;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KpmXvfBLW+bJmaQZBlk0BhGu5rQBZtlBHBImXk7g6Ak=;
+	b=OEsL5CSVs4Ji46xkPR8LTMm5UN6J9hpW4AxlurSVR5n8zb8BzzVDahp2vrGUnuQskVPx
+	 XmASnq3nalYNPN5HXZht7EkdgxlEdHatEQhvqqVSWY28z6W5I6PGBwSAwlemFKRczAVd9
+	 sIwuoPvEoVce+gTEMkG4Gd55WZFq3xqlVXHRfteHUnwgsQPe0Y/K1WlmiM8D+3nZZ6DwN
+	 Gmp6VlAKzeMKKlUNlFwGn01i7BjZxLFQdWTQQfuEDnzHg5zNgKL5+Jo9xCImFDwdiQpCI
+	 C7RqMBhtftOrtwe4SBl7GCa/9JgcJcYBgzGrVs0rziT3/UTrppMNAmWMhUnqb4dDMNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2 header.b=Qn2yICe7;
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DFAF21F00A11;
-	Tue,  8 Dec 2026 01:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693332;
-	bh=o831Hix9fjWCJM8FMZEpzK4QvLbyiBz9OwjECQieA6Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N+efGWE8bpheRnes1/F6div+RPKjpJiewaenqxQhPgS6YT0NAdcxkl5rr2OPgD/iF
-	 9wqvpEjWwOG1pT3SjLVVWwXk9YLo9VnksONeUzHNmPENgnKZkyxn8Xb1v8uSAbMEae
-	 NQMuS4UwWbzXJaywuqjNWggmdCp1pAqTc9ikXEIZJYZqxx3lsGK1KqgL9yUtuDtwgS
-	 EhojK8T5yuus+Bh5fjq1yuP2PISVBZjF2VhHfMF051zFBdrAW1xsV/+ffxMTrBITij
-	 O273hD0/Orwf0wS3RJo1Z51oQU0JEDO1MuD0lcJ4VLvUCu7DBvWoWH3UbeQdbjNIcy
-	 h6XQQIyJemQ5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 72E8E5105E;
-	Tue,  8 Dec 2026 01:28:50 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 08 Dec 2026 02:28:51 +0100
-Subject: [PATCH v3 3/4] btrfs: test a shrinking truncate close to the
- qgroup limit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397E2606A31D;
+	Tue,  8 Dec 2026 01:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2 header.b=Qn2yICe7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=vgnqf2bra5ajfmcvi53d5dz7fu.protonmail2; t=1796693376;
+	x=1796952576; bh=KpmXvfBLW+bJmaQZBlk0BhGu5rQBZtlBHBImXk7g6Ak=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Qn2yICe7SPAjyannfRuJvcuLw88qcuv9u60d2lZgCYd5n3dSlzCl185y1k7AER8NT
+	 JuRS/ZhuqVKTgvMafX2/EAt+JRSngqbxivJKC5KZW7c807cZokI6xSEDX87lXq7FIg
+	 AvPn0ivmU5jc6WQQgBLBrOkETLB+Cm8uCW/cM5VZ7wLAEDIJutBddytRQOzMGR5+7q
+	 poyeQiBRjsAxaC7lHsK/aBGXQsph5+AHPy2osp2IuNetSVoNXHDVO14PJ60W+UrMXP
+	 Fb9P1VYwTB/r2qsg/fb9K0QkmG7GAGesu5hkixkLBMzloYWVOjwDd/S/5nsB0S/9nO
+	 Hqk7KSeyTpW7Q==
+Date: Tue, 08 Dec 2026 01:29:32 +0000
+To: Filipe Manana <fdmanana@kernel.org>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Filipe Manana <fdmanana@suse.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] btrfs: fix two nbytes over-counts, do not split COW direct writes
+Message-ID: <179669337022.405848.1469195507326342985.b4-reply@b4>
+In-Reply-To: <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
+References: <20261206-btrfs-cow-dio-extent-split-v3-0-cb9e447989c9@proton.me> <c8977978-218c-4b76-af55-c0116e22bd9d@suse.com> <CAL3q7H5b7B933pfu8bj3WkEU7-d2ey-AGn8Hx3t0VNLOVH6=9Q@mail.gmail.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 7342275db8de8bd029a371f03a4bff36719ff33c
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,133 +64,66 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-btrfs-dio-cow-rewrite-v3-3-2d3a7df21a38@proton.me>
-References: <20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38@proton.me>
-In-Reply-To: <20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38@proton.me>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4037;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=bH1/Nw6hVk4jMy/QKllxNYqqJAFgbKv9LVmReP9xjnA=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzx2MB077L8iayhYoLxy8q/fLos2RzpM29FTOvpX3Wlv
- fJdX+U6SlkYxLgYZMUUWTr+3wjxCfn2aVmcVh/MHFYmkCEMXJwCMJGvcxgZlgrKyfKWXG4wsevv
- zIu+/HLB2+j8Y63fTZR5HbRcTgWEMPxT8ny1vki8cUNKxV/VP/vuf7Y8k6/MZhhW1z3nsf7Huxq
- cAA==
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Hi Qu, Filipe,
 
-If a shrinking truncate fails with EDQUOT after the ordered extent of
-the dirty block at the new EOF has lowered disk_i_size, file extent
-items past the new EOF stay in place. A later write past EOF then makes
-btrfs check report "nbytes wrong". The test truncates one file per
-block of qgroup headroom, from 0 to 192 KiB, writes past the new EOF,
-and lets the fsck at the end check the byte counts.
+On Sun, Dec 06, 2026 at 09:45:19PM +0000, Filipe Manana wrote:
+> On Sun, Dec 6, 2026 at 9:41 PM Qu Wenruo <wqu@suse.com> wrote:
+> > I didn't see any logical relationship between patch 1~2 and 3.
+> >
+> > Don't add unnecessary patches to an unrelated patch.
+>
+> Yep, it doesn't make any sense, as there are no dependencies and they
+> are about different problems...
 
-This exercises a bug fixed by the following kernel patch:
+Right, none of the three depends on the others, and each one fixes a
+different bug.  v4 sends them as separate submissions:
 
-  btrfs: do not enforce qgroup limits on truncate transactions
+  https://patch.msgid.link/20261208-btrfs-replace-extents-nbytes-v4-1-97d44=
+bb7ceb1@proton.me
+  https://patch.msgid.link/20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8=
+@proton.me
+  https://patch.msgid.link/20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58=
+f78dd@proton.me
 
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- tests/btrfs/368     | 68 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/368.out |  2 ++
- 2 files changed, 70 insertions(+)
+> Sashiko also found problems with these, plus the fstests patchset:
 
-diff --git a/tests/btrfs/368 b/tests/btrfs/368
-new file mode 100755
-index 00000000..2ef2812a
---- /dev/null
-+++ b/tests/btrfs/368
-@@ -0,0 +1,68 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+#
-+# FS QA Test 368
-+#
-+# Test that a shrinking truncate close to the qgroup limit keeps the number
-+# of bytes used by the file right. The truncate used to fail with EDQUOT
-+# after the ordered extent of the dirty block at the new EOF had lowered
-+# disk_i_size to the new size, which left the file extent items past the
-+# new EOF in place. A later write past EOF then added its length to the
-+# inode's byte count without subtracting the extents it replaced, and
-+# "btrfs check" reported "nbytes wrong".
-+#
-+. ./common/preamble
-+_begin_fstest auto quick qgroup limit
-+
-+_require_scratch
-+_require_qgroup_rescan
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: do not enforce qgroup limits on truncate transactions"
-+
-+_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
-+_scratch_mount
-+blksz=$(_get_block_size "$SCRATCH_MNT")
-+$BTRFS_UTIL_PROG quota enable "$SCRATCH_MNT" >> "$seqres.full"
-+_qgroup_rescan "$SCRATCH_MNT" >> "$seqres.full"
-+
-+old_size=$((64 * blksz))
-+# Inside a block, so that the truncate writes that block back first.
-+new_size=$((24 * blksz + 2160))
-+max_headroom=196608
-+# Every file keeps its old blocks plus the 1M written past its new EOF.
-+nr_files=$((max_headroom / blksz + 1))
-+_require_fs_space "$SCRATCH_MNT" \
-+	$((nr_files * (old_size + blksz + 1048576) / 1024 + 65536))
-+
-+# The truncate fails only when the qgroup headroom fits the write of the
-+# block at the new EOF but not the truncate's transaction, a window that
-+# depends on the node size: try every headroom up to 192 KiB in steps of a
-+# block, each on its own file.
-+for ((headroom = 0; headroom <= max_headroom; headroom += blksz)); do
-+	f=$SCRATCH_MNT/file.$headroom
-+	$XFS_IO_PROG -f -c "pwrite -S 0xcd 0 $old_size" "$f" >> "$seqres.full"
-+	# Qgroup numbers are only updated when the transaction commits.
-+	_scratch_sync
-+	# shellcheck disable=SC2016 # $1 and $2 are awk fields
-+	rfer=$($BTRFS_UTIL_PROG qgroup show --raw "$SCRATCH_MNT" |
-+		$AWK_PROG '$1 == "0/5" { print $2 }')
-+	$BTRFS_UTIL_PROG qgroup limit $((rfer + headroom)) 0/5 "$SCRATCH_MNT"
-+	# Errors are expected here: either step can hit the limit.
-+	{
-+		$XFS_IO_PROG -c "pwrite -S 0xef $((new_size / blksz * blksz)) $blksz" "$f"
-+		$XFS_IO_PROG -c "truncate $new_size" "$f"
-+	} >> "$seqres.full" 2>&1
-+	echo "headroom $headroom: size $(stat -c %s "$f")" >> "$seqres.full"
-+	$BTRFS_UTIL_PROG qgroup limit none 0/5 "$SCRATCH_MNT"
-+	# A write past the new EOF, over the old extents if they are still
-+	# there.
-+	size=$(stat -c %s "$f")
-+	$XFS_IO_PROG -c "pwrite -S 0x11 $(((size + blksz - 1) / blksz * blksz)) 1M" \
-+		"$f" >> "$seqres.full"
-+done
-+
-+# The fsck at the end of the test checks the files' byte counts.
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
-new file mode 100644
-index 00000000..57f74658
---- /dev/null
-+++ b/tests/btrfs/368.out
-@@ -0,0 +1,2 @@
-+QA output created by 368
-+Silence is golden
+I went through them:
 
--- 
-2.56.1
+- Patch 2, btrfs_dirty_inode(): it can still fail with EDQUOT after the
+  truncate has committed.  The truncate itself is complete by then.
+  The timestamps and mode bits that setattr_copy() sets reach the inode
+  item only at its next update, and the truncate returns an error
+  although it succeeded.  v4 adds a patch before this one that lets
+  this inode update use the global reserve after a size change, as the
+  truncate transactions do.  The same patch skips the ACL update after
+  a truncate.  A truncate only clears the setuid and setgid bits, which
+  the ACL does not hold, and that update could fail at the limit in the
+  same way.
 
+- Patch 2, btrfs_truncate_block(): on a compressed inline extent it
+  can still fail with EDQUOT.  With the patch, this call comes after
+  disk_i_size has been lowered, so when it fails, the file keeps the
+  new size with the old data past it.  v4 adds another patch before
+  this one that keeps the old size in that case, and fstests v3 adds
+  btrfs/369 for that bug.
+
+- Patch 3: when a zoned allocation is cut short at the end of a zone,
+  the short length caps every later mapping of the same write.  A
+  mapping still never ends before the end of the old extent it starts
+  in, so this is no worse than without the patch, but the cap is wrong
+  in that case.  v4 sets it only on non-zoned filesystems, and its
+  commit message has new item counts, because the btrfs/366 helper I
+  counted them with also matched the key pointers of internal nodes.
+
+The fstests findings are valid, and v3 of that series addresses them
+along with your comments:
+
+  https://patch.msgid.link/20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38=
+@proton.me
+
+Thanks,
+Ernest
 

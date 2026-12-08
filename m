@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693270;
-	b=y+9nHGfV9fHfXGM9tto1ZkY/wjiNwsrz/BLg6RLWHtjTLGXF3TusKL/k2fTxrmb28Kye
-	 g1winSDQrKa/o0fuUgyRQDjXBjtPyyK9qTlhkKaS8YDgv9d9VaRN1W/SoewrmJN4O6iwS
-	 /GG8s3i9KZq+DxNCXef2wecRCZGzVMzpu1OFLDmmrzVeLNICSSdWMrc5XRGjxE98ZehDG
-	 2OXc9xjfVj+dlD2jooJHccr33H7o2TRjXe9LOUcyi1d6ldr7q9Wl/gpjcASiXtQTFClLo
-	 R17/Pl6WQOwjQFJmBm1DzG5x9H35PR5t/g/kZopjw1X3rfIfLJIr+ag+cZ9tfvCKzpg==
+	t=1796693271;
+	b=23drOydYqfaB4Z0Ot9/wnJcUOkyqsJ0CfA/oEIXKKhwHG7ShRAfTAuXZYKCMJd3QjW1w
+	 lYpcRMRdSpujlWK5QqgpNzfTSWRpQ/JRoF6ybNWUpJFjzXzY50rOz2VjVtTgAEDexp8Xr
+	 lnSPZJhtDCW4FOi7U0ce9Vvfb+A0dfq55M9MxEzDy/oO392a+y1l239cWvxvF61P8sTsP
+	 i787hhhGMcacJzBpgoDbBSi6P95m8ns/XI2PAdZO0zIC+88jPm4i5EYVBtJwYc0O30lmw
+	 TVSJ+NcEh8mM3O9yF01H/r7SypGfxkBLF/UldHf+96D2roXVkASE+po2i7W4F8qgPWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693270;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MMKShi6zXCCqAPphOm0K3RZrXAnm0IMzi+4pgsS6524=;
-	b=m3iwH1xUA3lA+/kma7KJfE/0lX4WjqEqXZ18tzNrSsU9D+YkgFCllq7dvDj7j/CoqL5n
-	 Pumb8cUUZ3bB/gTH+gSkaK3QuSVtVsPXLP/fOkIbbepaSF/W+xsCWlnBq5/j2GzdTmEmt
-	 EDOWnZIO+Zo6Zx3tt2zme0EOSFYcUFTIxPcGv3EkSsyPyfAWwXkRI4tN0Pw0zRk4j0Xx+
-	 ZXI0MQRtZQkJKIilTjKaX12UFM6FHClWAKaHXArd+LG/mKG4n9Uqg805e8qntSK3rtm0E
-	 AaM7qa61pVtAbokFmeGDyZ8EsewwamB3cgt8B9d1rri3Zf+I049Vx3ce6IfZKFsTuSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693271;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pLAnMYaFxXanOrjyoZ1kN2coweNsAD/dkmGMOT2V39I=;
+	b=v1RU5fvyYced6ASt0TzGKFjnxsWRv4mbaAeFjzRR8Uvx7o9pay9aa6W8RkL3iexV5Kmr
+	 hFjv5Vuy1Sj7o8tMEIHf0O6RhNsxH3Me6NtNiGBt/F1ZhrXWt1oD/5ehJ2bs7wI04mgUQ
+	 C53FSDebykPELvIsqUrBBivjgESxddZAltf//eVwpS5o7NbUgfNI2sTNTH6p1VasOG9h/
+	 6i2dnnYjmn2vLDI925RyuCOzjU3yvA0DeryHAokcX6latcS3j5ZOKAD+wYSeFgw2hU+QY
+	 H+P0wVuwK59SpDYPwgxcHSKRXhrKI1YLUJuQmzqeUQPHKYPtYTH7/roilfOPF5eEk4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbs8lA+P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAU98lwU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D3B606A32D;
-	Tue,  8 Dec 2026 01:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26818606A685
+	for <linux-btrfs@vger.kernel.org>; Tue,  8 Dec 2026 01:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbs8lA+P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAU98lwU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796693270;
-	b=x9oz5V1GrejeC+Hh9fbsl975Opm1zBaoAP8af7rBziuvINHUTg69ngLO5CnLYiAUzcjU
-	 WxurTVd09ojXHWqiRaMZ60UH2uqfarYypo0MI2Ru5HcaZrdwgOZfyURbY11uJwz5GS1Ln
-	 w5fAM58vjRqD+aGcHqUMIx3SAue1+SfqczbcVU3sfBgWmT9SNH1Dn1vVvDUew4dCnC6Ki
-	 s+J72R+ZkEBLK6nAnHykvZG0AwRldt+IbT3TGE4ggZX1wpYD7nEcWyYOwxoCQe1LD1aME
-	 sRo54Gb0q79vGG09AS9GpBb0n7YmFReHWQmPZkfrXTf6uQpglmteHLD8iePZwQJ+7kw==
+	t=1796693271;
+	b=zONOdAj7MJcAx+/5yjMMY9v0Rb33n9In/h1fEfMQ9yB61ngUqXIp4pbKr+EtLUI5oi47
+	 OxuIxQ3K94IDAXySFHq05kI/00o5HZBYnIXHQHBeslVieQjBDYsrkdYCc31n+VCemwQHy
+	 C0ZUmxx8d/6h1cmCBZpOjr/iq1NcF/0/of1k+0Kfz7F+ZUgpYbxW82iaa6UjZNhEYPciP
+	 v3jf+MPpimrNqBgIv9OmwP563FnNwvwWOqxRDxez3ldR2vazXkX78obYq127tD1GczLg2
+	 oWWromMzcHMi/0Ape+/EPDEvrHY/DdZNuKj78xgUC2C/6p1YUtNNm/HrZUVsIu3y4/A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796693270;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MMKShi6zXCCqAPphOm0K3RZrXAnm0IMzi+4pgsS6524=;
-	b=YZjc68fMakZ4byHQRKbCIfNLKfU3RYKNbSmqp8IAaq598s06w1COxc4bWUirbA1YH9QE
-	 LzyBAdkaoIXDq0aNOlXQbiAttu+dqo+9Nur1uZud5aMViWjQ/P0rb2inWU4/dOE8PC9dR
-	 yqJSYrEInk8UssJJ/AMdjjF80mc5iqi/p/mGqi33/E/DsM/mLjuSehhFlxiLd78HMGUKY
-	 E9BcfokxBjG+cm6CRsU6EIsfGya8FfIzEBuAIpRsieSxMZTklVD3FXYOHbarr6Njks11R
-	 pjQfb5x1iDKHWfD+4zStSTtrAI28ImBtYWn/VDu8EvRD8aUueHR97LXWqaKIK0A1hOA==
+	c=relaxed/relaxed; t=1796693271;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pLAnMYaFxXanOrjyoZ1kN2coweNsAD/dkmGMOT2V39I=;
+	b=JKf7ksD3bP2st3ImK2YFRHfO3cCXHQPvD+Y2Jx3CduE628DyO2bKaRiqhMjINiw5u4qR
+	 TyzzMiydxbBqq3yBYUSuUEPSpEeRjlw/cq3ZNmVY6IhLc3kWCsCGmOsjxeJbK+0LRr0ap
+	 5aBfiggxFK8Pcxbw/HqCrOmPEJfWDGw0UIfOaGGuV4ZMMdSY+NP66ZXrUTMUUYYNdLZ5N
+	 NoD3ZvRyB8A4KtJOY9lyZGmkYbdJAH2/nP6U7jEhXyhIBhlLJQlWZNiYcsf7ervrr49gC
+	 V/fnqz/shunVaYiM0zyU4H+0p8A2ABPkf9EqefkA235/M3Is7oP5xqaW7tJmAxCB0wA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD0581F0092B;
-	Tue,  8 Dec 2026 01:27:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 37E721F00A06;
+	Tue,  8 Dec 2026 01:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693270;
-	bh=MMKShi6zXCCqAPphOm0K3RZrXAnm0IMzi+4pgsS6524=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=bbs8lA+P5zA3xP+X5VCxoEgqlPe39QZ6d1h5as8Y6M0Xj1Ko+nFRVXzKsizX3tgOr
-	 OocL0BAq1N/b6BkszcA/3zEDOIe/tfC+l1eECTC6kOVU6RUWgasM56k/rKFhXKGY6E
-	 e76fp64Z9IgXfIYNwtikdUTz9E0qEeTDmUXhxtchP3hHClE7Y8oKX2hLh/81eWb51p
-	 GewgVxFnSQJ6vQtbCClObx7T6auEjJUuVCKd+RbPjj859xW1nsKq/AZNDznjaxCBgb
-	 XPNz2z1otHR0UaI1uYtVwZVijLbstzZuUnt3OsP62Hjznx7KtION8K85p8IS2lq8O5
-	 eaDpHOf3bkN0Q==
+	s=k20260515; t=1796693271;
+	bh=pLAnMYaFxXanOrjyoZ1kN2coweNsAD/dkmGMOT2V39I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HAU98lwUsTSUIE4I6HhCO9gx7neafPuLDGcph06f72aeOUbXT3gepc5PrR+zTQ/1d
+	 0aAd2dnrENYCtdIGUmZxd5jYPdS4ehC9PKn3odFu5FZfouiSiLQAzh36gLRmJYwunb
+	 h496MW5lBlacAbuIbRWWeRyLHHU1nItTiiM5HnDoAojTOpV/lZ371GZml9m7fTUpkO
+	 d/rQTzc2KDfRanM0sWD3QREX6Yl95v8kqmXAbldu0vhBQTeh1HgnBoYsXlfUCW9Oi2
+	 hQzIYOTpNWwMtYVyWULYfmDORDcTQqvD5FCL/1ahsx3KH7B9oFp0KvGff3fPUMU7Hw
+	 DWk8lfxesNSpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 611A151034;
+	by lkml.kernel.org (Postfix) with ESMTP id B9B6D5104B;
 	Tue,  8 Dec 2026 01:27:49 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Subject: [PATCH v4 0/3] btrfs: fix truncates that fail at the qgroup limit
-Date: Tue, 08 Dec 2026 02:27:47 +0100
-Message-Id: <20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8@proton.me>
+Date: Tue, 08 Dec 2026 02:27:49 +0100
+Subject: [PATCH v4 2/3] btrfs: do not fail setattr at the qgroup limit
+ after a size change
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,84 +84,165 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrDIBBEfyXsuQsxlbb0V0oPatbEHjTd1RAI+
- fdqcxl4w8zbQYgDCTy7HZjWICHFCvrSgZtNnAjDWBmGfripob+jzewFM5foTCb8TpzKgo+rUlR
- Dj9pB/S5MPmx/7+t9shT7IZebrC2sEULLJrq5VafWJ8ZIW4bj+AEJg0uTmgAAAA==
-X-Change-ID: 20261207-btrfs-truncate-qgroup-8311e8314d4c
+Message-Id: <20261208-btrfs-truncate-qgroup-v4-2-e9d91abe72b8@proton.me>
+References: <20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8@proton.me>
+In-Reply-To: <20261208-btrfs-truncate-qgroup-v4-0-e9d91abe72b8@proton.me>
 To: linux-btrfs@vger.kernel.org
 Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
  Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+ Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2656;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5564;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=hBNVhn7BBN/d+PNJOfswrRcxYFSimw52fA3ynsO39WA=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzxWJFlRvqc0U1nqz4UV816W69YF/rO90t73jeJj9vk/
- +vlCup2lLIwiHExyIopsnT8vxHiE/Lt07I4rT6YOaxMIEMYuDgFYCInZjAynHJvnPU/JH2O1Pu3
- L1N+yu35eydj6o6fUWfDF7UJFCzfF8/wT1PvTph6csL7DPUPl1JZVK/w7Vt/65+PhKq3X/qBQmU
- NfgA=
+ bh=hLMbynUM4JNx2al+ZoiUvKGrnLYMzKHaTVO9JLc0zvs=;
+ b=kA0DAAoWcwdpo3piFP8ByyZiAGsXXRSiJ9zCj7db+DbE38bVBXxZMmUZTZwLj6eCl/n3gP8YG
+ Ih1BAAWCgAdFiEEiP/YVExU9vKmXiqOcwdpo3piFP8FAmsXXRQACgkQcwdpo3piFP/GYQD/UP5f
+ O2iMY49MooEju1vVdpsABx/OyMAei1Xxe+hiVKIA/iAoNEYFc0ocXF3P/XqhxtQFaWYbKpp7yok
+ 56F6kxJEN
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
  with auth_id=1589
 X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
 Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-A shrinking truncate at the qgroup limit can fail with -EDQUOT after
-the ordered extents it waited for have lowered disk_i_size.  The file
-extent items past the new size then stay, a later write past EOF
-over-counts nbytes, and "btrfs check" reports "nbytes wrong".
-btrfs/232 failed 11 of 360 runs because of it.
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Patch 3 lets the truncate transactions fall back to the global reserve,
-as unlink does. With patch 3, two other steps of a truncate at the
-limit can still fail with -EDQUOT, and the first two patches handle
-them. btrfs_truncate_block() can fail on a compressed inline extent,
-and the file then keeps the new size with the old data past it. Patch
-1 keeps the old size instead. The inode update in btrfs_setattr() after
-the size change can fail too. The truncate then returns an error
-although it has completed, and the setuid and setgid bits are cleared
-only in memory. Patch 2 lets that update use the global reserve as
-well. It also skips the ACL update after a truncate. That update can
-fail in the same way, and it is not needed, because the ACL does not
-hold the setuid and setgid bits.
+btrfs_setattr() changes the size with btrfs_setsize() first, then calls
+setattr_copy() and btrfs_dirty_inode() to record the new times and the
+new mode. When the truncate was done by a caller without CAP_FSETID,
+the new mode has the setuid and setgid bits cleared.
+btrfs_dirty_inode() joins a transaction and updates the delayed inode.
+If the delayed inode was flushed after the size change, that update
+reserves metadata and enforces the qgroup limit, and so does the retry
+with btrfs_start_transaction(). Near the limit, the truncate then
+returns -EDQUOT although the size change was done, and the new times
+and the cleared setuid and setgid bits stay only in memory until the
+next inode update. If the inode is evicted before that, the bits come
+back.
 
-Patch 3 was patch 2 of v3 of "btrfs: fix two nbytes over-counts, do not
-split COW direct writes".  The three patches of that series fix
-unrelated bugs, so v4 sends them as separate submissions.
+When the size was changed, let the retry use
+btrfs_start_transaction_fallback_global_rsv(), which does not enforce
+qgroup limits and falls back to the global reserve, as unlink does.
+Updating one inode item after a size change has a bounded cost, and
+failing it leaves the inode in a worse state than going over the limit
+by one inode update.
 
-The fstests series sent after this one adds btrfs/368 for patch 3 and
-btrfs/369 for patch 1.
+For a file with an access ACL, btrfs_setattr() then calls
+posix_acl_chmod(). That calls btrfs_set_acl(), which starts a
+transaction of its own and can fail on the limit in the same way. The
+ACL holds only the read, write and execute bits of the mode, and a
+truncate changes the mode only to clear the setuid and setgid bits. So
+after a size change, skip posix_acl_chmod() when the read, write and
+execute bits are the same. nfsd sends the size in a setattr call of its
+own, and ksmbd and the truncate system calls go through do_truncate(),
+so none of them combines a size change with a change of those bits.
 
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
-Changes in v4:
-- New patch 1: keep the old size when truncating a compressed inline
-  extent fails.  With patch 3 applied, a truncate at the qgroup limit
-  can hit that bug.
-- New patch 2: do not fail the inode update in btrfs_setattr() at the
-  qgroup limit after a size change, and skip the ACL update after a
-  truncate.  With patch 3 applied, a truncate at the limit could return
-  -EDQUOT after it had completed.
-- Sent apart from the other two patches of v3.
-- Rebased onto for-next c1cd84c09d57.
-- Link to v3: https://patch.msgid.link/20261206-btrfs-cow-dio-extent-split-v3-2-cb9e447989c9@proton.me
+ fs/btrfs/inode.c | 41 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
----
-Ernest Borowski (3):
-      btrfs: keep the size when truncating a compressed inline extent fails
-      btrfs: do not fail setattr at the qgroup limit after a size change
-      btrfs: do not enforce qgroup limits on truncate transactions
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 9f75a0bef4e..643afe608bf 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -401,7 +401,7 @@ static inline void btrfs_cleanup_ordered_extents(struct btrfs_inode *inode,
+ 	return btrfs_mark_ordered_io_finished(inode, offset, bytes, false);
+ }
+ 
+-static int btrfs_dirty_inode(struct btrfs_inode *inode);
++static int btrfs_dirty_inode(struct btrfs_inode *inode, bool global_rsv);
+ 
+ static int btrfs_init_inode_security(struct btrfs_trans_handle *trans,
+ 				     struct btrfs_new_inode_args *args)
+@@ -5477,6 +5477,9 @@ static int btrfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 	struct btrfs_root *root = BTRFS_I(inode)->root;
++	umode_t old_mode = inode->i_mode;
++	bool update_acl = attr->ia_valid & ATTR_MODE;
++	bool size_changed = false;
+ 	int ret;
+ 
+ 	if (btrfs_root_readonly(root))
+@@ -5487,17 +5490,34 @@ static int btrfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		return ret;
+ 
+ 	if (S_ISREG(inode->i_mode) && (attr->ia_valid & ATTR_SIZE)) {
++		loff_t old_size = i_size_read(inode);
++
+ 		ret = btrfs_setsize(inode, attr);
+ 		if (ret)
+ 			return ret;
++		size_changed = attr->ia_size != old_size;
+ 	}
+ 
+ 	if (attr->ia_valid) {
+ 		setattr_copy(idmap, inode, attr);
+ 		inode_inc_iversion(inode);
+-		ret = btrfs_dirty_inode(BTRFS_I(inode));
++		/*
++		 * The size change is already done, so failing now would return
++		 * an error for a truncate that happened, and lose the new times
++		 * and the cleared setuid and setgid bits on disk.
++		 */
++		ret = btrfs_dirty_inode(BTRFS_I(inode), size_changed);
++
++		/*
++		 * A truncate changes the mode only to clear the setuid and
++		 * setgid bits, and the ACL does not hold those.  Updating it
++		 * anyway would start a transaction that can fail on the qgroup
++		 * limit after the size change is done.
++		 */
++		if (size_changed && !((inode->i_mode ^ old_mode) & S_IRWXUGO))
++			update_acl = false;
+ 
+-		if (!ret && attr->ia_valid & ATTR_MODE)
++		if (!ret && update_acl)
+ 			ret = posix_acl_chmod(idmap, dentry, inode->i_mode);
+ 	}
+ 
+@@ -6434,7 +6454,7 @@ static int btrfs_real_readdir(struct file *file, struct dir_context *ctx)
+  * FIXME, needs more benchmarking...there are no reasons other than performance
+  * to keep or drop this code.
+  */
+-static int btrfs_dirty_inode(struct btrfs_inode *inode)
++static int btrfs_dirty_inode(struct btrfs_inode *inode, bool global_rsv)
+ {
+ 	struct btrfs_root *root = inode->root;
+ 	struct btrfs_fs_info *fs_info = root->fs_info;
+@@ -6450,9 +6470,16 @@ static int btrfs_dirty_inode(struct btrfs_inode *inode)
+ 
+ 	ret = btrfs_update_inode(trans, inode);
+ 	if (ret == -ENOSPC || ret == -EDQUOT) {
+-		/* whoops, lets try again with the full transaction */
++		/*
++		 * Whoops, let's try again with the full transaction.  With
++		 * @global_rsv, do not enforce qgroup limits and fall back to the
++		 * global reserve, as for an unlink.
++		 */
+ 		btrfs_end_transaction(trans);
+-		trans = btrfs_start_transaction(root, 1);
++		if (global_rsv)
++			trans = btrfs_start_transaction_fallback_global_rsv(root, 1);
++		else
++			trans = btrfs_start_transaction(root, 1);
+ 		if (IS_ERR(trans))
+ 			return PTR_ERR(trans);
+ 
+@@ -6483,7 +6510,7 @@ static int btrfs_update_time(struct inode *inode, enum fs_update_time type,
+ 	dirty = inode_update_time(inode, type, flags);
+ 	if (dirty <= 0)
+ 		return dirty;
+-	return btrfs_dirty_inode(BTRFS_I(inode));
++	return btrfs_dirty_inode(BTRFS_I(inode), false);
+ }
+ 
+ /*
 
- fs/btrfs/inode-item.c | 11 +++++++++--
- fs/btrfs/inode.c      | 53 +++++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 52 insertions(+), 12 deletions(-)
----
-base-commit: c1cd84c09d572ac1c202d1b196c48bc7b1b5ca9f
-change-id: 20261207-btrfs-truncate-qgroup-8311e8314d4c
-
-Best regards,
---  
-Ernest Borowski <ernest.borowski.git@proton.me>
+-- 
+2.56.1
 
 

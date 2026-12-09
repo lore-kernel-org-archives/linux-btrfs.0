@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849869;
-	b=LHIL0VZz01B+SaKWA3Kd3TD1JgCWcJrH7Sp36AOL7w3GDwx9UPYKqiZzKOtmv2Pm8Hqb
-	 jZa3vWrS55LlTldv2QoBDRE7+p/fNSQmICZ2ZPIGnHN1Ga/kl3aML1aNMn+Od/Eq5+4Ei
-	 l+n4awqLYDb6x33bhfy6PcGMHZpT72oBZI6k222nEi0JU2h6/ski6zRMXQLhGOJFowsgM
-	 ZYmwXHwU+pd0PCtL/ZruWP0mtDY9dk0xxZoIMZhbc4Ip3O0Npoty4/PV8QEVplUr+aVUa
-	 svH47ratr8xXzMN+A5HJBt7aLGh0gmik9P6JrF8huLoMEE/PUHCWKxeBYbGzdBEEVoA==
+	t=1796850351;
+	b=o9pJFEzaCMBqAy0Yx8qfd2hnXue9y4lo2ZF4epILLc/e6+vCO2SX0S4CgfwuORHKumGs
+	 Rtu3/1oaxr+elghkgTlva5ix/WoSWE3dHbtVrGlwtHhS3swKy+prAkpB/Z/RwJ3OegPDm
+	 0ANJMjCVhRMevUqJ62kLH2vkMwMg82V145k/Jpfqddnnb0N9orDtMmCfA9850xmm8dZdH
+	 xMmGs93gXSqNbUjbBJa7z8gRGAuScMOCqN9MaXWi9K2IILTrhO4OAmi3yM65F5KwXY0zJ
+	 83a913cYnifkGI4ejxTG2u7hIL1+w5EGXqaKgyJvKTr6cO5V0FgprHkaDfDOmDvYXqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850351;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
 	 UI-OutboundReport;
-	bh=UZm+xgjcWov0SV14zvkGfUk+2yqOCtC3++4Miq0Kap8=;
-	b=HyI/OLk7gQfizV0CNg1cb06KZ4kr014Zg2SuTYqCZJXAafqdDPtE9rG+t6ijaYyOP0H6
-	 Rn5CAYQEeukPIvS9reK90HYjIte80LybWmtpXG9DW3s2ifsCNcO79DGhxRkd+BvULfT7/
-	 o/IFk1GADt4lcv908jWq3c5h9NIWHKrjBRvOSHk8v20UNYdJW5s9GT+OLrj45u4w9L4uX
-	 pIl1fFoQRn87nY5hhyFajiSG8uGrH42zLPXa4aQSVy3B+52R43sppOzxvX/5LvjgmruEu
-	 nRKRsbd29KETz3hsQoBqIhTNAldpSmNqlNw/Cw9ZvdcGAYkFXI2yohKBumk3txhxOMw==
+	bh=64onI1aubwdQ2OkbSWgOCPYltbYU0RCXdoCEylz71O8=;
+	b=shb1zTyl8JCRi1+v1jBl3oqGsHb+8xa8MizFofZZOQib1o5AciuNk3kNsOKWDEeMZZUx
+	 OPeVe9JBnLqAfPKbtUWT2B7ger+pnUhJ4DUjR0ifFoL+Q+EI/RwKSMs31mEmFCOSpC1VQ
+	 sv2XvG6V9NCslBFeZ09UfbjJ1Lqvkpkfyz2VzX2vXJsK0xrvHFSr/FowECJI3q2ZGy4q1
+	 0IFvFh3rmdIFyM76jBD99IXye2UlnHCZdYJ1SVrDgS2ZuKkHRzMR4NQHjuOonyMTU1SW3
+	 CY0vw3AEHe20MO4Vdila7Ap37bb7UuOqT1afbIB+/6/RhTl3xvmCdyvtz14vDy//obw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.com;
 	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b="p/sXY+ke";
-	arc=none smtp.remote-ip=212.227.17.22
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=UT8ZU4o3;
+	arc=none smtp.remote-ip=212.227.17.20
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383A3606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383A3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C0A606A32D
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 21:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C0A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=p/sXY+ke
-DKIM2-Signature:  i=1; m=1; t=1796849866;
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=UT8ZU4o3
+DKIM2-Signature:  i=1; m=1; t=1796850347;
  mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
  rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
  d=gmx.com;
- s=s31663417:rsa-sha256:lRNz3KX5SOCpTrLrnT4/o6wrvxX2
-   VvvPp5jCjHHpdZbDk52y11L/VzxkMIOMuqRgWe+IYBQ+k5pJEovge+1lcoc9itQALWHLoYkP06K
-   nFcBA5OqbLIBVKpRo+NmTokY/2F3nyxsreehZ2vx9WvnjJjS3cLRqu7ZX9oOkZAlLxVkeW5SHo7
-   jdGBwRXyd2oFxLOAaBiGZEI2f9qy49gkB2mAcH9gd4+1EoyGQdk83hTmOiCG3vhkEzFET7XlY2F
-   VdUVY465tSofCEJVkMIzc8IBRHUVa8qity0CeiCmaE6HX/RItqV4EY+WN82zpIzY1X12FvIaVyE
-   ITgoSScl8ERpww==;
+ s=s31663417:rsa-sha256:imVUtDFmHO5bQhQ4ov2mqKgksaMK
+   T8iZv15PWqsEzJG+ASsY7Pt2OYClEw08TRxvqLLra1AlKur0ScZbaUQKThX5u4U8JAHd1j/fhSq
+   dD1suVIT3UA6fM78zw0IsV91sWPpqgMpTPkoMP92iJHJSgXPIZ2dRlvYSQB1znMqhoi8nKNOLBr
+   t9IwDfqVDQDyrRfLBMjLZ2wcoarIXTY/M5NFCPE7LFuObd0zE4LbaQcMuKO7GJoKUi0Un3YbNFu
+   IeZ3N1o+L58/glWGXSirllzFsR4r8ju3kRaAe2Fhg3n6ZPSi1s0pt7z1j+LX8Kuer4Kq4tlnwiC
+   3D68a3YDqsl6rQ==;
 Message-Instance:  m=1;
  h=sha256:
-   iKHCwessDv1eevnQsRJ0IvWO7cTGa8mt6/qDlPQiAw4=:
-   jzZkOv7Tw4U9gZ17+IqiZxq60xd5AcjCE66rHZ05GHo=,
+   7JPVCJuqMZZecN2dS45q8rmY+N/uOb20T75/TG8Bb/g=:
+   pM51cMayq4byQ4BB2Vfsjkn85t+izXivg3X+PAx72U8=,
   sha512:
-   1B6yNLEYNqWGRjLnbqbVfQWMhHCxAh8B+jv/fz/xxwYuq+yfQOFJINSMRKK9wH0VV7EhWK5tvciSIwkquA9+2g==:
-   rTzHoXz9u0uV8Y1SHr1YOqDhP5ixZjwIeUriLBx8+8O9mi6IkL+aVpDiGAkyl5nT5oM5uZ6MQrydb2diGYAD3A==;
+   1rmbWCb60+kAyMk18oJSu64uQibaZLJt+EaO+7LNMvcPSk1Q5lOCzwFzOsoYkxF9c/0a9XKdmQil2CtOgFVqhQ==:
+   FDzZFX26BFVaPp4rCl7zOQWOqWdbqO43jr8EeDl7jaJOLzGc9N+TDlF458bSDY/N83SjRO4OJFUKEUFjLkZCZw==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1796849866; x=1797454666; i=quwenruo.btrfs@gmx.com;
-	bh=UZm+xgjcWov0SV14zvkGfUk+2yqOCtC3++4Miq0Kap8=;
+	s=s31663417; t=1796850347; x=1797455147; i=quwenruo.btrfs@gmx.com;
+	bh=64onI1aubwdQ2OkbSWgOCPYltbYU0RCXdoCEylz71O8=;
 	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=p/sXY+ke6esr7euv/KyyQS6Qg0AKLKyk0/Ag/9JzlL1GbrrG5ZDfvVmAP92xM+FJ
-	 +I7LIsPJWbkxi/5BR3hMJDbKFSbGpvdvAD+GJ38lw2m/TnE8ZjpG1W1aP/IyM4Z9/
-	 V6xsE2ufCX3jkRlH6w9DtXkdELQ+esNkAizWi5l/lVqVEIHQFLT5QUBzH2c55MO/H
-	 DRv9EPaLsXoo/idnxL2+aQg85ksh0J0EuKkYOz1jFk+o0mKDdQA07c4twVsqNKmpd
-	 8xH/X5cqbnEdnufCPvU6+1xxAb3ubZIkpf/CYd9KOKlGRWM4AL2e/7bs8Xqek0Q+a
-	 TQaYWbfmQ3niRLG0cQ==
+	b=UT8ZU4o3GHFKFwacIDMFnAOsiOSheLeK9Cg/OkBkCvOIFBxxPs1RebrrRP9wZi5p
+	 AhK7LvVRF8CohyA3yHRknOcSFtzO3FLzJIS1eTcZ0XdbKTSeWyMA0fdWltwGGwX6B
+	 9hVhiDHStAxhJ8vmAVtG6dSFLuy2MrcVFxFIVGe28wuMXlLel0Yy0MctNdkA/lzJl
+	 roboX8hGCo+ds8O77TMFRLTzFiI5Uwm7qv5+sWQuhgsHO3zFwKjYfhg9RE5eB5q48
+	 2Ef9R4OXa8Y3LzpWKF298anNdj9paLjB0qB7WwVNGjNhP8Fnbcj3eM+E4+gTKH9Y3
+	 HJhDudcSFCDTOBumLQ==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MA7KU-1xiao72Kza-00Dzsg; Wed, 09
- Dec 2026 21:57:46 +0100
-Message-ID: <fcc2fbce-7043-4f3d-9781-b8c09078d574@gmx.com>
-Date: Thu, 10 Dec 2026 07:27:43 +1030
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1MWRRT-1xvSq003pL-00RPhY; Wed, 09
+ Dec 2026 22:05:47 +0100
+Message-ID: <bf15f6b8-b0c5-4e24-901b-4ac82da02596@gmx.com>
+Date: Thu, 10 Dec 2026 07:35:44 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -82,10 +82,11 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: avoid unnecessary extent state allocation when
- unlocking range
+Subject: Re: [PATCH v2] btrfs: fix stale PAGECACHE_TAG_DIRTY on folios
+ straddling i_size
 To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <adb7a214e1774065fdc6d0a2dbad364fe9bc0069.1796822035.git.fdmanana@suse.com>
+References: <edd526b28cb923f36a076d732c79c3be643b2d15.1796844113.git.fdmanana@suse.com>
+ <f1279d3c6448c76c7905420cf15b24eac4e44af1.1796847199.git.fdmanana@suse.com>
 Content-Language: en-US
 From: Qu Wenruo <quwenruo.btrfs@gmx.com>
 Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
@@ -112,234 +113,277 @@ Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
  ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
  9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
  3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <adb7a214e1774065fdc6d0a2dbad364fe9bc0069.1796822035.git.fdmanana@suse.com>
+In-Reply-To: <f1279d3c6448c76c7905420cf15b24eac4e44af1.1796847199.git.fdmanana@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:IXuM0NnfpFarONGZUVHOLTsn5Ih4fVYAbvAhkVzK1S0x42874jQ
- YaGZgUNFrmAFoR4oUY3t2T45f91Gh5MBgiFMLvXuSk4lbFou1jqd6okWbzToKrRPiO/OGae
- 4fT5OsXiuZZZit/CFUEAIJXaOft9XVysTgO3bd7aXQi+JfdN9fvKOjWiTjKCMrx0ZZoHq6l
- 5uRP9WsUs86ZAXvhwE4VA==
+X-Provags-ID: V03:K1:A4Dia5bpGD5eMXUhjgDAYjpaz6riQm6CTTPjsfm1NnXEKP1PjxI
+ TEBlgAvDdcNgMypz5yBcPM1NZiUQv+ANBBAZqekEbqfqIsFxUjw8TfpMWYfxF9C1MkMrJel
+ jLnkmXcHvWZXicp8+/LEhR0G/AKZFOGuBPhYvQxFOrIyqH3/L+Al9xwt3wcu7x1VN5tlnhR
+ smH060SATiWU6NQ+c26UQ==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:0rJBo1pxlpE=;tUjTk6BX+rEva5mrLFXTgy0GYIi
- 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
- nuo=
+UI-OutboundReport: notjunk:1;M01:P0:tLqq4FlGb+o=;eVKpViZ5c4jMcx7bLM9W0y7ijj4
+ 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
+ abTA8h6Ie1swPsdk4MZU8R5YYOaewQh4BA/bA==
 
 
 
-=E5=9C=A8 2026/12/10 00:02, fdmanana@kernel.org =E5=86=99=E9=81=93:
+=E5=9C=A8 2026/12/10 06:44, fdmanana@kernel.org =E5=86=99=E9=81=93:
 > From: Filipe Manana <fdmanana@suse.com>
 >=20
-> When we enter btrfs_clear_extent_bit_changeset() we always preallocate a=
-n
-> extent state before we lock the iotree and iterate the rbtree, so that w=
-e
-> have an extent state in case we need to split extent state records in th=
-e
-> rbtree. While holding the iotree locked, we also try to allocate an exte=
-nt
-> state, using GFP_ATOMIC, in case we failed to allocate before locking th=
-e
-> tree or in case we need to split twice an existing extent state record.
+> When extent_writepage_io() writes back a subpage or large folio that
+> straddles i_size, sectors before i_size are submitted with
+> submit_write_sector(). That clears their dirty bits and calls
+> btrfs_folio_set_writeback(), which leaves PAGECACHE_TAG_DIRTY (and
+> PAGECACHE_TAG_TOWRITE) set in the xarray because the beyond EOF sectors
+> in the same folio are still dirty.
 >=20
-> However if we are unlocking a range (EXTENT_LOCKED or EXTENT_DIO_LOCKED
-> bits), we almost always have no need to split, as a caller usually
-> unlocks the entire range that it locked before and we never merge extent
-> state records that have EXTENT_LOCKED or EXTENT_DIO_LOCKED set. This
-> means we basically never need the extent state we preallocate, so we are
-> just wasting time allocating it and freeing it, which can add a
-> significant overhead in case we are under memory pressure.
+> When the loop reaches those beyond EOF sectors, it only calls
+> btrfs_folio_clear_dirty(). Since "submitted_io" is already true (or
+> "found_error" is set if an earlier sector failed), the trailing
+> btrfs_folio_set_writeback() / btrfs_folio_clear_writeback() fallback is
+> skipped:
 >=20
-> So stop preallocating in the first iteration in case we are unlocking a
-> range. If we end up needing to allocate an extent state record, we just
-> try the GFP_ATOMIC allocation and if that fails we do what we did before=
-,
-> unlock the tree, allocate without GFP_ATOMIC, lock the tree and try agai=
-n.
+>      if (!submitted_io && !found_error) {
+>          btrfs_folio_set_writeback(fs_info, folio, start, len);
+>          btrfs_folio_clear_writeback(fs_info, folio, start, len);
+>      }
+>      return found_error;
 >=20
-> Having the need to preallocate when unlocking is extremely rare. For
-> example when running the fstests suite, we had 135745721 calls to unlock=
-,
-> but only 19 of them had the need to split and allocate an extent state
-> record - so that's 0.000014%.
+> That leaves a clean folio tagged dirty in the page cache xarray.
 >=20
+> Fix this by doing the set/clear writeback on the last beyond EOF sector
+> when the folio is no longer dirty so that PAGECACHE_TAG_DIRTY and
+> PAGECACHE_TAG_TOWRITE are cleared from the xarray. Doing this once on a
+> single skipped sector avoids per sector writeback cycles (and inflated
+> writeout accounting) while leaving any in flight bios on earlier sectors
+> untouched.
+>=20
+> Link: https://sashiko.dev/#/bug/linux-ad6f1458-05da-4397-9757-a54262aaf8=
+b3
+> Fixes: 095be159f3eb ("btrfs: unify folio dirty flag clearing")
+> Fixes: 9b73625a4f24 ("btrfs: fix a regression where PAGECACHE_TAG_DIRTY =
+is never cleared")
 > Signed-off-by: Filipe Manana <fdmanana@suse.com>
 
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 
+> ---
+>=20
+> V2: Address Sashiko's review. Add Fixes tags and avoid doing the
+>      set/clear writeback for every sector beyond EOF to avoid the
+>      overhead (taking locks, inflating writeout accounting, distorting
+>      dirty throttling, etc).
+
+To be honest, I think the v1 version is a little easier to read than=20
+this v2.
+
+The cost isn't that high (2M folio has 512 sectors at max), and compared=
+=20
+to submitting IO, the per-block clearing should be blazing fast.
+
+Sometimes I begin to think Sashiko's performance related review is not=20
+really that good, and overstating the impact.
+
 Thanks,
 Qu
 
-> ---
->   fs/btrfs/extent-io-tree.c | 22 +++++++++++++++++++---
->   1 file changed, 19 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/fs/btrfs/extent-io-tree.c b/fs/btrfs/extent-io-tree.c
-> index 992b8b42bdb4..ef9d9680d796 100644
-> --- a/fs/btrfs/extent-io-tree.c
-> +++ b/fs/btrfs/extent-io-tree.c
-> @@ -658,6 +658,7 @@ int btrfs_clear_extent_bit_changeset(struct extent_i=
-o_tree *tree, u64 start, u64
->   	u64 last_end;
+>   fs/btrfs/extent_io.c | 32 +++++++++++++++-----------------
+>   1 file changed, 15 insertions(+), 17 deletions(-)
+>=20
+> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+> index 38fc842e5975..47b7d80b880e 100644
+> --- a/fs/btrfs/extent_io.c
+> +++ b/fs/btrfs/extent_io.c
+> @@ -1915,13 +1915,14 @@ static noinline_for_stack int extent_writepage_i=
+o(struct btrfs_inode *inode,
+>   						  loff_t i_size)
+>   {
+>   	struct btrfs_fs_info *fs_info =3D inode->root->fs_info;
+> -	bool submitted_io =3D false;
+>   	int found_error =3D 0;
+> +	const u32 sectorsize =3D fs_info->sectorsize;
+>   	const u64 end =3D start + len;
+>   	const u64 folio_start =3D folio_pos(folio);
+>   	const u64 folio_end =3D folio_start + folio_size(folio);
+>   	const unsigned int blocks_per_folio =3D btrfs_blocks_per_folio(fs_inf=
+o, folio);
+>   	u64 cur;
+> +	u64 last_skipped =3D U64_MAX;
+>   	int bit;
 >   	int ret =3D 0;
->   	bool clear;
-> +	bool need_prealloc;
->   	const bool delete =3D (bits & EXTENT_CLEAR_ALL_BITS);
->   	const u32 bits_to_clear =3D (bits & ~EXTENT_CTLBITS);
->   	gfp_t mask;
-> @@ -666,6 +667,17 @@ int btrfs_clear_extent_bit_changeset(struct extent_=
-io_tree *tree, u64 start, u64
->   	btrfs_debug_check_extent_io_range(tree, start, end);
->   	trace_btrfs_clear_extent_bit(tree, start, end - start + 1, bits);
 >  =20
-> +	/*
-> +	 * When unlocking we should not need to allocate extent states because
-> +	 * state records with locking bits are not mergeable so there should b=
-e
-> +	 * no need to split state records (unless a caller unlocks part of a
-> +	 * range it locked before, but that is very rare). So don't waste time
-> +	 * trying to allocate before we actually find out we need an extent
-> +	 * state record due to a split and we fail to allocate it with
-> +	 * alloc_extent_state_atomic().
-> +	 */
-> +	need_prealloc =3D !(bits & EXTENT_LOCK_BITS);
-> +
->   	if (delete)
->   		bits |=3D ~EXTENT_CTLBITS;
+> @@ -1955,7 +1956,7 @@ static noinline_for_stack int extent_writepage_io(=
+struct btrfs_inode *inode,
+>   			struct btrfs_ordered_extent *ordered;
 >  =20
-> @@ -674,7 +686,7 @@ int btrfs_clear_extent_bit_changeset(struct extent_i=
-o_tree *tree, u64 start, u64
+>   			ordered =3D btrfs_lookup_first_ordered_range(inode, cur,
+> -								   fs_info->sectorsize);
+> +								   sectorsize);
+>   			/*
+>   			 * We have just run delalloc before getting here, so
+>   			 * there must be an ordered extent.
+> @@ -1965,7 +1966,7 @@ static noinline_for_stack int extent_writepage_io(=
+struct btrfs_inode *inode,
+>   							    cur - ordered->file_offset);
+>   			btrfs_put_ordered_extent(ordered);
 >  =20
->   	clear =3D (bits & (EXTENT_LOCK_BITS | EXTENT_BOUNDARY));
->   again:
-> -	if (!prealloc) {
-> +	if (!prealloc && need_prealloc) {
->   		/*
->   		 * Don't care for allocation failure here because we might end
->   		 * up not needing the pre-allocated extent state at all, which
-> @@ -779,8 +791,10 @@ int btrfs_clear_extent_bit_changeset(struct extent_=
-io_tree *tree, u64 start, u64
+> -			btrfs_mark_ordered_io_finished(inode, cur, fs_info->sectorsize, true=
+);
+> +			btrfs_mark_ordered_io_finished(inode, cur, sectorsize, true);
+>   			/*
+>   			 * This range is beyond i_size, thus we don't need to
+>   			 * bother writing back.
+> @@ -1974,7 +1975,8 @@ static noinline_for_stack int extent_writepage_io(=
+struct btrfs_inode *inode,
+>   			 * writeback the sectors with subpage dirty bits,
+>   			 * causing writeback without ordered extent.
+>   			 */
+> -			btrfs_folio_clear_dirty(fs_info, folio, cur, fs_info->sectorsize);
+> +			btrfs_folio_clear_dirty(fs_info, folio, cur, sectorsize);
+> +			last_skipped =3D cur;
+>   			continue;
 >   		}
->  =20
->   		prealloc =3D alloc_extent_state_atomic(prealloc);
-> -		if (!prealloc)
-> +		if (!prealloc) {
-> +			need_prealloc =3D true;
->   			goto search_again;
-> +		}
->   		ret =3D split_state(tree, state, prealloc, start);
->   		prealloc =3D NULL;
->   		if (unlikely(ret)) {
-> @@ -841,8 +855,10 @@ int btrfs_clear_extent_bit_changeset(struct extent_=
-io_tree *tree, u64 start, u64
+>   		ret =3D submit_write_sector(inode, folio, cur, bio_ctrl, i_size);
+> @@ -1983,23 +1985,19 @@ static noinline_for_stack int extent_writepage_i=
+o(struct btrfs_inode *inode,
+>   				found_error =3D ret;
+>   			continue;
 >   		}
+> -		submitted_io =3D true;
+>   	}
 >  =20
->   		prealloc =3D alloc_extent_state_atomic(prealloc);
-> -		if (!prealloc)
-> +		if (!prealloc) {
-> +			need_prealloc =3D true;
->   			goto search_again;
-> +		}
->   		ret =3D split_state(tree, state, prealloc, end + 1);
->   		if (unlikely(ret)) {
->   			extent_io_tree_panic(tree, state, "split", ret);
+>   	/*
+> -	 * If we didn't submitted any sector (>=3D i_size), folio dirty get
+> -	 * cleared but PAGECACHE_TAG_DIRTY is not cleared (only cleared
+> -	 * by folio_start_writeback() if the folio is not dirty).
+> -	 *
+> -	 * Here we set writeback and clear for the range. If the full folio
+> -	 * is no longer dirty then we clear the PAGECACHE_TAG_DIRTY tag.
+> -	 *
+> -	 * If we hit any error, the corresponding sector will have its dirty
+> -	 * flag cleared and writeback finished, thus no need to handle the err=
+or case.
+> +	 * If we skipped any beyond EOF sectors and the folio is now completel=
+y
+> +	 * clean, do a single set/clear writeback on the last skipped sector s=
+o
+> +	 * PAGECACHE_TAG_DIRTY and PAGECACHE_TAG_TOWRITE are cleared from the
+> +	 * xarray. Doing this once on a single skipped sector avoids per secto=
+r
+> +	 * writeback cycles (and inflated writeout accounting) while leaving a=
+ny
+> +	 * in flight bios on earlier sectors untouched.
+>   	 */
+> -	if (!submitted_io && !found_error) {
+> -		btrfs_folio_set_writeback(fs_info, folio, start, len);
+> -		btrfs_folio_clear_writeback(fs_info, folio, start, len);
+> +	if (last_skipped !=3D U64_MAX && !folio_test_dirty(folio)) {
+> +		btrfs_folio_set_writeback(fs_info, folio, last_skipped, sectorsize);
+> +		btrfs_folio_clear_writeback(fs_info, folio, last_skipped, sectorsize)=
+;
+>   	}
+>   	return found_error;
+>   }
 

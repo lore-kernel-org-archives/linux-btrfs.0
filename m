@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840054;
-	b=QBcvWewhEytmknNQF5DPBjLUlXIWsO4ydxAi1SjXmdQqhSKkcFC0zAAaXTT/dq0y2HFq
-	 5+M9TtO5/2iFPcQGIdr8Ry6u9u8FlyApdIF7ChlIgVjFKDgMfgOyZYPpZpRija9wKnnWh
-	 A/cJqph8hKYVRRW1DUf569dwx9p7Hlec0hxCDqCwwDTWoLC0Mi/y+dQ14Rt+Wrwh0KZGC
-	 GQkqU0rWGL1d1uia+OMK8oXkdbOBjX3ufkefgWiJZPdli2J3HXk1vxGl1jxIbpdm34sUl
-	 m6rrHkGrVNV0Y/R8H2gxKE04g3ZT7pBboM/6qPES8pQEz+PkYbRqqlTwuvoHSLTk7gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Els/HGH9cWedaJcMaJY0M80yk6v/8UYbFCLdl8UTqS0=;
-	b=2sGzs56O15W97qIXDcF7oiXmivyLkYsfk9ohXGGSlAvhL1dso98L92z6M1P9V7N/tQ4T
-	 wo2uSC9p6v8pvmj5F1ej34oMUHexsaUOz6qI0wlWbWy1e0Eh+YAv+J2rZiYXa3J0GDJoB
-	 ZTVQV2J7Xu2Ee3VCErL2zmp+vYPwSCRkhtCmmLV9OwfmDi9iT1qGwpoMgIPIUH/B5tb5b
-	 hjv6c7cCaHnSslaD+F1oywhzdWYKugLwXtyGfH8+f9L7WsaivFOKBBLKPVWbfeeGHwEFr
-	 3sq0kpSB9RILq2Sn4v6E08kUJU1lxpFP+fFAl79jJrroLbUtjeAG1/IHmWi8YsAkmSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="d5fGH/24";
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796841588;
+	b=XfTIOAwz9LAMNu2dE3ftBiF9keuNJzc9XeDbni8AtAJoR4Sc5o3MMA7NyETAMGZC97LQ
+	 p3WU2swQUhsi7OQDsBl2zyqCQedGJFn/7szkzO3W6LX6RIfN6envcR71z1ddzQsvIK0YA
+	 DH7bbsuH+gPr8e3EDlwv8xlgXqadxkvvdPB1NURQeWHjZWmT4HfY3CXGW5pwmZdzQqglY
+	 rXLfUJI1AUiFWxUsylLzFiaGwMH1/AqJ9Qyjd8fjQP7Jle7HV0RrEHJTlie6WsSzHjCNW
+	 Hg9UcwZWIrC4Mn3+TdMtD87/nsgzt0BTwrTxrS66OdJsf0GiSLGQW5J8J5c37qNjMBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841588;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WlU9nHQsHdebdZAfXYXUcuplXA02yvdJD8efS/uMTaQ=;
+	b=x7H6zDuY0O+SFMHiwan6DmZY3vO57cTbmoVYz3WWO/bEwyWGq/h58t/0uGMDHsLPHFPr
+	 rZ3lJV38J1zoGSqO5MSg3uX8zoZLUTwi7I5dEmKU11V9dTtl5hEa+7jkKyx06eV1LM3Ht
+	 oMJ/lk+sNJUzKD43fGROsxLMyYdZo9xIzPZ6/n/K/8jlXmvrKp6ChOcDbX9pUWsiTbGP8
+	 oUf7ocEc9AySTrmdvosposZgNF2Tu1xxSqeIR1mQyk/3DntuJFfAE4h11khqTSZVm+dQb
+	 QohtcERcLWMFigI7hu7OJKtdb0FpT3xR5ebSzCsuZ7IeGDQkKN4fMLduIy2ZnBaQ4sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J0/gnfK4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D1A606A31A;
+	Wed,  9 Dec 2026 18:39:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0/gnfK4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796841588;
+	b=g6jFiz+DUZB00rOno8j7v8lscHxQxSFcbw5xEYrYKJPtgvj+XaOG7bwoxCO58H9kfDdr
+	 Yo1PqDJdxrq+i/ivc5DilngmEkwbSY1ZU6k0kd+tt5pU9TXce0z1b4LiC6R3Lay5bppMu
+	 KP4npiQFAhMhCjZG4Xp3VKwR/ztAiG6r17O1Mbr5/gbVP3yecl27Nc5LkUVbE+AHBDdYI
+	 /yu1ZBxmvAINgYOyeyoxC3cZ7B1NeBGTxVQcsH4OikumG1nDpMJypBiyS71cHXRC97Pzy
+	 EVPdDbh3TQJrYyoq2dJ4g/WQQ+T9CDjs3W3MuRGl9flE5rVJVUJNEnWnmkWJNjtwXVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796841588;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WlU9nHQsHdebdZAfXYXUcuplXA02yvdJD8efS/uMTaQ=;
+	b=XM/7jug97JkZ0rMyIRYCxUgYNR7TgQdyVSzQTRJ3AFXBtmWouYAPWo4G30fJKWNs3DCG
+	 f0BdtolNg+c+v4M276ec2Tn1JNCy2fdjCC3nyKw7gk1XxmPI7OZvH1DDJTSFuVUtcQRmH
+	 LoTFNZD/mV7DfN9b7Lc1DlRsgvwia42+kezY6iKdGxWHN2ENgFtQAQYMNdpY3ITvtwOso
+	 mpZBsrdG6i/Tyt9NGxyNhQB7n6o2I8JZfWA7diRRAgwrN4AjyGHQ3RbbXWLle5Oz2KP2h
+	 eqhuebPEGNlgDN7fuBUNO552GL2kVpfKimlHIt4rfCYkJWeJz6zZmxMtumIEaa9wnVQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A709E606A32D
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 18:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A709E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d5fGH/24
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4e04eda5aso10293577b3.1
-        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 10:14:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796840053; x=1797444853; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Els/HGH9cWedaJcMaJY0M80yk6v/8UYbFCLdl8UTqS0=;
-        b=d5fGH/24HhmvnMMcHMjbxqmdU+wR+Q5HrKHHsC+0llNJKp6ONdR41Qvwo8ir6ituYz
-         t0mJfZJtIyrCdNEIqa4gfYmrPof5eQrSgqKWZhR+AbOIu524/lcYwjlfj6OsxTOOc1zK
-         QgEVU4JVq+tqLCABMdmN1KclBZSFEBCqp0aDM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840053; x=1797444853;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Els/HGH9cWedaJcMaJY0M80yk6v/8UYbFCLdl8UTqS0=;
-        b=XcMtwI+0kqNjpFTaNKumAABDE/UPl6VtmQYkIHMBvu8/eU+7okHnVzwV0/in8evYZj
-         c76vgudieIQ5ZUPoqTyOB55rMcMJfzNxR/wj0qaLvWfg/EdWUjbBvC7hsiOrZiDODNzD
-         rTAFrNDthQ8bYTVK2qyDkDEypZ2IDTv60HglDq+5vXX74NnzJMgsbIOCpYM5IqK52+zr
-         /tipuW/zHwsKDasGKuJmjBpC7JeJZLw8umXzI+x/5M0JRfF6jlWs9hy6EcNUuTvTqK5d
-         4Uxmr4PbDSC267FQgiNE39y/3Wks5AnC3IE2UyXEfqT5cTmEuRvyksK+nspspYCRTL4R
-         I4Ag==
-X-Forwarded-Encrypted: i=1; AL+hErF6MDczWikcPaMKsyIDXeUjoE9T/DSaWUS0mCPpHJdnGAAoPU51w/DKD4cPiLCrVCL2E4DdKUitZ8HKTQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1HatNrVPuM1I/8tTgUqa0RtU0uf9Als01o4fQC10/3j5nPl1/
-	7TL6w8EJx/OHxVz9R9q1jm1c0VBnqC8d1UHz+IFOGBB9QHa8BTxUe7WRds8z4UgMc6k=
-X-Gm-Gg: AZFdTZcZ6VhSwD1AUfC8GhcWA1poStAO5IrTuuBcSGLx2mtUlj3kUKpUm5X046A76s1
-	W5maeGFoJDBeJMnD+WNosTsCqr8OLL8z2V314FO5bx6LuAufJ465JgZNiAJzUkVNNNnyUDwtwXF
-	CjGMWejOoMMfQYA358Ea/tH4lS+xMl30bDHxE4MQA8Cc53RzkSib3hoN2NG0qwBGj+uWlHLx2ar
-	cPIogLkLPuveGDugW6BlDEDJPai03CbfEl7uH7pqx7MAIcqVwbgFVLx//6yRpRQP8mPv87rzz0Y
-	jg3WhXwPslxr0XRvB2K241RMTQaH0hRu1jYquOcPdqeFxfTv4LAfWA+kybX4P5TdfyLLOsTA8KK
-	ETVnuZvgAjeUR6HrTUjGDan+zsPSarBP7RQ66dOlcz/IjmmNHqhhcp4QwRmGP54UmHWHuAbZ/jv
-	w0EFD2GFMeRt0Pfq2GbbJN49bXP20svUhrvY5x+8blxkRg4dodL1m2ZpnjGSKhYGjhfgXbzKESR
-	7lh8lLUZqWtgpYTiQZZqJLCptM8kXMZesdNZlts75gJQIRlyeVUZ5gjkdWXuaP+LeijNLO2kNgN
-	d2UmKg3UMPwcAjszDQxgXNT5V1jeDfCbEO/DwnCcCTtmaSp/yAu48l16QpXY6c3JlvNP1GGxlB7
-	PcNglaK+mXnqb6/SzLexhobdI3PYci1MR5P7CzjPLBGTbIiqlPJNVbIS1q8XBA+MuzlfUnyRNx2
-	gMtLGUs8ifjoT35bQbOr0phe9AtH6rAHpO9UKcelC8HEjhUi9ybafe3wUbRa8ycQgCTaB9DDA0d
-	kygT1XtAxVpcqabL1pl
-X-Received: by 2002:a05:690c:38b:b0:8b3:7621:f695 with SMTP id 00721157ae682-8b735a8970emr19742477b3.34.1796840052692;
-        Wed, 09 Dec 2026 10:14:12 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73681ae13sm13064137b3.43.2026.12.09.10.14.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:14:11 -0800 (PST)
-Date: Wed, 09 Dec 2026 13:14:10 -0500
-Message-ID: <b7f805d21c5dc3a2994fd87ce9ebd4836b33b835.1796839761.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796839761.git.chris@chrisdown.name>
-References: <cover.1796839761.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/2] btrfs: drop dir index keys with pending deletions from
- the log
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>,
-    linux-btrfs@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Filipe Manana <fdmanana@suse.com>,
-    kernel-team@meta.com
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F46E1F0092B;
+	Wed,  9 Dec 2026 18:39:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796841588;
+	bh=WlU9nHQsHdebdZAfXYXUcuplXA02yvdJD8efS/uMTaQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=J0/gnfK4Ztj3XvCxVjSki0HYMWue4ssweJ4QdTRjmIqkzgdy9TZI01wG7iE9hPjHm
+	 sY9pvOxj/6W5d5QNTeL2V2DAFe4mu+S/AeR1GCeg9l6j+ixuhspUL/Hu3sfc/6z806
+	 BezeUM05ac1ZwLhQHvWEGiVNWWFn4OtiZQKMJU4iKnmF9sbSOG4uYJ2gaaRWPB+R1X
+	 fSgppTD0mNC0zFuSB+fo+zXU8aH5QjFJCKgDreCUNxUg6T4FBNpRwN96NY4LasQV5R
+	 ampAqejvjTzTbL9LlcucX1zFt+/HIrzMvMDZmS2SlhfYZvCQ7OGCzcWLNUJWjBoo2P
+	 eaauzlHNDvoSQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 33A9E51AFA;
+	Wed,  9 Dec 2026 18:39:47 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v6 0/2] btrfs: do not split COW direct writes at old extent
+ boundaries
+Date: Wed, 09 Dec 2026 19:39:45 +0100
+Message-Id: <20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -101,187 +84,114 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OTW7DIBCG4atErDsVxhibrnqPqguGn4aqBQuom
+ yry3QvJxvLCyvIbjR69V5Jt8jaTl9OVJLv47GOoQzydiD6r8GHBm7oJo0x0jHLAklwGHX/B+Aj
+ 2UmwokOcvX0AJR43CjqIxpAJzss5fbvjb+33nH/y0ujSxfaDKFjCpoM/tdLddTBAq3B7OPpeY/
+ m55S9egh0qWDjoYDcXRMmSoxeucYonh+duSVrKwLTUcUqxStNe8w14qN+Ce6reUOKR6oKBRWs5
+ HOUkt9xTfUtMhxWvVZBTDYXLjZMyeGh6nhkppSZXgkrGRsi21rus/7y1Z6yMCAAA=
+X-Change-ID: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4039;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=zgvlpy2K6XyhqczXDbv9QlFKudLLRYrVfVq925vcXOM=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzJBUXHj6jOqkvfqz+57Kpc2fROft2gQzqdYsfPrpDf/
+ Pz2Ih2ujlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEzktxwjw4duvhDpuezab1Y+
+ mnN22jvN0gjWZ8envEx/IMg8Z4Z70XpGhpkl69xjrsl6NmgH5N44uTpFo2LelWIpjY177llMzb3
+ ziQEA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-If a directory has yet to be logged in the current transaction, fsync
-can log an entry whose insertion has been flushed and whose deletion is
-still pending.
+Patch 1 lets a COW direct write map past the end of the extent it starts
+in, so that rewriting a fragmented file allocates large extents again.
+Patch 2 lets such a write start on a compressed extent instead
+of falling back to buffered IO, as I offered in the v5 thread.
 
-    mkdir /mnt/dir
-    echo data > /mnt/foo
-    sync
+Test btrfs/366, in the fstests series sent after v1, covers patch 1.
+At 16 KiB and 64 KiB node sizes the test fails without the patch and
+passes with it.
 
-    ln /mnt/foo /mnt/dir/bar
-
-    # Flush delayed items without committing the transaction.
-    mkdir /mnt/other
-    touch /mnt/other/f_{1..700}
-
-    rm /mnt/dir/bar
-    xfs_io -c fsync /mnt/dir
-    <power fail>
-
-After log replay, dir/bar has come back from the dead and foo has a link
-count of 2.
-
-The reason is that unlink queues a delayed deletion, so bar's dir index
-key is still in the subvolume tree when log_dir_items() copies keys
-added in this transaction. The deletion range from
-log_delayed_deletions_full() has nothing to delete from the committed
-subvolume tree, so replay then goes on to insert the copied key.
-
-Before commit 30b80f3ce0f9 ("btrfs: use delayed items when logging a
-directory"), we flushed the directory's delayed items before logging it,
-so the deletion had already removed the key, but that is no longer the
-case.
-
-Let's drop the copied keys in log_delayed_deletions_full(). This is the
-first time we've logged the directory in this transaction, so all of its
-dir index keys in the log came from this btrfs_log_inode() call. We only
-need to search the log when the deletion range overlaps the range of
-indexes we just logged.
-
-Fixes: 30b80f3ce0f9 ("btrfs: use delayed items when logging a directory")
-Cc: stable@vger.kernel.org # 6.1+
-Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- fs/btrfs/tree-log.c | 76 +++++++++++++++++++++++++++++++++++++++++++++
- fs/btrfs/tree-log.h |  5 +++
- 2 files changed, 81 insertions(+)
+Changes in v6:
+- When a mapping goes past its first extent map, look for preallocated
+  extents only when the inode has BTRFS_INODE_PREALLOC,
+  as should_nocow() does for buffered writes. Other inodes no longer
+  fill the extent map tree with maps that the new extent drops right
+  away.
+- On an inode with the flag, one write looks at each extent map once.
+  A later mapping of the same write resumes the scan where the previous
+  one stopped. A single 128 MiB direct write into free space in 4 KiB
+  holes (v5 measured 1 MiB writes) took 17.2 s with v5 (329 million
+  btrfs_get_extent() calls). It now takes 0.36 s with the flag (45184
+  calls) and 0.34 s without it, against 0.67 s without the patch.
+- New patch 2: a COW direct write that starts on a compressed extent
+  no longer falls back to buffered IO.
+- Link to v5: https://patch.msgid.link/20261208-btrfs-cow-dio-extent-split-v5-1-c90a64922702@proton.me
 
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 4950fe94744d..8a3e1843fdc4 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -3224,6 +3224,7 @@ void btrfs_init_log_ctx(struct btrfs_log_ctx *ctx, struct btrfs_inode *inode)
- 	ctx->logging_new_name = false;
- 	ctx->logging_new_delayed_dentries = false;
- 	ctx->logged_before = false;
-+	ctx->start_dir_index_offset = 0;
- 	ctx->inode = inode;
- 	INIT_LIST_HEAD(&ctx->list);
- 	INIT_LIST_HEAD(&ctx->ordered_extents);
-@@ -4599,6 +4600,8 @@ static noinline int log_directory_changes(struct btrfs_trans_handle *trans,
- 	if (ret)
- 		return ret;
- 
-+	ctx->start_dir_index_offset = inode->last_dir_index_offset;
-+
- 	min_key = BTRFS_DIR_START_INDEX;
- 	max_key = 0;
- 
-@@ -6790,6 +6793,60 @@ out:
- 	return ret;
- }
- 
-+static int delete_logged_dir_index_range(struct btrfs_trans_handle *trans,
-+					 struct btrfs_inode *inode,
-+					 struct btrfs_path *path,
-+					 u64 first_index, u64 last_index)
-+{
-+	struct btrfs_root *log = inode->root->log_root;
-+	struct btrfs_key key;
-+	int ret;
-+
-+	key.objectid = btrfs_ino(inode);
-+	key.type = BTRFS_DIR_INDEX_KEY;
-+	key.offset = last_index;
-+
-+	while (true) {
-+		struct btrfs_key found_key;
-+		int start_slot;
-+
-+		ret = btrfs_search_slot(trans, log, &key, path, -1, 1);
-+		if (ret < 0)
-+			break;
-+		if (ret > 0) {
-+			ret = 0;
-+			if (path->slots[0] == 0)
-+				break;
-+			path->slots[0]--;
-+		}
-+
-+		btrfs_item_key_to_cpu(path->nodes[0], &found_key, path->slots[0]);
-+		if (found_key.objectid != key.objectid ||
-+		    found_key.type != key.type ||
-+		    found_key.offset < first_index)
-+			break;
-+
-+		found_key.offset = first_index;
-+		ret = btrfs_bin_search(path->nodes[0], 0, &found_key, &start_slot);
-+		if (ret < 0)
-+			break;
-+
-+		ret = btrfs_del_items(trans, log, path, start_slot,
-+				      path->slots[0] - start_slot + 1);
-+		/*
-+		 * If the first key we deleted is not at slot 0, there are no
-+		 * more keys in the range, otherwise the previous leaf may still
-+		 * have some.
-+		 */
-+		if (ret || start_slot != 0)
-+			break;
-+		btrfs_release_path(path);
-+	}
-+	btrfs_release_path(path);
-+
-+	return ret;
-+}
-+
- static int log_delayed_deletions_full(struct btrfs_trans_handle *trans,
- 				      struct btrfs_inode *inode,
- 				      struct btrfs_path *path,
-@@ -6797,6 +6854,8 @@ static int log_delayed_deletions_full(struct btrfs_trans_handle *trans,
- 				      struct btrfs_log_ctx *ctx)
- {
- 	const u64 ino = btrfs_ino(inode);
-+	const u64 logged_start = ctx->start_dir_index_offset;
-+	const u64 logged_end = inode->last_dir_index_offset;
- 	const struct btrfs_delayed_item *curr;
- 
- 	curr = list_first_entry(delayed_del_list, struct btrfs_delayed_item,
-@@ -6826,6 +6885,23 @@ static int log_delayed_deletions_full(struct btrfs_trans_handle *trans,
- 		       "last_dir_index=%llu first_dir_index=%llu",
- 		       last_dir_index, first_dir_index);
- 
-+		/*
-+		 * log_dir_items() may have copied the index key of an entry
-+		 * added and removed in this transaction, if its insertion was
-+		 * flushed and its deletion wasn't. Replay would add it back.
-+		 * The directory was not logged before in this transaction, so
-+		 * all its logged index keys are in (logged_start, logged_end].
-+		 */
-+		if (logged_end > logged_start &&
-+		    last_dir_index > logged_start &&
-+		    first_dir_index <= logged_end) {
-+			ret = delete_logged_dir_index_range(trans, inode, path,
-+							    first_dir_index,
-+							    last_dir_index);
-+			if (ret)
-+				return ret;
-+		}
-+
- 		ret = insert_dir_log_key(trans, inode->root->log_root, path,
- 					 ino, first_dir_index, last_dir_index);
- 		if (ret)
-diff --git a/fs/btrfs/tree-log.h b/fs/btrfs/tree-log.h
-index 81ab5eeeb974..a29af6901452 100644
---- a/fs/btrfs/tree-log.h
-+++ b/fs/btrfs/tree-log.h
-@@ -43,6 +43,11 @@ struct btrfs_log_ctx {
- 	bool logging_new_delayed_dentries;
- 	/* Indicate if the inode being logged was logged before. */
- 	bool logged_before;
-+	/*
-+	 * last_dir_index_offset of the directory being logged, before
-+	 * log_directory_changes() logs any of its dir index keys.
-+	 */
-+	u64 start_dir_index_offset;
- 	struct btrfs_inode *inode;
- 	struct list_head list;
- 	/* Only used for fast fsyncs. */
--- 
-2.56.1
+Changes in v5:
+- Stop capping later mappings at the length of a short allocation, and
+  drop the zoned special case with it (Qu). With free space in 4 KiB
+  holes, a 128 MiB rewrite now looks up extent maps 137422 times instead
+  of 34553 and takes 0.21 to 0.25 s instead of 0.18 to 0.19 s (3 runs
+  each).
+- Compressed extents no longer end a COW mapping, since the write
+  replaces whole blocks and never reads them (Qu). Only a preallocated
+  extent ends it now. The inline extent check is gone too, since
+  the tree checker only allows an inline extent at offset 0.
+- Keep only the first paragraph of the function comment, and add a short
+  comment at the preallocated check (Qu).
+- Rebased onto for-next 37494188799.
+- Link to v4: https://patch.msgid.link/20261208-btrfs-cow-dio-extent-split-v4-1-8da2b58f78dd@proton.me
+
+Changes in v4:
+- Sent on its own, without the nbytes fixes of v3.
+- On a zoned filesystem, do not cap the later mappings of a write after
+  a short allocation, since the allocation may only have filled the rest
+  of the active zone.
+- Commit message: re-measured file extent item counts. The v3 counts
+  also included key pointers in internal nodes.
+- Rebased onto for-next c1cd84c09d57.
+- Link to v3: https://patch.msgid.link/20261206-btrfs-cow-dio-extent-split-v3-3-cb9e447989c9@proton.me
+
+Changes in v3:
+- Cap a COW mapping at fs_info->max_extent_size.
+- After a short allocation, cap the later mappings of the same write
+  at that length (in a 128 MiB rewrite into 4 KiB free space holes,
+  35318 extent map lookups against 294169 in v2 and 32768 unpatched).
+- cond_resched() in the extent map walk.
+- Extent counts instead of throughput in the commit message.
+- Link to v2: https://patch.msgid.link/20261205-btrfs-cow-dio-extent-split-v2-1-03c41b39af5b@proton.me
+
+Changes in v2:
+- Fixes: points to f85781fb505e instead of e9b7b9d9e78e (Qu).
+- Shorter commit message; no code change.
+- Cc: stable stays at 7.3+ (the patch uses extent map helpers renamed
+  in 6.16).
+- Rebased onto for-next 14c2fa7e3d.
+- Link to v1: https://patch.msgid.link/20261204-btrfs-cow-dio-extent-split-v1-1-7d0b7e2b2bc6@proton.me
+
+---
+Ernest Borowski (2):
+      btrfs: do not split COW direct writes at old extent boundaries
+      btrfs: let COW direct writes start on a compressed extent
+
+ fs/btrfs/direct-io.c | 88 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 85 insertions(+), 3 deletions(-)
+---
+base-commit: 37494188799bfe4da990920396a7e2f9cefcf0d9
+change-id: 20261204-btrfs-cow-dio-extent-split-a6f0dab10bdd
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 

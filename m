@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821759;
-	b=jWs0n2vjKY5OEvH+QujKK11tovxYL7FYDRVva8ltA/kI4alMhZ2S9b7mLFYyfLYSQQPe
-	 rnGbn9o7ukw7K7nVMcTdRAwF3vHAqwAcp/ZI3Nu3Kd6lg2+CYCHvFY5usbezlnqwwm/q6
-	 MD6m2AMO92QBwfgmgfwnT/6XQMegsPOCmWdY/gXDASYi/Jv7v/dWzjPFPvXswjMszFogo
-	 oRMa8eTqu9SjYLOwyUJvaMf1XOHcXfvG5Adnt4vGl0ne22+BXGLkbONSnw74B+QQVsvcu
-	 s9nQAsEkqji4LU1wISFPwBI/45KBnlyE5dFdphQMDMK+puuABp9xzpJimF6Tif+bOTA==
+	t=1796821760;
+	b=OKtqkXmSibno1nygbY9Sy8GidGK/RTUQ95L5IPjhAh12/Ly2NFkDhlUlPovdWLZ3rNWR
+	 0+6PSrAgZef8EOowHxWeBTVexGHdZDx7EnykL0qOjBQ///2s9hTSXIzNb2OLeN31HT/8y
+	 DkcEoEPbFR9Qm+Y9xr0/bgP0Mt+6W7bpF4tpp0mlvFEt8giZA7beQSb2gvfq1DuJuLw9x
+	 sphwXDkk2lEf7Fp8ycRKvHxakO2LoieNTNgwW49xiP4i26qCa1BEcdwNqNeYOXJ01fYSd
+	 RAuAUnfvkPNoQvaGjIPRKRLRx2n4+LYBrtem6124u4Yli+2vbVzLuBfcD+lp/ivno/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821759;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RhEKPjNv/kCnGuhfbMCF8VbWJGDs9CSXlDJj2vLY/6M=;
-	b=wFGSwsGxixBHjuth5xXQFsupCn115GPcIlu8czO2I9sF6DAu0rs2JzcjXmb9olj7goXq
-	 Cz+51EmdfJoGIyiYwWLgoagNtPBDEvxz3qOU5zlfmAd7Ct6n+WY78+6GD/bZ06Rdg6TSE
-	 TNCPinpmF1WrRKuRywyWzFXco0Q5mJBovCPXbeO/g9JsDATaik609LSQEkeCcuw/RbD7O
-	 qjmRIfcIYV9rcrnMJcbkJoVAqlODrwgE3lDm5Q1m6dO4cYOlyrpVCcZAqZnKeMPywyvdm
-	 xZ9TwtpU3P5VL6ED11Z1UIHj1u8h5p/DZJULdjCw+atgItNYUdlqxWneOmolfZ5Uq7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821760;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KNYXfYIoRuJhjy0AhvKLKRISKQ9loQJuYA7pzxWwBFY=;
+	b=z6SsXp1d9nUvni2Wxzx9meVpkJUA3aVWdDDzOycZFa73i52q7kJWTQmLeHqG2Wu1FNtG
+	 aeIJ1vRJWq6LgYm35caI66xfpZwd45VkPj5RHXgKE4VAhSKtwlLIbU/kdvWOrEuRnNzCh
+	 0bKMKoDq7nSMKMQI3M62M4+Eh/YhLvuwXj/rk1eLQRto2X0jkEUOnFRMH96oK2NvuqqC2
+	 aleqL4lpl6ZyWYhG1etqfjEPgC+tQNV88JspN4KIc2bdplMpIvpftj0tmL1TICNq/14Gj
+	 +g89Lqi0g31tkoQ80TkuLlDdMQchkXGlmKRVGmj7GNf+/3c5AkNUN2w3qsrHGkgB6iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKkHedXE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeNMdG2+;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1725606A684
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4B5606A33F
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4B5606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKkHedXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22DC1F00A15
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:09:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821758;
-	bh=RhEKPjNv/kCnGuhfbMCF8VbWJGDs9CSXlDJj2vLY/6M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NKkHedXEp2It8ITa++9EpwDFnHkFv/wlPuPKXiE4C+Xr6qOefWWzlnp4BzX6KRW5f
-	 RWrGC6qz3fKAwfb4ATtU253yzPH/PQlVjOMF6wU62/K3U6JCDRd5lL7d8za+jl7L4K
-	 4lhdzXqElcfGZcej4t5C+w5O/myrXoD8sZeUyRXTVF2zZjRBQjfJp3oCmcLkYPVtrB
-	 9bPwU4dV9kSL0q4tfprEhPf+Lwxc8i9kOWvIxc9f/h2zY6zRMGzDIR1xHDTzXmQX8Q
-	 AFLzyBE+NAxg6dTaFVMukIG+dVkSMFj5FYbBIRAnkF7Sa2PAkf17dU0esv3JgGG2tb
-	 zsy1IluRE79aw==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso6194891fa.2
-        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 05:09:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEpXFTHQ8DvfQezmmguzzCN9x26f5wvkV9mTRRtMWIGx/ChEYXWxN6lSsQDS6gKod2RUX1+7N+Cv4Qwqg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEErf2HDpZ+U85LwNbYKrVfvzN4JAO6Ep7CKf54LTkE4sBtNL8u
-	cI6wdyu6bQ3nIGkaho7LYO4L3ouyIM1H69aZPSzOT2ZLkec93RuKxlu/XHPiApjHoreIGFdjIkr
-	rlYKpSzT4g8H26Z+CjCIke4w+TXi1g8Q=
-X-Received: by 2002:a05:6512:4508:b0:5c3:96ed:8117 with SMTP id
- 2adb3069b0e04-5c3b4bc6499mr670193e87.15.1796821757248; Wed, 09 Dec 2026
- 05:09:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeNMdG2+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796821756; x=1797080956;
+	bh=KNYXfYIoRuJhjy0AhvKLKRISKQ9loQJuYA7pzxWwBFY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=IeNMdG2+MDFYUl9LDhV68UOffVnmxtypFcntj7KNmE4VXPTDp6VpmIVQRzMQ5POAB
+	 EfKm3kjcQNorequc7MmCHmmR/NV4qFSjh8E3jXAkEABYMaVgPi2jwcjkY3+gGvq95q
+	 lwrWHJ0ouOOkZadtv0jk1xKCfP790SoWR7wYOYM/F7FPEQ4af9uQK4PBBC9lmK789d
+	 6cXY/0N9/Qcs+CboQSbgANPNRlF25J6CYWoYHJCJnVNUt/WeghXjnp7YUVcWERpPNR
+	 vpyxn70kSjByMCfjAJTN9sxMHM1odnkp5MjFzaxtmA1aeVpmpYnw/suvkhFsimRhEW
+	 DarT3JvKd9UsQ==
+Date: Wed, 09 Dec 2026 13:09:12 +0000
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>
+Subject: Re: [PATCH v3 3/3] btrfs: zoned: finish raid stripe tree zones once all data is written
+Message-ID: <cBsP_beU24MRiwhMOSEwYT34TCMoVPZ-3Hi9yhl2r3F8FRf3xyQMJ80o-RpXGU__HYKiYzFVmGBZKdWZIWh-oVVM0cgiZhCX1pZCw4Xggj4=@raidlab.org>
+In-Reply-To: <179681842711.3149035.15046102900716081997.b4-review@b4>
+References: <20261204185957.313982-1-mc@raidlab.org> <20261204185957.313982-4-mc@raidlab.org> <179681842711.3149035.15046102900716081997.b4-review@b4>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: 323cb6471fe5bc789cde874a0ee09597c792429a
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,96 +64,16 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
-In-Reply-To: <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 13:08:41 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5BYFa378EjKhR7dqMu-21oUnYVGH9o_pg-4oF_ZE4p9Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rGh7efR61jA5OVhAh0pxQ0HxoWtTej4kgjOhJzlTa90KDy1lHOQ0WGbs0
-Message-ID: <CAL3q7H5BYFa378EjKhR7dqMu-21oUnYVGH9o_pg-4oF_ZE4p9Q@mail.gmail.com>
-Subject: Re: [PATCH 1/4] btrfs: defrag: set the compression incompat flags
- with a compression level
-To: shao.mingyin@zte.com.cn
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 11:57=E2=80=AFAM <shao.mingyin@zte.com.cn> wrote:
->
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
->
-> BTRFS_IOC_DEFRAG_RANGE takes a compression type and a compression level
-> (commit fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression
-> levels")).  Both are stored in the same 32-bit union member of struct
-> btrfs_ioctl_defrag_range_args, with the level in the second byte.
->
-> btrfs_defrag_file() decodes them into the local compress_type and
-> compress_level and uses those for the rewrite, but the code that sets
-> the incompat feature after a successful defrag still compares
-> range->compress_type against BTRFS_COMPRESS_LZO and
-> BTRFS_COMPRESS_ZSTD.  With a level the union value is type | level << 8,
-> so the comparison never matches and btrfs_set_fs_incompat() is not
-> called.
->
-> A filesystem can then contain ZSTD compressed extents without
-> BTRFS_FEATURE_INCOMPAT_COMPRESS_ZSTD, for example after "btrfs
-> filesystem defrag -c zstd:9" on a filesystem that was not mounted with a
-> compression option.  The superblock feature set no longer describes the
-> extents, which user space (dump-super, sysfs features) and non-Linux
-> btrfs readers rely on.
->
-> Compare the decoded compress_type, as the rest of the function does.
->
-> Fixes: fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression l=
-evels")
-> Cc: stable@vger.kernel.org # 6.15+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Hi,
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+please do not apply v3 yet. Sashiko's review of v3 found problems in
+2/3.
 
-Will push it to for-next on github, thanks.
+I have a v4 that fixes them. It is almost ready (still being tested).
+I will send it once I am sure it does not introduce new issues.
 
-> ---
-> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 512 MiB
-> btrfs image created by mkfs.btrfs 5.4.1.  A static PID 1 init mounts it
-> without compression options, writes a fragmented 1 MiB file and defrags
-> it with BTRFS_IOC_DEFRAG_RANGE using COMPRESS | COMPRESS_LEVEL, type
-> ZSTD, level 9, then verifies the data, counts FIEMAP_EXTENT_ENCODED
-> extents and reads the incompat flags with BTRFS_IOC_GET_FEATURES:
-
-That information is irrelevant, really.
-It's a trivial bug, we don't care about btrfs-progs version you used,
-that you used qemu on x86_64, that you used a 512M image, etc etc.
-
->
->   base:  fiemap_encoded=3D8  incompat=3D0x161 (no COMPRESS_ZSTD)
->   fixed: fiemap_encoded=3D8  incompat=3D0x171 (COMPRESS_ZSTD set)
->
-> Both runs compressed the file into 8 extents and read the data back
-> unchanged, but only the fixed kernel set the flag (kernel log:
-> "setting incompat feature flag for COMPRESS_ZSTD (0x10)").  Both used a
-> fresh image and produced no kernel warning or crash.
->
->  fs/btrfs/defrag.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-> index c6482aefa2a5..6de6571dc346 100644
-> --- a/fs/btrfs/defrag.c
-> +++ b/fs/btrfs/defrag.c
-> @@ -1490,9 +1490,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, st=
-ruct file_ra_state *ra,
->                                      &inode->runtime_flags))
->                                 filemap_flush(inode->vfs_inode.i_mapping)=
-;
->                 }
-> -               if (range->compress_type =3D=3D BTRFS_COMPRESS_LZO)
-> +               if (compress_type =3D=3D BTRFS_COMPRESS_LZO)
->                         btrfs_set_fs_incompat(fs_info, COMPRESS_LZO);
-> -               else if (range->compress_type =3D=3D BTRFS_COMPRESS_ZSTD)
-> +               else if (compress_type =3D=3D BTRFS_COMPRESS_ZSTD)
->                         btrfs_set_fs_incompat(fs_info, COMPRESS_ZSTD);
->                 ret =3D sectors_defragged;
->         }
->
+Thanks,
+Miroslav

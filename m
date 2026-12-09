@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821760;
-	b=OKtqkXmSibno1nygbY9Sy8GidGK/RTUQ95L5IPjhAh12/Ly2NFkDhlUlPovdWLZ3rNWR
-	 0+6PSrAgZef8EOowHxWeBTVexGHdZDx7EnykL0qOjBQ///2s9hTSXIzNb2OLeN31HT/8y
-	 DkcEoEPbFR9Qm+Y9xr0/bgP0Mt+6W7bpF4tpp0mlvFEt8giZA7beQSb2gvfq1DuJuLw9x
-	 sphwXDkk2lEf7Fp8ycRKvHxakO2LoieNTNgwW49xiP4i26qCa1BEcdwNqNeYOXJ01fYSd
-	 RAuAUnfvkPNoQvaGjIPRKRLRx2n4+LYBrtem6124u4Yli+2vbVzLuBfcD+lp/ivno/Q==
+	t=1796822318;
+	b=IccTrrLEX90H6RNS/XgvOEjAgaAPUQsPcxwEY7edpcVj44LeoqjxPVR4G1w610oupNa6
+	 cyyT2MGpBYle7PwVRK5XiqE9Qib+SwDDb0epaPlRJamYXt8WfUUc7nyy1kLTTy134COVv
+	 Q+QCXk/WQcKI7mAgAiMHodUFeg9izgY0Q20QGBDmAGd4jqrhXhN7tvlbBMe2NWt7BzQ8F
+	 IhW435u/bMzRHNXOhSW3FaTi07DENdufd8SVqgLCqRg2FYHmxVnbR2QQ9GC5Snn7z2D4J
+	 PS34JYqIpTk68Y8odDItAZ5YISkhDb2VMMlwtdGzz9CbNsAQmbjLK7DvYYJz79EQ5fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821760;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KNYXfYIoRuJhjy0AhvKLKRISKQ9loQJuYA7pzxWwBFY=;
-	b=z6SsXp1d9nUvni2Wxzx9meVpkJUA3aVWdDDzOycZFa73i52q7kJWTQmLeHqG2Wu1FNtG
-	 aeIJ1vRJWq6LgYm35caI66xfpZwd45VkPj5RHXgKE4VAhSKtwlLIbU/kdvWOrEuRnNzCh
-	 0bKMKoDq7nSMKMQI3M62M4+Eh/YhLvuwXj/rk1eLQRto2X0jkEUOnFRMH96oK2NvuqqC2
-	 aleqL4lpl6ZyWYhG1etqfjEPgC+tQNV88JspN4KIc2bdplMpIvpftj0tmL1TICNq/14Gj
-	 +g89Lqi0g31tkoQ80TkuLlDdMQchkXGlmKRVGmj7GNf+/3c5AkNUN2w3qsrHGkgB6iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822318;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HPm9KaBXIt2Lm8UO7NVY7FX8QmD5vh9P5h9+yrSnJY4=;
+	b=baroy2yUwYyrW6XKXV9aqonVFzhef7WWVVCdDj80wsUMu4+hG1S1CQxJ9GUI9Fb5UNQD
+	 Y0KJ7iL2I1k6c24DXxmGhfOClDuFUGGb2yMlSa2Bursof7EQl6UT3eVuBin7OBF9uV/V/
+	 +r6yiyd27zZloVKfu28YCYg0FV1/HgPxOyyf200Gfz6D1yhLHgVGVN1ievzJci3GOtJFM
+	 ZVNPja0VCV91c2HVxc/i7Koi3lprH8OmWpw3OXwyMMoaYKKnDd/ev9AlujXGUwmGW6GO3
+	 rLcld2pO6N6Oe1OEbVI/2amAXVacK1E3BjFmQ12X3HO9H1LiJrTvQk4B1Hxh9WrUFrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeNMdG2+;
-	arc=none smtp.remote-ip=109.224.244.22
-Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ijyYH/Tz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4B5606A33F
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4B5606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9386606A32F
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeNMdG2+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796821756; x=1797080956;
-	bh=KNYXfYIoRuJhjy0AhvKLKRISKQ9loQJuYA7pzxWwBFY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=IeNMdG2+MDFYUl9LDhV68UOffVnmxtypFcntj7KNmE4VXPTDp6VpmIVQRzMQ5POAB
-	 EfKm3kjcQNorequc7MmCHmmR/NV4qFSjh8E3jXAkEABYMaVgPi2jwcjkY3+gGvq95q
-	 lwrWHJ0ouOOkZadtv0jk1xKCfP790SoWR7wYOYM/F7FPEQ4af9uQK4PBBC9lmK789d
-	 6cXY/0N9/Qcs+CboQSbgANPNRlF25J6CYWoYHJCJnVNUt/WeghXjnp7YUVcWERpPNR
-	 vpyxn70kSjByMCfjAJTN9sxMHM1odnkp5MjFzaxtmA1aeVpmpYnw/suvkhFsimRhEW
-	 DarT3JvKd9UsQ==
-Date: Wed, 09 Dec 2026 13:09:12 +0000
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>
-Subject: Re: [PATCH v3 3/3] btrfs: zoned: finish raid stripe tree zones once all data is written
-Message-ID: <cBsP_beU24MRiwhMOSEwYT34TCMoVPZ-3Hi9yhl2r3F8FRf3xyQMJ80o-RpXGU__HYKiYzFVmGBZKdWZIWh-oVVM0cgiZhCX1pZCw4Xggj4=@raidlab.org>
-In-Reply-To: <179681842711.3149035.15046102900716081997.b4-review@b4>
-References: <20261204185957.313982-1-mc@raidlab.org> <20261204185957.313982-4-mc@raidlab.org> <179681842711.3149035.15046102900716081997.b4-review@b4>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 323cb6471fe5bc789cde874a0ee09597c792429a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijyYH/Tz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920711F00A07
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:18:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822317;
+	bh=HPm9KaBXIt2Lm8UO7NVY7FX8QmD5vh9P5h9+yrSnJY4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ijyYH/TzBorFZ/t2zXevprYuyGqkxMU0f3Q8JwE0A+Zico/3pHFDbrJ2yVfItUwK5
+	 YSyFlOa/5Yl0AGoDJxD2JTx8tsYW1EhH1oYkOOH5Cy5xWeCvXFal+5TCyp4NKi0jtn
+	 8UObSyAk4WLS76ObjZeQoaQqJKKIgGaww/rgfXR1KWDqsfoTuKHngdPY92IOWYiFtV
+	 UwAx1TNsXIxjkJgryEhKhW6EMLc7nMppN793lj2MrcHHXvLiNNX1c2OLX+R3XFrD8V
+	 ygeESwba6GOHgWY7N8sLcwrKFztx77FD1fBgxOjhyI+gY5wM2LDCr8lyTK5mpC5kwp
+	 6OulCOZ+OqdMg==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso774712e87.2
+        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 05:18:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGasMDk5TlU5DINul8T37Aqt2l8x14+a1ShDVbEfE7PiZHu6BeYY/G3Z2UpeM3+8qdDvWda52SwoYWzsg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRZcfGhNFUA2kpenBNQA+p+VYGcI0AUj5hS2kWK1FBsZFvHtc7
+	C+6utzEJHrWLDEs2n+XuntzeT198gCMElPrGw7xqjIWBG3K0oynRdmoLBSqz6V62OfHQmk6jLX1
+	XCe8/UrPeGCpuaMksKLN5zK4OO4W1tX4=
+X-Received: by 2002:a05:6512:b12:b0:5c1:4f6f:564c with SMTP id
+ 2adb3069b0e04-5c3b4c4441amr748925e87.39.1796822316047; Wed, 09 Dec 2026
+ 05:18:36 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,16 +59,87 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195742041QL-je2BSMR-AuETz0bZPy@zte.com.cn>
+In-Reply-To: <20261208195742041QL-je2BSMR-AuETz0bZPy@zte.com.cn>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Wed, 9 Dec 2026 13:17:59 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H5hBXMAVr3yPO3xWCKx0AHH0FTH12rhsE1uy-9+7JvntA@mail.gmail.com>
+X-Gm-Features: Aa3M54p0nm_cogfHHA-8SJGjuFQRLWnAvMk6EHMWUtB4MiGVBBdUunuRSnivruE
+Message-ID: <CAL3q7H5hBXMAVr3yPO3xWCKx0AHH0FTH12rhsE1uy-9+7JvntA@mail.gmail.com>
+Subject: Re: [PATCH 2/4] btrfs: return a NUL-terminated label from FS_IOC_GETFSLABEL
+To: shao.mingyin@zte.com.cn
+Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Tue, Dec 8, 2026 at 12:00=E2=80=AFPM <shao.mingyin@zte.com.cn> wrote:
+>
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+>
+> btrfs_ioctl_get_fslabel() copies the label to user space with the length
+> returned by strnlen(), so the trailing NUL byte is not included.  The
+> FS_IOC_GETFSLABEL contract is a NUL-terminated string in the
+> FSLABEL_MAX-sized buffer, which is what ext4 and xfs return, and callers
+> are not required to pre-zero their buffer: the bytes after the label
+> keep whatever they contained before the ioctl, so a caller that prints
+> the label reads past its end.
+>
+> The same problem was fixed for erofs in commit d6250d49da4d ("erofs:
+> include the trailing NUL in FS_IOC_GETFSLABEL"), which describes the
+> uninitialised memory read.  Fix btrfs the same way: copy len + 1 bytes
+> and, in the too-long case, terminate the label at BTRFS_LABEL_SIZE - 1,
+> where the byte is not a NUL either.
+>
+> Fixes: 867ab667e743 ("Btrfs: Add a new ioctl to get the label of a mounte=
+d file system")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-please do not apply v3 yet. Sashiko's review of v3 found problems in
-2/3.
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-I have a v4 that fixes them. It is almost ready (still being tested).
-I will send it once I am sure it does not introduce new issues.
+I will push it to the for-next branch on github soon, thanks.
 
-Thanks,
-Miroslav
+> ---
+> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 512 MiB
+> btrfs image created by mkfs.btrfs 5.4.1, using a static init as PID 1.
+> The init mounts the image, sets the label "LBL0182" with
+
+Again, too much irrelevant information (qemu, x86_64, 512M image,
+panic=3D-1, btrfs-progs version, etc).
+
+> FS_IOC_SETFSLABEL, fills a 256-byte buffer with 0xAA, calls
+> FS_IOC_GETFSLABEL and prints the returned bytes:
+>
+>   base:  4c424c30313832 aa aa ... (7 label bytes, no NUL)
+>   fixed: 4c424c30313832 00 aa ... (label plus the trailing NUL)
+>
+> Both runs returned the label correctly and printed exactly one RESULT
+> line; the base kernel left the byte after the label untouched, so a
+> caller that does not pre-zero its buffer gets a string that is not
+> terminated, while the fixed kernel returns the NUL-terminated label that
+> the ioctl contract (and ext4, xfs and erofs) promise.  Neither run
+> produced a kernel warning or crash.
+>
+>  fs/btrfs/ioctl.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+> index 570f794d3fa2..813ed284683d 100644
+> --- a/fs/btrfs/ioctl.c
+> +++ b/fs/btrfs/ioctl.c
+> @@ -4148,9 +4148,10 @@ static int btrfs_ioctl_get_fslabel(struct btrfs_fs=
+_info *fs_info,
+>                 btrfs_warn(fs_info,
+>                            "label is too long, return the first %zu bytes=
+",
+>                            --len);
+> +               label[len] =3D 0;
+>         }
+>
+> -       ret =3D copy_to_user(arg, label, len);
+> +       ret =3D copy_to_user(arg, label, len + 1);
+>
+>         return ret ? -EFAULT : 0;
+>  }
+>

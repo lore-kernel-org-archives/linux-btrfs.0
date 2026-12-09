@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845255;
-	b=a+6pK9amWWp26NaqqEX/COOG1yzvXFlNWgcMBD3EfCbmO9erJUDY72YINguKK539vdXu
-	 QWPhk4So+CyvSYi1uIqex379Je02i7OkOJsHFpjmTDZsvE/wnNfD0f24gwGDDiG8xDE22
-	 fEmOtz7csTeIy++tzTjY4JzqidAL7fh4Hn6YYzJVY6BzuB92188pcGqIpVxw2owJf3GqY
-	 vuNBi9e9i2MzdyLXT7VFNZDvSP3TmThqzvdr7uiGJv1tD8NJUxJ45ynRmY+V0emvJh3c2
-	 aKQ6ZHMivr/lnfp62d2F/FSLBqxcNyoyZAiiqX4bHjss0npwZvXroVw77Qb2W6K2JJw==
+	t=1796847256;
+	b=VdcJx0RwQ3vPIYrXzwXl5E78nGDs59dE9gI8lCTCWDj5XZsdhFk0nKVYdklBAUTmXXcD
+	 Qb2SSjPh932gquGkfjvgRzS8ePBlyrypyie5cXWxiOxTexzdD4bQ1UpsqUrf8ny5HwMEm
+	 /3x8S/JuoBL8CLYBr5Yg9H1Ws5Hzx26+iEBTb6qXA4hLJx7ZBwaTBl0OouOM5f1sjX0eu
+	 790TRNkO05p7EW2cs8nLw5Ruco7ou90nBYNzQjlQ9YC9q4+CCyYHmUI6zLc4AHwSns8ZW
+	 47yTvjy91cStalVCgUvlfhQKumChcK3acR7T+VqkbvY6UxZ4gl1Be6UsX2g82EEFRGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845255;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PFnBP4cQfLL8kh135e70oHQENkodLd+2v9sB+Oa4Yvk=;
-	b=yId5W+iGm7lWT8ijqaL/j8TSw4C6DTHQVJ5j1fG8BsnaFOywZN1xG/upxE3KdczBdbkb
-	 2UFTb7p26Y9AAwxlpQji0NpbWmN4ivy71AyoZS1YSMKEqoYWbqJhsX8HnUzNKHsTLWGIl
-	 O/k7EpQyUBHS6p/XORikzcosZBm8rGnzZWdkMishkCjcni7+ytbb8zXqXD2KHooV0aQsy
-	 jyfoNgeH28Wr2acc/NnlmPIqFySNDxzPOXwSfN8ICeegXPsQLl/yYxA2Vdh7K927eoRey
-	 cV6LuYg6hMtjBWVBr5T8t5yadisxjeQQHJCQHb5CIMQgaHPMzbxg8WLpL0lsiG8qzgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847256;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yQw6nvBNuEVE7wY+yeUPIeGLkYtfB+mPXYzx8NBdwJs=;
+	b=mZL4XrG74O78nr1WQ6YtHJZWVD2xNazPOt5gzBzYnbssiaGetONGuh+i3JGPgRgXNo6v
+	 Cq7wflcH5EfFH7w5+6IV8iMWODUUydhNYxYQJivfNE+gik7EtnZYUMLMT4ZGJr5G7c4rZ
+	 cCQeH6ZTyxuDjytO26QjOLKZnBNCY9nSJX4N1ReUsTkPwmZP5UlhssjTCEdYE7a+PX8Nr
+	 6nHysXfbYQIC2VXsBvUnSsq92RLNeuSETKWt8Yk2K0Pz+uIifC9sitB3+D4G8COL1Lzl5
+	 aiohq6ajD5YOFVA25JO5ux5lhBB11Hv6bOzGr3ct21LwwZY6nQsFUp26nv3EcmcWp1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cLRl/BoW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jcZJS1/c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A3E606A31D
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 19:40:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35225606A31D
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLRl/BoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7111F00A12
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 19:40:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcZJS1/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CDD1F0092B
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845254;
-	bh=PFnBP4cQfLL8kh135e70oHQENkodLd+2v9sB+Oa4Yvk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cLRl/BoWiJxH8P4JbRgQbJsioXIWW9tbkMpHhev1H3c7AWJEmcbJ8IK/BxTi4reGq
-	 byInAxaq93pgIi+25Ev04z/qW11IRZCWdkmZTHLuMHZEP+gkHb++slgSBG7UqAxBGA
-	 evYvT+zYJ/QLR8Hnvrc6GAvjYXRLeiISH9qKuAvAVNJgwSc4CIax2uq3kzFcreitsc
-	 TbJI0ATdOIGnkKRkQdwPtuZ3S5Wqft83FiNUOV3JUzqTniqBXyJ1dVIxnuMW+J4xWa
-	 +24+KoMhFSHjGXkatCDAITQjifCzPMnuy/J8g7SfK0HppK4TN9w0+VJmx01Rc8Q7Fj
-	 KidV6U1kgmcPg==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso13266931fa.3
-        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 11:40:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFbVUiqL8qLw/xlLRX+y5zj+P+rVzZJxEDRRv7joiPkTBCiby66RhNGNgHPk2L7DMm44tkr7JDMNRoPUA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5GNPC7ih7Xk8PXiFjwtIMK0mxmBW6cB8giPeeuXsRx7w1A3wR
-	8paBSjLWFXjX3UmXFZIAUoN+p5g5EHYALYVEBOtk1dKAPHOqMidN5koKqUFOXdIvsAgqELLH3/G
-	xtlVcl5u8W6UCUewiTUx0YEEDTdR56u8=
-X-Received: by 2002:a05:6512:ba1:b0:5c3:3e1f:54a4 with SMTP id
- 2adb3069b0e04-5c3b4bbda6dmr1155426e87.27.1796845253220; Wed, 09 Dec 2026
- 11:40:53 -0800 (PST)
+	s=k20260515; t=1796847256;
+	bh=yQw6nvBNuEVE7wY+yeUPIeGLkYtfB+mPXYzx8NBdwJs=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=jcZJS1/cvumXxJRYpTj9xrHetFl8EdaVnff3afUqiY+X5k0DQgmxLmoopWjyyDcLj
+	 RPumgzwanoas1s+rVucNsIQQYFBHY14L686SlEyPVl5yB9OLnXAdWblFF9h6BSbx6a
+	 wQB3F2eDSgTkYAu4sJpN7R/kdmYvQFPQkEDpor54Eyw0eLOkK0cqKbkDlGOkyL5qXb
+	 DPtYI+CtsaJ9VU/eaSHNppbWlhS/tJ/CnKw475xAWvcwl+1ubfz2HrjH2rj14jLion
+	 yme++BOEOxtbk1VdZQzMALs9THsOBwzbSjQOS0FJGZy+bt3HZ3A9VCYcz4xl7lGalO
+	 jpEdoJC4Jd3ow==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v2] btrfs: fix stale PAGECACHE_TAG_DIRTY on folios straddling i_size
+Date: Wed,  9 Dec 2026 20:14:10 +0000
+Message-ID: <f1279d3c6448c76c7905420cf15b24eac4e44af1.1796847199.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <edd526b28cb923f36a076d732c79c3be643b2d15.1796844113.git.fdmanana@suse.com>
+References: <edd526b28cb923f36a076d732c79c3be643b2d15.1796844113.git.fdmanana@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,52 +56,133 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796839761.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796839761.git.chris@chrisdown.name>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 19:40:15 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-X-Gm-Features: Aa3M54qb9y1HVv7tGOG3J-2tpkhoEZpexkkMp7YdkEk46mDxnv4b5FSwa9XGAHk
-Message-ID: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-Subject: Re: [PATCH 0/2] btrfs: Fix a couple of fsync bugs in directory logging
-To: Chris Down <chris@chrisdown.name>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Filipe Manana <fdmanana@suse.com>, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 6:14=E2=80=AFPM Chris Down <chris@chrisdown.name> wr=
-ote:
->
-> These are two directory fsync bugs that lose the removal of entries. Or
-> that is to say, the removed entries come back after a power failure and l=
-og
-> replay. Both need some of the directory's delayed items to be flushed to
-> the subvolume tree before the fsync, which happens once enough delayed
-> items pile up, eg. when removing a lot of files.
->
-> Chris Down (2):
->   btrfs: track flushed dir index deletions for fsync
->   btrfs: drop dir index keys with pending deletions from the log
+From: Filipe Manana <fdmanana@suse.com>
 
-I haven't looked at this yet, but Sashiko found some (potential) issues:
+When extent_writepage_io() writes back a subpage or large folio that
+straddles i_size, sectors before i_size are submitted with
+submit_write_sector(). That clears their dirty bits and calls
+btrfs_folio_set_writeback(), which leaves PAGECACHE_TAG_DIRTY (and
+PAGECACHE_TAG_TOWRITE) set in the xarray because the beyond EOF sectors
+in the same folio are still dirty.
 
-https://sashiko.dev/#/patchset/cover.1796839761.git.chris%40chrisdown.name
+When the loop reaches those beyond EOF sectors, it only calls
+btrfs_folio_clear_dirty(). Since "submitted_io" is already true (or
+"found_error" is set if an earlier sector failed), the trailing
+btrfs_folio_set_writeback() / btrfs_folio_clear_writeback() fallback is
+skipped:
 
-Also, do you have test cases for fstests? That would speedup my review
-(probably tomorrow).
-Thanks.
+    if (!submitted_io && !found_error) {
+        btrfs_folio_set_writeback(fs_info, folio, start, len);
+        btrfs_folio_clear_writeback(fs_info, folio, start, len);
+    }
+    return found_error;
 
->
->  fs/btrfs/delayed-inode.c |  64 +++++++++++++-
->  fs/btrfs/delayed-inode.h |  10 +++
->  fs/btrfs/tree-log.c      | 174 +++++++++++++++++++++++++++++++++++++++
->  fs/btrfs/tree-log.h      |   5 ++
->  4 files changed, 252 insertions(+), 1 deletion(-)
->
->
-> base-commit: f6e24e2cbcf16236756705615e22353f8723ad67
-> --
-> 2.56.1
->
->
+That leaves a clean folio tagged dirty in the page cache xarray.
+
+Fix this by doing the set/clear writeback on the last beyond EOF sector
+when the folio is no longer dirty so that PAGECACHE_TAG_DIRTY and
+PAGECACHE_TAG_TOWRITE are cleared from the xarray. Doing this once on a
+single skipped sector avoids per sector writeback cycles (and inflated
+writeout accounting) while leaving any in flight bios on earlier sectors
+untouched.
+
+Link: https://sashiko.dev/#/bug/linux-ad6f1458-05da-4397-9757-a54262aaf8b3
+Fixes: 095be159f3eb ("btrfs: unify folio dirty flag clearing")
+Fixes: 9b73625a4f24 ("btrfs: fix a regression where PAGECACHE_TAG_DIRTY is never cleared")
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
+
+V2: Address Sashiko's review. Add Fixes tags and avoid doing the
+    set/clear writeback for every sector beyond EOF to avoid the
+    overhead (taking locks, inflating writeout accounting, distorting
+    dirty throttling, etc).
+
+ fs/btrfs/extent_io.c | 32 +++++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index 38fc842e5975..47b7d80b880e 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -1915,13 +1915,14 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 						  loff_t i_size)
+ {
+ 	struct btrfs_fs_info *fs_info = inode->root->fs_info;
+-	bool submitted_io = false;
+ 	int found_error = 0;
++	const u32 sectorsize = fs_info->sectorsize;
+ 	const u64 end = start + len;
+ 	const u64 folio_start = folio_pos(folio);
+ 	const u64 folio_end = folio_start + folio_size(folio);
+ 	const unsigned int blocks_per_folio = btrfs_blocks_per_folio(fs_info, folio);
+ 	u64 cur;
++	u64 last_skipped = U64_MAX;
+ 	int bit;
+ 	int ret = 0;
+ 
+@@ -1955,7 +1956,7 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 			struct btrfs_ordered_extent *ordered;
+ 
+ 			ordered = btrfs_lookup_first_ordered_range(inode, cur,
+-								   fs_info->sectorsize);
++								   sectorsize);
+ 			/*
+ 			 * We have just run delalloc before getting here, so
+ 			 * there must be an ordered extent.
+@@ -1965,7 +1966,7 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 							    cur - ordered->file_offset);
+ 			btrfs_put_ordered_extent(ordered);
+ 
+-			btrfs_mark_ordered_io_finished(inode, cur, fs_info->sectorsize, true);
++			btrfs_mark_ordered_io_finished(inode, cur, sectorsize, true);
+ 			/*
+ 			 * This range is beyond i_size, thus we don't need to
+ 			 * bother writing back.
+@@ -1974,7 +1975,8 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 			 * writeback the sectors with subpage dirty bits,
+ 			 * causing writeback without ordered extent.
+ 			 */
+-			btrfs_folio_clear_dirty(fs_info, folio, cur, fs_info->sectorsize);
++			btrfs_folio_clear_dirty(fs_info, folio, cur, sectorsize);
++			last_skipped = cur;
+ 			continue;
+ 		}
+ 		ret = submit_write_sector(inode, folio, cur, bio_ctrl, i_size);
+@@ -1983,23 +1985,19 @@ static noinline_for_stack int extent_writepage_io(struct btrfs_inode *inode,
+ 				found_error = ret;
+ 			continue;
+ 		}
+-		submitted_io = true;
+ 	}
+ 
+ 	/*
+-	 * If we didn't submitted any sector (>= i_size), folio dirty get
+-	 * cleared but PAGECACHE_TAG_DIRTY is not cleared (only cleared
+-	 * by folio_start_writeback() if the folio is not dirty).
+-	 *
+-	 * Here we set writeback and clear for the range. If the full folio
+-	 * is no longer dirty then we clear the PAGECACHE_TAG_DIRTY tag.
+-	 *
+-	 * If we hit any error, the corresponding sector will have its dirty
+-	 * flag cleared and writeback finished, thus no need to handle the error case.
++	 * If we skipped any beyond EOF sectors and the folio is now completely
++	 * clean, do a single set/clear writeback on the last skipped sector so
++	 * PAGECACHE_TAG_DIRTY and PAGECACHE_TAG_TOWRITE are cleared from the
++	 * xarray. Doing this once on a single skipped sector avoids per sector
++	 * writeback cycles (and inflated writeout accounting) while leaving any
++	 * in flight bios on earlier sectors untouched.
+ 	 */
+-	if (!submitted_io && !found_error) {
+-		btrfs_folio_set_writeback(fs_info, folio, start, len);
+-		btrfs_folio_clear_writeback(fs_info, folio, start, len);
++	if (last_skipped != U64_MAX && !folio_test_dirty(folio)) {
++		btrfs_folio_set_writeback(fs_info, folio, last_skipped, sectorsize);
++		btrfs_folio_clear_writeback(fs_info, folio, last_skipped, sectorsize);
+ 	}
+ 	return found_error;
+ }
+-- 
+2.53.0
+

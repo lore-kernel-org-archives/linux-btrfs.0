@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837144;
-	b=veAUvxRVhXixQQMrSfSbNk1ijNkHaUM9x6amFLCMLKs8ipc0qw3krbLzhaiRbEqRlv6I
-	 ZPv7g7sg3aAPmRJGBRDHPi6mlUm0ABcOnqCKiNSumcy1jIK2cEw6GGGEsPVpI3AoGVLCW
-	 N43uMErZhak+4Dfk3Qgy0YFJDCH3OqMDnIal0r/EyPbo1EcMVtV/s3drupRH8MgJagIxe
-	 zQxhDMs7rrg1VhXaBLBx2MjPhE1U+RTKVotuEjVrZc57bRaqscNioZGHKVywXXFwGCkAm
-	 eYiZkPYHVBxfevlz/qm3rL93+Cz/JiUvjr7omtRngPPMULFJFrtrTAro5thshDBmgyA==
+	t=1796837615;
+	b=Bk5baKXmu709zqtKNshsff01Lmsq3fZS1iJzVPTIE6MJ4gLrSkMrnCJjUYI/S2F3vRtF
+	 aUKuS1erxSweYYgHwFNKI37bD9UVMYyVn/g6I09ksRwm0L6A+zpMtoHlTfVYNoZwfNGTK
+	 pQZGFx9H/N/P8Tu7+g6PPY9nYe+DoQDIhSOxyqXnzd6fGK3/N/Nf51k4MNLbDU+mfBi3l
+	 iS+yBrc0NTP5U+CBCNSGnzQyBkllrp1RS2l3uZklYQA5BLHxY0s6B7I2ky7VJMd8RkNKJ
+	 M7XwuAeqpGvGdbspu3VU9M94EaFT0o+GyjMQPVJAb0rv3XyBQBBWMukZmYGuvxNvG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837615;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U2+QAGI+ROpVAutLdEpONdvjwTghWUSjQcSdhXt1EzE=;
-	b=MXwZeP1b8CBIy3SvaYh5VnhrxXqAj+meriN6QpboerAV2HA90ptFn+IBXiTyM4ye3viA
-	 XOZNiM0MjTUbZFnyj3Yz8wzoX7XRT48lwFg30mK9mSocGemOzu2u4/wA3F3JtzJWLh/5s
-	 oC4njsq33/BYY1TbDNIW8yP9eFjCtIKWnB83iP7XQ/rcmzgkDjFxcTGdt3Xv+09n+Zd3B
-	 m6fPN7d/feoDcf1WsqFmMIig2hISSrK6O66Uo/hD+PeDlziA+ns6Bc/PkMru294CInmLw
-	 cZ2kGdM/tEpA+qHU4M6CUbrJeOw8syh/Cwn13ByW3tF3kWeNysPpMTTGtlx3OKBiKXA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/h4ScDDNMp/Fr+mrH8A1ian7fuN8vIFUsUdBKpLRung=;
+	b=1r7Z5XLmRc7/2wySUvyloUPTnUdUrSaozCVY27GGywhgwvFiiVqoN7CdI5YhypJIRQv3
+	 9h14gAnHAoxhjVPHYEVtnDdwbZrCbpCVY/02mTbGg32i1BT0ixA9eCCfZTbwx0hlszCqB
+	 FecQf+6wkFEvbUK3nkhHIiFMLmjXhHStlHPvAftC4ZlYVo9OROX52tlTpyBGT1RkDtrna
+	 IJ3uxUVfyNuilM3qaPqC0XZEOcl+YXt+6dvNA6JDbwKl2jdtHodW5V0CLGtLj/33dXhyP
+	 XwKNgwkXOPsA5HTzFhskjgxiWhOQx6HPhReMQDarTwv092c28HVtQovoTzNhbd1KgBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxyg76j6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwvtBEem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E78606A68A
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 17:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C596606A69A
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxyg76j6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7969C1F00A11
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 17:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwvtBEem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA201F00A12
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837144;
-	bh=U2+QAGI+ROpVAutLdEpONdvjwTghWUSjQcSdhXt1EzE=;
-	h=From:To:Subject:Date;
-	b=jxyg76j6mDXQ+eT0vqBHhgm0XXCqkkEX4/XqmUjoudKQp9YLGTRwShVh1bGgyJfkR
-	 1I/+kmzrRzJYEqbZT6kYkF7diefF/DpoxJ2v2KPrIWXT6h/nn4M/qghD4nJrvrxO3d
-	 msoPtHmGYJvs9SmGsaqVpW8Q5vtm7m0pBlYhdnMtzYkRTYxeimsrzmcfUDXeoUa9vw
-	 P9dnDwfj+VONe8fehMwaB9iPN0W/fFQybBwFZCZowhM/FP6xkJiuPUClS2vcsxJGCx
-	 hVSOG0CB5k1+/NdIC4UhNZp2Jl3IOZXluE6suLNRfg7rvm2VtVEd0v43E6bfCxw3zM
-	 GN+KT5bj2yL9g==
+	s=k20260515; t=1796837614;
+	bh=/h4ScDDNMp/Fr+mrH8A1ian7fuN8vIFUsUdBKpLRung=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=cwvtBEemAUo0XmcT1tvIU7nHP0/zZzFdbkViPhHYOjwJkOaufPuHjfZlm87PEVUkQ
+	 jAH21Hdni0urmiq+O32+Cglbtx73kY75EAklnnXEoWPgGridNLKeUF0n6ZeH/EUO4C
+	 Eqv9H3ej5i3p9zdH+o2LoPym3B3MbBtf22au04OezDFDt+9hIo6Cc7qYBlytHHoCJL
+	 onjMU2o0a+Ag2OgCLlWNgSsyFkrAsRmQJPTH0rJ3SlH++dj9QBBRfbuuJJYAPNts2M
+	 4wt617bb7YHcD1CJH0OF5q9CWjRD0GsE5boqnVk/DuCqROV9WefEEBa6P0kUBKJY3P
+	 f0M0zRBl8QCXA==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: fix folio preparation for nowait buffered writes
-Date: Wed,  9 Dec 2026 17:25:41 +0000
-Message-ID: <a6b6a0fdc1cc952003a08434cc5b4f2d7254a08f.1796837128.git.fdmanana@suse.com>
+Subject: [PATCH v2] btrfs: do iput on failure to allocate path in btrfs_remove_free_space_inode()
+Date: Wed,  9 Dec 2026 17:33:32 +0000
+Message-ID: <393b60286b2e28782ba1d779bad4837e8cf92196.1796837518.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <a69431a99231428d6a4e167e797351139abcf82a.1796836422.git.fdmanana@suse.com>
+References: <a69431a99231428d6a4e167e797351139abcf82a.1796836422.git.fdmanana@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,30 +60,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-If we have a nowait buffered write, in copy_one_range(), we are always
-passing false as the nowait argument to prepare_one_folio(), instead of
-passing the value of the nowait argument that copy_one_range() receives.
+Callers that pass an inode (only btrfs_remove_block_group() at the moment)
+expect btrfs_remove_free_space_inode() to do the delayed iput of the inode
+regardless of success or any error. So add the missing delayed iput in
+case we fail to allocate a path.
 
-Link: https://sashiko.dev/#/bug/linux-ed9e46c8-86f8-4f57-8145-cc36b681d858
-Fixes: 304e45acdb8f ("btrfs: plumb NOWAIT through the write path")
+Note: the inode pointer passed by btrfs_remove_block_group() can be an
+      ERR_PTR() (odd interfacing, but that's what we have atm).
+
+Link: https://sashiko.dev/#/bug/linux-e60fa513-da93-4aa8-af43-75e45040b1ac
+Fixes: 36b216c85eb9 ("btrfs: remove free space items when disabling space cache v1")
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
- fs/btrfs/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 7dd2a7c9a471..b01287248919 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -1242,7 +1242,7 @@ static int copy_one_range(struct btrfs_inode *inode, struct iov_iter *iter,
- 		return ret;
- 	}
+V2: Deal with an error inode pointer.
+
+ fs/btrfs/free-space-cache.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/free-space-cache.c b/fs/btrfs/free-space-cache.c
+index d6bdc421f578..4f2954234fc4 100644
+--- a/fs/btrfs/free-space-cache.c
++++ b/fs/btrfs/free-space-cache.c
+@@ -153,8 +153,15 @@ int btrfs_remove_free_space_inode(struct btrfs_trans_handle *trans,
+ 	int ret = 0;
  
--	ret = prepare_one_folio(&inode->vfs_inode, &folio, start, write_bytes, false);
-+	ret = prepare_one_folio(&inode->vfs_inode, &folio, start, write_bytes, nowait);
- 	if (ret) {
- 		btrfs_delalloc_release_extents(inode, reserved_len);
- 		release_space(inode, *data_reserved, reserved_start, reserved_len,
+ 	path = btrfs_alloc_path();
+-	if (!path)
++	if (!path) {
++		/*
++		 * Our callers expect us to always do the iput, reagardless of
++		 * success or error.
++		 */
++		if (!IS_ERR_OR_NULL(inode))
++			btrfs_add_delayed_iput(BTRFS_I(inode));
+ 		return -ENOMEM;
++	}
+ 
+ 	if (!inode)
+ 		inode = lookup_free_space_inode(block_group, path);
 -- 
 2.53.0
 

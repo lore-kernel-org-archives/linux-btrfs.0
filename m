@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822700;
-	b=eE+n4BzLhOXVXS3aMcfNhmaZF/XacbMoREUzW9FhL4U8MPnEZ5tsYUHgZGB4RPTOQ/uM
-	 FHgnB9nUQXyAdRi6ATsEFT+3LYUlouaA8X0YhUoCSJO5weROF4qHGp40+VB2BOoyNBvmt
-	 SSReObRzl9FU3ORWhzHzMl+aYN2K6zmezbalet6NQRn5HB3dw/KvvKwYS2VCeBnAEDWOU
-	 nzpu9AbwzaDOnCPMSJ2O/nKrTdtk0Wa2CgWfozLhp2fAOP0mlAUTPZYPgRLqTjsXidkn5
-	 5X+xMw1T2ZTIYvWAObIqWwwxW9HbSLJvT7Ri9clnTtgE+QBB4m+HT5sj+0iT8ylSEWA==
+	t=1796823153;
+	b=ZAAaZam551+pY4rA3w60ExDLTWWAxP4J6XxRmm1c8A5LvcEeCq7DoRc8dcZ1hGhr/ErY
+	 HQQwrzRsnsb21FBEh9qdIg004qIPJEth35dfJE7hV/HmHIrvW0EtwKEtUCp/w3yrUWp80
+	 2SyS9IY/UbrCN2ct6VFPPqvi369p1WCZACPdCquEjKv2ZwyghqcYAHJRbl+BoTzMFsTeF
+	 g06Rk0jZoDwdRNT5nfgV1DMXsyEW9XRCQHh/NZeSrssOBqOyZW0amG8Cn37CMSLPSqjPn
+	 WgkCF/cx0JJsjeQqljUjK6sjPCXJTiMG+TdDrGN0okeVUKWveujseyNdUtsCedyE0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822700;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	b=fRPEtrCvCRUdzav4ic9aCOXTArJd8lajMM7Gbt2x2Oj1QdQxD1/om5rhWrC0vYQW9qH1
-	 oJWDHsqPOvS17GCVdM75PdMzr/+E7cBnB/pHX3ECfBk94KIXZy6YlVnvJ7Ym9diiZYQUp
-	 Ueo+9RAGR4/PFZXyiEgQNh58Okig1LWGtNf87iMzyHwgQPVLC1XoNxlNAx3MNjqGTjjMC
-	 UPTUvb84CjnOw8tf2ZITos49iz+mGdnLU9JhmfNGe74IShIaRlGE7zfcP4qXOhLuY7+It
-	 tBVdU+jI+bzs950mpfMPSBmjlnpLGIrfvfyFNCn7ypSrZq4o5nxZboqmo5FbFUBWJzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823153;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o2JglGciJslI5ApalL3bpify1Ob5X3iybfjTsD9b/14=;
+	b=rZJ0qmD9u1JUzswbpH7nYla/UXVIG6JKzltjok2tYqVOWWw6CsZi9XQjXWhKWeD5ECN6
+	 /cIz+O4T1tCfZbFxKwRP0jdMdZTjywTsDbZ3Uar6T3UwiraeWqBd1e54npSZgNuySTAdK
+	 ezwavhjvWOfenHy/Bo896cCwthAzTtu1jlGsrFS8q9DtCsg4NLfBprPLmzbEP6WVr94xJ
+	 AmiXw+waxHYO9uricHYOh1FSGIcN1ZYcup2eAJ9kBbuBNQbzWTfWneoycG3wZejmUhhDc
+	 GkMBwAfcXqO4qB2EZPofsGGDf7IfibmFErhcyeY1kgWDhegQaLDvY1rdnicSskMxoQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VN0QWJsx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E297B606A32F
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE4C606A31D
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1AF1F00A06
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VN0QWJsx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158E41F0092B
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 13:32:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822699;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jh+kRhDGIyXhqGQZr2e+Y7+qozNLS4Spd1SSpLP6Dri5t0UwRVt8kkwJMoyrjRQ5y
-	 CZ1U40LdCjPqsqYOfSxZi/uA8Yt1/Zb6Bg3BVqpEN4pc0FwKQXYUhJI/eNA8oefqHW
-	 BDV3M7yct84w15sG4Atm87NbWZCGOtzSHXz6Mj5YJaZ8424U4ko2GRGK8UE3BtcBdw
-	 iuPqqxwGZlr4pp7t6oiHdMsxyvWYMYnE9Ske161CS6hL4ac5BiA7CwRHG3X5fPyAdS
-	 /iTJM1/r5SqGN1g7PU+sjPh6Z2G9nxKVlWDAmmqkfM2klxg9AMDJFqNE9mdugXxciV
-	 9QqvKlSPak/NQ==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso800632e87.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 05:24:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDaUtgGQAc0sbGyB/Z1qZvFZH7kiot1faBZ/4fiUcCoyCrQ8gB01K4WUj3u08R0PKxgd1Gd6i1T2UFNQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbmp/XA+46wJ/IWqoARK1lGKkjuiyUMy3bbDoAaIGnnxqSmCcm
-	TalTI9FkkTaUwqTB/k4nJLFz5RyM5DzRQM5RHoSV0l3Brjz++JnZdiFLoal/xTDZs7JMSVKPB4P
-	zB8p9O8Uyk4RIE0WlWVrYEpr8lJR4fJc=
-X-Received: by 2002:a05:6512:308e:b0:5c3:a38e:cb03 with SMTP id
- 2adb3069b0e04-5c3b4bb2d5bmr701445e87.18.1796822697953; Wed, 09 Dec 2026
- 05:24:57 -0800 (PST)
+	s=k20260515; t=1796823153;
+	bh=o2JglGciJslI5ApalL3bpify1Ob5X3iybfjTsD9b/14=;
+	h=From:To:Subject:Date;
+	b=VN0QWJsxdSA3Q+xbp0E1NL6cdVsYqFIHmldidWD4XlupIhF3t/VCqJDMgIIwoR0h0
+	 it1CiqzZFCwzxtMlkMsh5jXb1bO8X0KcjiectZlaL+NPHyPw70HO3KKxKo27qyYjsY
+	 aFvkB3quhCdWhK/N3sR/pp2GGAUBbd7Se/Ntk7ZAXZsgElAlpNKI4QSMTO9DFPynYP
+	 vckJYooRpgU9oFLRbUn8gglp9eOizsaq/PipV/k1o9Tev4o24chtunn8UPuYupPJ/r
+	 ICjeA+DWOVQXepb/lxQLVxmgIMAhGKdemkoLDFECC7Xqp+neUOkx2NJCIx3/gC0Xt6
+	 fliIT8mFekwNA==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: avoid unnecessary extent state allocation when unlocking range
+Date: Wed,  9 Dec 2026 13:32:29 +0000
+Message-ID: <adb7a214e1774065fdc6d0a2dbad364fe9bc0069.1796822035.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,114 +54,103 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-In-Reply-To: <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 13:24:21 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qrWLW7j3Q-8abInQ1SbbZhCow5FO635_TTV0LYrSlhNZG3hnlKvmhoBeo
-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-Subject: Re: [PATCH 4/4] btrfs: return success when the waited subvolume is gone
-To: shao.mingyin@zte.com.cn
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 8, 2026 at 11:57=E2=80=AFAM <shao.mingyin@zte.com.cn> wrote:
->
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
->
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE is meant
-> to block until the cleaner drops the deleted subvolume and then report
-> success, with the waited subvolume id copied back to user space.  The
-> branch that does that checks `wait_for_deletion && refs =3D=3D -1`, which
-> can never be true: `refs` is initialized to -1 and only set when the
-> root is found in fs_roots_radix, and the `!root` case returns -ENOENT
-> before the check is reached.  When the root is found, `refs` holds the
-> value from btrfs_root_refs() and a subvolume queued for cleaning has
-> refs =3D=3D 0, never -1.
->
-> As a result the ioctl returns -ENOENT after the cleaner is done, which
-> is indistinguishable from a subvolume id that never existed.  This
-> breaks the main use case of the ioctl: backup applications delete a
-> subvolume, wait for the cleaning to finish and check the freed space;
-> they get an error instead of success and cannot tell a completed wait
-> from an invalid id.
->
-> Return success when the waited subvolume is gone, and keep returning
-> -ENOENT for an id that does not exist when no wait was started.
->
-> Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes=
-")
-> Cc: stable@vger.kernel.org # 6.13+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Filipe Manana <fdmanana@suse.com>
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+When we enter btrfs_clear_extent_bit_changeset() we always preallocate an
+extent state before we lock the iotree and iterate the rbtree, so that we
+have an extent state in case we need to split extent state records in the
+rbtree. While holding the iotree locked, we also try to allocate an extent
+state, using GFP_ATOMIC, in case we failed to allocate before locking the
+tree or in case we need to split twice an existing extent state record.
 
-I will push this to the for-next branch soon, thanks.
+However if we are unlocking a range (EXTENT_LOCKED or EXTENT_DIO_LOCKED
+bits), we almost always have no need to split, as a caller usually
+unlocks the entire range that it locked before and we never merge extent
+state records that have EXTENT_LOCKED or EXTENT_DIO_LOCKED set. This
+means we basically never need the extent state we preallocate, so we are
+just wasting time allocating it and freeing it, which can add a
+significant overhead in case we are under memory pressure.
 
-> ---
-> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 2 GiB btrfs
-> image created by mkfs.btrfs 5.4.1, using a static init as PID 1 that
-> creates a subvolume, fills it with 8000 small files so that the cleaner
-> has work to do, deletes the subvolume and immediately calls
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE:
->
->   base:  waited 32.7 s for the cleaner, then ret=3D-1 errno=3DENOENT
->   fixed: waited 31.7 s for the cleaner, then ret=3D0
->
-> The elapsed time is spent inside the ioctl (1 s poll interval), so both
-> runs did reach the waited-then-gone path; the subvolume id and the payloa=
-d
-> were identical in both runs, each run used a fresh image created the same
-> way.
->
->  fs/btrfs/ioctl.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
->
-> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-> index 570f794..8f2a32d 100644
-> --- a/fs/btrfs/ioctl.c
-> +++ b/fs/btrfs/ioctl.c
-> @@ -5177,20 +5177,23 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_f=
-s_info *fs_info, void __user *a
->                 up_read(&fs_info->subvol_sem);
->
->                 /* Subvolume does not exist. */
-> -               if (!root)
-> -                       return -ENOENT;
-> -
-> -               /* Subvolume not deleted at all. */
-> -               if (refs > 0)
-> -                       return -EEXIST;
-> -               /* We've waited and now the subvolume is gone. */
-> -               if (wait_for_deletion && refs =3D=3D -1) {
-> -                       /* Return the one we waited for as the last one. =
-*/
-> +               if (!root) {
-> +                       if (!wait_for_deletion)
-> +                               return -ENOENT;
-> +                       /*
-> +                        * We've waited for the cleaner and the subvolume=
- is
-> +                        * gone now.  Return the one we waited for as the=
- last
-> +                        * one.
-> +                        */
->                         if (copy_to_user(argp, &args, sizeof(args)))
->                                 return -EFAULT;
->                         return 0;
->                 }
->
-> +               /* Subvolume not deleted at all. */
-> +               if (refs > 0)
-> +                       return -EEXIST;
-> +
->                 /* Subvolume not found on the first try (deleted or never=
- existed). */
->                 if (refs =3D=3D -1)
->                         return -ENOENT;
-> --
-> 2.27.0
->
+So stop preallocating in the first iteration in case we are unlocking a
+range. If we end up needing to allocate an extent state record, we just
+try the GFP_ATOMIC allocation and if that fails we do what we did before,
+unlock the tree, allocate without GFP_ATOMIC, lock the tree and try again.
+
+Having the need to preallocate when unlocking is extremely rare. For
+example when running the fstests suite, we had 135745721 calls to unlock,
+but only 19 of them had the need to split and allocate an extent state
+record - so that's 0.000014%.
+
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
+ fs/btrfs/extent-io-tree.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/fs/btrfs/extent-io-tree.c b/fs/btrfs/extent-io-tree.c
+index 992b8b42bdb4..ef9d9680d796 100644
+--- a/fs/btrfs/extent-io-tree.c
++++ b/fs/btrfs/extent-io-tree.c
+@@ -658,6 +658,7 @@ int btrfs_clear_extent_bit_changeset(struct extent_io_tree *tree, u64 start, u64
+ 	u64 last_end;
+ 	int ret = 0;
+ 	bool clear;
++	bool need_prealloc;
+ 	const bool delete = (bits & EXTENT_CLEAR_ALL_BITS);
+ 	const u32 bits_to_clear = (bits & ~EXTENT_CTLBITS);
+ 	gfp_t mask;
+@@ -666,6 +667,17 @@ int btrfs_clear_extent_bit_changeset(struct extent_io_tree *tree, u64 start, u64
+ 	btrfs_debug_check_extent_io_range(tree, start, end);
+ 	trace_btrfs_clear_extent_bit(tree, start, end - start + 1, bits);
+ 
++	/*
++	 * When unlocking we should not need to allocate extent states because
++	 * state records with locking bits are not mergeable so there should be
++	 * no need to split state records (unless a caller unlocks part of a
++	 * range it locked before, but that is very rare). So don't waste time
++	 * trying to allocate before we actually find out we need an extent
++	 * state record due to a split and we fail to allocate it with
++	 * alloc_extent_state_atomic().
++	 */
++	need_prealloc = !(bits & EXTENT_LOCK_BITS);
++
+ 	if (delete)
+ 		bits |= ~EXTENT_CTLBITS;
+ 
+@@ -674,7 +686,7 @@ int btrfs_clear_extent_bit_changeset(struct extent_io_tree *tree, u64 start, u64
+ 
+ 	clear = (bits & (EXTENT_LOCK_BITS | EXTENT_BOUNDARY));
+ again:
+-	if (!prealloc) {
++	if (!prealloc && need_prealloc) {
+ 		/*
+ 		 * Don't care for allocation failure here because we might end
+ 		 * up not needing the pre-allocated extent state at all, which
+@@ -779,8 +791,10 @@ int btrfs_clear_extent_bit_changeset(struct extent_io_tree *tree, u64 start, u64
+ 		}
+ 
+ 		prealloc = alloc_extent_state_atomic(prealloc);
+-		if (!prealloc)
++		if (!prealloc) {
++			need_prealloc = true;
+ 			goto search_again;
++		}
+ 		ret = split_state(tree, state, prealloc, start);
+ 		prealloc = NULL;
+ 		if (unlikely(ret)) {
+@@ -841,8 +855,10 @@ int btrfs_clear_extent_bit_changeset(struct extent_io_tree *tree, u64 start, u64
+ 		}
+ 
+ 		prealloc = alloc_extent_state_atomic(prealloc);
+-		if (!prealloc)
++		if (!prealloc) {
++			need_prealloc = true;
+ 			goto search_again;
++		}
+ 		ret = split_state(tree, state, prealloc, end + 1);
+ 		if (unlikely(ret)) {
+ 			extent_io_tree_panic(tree, state, "split", ret);
+-- 
+2.53.0
+

@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841588;
-	b=nr48JUNWfP/1c6HswzMcUyOBJ8uouU8yYp603l/4eMSf1N2f/WpANHJSgMDs5ZrEeW+b
-	 a3VA9BBOXBa0OpjxWv1dmndE8189C1P4DhvQzi4b4/aQuXOI8rucpMvKpXfdVbiWtIhZP
-	 0OuoHt3+/YSCyEokzFByBdwSPo2E8BeWHR3FHLUquLFY0mf3LKvqderhvkw9anYg2iGgt
-	 U3X96GtFKxQHqT0mCVDtCdM9sqQ/VH0BXoWMYgAMipkzgFvusiVKiUrmKQ/ZQMduVGtCq
-	 VP+abCg3YO75n6OEsrMmlkXkSEVCtI+3U873DJiCt2y0i05XUhaA8vHdbZd71woXPEw==
+	t=1796843000;
+	b=OYJr7AO9XvmMYR0/UQACFtKVe5Kdrk7iGzrY6FiGaIFBZXP8O4LRu5yIdJ4rxg9T63jz
+	 VMVRy44uSRi0cAdKvY3bmNXXyzX3w73ZFhAYV4hbVJPK5I8nubo6XByzlgUwrjpvwHXV+
+	 tROZ/ZFc5l+NWtPZ2tx6GUaXw7Ft2tryIEGkR/deZES7lgSqMSnrlB8+NGKviggudSIya
+	 0MuXPuOC9RycfVbFrQrQeJ3h94hMfxFPNVcL05SwpH1scUuR0irV3v9OgE7wCCKu00/Gr
+	 eOf1OuNraYYQJq2ACJdszJgmsMIVX56tzT4P/iWC4KtIJp4FZURctBUQ9mcZoivpEnQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841588;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FSDHx5In5lsrmJi3fk0QnyNkUjE9zYUz14PYVv47sjQ=;
-	b=t3f4fDoRmxasA3MiykUILbqPwFnIP5e7KjhbTsIG8a++yjEKnVsTQlxWhBojzTgP64cQ
-	 v5BPgFCHIerEwB8/OVnDlhmr81Clw2MSnTtkWG9JKnx2Y9PZSmC1CutZJv9AofTCwm21A
-	 SeZPpzyv+8ncIzlUeGYN4g6UFACWHdO5PNxZXLT269bjd/yXdm4gguYdg7wmhGaqDR2b9
-	 sswl+0OudRieTmHPfhMLN5dmuxV3p31yznWIciEyQYDbCpOtmHTlhDIEgvz5le+vrUVjr
-	 CXs/dAJuol6iO/H2HuN4ttrQR9EGlcHrKCoNPtOblgLm9ogFSXZtaQbbB5q3XzboS7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PAvfciefYIedeHM5Olz8f6w+Vrj+W29cImXDu0pYwvQ=;
+	b=uNpEkP6pnTVhJandXTuGp0mMIi/AqxRXYedjDQQ7IvWvajoLbBDJqyMVqwzX1d0/DQB7
+	 9mRQ00VgBN20RD0kh7tGmCwKSvSDZF4ZvcyvYGbfjXrvwa43Y4F6R9QJPzdW/WJTlVL1V
+	 W7/Ti9vWp+1C29G2XwiY2BkWrjk8I6IThaWVb1uI0y3FccEnmlhy8wKpOin2H16qanLUh
+	 lqad3uEcsw/hEi7mlpi8A92foXD/z2X+47i4ef5fclLsL+n9yPV5/94JTcPcrq4GXV6f2
+	 1+B62qZACDPWJGUmn+X5b3Jrrs39aapo/Ww6Txu07bXxEyd4gE9bhHxztKS2f2JsDnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKpT04RQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E2E606A327
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 18:39:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKpT04RQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796841588;
-	b=O5Qwd8kJgL3/JuSaFFE/tOCJlzkcMYHBGHkE0g5CwaVoB+WybHzTxoTWDNknrecuk4ou
-	 tjSlh4ZKemyQrRJao2fzopUZ8ALGZQrsQz4eqwvTBxfRYBpVDPKbxbDQJz7iak1K36yhI
-	 bIdcXDEp1/LyjISRGD33TpEsrnaj2NzNjTJTbYsxv4WXV5BHn0w/89eb3nYv7mNBJUB/z
-	 BqdARM844ophx9dOEsiaBcVz60Z/AP3Kjmi6BGOCp9uQJaRjPWjGxc0QzmlbUj6AVKaoj
-	 +mhC2s9vWc3KCSSCgrHA0/38CBQSRTUY07UIoGP+zH+HqmK6tGKd+e4QOKKx+HjxM0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796841588;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FSDHx5In5lsrmJi3fk0QnyNkUjE9zYUz14PYVv47sjQ=;
-	b=jtfJHLA3huuHxQ0J4MquowNuQc5FyldQayHEQOvD6CpM8x0tV6K24J08mxwYJrM538vj
-	 9Sx9zEo5zSZ7qwflcapReuV8lL+TsVt2OIjcD0nyB6wNWAADyjh7pUUFot0EtvZfOuR41
-	 K10KXsXJFIgzW5SIS7Ve0U/oeaZDSnAUS13AH+7QZYSX4avwpD5nzTeONg245o7Yzq5l7
-	 iQT2ajRg1sAvz8nVs69BlTpJv3l0kXDhiNDKYrBxE4w2LLzqLZTs1b9dwsYsFlko8pVWl
-	 abyBB/VDlVpNXJ+USFCGh7hbpsm7K16BqDT9rmqNR/x4OJHmdjtLobrgDXLNlztGUdQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tv7abzqW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D28E1F00A04;
-	Wed,  9 Dec 2026 18:39:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841588;
-	bh=FSDHx5In5lsrmJi3fk0QnyNkUjE9zYUz14PYVv47sjQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XKpT04RQoGVatoZ+jnz1KGwlpdGdFYvPJYoIWUqcXgCbiUamvsJ3sqKCRweSErMAJ
-	 g4rsTczDOEo0EaYh0dTW9DWBKVw3NLjeWjB3oa5fSx/eXgKAIN6rYUicauj2X3a0Pk
-	 RVdvyvritHEZo+eONHPxbl7vBsYj4re/ePWCqO/N8AxaDoNL2pVvum8EJGoEJFIrNb
-	 rclLmsIpXhYsfc3uaLAEsLsBsDp5WTU1oUSYMQBhDh15v9ye7GauwPQCZcw8O2AMrG
-	 CyJLDyw66NAvPnfmWAhtsYdnrJBJTG4nqod4Pt7aoQcxPRlQw98muQRUPd2LoNTGVG
-	 F9GZkGrxbwYVw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 91E2251B00;
-	Wed,  9 Dec 2026 18:39:47 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 19:39:47 +0100
-Subject: [PATCH v6 2/2] btrfs: let COW direct writes start on a compressed
- extent
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA74606A68C
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 19:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA74606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tv7abzqW
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c516a192844so181409866b.1
+        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 11:03:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796842999; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bBzfs8fO/fBOJ1SYlpy9bdxzGnYJdfkxKIY3n16z2WVXSKdxU9UVwLMe51X9O7R5Bc
+         wze8aCR4Wi42XtoZfjXJ3Qg4pHYiKvtEeq/tq7rB9Lm/5WnaGx8/2s/yAAOB6cJV1tc8
+         xXnpvS9+fUUzdjlvM6cIxQHwjdNmhW58yysVNMpk7gStm1dTbypgbJaG6y+KYPdEFd+s
+         E+TeUCy8XRKASJs0wMO3H6UvKv9OzuTX9DDcgdNuoPf+OyiPFfQxCri4UdXhwIcqjTaJ
+         b91//kMnzz2HT0cMds0p+4Rm4tILWEobba+TwHfp2dE9/cXB0SqNfvvlXt+Ts0L4KlCL
+         QT9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PAvfciefYIedeHM5Olz8f6w+Vrj+W29cImXDu0pYwvQ=;
+        fh=GvZGzI8xTVMpg2TA0goD7tjY9dODaeVyny8EIjmrSuE=;
+        b=MZpAc8RVo+2D6/9QuEUGPKqz7iCHLr6XDzSa6lgoK7jJgBuZpYjcdgAAt0Z67qfu0B
+         EI0Ubs01GvZjJqcwcIm4XKTll+gS7NzYbRTya4BltB9pBRR0Nkw6+3u7FQ0a/fZJ0LYH
+         FXC39cTOXPuqbOW8HMtj9LEaxo9taWr0Ri6cc9GZWrDdJccPT5NOOAJICAnkEjV/ZTTr
+         WziPpyuSuhbW6BrDmA98Ru+5avxhaWosvp35+FnUallSid8NFI9khz7ugjNPaY8JW+Lh
+         FrYzb+QT6sqnK6y9RWGWCtfmP1ATzkVjnHl0ArixnOu5CzwizlJnq7uvH47XsylihLLO
+         M4Jw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796842999; x=1797447799; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PAvfciefYIedeHM5Olz8f6w+Vrj+W29cImXDu0pYwvQ=;
+        b=Tv7abzqW9QSqKfNodX4s5PqblU5qrgN44yzORq2xS1+YMBLLK6/IwX3e+LKCK9rh7i
+         1wnuaELYKOTdZ/j/NfooMYJENjKvYsg+e3gsfSjnGLxRyIyd6ZjeaR2KRUGXKZB3BI4t
+         opQnUx8bCS9sRIWCa/QQgPg7f0kp/z+hDdqzceu0XimN1SjOT3h7zIawUBPv4wnd/LPv
+         VSLfQNKGNWDm0aoz8jsSUWq/aXh/el+jNTyWMQSHk8J6P+G6q/hlmmFQ9j47VlhMMdCA
+         jH+7MSetn8vnR8FovM6w1HwVQyPCBiogErBmVXS3gaNqMN1GoC1IDh6Il2FrHYe6XckH
+         kflQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842999; x=1797447799;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PAvfciefYIedeHM5Olz8f6w+Vrj+W29cImXDu0pYwvQ=;
+        b=syNfCDsshK9UCpssO5S5lRJyy1QqJO3By2iil6R7IlMOsHtVn7SgBXJNG47GfwQ4TV
+         j4Dv5r0X2p/E5PEks+xnuj+RvQe7D7M5p9Fkux6SwyIRwwUqw2BU///+wMJpo+rXfLnx
+         YLIeIIwFKPu+Iu8aQGfK6NlhYnSOxr1LCemZQs+wHFGYpR2t/gORrJbJYGQBlOdt9cZN
+         R/2y9vkk4aMW6YsA+TqHQgPTB2+HbAoN7KyVWfn8IRrgsYao4Ll28roKtWsszcpXM3bL
+         kgANJbpl6dFdziwyV0WNp+A55UA3iEYYR5k+2FWlUKnzXNwRMAOFVQnVyE1DA0G9kREX
+         kVgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmanz4B9RdaBTj1dSVJdlwzDZXERhzuyZ65Ymb9eefIqw3Yl1ztCKAjwUVFTcOpR3H5kwT3uaaD/tV0g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPDkAfpmjdq6WXBf8LgqU1XU2vySgv7KdIqXnCL9oD/9sNvIZj
+	26dSKVs1t+qumTIR4BJDzxhf0WruMquob46eYbZsH39UGjwFXW76iAa38rttlNy3XsjW13ut7q3
+	KG0KQ+GCqi2aVyc23czhKhifTpjmhYIyHim01ycb+
+X-Gm-Gg: AZFdTZfPgsQbniLyYBT5MoPEyjUKWtU4jQ4phONUHhNgMAki8akqFbQqe2IyvK544J6
+	qrCBPHiQiI3lr4M/boeqa5v4EEdS4+p9CjbBWZ9W4ETaZzcUBtIMnKHLxbeXRhTpL3DykN/I9v9
+	r4G3A8h0cHeGdx7juHrrDfKymm7+taaHNMJkYRkWlSkeSigIi+wKzoJXlMWfZvokTAA2kVDRzWN
+	C/jOpiW088aoBZjLn8+rWWWuMOp3t8gWQkMX/ky0WEMbq7L0gITxYztvCu4WzbuQxqncQ9dAYaa
+	H26Xo+Y4Sh7YZlG1OFgc6EiNKwhU32HNc60oxB3jjw27EGOBivQgMUG2ZB76/E+hjie4UFGnAKI
+	UbZo+dl3orPrIyBZP20sKLBtMCSVCpqggQSNpP+LCS8InzfDjDFBeO4UxTVTRhY1wMpAxhQfpOe
+	v1G4PkydlcF6jrYTCj1pE58SlFI9Tb/3ypvF4ogg1ENHl/itRHs3XlNoYmW5TsuagpsmG6Nimwo
+	jqWcWRtZEZ5Ylyn+v3WrxDvZ6I1fwgd5A==
+X-Received: by 2002:a17:907:b043:20b0:c51:982e:28be with SMTP id
+ a640c23a62f3a-c55963df8bemr236530966b.26.1796842998136; Wed, 09 Dec 2026
+ 11:03:18 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,75 +106,118 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-btrfs-cow-dio-extent-split-v6-2-8204ecc8509a@proton.me>
-References: <20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me>
-In-Reply-To: <20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1982;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=m//e1ykrm8roi9AuXmWhx89dJUx/dgpqVeJPMegKBb8=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzJBUVsi78tForumB2h8krwteZcWQ9Jy1jOonlu36bdi
- TRgbNTtKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwESsyxn+2TREf7jLrm/zOGKd
- gn3U9CTPdJbos9lLHjl9/Rh7pqHEg+GfXVtKFLdtMotCspD/stxtR4qMf6UGpuxMiTjVMdNyZQ8
- DAA==
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261209163830.476066-4-jthoughton@google.com> <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+In-Reply-To: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 9 Dec 2026 14:02:40 -0500
+X-Gm-Features: Aa3M54oAArMCboOP1iOnHEa9FfWRA8TGj7a28hHROvnQdag5DVkE3eHKrePNavU
+Message-ID: <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
+ current->mm is NULL
+To: bot+bpf-ci@kernel.org
+Cc: akpm@linux-foundation.org, viro@zeniv.linux.org.uk, arnd@arndb.de, 
+	seanjc@google.com, pbonzini@redhat.com, jmattson@google.com, axboe@kernel.dk, 
+	chleroy@kernel.org, david.laight.linux@gmail.com, david@kernel.org, 
+	chris@zankel.net, jcmvbkbc@gmail.com, dinguyen@kernel.org, 
+	schuster.simon@siemens-energy.com, dsterba@suse.com, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	kpsingh@kernel.org, matt@bobrowski.net, peterz@infradead.org, 
+	mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	stable@vger.kernel.org, martin.lau@kernel.org, yonghong.song@linux.dev, 
+	mason@kernel.org, ihor.solodrai@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Wed, Dec 9, 2026 at 12:17=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
+>
+> > bpf: Fail sleepable user copy helpers when current->mm is NULL
+>
+> TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() an=
+d the
+> dynptr variant may now return -EFAULT for zero-length copies instead of 0=
+,
+> unlike the _str and task variants. Not memory unsafety, but the patch is =
+Cc:
+> stable.
+>
+> > diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> > --- a/kernel/bpf/helpers.c
+> > +++ b/kernel/bpf/helpers.c
+>
+> [ ... ]
+>
+> > @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_=
+proto =3D  {
+> >  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+> >          const void __user *, user_ptr)
+> >  {
+> > -     int ret =3D copy_from_user(dst, user_ptr, size);
+> > +     int ret =3D -EFAULT;
+> > +
+> > +     /* Sleepable programs may run without an mm, e.g. on kernel threa=
+ds. */
+> > +     if (likely(current->mm))
+> > +             ret =3D copy_from_user(dst, user_ptr, size);
+> >
+> >       if (unlikely(ret)) {
+> >               memset(dst, 0, size);
+>
+> Does this change the result of a zero-length copy when current->mm is NUL=
+L?
+>
+> bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZE=
+RO,
+> so the verifier accepts size =3D=3D 0.  Before this patch, a call such as
+> bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kwork=
+er
+> reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
+> -EFAULT and the helper returns -EFAULT.
+>
+> The dynptr path behaves the same way:
+>
+> kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
+>     if (!tsk) { /* Read from the current task */
+>         if (unlikely(!current->mm))
+>             return -EFAULT;
+>     ...
+> }
+>
+> so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT witho=
+ut
+> an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
+> slice and the copy size is 0.
+>
+> The zero-length result now depends on which variant is called:
+>
+> - bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
+>   before the new mm check.
+> - copy_user_str_sleepable() checks "if (unlikely(size =3D=3D 0)) return 0=
+;"
+>   before its new branch.
+> - bpf_copy_from_user_task() returns 0 for !size before it looks at the mm=
+.
+> - The tsk branch of copy_user_data_sleepable() returns 0 for size 0
+>   without an mm, because access_process_vm() returns 0, which equals
+>   size.
+>
+> This is an edge-case change in the return value, not memory unsafety, but
+> the patch is Cc: stable.  Would it make sense to do the size =3D=3D 0 ear=
+ly
+> return before the mm check in these two places?  That would keep the old
+> result for them, and it would also avoid the warning that the later uacce=
+ss
+> patch in this series would trigger if a zero-length copy reached
+> copy_from_user() without an mm:
+>
+> ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm i=
+s NULL")
+>
+> No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
 
-btrfs_dio_iomap_begin() falls back to buffered IO when the range starts
-on a compressed extent, because a read has to decompress the whole
-extent. A COW write does not read the old extent. It gets a new one, and
-the compressed extent is split as for a buffered write. A direct write
-that starts on an uncompressed extent already goes on across
-the compressed extents after it, so only the extent where the write
-starts decides whether it falls back.
-
-Fall back on a compressed extent only for reads and for writes without
-a data space reservation, which have to be NOCOW and cannot write into
-a compressed extent.
-
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/btrfs/direct-io.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index fa5b84cac78..14fefb08a55 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -553,13 +553,17 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 	 *
- 	 * For COMPRESSED we _have_ to read the entire extent in so we can
- 	 * decompress it, so there will be buffering required no matter what we
--	 * do, so go ahead and fallback to buffered.
-+	 * do, so go ahead and fallback to buffered. A write with data space
-+	 * reserved does not read the extent: it can not be NOCOW, so it gets
-+	 * a new extent, and only a write without the reservation falls back.
- 	 *
- 	 * We return -ENOTBLK because that's what makes DIO go ahead and go back
- 	 * to buffered IO.  Don't blame me, this is the price we pay for using
- 	 * the generic code.
- 	 */
--	if (btrfs_extent_map_is_compressed(em) || em->disk_bytenr == EXTENT_MAP_INLINE) {
-+	if (em->disk_bytenr == EXTENT_MAP_INLINE ||
-+	    (btrfs_extent_map_is_compressed(em) &&
-+	     !(write && dio_data->data_space_reserved))) {
- 		btrfs_free_extent_map(em);
- 		/*
- 		 * If we are in a NOWAIT context, return -EAGAIN in order to
-
--- 
-2.56.1
-
-
+Thanks, yeah this is a good catch. I'm not sure if changing the return
+value in this edge case is a genuine problem, but I'll add `size =3D=3D 0`
+checks (two of them) in v4 anyway, unless someone tells me not to.

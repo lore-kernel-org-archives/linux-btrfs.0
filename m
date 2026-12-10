@@ -1,92 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891895;
-	b=nGCjMakwcVuSPEdN1KMGg0HwNzefWTmopNpMVavwJO8r5i/V7musnHoZMeceRDEvQcmf
-	 qhGm5TjSiMdXsrhUEOBDTmIy2H8vAk2dr5sC5ewIfTneg9u99kDId/aLubPAGHxapNU8Q
-	 qBdXJyaxj3ochW3ij8s2sp1pFluDCrwFYb3PQVT1UWewXBZU1fUblb4TtCczaF9tu6fKH
-	 OBQ5bBnPT54YDlDclzrcIkRnBG4vV46Cadje20SdiSIenDhc4uN0Cu7fDbNAaH/ZKNeew
-	 26EW4nXGeIylrONHh+syvWKrShaxRV7yGT1rW4Of9m71O0jixKBpUyXACRO0KQvJlrQ==
+	t=1796892509;
+	b=DS131YIRtJjQeColM+agHM43m3Ti6sSmpYgGNVc1+ZKYgAsjDesKHLgylJ7ZNng9XHYt
+	 9z/CuQkNSzrXZ/Q4BwVCSL+iBfOlJtXUIKjxIq2JNUG/YU+wgEn5W3pJ3njXWZYE4/RWM
+	 wSeqy5xRcH2CcJoZg66j6KGqbA1Q/ZhirD2LnQY+x4jmGWYElpa89MpkQtLz4WJlhhavl
+	 hrQTP7kliCnkBBn6vmkuZutdy+Ew3Tli2jCap26nh3YW6+p9RjfOfW8pVL5VLPHhv/ybz
+	 j5aGabhidEoCXmz+CGssY3za+VZJDWwB98tA8xYvjHm/J1VHMdaVn59kagOsyZucPmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Zo7aTcPrE98/q8JXrSnHnN1CtjBDKBIWN/HnJFis4HI=;
-	b=krevsHAiS2LtasFtQByAr7RNlQboMCx4YPeNTJjkhoIXlvAzbl0v1qYEJ7W43TQvZxkC
-	 JV1WOaVAhHfRR4n5XEriek4vWO+iLM/pFqaEp2N0RcW6wVDDVn2rm/Lzv1ceLH+a6sQl2
-	 iXylZcpDLheW6MDuiFmibKwRiwEPkuSPDONwJAkegxgfCWjV6LXZG482IJKCLuXlguIGa
-	 OHlcw6urqTF1cE0udJsZBj1ny8/uQi1ztW86SyXAy2HdJ57rqqNDfl2uI029ABRDOQXli
-	 uYy3ytuJI81sWVIlGAdTUuf2L/jY8Xjbp7f3VdCMvhxbJH/tl6LwusRObuy8eO6+9pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892509;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
+	b=UTXObwp+zzVr06naCh+Q0cvAfmumIfHiTH5NrSUgjWzzzHHuxNG0VhwhqAufp6hpw0+n
+	 9hFeNwh+N2wc0YRcNHWeEAwTJZAwiY2WX80zuO96YbTrvOjDIqpniAxij7it4WU2PK1K1
+	 XpJgn7y2Nacj2ZDYmEYTdJ5hh2JS2J2HwjfpJNKS8ZbnwvHpUbKFRXTlya1u1KhZiLjcr
+	 vgzoppAeQXyNlDjTebiDbtV4/iKqtOT2xWdtbiiEqDbKKARD/5gSAxRYv5F1GIr0aUc1s
+	 ES9Ipbxyz9rwkbsFDMFLaJCSOr591+N0fGHAt5pmSON6ZYVPzG8UL82THvqQxXK2V+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OyXnNaKO;
-	arc=none smtp.remote-ip=74.125.227.199
-Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cxXXA/4C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA49606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 08:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA49606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92869606A31A;
+	Thu, 10 Dec 2026 08:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OyXnNaKO
-Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce14f6ba48bso335799a12.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:38:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796891895; x=1797496695; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zo7aTcPrE98/q8JXrSnHnN1CtjBDKBIWN/HnJFis4HI=;
-        b=OyXnNaKOuRbCuWQk7obKjTJv0I+HaIgl6zm6/8c4JqHdAEtoADx5QrXr+btX2kQSts
-         Yk0GqQbruB7XZVDNNwuVB6az2ERCI+7zfYR1DjOGDOmJODimiYkrun3ULJbLg5qPgzUa
-         Zp+3kl5N1rMRFeogtHt02LmzoJATCdFxI7Bdx4qHqI2NKbesecJp8GVb248jY2ZJ6or5
-         kf7v2UaWZ/SCOH50DMiM58mhxISaYQ6jdvoBE9qY/RDZFnJwrE+rc6nykZSMW5S5BS0R
-         xprb4XpEpJNUU8QOk4yYbnG0Q2EJUWsoqYp+1HX+s5wytPFLXmXtAsrvz0iZR+mng6mx
-         3V9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891895; x=1797496695;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zo7aTcPrE98/q8JXrSnHnN1CtjBDKBIWN/HnJFis4HI=;
-        b=DlHWviCctiN/9vK2OVf6yR+D1Tk8xYsRq1ie2488J7Z8QhS1T59aXJse51bWW8Np0M
-         NKEhi0AIndIZ6H5Fs6lj+0PqY8gG3SP5VkiFASRpobagHShTignDLQFVp0WTIqU9NEbH
-         RBz549sGVzmoWJCQBQ7MB8e31x3u2lACR+WDOSl03SJhL5e4dObRpBn3NpY4/3Ntb27p
-         w2U3P0Q+GvmVWrWm7PAduvaCDLm9Qyhk+2LdthC5sxR22a8GI23TDfR5dCfzpWwqynfs
-         RPBjltiVCobzYnSbqajzNAwCPRst4NnzOE9v+5t8XZmgRjoRPje8W4zry3QljAvcKamK
-         nBnA==
-X-Gm-Message-State: APuU4Z8lGj7C8HiIWj5RuybE8yhsZDvHuu09lasmn7qfZ6ghE7Xu5t41
-	uQrZDTaZXvTSaJphfekIM3RvAEO0GPkEPKu/scrr6n09Skm9YLo6ht0VmtqjyPbjy/bZQrRQ
-X-Gm-Gg: AZFdTZctWerIjGENikwYLmiTdEbRyRDhQKj1F0awslEDZdE12syY5FXK063sF6Ql59D
-	itnWPlTjWvZ6cWhwICe4p3YzkkQbVCjAkkn1ia94ZW6q7h+oCQK+dTpLom1ebHrZE+vHNRzUSxz
-	p1qYlFM9Y68n9yTT+4vz6vPRX7ZIYnfp5YSZo3AKj3LKJCzDnGi+BvynkmKtxS46ozyn2Mw6VQt
-	IaMtCMRAZpVKhCwyTJGxmPyNA2JfJ1S0JPHQ9kkEn/8AGw5kgwCF1e3U/cJi6+mL0oIyw1ezFZ5
-	oLQiTV/+22pf1unLHjfLmtrf/qaBgNMIEJzrg3FELyoxAalGPZTsxCCvhHaeIIyerIeQyydwZeT
-	C8uApI9XsFfIhPGIy5VMumng2ZZ634d7/I20AR9Vgv+CmUuIpWryA/Cj9CnVYNBYrXDVnDE0MUO
-	yxRLbcGFP7Tch39Y9UTf6K3ljUVZeCt/MeZxdIDn6k0iRGASi3t2IcfYFP0DwgNWxdkuOcmn6RN
-	Vp+DQfW7RG37nKJCx/VLftl0xKTTeWbE+QTysSKKS3QlgThGoI2D5drlfvOu6O45IegCDNo5jMW
-	0Ybtj6NkDmlcQEyL6JywIVGHYG1N8+XK9HVHoa1ZJ1a2NBDyByS2SzuN7SB8MjFM//dm6n64pvv
-	uL957CdI1IPI2TT30xQmC8G9w9byv3LHkKjM7WwzB4oVanMq805AtTwmVowk=
-X-Received: by 2002:a05:6a21:4910:b0:3d3:ae40:51e6 with SMTP id adf61e73a8af0-41c5c8ab18emr5436152637.26.1796891894200;
-        Thu, 10 Dec 2026 00:38:14 -0800 (PST)
-Received: from r2fuzz.b903.lab ([75.127.12.25])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475406csm2972095a12.27.2026.12.10.00.38.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:38:13 -0800 (PST)
-From: Yifan Deng <cucdylandeng@gmail.com>
-To: Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org
-Subject: Re: [PATCH] btrfs: only create label sysfs file after everything is fine
-Date: Thu, 10 Dec 2026 16:38:09 +0800
-Message-Id: <20261210083809.1649784-1-cucdylandeng@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ecef49bf8ffe2415354fcb815e00d0dbf9a0ca60.1796880136.git.wqu@suse.com>
-References: <ecef49bf8ffe2415354fcb815e00d0dbf9a0ca60.1796880136.git.wqu@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxXXA/4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C2D1F00A04;
+	Thu, 10 Dec 2026 08:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892509;
+	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cxXXA/4Cva31O+Sv6Buusm8xB1ayiSpzHpk8MfT/PhiMthajWrnGebqyTEYgrshj1
+	 2mVJMR5UF4IZPM1AYQNK1+JzUP7jorOB9JI7Ws6yVt2KWRdRaWRvHeKzKMA970N+YS
+	 mmR9EfjrKkk+2SP9HkWDAx+UQ3iSF9wCz0IDKFGrn4p7CPl8xCQseIYxyDkevPOdbS
+	 5E5hOv2qIlCUTgHkuA1eY1t6/p7W7RQsk7rbK7eJ4PQa391EDPeSwsCYctPa4Oq/C3
+	 nF5yZkm0KcphPqpvGoNf+C+bkoMxOslpTONbY7sajhwkI7xPWm+OdNdvHEfQpYU1ZU
+	 ev4MxctRijZAg==
+Date: Thu, 10 Dec 2026 09:48:24 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <axpkaHudiurPq2SM@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -96,24 +57,69 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
 
-Hi Qu,
+On 2026-12-09 15:17:45, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
+> 
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
+> 
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
+> 
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
+> 
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+> 
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
+> 
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
 
-Thank you for the quick fix!
+I solved this by using fsverity_is_building() (from my series) guard
+in direct IO read path (fall back to buffered IO in
+ext4_dio_read_iter(), similar for other fs).
 
-I applied this v2 patch on top of mainline 7.4.0-rc6 (07aa4b02beee) with
-KASAN and BTRFS_DEBUG/BTRFS_ASSERT enabled, and verified it against:
-- 500 iterations of our single-writer mount race reproducer
-- 500 iterations each of 2-writer mount and unmount race reproducers
-- Functional lifecycle checks on /sys/fs/btrfs/<uuid>/label (creation on
-  mount, label update and persistence across RW->RO remount, EROFS on
-  read-only write, and removal on unmount)
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
 
-All checks passed cleanly with no KASAN reports, warnings, or btrfs errors
-in dmesg.
+The EBUSY could be done by fsverity_is_building() before taking the
+lock. This way only very unlucky concurrent enable will block and
+after obtaining the lock returns with EEXISTS.
 
-Tested-by: Yifan Deng <cucdylandeng@gmail.com>
+> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
-Best regards,
-Yifan Deng
+Looks good to me
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+
+-- 
+- Andrey

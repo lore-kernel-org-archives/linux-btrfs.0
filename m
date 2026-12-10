@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796929444;
-	b=oxcu7GE6JEGyV7B04YtefSW8+X7vAXi0kxqsyAfo/lD8j0xCE9nHKbyxjAhSSg59xC77
-	 V5JrfcP59UwI+6osYF/umLKUZX/Nf8jvXzq2uYu8MwFDxMyKBOeTfavVbUPuzy+6VGTSg
-	 hxqKfSxLpR34ULl/5yOEn+8T8ADvbL28jVpTghju0zr4MsBHyrUZvwN7FI6tsoPquu6OB
-	 E4kxvPvPkvh1prJAvoB4/wuS/Nqd+VTWfQf6S1m79Kneg7RqFGTyE6Gxh3RR5HundAM1k
-	 umKe11EhpOiFEa939QSIwM5ewuAMSwgznqs32e0qm6wzslcPfrQ3YnrJqqebYiqQAAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929444;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796929463;
+	b=AF+n84pQ25CK5w7J8Crd7sE9qmrzqtOVoqPxmEVxlQPyg2BGQEAB8wYbkF3ziXsN0qEF
+	 E8SluKP7fvhEbL7wvhicaf2tPEHtgTxEgXloaEjBfTvzy/D8XhTueP7OcVZ43OEvEmOAO
+	 GcGjK66Mh9h9sQfS70H+sbiC+cimSP5HHfdZ9SID/peRnQYWCsJzrvbD9f5LUuqTAMAeE
+	 WyFJ3jA34EBi2FMpmcpC5LHTSBEh+X2AXTVErB4JKZ+OfTYAG+3UCd/cqCOxSwj6x+qVl
+	 lgV+qAKuIc1C53ZDwm9w4iFkbLbnl1M0jyi+9pHQ7KkU4uQCXNEjalD7SBw3mhJHWpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9EYZbpt0Zk8Dd6z68m306ut1u+dx13hHTNfMpbnlQ1Q=;
-	b=GGxe4FdoO1Tt26jSUo2nNJ4CTh8493c3xbrufCL0jAc8cEVi59P9qKmeAjg3rxwULkjp
-	 dRcr5+LlZU2hELgJIbRUgugyLEhT1c0n3hr5EzPIav6BtUYitBILfbn04DvnDInHcvcxl
-	 VwdPKcAjsGOIFDWdEkNvpHz8PmxyIUi7Un39d/9Qv8hmzygCu7MmZhMQTCmVwUWrIRWd1
-	 gzuXMnpI1PS5U4xVlx01hZ2h/4NJzrklmSmTnZaVCrFYza1sOffHX2F9B8mTg5m6qbwjt
-	 uDQ5JGKjUg3762S4xcZsjd58ev+VNYxW2wKXClu26TkHX11s8+Ate1eAtZft9kT8smg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lk2q4NQdGQTt/3YyBAH+QFdruggr80HODyFy5XbUokg=;
+	b=Lyh7ofNQJVBhqWxGrz1WMuEFt1Qxaj4dzPPieG8Oei0+/hRIexvp5ciMoOyMdHDsRSRV
+	 EVP7+Ze32LDzpAJhiIpeWTsYWyPAQFJFfZOBzeEQ4Jyu4AQeSjvKruRyp1xtIHgO/0s/2
+	 W/GhE5b8/5iPtZ4rYsYaZZmHUwUlx62AsIpcPCJ+RM1DXMxULCpnfXQY3BZR8GwXkbNP6
+	 Bg1IEkdx+ZUmy80deKaJpCb+oFrforL7PAiL3m0IGeTNcpNhYBVw4OJmyjTjUnJ4u6vjh
+	 nmGWPbQfdUNOPGsoRztQUSY4j5EHzpmMksCB+X5tYAf7rAntJpf8srcnb+pOoPdBn0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=markrose.ca;
 	spf=pass smtp.mailfrom=markrose.ca;
-	dkim=pass header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=dsU8m4Dp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	dkim=pass header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=A+rX0jQ0;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A276606A335
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 19:04:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A276606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F01C606A325
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 19:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F01C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=markrose.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=markrose.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=dsU8m4Dp
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b22635df33so1386281fa.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 11:04:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796929442; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Qs8K16WRKOY2/ScJv8YTi3BC2KZyoRyW5WI11yWJT0okX1QFzJXRhvhStA9VX6dCOh
-         N9SP8m0maElOwti0hCZ3ztCe8jqm1useI1Ud2jHGR9PR/6ina+7hZeu9Oczv04u9LOaA
-         vWRqb2B8iDXmI35TMBeojmUFDzaxCDK/F5litsxsw2IiuuohXFlw+M3FzP06yPw7r4N7
-         X208XGsBn5kGIcNo3qQBQkqkor5mGxNv5FHImoDAbg7MLO0kATHIGCYKZjl0x/HDF9D6
-         W0IgrlF9a7kHTBwFRiPygsKxymbZYbADJ0qghpUEuFBV+06VeEOYwti009d9MhYGQbie
-         Zm3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9EYZbpt0Zk8Dd6z68m306ut1u+dx13hHTNfMpbnlQ1Q=;
-        fh=S2DzgOXuWSAWwYWnz5yhgzCB+GjTTDwZYNy3JDE2D9g=;
-        b=kBuQ4qq1RPeVngjug4tuanlm1vrlLEiQFnolf5BhxNYOG8jLukLFT2dCjGI4XMxSK2
-         WcNoysCOvgA5WtvoQCWgF+GajjOJn7GpkBNVTGTTZRvLTYRgRmN5PAPJ43j9F8UWtu4V
-         grvDVxlTWm7WrU4/z8h5NHfPFEkS9kLhzriy/IbyvG0ERR/BturZ/p5fvIxwlQYwHuNI
-         gL+ozLmUuXxjmL0Db4qBpcGFMAik8wrT5P8qphCAtkxkS58lucXRYn5TnabTa+77S7Bx
-         Dn+CiUxocn+wtbqY3pL27WrS7zNIGh0i6eXNJMKCCp0te2OFfBmxIzddF4uMv0a0CoF6
-         E5Zw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=A+rX0jQ0
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce14634f546so88107a12.2
+        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 11:04:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=markrose.ca; s=google; t=1796929442; x=1797534242; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9EYZbpt0Zk8Dd6z68m306ut1u+dx13hHTNfMpbnlQ1Q=;
-        b=dsU8m4DpaBqCjOZTHJKBVlgXrU3TrQfFsrU2BrHFCiWYfLVaWS+5XAzUPwuSKI2C50
-         RUP0YTM64WPWPUtCIzMwSNS2yT+8adkrCoeDIhWXk+kdA7eDq8b4mQdM7HUDssL+ee8E
-         vh2ImPwYigItuuPBVF8KG8h0qeDf+ZQUNfryA=
+        d=markrose.ca; s=google; t=1796929462; x=1797534262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lk2q4NQdGQTt/3YyBAH+QFdruggr80HODyFy5XbUokg=;
+        b=A+rX0jQ0zQRAQLkIEqneOnWvRr2fiEIulehrcMJpP4pFo60ek9/JwdsSfSnXg8zwOT
+         hvVIxXnNhZW9B7GGrDDwVbaLxH4ZpEjun10XVBdmmu9h9j+07STXo8Gam7vMXysvgX8w
+         nZPhuCdEhMiaau2OiKxyBfd7zIfdF78tYWQUk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796929442; x=1797534242;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9EYZbpt0Zk8Dd6z68m306ut1u+dx13hHTNfMpbnlQ1Q=;
-        b=yFf+mMOkrsnqkGhkdZBRWUSJ+Y2YU9nGaoVKZ7NUL6ORcwAxYLrmXBQQ28CfCtYNj2
-         5KnXEaoBvtXWfwdRICJrhP3cMTYIF5e5uQvuH+J8va2B46Ht9WzKIAr7Isjc6C1X5/UN
-         D/IGbr2GZjO/p9jsP1Z4/ycjzVbXcptILwAUnn/p1k66P/CrO6xFVRvtPl4yqSYBMEf4
-         bp3QwQaqBXgPyCyeA+Obe9OPP3X0uymNm4ou2atPtf1lfgVTnW2WBUP800fakRvUAyI+
-         IVUqrRuE9LMOmeTfMF35iT3eQ8mylprjcFEnEQnOgmkl8OqJSUu1Slw4Mchj+brT3OP3
-         Nm4g==
-X-Forwarded-Encrypted: i=1; AL+hErGuWEu0X/MykhfuvKWwDh0AXXlLMUZ2USM9CFBRrz1BLv8TUymqTpFbiWccjAJMwl4RVnBZq6VdCth19Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVxLQd7jMHYN7AD8ELa7Jyjy4ygvcRQ3xKuIh74b8crvjmiF08
-	etxhIA/CCp6bj3EbFpgPvpDZJkgWV/vlby3UHOONmGFx6tzwr/pjh5sCPYyNMYL7bTVL1o+h2kq
-	N6E5KWhpCcAr+lCW8Gs4OvtVLKLIRP3aNqmJagAJlOw==
-X-Gm-Gg: AZFdTZdo1PWq2il8MDSgduTQ3iAxXYIwWlRUcc5MdCpPNqynwjnIWvtkp43QU0xFeFy
-	y7A5CsSrFu5jZ2A9xgqoJrkZnu2kJKt8oF/lB02QzQ8pRUSIvrouDu6sRV+yBZgm/QIjqP4bmDY
-	KtfoG868RmKEZL51UoPn95PF8iFQMxqkPPYkvnSouuEeJ7ZUaqpxOwRt6ZXCHS5TdKoH9iMXIhq
-	muIchqUIDeUXoRzfqgTxfYuO9OMH7Mse8woQlHninWy37v6RgwhIMEfDZrNk61V8gIJHWFykLDq
-	8CAULru78sMJwViQxFItpqVcNbeJ511z2CYoEBnOZvN/iG/cCjsYod34ajjflNQwAzkIVuEvsfx
-	cvj0DWUCwKvW0NNz0IWVI0kmmZnNDd/s25EHNMFDEq358s+Lq2n00Hg7M
-X-Received: by 2002:a05:6512:12c7:b0:5c1:ace3:1297 with SMTP id
- 2adb3069b0e04-5c50559bdb9mr29285e87.30.1796929442332; Thu, 10 Dec 2026
- 11:04:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796929462; x=1797534262;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lk2q4NQdGQTt/3YyBAH+QFdruggr80HODyFy5XbUokg=;
+        b=EMPM2Y7A79N91WRQy/+9KB6NY38OAnyzgI8/A3wfm7ulQk92tpfBn43IBC4Sy9Hwaq
+         Csi5PXjTGpPFZcuq4ApjUHm3TrfWRbbfidc2LaPDL33PfhG/GDZ4TxwHOoARveZNCdiV
+         Das8p1imQCr6X18/xP/4YiCq8WYdikXBphubEuO79QYZUtpK+2XVvqscDiCOS9qbmeJx
+         H/IxQoVpdbYm/Ekk67MjKXsN05T+/F+0PQJuXWJU7LwZJk7nMzjRFZD/U1tAY87gEdbn
+         dAlJ1FqxITnbYOjCx/WEl4XvU7eWKPgCFS+L3rvtbRYMDrMOseJf7U2YCXAaD/ehL7nU
+         X8Fw==
+X-Forwarded-Encrypted: i=1; AL+hErED8ur4/ZVxKd8X9VQyuVqHgvHZFVCQR/po2EIv5dzGte1V2KDMTe7nnPOWvMatXSG6tmS2PKjeJQ2Ccg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjjP5Kb+1c1h4eeYdQglMR+6Qv8m7d5TG926vAtzHhE3BVVD3R
+	Uf8bRViUtTO4SK0pD4dqn6ovg4a2BbG0brL/ZWeaMVxmArq4unSc3bILYSCoaIUTNFU=
+X-Gm-Gg: AZFdTZdZgFBtmxgXMjj/jOaw6ReLP16CPTLWqVI0uY6a4QR/ZdoXwZ9v/MtdtKqDzJw
+	+0LWeh2Eqi4YntADziJK/D1L/E47s0FYUHBLaUagUA7mUZLuyREbqqYTYjXf9ChWrf0UNL9HLfK
+	VRPMIcGv+55oPCz3YLdyp9qXy/zWvK+wZyUk6kiso8T66p/A20nWExs/VokAbi/BApACTTqmsdo
+	Rw572JAjE9j7TpX/Uqe4HNl/qXDrfzLQsRatN+0FnNcObblpozvK1jYopFubMrGFhGId3CiE2CG
+	mcR6iL4swMMleiNGmyGDz3kSl2eFscKf4teOJlnlw26bLtqMedyERBW7yyQaN3kxPurhRaeZXqd
+	iOnwARVRXDC1iTWnmQnnTjBh5me7geItLFUZIgStMmsCm+9TOTcs7BZzfAT2x6aRl3UQ8uKMc0N
+	f0kiPEzcikCpy3WgQJZkBR/4EimGafBxWYjcYz1EKaUgZTRBdCDE0utGywGj6N1U41X0LwafFM4
+	9sFEZgWnhvodfr96W9WWNSQ2qJygoDltIlDXuNAuetd/ExAV+Ga2/jsNTkMheFnWS6oBAtNCX3N
+	jXaDM/yQ6qj2/3ZPW2YMCiDCWdy3hIj1kJGwrJawU4YPBsSS9Uy5R4GyLZ9KxA4/EnB8h4jtNg=
+	=
+X-Received: by 2002:a17:90a:e7cd:b0:3b0:a7e7:68f5 with SMTP id 98e67ed59e1d1-3b8ba1dd1d9mr51705a91.7.1796929461659;
+        Thu, 10 Dec 2026 11:04:21 -0800 (PST)
+Received: from mark-precision7750.localdomain ([44.32.181.45])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b951fabcsm230653a91.8.2026.12.10.11.04.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:04:21 -0800 (PST)
+From: Mark Rose <markrose@markrose.ca>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org,
+	asj@kernel.org,
+	boris@bur.io,
+	Mark Rose <markrose@markrose.ca>
+Subject: [PATCH v2] btrfs: fix divide by zero in the round-robin read policy
+Date: Thu, 10 Dec 2026 13:03:21 -0600
+Message-ID: <20261210190321.25900-1-markrose@markrose.ca>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210044539.111503-1-markrose@markrose.ca>
+References: <20261210044539.111503-1-markrose@markrose.ca>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -101,40 +98,132 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210044539.111503-1-markrose@markrose.ca> <87jylhxb8c.fsf@bur.io>
-In-Reply-To: <87jylhxb8c.fsf@bur.io>
-From: Mark Rose <markrose@markrose.ca>
-Date: Thu, 10 Dec 2026 13:03:51 -0600
-X-Gm-Features: Aa3M54rT6FyQiPd8KpV18Efa_DuDQXp-v1FOSDL2LxpVRnYMJV_kFISEfmF4ovU
-Message-ID: <CACiSN6U4CNiiT9XgqSj5qKfB_EDA5pXe3ynqOm=FD04g9K2yQw@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: fix divide by zero in the round-robin read policy
-To: Boris Burkov <boris@bur.io>
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, mason@kernel.org, 
-	asj@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 12:04=E2=80=AFPM Boris Burkov <boris@bur.io> wrote:
-> Thanks for the fix!
->
-> Rather than checking against U32_MAX, then rounding up to a sector and
-> checking again, you could just check the rounded value directly.
+btrfs_read_rr() divides by rr_min_contig_read >> sectorsize_bits.
+rr_min_contig_read is a u32, but btrfs_read_policy_store() and
+open_fs_devices() assign it an s64 parsed by memparse() without a range
+check, so "round-robin:4G" (or 4294967295, which rounds up to 4G) is
+stored as 0:
 
-And thanks for the review! This is my first kernel submission after using L=
-inux
-for nearly 28 years.
+  # echo round-robin:4G > /sys/fs/btrfs/<fsid>/read_policy
+  # cat /sys/fs/btrfs/<fsid>/read_policy
+  pid [round-robin:0] devid:1
 
-Checking only the rounded value misses one case: value is an s64 from
-memparse() and can be up to S64_MAX, and round_up() overflows near the
-top. "round-robin:9223372036854775807" rounds to S64_MIN, which passes
-"value > U32_MAX" and is stored as 0.
+and the next read of mirrored data oopses:
 
-A single check before rounding can cover both, since anything at or below
-it rounds up to at most U32_MAX:
+  Oops: divide error: 0000 [#1] SMP NOPTI
+  RIP: 0010:find_live_mirror+0x2d6/0x310
+  Call Trace:
+   btrfs_map_block
+   btrfs_submit_chunk
+   btrfs_submit_bbio
+   submit_one_bio
+   btrfs_readahead
 
-        if (value > round_down(U32_MAX, sectorsize))
-                return -EINVAL;
+The module parameter has a second route to the same division: it does
+not round the value up to the sector size, so booting with
+btrfs.read_policy=round-robin:1 also yields zero after the shift.
 
-I'll send a v2 in a moment.
+Reject values in the sysfs store that would round up past U32_MAX,
+checking before rounding to the sector size so that round_up() cannot
+overflow near S64_MAX, ignore values above U32_MAX with a warning when
+they come from the module parameter, and treat anything below one sector
+as one sector in btrfs_read_rr().
 
-(As with the patch, this analysis was done with an AI assistance, Claude.)
+The round-robin policy is only available with CONFIG_BTRFS_EXPERIMENTAL.
+
+Fixes: 6d7a9154955e ("btrfs: introduce RAID1 round-robin read balancing")
+Fixes: e426286cfa6f ("btrfs: configure read policy via module parameter")
+Signed-off-by: Mark Rose <markrose@markrose.ca>
+---
+
+Notes:
+    This was found by an AI-assisted review (Claude Opus 5.5 in Claude Code)
+    of an out-of-tree btrfs patch series that carries this code; the
+    assistant also wrote this fix and the reproducer.
+    
+    Tested in a QEMU guest on misc-next 3aaf85c188dd with
+    CONFIG_BTRFS_EXPERIMENTAL=y and a two-device RAID1 on loop devices:
+    "echo round-robin:4G > read_policy" followed by a read, and booting with
+    btrfs.read_policy=round-robin:1 followed by mount and a read. Without
+    the patch both oops in find_live_mirror(); with it the sysfs write fails
+    with -EINVAL, the boot parameter case mounts and reads normally, and
+    there are no warnings.
+    
+    v2:
+    - v1: https://lore.kernel.org/linux-btrfs/20261210044539.111503-1-markrose@markrose.ca/
+    - Replace the two U32_MAX checks around round_up() with a single
+      check against round_down(U32_MAX, sectorsize) before rounding
+      (Boris Burkov). Checking only the rounded value would miss inputs
+      within one sector of S64_MAX, where round_up() overflows to a
+      negative value that passes "> U32_MAX".
+    - Also tested round-robin:9223372036854775807, 9223372036854771713,
+      4294967295 and 4294963201 (rejected), 4294963200 and 1 (accepted,
+      1 rounds to 4096), with a read after each.
+
+ fs/btrfs/sysfs.c   | 10 ++++++++++
+ fs/btrfs/volumes.c | 17 +++++++++++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
+index 89b0a4ef40..2e409976ee 100644
+--- a/fs/btrfs/sysfs.c
++++ b/fs/btrfs/sysfs.c
+@@ -1328,6 +1328,16 @@ static ssize_t btrfs_read_policy_store(struct kobject *kobj,
+ 		if (value != -1) {
+ 			const u32 sectorsize = fs_devices->fs_info->sectorsize;
+ 
++			/*
++			 * rr_min_contig_read is a u32; a larger value would be
++			 * truncated (4G becomes 0) and btrfs_read_rr() would
++			 * divide by zero. Anything up to this limit rounds up
++			 * to at most U32_MAX, and checking before round_up()
++			 * keeps it from overflowing near S64_MAX.
++			 */
++			if (value > round_down(U32_MAX, sectorsize))
++				return -EINVAL;
++
+ 			if (!IS_ALIGNED(value, sectorsize)) {
+ 				u64 temp_value = round_up(value, sectorsize);
+ 
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index ecd814e336..7cd0b049ee 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -1304,8 +1304,15 @@ static int open_fs_devices(struct btrfs_fs_devices *fs_devices,
+ 		fs_devices->collect_fs_stats = true;
+ 
+ 	if (value) {
+-		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR)
+-			fs_devices->rr_min_contig_read = value;
++		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR) {
++			/* rr_min_contig_read is a u32, see btrfs_read_policy_store() */
++			if (value <= U32_MAX)
++				fs_devices->rr_min_contig_read = value;
++			else
++				btrfs_warn(NULL,
++	"read_policy: round-robin min contig read %lld too large, using default %u",
++					   value, BTRFS_DEFAULT_RR_MIN_CONTIG_READ);
++		}
+ 		if (fs_devices->read_policy == BTRFS_READ_POLICY_DEVID)
+ 			fs_devices->read_devid = value;
+ 	}
+@@ -6673,6 +6680,12 @@ static int btrfs_read_rr(const struct btrfs_chunk_map *map, int first, int num_s
+ 	total_reads = percpu_counter_sum(&fs_info->stats_read_blocks);
+ 	min_reads_per_dev = READ_ONCE(fs_info->fs_devices->rr_min_contig_read) >>
+ 						       fs_info->sectorsize_bits;
++	/*
++	 * The module parameter path does not round the value up to a sector,
++	 * so anything below one sector shifts down to zero: treat it as one.
++	 */
++	if (!min_reads_per_dev)
++		min_reads_per_dev = 1;
+ 
+ 	for (int index = 0, i = first; i < first + num_stripes; i++) {
+ 		stripes[index].devid = map->stripes[i].dev->devid;
+
+base-commit: 3aaf85c188dd26161e41380bc3247f8c98717cd3
+-- 
+2.56.1
+

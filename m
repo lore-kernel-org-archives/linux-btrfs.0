@@ -1,113 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897467;
-	b=P+Eq0kgmv4iKZIa5TJ3Osm67MgMxl3S1CNgcV8DgcTMR5GuzHcq5TXNWhh+YmJOnfnUw
-	 E0A8N9+6BJHS5Ebxu8D6NS6j8nItHUNeDrPPz61zcZw4MMsam8XxZ/02Wi0fpHZGqjYuw
-	 fFjOZzllpt78gM+QRN01+ml9EParx02i8yqCcsHKyzn6KSNUg81zYxPecuGqqpS+I0k7R
-	 nRKqQcA8hbtC7XUJdXWGrA0uP8Ne0B0g0LAB3M98xUPulJz16D2dRm5DhEpzcT3oKkXnX
-	 M0RsvawgNsK7U5tPmj9mhQ/GtwpnEyxElo0KKCh29OA+HOG+f67mbUC9j6XTMRHnl5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897467;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796899506;
+	b=TwQS59Tkq/ZKXCS5xNmpFZIgG5wXpfsfj/FuUtG2TRCwOsG0XLUoQ57JliYEt00TFIL0
+	 WanHe76rVgzeKTyShGYGNZTGLTnFETiYzcNSE33Rob22asP40dePtH5p4i2+NCj/qsg4m
+	 gT2SgqHqXR0H7u7jSWdRT8JcsqTYT5UjQHr4QATh71zE5gu5Fb2Y38ZxJuGQloyv3k+kt
+	 wRDdffW+7B56WK7JSffeZeepZX+CuE8DkPkfTJhXEZXXgih0EkbqNMYr7xo0Bwnrihd+1
+	 a6O9LBPUxMWLGsCZUzMEPND2/a+b8ZfRLql8Q2KvEz6XYX/+StXwLIQebr/0mUhEomQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-	b=IxXhAShMnRM/tuncBRgUAd86vKKGfBs8RNUWz8sMM3ZsSf8ATfvbXySCPyx0D3guazFi
-	 dSJZzNk/FYuD/SCxOAik3pAuavLOyrWAF/P3krsY5PK8hvzc2IJoew6cgJeYYYNOfsD30
-	 +ncMKsxRenkYs1vPwGPUiOivYNBzhhoho3xV5+AGUF7JQ3YzUI6CYw8ba8a2DTq5c4GP8
-	 RySk6wsYYC7nWvLYg1HegvoR6jJplTb3wRUbHpRnYKmTYW/Sx8E7TU8nPSXNmnJw1nWLa
-	 qtfmpD3TS/4FM3HWhDwTukKODLQAjy/E8v9pCq5h2uBy33XdRY3rQu86SpISDkfEEDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=EAJN/e5FJ07cFXq/q26G1mdXzni8ZdpQMQgXCbxbVgE=;
+	b=vobv427VQxDT9/MmJujSXjrkgAfZqJ4K/kFvM2LQIw/XwI3DYexLBQVIhBnzmTj8TEv1
+	 0+gjb4KhhbdgwAjpW6o6CrC/HyaxCQ/Qhoe7tIsfmdai4XNDF1QtyRsEBI/zkOquZClqj
+	 d/JS38WTskw4HQ2Hk1FZA58G1TaROeXTEHylv3YCcAS4C8YIJ9pLNP82NjYGhE0fAHTnk
+	 kHGY9OUCWlvELpMC/AZYbvRLSkuKFI5u/36uUmJqMTnDAjG2SVQIq/dAY0gWYaBk040Kb
+	 D56SEcaiTHyaIDPj6Br4Q1YOxa/HNIffoPaO7uEmvyqAOM24tnHhDrMWyj9RNGAoOnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HGhDqcOp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F313606A697
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 10:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F313606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA58C606A31D
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 10:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA58C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so14490795e9.2
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 02:11:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HGhDqcOp
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so15343905e9.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 02:45:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796899504; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lYQ23kQ1nQcPzabmw5n4kBylftmwPtvrby1R3DU1NcHTsJVOCoTiBF065V3YCCU6dA
+         A67E5YXY1kHNQqMazJgoAaC12LWsUzgY7bNo5FmbFbro3FCU1ZUKpiXsOWP6hSVXgTrZ
+         46gAMYk65mWisAekf9xFjhVLMUXjwvmHUtKtlc3nVjyK+NEeY23M6zfP+iQKI1Zye1d/
+         4s85xpA5lnXS+uy5z1ka/lTi5krzXLDaec4gRct3emZ+07/Xweb8tcrzrUQD6322tnOa
+         cuo2/VY15srciBIjri47+75If1v7gBM+E27aDPS8hYGtnF8CmXHp+1DmavSO/J0Y+hsU
+         P0rQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EAJN/e5FJ07cFXq/q26G1mdXzni8ZdpQMQgXCbxbVgE=;
+        fh=aTXIhzECS4HB8Y8ZdzYgV5RXHibgMXB08Cbd+L+IvH8=;
+        b=J22bJrimIzzqocutZjLZoPv7y3xx+CfKhPsk/ePBg1/Ddm3yMiiKmiEtKlIKvvglFs
+         /VmLKHT91bQMpHvrAoPf/ZTME4qZmHin/7htznGIWZ8tYYUBrRThAsF31P6cBC6tLZ4u
+         54yeVpoZzOi26OdjHubH0CngR3YyfHpw+YKF0C/QrHWBd3TWVSe+18r8x5jQbuQJmiuo
+         7BX9NcQDZj0K/S2iilnGoyxfAtjzAVSnPP7Ih0Mvv9Y/d93vBZG7pMI5hXtu4JpeYSf2
+         ZNce2O0AIaZy/T6WnTo61mPgmTX2jDP0IVp+/qMyIk5r42qPi/3aE9+o+zYwZL7R4CI3
+         pt1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897464; x=1797502264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-        b=DR+e9uAkM3jV9AiS7s8lIfog+BkpD3s5RI718Yzibd2qgxLwUquNfmVm5y8NgszXkc
-         ejMb0ChNiwYXkXBkPe4EU4c+qGZguQT3W3T6ouGgS0Xs/ToC5Q0aalEfeVhDhabFGChh
-         AUexVzaqw4mraIm4bp5Ej+HC87tyQwIlYe1NPPT8K37cIoTS9JJp9OwV5cqZlNiSRWzU
-         TQyNEu9zoLlEAbeOfbvEEz/gTGVUpVnVJGmebUtg3R++zxXGbKOtYpz5HJIDHxxSXxiY
-         D+pgMkbeGZRZHbutyaVM+wtrEkHIaWby1e49OKyOkn2i1Xkzsh9eSFjLVK+VJRWpzl4f
-         iMsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897464; x=1797502264;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796899504; x=1797504304; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-        b=2kLEkdfYrpZftFHyMvNhbjga9dd8x6ugbYPGmmiP4ZFAOv17BNPqzloyHilXlnmTVx
-         7GeLpooeLN1ZfOgPuHxZ12xKj5QhRGKSwn7c/ay7yJDn983yijV7szueeeYGqYqn8dLx
-         s4gGbGKPfQfAsJrZXAWMYwMu1ssiKImyEaslos/L2qllJCzXuUY9GcOe5TyMkxWcwPsz
-         rGvqL4X9rC39lGOrN1EqHUiy3harg/ximjQ9kOGyzu8rV8VGrjas+uFpWy1Fd7QrOohS
-         9HXoph2wNjWdvydsfKxnDeQPGdordR0tL4lBMoT2fD2Jsrn9UsBP40p8QlJJtPoYFXm1
-         rN5Q==
-X-Forwarded-Encrypted: i=1; AL+hErGhWjGcs7qxyQl3QGQXXMBEtKIZwF7mz5hhS0pfjIzlORk42MwXSKPqdm3s0OIozjSrrSK+gozzUXC29Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yr9z32wVmD7tlh0HieXnn4v4aX8J/Bm9MJNdyxqvUPNdAKkf6
-	kFxtA/7p6309qjNfMQCDCqSy+Iw4MvgasPX/RkIOhkac6TH9MNz7AmVt
-X-Gm-Gg: AZFdTZdnjyj0URCNpXjKzzFAmVxO26tvNwRdnhYvM8G56JpaSPNBYsq5tPMLAfzAcar
-	EP6/Q8nDQFJQTs0bqeNsv7ph/iv3vEsT9KfOgvk2bOe8HMH15uSsHvmmbOVnsKAdwjXlg1MqnUp
-	Y2xp9HX03uloB4/rHoWn3vHYiNnlel7zirDduvefh4t4eyT76Oh0LXLUk3jI1J0QZLPDLw/pX9O
-	FqMIMAl9YEuDcJRe1IqR9D02uJGia9pTdYJc6MeUAHJPD3Edxn0erJg2JYgvDf7wgtfrgS76Nyd
-	aYBeSJPbkS86FLOzmq7ip6+H2swFv6gCJlhOLBCXEvDc0uHRVxcRYQgX5fqM+g3tQkM4b/aHZJY
-	M2S2oLOGlGNF94fefUZ5bKmO9uFC0MbnrgnrDdx2r0/WRBvY3Jd/PWrQPU1tfJkiIZfJmWX9G+N
-	cWXnZnaKQKGn7KWhKjWqlK7wwElbKP2wYbEWOlyjbYmjPmSiVqnUry6jPR3w2JihB6mc78iTP2I
-	m8UgIj7xg5MzOdyrNuBPTz38gHD5e/VBEumEnE/adoTOunA47YAl8vWmE3GyMYJEsFCwt4jpfjm
-	KW7UtqQeyOC+GBqND5yo8zn0Da1iKm8/HiDUy3nWyC5v6OiTZhPxYJGwaA+okJw3Fw==
-X-Received: by 2002:a05:600c:290b:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bc0ed37829mr73997745e9.30.1796897463373;
-        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc24306bf5sm2024535e9.11.2026.12.10.02.11.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:11:00 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand
- <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
- <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-Message-ID: <20261210101100.143fade6@pumpkin>
-In-Reply-To: <20261209163830.476066-10-jthoughton@google.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
-	<20261209163830.476066-10-jthoughton@google.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=EAJN/e5FJ07cFXq/q26G1mdXzni8ZdpQMQgXCbxbVgE=;
+        b=HGhDqcOpnvllZQCW+QdyGVqM9ePMixFfvG9M1ydw02GDNMaXvADX8DMum1V00xgCPK
+         3EjS+/eQWRa68lsOJJXbVeaH5RsQivQEwISGkLGqAE9f4+zqy43GCjQqV4oH4OHxyhPl
+         qDnzmKz1Gsuf2qCUtZd4D99nou44EBRkoFB73ZXKSW/uwbbsaKWznWCK1skFCcPLlMbA
+         +zyzNLK/CQMt0RWthRz8bQN4RIEjXpWeaSoFepVDluUqZcQ3AvgN0S1S2awRjjdkt9nM
+         CM7Vd8oorCKRUvDFNVpVGI0m3jg/50qXJIUVkQJDbX4ktAVrJvY2eEeR8s5Op0Wny09u
+         Q2pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796899504; x=1797504304;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EAJN/e5FJ07cFXq/q26G1mdXzni8ZdpQMQgXCbxbVgE=;
+        b=ChCuUNMhq1xkk/YclLDWd57Kw5KzY+A2kl1S2adR0SiyGQRb++7G5rQgGyf83poQAC
+         4i+MurB50Kb/kW1V/ho2wf8pHemxXRpeTB7iyxRC0Rs0esBAVe9p3pQE1xSY8/BO3XN3
+         RrMySA7m9d0W1q974NuPKCKFlszH34T4mwnG0knsCJfz6RBC/svgp12tBz4U07+H6klS
+         mTOACaMl5fPn3OZQI4jyv6kCKrhIvM4JHOtQie1GGkjTZXkemJ96F915P+puE9UjMprj
+         d3m3y5z0KJoP0QnX7awtk6VZ8A9/3zKT889Og4E0SOPboH9nWeblw9y7ZLzzvaGBj5cB
+         wuhw==
+X-Gm-Message-State: APuU4Z8imOQ351OOTsfnkT6EJ/pubj6leJQViDoCcdgp0+opAxLJMnCC
+	SjRBsUOeqzcPXRuu9bGr/GUlXgnLkpQC68QvFmJdgY2GozyVfCDlki4/e/MeglZL1AJ3Q0zSBfM
+	lVj11l7FIMVvjcAJSjGdPnyZKe1Fyan+Zr4sgYR/eGg==
+X-Gm-Gg: AZFdTZew8AzvACvbZypqBldAeMUPZPtRcjeyqdZRa+qefsiW0r4HRVQGS9gh76ckzni
+	6LioXSYjGMfnvZ9GEiaJRsm6a7ZAZLyFijhPBSLmAb0GAwDkz9mTOJCIniAGX0Hn8ptChILfkB5
+	+9TaUGFTta3uu4FyU7tS7OO0uRteop62XnCFP8nuE4wZKP563iLBEfzupIJaJJ35hcoC1K7+7Og
+	WKzzqtg4cAIa3wYG5KBJbmDmoXVeLLoJmjssXsHDfPJZF7v1FKLIz/KrE160CTHkgZDAIHuDtW3
+	qdneAdpto7GepnGtJHXQ/KGpPt3jFBy5NK928RQ9wsNHf9LbqXHw5crGoYkMdxnYIY8t28hXsi/
+	sTVGhyi02b3NQB5zW+f+ZIW95AKbTtrnUhSXzwA/6p9+KyaIyc9qzxjUKrqtdZpnde/Tex52U03
+	bmfkSHpNonxfV+Dz4X1aheR+dLQtFbjCwyzA==
+X-Received: by 2002:a05:600c:1d8e:b0:4bb:e402:33b9 with SMTP id
+ 5b1f17b1804b1-4bc0ed41079mr110142975e9.12.1796899504239; Thu, 10 Dec 2026
+ 02:45:04 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -117,87 +103,141 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
+In-Reply-To: <06241ebabae1513e11304ed0f4f1c5f191dea5f9.1796693183.git.wqu@suse.com>
+From: Daniel Vacek <neelx@suse.com>
+Date: Thu, 10 Dec 2026 11:44:53 +0100
+X-Gm-Features: Aa3M54rCoAE6biAa2hqG7aox1Xs8tdH8Z1IdzRYaFNmF6VUIP038F6sr4N1IhbQ
+Message-ID: <CAPjX3FdB-Zz4BTsN8yN7SOuq2hJEkf2xNx5sF8K=9753Ya8eKA@mail.gmail.com>
+Subject: Re: [PATCH v2] btrfs: tree-checker: ensure chunk stripes layout
+ matches the profile
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed,  9 Dec 2026 16:38:29 +0000
-James Houghton <jthoughton@google.com> wrote:
-
-> uaccess_without_mm() is inlined into every user copy, including every
-> copy_{to,from}_user() call site on architectures that inline user copies
-> (such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-> adds either a __bug_table entry or an inline slowpath call.
-> 
-> Keep the NULL current->mm check inline, but move the warning into a
-> single out-of-line, __cold function, uaccess_warn_without_mm().
-> 
-> The trade-off is that only the first offending access in the system
-> warns, rather than the first one from each call site. The stack trace
-> still identifies the caller, and the access is refused either way.
-
-This also adds a function call to a code which might otherwise not
-contain one - so reducing the number of registers available.
-
-David
-
-> 
-> Compared to the base of this series (vmlinux total size):
-> 
->                       inline WARN_ON_ONCE()    out-of-line warning
->   x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
->   arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
->   riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
->   ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
->   arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
->   s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
->   loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
-> 
-> This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
-> loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
-> (-7 B) and ppc64 (-423 B).
-> 
-> Signed-off-by: James Houghton <jthoughton@google.com>
+On Tue, 8 Dec 2026 at 02:27, Qu Wenruo <wqu@suse.com> wrote:
+> For multi-stripe profiles (everything other than SINGLE), they all have
+> some requirements on where the stripe can land:
+>
+> - For DUP, all stripes should be on the same device
+>
+> - For RAID*, all stripes should be on different devices
+>
+> Add such check to tree-checker, so that we can reject stupid chunk
+> layout, e.g. RAID1C3 with all stripes on the same device.
+>
+> Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+> Link: https://lore.kernel.org/linux-btrfs/20261207140632.2586581-1-piyus@iiitd.ac.in/
+> Signed-off-by: Qu Wenruo <wqu@suse.com>
 > ---
->  include/linux/uaccess.h | 8 +++++++-
->  lib/usercopy.c          | 6 ++++++
->  2 files changed, 13 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> index 067f919e4732..bb8f5a111b3f 100644
-> --- a/include/linux/uaccess.h
-> +++ b/include/linux/uaccess.h
-> @@ -25,9 +25,15 @@
->   * that keeps user addresses belonging to a specific mm must check
->   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
->   */
-> +void __cold uaccess_warn_without_mm(void);
-> +
->  static __always_inline bool uaccess_without_mm(void)
+> Changelog:
+> v2:
+> - Fix the condition before calling valid_stripes()
+>   As partially remapped chunks can still have stripes, but will skip the
+>   valid_stripes() checks.
+>
+>   Change the check to "num_stripes" so that partially remapped chunks
+>   will still go through the devid checks.
+> ---
+>  fs/btrfs/accessors.h    |  4 ++--
+>  fs/btrfs/tree-checker.c | 47 +++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 49 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
+> index 8938357fcb40..4f35c46bf1a1 100644
+> --- a/fs/btrfs/accessors.h
+> +++ b/fs/btrfs/accessors.h
+> @@ -187,7 +187,7 @@ BTRFS_SETGET_STACK_FUNCS(stack_chunk_sub_stripes, struct btrfs_chunk,
+>  BTRFS_SETGET_STACK_FUNCS(stack_stripe_devid, struct btrfs_stripe, devid, 64);
+>  BTRFS_SETGET_STACK_FUNCS(stack_stripe_offset, struct btrfs_stripe, offset, 64);
+>
+> -static inline struct btrfs_stripe *btrfs_stripe_nr(struct btrfs_chunk *c, int nr)
+> +static inline struct btrfs_stripe *btrfs_stripe_nr(const struct btrfs_chunk *c, int nr)
 >  {
-> -	return WARN_ON_ONCE(!current->mm);
-> +	if (likely(current->mm))
-> +		return false;
-> +	/* Warn out of line to keep inlined user copies small. */
-> +	uaccess_warn_without_mm();
-> +	return true;
+>         unsigned long offset = (unsigned long)c;
+>
+> @@ -215,7 +215,7 @@ static inline void btrfs_set_stripe_offset_nr(struct extent_buffer *eb,
 >  }
->  
->  /*
-> diff --git a/lib/usercopy.c b/lib/usercopy.c
-> index 9146c729c47a..3d547ecb74df 100644
-> --- a/lib/usercopy.c
-> +++ b/lib/usercopy.c
-> @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
->  EXPORT_SYMBOL(_copy_to_user);
->  #endif
->  
-> +void __cold uaccess_warn_without_mm(void)
+>
+>  static inline u64 btrfs_stripe_devid_nr(const struct extent_buffer *eb,
+> -                                        struct btrfs_chunk *c, int nr)
+> +                                       const struct btrfs_chunk *c, int nr)
+>  {
+>         return btrfs_stripe_devid(eb, btrfs_stripe_nr(c, nr));
+>  }
+> diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+> index 89eaf7e724a5..eee3c089129d 100644
+> --- a/fs/btrfs/tree-checker.c
+> +++ b/fs/btrfs/tree-checker.c
+> @@ -956,6 +956,48 @@ static bool valid_stripe_count(u64 profile, u16 num_stripes, u16 sub_stripes)
+>         }
+>  }
+>
+> +static u64 get_stripe_devid(const struct extent_buffer *leaf,
+> +                           const struct btrfs_chunk *chunk,
+> +                           u16 stripe_nr)
 > +{
-> +	WARN_ON_ONCE(1);
+> +       if (leaf)
+> +               return btrfs_stripe_devid_nr(leaf, chunk, stripe_nr);
+> +       return btrfs_stack_stripe_devid(btrfs_stripe_nr(chunk, stripe_nr));
 > +}
-> +EXPORT_SYMBOL(uaccess_warn_without_mm);
 > +
->  /**
->   * check_zeroed_user: check if a userspace buffer only contains zero bytes
->   * @from: Source address, in userspace.
+> +static bool valid_stripes(const struct extent_buffer *leaf,
+> +                         const struct btrfs_chunk *chunk,
+> +                         u64 type, u16 num_stripes)
+> +{
+> +       /* Dup stripes should be on the same device. */
+> +       if (type & BTRFS_BLOCK_GROUP_DUP)
+> +               return get_stripe_devid(leaf, chunk, 0) ==
+> +                      get_stripe_devid(leaf, chunk, 1);
+> +
+> +       /*
+> +        * Other multi-device raid profiles should all have their stripes
+> +        * on different devices.
+> +        */
+> +       if (type & (BTRFS_BLOCK_GROUP_RAID0 |
+> +                   BTRFS_BLOCK_GROUP_RAID56_MASK |
+> +                   BTRFS_BLOCK_GROUP_RAID1_MASK |
+> +                   BTRFS_BLOCK_GROUP_RAID10)) {
+> +               for (int cur = 0; cur < num_stripes; cur++) {
 
+Just a nit, `cur` could begin with 1. Other than that, it looks good to me.
+
+Reviewed-by: Daniel Vacek <neelx@suse.com>
+
+Thanks.
+
+> +                       const u64 cur_devid =
+> +                               get_stripe_devid(leaf, chunk, cur);
+> +
+> +                       for (int prev = 0; prev < cur; prev++) {
+> +                               const u64 prev_devid =
+> +                                       get_stripe_devid(leaf, chunk, prev);
+> +
+> +                               if (prev_devid == cur_devid)
+> +                                       return false;
+> +                       }
+> +               }
+> +       }
+> +       return true;
+> +}
+> +
+>  /*
+>   * The common chunk check which could also work on super block sys chunk array.
+>   *
+> @@ -1143,6 +1185,11 @@ int btrfs_check_chunk_valid(const struct btrfs_fs_info *fs_info,
+>                         type & BTRFS_BLOCK_GROUP_PROFILE_MASK);
+>                 return -EUCLEAN;
+>         }
+> +       if (unlikely(num_stripes && !valid_stripes(leaf, chunk, type, num_stripes))) {
+> +               chunk_err(fs_info, leaf, chunk, logical,
+> +                         "invalid stripe(s) found for type 0x%llx", type);
+> +               return -EUCLEAN;
+> +       }
+>
+>         return 0;
+>  }
+> --
+> 2.56.1
+>
+>

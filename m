@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936907;
-	b=PhykK8I0bn5GgVAm1W5fIp58ECqI4TG9OYWqA9B8cWy7xIewV3L2xW2+VwOvjM8HfcQV
-	 afbLJCt6qU6CgjQ/rXAEMcZrWCuKnTYwOkaIVWuh6u0H7RFNdf0Y+XEcHmXdLnle5qZ+9
-	 cYaDWc42nXH8lkm4TELhIny7+BSBqLeS40aYRJN4FOstJLkAoCGpVTmhSqXSSSdyjLe3W
-	 M3uTR2oUWR6OzWeO9y6FheVjfbox/jXhv6qn4bfMqP+yElTjGhUgAZJNZrrwVicRKWk50
-	 e8WJ/0oyF2mZfGs3V/x121y0tTsSFY32bFk7fpWWlpE+d/22KhHxzsdta9AH73PJBYw==
+	t=1796936971;
+	b=2wWPMZ1DuIXSvCu1oNSiGw2w9az0nSOoO68nqXyoMDKkB+N7vjZzqQvIBPkVeC2wY94t
+	 XNVg778aMXdBlcVjN6FuORkfOEMFjhlKI8nlyrDw7d23cock4NP1KRTjnTtKXADw1jRzT
+	 ZgCI8dYeQd/H+Q3Iv2qZBlPtUyEkO0ZjizTQYvFvSklvuHgAzHtfCbnwCR++E3cSrRG/I
+	 xTJ3pvHaiC5v9MNLRBlttTQUcvqziG5QIEYWiwn9tuh6W7XtTdpQtDfb9vkNPeWKf+zFZ
+	 hU7OpqNf47L8idGNvCRXNssdRkH/gJ8RqFcsmYM32FX+rlqowR4ZymJG/P/RQT6cBag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
-	b=E0LxjGz9iLbn+BcmJEP/VtQNMoA7Ms7GBK+65YeUfagezRJxPp88m+9zVno9hXbjM2dZ
-	 Fe3LQncaUVkRLVTIyWWda6WFN3llxb6MOlobXESjZUTri8nlQ30kPlSkh/E5IVFQTO6DG
-	 MLLD8+FhaQnKeuGRApRlc3NsNzuTb7KvWHhfptN6ea5Kkx8fKBtiTwPxOugiI7CyrwgZ0
-	 nDaHKQvO77vAZNgM1mjDojkus8HOdaeu+InKxMoDXnuA0sLNmS/2XU40xP/RLF/EIroZm
-	 G94CGzKItLMucssL3P+23KLcsg9073D7SVpKYr+tADYQVdY3fkEmXwk1NV4LKtg1TIQ==
+	bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
+	b=L4hXrqS7vx2gL1ySHl6YXzVLJFkpz5+NmWRWWcEesY3UwxvwPzS8IBd82I9L3utfoZUj
+	 CFyQvljpHUH0Ml8cMKbO2mJLcew/+bMNnMQkkvipgh0pqj7zxDraJY/CPFpAk/JsHxMYf
+	 EsiVltzwXTPPBI2ROPphZs5wd9nGZHbNpW7wntRECANZAb23L6a9Z2VuYwZSmLjvOrk99
+	 3+8j4o+mKv1LDDJVfHtIDvVcAHIP9uxKttDo4CuUFW+mbvzzYhWqtbNcWeJN8w5eGtNtt
+	 0xquG9op9iLW+IXvqPvAo8bVmeV3A21JY2rv8+xFaz/8Su9OAxc+8FjS3WGMEmOg2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XQNGa7M7;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YCS8W1T2;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F804606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 21:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F804606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94B5606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 21:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94B5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XQNGa7M7
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c553eed3da8so38886566b.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 13:08:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YCS8W1T2
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so56580266b.1
+        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 13:09:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796936905; x=1797541705; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796936969; x=1797541769; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
-        b=XQNGa7M7BHHFiEY+Cs1/ZUZVjLUzu7e7HsHBgQAFjYtw947x5zQ0B3rcY2DyfhmuVu
-         U+DTbtadpmyTJopxd5vh/96640rQHKubSbk5NY9Qz+G4JGipr9QeqzL95TiFoNn7WuY3
-         3fNQ1bHxV6PASM3M1FksbRWcHljQis5UV/tzRq8Upe9OJgwUuznX2yy4I+2Em0g1xvuf
-         EA09F64doEcaqAg4MZPDi+mB3yVeeJVuix5DJUFfPVvqGsgIfzNPs5JMeL44CyEIHFl3
-         lfgSKkQ+tXuLdJ5Wn9Xv/IZTBjpsurL/1fCREqiaDM3HGUfw4l8EK2ETwYWsiY+NL375
-         q1bg==
+        bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
+        b=YCS8W1T2g07WFJ9nExddAi/W9trgmAYVNZhis+inISLqDSDsNn3f41UaE+zA9kJRAn
+         n0OLwkrmzRJNJP8L7gDmTg9Eenln7dZusKuCcOfMWOwLjnikSNbUkHA48+1Vhd4cXH3j
+         uYHrSN8mkdM0eeZudsW7P7bKvZWOBM9qBQ0dNdzUd/Bd2QhI5GSt7o1PU4vi2GGrNlVM
+         0EtWe4vSSh1ZzcnUt515A23GVqHsXFVlTwTalQV4IVPTtgc8E+YYlKGMtQXPxY5zd8oR
+         YfwCar0DQztKgDZ2QcpTJ1w9dsjIhwfrWd+C14UJT2keo5mjMgkWOq+k/6JkhJ9TQY+4
+         Ud+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936905; x=1797541705;
+        d=1e100.net; s=20260707; t=1796936969; x=1797541769;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
-        b=fukbaOFP98ExaJctpJ7VLvKmnnCoXLmj6M3ct5M/ScnAFotUpaobO3MruNOgCGcBII
-         Q3xxIbhahs/xQyKRA+5R8hPgTxsQaR1V4fqG59jHbj/N9hABZDw6P0AHPefc4k6cUppr
-         0XaFxrdDkxnVdc27ymr1a98CSlViW/tsVNkVEiocIo6ogZaI8sQEv0MoxR0gQoeGSSTY
-         ezrPUWkdNfCeD1JbB+sCoV8KXOsZJdGTzQ/Zw+3uv1gjiCswDHXTBQR6vZjoHCDwKE+Z
-         mxGDK6Jy7mHrtMcOga4CNzcchWEOqsTqu3Knn8vjYsO5cdnAX4/8c3/Fopvv7Kh0fTLN
-         aneA==
-X-Forwarded-Encrypted: i=1; AL+hErEfFnhHnwrf9MiavVKOUliuc3kRIh2W6iDJUfVsVQlOJ8VOwZReDP/WARl5t5sia2DdR78K8teW39UO3A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p013yBCSLVTmgB8eMSouzNKZAuEVYLs+BQYYTsYuyZhhQZ2Z9
-	EXhVOXwsViBAOs8byF1bs/Cene+mvbZ2N5zcQBurMlyzmhFOkmXceXzCYGHHzqs+6noAa5pyUur
-	ZexE+9Vs=
-X-Gm-Gg: AZFdTZf3KW281NwyCPn7rAlfBNBI3xDym49oRd1M6a0Pxg5H+u/cVKHtIrZVoyb0rS3
-	OW8ko8cLwplJ7tlwxXlp8iuz7WQ4wP4w62eYWL/Tyxmj//lIF/tI5P2HNSm/Z25wJzJ7jVlJ77u
-	LvOCSpeBEVFNR77HDYGyeXmca2SKwOB7tZOUQyz+bGa7GjYocW8QWov2Ih+3N/Gd7KHY6FyTfFW
-	hZEpozWrzf/TP1SZATRYG50i7zsgRd7HaQ46J62ALl4GHskcDNDGYZUDt/U+UlEv7/IKHvSNodE
-	SFUyF267SjUOZAcyCPUMbkLaefCgtwAHAP3HU3FhVW1wsULa0nC4N99MmkSqyK8gnyAFNxwO5Hk
-	qE8xJPfR+M7eh+rwFZPdEMWn0QSkMGVIDGwpvY5puvBnM68eyrAr74JslRzv2zxg5oF6auZGmq0
-	yy00xamLWQfX/yX3Bkhz3vXjMDyq/rP3jxV0r4UZXIFzIFBaNyGMi3FJe9lNIxLNRlf64QtMl7c
-	vR2RNGf9y2A++VPb0fB6/Pls5YM3QyCFF+D1N8g0q85LUZPWHEeBPTwbe/onIpwq75u04OsdRtK
-	8L0+uY3b0o9pHbg+dg+gjA==
-X-Received: by 2002:a17:907:3e0a:b0:c50:4983:5d8c with SMTP id a640c23a62f3a-c55d1183346mr32876466b.34.1796936905019;
-        Thu, 10 Dec 2026 13:08:25 -0800 (PST)
+        bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
+        b=biLLRA46a75a35xVmASdl+x8DKLiGIbsFWuZY6gGW3AawtSwKdBO98SgGQnGhDuK1j
+         pPQWkHVGx2vXvRSsxaDtFs5VArVoEenLMBfxeragYmZa0lxP9FeVUErRZEF3d1scrQgg
+         FhcdUF1SvyrqOXVnpdcpd3rLbiFnZhoEc0IKm51Xmr81eZtru5nUpzv3QX49hqksv3D4
+         3bXPQeb1J4ut/gPtg6I5Zc2StMOAt5Wq58AtDq3S5INTdKIECErkv/z5RgYhRbNTmAs7
+         LyU5BDrpzyKY+I4Dudd+giNEUyHURPR7WnbJXBgzuIn1OpPb9Z4kHUU4wGh41poUlFQu
+         yMng==
+X-Forwarded-Encrypted: i=1; AL+hErGdv6ZEtN4+JDpd+wING3p0ZFrX9UNoVl9yejIZUF/w7j1STD7/VqIj9XwL4JJgYkU/iFtoCJ9Zgo7lnQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZBlZgnzkXYm5SVNbNwVjOzLDbxKdfU5pSth1dP2jG5d0JFzZo
+	bx51Xn32UQj6gpyNkb3uS7knSsGQtvSS4kGQBAiibops/YJu4YPF+9GA9wUkymCWXpnblvkADP3
+	qB+x1uc4=
+X-Gm-Gg: AZFdTZdRIgts5+fpWlKWonzZ7bmW+TaiNbQyzbb1BlA1JJzwfEiFlss6g0XvbJWtMmE
+	KutL6TIPPHg6Nt7buxWwdS+A5M3odHn+2MeBnQZ1AERtMwtVNOgwywu8LvFi2xUXaLmwXo7G9vQ
+	0wpLcW8NkbI5cEH1bbiw+wjsSNsAnqwvzMvpQMH2R9ZzYEmAGgNfWJfB8r6614uFZKy54XHZ7n6
+	lmJcQoEnN0VPsHm8/gT/Ja5cgZ2H06L3JTbQq1m4m9dSgyKpLx6S41tR+/UW8Db4Lj4ypIOkjCN
+	ZnR12cDfG4Z8oZEEH56geom78qVo42T6lS2MMQRTJdxZA8Bus/9LZwzWTqJZYUxrVB+bKlZW3r1
+	cUQleyRvYl1lIdfUn5aEBazbfsc5Z8taIXsBlImAsXH3DDu6YFUter5ys6GQcORGXYldpH/G31e
+	miPIeCMejUpEuW2a99g3zqEVsmQ8sGFSIzjkdcwbb0OG99B+Bf5+ucz+xAFQA/aDU2fGMa/XWaQ
+	5k/mTLvLfoOhT+zknf2G+0Iady1gij8t1AP24jdusHOcxghehXxm9jG5GAJgaM3VdqU9n04iIkN
+	PMwkSZEkFdfk4oRaVXdu2Uzvu0WgTOxLH3YK3AXDJQ8=
+X-Received: by 2002:a17:906:99d4:b0:c55:5ddb:d245 with SMTP id a640c23a62f3a-c55d11f80c8mr28441366b.39.1796936968997;
+        Thu, 10 Dec 2026 13:09:28 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f28429eesm152638b3a.49.2026.12.10.13.08.22
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca8cc9sm112702a12.24.2026.12.10.13.09.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 13:08:23 -0800 (PST)
-Message-ID: <fe56ba83-1284-431b-bd22-56b0442aaadc@suse.com>
-Date: Fri, 11 Dec 2026 07:38:18 +1030
+        Thu, 10 Dec 2026 13:09:28 -0800 (PST)
+Message-ID: <830a19e5-9d14-4bf8-9377-3f9cc50bac2b@suse.com>
+Date: Fri, 11 Dec 2026 07:39:24 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -93,10 +93,10 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: fix race between removing a qgroup and sysfs
- access
+Subject: Re: [PATCH] btrfs: remove obsolete tree_root check from
+ btrfs_remove_ordered_extent()
 To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <ffb49b107b0173961c3b217702a86170d27eb934.1796924502.git.fdmanana@suse.com>
+References: <94a9fd3ab28432d8cfa788472eff2ffe4530e8e8.1796933734.git.fdmanana@suse.com>
 Content-Language: en-US
 From: Qu Wenruo <wqu@suse.com>
 Autocrypt: addr=wqu@suse.com; keydata=
@@ -123,159 +123,81 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <ffb49b107b0173961c3b217702a86170d27eb934.1796924502.git.fdmanana@suse.com>
+In-Reply-To: <94a9fd3ab28432d8cfa788472eff2ffe4530e8e8.1796933734.git.fdmanana@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/11 04:36, fdmanana@kernel.org 写道:
+在 2026/12/11 06:46, fdmanana@kernel.org 写道:
 > From: Filipe Manana <fdmanana@suse.com>
 > 
-> Sashiko reported that we have a race between freeing a qgroup (which
-> happens when disabling qgroups, in an error path when enabling qgroups and
-> during unmount and when removing a qgroup) and accessing qgroup sysfs
-> files:
+> In btrfs_remove_ordered_extent(), we skip calling
+> btrfs_delalloc_release_metadata() when the inode belongs to the tree root.
+> This check was historically needed for free space cache inodes, which live
+> in the tree root and did not follow the normal delalloc metadata
+> reservation path.
 > 
->    CPU 0 (qgroup removal)              CPU 1 (sysfs access)
->    ----------------------              --------------------
->                                        [sysfs operation]
->                                          kobject_get(&qgroup->kobj);
->    btrfs_free_qgroup_config()
->      btrfs_sysfs_del_one_qgroup()
->        kobject_put(&qgroup->kobj);
->      kfree(qgroup);
->                                          kobject_put(&qgroup->kobj);
->                                          qgroup_release()
->                                            memset(&qgroup->kobj, 0, ...);
+> Write support for free space cache inodes has been removed recently, so
+> they no longer reach the delalloc or ordered extent paths, and no other
+> inode in fs_info->tree_root (such as the btree inode) uses ordered
+> extents. Therefore the check:
 > 
-> The problem is that we kfree the qgroup while someone else is still
-> holding a reference on its kobject.
+>     if (root != fs_info->tree_root) {
+>         ...
+>     }
 > 
-> Fix this by initializing the qgroup's kobject when inserting it into the
-> rbtree, having btrfs_sysfs_add_one_qgroup() and
-> btrfs_sysfs_del_one_qgroup() only add/remove the sysfs entry, and dropping
-> the kobject reference with kobject_put() instead of calling kfree()
-> directly. This way qgroup_release() frees the qgroup once its reference
-> count drops to 0 instead of zeroing the kobject with memset().
+> always evaluates to true.
 > 
-> Link: https://sashiko.dev/#/bug/linux-53782f02-9e26-4c3d-b2de-467c4f019609
-> Fixes: 49e5fb46211d ("btrfs: qgroup: export qgroups in sysfs")
+> Remove the obsolete check and release delalloc metadata unconditionally,
+> matching btrfs_clear_delalloc_extent(). This was forgotten in commit
+> 86ba02e70d84 ("btrfs: stop special-casing free space inodes in the
+> delalloc accounting").
+> 
 > Signed-off-by: Filipe Manana <fdmanana@suse.com>
 
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 
 Thanks,
 Qu
-
 > ---
->   fs/btrfs/qgroup.c |  5 +++--
->   fs/btrfs/sysfs.c  | 24 ++++++++++++------------
->   fs/btrfs/sysfs.h  |  1 +
->   3 files changed, 16 insertions(+), 14 deletions(-)
+>   fs/btrfs/ordered-data.c | 17 +++++++----------
+>   1 file changed, 7 insertions(+), 10 deletions(-)
 > 
-> diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-> index ab382f41957f..41553298f227 100644
-> --- a/fs/btrfs/qgroup.c
-> +++ b/fs/btrfs/qgroup.c
-> @@ -219,6 +219,7 @@ static struct btrfs_qgroup *add_qgroup_rb(struct btrfs_fs_info *fs_info,
->   	INIT_LIST_HEAD(&prealloc->dirty);
->   	INIT_LIST_HEAD(&prealloc->iterator);
->   	INIT_LIST_HEAD(&prealloc->nested_iterator);
-> +	btrfs_sysfs_init_qgroup(prealloc);
+> diff --git a/fs/btrfs/ordered-data.c b/fs/btrfs/ordered-data.c
+> index ec8ca1ee7967..ff031320aa14 100644
+> --- a/fs/btrfs/ordered-data.c
+> +++ b/fs/btrfs/ordered-data.c
+> @@ -644,6 +644,7 @@ void btrfs_remove_ordered_extent(struct btrfs_ordered_extent *entry)
+>   	struct btrfs_root *root = btrfs_inode->root;
+>   	struct btrfs_fs_info *fs_info = root->fs_info;
+>   	struct rb_node *node;
+> +	u64 release;
+>   	bool pending;
 >   
->   	return prealloc;
->   }
-> @@ -683,7 +684,7 @@ void btrfs_free_qgroup_config(struct btrfs_fs_info *fs_info)
->   		__del_qgroup_rb(qgroup);
->   		spin_unlock(&fs_info->qgroup_lock);
->   		btrfs_sysfs_del_one_qgroup(fs_info, qgroup);
-> -		kfree(qgroup);
-> +		kobject_put(&qgroup->kobj);
->   		spin_lock(&fs_info->qgroup_lock);
->   	}
->   	spin_unlock(&fs_info->qgroup_lock);
-> @@ -1923,7 +1924,7 @@ int btrfs_remove_qgroup(struct btrfs_trans_handle *trans, u64 qgroupid)
->   	 * the mutex kernfs_mutex through kernfs_remove_by_name_ns().
->   	 */
->   	btrfs_sysfs_del_one_qgroup(fs_info, qgroup);
-> -	kfree(qgroup);
-> +	kobject_put(&qgroup->kobj);
->   out:
->   	mutex_unlock(&fs_info->qgroup_ioctl_lock);
->   	return ret;
-> diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
-> index 51ad79220057..71a823acf71e 100644
-> --- a/fs/btrfs/sysfs.c
-> +++ b/fs/btrfs/sysfs.c
-> @@ -2420,7 +2420,7 @@ static void qgroup_release(struct kobject *kobj)
->   {
->   	struct btrfs_qgroup *qgroup = container_of(kobj, struct btrfs_qgroup, kobj);
+>   	btrfs_lockdep_acquire(fs_info, btrfs_trans_pending_ordered);
+> @@ -651,17 +652,13 @@ void btrfs_remove_ordered_extent(struct btrfs_ordered_extent *entry)
+>   	spin_lock(&btrfs_inode->lock);
+>   	btrfs_mod_outstanding_extents(btrfs_inode, -1);
+>   	spin_unlock(&btrfs_inode->lock);
+> -	if (root != fs_info->tree_root) {
+> -		u64 release;
 >   
-> -	memset(&qgroup->kobj, 0, sizeof(*kobj));
-> +	kfree(qgroup);
->   }
->   
->   static const struct kobj_type qgroup_ktype = {
-> @@ -2429,26 +2429,28 @@ static const struct kobj_type qgroup_ktype = {
->   	.default_groups = qgroup_groups,
->   };
->   
-> +void btrfs_sysfs_init_qgroup(struct btrfs_qgroup *qgroup)
-> +{
-> +	kobject_init(&qgroup->kobj, &qgroup_ktype);
-> +}
-> +
->   int btrfs_sysfs_add_one_qgroup(struct btrfs_fs_info *fs_info,
->   				struct btrfs_qgroup *qgroup)
->   {
->   	struct kobject *qgroups_kobj = fs_info->qgroups_kobj;
-> -	int ret;
->   
->   	if (btrfs_is_testing(fs_info))
->   		return 0;
-> -	if (qgroup->kobj.state_initialized)
-> +	if (qgroup->kobj.state_in_sysfs)
->   		return 0;
->   	if (!qgroups_kobj)
->   		return -EINVAL;
->   
-> -	ret = kobject_init_and_add(&qgroup->kobj, &qgroup_ktype, qgroups_kobj,
-> -			"%hu_%llu", btrfs_qgroup_level(qgroup->qgroupid),
-> -			btrfs_qgroup_subvolid(qgroup->qgroupid));
-> -	if (ret < 0)
-> -		kobject_put(&qgroup->kobj);
-> +	ASSERT(qgroup->kobj.state_initialized);
->   
-> -	return ret;
-> +	return kobject_add(&qgroup->kobj, qgroups_kobj, "%hu_%llu",
-> +			   btrfs_qgroup_level(qgroup->qgroupid),
-> +			   btrfs_qgroup_subvolid(qgroup->qgroupid));
->   }
->   
->   void btrfs_sysfs_del_qgroups(struct btrfs_fs_info *fs_info)
-> @@ -2512,10 +2514,8 @@ void btrfs_sysfs_del_one_qgroup(struct btrfs_fs_info *fs_info,
->   	if (btrfs_is_testing(fs_info))
->   		return;
->   
-> -	if (qgroup->kobj.state_initialized) {
-> +	if (qgroup->kobj.state_in_sysfs)
->   		kobject_del(&qgroup->kobj);
-> -		kobject_put(&qgroup->kobj);
+> -		if (test_bit(BTRFS_ORDERED_ENCODED, &entry->flags))
+> -			release = entry->disk_num_bytes;
+> -		else
+> -			release = entry->num_bytes;
+> -		btrfs_delalloc_release_metadata(btrfs_inode, release,
+> -						test_bit(BTRFS_ORDERED_IOERR,
+> -							 &entry->flags));
 > -	}
->   }
+> +	if (test_bit(BTRFS_ORDERED_ENCODED, &entry->flags))
+> +		release = entry->disk_num_bytes;
+> +	else
+> +		release = entry->num_bytes;
+> +	btrfs_delalloc_release_metadata(btrfs_inode, release,
+> +					test_bit(BTRFS_ORDERED_IOERR, &entry->flags));
 >   
->   /*
-> diff --git a/fs/btrfs/sysfs.h b/fs/btrfs/sysfs.h
-> index 05498e5346c3..06ce6e775ac8 100644
-> --- a/fs/btrfs/sysfs.h
-> +++ b/fs/btrfs/sysfs.h
-> @@ -41,6 +41,7 @@ int btrfs_sysfs_add_space_info_type(struct btrfs_space_info *space_info);
->   void btrfs_sysfs_remove_space_info(struct btrfs_space_info *space_info);
->   void btrfs_sysfs_update_devid(struct btrfs_device *device);
->   
-> +void btrfs_sysfs_init_qgroup(struct btrfs_qgroup *qgroup);
->   int btrfs_sysfs_add_one_qgroup(struct btrfs_fs_info *fs_info,
->   				struct btrfs_qgroup *qgroup);
->   void btrfs_sysfs_del_qgroups(struct btrfs_fs_info *fs_info);
+>   	percpu_counter_add_batch(&fs_info->ordered_bytes, -entry->num_bytes,
+>   				 fs_info->delalloc_batch);
 

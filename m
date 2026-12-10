@@ -1,93 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936351;
-	b=AQthsCGH8R4TNw3/F1dtxBT0YmUnY1haNhdlnT3SXwUfxIj4k90PRM+2VtGMQSX7PPkk
-	 r8MweYboHsfjyarI8g+UER5M6kjDbJDbkxk5WZihw4VQ0lFIf3AoT5H5WjBqSMJE58t2L
-	 V5rR6MFwusNQzUe1ecIGu82yE1ECGCJVSr3tvO6Rjq9bNWxivR4quxmi77Lk7Z1OwOces
-	 HPqI0qW7m4Le36gwlmJsFnlZfZOOP6MrkngpJVWbG8NJuj+ufrzMwYDK5dkpkvhYZ/mZH
-	 s0MnGDe2VM4iiQiGhIq0PJXSNT2O4i4YgHkEAno/QcWVfhhvRbiQs0YDAqTeWvecwrw==
+	t=1796936907;
+	b=PhykK8I0bn5GgVAm1W5fIp58ECqI4TG9OYWqA9B8cWy7xIewV3L2xW2+VwOvjM8HfcQV
+	 afbLJCt6qU6CgjQ/rXAEMcZrWCuKnTYwOkaIVWuh6u0H7RFNdf0Y+XEcHmXdLnle5qZ+9
+	 cYaDWc42nXH8lkm4TELhIny7+BSBqLeS40aYRJN4FOstJLkAoCGpVTmhSqXSSSdyjLe3W
+	 M3uTR2oUWR6OzWeO9y6FheVjfbox/jXhv6qn4bfMqP+yElTjGhUgAZJNZrrwVicRKWk50
+	 e8WJ/0oyF2mZfGs3V/x121y0tTsSFY32bFk7fpWWlpE+d/22KhHxzsdta9AH73PJBYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iz0gBsXsMQwV/38Zj1nnWU5Z3wAskwLRPcUP/dcDC5w=;
-	b=fLuE/AbwgYG8/pYtPiE47Gv3G3F5TbC0iunU5bWMRPdjN4mJhpZtvpbw8qAmKw+yaFDz
-	 p+jC8DW5z/VPZeuFizRiW+uSEA9nezGnHXnalso2R7ft9Cub4et+iaZJpB+snMXm0YttR
-	 LNoIP4B451okNLFRsxnxdReJpCfuABwRrZmWg2g9E1tuzZJyXQEaOdCHpO/LDkHZyo8Y/
-	 6R7Mk6/Hf2u4IKkPD61t93mexPqKJlx3ItkOX6VupLnKQew+ZgQml+z6SzAVF2BOHkSeu
-	 nlBru1d8GmNar+hiHnSTzlAYJsrE0AUi35D9ooZSuB/DwR9LRA2WRIxFjwD/EBvzTcQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
+	b=E0LxjGz9iLbn+BcmJEP/VtQNMoA7Ms7GBK+65YeUfagezRJxPp88m+9zVno9hXbjM2dZ
+	 Fe3LQncaUVkRLVTIyWWda6WFN3llxb6MOlobXESjZUTri8nlQ30kPlSkh/E5IVFQTO6DG
+	 MLLD8+FhaQnKeuGRApRlc3NsNzuTb7KvWHhfptN6ea5Kkx8fKBtiTwPxOugiI7CyrwgZ0
+	 nDaHKQvO77vAZNgM1mjDojkus8HOdaeu+InKxMoDXnuA0sLNmS/2XU40xP/RLF/EIroZm
+	 G94CGzKItLMucssL3P+23KLcsg9073D7SVpKYr+tADYQVdY3fkEmXwk1NV4LKtg1TIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=markrose.ca;
-	spf=pass smtp.mailfrom=markrose.ca;
-	dkim=pass header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=fmhCp0GN;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XQNGa7M7;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC12606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 20:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC12606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=markrose.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=markrose.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F804606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 21:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F804606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=fmhCp0GN
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so55847b3a.3
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 12:59:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XQNGa7M7
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c553eed3da8so38886566b.1
+        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 13:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=markrose.ca; s=google; t=1796936351; x=1797541151; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iz0gBsXsMQwV/38Zj1nnWU5Z3wAskwLRPcUP/dcDC5w=;
-        b=fmhCp0GNGk/NeG2dRa7PhLwCD4214Hwy2w9G/wxv9UOLYW5p+xjqu+iUKtrc/VaWgW
-         94dwAzQ3qv/pidwvKCVdYr9JY+97W0MBV30KW5DwUC9wyNc650YpozKgt0/9c0LpPqh3
-         kCG/PrDFrDU8/UaMSHzfnBU85mUhO21GnYAgI=
+        d=suse.com; s=google; t=1796936905; x=1797541705; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
+        b=XQNGa7M7BHHFiEY+Cs1/ZUZVjLUzu7e7HsHBgQAFjYtw947x5zQ0B3rcY2DyfhmuVu
+         U+DTbtadpmyTJopxd5vh/96640rQHKubSbk5NY9Qz+G4JGipr9QeqzL95TiFoNn7WuY3
+         3fNQ1bHxV6PASM3M1FksbRWcHljQis5UV/tzRq8Upe9OJgwUuznX2yy4I+2Em0g1xvuf
+         EA09F64doEcaqAg4MZPDi+mB3yVeeJVuix5DJUFfPVvqGsgIfzNPs5JMeL44CyEIHFl3
+         lfgSKkQ+tXuLdJ5Wn9Xv/IZTBjpsurL/1fCREqiaDM3HGUfw4l8EK2ETwYWsiY+NL375
+         q1bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936351; x=1797541151;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iz0gBsXsMQwV/38Zj1nnWU5Z3wAskwLRPcUP/dcDC5w=;
-        b=qbvPAWEVHvrwcvprKbQeuHhINZofG0wVR2zYzWAQEJw7kuX0cRRirGwcZZYSPfMYQJ
-         bpKUwKuUWhWG1RD2skkECsUk6hVzbLmi2L54FGqaGTTvBRgeuOv+tsTCrdKpkx3mtYwT
-         TuDAe4jGCuwFBk73opRe7m8b/Hk7TDkgdHFuFYq6jN1E4m9IqNW2x8F8SetHt/qVsZyg
-         XLuIPDVdZeXq7KR865RniHpwx6572/lj6S8vKS/f++pTGt7wRnN/VCNWuSUC0hol2ybJ
-         MYw11ftzCHfZxO3paUW6o/aUg0g2+GA9lGXtDEYmojdS7HEY8JJhq1/c/AyPtZD/EuSw
-         Tg1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZRts+8oFJpJbx0pGMdjB0kc5+JLhWwaHF3bxTL0b6shkpT2Wg2BtL8eGSMDuDZPb0PTUuv5d/UpgCpw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkidH1bK4lxvbqbJkTJsWTGJLJViidjqikA3L8FQhZQgNYQIzc
-	8vnlINmEtQtYIch2ZDHrtXJRyM2imJMRxPuPrbJKWTs9gSPHQ6DcavpBlJdht/e0oBw=
-X-Gm-Gg: AZFdTZevZvfqNO/Z39VrpXJ1GFgzMD/buNRw2pT4q/c8bCVMP06i/J3Uc4oDqR4ODg3
-	W57KZqnNeul12Hxxh7ZFR/xk+tBzlKvkEVr1/j4oleP8EHIFeEEM1Alvrlf6D0+U6VUvaJ1azg7
-	6zdevPSPX9nseKPEz54qLvUEdpnSukQ8qwITIGxFD3Hw5AjH7lS6Zvi8EuPK8cS9y0u64W5qmIO
-	RWoW0AGIj79j/ylLZ8uay93MeT7GoDHJ1b4PVhONOAtStXNB4iW/OWVx0ENVRqZhwVj2vekiR9f
-	BXs9ilGSpLsyK0UotK90uXttmIM13Qq1cQ1TV/mYL/me8s9snTa7AQODxwnkjtbyzTV1WEFgHC7
-	NxpncCJBTe9Qho/jyNBqnMFn/A2kAUYjHv0jvO/mgaf9meZgPMYYMW75hVnivWcD8hS+9rd1Dc6
-	B7x1BBblVHMw6iELREoqeFdRpWr39QCF2g3KBgVE8yQEqpgHb8zDKFXPAVygbOieTp9zDx3SUrx
-	LVAc4HQpW5diGt3wA3xbwIx6RdkRhSzbybqrc9yO2iyyoYuxYmpsppCrsBU9dXMtFIjDK4j2RD/
-	9vkGs93YalKXy34yM0ZTLovTSXZSZZFbIupvAfcKjaTdlKCzMhVfww==
-X-Received: by 2002:a17:90b:3c43:b0:3b5:9d6a:ff85 with SMTP id 98e67ed59e1d1-3b8ba80cb86mr265222a91.60.1796936350603;
-        Thu, 10 Dec 2026 12:59:10 -0800 (PST)
-Received: from mark-precision7750.localdomain ([44.32.181.45])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc43a4b3sm109844a91.4.2026.12.10.12.59.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:59:10 -0800 (PST)
-From: Mark Rose <markrose@markrose.ca>
-To: dsterba@suse.com,
-	linux-btrfs@vger.kernel.org
-Cc: mason@kernel.org,
-	asj@kernel.org,
-	boris@bur.io,
-	Mark Rose <markrose@markrose.ca>
-Subject: [PATCH v3] btrfs: fix divide by zero in the round-robin read policy
-Date: Thu, 10 Dec 2026 14:58:31 -0600
-Message-ID: <20261210205831.309091-1-markrose@markrose.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210044539.111503-1-markrose@markrose.ca>
-References: <20261210044539.111503-1-markrose@markrose.ca>
+        d=1e100.net; s=20260707; t=1796936905; x=1797541705;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZXuw4/iyB7W0fj0SwCE1NikioU6Nz0ktyHsVn3Oe9/Y=;
+        b=fukbaOFP98ExaJctpJ7VLvKmnnCoXLmj6M3ct5M/ScnAFotUpaobO3MruNOgCGcBII
+         Q3xxIbhahs/xQyKRA+5R8hPgTxsQaR1V4fqG59jHbj/N9hABZDw6P0AHPefc4k6cUppr
+         0XaFxrdDkxnVdc27ymr1a98CSlViW/tsVNkVEiocIo6ogZaI8sQEv0MoxR0gQoeGSSTY
+         ezrPUWkdNfCeD1JbB+sCoV8KXOsZJdGTzQ/Zw+3uv1gjiCswDHXTBQR6vZjoHCDwKE+Z
+         mxGDK6Jy7mHrtMcOga4CNzcchWEOqsTqu3Knn8vjYsO5cdnAX4/8c3/Fopvv7Kh0fTLN
+         aneA==
+X-Forwarded-Encrypted: i=1; AL+hErEfFnhHnwrf9MiavVKOUliuc3kRIh2W6iDJUfVsVQlOJ8VOwZReDP/WARl5t5sia2DdR78K8teW39UO3A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9p013yBCSLVTmgB8eMSouzNKZAuEVYLs+BQYYTsYuyZhhQZ2Z9
+	EXhVOXwsViBAOs8byF1bs/Cene+mvbZ2N5zcQBurMlyzmhFOkmXceXzCYGHHzqs+6noAa5pyUur
+	ZexE+9Vs=
+X-Gm-Gg: AZFdTZf3KW281NwyCPn7rAlfBNBI3xDym49oRd1M6a0Pxg5H+u/cVKHtIrZVoyb0rS3
+	OW8ko8cLwplJ7tlwxXlp8iuz7WQ4wP4w62eYWL/Tyxmj//lIF/tI5P2HNSm/Z25wJzJ7jVlJ77u
+	LvOCSpeBEVFNR77HDYGyeXmca2SKwOB7tZOUQyz+bGa7GjYocW8QWov2Ih+3N/Gd7KHY6FyTfFW
+	hZEpozWrzf/TP1SZATRYG50i7zsgRd7HaQ46J62ALl4GHskcDNDGYZUDt/U+UlEv7/IKHvSNodE
+	SFUyF267SjUOZAcyCPUMbkLaefCgtwAHAP3HU3FhVW1wsULa0nC4N99MmkSqyK8gnyAFNxwO5Hk
+	qE8xJPfR+M7eh+rwFZPdEMWn0QSkMGVIDGwpvY5puvBnM68eyrAr74JslRzv2zxg5oF6auZGmq0
+	yy00xamLWQfX/yX3Bkhz3vXjMDyq/rP3jxV0r4UZXIFzIFBaNyGMi3FJe9lNIxLNRlf64QtMl7c
+	vR2RNGf9y2A++VPb0fB6/Pls5YM3QyCFF+D1N8g0q85LUZPWHEeBPTwbe/onIpwq75u04OsdRtK
+	8L0+uY3b0o9pHbg+dg+gjA==
+X-Received: by 2002:a17:907:3e0a:b0:c50:4983:5d8c with SMTP id a640c23a62f3a-c55d1183346mr32876466b.34.1796936905019;
+        Thu, 10 Dec 2026 13:08:25 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f28429eesm152638b3a.49.2026.12.10.13.08.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 13:08:23 -0800 (PST)
+Message-ID: <fe56ba83-1284-431b-bd22-56b0442aaadc@suse.com>
+Date: Fri, 11 Dec 2026 07:38:18 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -97,132 +92,190 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: fix race between removing a qgroup and sysfs
+ access
+To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
+References: <ffb49b107b0173961c3b217702a86170d27eb934.1796924502.git.fdmanana@suse.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <ffb49b107b0173961c3b217702a86170d27eb934.1796924502.git.fdmanana@suse.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-btrfs_read_rr() divides by rr_min_contig_read >> sectorsize_bits.
-rr_min_contig_read is a u32, but btrfs_read_policy_store() and
-open_fs_devices() assign it an s64 parsed by memparse() without a range
-check, so "round-robin:4G" (or 4294967295, which rounds up to 4G) is
-stored as 0:
 
-  # echo round-robin:4G > /sys/fs/btrfs/<fsid>/read_policy
-  # cat /sys/fs/btrfs/<fsid>/read_policy
-  pid [round-robin:0] devid:1
 
-and the next read of mirrored data oopses:
+在 2026/12/11 04:36, fdmanana@kernel.org 写道:
+> From: Filipe Manana <fdmanana@suse.com>
+> 
+> Sashiko reported that we have a race between freeing a qgroup (which
+> happens when disabling qgroups, in an error path when enabling qgroups and
+> during unmount and when removing a qgroup) and accessing qgroup sysfs
+> files:
+> 
+>    CPU 0 (qgroup removal)              CPU 1 (sysfs access)
+>    ----------------------              --------------------
+>                                        [sysfs operation]
+>                                          kobject_get(&qgroup->kobj);
+>    btrfs_free_qgroup_config()
+>      btrfs_sysfs_del_one_qgroup()
+>        kobject_put(&qgroup->kobj);
+>      kfree(qgroup);
+>                                          kobject_put(&qgroup->kobj);
+>                                          qgroup_release()
+>                                            memset(&qgroup->kobj, 0, ...);
+> 
+> The problem is that we kfree the qgroup while someone else is still
+> holding a reference on its kobject.
+> 
+> Fix this by initializing the qgroup's kobject when inserting it into the
+> rbtree, having btrfs_sysfs_add_one_qgroup() and
+> btrfs_sysfs_del_one_qgroup() only add/remove the sysfs entry, and dropping
+> the kobject reference with kobject_put() instead of calling kfree()
+> directly. This way qgroup_release() frees the qgroup once its reference
+> count drops to 0 instead of zeroing the kobject with memset().
+> 
+> Link: https://sashiko.dev/#/bug/linux-53782f02-9e26-4c3d-b2de-467c4f019609
+> Fixes: 49e5fb46211d ("btrfs: qgroup: export qgroups in sysfs")
+> Signed-off-by: Filipe Manana <fdmanana@suse.com>
 
-  Oops: divide error: 0000 [#1] SMP NOPTI
-  RIP: 0010:find_live_mirror+0x2d6/0x310
-  Call Trace:
-   btrfs_map_block
-   btrfs_submit_chunk
-   btrfs_submit_bbio
-   submit_one_bio
-   btrfs_readahead
+Reviewed-by: Qu Wenruo <wqu@suse.com>
 
-The module parameter has a second route to the same division: it does
-not round the value up to the sector size, so booting with
-btrfs.read_policy=round-robin:1 also yields zero after the shift.
+Thanks,
+Qu
 
-Reject values in the sysfs store that would round up past U32_MAX,
-checking before rounding to the sector size so that round_up() cannot
-overflow near S64_MAX, ignore values above U32_MAX with a warning when
-they come from the module parameter, and treat anything below one sector
-as one sector in btrfs_read_rr().
-
-The round-robin policy is only available with CONFIG_BTRFS_EXPERIMENTAL.
-
-Fixes: 6d7a9154955e ("btrfs: introduce RAID1 round-robin read balancing")
-Fixes: e426286cfa6f ("btrfs: configure read policy via module parameter")
-Reviewed-by: Boris Burkov <boris@bur.io>
-Signed-off-by: Mark Rose <markrose@markrose.ca>
----
-
-Notes:
-    This was found by an AI-assisted review (Claude Opus 5.5 in Claude Code)
-    of an out-of-tree btrfs patch series that carries this code; the
-    assistant also wrote this fix and the reproducer.
-    
-    Tested in a QEMU guest on misc-next 3aaf85c188dd with
-    CONFIG_BTRFS_EXPERIMENTAL=y and a two-device RAID1 on loop devices:
-    "echo round-robin:4G > read_policy" followed by a read, and booting with
-    btrfs.read_policy=round-robin:1 followed by mount and a read. Without
-    the patch both oops in find_live_mirror(); with it the sysfs write fails
-    with -EINVAL, the boot parameter case mounts and reads normally, and
-    there are no warnings.
-    
-    v2:
-    - v1: https://lore.kernel.org/linux-btrfs/20261210044539.111503-1-markrose@markrose.ca/
-    - Replace the two U32_MAX checks around round_up() with a single
-      check against round_down(U32_MAX, sectorsize) before rounding
-      (Boris Burkov). Checking only the rounded value would miss inputs
-      within one sector of S64_MAX, where round_up() overflows to a
-      negative value that passes "> U32_MAX".
-    - Also tested round-robin:9223372036854775807, 9223372036854771713,
-      4294967295 and 4294963201 (rejected), 4294963200 and 1 (accepted,
-      1 rounds to 4096), with a read after each.
-    
-    v3:
-    - v2: https://lore.kernel.org/linux-btrfs/20261210190321.25900-1-markrose@markrose.ca/
-    - Pare the code comments down to the essentials (Boris Burkov).
-    - Add Boris's Reviewed-by. No functional change.
-
- fs/btrfs/sysfs.c   |  7 +++++++
- fs/btrfs/volumes.c | 14 ++++++++++++--
- 2 files changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
-index 89b0a4ef40..a05863f099 100644
---- a/fs/btrfs/sysfs.c
-+++ b/fs/btrfs/sysfs.c
-@@ -1328,6 +1328,13 @@ static ssize_t btrfs_read_policy_store(struct kobject *kobj,
- 		if (value != -1) {
- 			const u32 sectorsize = fs_devices->fs_info->sectorsize;
- 
-+			/*
-+			 * Values up to this limit still fit in the u32
-+			 * rr_min_contig_read after round_up().
-+			 */
-+			if (value > round_down(U32_MAX, sectorsize))
-+				return -EINVAL;
-+
- 			if (!IS_ALIGNED(value, sectorsize)) {
- 				u64 temp_value = round_up(value, sectorsize);
- 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index ecd814e336..86c6c61d20 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -1304,8 +1304,15 @@ static int open_fs_devices(struct btrfs_fs_devices *fs_devices,
- 		fs_devices->collect_fs_stats = true;
- 
- 	if (value) {
--		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR)
--			fs_devices->rr_min_contig_read = value;
-+		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR) {
-+			/* rr_min_contig_read is a u32 */
-+			if (value <= U32_MAX)
-+				fs_devices->rr_min_contig_read = value;
-+			else
-+				btrfs_warn(NULL,
-+	"read_policy: round-robin min contig read %lld too large, using default %u",
-+					   value, BTRFS_DEFAULT_RR_MIN_CONTIG_READ);
-+		}
- 		if (fs_devices->read_policy == BTRFS_READ_POLICY_DEVID)
- 			fs_devices->read_devid = value;
- 	}
-@@ -6673,6 +6680,9 @@ static int btrfs_read_rr(const struct btrfs_chunk_map *map, int first, int num_s
- 	total_reads = percpu_counter_sum(&fs_info->stats_read_blocks);
- 	min_reads_per_dev = READ_ONCE(fs_info->fs_devices->rr_min_contig_read) >>
- 						       fs_info->sectorsize_bits;
-+	/* The module parameter is not rounded up to a sector. */
-+	if (!min_reads_per_dev)
-+		min_reads_per_dev = 1;
- 
- 	for (int index = 0, i = first; i < first + num_stripes; i++) {
- 		stripes[index].devid = map->stripes[i].dev->devid;
-
-base-commit: 3aaf85c188dd26161e41380bc3247f8c98717cd3
--- 
-2.56.1
+> ---
+>   fs/btrfs/qgroup.c |  5 +++--
+>   fs/btrfs/sysfs.c  | 24 ++++++++++++------------
+>   fs/btrfs/sysfs.h  |  1 +
+>   3 files changed, 16 insertions(+), 14 deletions(-)
+> 
+> diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+> index ab382f41957f..41553298f227 100644
+> --- a/fs/btrfs/qgroup.c
+> +++ b/fs/btrfs/qgroup.c
+> @@ -219,6 +219,7 @@ static struct btrfs_qgroup *add_qgroup_rb(struct btrfs_fs_info *fs_info,
+>   	INIT_LIST_HEAD(&prealloc->dirty);
+>   	INIT_LIST_HEAD(&prealloc->iterator);
+>   	INIT_LIST_HEAD(&prealloc->nested_iterator);
+> +	btrfs_sysfs_init_qgroup(prealloc);
+>   
+>   	return prealloc;
+>   }
+> @@ -683,7 +684,7 @@ void btrfs_free_qgroup_config(struct btrfs_fs_info *fs_info)
+>   		__del_qgroup_rb(qgroup);
+>   		spin_unlock(&fs_info->qgroup_lock);
+>   		btrfs_sysfs_del_one_qgroup(fs_info, qgroup);
+> -		kfree(qgroup);
+> +		kobject_put(&qgroup->kobj);
+>   		spin_lock(&fs_info->qgroup_lock);
+>   	}
+>   	spin_unlock(&fs_info->qgroup_lock);
+> @@ -1923,7 +1924,7 @@ int btrfs_remove_qgroup(struct btrfs_trans_handle *trans, u64 qgroupid)
+>   	 * the mutex kernfs_mutex through kernfs_remove_by_name_ns().
+>   	 */
+>   	btrfs_sysfs_del_one_qgroup(fs_info, qgroup);
+> -	kfree(qgroup);
+> +	kobject_put(&qgroup->kobj);
+>   out:
+>   	mutex_unlock(&fs_info->qgroup_ioctl_lock);
+>   	return ret;
+> diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
+> index 51ad79220057..71a823acf71e 100644
+> --- a/fs/btrfs/sysfs.c
+> +++ b/fs/btrfs/sysfs.c
+> @@ -2420,7 +2420,7 @@ static void qgroup_release(struct kobject *kobj)
+>   {
+>   	struct btrfs_qgroup *qgroup = container_of(kobj, struct btrfs_qgroup, kobj);
+>   
+> -	memset(&qgroup->kobj, 0, sizeof(*kobj));
+> +	kfree(qgroup);
+>   }
+>   
+>   static const struct kobj_type qgroup_ktype = {
+> @@ -2429,26 +2429,28 @@ static const struct kobj_type qgroup_ktype = {
+>   	.default_groups = qgroup_groups,
+>   };
+>   
+> +void btrfs_sysfs_init_qgroup(struct btrfs_qgroup *qgroup)
+> +{
+> +	kobject_init(&qgroup->kobj, &qgroup_ktype);
+> +}
+> +
+>   int btrfs_sysfs_add_one_qgroup(struct btrfs_fs_info *fs_info,
+>   				struct btrfs_qgroup *qgroup)
+>   {
+>   	struct kobject *qgroups_kobj = fs_info->qgroups_kobj;
+> -	int ret;
+>   
+>   	if (btrfs_is_testing(fs_info))
+>   		return 0;
+> -	if (qgroup->kobj.state_initialized)
+> +	if (qgroup->kobj.state_in_sysfs)
+>   		return 0;
+>   	if (!qgroups_kobj)
+>   		return -EINVAL;
+>   
+> -	ret = kobject_init_and_add(&qgroup->kobj, &qgroup_ktype, qgroups_kobj,
+> -			"%hu_%llu", btrfs_qgroup_level(qgroup->qgroupid),
+> -			btrfs_qgroup_subvolid(qgroup->qgroupid));
+> -	if (ret < 0)
+> -		kobject_put(&qgroup->kobj);
+> +	ASSERT(qgroup->kobj.state_initialized);
+>   
+> -	return ret;
+> +	return kobject_add(&qgroup->kobj, qgroups_kobj, "%hu_%llu",
+> +			   btrfs_qgroup_level(qgroup->qgroupid),
+> +			   btrfs_qgroup_subvolid(qgroup->qgroupid));
+>   }
+>   
+>   void btrfs_sysfs_del_qgroups(struct btrfs_fs_info *fs_info)
+> @@ -2512,10 +2514,8 @@ void btrfs_sysfs_del_one_qgroup(struct btrfs_fs_info *fs_info,
+>   	if (btrfs_is_testing(fs_info))
+>   		return;
+>   
+> -	if (qgroup->kobj.state_initialized) {
+> +	if (qgroup->kobj.state_in_sysfs)
+>   		kobject_del(&qgroup->kobj);
+> -		kobject_put(&qgroup->kobj);
+> -	}
+>   }
+>   
+>   /*
+> diff --git a/fs/btrfs/sysfs.h b/fs/btrfs/sysfs.h
+> index 05498e5346c3..06ce6e775ac8 100644
+> --- a/fs/btrfs/sysfs.h
+> +++ b/fs/btrfs/sysfs.h
+> @@ -41,6 +41,7 @@ int btrfs_sysfs_add_space_info_type(struct btrfs_space_info *space_info);
+>   void btrfs_sysfs_remove_space_info(struct btrfs_space_info *space_info);
+>   void btrfs_sysfs_update_devid(struct btrfs_device *device);
+>   
+> +void btrfs_sysfs_init_qgroup(struct btrfs_qgroup *qgroup);
+>   int btrfs_sysfs_add_one_qgroup(struct btrfs_fs_info *fs_info,
+>   				struct btrfs_qgroup *qgroup);
+>   void btrfs_sysfs_del_qgroups(struct btrfs_fs_info *fs_info);
 

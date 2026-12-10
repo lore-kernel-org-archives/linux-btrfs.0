@@ -1,96 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862453;
-	b=AFvx84zh+AMH7CnQJQ2j4hRw6O+QpA/Ovgqs461pbwbGdVyO5ZGQxSG14OLfKioIud/W
-	 Ml42oJi6NiCBXWnsZoKrG5Sp3JqidOaPkPO/zyNBkANJF56y25iZBy1wGYC4zrq4WQpkr
-	 X4fN/im2JhJV55DGibUVtC3fD7NNkoSgginmi6ro2etZIsuJaPVNmGZS3QmQSwhhw0vqr
-	 3RiN3jgfUooB8i5J9VfgQHHWtrPgp9ogZn4XEktFILpfit5Xhr/9V+Z+01ET9tjhCyorq
-	 Kkxqref/K2p9OaGju4D+cduXNZjohTzfcnmmuawiih6asOfOCxnNOeaHygAzv5N7suw==
+	t=1796865460;
+	b=urULJeXNeV1/mP9jtYCUkPEAFmKtTgRE3lZZjBOUrMyOzLNRJpzdCAsY6Bax2lDpIkV0
+	 pH8MAgbdj8sFP9zgoHU95lH8o+VmuRrTRw+daodyk88bnyCOWIkx4PEY9pyLdnlTjrZ86
+	 V7GYiYGLIJRNC8WJvnud2FPo8+ElOIZuBekP/qHNqievlqKrX5YZQXGS0ZG7AAH8tghcD
+	 yEcJS/KU0gsmMBooXwnefrXbfX5G/7iwcp5asHxWpfbYG66ShlEl+DdkamMDwzjgBNqxr
+	 PRD4QDx3UBA0YCTaVzfGuYJ6BUxcvqbtNfvKbBXZAUpNYf4EOI4crlb25HnNOiBoWDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
-	b=AmYTK6gi8EqjJ0KGLEaoQPcJIppixH/Ud9xBuQVY7oT5XQsCMz9dX/S+P6IZ9dp/DuoV
-	 Lp4nO4Iqgznje5JpOzz90JbUb/I0wywPEmwArQT7G4jhUxDHEMJ8SaJOtQVfV+vJ4umWx
-	 NaXcQVAX14KGDbRnbVi7zHH0kCD0vmTNhRphjQ4gEqOS826QAgOzBStJr3ZWQxAdqRUJg
-	 H30LgvMKIvLrU7xZ9f/QP7ou9rA3RTZ81analhd0uVoY7S6WwUA0fspfYmrR6whfNp4KW
-	 A8a9wktEooyaQjLXHHlJI3wCoH4eGeqJzi3VnWPJpFfFaW7lr4lZKmGSlTfAxT0gyaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865460;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BIUDK6AxFZX0J1crVxuoNWymnxCpC0dcCQNpHH/S1DA=;
+	b=VU18ENv7e8QS9/CFWC9K9a9hoRnRhaKvz/+6xJboWOtv5EID5BU43V81Vv57UrklGhiW
+	 grPTkqNISr58uPU826WzAi1k9+2qwtcb6Vb0JPq6/BKFJL/gD7pAAKvbUlt0iClRdq+uK
+	 lYX10qg2sLwYYtCNeX+WREfMyCc3Ry+bZ2RQvE/oGbl8MpylfsLI/o0XkNPRTDVZ3V4Fa
+	 7PJrsb7uxtkbJcNESK7UiAg1EGL8v0Hv+XMdtGIJXj/0SngpZqyGA2shXTyFENvMzKnWO
+	 anv+1Ab34V8QPrqexLY6osPiuexC9i+syXSNwu0unQBMjLA0/lOuO3Gx4Mro2YlZV1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tlAxJGqA;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=BWhrjbsn;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=X2s4iqem;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E90606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E90606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B183606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 01:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B183606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tlAxJGqA
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b2d14968c9so11964367b3.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 16:27:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796862452; x=1797467252; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
-        b=tlAxJGqAjlPKqN9dAvCiANFiqjXWDAf5Vw1meqaJZz2kcsD7YaphQdUkzwrs7Dahir
-         dxAI/1KNiWE5y6o4R2kUeo4Kwan5cDv+vozcfuybPdmmlUkT+S5RsXn5QfATSdNwR7DX
-         TRPmB91DTmsrcNPNVJ2oY2KzpyNvxlRqghP4c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862452; x=1797467252;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
-        b=fYjsQltfGZfZMFV/14WJSw9Tn4I3IIcK9IXWfrkPRB242YSMJNl58ICJiQ7oQfgrPj
-         JVJnYQCTBWwP4Wq0a4VfMYs5hZpPdiVVcwatcqPauFyOf/YE+3N2ZQ7sBg/oPScubxOp
-         dUSXXPuhiXBkF7m71ilefMfY6T0788slZpRexGeXixI6BpYHq4encNflf2JGmwIy5hpW
-         BXKXcix+XIWq5jGZVu5YXqj4//2fZw/wmsIejJYKH7PYLX2ugvpynacJzEDTyKuiL+r+
-         u9e+2UJOMxYys8waSwsgvjSfzmlRvs0gm+wQhzMp8G+h1Z9nR9SkYcDaODftMi+IJbTU
-         J99Q==
-X-Forwarded-Encrypted: i=1; AL+hErHiYTqXdCFyDgo1OFtrrrZjnnRuHRTEcXAXcVjZscXQqB0QsZVf/CJ7OUpuG+vcF22t+B63NWtmy2kjgg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ioWqfLJMMYszkmOsc1T+wuuIEPieyDJ49iKc34XIGA9He+apB
-	trTUHZ+7QIF5XY8QGSFGbb/z44/4zZYQbz2n8MBAUKQYxqOoWSFwRoxyleFL/zSOq7g=
-X-Gm-Gg: AZFdTZcBhY19eVe2r5dXZ8Xs4vRagdvKPC6GDJ7nCyOjs7HU4bUMR9ECol2sYdJ2RB/
-	WOsQfmsGDAgJXQbL6PQXkmrqfKv8/LL3+sPEEILYb5nG1CwgMhoeUEBEw5jWiPZtydfUmngtPTi
-	AKEQFPjJ7MijmwUZINYxBbUPZSxxTQOdzdNWDEkmVI/yiShCS1Ug8E87xYk3OUF6kaK94crSWxj
-	4x1EF1JZ33e01W9vXiWVHTC9YkV/bExoVGXHu37uK0KIyVxBjwnfaIKyOFxRSWmBNI9TSjve8Yo
-	TiZICI4tIlCuEooQykepBFVeWQQhmtarYkC2jOLstw+itw0+pqjZJpAkNN0BblrrFpUU6J/+cj5
-	Ee0iSzmngxjWn2tBKdN1POveLJIS6AmJJniPNgrzKfG7mzDIVQUdObxfIy+EdCnIFdQgwPk/etq
-	1PBXMZa1HlcoUhS0mfxE9819tCO2eXx+BkovS9vUtWZ4QerJoNjp/07ajSYi5F2GdmCww+rnnzr
-	CIZSADw/AGFs37nyFZiC1NF3WuCBojj763D0/VvK6DacsRkbKSz3LEYRdxm8pG7X+iK8W/ie0Eb
-	QF3vvpnOluT2uI2xRq2TdkNfw1XpizdfOrwxCn89bNxC2tc8Dm/96xEWS72bwszgRceE9JD8hHa
-	Wqs2socCT3AAD9xywBZeg2WoZ/s1CQFk1oDtHKHLXK3Gd/9rWTuiFlLXQ/ARg6u1kFhpaZFR4AB
-	9JwIT7cIA8iv3qp4KS+fVuQYb8v7RUkLheU/s64EdmtflxODPDzAk9N1KFwv5wm2DDLR6G601fi
-	8L9a6qEjKdMDthU1RY=
-X-Received: by 2002:a05:690c:a6d3:20b0:8b3:5f18:7f81 with SMTP id 00721157ae682-8b735b473f4mr9534577b3.65.1796862451763;
-        Wed, 09 Dec 2026 16:27:31 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ced56sm17134197b3.34.2026.12.09.16.27.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:27:31 -0800 (PST)
-Date: Wed, 09 Dec 2026 19:27:29 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Filipe Manana <fdmanana@kernel.org>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- Filipe Manana <fdmanana@suse.com>, kernel-team@meta.com
-Subject: Re: [PATCH 0/2] btrfs: Fix a couple of fsync bugs in directory
- logging
-In-Reply-To: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-References: <cover.1796839761.git.chris@chrisdown.name>
- <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-Message-ID: <axnx8QjPqlsRsUT0@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=BWhrjbsn;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=X2s4iqem
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id EF2991D000EA
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:17:37 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 20:17:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
+	:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm2; t=1796865457; x=1796951857; bh=BIUDK6AxFZX0J1crVxuoN
+	WymnxCpC0dcCQNpHH/S1DA=; b=BWhrjbsn73wSGLWKWw/RXrRwFuulC9tHRm61f
+	6/5Lfj72Qwvv8/IIgfV9oQ1fwywWuxGU3k8MFTnwAxg9XSJaThC+yAhdFHET9NPm
+	OMwiworXV9cqx7xvw8KUkA+H2duje2rmLHIKYhK4xfJ4vktHZnrtZzGqb0LDk6Fr
+	ed/8uSu/+gfVaXLAJxKiWFRfKKBMc+hpVbn8zU3kcrEUsj0EYuA31LW5FgHyGG5J
+	t1fS/Ala3qRtB6oqK6UStbYo6/goBfwETgmVLBDJH2nlgsO7sjSF+sFMd5UWI5wb
+	hum+DMkkHA3hm74h6t7MtO9//FWWD7oHDYnvnS5WGCspxuUug==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:date:date:feedback-id:feedback-id:from:from:in-reply-to
+	:message-id:mime-version:reply-to:subject:subject:to:to
+	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796865457; x=1796951857; bh=BIUDK6AxFZX0J1crVxuoNWymnxCpC0dcCQN
+	pHH/S1DA=; b=X2s4iqem2/SQzfrdHIwDa9jL6MyA1ROXfFcJgWTOA6rDoN5RIOC
+	TH6sYEpd5qtUHK2DZzC/LxXiWaoA09o2wjBp0erPlBNIYLs7hPyrTbJJ26jvWQeu
+	on1ArtA/L66Ju2DxemKCcSux6qh3thwdLfQ3ljKXk+Rav2g/xgg0fnAuIJpsjnH9
+	gIQnxJpoWeGCR3FDTovlpqF2Qis7jt0G0WFvbWGRKbmW/7x0kJ6zhIIO6g38N+JA
+	V2seGsq043aI2GbHm8GVpROP+fipBGmitNci7wuae4+0/M+evgiTRBqqzdzgChme
+	7ucdlrsVLoor1gSxes8RoOM9DFsJQqtHRzg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796865457; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:EELYTF5k4TCMuGrhFZHV0162lkc/WP/1iJ8jLAbhVWFA6AZ
+	4iRjlN8RUZECUiMIo4uhISucnA107Ig30dym6f/TRqOIDQLzRYgVXS3eGDsmR/IZ
+	fzQsi3s780GvxBy4wQj+hECdl29BfmSwgK438sKCqNoNGGwwl1G558VKZ0EriCQv
+	zWMXhyRLvVv4OFmtFTePkpP3aI4w5DQnb8Yiu4ku3+q+MOC3JhTklnzJrYx76nCY
+	/epom6+7DzfOJ6fBqGyLotbcfGgQUsQGgBlrTyCZRT1ulZBaSNNoa+hhKGHDpDIg
+	/MKGrP68Y5KBMHzO/roJz3Rvlz6BPFYf1DwxkJQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=8;
+	hn=content-transfer-encoding,date,feedback-id,from,message-id,
+	mime-version,subject,to;
+Message-Instance: m=1; h=sha256:f6nytthT7U8iswIe3tzanMPZa+TFmcKYjKXiWtLrFU8=:Jx3zVDVGZBe4IB+odM60Jjac5N7kAQ+ws3Tll6H5HH0=;
+X-ME-Sender: <xms:sf0Za3Rezt-yc8rYp5_DRUiDjUTn0rRYGNrr4U7JfNRHca0_uaucfA>
+    <xme:sf0Za-wOPjf4j6gThEzPtzrjVIZ4I-oj_vXtOLoOuZ2irBVPO8vXmCN85tjLkxtiA
+    h72Fv9hY4oYh6JPcQG-qO1tMhivRM6PYj3IJsxKODknepboDaI0OVzj>
+X-ME-Received: <xmr:sf0Za6dYreSnMY-tla0HPjJKJopihW7tKIBgXXHfZH-clD0b3Nx7qhOk>
+X-ME-Proxy-Cause: dmFkZTFZSY1X9+iBKbRu4NVYJ6nbJKD+xkm8SWd6HRbE8X2C5ZkV8iFEdYCxk6kfWJQXxD
+    SM7/bwW/ltLSiSgJ1Y6cg8KXJruHcFWoK2Klj1wZihvIPCqvtZLwCjVuZUCqMiXJdVxEHh
+    r4X4fcVfwzOp7wOrL6clupykm5rC7Ly1Gkd+wLNnZh7UW8mOuZ1TwrxURXMiZ6mztzI3Rk
+    /5Nugc3eyBkPxiyZqWZy/8ovB2fAyb73Pj2ZyLhYQqwfEdT1x8EHRIEfcYuqUVFGVE6lxi
+    hsvSKW/FO/EbphC0kcIZdvGO87TZEe64AKxlWTMA5vI6HlB9H0XdV21QnWo3wNCoC3LaJ5
+    k14AQDi/fpIFCz4/fA0NTItyTIi+u57UVVHLtAyeez1f4jV4BavN/+kV7dU7tF+dBQdJM0
+    xAogKLwQ2C3VCnNiutIPEBzHaMYCcOnEbohSNniq4Wn2hF49YCN8OBwQOJKWk/hShuPL6M
+    j8bXPZDcAr2t3eOkGKBj0WzXVq2zNsKpXCq11BAQQqclkV8dDtxuPXcsZkHoPlmisPthUT
+    M6LHnILosMHgbBr6ELGTZqUppu8xHnKez3Dc8U9nr8tJPVTw33hrGInbyU25hbWn1kUqP/
+    D0pPhKrU+WBeCVAoa/dRFN9tyRo5IrUvKbNatgw8FphWEk5Cx4LOQoohi6kQ
+X-ME-Proxy: <xmx:sf0ZayISQ8_KhxlMTpNproiBW3Auyj43VZlDy1EpkHLR6Mm2Bt-UCA>
+    <xmx:sf0ZazHC956nXxYhAFna54KUGj9sqemVWTgYl0_vaFLPA_wpjS3O9w>
+    <xmx:sf0Za0qguWh2SGzNRcyJfJz1rmABW53dVCUmtcyjNZYAVIQfT2nmbg>
+    <xmx:sf0Za0Ru2CgXPq328i7dNUfckOk71ODDYW_LfeAXa0ZRBRp8t-PZwg>
+    <xmx:sf0Za5Tybcj25MFHMn5mnXnOCOpwrWnNSgIutV9YiPIjDqYDbPwrvNeR>
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 20:17:37 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
+To: linux-btrfs@vger.kernel.org,
+	kernel-team@fb.com
+Subject: [PATCH] btrfs: don't reuse dir indexes that are still in the commit root
+Date: Wed,  9 Dec 2026 17:18:14 -0800
+Message-ID: <9f7b10155fd7b7a41b7ebbf75a60dbca3a62f39e.1796864173.git.boris@bur.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -100,65 +120,152 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Filipe,
+After a directory inode is loaded, index_cnt is computed on the first
+new entry, opendir or llseek, as the highest dir index item in the
+subvolume tree plus one. If the highest entries were deleted in the
+current transaction and the deletions were already flushed from the
+delayed items to the subvolume tree, their indexes are handed out again
+while they are still in the commit root.
 
-Filipe Manana writes:
->I haven't looked at this yet, but Sashiko found some (potential) issues:
->
->https://sashiko.dev/#/patchset/cover.1796839761.git.chris%40chrisdown.name
+If the new entry's inode is then fsynced, the log has an inode ref with
+an index that the last committed tree uses for a different name. If the
+filesystem then goes down due to a power failure or abort, then on the
+next mount we will be applying the log to the previous commit root and
+will hit an error from the duplicate dir index:
 
-Oh thank you! I kind of forgot Sashiko doesn't post directly on some lists.
+  BTRFS: error (device dm-0 state A) in __btrfs_run_delayed_items:1161: errno=-17 Object already exists
+  BTRFS error (device dm-0 state EA): failed to recover log trees with error: -EEXIST
+  BTRFS error (device dm-0 state EA): open_ctree failed: -EEXIST
 
-I am a rank beginner in the btrfs code, so please read the below as my not
-very educated thoughts on how things look to me right now, and please tell
-me if you find that I've got it quite backwards :-)
+This can be reproduced with:
 
-1. btrfs_del_items() failing in btrfs_batch_delete_items()
+  mkdir /mnt/dir /mnt/other
+  touch /mnt/dir/foo
+  umount /mnt
+  mount /mnt
+  rm /mnt/dir/foo
+  # create 3000 files in /mnt/other to flush delayed items without a commit
+  touch /mnt/dir/bar
+  xfs_io -c fsync /mnt/dir/bar
+  <power failure or abort>
+  mount -> -EEXIST
 
-Hmm, this looks like Sashiko is correct. As far as I can see
-btrfs_del_items() takes the items out of the leaf before anything in it can
-fail, thus the async flush ignores the error and the hole is never
-recorded. Recording the hole before looking at the return value should fix
-that and I can do that for v2.
+Fix this by also searching the commit root when the directory was
+changed in the current transaction, and using the highest index we find,
+as that is the highest possible index reachable in this dir before the
+transaction commits.
 
-2. The trailing gap in log_dir_index_holes()
+A test case for fstests will follow soon.
 
-Ah, this is my bad. I had thought the last range log_dir_items() logs
-always covers the tail, but it actually starts after the last key that
-existed at that point...
+Signed-off-by: Boris Burkov <boris@bur.io>
+---
+ fs/btrfs/inode.c | 60 +++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 52 insertions(+), 8 deletions(-)
 
-Logging [prev + 1, last] when the walk runs out of index keys should work I
-think? I think that range can't cover a live entry, because indexes are not
-reused and insertions are flushed lowest index first, but I'd be grateful
-for some extra eyeballs on that.
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 9f75a0bef4e4..fdc899494470 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -6156,11 +6156,8 @@ static struct dentry *btrfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	return d_splice_alias(inode, dentry);
+ }
+ 
+-/*
+- * Find the highest existing sequence number in a directory and then set the
+- * in-memory index_cnt variable to the first free sequence number.
+- */
+-static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
++static int find_next_dir_index(struct btrfs_inode *inode, bool commit_root,
++			       u64 *next)
+ {
+ 	struct btrfs_root *root = inode->root;
+ 	struct btrfs_key key, found_key;
+@@ -6168,6 +6165,9 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 	struct extent_buffer *leaf;
+ 	int ret;
+ 
++	if (commit_root)
++		lockdep_assert_held_read(&root->fs_info->commit_root_sem);
++
+ 	key.objectid = btrfs_ino(inode);
+ 	key.type = BTRFS_DIR_INDEX_KEY;
+ 	key.offset = (u64)-1;
+@@ -6175,6 +6175,8 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 	path = btrfs_alloc_path();
+ 	if (!path)
+ 		return -ENOMEM;
++	path->search_commit_root = commit_root;
++	path->skip_locking = commit_root;
+ 
+ 	ret = btrfs_search_slot(NULL, root, &key, path, 0, 0);
+ 	if (ret < 0)
+@@ -6193,7 +6195,7 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 	}
+ 
+ 	if (path->slots[0] == 0) {
+-		inode->index_cnt = BTRFS_DIR_START_INDEX;
++		*next = BTRFS_DIR_START_INDEX;
+ 		return 0;
+ 	}
+ 
+@@ -6204,11 +6206,53 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 
+ 	if (found_key.objectid != btrfs_ino(inode) ||
+ 	    found_key.type != BTRFS_DIR_INDEX_KEY) {
+-		inode->index_cnt = BTRFS_DIR_START_INDEX;
++		*next = BTRFS_DIR_START_INDEX;
+ 		return 0;
+ 	}
+ 
+-	inode->index_cnt = found_key.offset + 1;
++	*next = found_key.offset + 1;
++
++	return 0;
++}
++
++/*
++ * Find the highest existing sequence number in a directory and then set the
++ * in-memory index_cnt variable to the first free sequence number.
++ */
++static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
++{
++	struct btrfs_fs_info *fs_info = inode->root->fs_info;
++	u64 next;
++	int ret;
++
++	ret = find_next_dir_index(inode, false, &next);
++	if (ret)
++		return ret;
++
++	/*
++	 * If the directory was changed in the current transaction, it is
++	 * possible that change was the deletion of an entry whose index was
++	 * the maximum index for the directory and that entry would then still
++	 * be in the commit root. If we re-use the index and log it with fsync,
++	 * then crash and mount the commit root, the log would have a duplicate
++	 * index.
++	 *
++	 * So to be safe, if the directory has changed, we have to check the
++	 * commit root for a higher index than what we found in the current
++	 * transaction root.
++	 */
++	if (inode->last_trans == btrfs_get_fs_generation(fs_info)) {
++		u64 commit_next;
++
++		down_read(&fs_info->commit_root_sem);
++		ret = find_next_dir_index(inode, true, &commit_next);
++		up_read(&fs_info->commit_root_sem);
++		if (ret)
++			return ret;
++		next = max(next, commit_next);
++	}
++
++	inode->index_cnt = next;
+ 
+ 	return 0;
+ }
+-- 
+2.56.0
 
-3. Distant holes in btrfs_batch_delete_items()
-
-This also looks valid. I wonder if it would be better not to record
-anything. For example, I wonder if we could COW the leaf with the
-directory's next index key, so that log_dir_items() finds a changed leaf
-next to the hole and logs the range by itself instead. A quick hack of that
-passes all my tests, including the two cases above, but I don't know
-whether dirtying another leaf from the delayed item flush is acceptable,
-eg. for the metadata reservation. What do you think?
-
-4. The overlap check in log_delayed_deletions_full()
-
-Also looks valid, I'll check against the first and last index it copies
-instead.
-
->Also, do you have test cases for fstests? That would speedup my review
->(probably tomorrow).
-
-Not yet, sorry, only some hacks and scripts using dm-flakey. I'll send
-fstests cases along with v2 which hopefully I should have up either tonight
-or tomorrow, so there's no need to go through this version in too much
-detail.
-
-Thanks for taking a look!
-
-Chris

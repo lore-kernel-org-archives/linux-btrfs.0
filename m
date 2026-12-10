@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877012;
-	b=NavTt7rNFBUMD01nTMwO208TyaiERK8xrSbRAcPim0xc0fhgc3xEMFKLvFq23RC45Vab
-	 p+PxS7ZtsSe06WtjdE/F+359kAgI1rDxE6A+jFSm7rSqRUXJuUM1Z5CgRVjqH/iirFs3W
-	 39d0saO+zHG34Ed0ZlLV2NOSCgadG+lPZcuD9VNNC1LaiiKOWz9qVn1fFgpH7nc3yBg8B
-	 +Kg05ZYecqC92vTd/kD25Qou2y8flxkfIW5GYC2ooI+ysA/zNQS3IheibQwlL7zZfa+A5
-	 MDS+Jvvp40tBR969sNYPdMcRPjaP1f4q1PAEUqpVR/5L83xIoauHlkrRmSEl48NgAdQ==
+	t=1796877982;
+	b=A6BL3PMdcPnitYFPmeE17IFtzdIFpmGemcdfB6gH3uonKkvqpPcgy2dMw/qwwyZ32R2Q
+	 i0Jy1jipvWVtyFFjK9wdxrALlXXtAvAr9oybwMiCqJEGowgFFgpqN1w3SUetUr7PA570+
+	 gMc5YqzVAQ1I4BgBpKsnjj4rlfnGNJtUDUicW+kSr3gbJyGGWvE7dQ/PHvThXgDdqkCcm
+	 Fo7vV9ZtVsb2IcebLwP0IBMZeVsZhZDeN0iuPgwQ6j3koQ3KbK59oZhvD/ui1BiDpv/PY
+	 dofs6z4dIUGdp6L/YXJJIuimcvZ5gbdcmPAHH1Yz6o/iK2L0Ybm6n9mglUj1SYS5Pig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877012;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=xildKUNAFtEkPacPl61aDNpd8SEQPeOWJ4GxpJBh+Uc=;
-	b=B9zxlJZIq5LezeZ0SmatGNVD/ouRJn8OamhRy09JXUGrWjezEXZYHYfXAChkisLsK/iI
-	 K9swj7/7mSOlQyMmvjEn/lSlhyy4ca349PHR2sS5TT3QLcciZx7kzQw2HPTZ4MRRWdI4W
-	 V1Z0BEpauoSlwqc/rvTkn4k6G8ccKGa1U1r7HqtY8eehPkEX23hB+wxl2gidHXXcYaiEe
-	 JKDEgnARmKbYOq0ogwjSWh9CZFwZihT3mmKNt2PDS4BnUXjo5jmyiU4A7ZfZKosofXUC8
-	 c1hinA3zq2WKBoa36JgEelWUnYG+9ohCfUW3publItk3o64F5aMm0LyE9cR1SWkeyFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dI8b/LeN4sRaXxzT5OukWJriHk/786W9kZJHGuJ8l38=;
+	b=GPu8cifITdXycVSU5+FnTMEqSZbgwKk6f80gJp5AH9XKCafZD0PBRgdfdczPzg3Z4Ov3
+	 cubH+X9+C7EkdGf/76yP0Vw9B02MO/9hYYPFTl/fupRLDfYrJnfOwcVgfY/toCOL1o89P
+	 KM5IVh8MGuJkkRHMNjQeMa1sBFLLc1DfC1pUj6qv6qgLwG0ICNh4At6i+1RK1u4ihZOL1
+	 z1fBqx18ZzagAqKURrywN7Rd5AbiXh0P2cfSe4Ic2XgeiBCCl0WESHZ+xA4PJ/fEYWphl
+	 fXTy92mQVGu3eu+m4tLcZxuM/XI/J//16W6d3gAJxNaTW0hZE9OOd+lx7yFbnVF6GeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AuO79RTn;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="HuJF/oO/";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=markrose.ca;
+	spf=pass smtp.mailfrom=markrose.ca;
+	dkim=pass header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=JcbRgrfi;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94026606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94026606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0750B606A323
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0750B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=markrose.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=markrose.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AuO79RTn;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=HuJF/oO/
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8BD46223BD
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:30:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796877009; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xildKUNAFtEkPacPl61aDNpd8SEQPeOWJ4GxpJBh+Uc=;
-	b=AuO79RTntHLnKCUhTf59TGpWXoqLRfQfBd3RyYm8TQPrIq+5I2g+7yiqoVa1OLiF47HgiB
-	Px9iscZ6TAPUoMp2YqJme6vZER7BeCxybYOVWYwHdSJYv5Ngo+eunQJ7rWp0wZ5w4mgpjp
-	j0kCijZ6tPpGNlDW7aovIC2T7rygK7U=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b="HuJF/oO/"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796877008; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xildKUNAFtEkPacPl61aDNpd8SEQPeOWJ4GxpJBh+Uc=;
-	b=HuJF/oO/MAo9sBkWkLhb358ltPMUgBpcE/kplXEsOvSH7kZYAYi8z97Zsb/8gHc2b/bX9l
-	AzFwqTbtum1LaQfDfcg+0B9Pd2h4Kd9aURkuNPSYymapHc+6tjfZ/Jlb+EAtLlxwAxf4d6
-	nCyFqdM2b0nk5Iv7g+CGygam8PpqB4Y=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 758D013527
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:30:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id kFmfIcsqGmuJcQAAD6G6ig:T3
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:30:07 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v5 2/2] btrfs: remove device in a single transaction
-Date: Thu, 10 Dec 2026 14:59:45 +1030
-Message-ID: <6bdab2c8b5b6e974f116ab22815c057faeff7009.1796876784.git.wqu@suse.com>
+	dkim=pass (1024-bit key, unprotected) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=JcbRgrfi
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso297468a12.1
+        for <linux-btrfs@vger.kernel.org>; Wed, 09 Dec 2026 20:46:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=markrose.ca; s=google; t=1796877981; x=1797482781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dI8b/LeN4sRaXxzT5OukWJriHk/786W9kZJHGuJ8l38=;
+        b=JcbRgrfixkrJnKuw4Z1wmLDrwkW5Cl+eAyqrhZ054ZE7kduf/fB+/emh5IgIdCu7hg
+         3Mj7SWU6xoXhmu4Eeo6SZieMA6z439e20jREwyCDS5x/k4e1ERcejWE0uYbzGw8CGvMK
+         WzoyqWWkF9nNflP5uGVpKNWBk6Q1Mkl0L+rec=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796877981; x=1797482781;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dI8b/LeN4sRaXxzT5OukWJriHk/786W9kZJHGuJ8l38=;
+        b=fagByaWyGrdP+04cK8iCqL9BfbPRSzBFm427XJiGSXDQUJQgDbe6JZXk0Ts3Z9SnQN
+         WSoXMcXoDAvuRDIGkUIPz/09n7yrqKMmBbTbXoInLenowGrh1D3ZEf16PoikUQZpl8ew
+         aLufHYH7FSMyonsnzUeJoboac+vITLSjM7bk0mkC+00DAnCG57yCy+/rI2RmsLAIB/gM
+         FYA+omDQS0OtVGiamh/YyJt0OU9uBGZzeSglwxoekeyQy6iV/90R1vo0MsKX++mgLLf0
+         JTX/kTcARcNyPaoQ2+Km80w8aOqEjEfGbGlN1QCHFkV6JCAR77UR+JHl40elqAzepB1S
+         EK5A==
+X-Forwarded-Encrypted: i=1; AL+hErFW2OWZKVAzpWFpNpbxFbFNorvsitaYgB/MLCtNM5jKL7XqhATRbSMQU3Bjq3QjP39RBMh3XnU17Vt6gA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/P5jWq/PPxIirOH/YG1Zxu9/iHQ1W7bOzqc0/bGETO0g8zBUub
+	gfS2bjj0Saad7w6DdigaXk9o6w3PtJNZWs3YUctj7fFqKp1PEpbHm0Nx6Rdd8KpjFKo=
+X-Gm-Gg: AZFdTZf985/8mVXMFY12bTsAvz8T/gUXCuT4doOyrfjrB2y78b0QqruRmPVdZlDGxJy
+	eUWz4QDLmE6kF9OMCHsMO75xrGS12evkBJg1eifFTbE90WjevETEjm9n71hBayVZJUpPHqtqhnq
+	8wXYZ5eQ2wkOmviLKB8NLd9UILfWMh0INWy3ZXf9T024+qVVgzCO0fUbpBEZgITEpRtPUPqhc/d
+	NuQ8F9/u+Dlel9FWGEUK0PoSi1lJrhEEWGTF6yBHyM6utOe4+qItXctQJETR8MK2dR86KyRc88p
+	gDs4f3BL0NP5+lMdhPwQ63L6mfqJ01niT8YFoGD6jp/raWAScQ9F0as+Jm3sZYc7TcdIk59fb3W
+	vZG8g98ykhS8YzkEtwY2o0kvyj7pJjMqr0yylFkhpxd/rewAO4oPt9VnxSe+6uDc/vF4h2OSVnF
+	0eTtifedq7Vh2UOALeqHJY1p3NLAr8U4HS/FTcaDNL3a0A36CAUuhjcGU0x9MkUcfm5tXvZu9aS
+	DRLz4GknX3/GHWaQNXD7+0YQVP6XT2/ajP9+ADTBuu8vJm8gGb0mknP1Tr3/Ue0laXNzXFMfgvK
+	pJpLASpVBtvPjSW/fTEIEBhTACOI8P0ZlOGUaPzsqMEQjd/fOEgY
+X-Received: by 2002:a05:6a20:a10b:b0:400:751c:926c with SMTP id adf61e73a8af0-41daeeb4a86mr1416395637.28.1796877981284;
+        Wed, 09 Dec 2026 20:46:21 -0800 (PST)
+Received: from mark-precision7750.localdomain ([44.32.181.45])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746e7242sm2694994a12.9.2026.12.09.20.46.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 20:46:20 -0800 (PST)
+From: Mark Rose <markrose@markrose.ca>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org,
+	anand.jain@oracle.com,
+	Mark Rose <markrose@markrose.ca>
+Subject: [PATCH] btrfs: fix divide by zero in the round-robin read policy
+Date: Wed,  9 Dec 2026 22:45:39 -0600
+Message-ID: <20261210044539.111503-1-markrose@markrose.ca>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796876784.git.wqu@suse.com>
-References: <cover.1796876784.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,298 +94,128 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 8BD46223BD
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_ONE(0.00)[1];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_DN_NONE(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Spam-Score: -12.01
 
-Currently btrfs_rm_device() shrinks the device to 0 first, which commits
-a transaction with the device item's total_bytes being 0, then starts
-another transaction to remove the device item:
+btrfs_read_rr() divides by rr_min_contig_read >> sectorsize_bits.
+rr_min_contig_read is a u32, but btrfs_read_policy_store() and
+open_fs_devices() assign it an s64 parsed by memparse() without a range
+check, so "round-robin:4G" (or 4294967295, which rounds up to 4G) is
+stored as 0:
 
-btrfs_rm_device()
-|-btrfs_shrink_device(new_size = 0)
-| |-btrfs_start_transaction()
-| |-btrfs_update_device()
-| | Now the total bytes is set to 0
-| |
-| \-btrfs_commit_transaction()
-|
-|-btrfs_start_transaction()
-|-btrfs_rm_dev_item()
-\-btrfs_commit_transaction()
+  # echo round-robin:4G > /sys/fs/btrfs/<fsid>/read_policy
+  # cat /sys/fs/btrfs/<fsid>/read_policy
+  pid [round-robin:0] devid:1
 
-If a power loss happened before the second transaction committed, the
-device item will have 0 total_bytes on disk. The user needs to remove
-such empty device again.
+and the next read of mirrored data oopses:
 
-And this is the only reason why tree-checker has to accept 0 sized
-device item.
+  Oops: divide error: 0000 [#1] SMP NOPTI
+  RIP: 0010:find_live_mirror+0x2d6/0x310
+  Call Trace:
+   btrfs_map_block
+   btrfs_submit_chunk
+   btrfs_submit_bbio
+   submit_one_bio
+   btrfs_readahead
 
-To fix the window, let btrfs_shrink_device() skip the final device update
-transaction, which is what writes the 0 total_bytes.  And let the caller,
-btrfs_rm_device() to do the device update and dev item removal in one
-transaction.
+The module parameter has a second route to the same division: it does
+not round the value up to the sector size, so booting with
+btrfs.read_policy=round-robin:1 also yields zero after the shift.
 
-There are some extra changes to support it:
+Reject values above U32_MAX in the sysfs store (before rounding to the
+sector size, so that round_up() cannot overflow, and again after it),
+ignore them with a warning when they come from the module parameter,
+and treat anything below one sector as one sector in btrfs_read_rr().
 
-- Add two undo_* parameters to btrfs_shrink_device()
-  The new parameters, @undo_old_size and @undo_free_chunk_space_diff are
-  utilized for the caller to revert the shrink if something went wrong.
+The round-robin policy is only available with CONFIG_BTRFS_EXPERIMENTAL.
 
-  And only btrfs_rm_device() will pass those two parameters.
-
-- Do extra revert inside btrfs_rm_device()
-  If the shrink to zero succeeded but later we failed to start a
-  transaction, we need to revert the device to the old size.
-
-- Still commit the transaction at the end of btrfs_shrink_device()
-  The commit flushes the pending changes, following the chunk relocation
-  behavior, so that nothing in the transaction refers to the device.
-
-  The device item and the super block total_bytes are not changed by
-  that commit, so the 0 sized device item is never committed.
-
-- Clear IN_FS_METADATA under device_list_mutex
-  Previously the commit of the shrink to 0 also zeroed
-  device->commit_total_bytes, so write_dev_supers() never submitted a
-  super block bio to a device being removed.  Now commit_total_bytes keeps
-  the old size.
-
-  Since btrfs_rm_device() cleared IN_FS_METADATA without any lock,
-  a concurrent write_all_supers() (from btrfs_sync_log()) can see the
-  bit set in its submit loop and clear in its wait loop:
-
-  write_all_supers()                   btrfs_rm_device()
-  |-write_dev_supers()
-  | \-submit_bio()
-  |                                    |-clear_bit(IN_FS_METADATA)
-  |-wait_dev_supers() skipped          |
-  \-mutex_unlock()                     |-btrfs_scratch_superblocks()
-                                       \-btrfs_free_device()
-
-  If the bio completes after that, btrfs_end_super_write() accesses
-  the freed device.  Clear the bit under device_list_mutex so
-  write_all_supers() sees a consistent state in both loops.
-
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Fixes: 6d7a9154955e ("btrfs: introduce RAID1 round-robin read balancing")
+Fixes: e426286cfa6f ("btrfs: configure read policy via module parameter")
+Signed-off-by: Mark Rose <markrose@markrose.ca>
 ---
- fs/btrfs/ioctl.c   |  2 +-
- fs/btrfs/volumes.c | 87 +++++++++++++++++++++++++++++++++++++++-------
- fs/btrfs/volumes.h |  3 +-
- 3 files changed, 77 insertions(+), 15 deletions(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index c85f874bfe06..2ff3f169f984 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -1177,7 +1177,7 @@ static noinline int btrfs_ioctl_resize(struct file *file,
- 		ret = btrfs_grow_device(trans, device, new_size);
- 		btrfs_commit_transaction(trans);
- 	} else if (new_size < old_size) {
--		ret = btrfs_shrink_device(device, new_size);
-+		ret = btrfs_shrink_device(device, new_size, NULL, NULL);
- 	} /* equal, nothing need to do */
+Notes:
+    This was found by an AI-assisted review (Claude Opus 5.5 in Claude Code)
+    of an out-of-tree btrfs patch series that carries this code; the
+    assistant also wrote this fix and the reproducer.
+    
+    Tested in a QEMU guest on misc-next 3aaf85c188dd with
+    CONFIG_BTRFS_EXPERIMENTAL=y and a two-device RAID1 on loop devices:
+    "echo round-robin:4G > read_policy" followed by a read, and booting with
+    btrfs.read_policy=round-robin:1 followed by mount and a read. Without
+    the patch both oops in find_live_mirror(); with it the sysfs write fails
+    with -EINVAL, the boot parameter case mounts and reads normally, and
+    there are no warnings.
+
+ fs/btrfs/sysfs.c   | 12 ++++++++++++
+ fs/btrfs/volumes.c | 17 +++++++++++++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
+index 89b0a4ef40..e4842bfb10 100644
+--- a/fs/btrfs/sysfs.c
++++ b/fs/btrfs/sysfs.c
+@@ -1328,6 +1328,15 @@ static ssize_t btrfs_read_policy_store(struct kobject *kobj,
+ 		if (value != -1) {
+ 			const u32 sectorsize = fs_devices->fs_info->sectorsize;
  
- 	if (ret == 0 && new_size != old_size)
++			/*
++			 * rr_min_contig_read is a u32; a larger value would be
++			 * truncated (4G becomes 0) and btrfs_read_rr() would
++			 * divide by zero. Checked before rounding so that
++			 * round_up() cannot overflow, and again after it.
++			 */
++			if (value > U32_MAX)
++				return -EINVAL;
++
+ 			if (!IS_ALIGNED(value, sectorsize)) {
+ 				u64 temp_value = round_up(value, sectorsize);
+ 
+@@ -1336,6 +1345,9 @@ static ssize_t btrfs_read_policy_store(struct kobject *kobj,
+ 					  value, sectorsize, temp_value);
+ 				value = temp_value;
+ 			}
++
++			if (value > U32_MAX)
++				return -EINVAL;
+ 		} else {
+ 			value = BTRFS_DEFAULT_RR_MIN_CONTIG_READ;
+ 		}
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index e7d3f7dd18a6..f2a1e4f51678 100644
+index ecd814e336..7cd0b049ee 100644
 --- a/fs/btrfs/volumes.c
 +++ b/fs/btrfs/volumes.c
-@@ -2348,6 +2348,25 @@ int btrfs_remove_dev_stat_item(struct btrfs_trans_handle *trans, u64 devid)
- 	return 0;
- }
+@@ -1304,8 +1304,15 @@ static int open_fs_devices(struct btrfs_fs_devices *fs_devices,
+ 		fs_devices->collect_fs_stats = true;
  
-+static void undo_shrink_device(struct btrfs_device *device, u64 old_size,
-+			       u64 free_chunk_space_diff)
-+{
-+	struct btrfs_fs_info *fs_info = device->fs_info;
-+	u64 diff;
-+
-+	mutex_lock(&fs_info->chunk_mutex);
-+	diff = round_down(old_size - btrfs_device_get_total_bytes(device),
-+			  fs_info->sectorsize);
-+	btrfs_device_set_total_bytes(device, old_size);
-+	if (test_bit(BTRFS_DEV_STATE_WRITEABLE, &device->dev_state)) {
-+		device->fs_devices->total_rw_bytes += diff;
-+		atomic64_add(free_chunk_space_diff, &fs_info->free_chunk_space);
-+	}
-+	btrfs_clear_space_info_full(fs_info);
-+	btrfs_update_per_profile_avail(fs_info);
-+	mutex_unlock(&fs_info->chunk_mutex);
-+}
-+
- int btrfs_rm_device(struct btrfs_fs_info *fs_info,
- 		    struct btrfs_dev_lookup_args *args,
- 		    struct file **bdev_file)
-@@ -2357,6 +2376,10 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
- 	struct btrfs_fs_devices *cur_devices;
- 	struct btrfs_fs_devices *fs_devices = fs_info->fs_devices;
- 	u64 num_devices;
-+	u64 old_total;
-+	u64 old_size;
-+	u64 free_chunk_space_diff;
-+	u64 diff;
- 	int ret = 0;
- 	bool free_cur_devices = false;
- 
-@@ -2414,16 +2437,30 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
- 		mutex_unlock(&fs_info->chunk_mutex);
+ 	if (value) {
+-		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR)
+-			fs_devices->rr_min_contig_read = value;
++		if (fs_devices->read_policy == BTRFS_READ_POLICY_RR) {
++			/* rr_min_contig_read is a u32, see btrfs_read_policy_store() */
++			if (value <= U32_MAX)
++				fs_devices->rr_min_contig_read = value;
++			else
++				btrfs_warn(NULL,
++	"read_policy: round-robin min contig read %lld too large, using default %u",
++					   value, BTRFS_DEFAULT_RR_MIN_CONTIG_READ);
++		}
+ 		if (fs_devices->read_policy == BTRFS_READ_POLICY_DEVID)
+ 			fs_devices->read_devid = value;
  	}
- 
--	ret = btrfs_shrink_device(device, 0);
-+	ret = btrfs_shrink_device(device, 0, &old_size,
-+				  &free_chunk_space_diff);
- 	if (ret)
- 		goto error_undo;
- 
- 	trans = btrfs_start_transaction(fs_info->chunk_root, 0);
- 	if (IS_ERR(trans)) {
- 		ret = PTR_ERR(trans);
-+		undo_shrink_device(device, old_size, free_chunk_space_diff);
- 		goto error_undo;
- 	}
- 
+@@ -6673,6 +6680,12 @@ static int btrfs_read_rr(const struct btrfs_chunk_map *map, int first, int num_s
+ 	total_reads = percpu_counter_sum(&fs_info->stats_read_blocks);
+ 	min_reads_per_dev = READ_ONCE(fs_info->fs_devices->rr_min_contig_read) >>
+ 						       fs_info->sectorsize_bits;
 +	/*
-+	 * btrfs_shrink_device() didn't touch the super block total_bytes, do it
-+	 * in the same transaction removing the device item.
++	 * The module parameter path does not round the value up to a sector,
++	 * so anything below one sector shifts down to zero: treat it as one.
 +	 */
-+	mutex_lock(&fs_info->chunk_mutex);
-+	old_total = btrfs_super_total_bytes(fs_info->super_copy);
-+	diff = round_down(old_size, fs_info->sectorsize);
-+	WARN_ON(diff > old_total);
-+	btrfs_set_super_total_bytes(fs_info->super_copy,
-+			round_down(old_total - diff, fs_info->sectorsize));
-+	mutex_unlock(&fs_info->chunk_mutex);
-+
- 	ret = btrfs_rm_dev_item(trans, device);
- 	if (unlikely(ret)) {
- 		/* Any error in dev item removal is critical */
-@@ -2445,7 +2482,18 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
- 			bdev_allow_freeze(device->bdev);
- 		return ret;
- 	}
-+	/*
-+	 * Clear the bit under device_list_mutex, so that a concurrent
-+	 * write_all_supers() from fsync sees the same state in both its submit
-+	 * and wait loops.
-+	 *
-+	 * This must be done before btrfs_scrub_cancel_dev(): scrub refuses
-+	 * to start on a device without IN_FS_METADATA, otherwise a new scrub
-+	 * could start between the cancel and the bit clearing.
-+	 */
-+	mutex_lock(&fs_devices->device_list_mutex);
- 	clear_bit(BTRFS_DEV_STATE_IN_FS_METADATA, &device->dev_state);
-+	mutex_unlock(&fs_devices->device_list_mutex);
- 	btrfs_scrub_cancel_dev(device);
++	if (!min_reads_per_dev)
++		min_reads_per_dev = 1;
  
- 	/*
-@@ -2538,6 +2586,8 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
- 		list_add(&device->dev_alloc_list,
- 			 &fs_devices->alloc_list);
- 		device->fs_devices->rw_devices++;
-+		/* The dev is added back for allocation, clear full flag. */
-+		btrfs_clear_space_info_full(fs_info);
- 		btrfs_update_per_profile_avail(fs_info);
- 		mutex_unlock(&fs_info->chunk_mutex);
- 	}
-@@ -5366,8 +5416,15 @@ int btrfs_cancel_balance(struct btrfs_fs_info *fs_info)
-  * shrinking a device means finding all of the device extents past
-  * the new size, and then following the back refs to the chunks.
-  * The chunk relocation code actually frees the device extent
-+ *
-+ * If @undo_old_size and @undo_free_chunk_space_diff are not NULL, the caller is
-+ * going to remove the device and must have @new_size as 0.  In that case the
-+ * on-disk device item and the super block total_bytes are not updated, the
-+ * caller is responsible to do that in the same transaction that removes the
-+ * device item.
-  */
--int btrfs_shrink_device(struct btrfs_device *device, u64 new_size)
-+int btrfs_shrink_device(struct btrfs_device *device, u64 new_size,
-+			u64 *undo_old_size, u64 *undo_free_chunk_space_diff)
- {
- 	struct btrfs_fs_info *fs_info = device->fs_info;
- 	struct btrfs_root *root = fs_info->dev_root;
-@@ -5526,6 +5583,19 @@ int btrfs_shrink_device(struct btrfs_device *device, u64 new_size)
- 	}
- 
- 	/* Shrinking succeeded, else we would be at "done". */
-+	if (undo_old_size) {
-+		ASSERT(new_size == 0);
-+		ASSERT(undo_free_chunk_space_diff);
-+		*undo_old_size = old_size;
-+		*undo_free_chunk_space_diff = free_diff;
-+		/*
-+		 * Flush all pending changes, like the chunk relocation, so that
-+		 * nothing in the transaction refers to the device anymore.
-+		 */
-+		ret = btrfs_commit_current_transaction(root);
-+		goto done;
-+	}
-+
- 	trans = btrfs_start_transaction(root, 0);
- 	if (IS_ERR(trans)) {
- 		ret = PTR_ERR(trans);
-@@ -5560,17 +5630,8 @@ int btrfs_shrink_device(struct btrfs_device *device, u64 new_size)
- 	}
- done:
- 	btrfs_free_path(path);
--	if (ret) {
--		mutex_lock(&fs_info->chunk_mutex);
--		btrfs_device_set_total_bytes(device, old_size);
--		if (test_bit(BTRFS_DEV_STATE_WRITEABLE, &device->dev_state)) {
--			device->fs_devices->total_rw_bytes += diff;
--			atomic64_add(free_diff, &fs_info->free_chunk_space);
--		}
--		btrfs_clear_space_info_full(fs_info);
--		btrfs_update_per_profile_avail(fs_info);
--		mutex_unlock(&fs_info->chunk_mutex);
--	}
-+	if (ret)
-+		undo_shrink_device(device, old_size, free_diff);
- 	return ret;
- }
- 
-diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
-index 3ccb0e0a271e..231f3ca37d67 100644
---- a/fs/btrfs/volumes.h
-+++ b/fs/btrfs/volumes.h
-@@ -773,7 +773,8 @@ int btrfs_grow_device(struct btrfs_trans_handle *trans,
- 		      struct btrfs_device *device, u64 new_size);
- struct btrfs_device *btrfs_find_device(const struct btrfs_fs_devices *fs_devices,
- 				       const struct btrfs_dev_lookup_args *args);
--int btrfs_shrink_device(struct btrfs_device *device, u64 new_size);
-+int btrfs_shrink_device(struct btrfs_device *device, u64 new_size,
-+			u64 *undo_old_size, u64 *undo_free_chunk_space_diff);
- int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *path);
- struct file *btrfs_open_device_deny_freeze(struct btrfs_fs_info *fs_info,
- 					   const char *path);
+ 	for (int index = 0, i = first; i < first + num_stripes; i++) {
+ 		stripes[index].devid = map->stripes[i].dev->devid;
+
+base-commit: 3aaf85c188dd26161e41380bc3247f8c98717cd3
 -- 
 2.56.1
 

@@ -1,116 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866212;
-	b=ASevqKAKi8vsu/sU3d44Wv0Opm8Fzm78BolHm4TP5PteI1RApyASj/VINHWNEklCWX6B
-	 DIe9lEt8XPagGMd7/85nSDUg1EvBkHBy4vKeatyoJBwBU90FXYQPWeIg0/3A6KG+dnPvo
-	 yuydCM/42iktPAnTH+TBfGEbpxDt/jR+lj02128t39Ldw7mympwhCCBuUsk2gL+JRRSLp
-	 evCdZJm1QXMh1HroaKxR+hoYMyFIjz9LJyNA5ReUHbsGtPC7PsgFNJtyPxX/NczHEmW1k
-	 jtCbkQ5qd4eH/6Jb/XPmdKrz2zMpjdOBB4Vxhul/Gs0Jrd5O4Ug1lYZIfgB3ftm/x2Q==
+	t=1796866214;
+	b=RY/d3maHR60jeGSflrKumNrWLkJl31vsV0+bJCcU+lJ3woUvysJKhox1h79QIM4M3IBk
+	 t9t2GlWUGUTDAY3VQDqLTU1BSdKhonhdL+c/W0Te5mm1jmOFPD8cZKqtsO7tErQNi/C6c
+	 MkdUAKa5B6JL0ebEr9vmxXPxo85gN9PKDapccQySoLSOQzABmIQO28tCGJNRd0y+iBh0G
+	 hEfCO110hcyhhJVwUXfG0YMHctNQvLjWNa6LNsw/CozDxFoxlZhtBwrOD4msQ4Rw7KwBh
+	 U0AQpnGCda1PzbNjg2B65XLUXu4+1WVEI1Twhpzz0n5+2wZ0CuRpKLeczS+kPe8JfZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866214;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MAeieXrrSJIXGARUF28aQ124Ja59IXrt63JeT0oB0og=;
-	b=0PfbZ+kKQgCl6qCXlPng+k8b3PFrjArb7avGL4pt2seNtbHC+FP4v5J44zmD5qaTwnC6
-	 ysUKbQlgMsz9rbBN9qzVWCl06B75OEbU/Tz/LFn9cq0yEApYlzHUTja44tWg2HLNDJMGA
-	 xnmCF3f+Idvs04E+wiCCXmXv6IZfsHSQ+PzR6a7vqs40i/5VARrTRgP2aAyRwDJ3IeUPm
-	 71+H0DxsiUquE/x3Xe+z/uOkiSSMXODV32aMpGeUCYPGBgLBUTVdf8Fausrrl759BLhYk
-	 6SsodJu5NZ50gHhOi/EfEIpTGV5KWnVGF1to+bMlui2TzPX2FM0IhLXSKhhneLKrhQQ==
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=drbRcMofEzKKqBNREt5OVB2Dvn0QksLe0Wg/pHXdSt0=;
+	b=QGI718ObDEmEy09cHdkDbDw+pLvdAzPMDO0qkGPjoehBZ/OUrI/aBpvYmAOlbmBoF/to
+	 ymvgnRA3g3Um9EFyosQ0MzlbQZbJvZaqBODeqG1rAPXUqP9qGNH1k0cCP36ZgAuiFhunu
+	 alwr99HJbOE7skgb/aY4cl4X3zvndXnkgwhMUBjvefnxSTQkxRRfdqovL1/oAnI9FN6rm
+	 l2gAY9LmOiBMMTm8zAujEqpGsyr8Di2ArgYzXnS+1r6c3n40qknygXwegwpY5Jj3cDTG0
+	 OXaLGqiTljXlgYGipgeOEjlEeAHdCy3Zge8aiUwStsdDIJQUnpc5c/59rXn8LQaP/Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=bur.io;
 	spf=pass smtp.mailfrom=bur.io;
-	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b="U/plD6Jk";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vWWcar55;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=PGkyLeXP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zFNbFUlk;
 	arc=none smtp.remote-ip=202.12.124.155
 Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA1F606A327
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 01:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEA1F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29C5606A31D
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 01:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F29C5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=U/plD6Jk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vWWcar55
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=PGkyLeXP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zFNbFUlk
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 367FB7A00EB
-	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:30:11 -0500 (EST)
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 4D7C17A00B2
+	for <linux-btrfs@vger.kernel.org>; Wed,  9 Dec 2026 20:30:13 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 20:30:11 -0500
+  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 20:30:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
 	:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm2; t=1796866211; x=1796952611; bh=MAeieXrrSJIXGARUF28aQ
-	124Ja59IXrt63JeT0oB0og=; b=U/plD6JkcYu1w5MJAAUxwPnMhNq0muobzNXjT
-	Et7QoDhUfamaLUPY6nl2CWCeRiL4Iw5zuKHgjQD7MqibLHKeQYoYUekpCqFySVWw
-	rJYWv3gVf0c3AWjYEJG2YE/tf96G/UXnERbj0S3484CE/UyQ+pw9qCtycHlGERwF
-	JTaDB41MMIouD5n51NO/mu5M2qftj2YeaNthfUDzHyNa+MinPFnlwIbFSnUgFgeP
-	RKXgBSKUpNQq8FKqeJBEB0Ak5DmE5YBdkHRcEwSGN/bVHp7zuhHhMt7zOpU+0US0
-	HdZKK6Jr7wpv8x1hZPV6fR8p0cY46QAG0Y9bRNdtJU+0gLbPw==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1796866213; x=
+	1796952613; bh=drbRcMofEzKKqBNREt5OVB2Dvn0QksLe0Wg/pHXdSt0=; b=P
+	GkyLeXP4cibONzbCnYbGrn9nrb+zLiBplc9ziRcdaHnFue4GXXSN5q2L2ozlGfpg
+	6Yx39lddJ4B/ssybLZHZxbtim5FQOUscAntv1Nw1fa9CyJN2aGlzZE4MO6nT3Sw7
+	kf39DtKEIWkx8SRsMBX/VfvqpY4iEbeU42CGMUS64p54rTgBZQwLydtJzpnquAFq
+	1LVZ3+RrC1ifyeKDAeldsY83jqfQ6c30WIg/w4TCq9fo+nhmM6DYihX2Bl09PDWd
+	HmPwwU/pOeHbfHmBODAZ1UMv3ICMfgm+0KQuowfQdMbMiwvzPSGqhpicd8E7Q35p
+	Uy1vmoM/Mza3PgXpzEIxw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:date:date:feedback-id:feedback-id:from:from:in-reply-to
-	:message-id:mime-version:reply-to:subject:subject:to:to
-	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796866211; x=1796952611; bh=MAeieXrrSJIXGARUF28aQ124Ja59IXrt63J
-	eT0oB0og=; b=vWWcar55OqP2boP6GvzAV+Rx72nAHzm9TMUtsY5PEG1IT68CvXM
-	VrCJCqMmIzt5f5x+61qDoMCjlAMnp0s49WPxH2fhCjbmOQIp1aedcRodqjsqQdLK
-	Hf8v6fiXhha38wjEwnyku6Y29EmD4ihBrQNetmB7FRuBh48dald2Bfa+biKH3wKF
-	MTxE+uWWEsq/ab93U/sb8vyoRoXV4dNI+cWgOfyAPxCdM9uWdjoTVAoYAnAbZOpX
-	OR3nIEbicIArr4JdqTbofDTjWVgABrEL348lPYaodHK8OTO8paUEahtk4t1e6BrR
-	+GUJjaQQd0ulGIJxUAMPWmDBQBXvjZEPmeA==
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796866213; x=1796952613; bh=drbRcMofEzKKqBNREt5OVB2Dvn0Q
+	ksLe0Wg/pHXdSt0=; b=zFNbFUlkTH23MH2FPRYnsIk0vLvvCPipco5n1/RVMHnV
+	NlNgqxsOdHLtCY0YoZ0MFJrmR6dSlhrmZ2Qj0FrEsyVhK3uFrvHUH+NL4C80Hmed
+	n0NtEj8qBo1lYAyFlmccGroNlWVWntz0n8jnLTkYyd0nS7H4+Z6UBN7OIjtwRYtC
+	jFaZib8DASR73cYQWmfrCGKeGn1F7/y5OMZg/dIwe/GpJ4wsfGDrFjU7elsJIj+8
+	rcjCy5r6ow1scPn87zzAOMc8sIn995J0pyghuRTKAKSAtc5qOobB0GIT4XYBcT7p
+	6IuX4+R+alSabTq9O8e/B/I/aEuLp1Zt0U7JszgTnw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bur.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796866211; d=bur.io;
+DKIM2-Signature: i=1; m=1; t=1796866213; d=bur.io;
 	mf=PGJvcmlzQGJ1ci5pbz4=;
 	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:isbFgn8Mp5kc0bx1G26MNbvvICF+lW4PPHre1TPYs/Qc8xL
-	818GB8cdGagxHRKEUUSEXltOSF/mcj39bE7yNGAfCvoW7fScoTjfaEBzlSB2ATnz
-	uyxlssUwR9FHra1YH3pV6X4bmGAcvh2kxy0ju4Ki3mVAXu2dYIERRKQzakEvn6iY
-	o7G5bmQTmlGtNzZZA4xwUlf86gF72u2npB+8FxNdOgOh55qYEiib9b8tRWUcfzqu
-	MBb8Ddtd9+wcAFyrnePZ0BW4NtPJb3CKPZXpXndtfRLcJXt1sMX/ETIDk4RK6aBW
-	Gvf/9owPCDJHCQnSvxYdN3S4QcDmApo1XXJ1+iA==;
+	s=fm2:rsa-sha256:XDZoObsxjxfUmTT11qrzPNvhLHj4Is/zRrpsAEZmMC+IHZo
+	fbZvTSuk1E8PB5gDlKmqLSV9hRvObhSd++LsS744lUUh9qzSBs/SWgqurlfzEb8k
+	BuMZyTaLEcaCf6nOVWiBhnyovEBXlQx3gFWz7odvBTb+JObC4X8A3AXcme4HGREI
+	PMD/9qOJOSgbSDOdvBjM7Ig11KtrSJr8adhS99nVx+pCb1Kc2sgmwFK6tT5eqy/f
+	ZAM1qH66rE7bizKrZtJg8GIWLJtt7/3jOYHzGf7o1H34cVyUigJvpa+OspqgdvtB
+	y7/qQx+Ab+L1O1tcizbJCCxMe+pLJDGUHFKL8SQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=8;
-	hn=content-transfer-encoding,date,feedback-id,from,message-id,
-	mime-version,subject,to;
-Message-Instance: m=1; h=sha256:FxLvoWt5Yes3fp4Cy9g3WdPjydzT/k3xapUWhy3dyCY=:4upwn4Bz/WS1mxSTa8kG6gDkKBnDEpcunnRd4y9F0yo=;
-X-ME-Sender: <xms:ogAaa6ajtlcwr0olM9bRl4gRxHJzk42b1arakhmf8iKYLFHKsKRCyg>
-    <xme:ogAaazZxZhkUugKMeStLHGiwfeW3HRNdol9d-WmKuj4fipVXAZq6EbdHEahcuIdyS
-    KQHZHNdVqde7oTjTbSVO6SNYKXvwRt6p3nM3KEjjBIG9ytK-fOR01KE>
-X-ME-Received: <xmr:ogAaaymuZUAGlxrsQYmDaqATtKu_0_jQ7sPrIaZJiPojRMV035RQLOeW>
-X-ME-Proxy-Cause: dmFkZTF2d/R5IRxJJRRC3ARu/xiUbeL9xXp1li6riU9R9i1+KzvyefTKfBclYwBEiSbnm1
-    7BQYQXUq+TkmxtZn4e5mt0/hMVnUzXIT5vlSq6KqnEUzQ4a3+iosfn0WWrb5I5rMPnkVb6
-    WyLCpTxc7k6xfLyHIlsA79Buc8fifMAyVgtPFF8ABUaCtmUKw0IVwuPezckh8FBnRcvhzj
-    A3xVUQtkD4rb3NLtRuEEQu8mEj/+P/yXRHzg39Dy3VdPZrzV4hsztgOZPGDInjw+gsvsnE
-    FlS0XJOKlszzLUMk/ga+LXhL2wHY9rPR0t5d59gWc/o0hSdIYXIZcSWm2kA/LRQFs3deQH
-    hyQapnf5QyFzJJbJ60UG+k31sVm53mniuQ6/nqVDAxHYCiikHtrPZY6Fput9nqCOaP23bl
-    tmEWd9JU4lwXXbiT7dlNkGP/rcvqFy6XZY1LE3lDTFgSMj+m+MjHg7mOaHiPuexH675Gpt
-    D/f0HA7r9m7eJ9D/NuskyFHH2R9mFmcOexw5N2LPtfAuXhpdxRh6OSjUuWTdWpQi3OIy8O
-    qkrxNRL2EkPvXhDP9E0nIQcYsiT7E714B1Hfmmf2S+qFOeH0QCJi9BmFP9MWYcxF99UwR4
-    93iHMPvW8lCik6f+HtP794zhXVF5ZGtitS5NSQviwi4LYu0DPlFO0oF1DXtw
-X-ME-Proxy: <xmx:ogAaa3xGaglDS8nn-P8-g-xLPKHfhvUjPvYWZZW9cStYaxie6YWH8w>
-    <xmx:ogAaa4Poqenb02RYogYNOHrLX9uFgQFq9Te12Wr5Llw7YMT-Ze5eww>
-    <xmx:ogAaazSdmbTdlMXKtPlEJslEkYh-V6Kfv9CA7ObmdLfbMXS4pAD1yA>
-    <xmx:ogAaa-ZZKchC-rRc8JSSAy5kzu6n93EFbo9iepfaTNE4daoAgXtk8Q>
-    <xmx:owAaa0apkBRoby9Tug75o8AkDSyCv-kBA0PgiagiCPdoCpZJzY4JzW18>
+	action=mi-m=1; hc=10;
+	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
+	message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:rX59673P93w73dE5C0/eBcEAz2hR9VF15iYIRM1jIg8=:2Il9Y626sQ2OtIGYbQtF74i052HZ7xZ+WTH+fI8xXQI=;
+X-ME-Sender: <xms:pQAaawnISl1uVGbbZkR5lkcHp3am5QT3ZP9KKZrVdZTbb8QOZZ386A>
+    <xme:pQAaa13hbvemp9X7iZE-22P-fftbUZZ3r3E2lcWRzXIuHiTTsW_C5cqp_tkju9H1E
+    Q7R146ygPKqSM6W6Iw7G7eMOKgeyvA_oB3oEmAUOeIHiQIfyCone0Ie>
+X-ME-Received: <xmr:pQAaa8R4tJRc-a2m2QTp3F0bKcfhHLYu4UHWMqqS1fHw0Nan5WENUjkd>
+X-ME-Proxy-Cause: dmFkZTEOV/uMTpY16NSJQ9RcFPu48RQkEoOVBhGmriPqdzVfEi0ItZ2sbAsMooOTJzpHx4
+    +QRWC0ucwIEvKZnGcy4yePwYJ+XXs0bT9xLh+2FMlN5zl2D5mQXFA0/BvL5tgnQmvldUkQ
+    vw1dSaBLTIqZCBr4RWyUeZ0Q2dr/ckL+NjXX+UXMNUzOAq5SNVYFzuvcR1RX42JFcIudpL
+    9laPh6dM73sVICPALRcWMpd+kT0Y72M7REAVNQXiGBnuJISGEvvg0MV8qqgfQIx8olH8HQ
+    rlbOidkrWv+0IUCByqbTVZ8wS53MSodggVAdRpoEhUWAFkyRxX8PKEkKuzaA1L5r6SuBQQ
+    R8KTzJfqPGTIeUak/YJTyMXcVdG0Z+5ajWnZmK4R0FQr/RDQjzAI7wi3/Ei5mQRvESIlDn
+    ezIVL3XF6/gOn4diHyl7E47s92wJjc27guF9l/vjA3Yy2NSVHRAWx4RVvhGLIxBNamiDDE
+    Fgt/OAH/kiAPbuA/thoVcTlLxtWw0KxMyF1y14wQ8e2e52CZPvPUJidUB8IuiRTGvGopfo
+    Q2s+Sdd46d3nz8w1Y8rKgJX+Uw/CgJU7oourtTm/b+wPC1mayx2D8oOQuEcdG4R/7ypeOa
+    ae22AFCoBRlLG1anMXGFS71bNwLimw2efpG/z5Z4DrVwqH+5xgTdAv/41g/g
+X-ME-Proxy: <xmx:pQAaa3vM4emAo1oy6PqwJNE883vd_5kGc_-L5mTuVffmRSFrEQA4yg>
+    <xmx:pQAaaxYQBYgrSEJKiJ0fUhDc3fGizyUb2BLh7ap-GTR5QNBvyEkg0w>
+    <xmx:pQAaa8uIe_xC6t6y4dZLgnSQitvqDMR2iDWPxiML380fypwXQH0hsQ>
+    <xmx:pQAaazFTOH7K4sZiiuuEaM5cUExxGhmslILntGHvF276qPnhtFkbBw>
+    <xmx:pQAaa-n5-dJPVi35-OteFCKt1KA_IVQAhRlIaPSMGxdICmojyfEoq90M>
 Feedback-ID: i083147f8:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 20:30:10 -0500 (EST)
+ 9 Dec 2026 20:30:12 -0500 (EST)
 From: Boris Burkov <boris@bur.io>
 To: linux-btrfs@vger.kernel.org,
 	kernel-team@fb.com
-Subject: [PATCH v3 0/4]  btrfs: scrub: support low bwlimits
-Date: Wed,  9 Dec 2026 17:30:56 -0800
-Message-ID: <cover.1796866116.git.boris@bur.io>
+Subject: [PATCH v3 1/4] btrfs: scrub: flush scrub stripes before pausing
+Date: Wed,  9 Dec 2026 17:30:57 -0800
+Message-ID: <2a4491b3f6906f32973c185eed20942c586ae403.1796866116.git.boris@bur.io>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796866116.git.boris@bur.io>
+References: <cover.1796866116.git.boris@bur.io>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -122,37 +125,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Scrub currently bottoms out at 512KiB/s bwlimit, and below that the logic
-doesn't make much sense. But if we support it naively, we ruin high speed
-scrubbing and add unacceptably long uninterruptible sleeps.
+queue_scrub_stripe() fills a stripe from the commit root and leaves it
+in sctx->stripes[] until flush_scrub_stripes() is called. Those stripes
+might not have submitted bios yet, or the bios could be submitted but
+still in flight. Either way, if we pause while stripes are in this
+state, then the transaction commit can proceed past btrfs_scrub_pause()
+into btrfs_finish_extent_commit(). If DISCARD_SYNC is enabled, that will
+perform discard on the pinned extents, which might be in the scrub
+stripe, which reads from the commit root. This results in the scrub IO
+running on a discarded extent which results in spurious transient errors
+for typical scrubs or an EIO for dev-replace scrubs.
 
-Therefore, to support arbitrarily slow scrubs, we must also spruce up some of
-the sleeping / pausing / cancelling logic.
+Before the conversion to scrub_stripe, the pause in this loop submitted
+the queued bios and waited for them.
 
-Changelog:
-v3:
-- fix issue found by Zygo in https://lore.kernel.org/linux-btrfs/axJdSAXfqATtejwq@hungrycats.org/
-  specifically by adding an invariant that we must flush all stripes before
-  pausing scrub to prevent a commit root change with outstanding stripe bios.
-  First patch sets that up, remaining 3 are very similar to original change but
-  slightly different to keep the new invariant.
-v2:
-- simplify the last patch which was splitting bios below the
-  scrub stripe level. Just throttle per 64k stripe and avoid issues with bitmap
-  concurrency.
-- remove the bwlimit changed via sysfs wakeup logic which was buggy
-  and over-engineered.
+Restore the invariant of "no active stripes for a paused scrub" by
+flushing the queued stripes with flush_scrub_stripes() in
+scrub_blocked_if_needed(). This also means propagating the possible
+errors from flush_scrub_stripes() through scrub_blocked_if_needed().
 
+The remaining direct user of scrub_pause_on(), in
+scrub_enumerate_chunks(), runs between chunks with nothing queued, which
+scrub_pause_on() now also asserts.
 
-Boris Burkov (4):
-  btrfs: scrub: flush scrub stripes before pausing
-  btrfs: scrub: cancellable pause during throttle sleep
-  btrfs: scrub: handle bwlimit below 512KiB
-  btrfs: scrub: throttle per stripe instead of per stripe group
+Reported-by: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
+Link: https://lore.kernel.org/linux-btrfs/axJdSAXfqATtejwq@hungrycats.org/
+Fixes: e02ee89baa66 ("btrfs: scrub: switch scrub_simple_mirror() to scrub_stripe infrastructure")
+Signed-off-by: Boris Burkov <boris@bur.io>
+---
+ fs/btrfs/scrub.c | 35 +++++++++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
- fs/btrfs/scrub.c | 124 +++++++++++++++++++++++++----------------------
- 1 file changed, 66 insertions(+), 58 deletions(-)
-
+diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
+index 1a721623813f..c8a96fc3b4a3 100644
+--- a/fs/btrfs/scrub.c
++++ b/fs/btrfs/scrub.c
+@@ -407,6 +407,7 @@ static void wait_scrub_stripe_io(struct scrub_stripe *stripe)
+ }
+ 
+ static void scrub_put_ctx(struct scrub_ctx *sctx);
++static int flush_scrub_stripes(struct scrub_ctx *sctx);
+ 
+ static void __scrub_blocked_if_needed(struct btrfs_fs_info *fs_info)
+ {
+@@ -423,9 +424,13 @@ static void scrub_pause_on(struct scrub_ctx *sctx)
+ 	struct btrfs_fs_info *fs_info = sctx->fs_info;
+ 
+ 	/*
+-	 * These paths are populated from the commit root without using
+-	 * commit_root_sem so they are not valid across pauses.
++	 * Transaction commit initiates a pause before freeing the commit root
++	 * and triggering synchronous discard. Therefore, the scrub stripes are
++	 * not valid across pauses. This means two things: we must not have any
++	 * stripe IO in flight when pausing and we must drop any paths referring
++	 * to the commit root that is about to be dropped before pausing.
+ 	 */
++	ASSERT(sctx->cur_stripe == 0);
+ 	btrfs_release_path(&sctx->extent_path);
+ 	btrfs_release_path(&sctx->csum_path);
+ 	atomic_inc(&fs_info->scrubs_paused);
+@@ -442,10 +447,16 @@ static void scrub_pause_off(struct btrfs_fs_info *fs_info)
+ 	wake_up(&fs_info->scrub_pause_wait);
+ }
+ 
+-static void scrub_blocked_if_needed(struct scrub_ctx *sctx)
++static int scrub_blocked_if_needed(struct scrub_ctx *sctx)
+ {
++	int ret;
++
++	ret = flush_scrub_stripes(sctx);
++	if (ret < 0)
++		return ret;
+ 	scrub_pause_on(sctx);
+ 	scrub_pause_off(sctx->fs_info);
++	return 0;
+ }
+ 
+ static noinline_for_stack void scrub_free_ctx(struct scrub_ctx *sctx)
+@@ -2211,8 +2222,11 @@ static int scrub_raid56_parity_stripe(struct scrub_ctx *sctx,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (atomic_read(&fs_info->scrub_pause_req))
+-		scrub_blocked_if_needed(sctx);
++	if (atomic_read(&fs_info->scrub_pause_req)) {
++		ret = scrub_blocked_if_needed(sctx);
++		if (ret < 0)
++			return ret;
++	}
+ 
+ 	spin_lock(&bg->lock);
+ 	if (test_bit(BLOCK_GROUP_FLAG_REMOVED, &bg->runtime_flags)) {
+@@ -2357,8 +2371,11 @@ static int scrub_simple_mirror(struct scrub_ctx *sctx,
+ 		if (ret < 0)
+ 			break;
+ 
+-		if (atomic_read(&fs_info->scrub_pause_req))
+-			scrub_blocked_if_needed(sctx);
++		if (atomic_read(&fs_info->scrub_pause_req)) {
++			ret = scrub_blocked_if_needed(sctx);
++			if (ret < 0)
++				break;
++		}
+ 
+ 		spin_lock(&bg->lock);
+ 		if (test_bit(BLOCK_GROUP_FLAG_REMOVED, &bg->runtime_flags)) {
+@@ -2500,7 +2517,9 @@ static noinline_for_stack int scrub_stripe(struct scrub_ctx *sctx,
+ 	/* Extent_path should be released by now. */
+ 	ASSERT(sctx->extent_path.nodes[0] == NULL);
+ 
+-	scrub_blocked_if_needed(sctx);
++	ret = scrub_blocked_if_needed(sctx);
++	if (ret < 0)
++		return ret;
+ 
+ 	if (sctx->is_dev_replace &&
+ 	    btrfs_dev_is_sequential(sctx->wr_tgtdev, physical)) {
 -- 
 2.56.0
 

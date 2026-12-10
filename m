@@ -1,81 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861567;
-	b=GOOR2nwIJZKosn7IypPLOMQu9zgORMaNzYzmqJbvQyXtU+ymNUKI1vUYhtT71Xl/bejw
-	 2GsJZhgJSw+bHhDkp19FYkO9mS92VCl7HOIClyRDaidc+QiuoVh1mrOn6RYAPuME4NbgY
-	 mIYDl8YnKAQmtzQFUK37UHFslZInJOw2auo7v8+JU8KXNWAoYyg8dju23ATwoZEAnc6zn
-	 uoIBWtIPLyopAvtobDEOYlKSkvG0NBrZMHrdfU3SUYULqNqV2Zf0SuFM05/QsMeboZ/Gj
-	 srAXK89XkNw3heoz0yTk69eDDrEc6SYSo9Gkacxxl+Zp/gIAZSmiSarqaDCn90GF8kQ==
+	t=1796861568;
+	b=qmG2GR772RhGVFVfMtxtMidjEmLDP5WSCS6sAjSoU/w52reYOZycOj3yHk7py8ZozKWP
+	 RGUSvlfEg9ao5Ixxr/E8/50k/Qy5+SVY5KXJ9uox6F6LSFW/enFtrHw2xvh70pqBneIaP
+	 XfJ3Z3zPuUHj3wkOZj10lPMjKuBn7n7IjE3tEI0VtH0q/rCHIdg5EbzQP1RHTRR+f8pkX
+	 vP6wNRU018WWLr5JbrJc27sTuWXptQPihU8HOHbrvacoHZSlFUWwJbbornRyO1fwApYIb
+	 bCrlxDffJDt0N4xZL8alyxWTRQBI9JXjC6pcKpcqH7PJM92fhzW5lU3/DQKusQHcBvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861568;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=XsC4D1b4hVOXMc6L8k3ShRNRP7TGTfEdFEZTuid2s/Y=;
-	b=oGIet3ryN00qm7++0vlU7/1VOqicySGYYfVlCO5ZtnIcX4ZVeuD3qNy820j/o9DRGFdI
-	 SUG5PrtJUfOuDScAlpL6XAa7e6uz8h5j1UJXLNbBkrxfGsTUiE3tFkVAZVWjyN8VZ1kCH
-	 kRQEYeubKaj9H6AZNhTyLA5ho/YB7dugaF7u/22sh0+1MKYFGfWHUXdvuzriOsYpOLbB5
-	 8BUIeJJtmS0CQTyIhtzGdsTQ2IUaxBdqyNdQexfTrdtNsSXPYK3UxHKq/6pxmgOI9urLQ
-	 exswF4IwmgY+f+H8tBZ99sk8j1chraLkk5z/DA4ivpMWjWZB6mMVIi0JEd3TePrYn/Q==
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Score;
+	bh=2sg/nBd1FJKcJgZ8grRvUbugQXKjyX+bnfByVaxG6Cc=;
+	b=ydRhQicxZYJebxVsIDq1ZtbMZxqo8uw7YkRE6W/GKABRk36AgSFgvQItJbvwAz2449h+
+	 4JEj5KzdOPaRXUd/WzThi4WYToROpmQXtdW6ciVZ3P06JcMm/XULBuPU4eEtR/FPBUp/s
+	 mK8sHsO2uu+zV+0pq7Fi0vV9vSbBMkKWNdt1T2c7t/lX9cXXJynRs7Y1tCA1+HkqVBfns
+	 eaeFMkF5rbxJD4UXwHrJDpV9d/xIsZTOd5rC5b8Sr4K/CTxPIXShqzcCDhpl2CcxdM+mh
+	 zy1cEDYHdetE4UFEWEztq7LCDe1FlH6WJO9ZTqOBN/Y6dU3eWkJ1f7fDkDxqQQ3DB4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=adOrfNZF;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=adOrfNZF;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iUAe+R92;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iUAe+R92;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F27606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F27606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F08606A329
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F08606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=adOrfNZF;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=adOrfNZF
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iUAe+R92;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iUAe+R92
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 9BF8E1F79A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:44 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1E2AC1F7A4
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796861564; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=XsC4D1b4hVOXMc6L8k3ShRNRP7TGTfEdFEZTuid2s/Y=;
-	b=adOrfNZFZaMPP6aM90SI98B2Rw/kgslIN1ktEeOCxxuoIejAhjCyq68cU/uw1aCb5yjYDW
-	ACr7U7u7DzS5JkYoyq6Lx7ncQNAFsV8v3NCoIJfcd5Pf6cvHS7B0G0/pt5fLp+daX1SF7g
-	IirucsRrQmQlhStEbKh12SIFQC10iKY=
+	t=1796861566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2sg/nBd1FJKcJgZ8grRvUbugQXKjyX+bnfByVaxG6Cc=;
+	b=iUAe+R92qjOHZMWKo1e5k9XWamfVI3149GkbpjEjHTOh08lthVgnl3jsIDJL636WM9XqyH
+	TDl4rnD2NhQo9mEqcOsZ2ERiJ+vKIII/QGHHgrmMHNfdBRgvAkPQa/vI2GVkkQ83uK60Jj
+	YRx3ZFTQUn7XrMcNWHJ6hCjgM+QYPx8=
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=adOrfNZF
+	dkim=pass header.d=suse.com header.s=susede1 header.b=iUAe+R92
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796861564; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=XsC4D1b4hVOXMc6L8k3ShRNRP7TGTfEdFEZTuid2s/Y=;
-	b=adOrfNZFZaMPP6aM90SI98B2Rw/kgslIN1ktEeOCxxuoIejAhjCyq68cU/uw1aCb5yjYDW
-	ACr7U7u7DzS5JkYoyq6Lx7ncQNAFsV8v3NCoIJfcd5Pf6cvHS7B0G0/pt5fLp+daX1SF7g
-	IirucsRrQmQlhStEbKh12SIFQC10iKY=
+	t=1796861566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2sg/nBd1FJKcJgZ8grRvUbugQXKjyX+bnfByVaxG6Cc=;
+	b=iUAe+R92qjOHZMWKo1e5k9XWamfVI3149GkbpjEjHTOh08lthVgnl3jsIDJL636WM9XqyH
+	TDl4rnD2NhQo9mEqcOsZ2ERiJ+vKIII/QGHHgrmMHNfdBRgvAkPQa/vI2GVkkQ83uK60Jj
+	YRx3ZFTQUn7XrMcNWHJ6hCjgM+QYPx8=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5532F134F4
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:43 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 03A85134F4
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:44 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Lwc5J3ruGWu8cAAAD6G6ig
+	id Lwc5J3ruGWu8cAAAD6G6ig:T2
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:42 +0000
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 00:12:44 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v4 0/2] btrfs: remove device in a single transaction
-Date: Thu, 10 Dec 2026 10:42:22 +1030
-Message-ID: <cover.1796861451.git.wqu@suse.com>
+Subject: [PATCH v4 1/2] btrfs: refresh space info after undoing a failed device shrink
+Date: Thu, 10 Dec 2026 10:42:23 +1030
+Message-ID: <dd2443eb5bc88450704abee179aa03964a8bd719.1796861451.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796861451.git.wqu@suse.com>
+References: <cover.1796861451.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -86,6 +92,11 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 1E2AC1F7A4
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
 X-Spamd-Result: default: False [-12.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -112,56 +123,45 @@ X-Spamd-Result: default: False [-12.01 / 50.00];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	DKIM_TRACE(0.00)[suse.com:+];
 	MIME_TRACE(0.00)[0:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim,suse.com:email]
 X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 9BF8E1F79A
 
-[CHANGELOG]
-v4:
-- Clear the space info full flag when adding back the device to
-  allocation list
+When btrfs_shrink_device() shrinks the in-memory size of a device, it
+calls btrfs_update_per_profile_avail() so that the per-profile available
+space reflects the smaller device.
 
-v3:
-- Address all the races reported by Sashiko by commit a transaction
-  but without the device size set to 0
-  The previous transaction commit is required to ensure no running
-  transcation can refer to the target device.
+But if the shrink fails (e.g. -ENOSPC when relocating chunks), the undo
+path only restores the device total_bytes, fs_devices->total_rw_bytes and
+fs_info->free_chunk_space, leaving the per-profile available space
+calculated from the shrunk device until the next update.
 
-  So we still need a transaction before our device item removal
-  transaction.
-  This time follow chunk relocation to use
-  btrfs_commit_current_transaction().
+Furthermore, a chunk allocation hitting the shrunk device during the
+relocation can set space_info->full.  The old device size is restored,
+so the unallocated space is back, but the flag keeps btrfs_chunk_alloc()
+failing with -ENOSPC until something else clears it.
 
-v2:
-- Add the fixes tag for the first patch
-- Also clear the space info full flag when reverting the device size for
-  the first patch
-- Scratch the device only after committing the transaction
-- Wait for running transaction to wait for possible on-going discard
+Update the per-profile available space and clear the full flag (as
+btrfs_grow_device() does) in the undo path too.
 
-This is inspired by a recent tree-checker patch, that we have to accept
-a device item with 0 total size, just because we have a window where
-removing a device will shrink it to size 0, commit transaction, then
-start a new trasaction to removel the dev item.
+Fixes: c84053d9f7f7 ("btrfs: update per-profile available estimation")
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+ fs/btrfs/volumes.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-This series tries to resolve the problem by doing the device item
-removal in one transaction, without letting btrfs_shrink_device() to
-update the device item.
-
-
-Qu Wenruo (2):
-  btrfs: refresh space info after undoing a failed device shrink
-  btrfs: remove device in a single transaction
-
- fs/btrfs/ioctl.c   |  2 +-
- fs/btrfs/volumes.c | 74 +++++++++++++++++++++++++++++++++++++++-------
- fs/btrfs/volumes.h |  3 +-
- 3 files changed, 66 insertions(+), 13 deletions(-)
-
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 88a337e3d38e..e7d3f7dd18a6 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -5567,6 +5567,8 @@ int btrfs_shrink_device(struct btrfs_device *device, u64 new_size)
+ 			device->fs_devices->total_rw_bytes += diff;
+ 			atomic64_add(free_diff, &fs_info->free_chunk_space);
+ 		}
++		btrfs_clear_space_info_full(fs_info);
++		btrfs_update_per_profile_avail(fs_info);
+ 		mutex_unlock(&fs_info->chunk_mutex);
+ 	}
+ 	return ret;
 -- 
 2.56.1
 

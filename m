@@ -1,117 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796900930;
-	b=2IacOnmcbUtjA5V1u0VHFz7JHgoblsHQxOTRixubz0bci2JHQeVIJROfs86LKATU06BZ
-	 Yqq87E0yn6YrDXlQxmR9S6bpn2KBNBs8zcMmJQDoDKfchHPmhZ19bhNqctOwckYP7dOiJ
-	 iCZbJ3WY9q3cpRIZpxsHzMnPYdIKDuooo9nCoop3Ik2msPNKEf/TMaUKVB3k+JWz0s3Sh
-	 dESZvsg6g93+G923BFvduR5/H7cvMcbCqp3Z3OiPU7uWuyzB6RXsBwsVeLBThuMmZ2s0M
-	 2A1YaTA/WRbwI7caQFN+r5UZ8/da26P/rWj0BAtxnCDr/rzYiir9MB5TcoCGnFsAKIg==
+	t=1796902822;
+	b=JIDKl1u7ZDACBjksusT9IlbQkMZvoRAuABhMaMrSRMlea5xUGRMzfbm89DKQdEQjhnH6
+	 ZAK3zigxENIC8OByFlN+3gi78sOjC67coDNyoKGTqR4tuW92LNdh+DY9s42pwxEFKF4Pa
+	 MtuOycZpqeSBn4b0e77Jsr86XQ/g4Xn1APrPOSh5+i56yfA8PmhzgNvxUXlW6GD3MS3Td
+	 d7R/LCUixg3laZa5tqx97Oe8GuprKONAtjHGHLbfHFzpQeHvuERf1p95NNi6uATWptKuq
+	 mISdRwR2hpN9oFzDt0O2uGl+JNgnz96PmVrH59f2A/FS0E13TbEgKjFdIMA2zklXAlg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900930;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0hFm4yO+V2KgeQG0ik8lLOHczCQdLX2syeEcd394fgI=;
-	b=hlSOyHdppkByKRprRtvk5Ymny+p7/sbSby5iPa/01xtGE/fzybhatMBTjRV9Vlt7bR7G
-	 PKzs5ISOKGFyziGtnu8bBWYDjKqgXI7rMoA35epmxSBmGN5ZZYG1sQ/M1iNsWuFBm8UaW
-	 02fEcTL1TIvNIXilWFJ7Y7f+EAn4ae7a6qJiiwuMHvhW/fHJYQoVucwLnNg5Mvhhd3M30
-	 IYPfKYuAqkCpISGHE8kGCH0ESkTls8U9oTHlDwU+L+HjCb1Zc7RExn0Z//X7oU/wXjLjx
-	 D18W1U57xUEeica/W7sGPwiLoHnBmznGol9LLNOany91nO0/bqfVU2am8ExZUWfiGWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902822;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=6szpWkhXB/3HTC2xkAseArDd0Yfck7MFk8YoSZA2xLU=;
+	b=WLsNNtFMt/kT7c6VqN+2EwU9oJ2J8AgMBv40l0UaiQ5RGL3UFPIjmz2lPbAiliawInrp
+	 GsTYWBMTnnFbytSxg9vvvxRookVF2xXTdlMPsKjUG1jYlecPFLbOoHummja1grxBPwLEJ
+	 vFeCeL0VwEx6SS+5Rob139zMWngDRd5PpBaDSy3XMr+UjHpptCC7BJMUcxIb9hDYui47l
+	 yoMLN39N8iyHPXpMn855xDmpxviV4S0NpVA7FzK85f75GtVSR4ZTjMpQmYbBbcdeQvE2d
+	 DCi9ccenJ6p/c5RWqjz1NIW6udtQSZC6wmd0F6Vcr7iM0LLAsiakMAOrTRUMwsQYqIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=fUCUB5y2;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=VCnQtlUT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NsQrJa1O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E00606A323
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 11:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E00606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95357606A31D
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 11:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95357606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=fUCUB5y2;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=VCnQtlUT
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796900939; x=1828436939;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=0hFm4yO+V2KgeQG0ik8lLOHczCQdLX2syeEcd394fgI=;
-  b=fUCUB5y2aIuAzlp3H+LyuSFE6JzGoaB2781feg8HiCWtkD59YW/hfsub
-   /6gCxtb5qqHGC9G2PQLq8hTizAB6wyWVt7fFutPUb3HgatPyQKpaCyfmh
-   ojgdlCUymgmTWnw3GELcWUGS/uKuGdfq6KI7CcNIH9OZwaH4AYOQ/TDmX
-   WBOS3c8mPpRBuelEfpQZGLid0UsYN3j2Dtz8YLXwW+P+d9MH0l+pRwE2I
-   cPRlXqszDLOcgj1OU9iNy9eMLZzouDuiN/VrViDavCP7uE6BULE0QIiGF
-   2539nebYeXvC38+1JzCeYwjJ5Xm2PHFUKOSBIp7W500WA4ieAW/+4oKTk
-   w==;
-X-CSE-ConnectionGUID: dh9u20xDTJapHdK5azADkA==
-X-CSE-MsgGUID: M9xaQtYQTB+N1EGy767qCQ==
-X-IronPort-AV: E=Sophos;i="6.29,89,1794844800"; 
-   d="scan'208";a="162964612"
-Received: from mail-centralusazon11010047.outbound.protection.outlook.com (HELO DM1PR04CU001.outbound.protection.outlook.com) ([52.101.61.47])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:08:53 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uQMJRCxSkUGxWqgydi65m4Z3uMVJITr3pVWo2h4oXBMrF4MVxfhmf20l2Q3Imml2uJIDIrn2Eb+Aq7oSXuMFSL7Lh6/VnZj2v4XzGDF1834QTxIkNIxP28f38I15tLQShxDMGJ9c9277ms59VL8U2sxse7UgLXRf39jhAN4XxdA9E/dNDlzj3JjAdFbo0D46YmZEySQ7PWss2gJx6JYgEvGG0nmYSVAlnABB9be1ulNig0AyORz45yYhOfZiLqSj85t1j1cj6iEC4rz5XCMrWnWO2nt0jSfzUF5TTlV+u46eVNPai9X0uNj2Q2ptYCvIKXBDea92eGuFv8RnQx3QuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0hFm4yO+V2KgeQG0ik8lLOHczCQdLX2syeEcd394fgI=;
- b=X4lBMnv+bWCcNpQzR1ibcdC1Jxc7Ej23cp0/hWQ7Dt2U33pjbpZDZofNdRm910l46CgIfr3jy8NA4dpmUYhXpO1wqL0UnCwf9znrAUE2Lco6SoBAVBA1PS0fTw/ki9q5vZiXlgM5vjACu5Ih7mmduEHXwy4RbNu0U2K7/XCftDhQ8Ry+FofusPkzq/UtWxZFJhwx+quwexyqagn5D9UbsqCE/QP2M4+H+tz6rMAM/3HTza2abiCUBn8tVuT5/r71OXNN3Q11ILf/VbZ+W10dwHxqDQXZ6wJRb7XVU/2sm3/8xiNIxZaZ/1fq634DPvVPP3UntzWpEZQ+7bXAvpCPYw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NsQrJa1O
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1356990f8f.2
+        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 03:40:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796902820; cv=none;
+        d=google.com; s=arc-20260327;
+        b=P2bkE1qHsA3iqSwfS/kijWqB7Hv7QA2+FC8x8B03edn/Rnnvr8GCbBZIOBW2sucEFo
+         aHFoQoV0XhvLmtuH/DzyNi/HNonAFHdX1UJjVIjyIWcTipf+hsvN8dsJndihKNqnS50b
+         Rnq6F0VTh8ebeJIrqIx7eOaOIS9hsvqkhudYmwAeDI02orO4oUX7ca4Kq7SIGfMJUgvZ
+         OcQLVnsX9Vlp73ABXeAc66/+RWEv7Qs40ofOFmef3onzeBPgnTtZwy77mzUp//rFDS7A
+         D4XTrmF8PeMPfjcCPwRwyBZxFvIuB74JJngJME2ee1kVY6WIn7f5jlNe+s6VlDMtLEMP
+         k6/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6szpWkhXB/3HTC2xkAseArDd0Yfck7MFk8YoSZA2xLU=;
+        fh=potrxOYZAqY7ZR4u110uZcYA2OQKrpnoqzDu8MkTEJg=;
+        b=BvR5QPJgNsIThDVRJtVjw3sxyuQkZpkqL/wNb0lWJciiFQ35Een73FuZKAovj8nev6
+         9AUsHkt3wagqUJJvirBNQiboQsIwElD8h6fd8mzCAWEal7sif6tuJaES8tr2q/dgT38l
+         VZJQNFhv8CD5RoTmBJb5WfVk/euE8O9iX+OmGSV6fq+KMksncxtaUxZeTFEwkcXbtMUl
+         PkdqXH/0u7K4i8bSgQ2YrAwC1wh94s2QFDmuNE465OwSWuww5X1TcdZayIxQYycmhi/R
+         /lzi2A6KRAi8PWNKFTJ7xjrELXv5Eh+j4u32F89uNKgMC29DMi6VgmqkpjlfwnufGtFe
+         UALA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0hFm4yO+V2KgeQG0ik8lLOHczCQdLX2syeEcd394fgI=;
- b=VCnQtlUTt+XtPiX8fNGyQDCL+wAmLkQIld/OXYKjrX87tDVSYtbpMm18cmyI4eHM1rjW0ber/9SEMc47m9ZzPkJHVUOVoEIyWrLwuqgYBksUYheFkiBc4QSg52xjN8gJxf30bDg2vQfzqFxIHIt9t99D9C7VwsHFJCLnli4BoJQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
- by CH7PR04MB9527.namprd04.prod.outlook.com (2603:10b6:610:24e::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 11:08:41 +0000
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 11:08:41 +0000
-Message-ID: <ba106ca2-6c6d-4acf-abd2-73044efe695c@wdc.com>
-Date: Thu, 10 Dec 2026 12:08:37 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: remove last_em_start from btrfs_bio_ctrl and
- simplify btrfs_do_readpage()
-To: linux-btrfs@vger.kernel.org
-References: <48d90a0ed495bb7a0d5eb7978ae16ffa7ee29c86.1796733601.git.fdmanana@suse.com>
-Content-Language: en-US
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-In-Reply-To: <48d90a0ed495bb7a0d5eb7978ae16ffa7ee29c86.1796733601.git.fdmanana@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0027.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:14::14) To SA6PR04MB9447.namprd04.prod.outlook.com
- (2603:10b6:806:436::21)
+        d=suse.com; s=google; t=1796902820; x=1797507620; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6szpWkhXB/3HTC2xkAseArDd0Yfck7MFk8YoSZA2xLU=;
+        b=NsQrJa1Ow5D8BMCpTVZF1t62/d8MC863GgFiFmFM31GP8oB0IL6dcqYViYcq1Nffp/
+         VXS9F4mufiVRBIJif7F+Do/QiG7tI11MKzPUsIN6hLYMTtCOvf5L7X1Osi/sow4L+LV7
+         MnFqQk3VKRtx+Pwxb3Q4vyg+YhUZtELbCOd7tAdORQxM4T7pDuWR0yyU0qcJJw4ru+n0
+         FlAptarz5lkgT5recU5/cK9lcxZuvCvQsxeVpLp6BjgaZdK9gXczRedyI5qrIfSbUtuP
+         sBCfjqSZnjhq3O4NxY0r+BseYAXnTvSQXGe3/li8KWSlxlr9kb02vcj/qZ9PSdAGpHpu
+         TWCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796902820; x=1797507620;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6szpWkhXB/3HTC2xkAseArDd0Yfck7MFk8YoSZA2xLU=;
+        b=vmOdRFChgJsVSN9tHHr1tjGIaBxiS0Vo47NxhjsITe4z1m5iDLW8Xwu6ZkJItiRxKT
+         WxAc0102X7XbBQzZX/HWX5OM5IjM9afNW2ja6fNHDzPlGn32XfXlVxety+Zjh7sqgmqv
+         dMcL/yRuuRngYh2EHqfv8KBb9QmpQ52OP1FTCL41dWPr0y38VmB/OBf4TBZ3YY88HOZa
+         r7cNm+pvF9Z95vnq05O8y9r58VmwVRZ9YZBgvbhSkNu7zgpaIV6qj3upyc8R0asb5glk
+         oZGB83F3SGobkDoyG0ylZNZSDgk1iOsepCJ0wbT4meG95hQpUjM3+mm9Mh82fNIXA2Vj
+         xmmw==
+X-Gm-Message-State: AB4q+uFeGN2zkzBBQ1mPJ235DAXMOI2R2zGNG/yL3DOG5NhYvP8CNC6o
+	GhiHMc8thtBAt6/6OC/UWOVRfw667EuRtE+TQB8MP/MTW24cqidG2lqX7JBhvmvy433a7gEK9h9
+	atIQ1j6EjfAKkjddJCutOb1xJ0Jn+xFEHnes+AlhwAw==
+X-Gm-Gg: AZFdTZdl45bbSSoHk414kdkyJgnXaSf6Rw1Y+EmqYZlsleNDYQ+apRqmpW+kxqCG2R7
+	8j9VN9OPPgOf47XWp1sHcBDNIqlHLBcqRLuTNtZhorp2i1i68WCScAo2kguo0gSQaA//tHnosPm
+	lMoc47+GXg//4LYhhlTCRk0QVyeP3nOZ+ZdH2CUf9cmThOxgK8+evvKCVNnrM5IHV+m7U+vmCej
+	jHa5dzXmJg/tMkqeQyuAVGVpy4GJGbLZ3YVGG4D/hgZ32F2n7x+zNpOiSZUZZT1HsLdxkeUtx4M
+	spGA48sKgwCgQFKePsUN9ADQ1EWbjysz6k4WNptuSlngvq6IlRWlsMHywMzB2c2ovpSu1ocKHEj
+	d4jWDDM35tmsq7LROE9aautan1eroxUZDXu3xrf9vFDfWuIOXOuuMDM3dFKstWhhNLqbkfIce/k
+	aBEFij32a7NaRgdfuBQyZQ2xRqqLGqB7qRSg==
+X-Received: by 2002:a05:6000:24c7:b0:49d:1ce3:1849 with SMTP id
+ ffacd0b85a97d-4e04bf2be1fmr10299180f8f.21.1796902820043; Thu, 10 Dec 2026
+ 03:40:20 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -121,79 +103,88 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|CH7PR04MB9527:EE_
-X-MS-Office365-Filtering-Correlation-Id: 418859dd-d830-4cf5-cf9d-08df56adf2dd
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|10070799003|19092799006|22082099003|10067099003|18002099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	1qXRpYD3qeKNXaD4ewc2CxTxaggkMaFlzpvuTm8Cpz2FnLY6+mTrKWAihoel2DGqgPmYprFXY0y9k6sO8dEIaxRpKtGulSjULGTaJHr535gNlIKOPisE9grRMraCqHy/ylSIP/W3rAMNR6aNJEgC1ZtIkai2iUyXOE6/YrVWRzytbkSiDDpvLItjepVISAAGUP+KqCDLRRA2k+dCikz4pOuYvLwPknWgwc3J48YHgyTjwa6HvnORcbxYwOadO/Gyaa45G5V5Rs84wcQsuaQ7weF7p7CghNqvrGlihRsYl5P8GLlUHzFPRbXkLUiwqp2vu2rMZf3mqtDqCJ/TiB+ECTo9z21ycu0l8edBshtVQUHMaCRxHOVl8tiy/nN8ZDw0sG5gaxuDKqckXDdFqEUfNjx8PScCdcPNcAQxyaWjxpfhrLPPYX+BPRdLn93HlWiNy7KlNeH2sVUliCAH5LGlBQLM7z6oDBlq3A71YnGhGp8QCWNX/2pxrBRbkd5RpKz1MdVGgxMx/jTpW/jTnuk9u8BsVe0AOwaKIMOhVwOiPykxTaEHVW/AIWcDRq7YucNlK/oaWOCovfjFOcMSbgJ2wwyJ4hgAyV1GwwBFiQL9ZOWOuVf1iNcHA9m3HUXhUVFzke3HDiBB3gdM3fLxQyN8BW7dJTAveMTi1phiPM8xOa8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(10070799003)(19092799006)(22082099003)(10067099003)(18002099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Q2NuZjhxZG1qR0x1bDJ5enBXdG5Bdkh6dHFsUURVWUxXcEVrMXhWdVo4b0pZ?=
- =?utf-8?B?RzJ4dGVodHRET0dCV1A4NnhHZkNlcEtIZXNpenlNRkVmU0JpUFUzbzMzT3ZE?=
- =?utf-8?B?eVd4ajhkSXlXTE1nS0k4Uit2dm1GTTFJdU50dzBZNHdyY0Q1U0ptMWVxMmhV?=
- =?utf-8?B?azlOK1UyMERCWUE2UUZUSlA5dU9KM2paZjk5L0tKcVJxMlloelNPSEQwWFJN?=
- =?utf-8?B?Q1dlditKcnU2cWpGUVczWU5tSzQ0V2dZZVpBd1IvZmwrSzdtUlBJOXBac0d2?=
- =?utf-8?B?SVlFVTBiWjJQQnova3U1WHFSbTZnMS9TWmhmeU9TdHJFdDdZRytYRDBseWZO?=
- =?utf-8?B?M2hSSEVHNGFWUlV4ekJmQ21TMmNZekZIOWFVeWp3Q1E5MjFkVHdXWlkrTWxJ?=
- =?utf-8?B?eUd4aHljRVc0R29MZEtpKzJaSU9qbFZENmZ0MXUzWjVQcXhDejZxbmlPUlp4?=
- =?utf-8?B?SVg3YVFHRkRUVFZXTEtYb1B5WEo2VzIzc041MDVyM21sUm1GTGpTM1ZpcXRN?=
- =?utf-8?B?T2hiYUdKSkRXQ3d5eHpDRGlEaWdYWk1Ib2ZkeGt5Y080WWQxNVdmYWZaZzYw?=
- =?utf-8?B?bXRpSTRNeS9ocW4vUlJ4KzVRQzlvYUpXRVdyQytiL2FSMHVYVi9pOUt4V0VQ?=
- =?utf-8?B?SExZTDZ1WG5ldHRNeVgvcytJbDc5cklFNUVqVEV3K2RQN1NaQXNyYkxhc1Zk?=
- =?utf-8?B?WkYrNmdSd1lFdkZmY0tZWEgzZ3RtQXNLV3FUNUNGNEJpTUNwdUZWZXdoT1BR?=
- =?utf-8?B?Tmx1NHRhbkg1bDFvM3NTRmtvOHo3eEF0R05kNGc1dENhNDBVNHBZQ1ZEbVRV?=
- =?utf-8?B?TDN6bjAvckJEb0IwNnQ3cXBJWm05Z2dRSjF0MEVzNm1PK3lSZXJ4YjZqMy9p?=
- =?utf-8?B?UXBqc01WY0hQWGk2MjFScnArVzE2R1B4SkkzeGhmd1lISW9tQnVlY2s5M2hG?=
- =?utf-8?B?TXdvVE5DOUJmb2RSVzlIVDQvZjk2QndWMzhDUkJNMVZhWXJBY3pJZnpUd0ZK?=
- =?utf-8?B?SEFyNkFwSWNTMzNhYksvNWkxQkh5dWtOU1FBMHhZV3pFamxIRVBpS3AzcGE4?=
- =?utf-8?B?K2dEdGc5MEVLZ3VjV3pQKzFMY0Y2blhBaDN1Z1M4QUpKSzBvTTdhVlJ5VmpE?=
- =?utf-8?B?MTRXTWlUR1g2OUxyelZGWXJIbUMramRhbUs1cXhwOVJhUXdCZkZ3cXhWTlM0?=
- =?utf-8?B?L3NQZktFVG5xQlZvRE9IS3ZOSU1QTXdWRnFpWTVaV2dPZXVGeTBHMEtFdFdr?=
- =?utf-8?B?ZGQ1MlVLZjRkcVZCOUVTeEU3K3NBb2ZSNWFtT3J1RU02WWtWSmlIaENrQU1a?=
- =?utf-8?B?NTZVY3FCeGRCUnBqNTc3UVVXWVg2UVZ3dzVWUUxNZWhzZzBMNmt3Wm84anhn?=
- =?utf-8?B?c0VkYnVzU0MyRmJ5dHdpWElVZUVwcUJZSWYrNkVOTHA0Y3RoQkV3T1luZmJE?=
- =?utf-8?B?Y25UQktubFdlaDFYRWUwYTVHV3pCOW4zZUMrZlkwN1IyTDh6K3FNWnBnSlBs?=
- =?utf-8?B?WHB5SC9hcmsrempEZytRdE9ZVGQ3d21jZkVpRitQVmF5NnZLWFFZQlhIL1VI?=
- =?utf-8?B?ZGtXZHRoeW9ZVkFuYmRNL2psWUZIZ0h1dlNWRi9ET3k3bi85QUg1d2EyVWtB?=
- =?utf-8?B?TzB4N1c1bHpoTjVEeVBnRGZCb3pxenVXZVFDUkQ5TFhTVVpBaytKNzdha0Jl?=
- =?utf-8?B?OFU0QWxwMEtxaFE0VW9xcWJjeGlwL013OGU5dEdOOTFhQWtlMm1nU3Y4WWI4?=
- =?utf-8?B?TWJFODFEUGpNR3d5S0hqMmpNT2c3amZLNllBeSs4M21tOGNsaXFlMWEydXlx?=
- =?utf-8?B?cWhOdk12Sitzak51eEF6dE1qNFZMUFJvOGV0a1J4WTNHTmdTSWxBOGY2Z0Ez?=
- =?utf-8?B?bk5sbFdTck16SUdEc0NNQmI2a2FScjFVckErU0RmblNWNE1NRytoZ2VGcXYw?=
- =?utf-8?B?TThYelZNZDA3Sis2MSswWVBQbjMxdGFNdXRuVjdzUCtOOXo3RmdmQ3RxRGxx?=
- =?utf-8?B?QWNNVHVpL2J0ckMzenh5dGttUVdETmliNHBESCthd1YweWNzM0VZUXpXNHBK?=
- =?utf-8?B?MGwySTVHNmt0YllRemR0WnRVeWZ5ZDhkR1pwajMrOXV1NnMrbUJScXRFUUl1?=
- =?utf-8?B?cDF6TlFXYnFEVzZMM0lKTkMyN1ZyVGRWNXFrN3JQNnRsSE9JcWdmTG1GTzFK?=
- =?utf-8?B?ellwaUk0aW5tYWpHZHN3MW5KYUI5amVRQ0YvUy9BNmY5YWNtT3A5WFphelZI?=
- =?utf-8?B?NFkyZk51QWY3bUJoSUJza0ZyQXRNV2s4RmU0WmwxRW5KS3pHbXJmWjVIK2tD?=
- =?utf-8?B?NCt2MFBVN0NQMDVHSURRbEtUazFhRFpOQm9KdEVXVEZWUGhVSS9QSUtQK3Ri?=
- =?utf-8?Q?JDqtKecc2D/52rIw15fOxGFDIozGgSJ4y1TVsLDwum/d0?=
-X-MS-Exchange-AntiSpam-MessageData-1: /rniI3GEquFdt0O1MH6ddr599Rb0EajAWis=
-X-Exchange-RoutingPolicyChecked:
-	A2p7wPOyQ2YUIh6goMfvmZM3jaW+jUPRrxkwzykuO3Dp+C8ZaQLnvovpBnDRshhlWHMSq6JtSUw+kTT7SRUjyN2XxReMov+GxBcUHrEINZk4/SESxwKBpDzRnxcid6+jzj6iX3izPpA+6Xc/4cNeI7nLwzUmuE04kGJHdfBb21Ru5wdtQsSFgJBGss88ePaeojiiPdcgnXMXYDhe2VuxGf5LP1+cA4EZ9wDhMxu4wjZK2hVXfhUg96R7ywpe64FqeA5aeTzA+Ic7cskjFdGxcv0e6s+HCDwj4TVKzx1vQigJtwzH7X7oBXc9Jdd3RveUh4vDakhMP6Ya1FkUMh6VXg==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	K7noVPH4uL2xj4w24Mr9F/ov0Zs+k7eByUYSvjOzMakW0DWsGTZn1FI9aov+FO56FHwoYYBrTFQbTUQluDuYPE/jP45vnl6m3YIDRsBmZjQ3ltKft6uaL3ZEDVTqn5hi6bY6krLhyTmqD6sYVWdZ4IBpgkdYXQp+9novJdRVY0s3Brju1nt+PMvdkWczVBx533qNNFxdvX/rr0NlQAUlMAgIeFT9pecq8+31GVWbBcHuU7gbyCastXXA0Wtamt3Fn1KDTWI5DNalhZQExp0y1SLDI1hCC9D76f/nu/9Y+nDRsm0Cvo446mAF5NF5ton1jJklZwl0HYuxTuRxpf/dRxrrp47Gkjd0fvALYmQyH5MPlf76Ce0vVNx1OGnKxf8V/db0YsQeOP8Q4lWds6qWQ7nWiGr8HCe+hISh63npcs1zYZm3sbPbxoCKj0MzuH9R67ouumX04omQ+pGp+AKpUKnV3QneYTj8Pufcyord7Ws67BRsnfRg4uigGZKXa39TSoiiJAHxCNZ3pbkNDcvSTyGs8K1aX4lqA9lFL1SD0qVRptW7xMnABVdge2zKf1MPA582QbC/yxwJTyW6MwvDrHGlQDA/Y+eVWk552Klz5KRImqxBi+/AhO7ARXy2qdRO
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 418859dd-d830-4cf5-cf9d-08df56adf2dd
-X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:08:41.6393
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RM77mQuT+HLhjskYQWYGCoJe+CScE8+OISMB07TjLbFFoods2nsM3lIWc3g6rOxADyFJ1c9O+MUVATH758iHe/GYAxuqsWD8JnwNhE/rYtU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH7PR04MB9527
+References: <20261204143939.2275221-1-johannes.thumshirn@wdc.com> <20261204143939.2275221-2-johannes.thumshirn@wdc.com>
+In-Reply-To: <20261204143939.2275221-2-johannes.thumshirn@wdc.com>
+From: Daniel Vacek <neelx@suse.com>
+Date: Thu, 10 Dec 2026 12:40:09 +0100
+X-Gm-Features: Aa3M54oCDi8YWoFibv0N2M4iNreFd2IdgcsC6_tkGxcctr7EBQ8O3cgJNbb_5yU
+Message-ID: <CAPjX3FeVeJwzPSeCGjwk0bS7yA3zhFOGkE2aB+ofCMfixKExpA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] btrfs: zoned: keep active zones for a metadata
+ block-group switch
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, Qu Wenruo <wqu@suse.com>, 
+	Boris Burkov <boris@bur.io>
+Content-Type: text/plain; charset="UTF-8"
 
-Looks good,
+On Fri, 4 Dec 2026 at 15:40, Johannes Thumshirn
+<johannes.thumshirn@wdc.com> wrote:
+> btrfs_can_spare_active_zone() lets data take a new block-group as long as
+> one zone is left on top of the reservation and the GC spare. With the
+> metadata, tree-log and system block-groups active the reservation is zero,
+> so data keeps activating zones until only one is left.
+>
+> Switching to a new DUP metadata block-group needs two zones, while the full
+> one keeps its zones until its zone finish has completed. Activating the new
+> block-group fails and the transaction commit aborts:
+>
+>   BTRFS error (device vda): error while writing out transaction: -EAGAIN
+>
+> Also keep back the zones needed to switch the metadata block-group, two for
+> DUP and one otherwise. Clamp a negative reservation like
+> btrfs_zone_activate() does, it holds nothing back.
+>
+> Fixes: 61653f46ee23 ("btrfs: zoned: allocate a new block-group per file")
+> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+> ---
+>  fs/btrfs/zoned.c | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+> index 23c79191a7d8..046bd120b4fc 100644
+> --- a/fs/btrfs/zoned.c
+> +++ b/fs/btrfs/zoned.c
+> @@ -2763,22 +2763,32 @@ bool btrfs_can_spare_active_zone(struct btrfs_fs_info *fs_info, u64 flags)
+>  {
+>         struct btrfs_device *device;
+>         const int needed = (flags & BTRFS_BLOCK_GROUP_DUP) ? 2 : 1;
+> +       int meta_switch;
+> +       unsigned int seq;
+>         bool ret = false;
+>
+>         if (test_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags))
+>                 return false;
+>
+> +       /* Keep enough zones to switch to a new metadata block-group. */
+> +       do {
+> +               seq = read_seqbegin(&fs_info->profiles_lock);
+> +               meta_switch = (fs_info->avail_metadata_alloc_bits &
+> +                              BTRFS_BLOCK_GROUP_DUP) ? 2 : 1;
+> +       } while (read_seqretry(&fs_info->profiles_lock, seq));
 
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+What's the lock good for here? I fail to see any justification. What
+could possibly race here? What do I miss?
 
+--nX
+
+>         rcu_read_lock();
+>         list_for_each_entry_rcu(device, &fs_info->fs_devices->devices, dev_list) {
+>                 struct btrfs_zoned_device_info *zinfo = device->zone_info;
+> +               int reserved;
+>
+>                 if (!device->bdev || !zinfo || !zinfo->max_active_zones ||
+>                     !test_bit(BTRFS_DEV_STATE_WRITEABLE, &device->dev_state))
+>                         continue;
+>
+> +               reserved = max(READ_ONCE(zinfo->reserved_active_zones), 0);
+>                 if (atomic_read(&zinfo->active_zones_left) >=
+> -                   READ_ONCE(zinfo->reserved_active_zones) + needed +
+> -                   BTRFS_ZONED_GC_SPARE_ZONES) {
+> +                   reserved + needed + meta_switch + BTRFS_ZONED_GC_SPARE_ZONES) {
+>                         ret = true;
+>                         break;
+>                 }
+> --
+> 2.56.1
+>
+>

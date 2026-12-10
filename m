@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878461;
-	b=0+W41kL7gF1RzASCfU14jFhRl/x4IMncy7MiE9ANrwcflmqcp003bCj9SXGEuhtVim4p
-	 uuaX5055EEdqCpYvIpuJ0Bo455l2No2lxGDAim2b0lLSyQWoWIO7lKQ3zQRPVseajXO+x
-	 rz2hRaJMLZTX3YcLcEHlFeq1+IcHtuftKbZAV0MjDaJbtkdILM6roOe8CV5bVwm0Bw5BG
-	 uzc2XJ0XdXOfShUVdvQ41jDE7c90ODp9b0U6ZppeRlVWe48EnE3RBE17yDVR0Jpm24/PT
-	 dBy3j5JH09SMsnas0knAoa8imtk39PW1SNHynsJxruVr3uoi6g5Rfm30oS6g12AWHJw==
+	t=1796880162;
+	b=IgaUXIAcClkh0g7CdD4PpBucLnFkG8+jNyzFSgU30wPDKG6w9GAYq8ayk2J6n+UTUWP2
+	 FuLeBQcB9QUeeiYevYZXMikJzBhpun7G+pEEqSD5QSi8F3uT9j70TB9RIemnwFclSCtkJ
+	 GbYeVkuV1vTBTE9zB2s4tY5L+doSuI4uqRHVmfoOMZIZutcofv0/Pf9evKJxgH+RDC/Tj
+	 4zhrerV9yD5E1p+39tPWoqnBZdxP3KqabSO3Hk90fGMctXuRcbi05nwRoMnoNBqaaqEvi
+	 +O7OtFTzUhBnkvw5CGBzwAPSFZccibRc8JBmSD7z4U38/z5iGlr9M/sLhDf00s2jHrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880162;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
 	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Rspamd-Queue-Id;
-	bh=uCjHcrrdE/3qHtbckXRffULTZSbOSEVts5S9JR3NKrk=;
-	b=xv46w4vVQ6h8Kv0eJ3a/Wnl4tvIjHJBzQDj2AyPVorNXQd3/I9M/WjfZV+TI2HKU1z0S
-	 yWMyshXUivYjPfFlchEARimJ9xVHpbQKFfMUw+27QLyA6o3Ro7/2fH9q7LUlWH56770S0
-	 RLz6zTd7iTHribtaGUmIVLO9yXQQZyriyzxisaVm8Iu9Hv+Mddeo6hJDApkQy/sqctd06
-	 EM+8Xa8iUkVOM9Yvc+U7LhK6PSjEpY9tw1XuI+bxrM9SCgD4b9iBKII6IM19nsjN9WS0m
-	 0ggFRoyikEV/G6yqesJM9FgEofZEsZiXVClu6xwB9gZD2ZsDfyi+jFSjIv+nwypNFNw==
+	bh=7DaY04O7/uOvceCy4DhrfJ0M/MCB0ToYZhOIujlaAB4=;
+	b=aVGBXkfOf+i4emYd4gb8YJr3yFh1+u58AF2xjbZEBUeYQ0IcJcFee0gfKRrXF8JsBGUc
+	 HnxMzkpT26XHjBHfGhUkfuWQeEkXvCusJ7MytdIbOf18QW3EV4EQsmaLcoCut0nAYFVZE
+	 3u6ROP++Y6eZ274EjR18gbWSghdOk58C74Vbq5ZVclx50Kb8VyR04V5KLVvZkrlCejcXr
+	 e14SFgLz0BQh7mRYkKMoy1KaxCQFMWkknuYF5lMrsxwqtcOBhC01xuu/AOlkJbFXEX9g5
+	 UPkFFNtozruGobAK5nW8/fdTXCuf+FCvr3tZKKyOaYpZ9dIVJ6AUXDNONELnw8P+s+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iH2h+XBd;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iH2h+XBd;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=BflhVFZT;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=BflhVFZT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6619B606A33A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 04:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6619B606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABA1606A31D
+	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 05:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABA1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iH2h+XBd;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=iH2h+XBd
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=BflhVFZT;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=BflhVFZT
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6D762220B7;
-	Thu, 10 Dec 2026 04:54:15 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 91C281F7F3;
+	Thu, 10 Dec 2026 05:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796878455; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796880159; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uCjHcrrdE/3qHtbckXRffULTZSbOSEVts5S9JR3NKrk=;
-	b=iH2h+XBd+AlCyCNRarAh56rAAcH/3B3FDfcnTs+LMd6XVER9PdsOudiWN1B9G8OqrNG38o
-	GigJUTivtj52LLlU9wlxwdCOzLLRcpE8AN3I9OXMNG+Fm+QzCT1QBhRbSgPqixdPWVjowD
-	90wjikQc3ysE0K8T2+g/420A2gF2epg=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=iH2h+XBd
+	bh=7DaY04O7/uOvceCy4DhrfJ0M/MCB0ToYZhOIujlaAB4=;
+	b=BflhVFZTpcLDLsccY/eZzK6R1lXcUAWrnwzNdIC15H7XYRMS5433ktJOu5zjUTkgM0Qcb9
+	e5QHSfqVVI4+l4Zj89mMmEsOaE+T3BtfXIm0uS2/BACV1D3jbmRMpcRl9T2kI7Zv8PSipk
+	CfS11Zj/tFLSdmLf6N4C5vwMKAaHi6M=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=BflhVFZT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796878455; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796880159; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uCjHcrrdE/3qHtbckXRffULTZSbOSEVts5S9JR3NKrk=;
-	b=iH2h+XBd+AlCyCNRarAh56rAAcH/3B3FDfcnTs+LMd6XVER9PdsOudiWN1B9G8OqrNG38o
-	GigJUTivtj52LLlU9wlxwdCOzLLRcpE8AN3I9OXMNG+Fm+QzCT1QBhRbSgPqixdPWVjowD
-	90wjikQc3ysE0K8T2+g/420A2gF2epg=
+	bh=7DaY04O7/uOvceCy4DhrfJ0M/MCB0ToYZhOIujlaAB4=;
+	b=BflhVFZTpcLDLsccY/eZzK6R1lXcUAWrnwzNdIC15H7XYRMS5433ktJOu5zjUTkgM0Qcb9
+	e5QHSfqVVI4+l4Zj89mMmEsOaE+T3BtfXIm0uS2/BACV1D3jbmRMpcRl9T2kI7Zv8PSipk
+	CfS11Zj/tFLSdmLf6N4C5vwMKAaHi6M=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id ED66313527;
-	Thu, 10 Dec 2026 04:54:13 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 18384134AB;
+	Thu, 10 Dec 2026 05:22:37 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id o1nXEXUwGmtrCgAAD6G6ig
-	(envelope-from <wqu@suse.com>); Thu, 10 Dec 2026 04:54:13 +0000
+	id G05BGR03Gms5JwAAD6G6ig
+	(envelope-from <wqu@suse.com>); Thu, 10 Dec 2026 05:22:37 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
 Cc: Yifan Deng <cucdylandeng@gmail.com>
 Subject: [PATCH] btrfs: only create label sysfs file after everything is fine
-Date: Thu, 10 Dec 2026 15:23:55 +1030
-Message-ID: <2a65ecc0f4ddb94b8adf2df365eb94bef684b8a6.1796878431.git.wqu@suse.com>
+Date: Thu, 10 Dec 2026 15:52:19 +1030
+Message-ID: <ecef49bf8ffe2415354fcb815e00d0dbf9a0ca60.1796880136.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -89,37 +89,38 @@ Content-Transfer-Encoding: 8bit
 X-Spamd-Result: default: False [-12.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
 	R_MISSING_CHARSET(0.50)[];
 	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWO(0.00)[2];
 	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.com:+];
 	TO_DN_SOME(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
 	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.com:dkim];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DWL_DNSWL_BLOCKED(0.00)[suse.com:dkim];
 	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
 X-Rspamd-Action: no action
 X-Spam-Flag: NO
 X-Spam-Score: -12.01
 X-Spam-Level: 
-X-Rspamd-Queue-Id: 6D762220B7
+X-Rspamd-Queue-Id: 91C281F7F3
 
 There is a bug report that at mount time, `/sys/fs/btrfs/<fsid>/label`
 can be create when the transaction_kthread is not yet created.
@@ -129,23 +130,35 @@ dereference.
 
 The same can happen during unmount in the opposite direction too.
 
-The label file is a special case, as all other writebale sysfs files are
-only touching specific non-pointer members inside fs_info, only label is
-touching the transactin_kthread pointer.
+Most writable sysfs files are only touching specific non-pointer
+members inside fs_info, but label is touching the transaction_kthread
+pointer.
 
-So treat label file differently, using dedicated
-btrfs_sysfs_(add|remove)_label() helpers to create/delete the label
+So treat the label file differently, using dedicated
+btrfs_sysfs_(add|remove)_label() helpers to create/delete the sysfs
 file.
 
 The label file now appears when the mount completes instead of when the
 fsid directory is created, so that no one can modify the label before
 the transaction_kthread is created.
 
-The teardown also happens early, before anything during umount.
+The teardown also happens early, so no one can touch the file label,
+before freeing transaction_kthread.
 
 Reported-by: Yifan Deng <cucdylandeng@gmail.com>
 Link: https://lore.kernel.org/linux-btrfs/20261210034016.1491072-1-cucdylandeng@gmail.com/
+Fixes: a6f69dc8018d ("btrfs: move commit out of sysfs when changing label")
 Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+Changelog:
+v2:
+- Update the commit message
+  * Update the words about the writable files.
+    There are some other writable files which also touches other
+    pointers.
+    Although those won't be fixed in this patch.
+
+  * Add fixes: tag to shut Sashiko up.
 ---
  fs/btrfs/disk-io.c |  9 +++++++++
  fs/btrfs/sysfs.c   | 21 ++++++++++++++++++++-

@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936971;
-	b=2wWPMZ1DuIXSvCu1oNSiGw2w9az0nSOoO68nqXyoMDKkB+N7vjZzqQvIBPkVeC2wY94t
-	 XNVg778aMXdBlcVjN6FuORkfOEMFjhlKI8nlyrDw7d23cock4NP1KRTjnTtKXADw1jRzT
-	 ZgCI8dYeQd/H+Q3Iv2qZBlPtUyEkO0ZjizTQYvFvSklvuHgAzHtfCbnwCR++E3cSrRG/I
-	 xTJ3pvHaiC5v9MNLRBlttTQUcvqziG5QIEYWiwn9tuh6W7XtTdpQtDfb9vkNPeWKf+zFZ
-	 hU7OpqNf47L8idGNvCRXNssdRkH/gJ8RqFcsmYM32FX+rlqowR4ZymJG/P/RQT6cBag==
+	t=1796956853;
+	b=eHlCtHZjJa9nHLgvBDaA0tYfSfTnGCrqNu6tZ/tkQHP+D8RKvzMRv4y7w/Z46z358Sy2
+	 BT+vjqjyEvpFHLhgfozP69CNaRbaU/0inZ8Q6ZQMrOfhCUws6jusxaROnPYaHGT67Oe2b
+	 0WwIcB11B3F/vCEI5caLIIC9dPpuUgdTs2fmUiVjRk5Gyxm/QWqtMFPid1rICTWMtrdh+
+	 4Sw8YLX8SsnD21IRo/TKS5BU6palxJVmQZwr2kaXzzkeg0XYWJA0qI3joTPpCrjHO8RhM
+	 Cnx7n+B9F2nmFek2xjpJ1TF0KZP54ZrV5ht8pi0qGSN/J8C7qaCMy7xv20WjuLqQ5ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936971;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
-	b=L4hXrqS7vx2gL1ySHl6YXzVLJFkpz5+NmWRWWcEesY3UwxvwPzS8IBd82I9L3utfoZUj
-	 CFyQvljpHUH0Ml8cMKbO2mJLcew/+bMNnMQkkvipgh0pqj7zxDraJY/CPFpAk/JsHxMYf
-	 EsiVltzwXTPPBI2ROPphZs5wd9nGZHbNpW7wntRECANZAb23L6a9Z2VuYwZSmLjvOrk99
-	 3+8j4o+mKv1LDDJVfHtIDvVcAHIP9uxKttDo4CuUFW+mbvzzYhWqtbNcWeJN8w5eGtNtt
-	 0xquG9op9iLW+IXvqPvAo8bVmeV3A21JY2rv8+xFaz/8Su9OAxc+8FjS3WGMEmOg2vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956853;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:X-OQ-MSGID:References:
+	 To:X-Mailer;
+	bh=x1nihZA9UUvmbjx8f4TQNRsrCCjLah2F/vybdvF+uXg=;
+	b=1EIQQe1P5BrCfPv9Atfwot9l6L/9h0VJ2/0kB0xQBD0foUHMiUS4/wJLxRRHKXu8HxBz
+	 TaLwqhObGVLd4Nl3mLxlDvp18+J2twO6Wm/qzG94XFo3M5fOWNSVoRnVpUTJQMjtmmg6f
+	 rBHkVE4MgRGksvwN6zLi3ZsYclBsULHrNDLsKJtwSRW/T+3dBAwpvYvVSH8IZY7vuolqg
+	 uSs3ibLY1vneN6+0cN+EmwYiwSYzEhAsljF+4wc0x5Q61frzcC04hbvlIFvfzbjIqh3IE
+	 sJTRENg5c397mZAsw+DtFMxrzjjVzazVEpPjwgyLUU4q/hBtMiGlzn6f7x1EtsWKL+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YCS8W1T2;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzYvWByo;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94B5606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 21:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF27606A31A;
+	Fri, 11 Dec 2026 02:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YCS8W1T2
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so56580266b.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 10 Dec 2026 13:09:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796936969; x=1797541769; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
-        b=YCS8W1T2g07WFJ9nExddAi/W9trgmAYVNZhis+inISLqDSDsNn3f41UaE+zA9kJRAn
-         n0OLwkrmzRJNJP8L7gDmTg9Eenln7dZusKuCcOfMWOwLjnikSNbUkHA48+1Vhd4cXH3j
-         uYHrSN8mkdM0eeZudsW7P7bKvZWOBM9qBQ0dNdzUd/Bd2QhI5GSt7o1PU4vi2GGrNlVM
-         0EtWe4vSSh1ZzcnUt515A23GVqHsXFVlTwTalQV4IVPTtgc8E+YYlKGMtQXPxY5zd8oR
-         YfwCar0DQztKgDZ2QcpTJ1w9dsjIhwfrWd+C14UJT2keo5mjMgkWOq+k/6JkhJ9TQY+4
-         Ud+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936969; x=1797541769;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Oh4VLgrm6fdo8WzixUBv0UrtTwwe3afyclkETpAVAM=;
-        b=biLLRA46a75a35xVmASdl+x8DKLiGIbsFWuZY6gGW3AawtSwKdBO98SgGQnGhDuK1j
-         pPQWkHVGx2vXvRSsxaDtFs5VArVoEenLMBfxeragYmZa0lxP9FeVUErRZEF3d1scrQgg
-         FhcdUF1SvyrqOXVnpdcpd3rLbiFnZhoEc0IKm51Xmr81eZtru5nUpzv3QX49hqksv3D4
-         3bXPQeb1J4ut/gPtg6I5Zc2StMOAt5Wq58AtDq3S5INTdKIECErkv/z5RgYhRbNTmAs7
-         LyU5BDrpzyKY+I4Dudd+giNEUyHURPR7WnbJXBgzuIn1OpPb9Z4kHUU4wGh41poUlFQu
-         yMng==
-X-Forwarded-Encrypted: i=1; AL+hErGdv6ZEtN4+JDpd+wING3p0ZFrX9UNoVl9yejIZUF/w7j1STD7/VqIj9XwL4JJgYkU/iFtoCJ9Zgo7lnQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZBlZgnzkXYm5SVNbNwVjOzLDbxKdfU5pSth1dP2jG5d0JFzZo
-	bx51Xn32UQj6gpyNkb3uS7knSsGQtvSS4kGQBAiibops/YJu4YPF+9GA9wUkymCWXpnblvkADP3
-	qB+x1uc4=
-X-Gm-Gg: AZFdTZdRIgts5+fpWlKWonzZ7bmW+TaiNbQyzbb1BlA1JJzwfEiFlss6g0XvbJWtMmE
-	KutL6TIPPHg6Nt7buxWwdS+A5M3odHn+2MeBnQZ1AERtMwtVNOgwywu8LvFi2xUXaLmwXo7G9vQ
-	0wpLcW8NkbI5cEH1bbiw+wjsSNsAnqwvzMvpQMH2R9ZzYEmAGgNfWJfB8r6614uFZKy54XHZ7n6
-	lmJcQoEnN0VPsHm8/gT/Ja5cgZ2H06L3JTbQq1m4m9dSgyKpLx6S41tR+/UW8Db4Lj4ypIOkjCN
-	ZnR12cDfG4Z8oZEEH56geom78qVo42T6lS2MMQRTJdxZA8Bus/9LZwzWTqJZYUxrVB+bKlZW3r1
-	cUQleyRvYl1lIdfUn5aEBazbfsc5Z8taIXsBlImAsXH3DDu6YFUter5ys6GQcORGXYldpH/G31e
-	miPIeCMejUpEuW2a99g3zqEVsmQ8sGFSIzjkdcwbb0OG99B+Bf5+ucz+xAFQA/aDU2fGMa/XWaQ
-	5k/mTLvLfoOhT+zknf2G+0Iady1gij8t1AP24jdusHOcxghehXxm9jG5GAJgaM3VdqU9n04iIkN
-	PMwkSZEkFdfk4oRaVXdu2Uzvu0WgTOxLH3YK3AXDJQ8=
-X-Received: by 2002:a17:906:99d4:b0:c55:5ddb:d245 with SMTP id a640c23a62f3a-c55d11f80c8mr28441366b.39.1796936968997;
-        Thu, 10 Dec 2026 13:09:28 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca8cc9sm112702a12.24.2026.12.10.13.09.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 13:09:28 -0800 (PST)
-Message-ID: <830a19e5-9d14-4bf8-9377-3f9cc50bac2b@suse.com>
-Date: Fri, 11 Dec 2026 07:39:24 +1030
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzYvWByo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796956842; bh=x1nihZA9UUvmbjx8f4TQNRsrCCjLah2F/vybdvF+uXg=;
+	h=Subject:From:In-Reply-To:Date:Cc:References:To;
+	b=zzYvWByojQt63y6PlRZttSdEyt3U2nDayRhe8C6LKKZlUQJ4TsfAKZvYrsLTYDjB9
+	 6phqa2aXiMk01UOwWPV93mJ7OzhkeNoiRUQUFwlGm7hH38HLrowZlmUVs9HGXTf3QT
+	 8abdczvS6XjTh1m5wwt1S7G0SwMwTojlSmPdzu64=
+Received: from smtpclient.apple ([117.129.45.33])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id A27ACA9F; Fri, 11 Dec 2026 10:40:39 +0800
+X-QQ-mid: xmsmtpt1796956839t5rxdlw8d
+Message-ID: <tencent_5EF87CA884AF2BB725DACAE63652B70EDE09@qq.com>
+X-QQ-XMAILINFO: OYTBn1rNHH7t4V6O3lH5hl3PVmy0CAn0vHSNTZuxpakL72qgXySGeAL0y+ZyoT
+	 nvvMYAhPTBHYmILj7JjQlHBWFcXRw5aGgTFZu58/iTxns/Vnqo9jUrPVyNPwuD350VuxwjVG3S5I
+	 diTU4nu5eili0Uq0jFkpeKdvDtzRhvOWOfQxo11IoxxVJVV9B/36FkfPs14yZZVbkUsgCO6A1zZT
+	 w4+Gl28noMQidwHjoOUkF0jBHtH4QyD1Leq3sRKo5TcqO/KDxNQV9yOghnrMibKwhE1LpjzGhwXv
+	 kNCSUicyp6/+J1YRfiq3B+zra6+lqOTEoXj2amaeXropH47xbwJMeG89P7OhsommDIfXFVdjgk2d
+	 s5/WTyAD8e3Q4j8qhVE376krJLBnqOgG+G6IQfbmhWx1tptquECwSC8bMEYA9TQerXat5EJeHMBD
+	 DcDIn8vcP/xiBX6lzDZJfdcOlaHPXX3pS4zvPwQl+ZU9DmchCs176eslsZ04JJv0qc1U5sNF6M8T
+	 gowJFXM5a+118txjXVoGJRSyQl1zhYLmWT0hhrqVBfLDuRumQnHVspMyzBBxHRz1MRyDDsvZQ4lC
+	 OCv5t4RSe/VYeo59mfxwJQkD9TZUXIMGUnH1IiM89aEk0jetyc4SGstADE1wzipVBlfBAqklxWus
+	 UJe95tPPSRx2CNbHxpdFuOgMkBhKxJ7GGleGGel0GZiPwGfBjZO4ckqXquyA/t/4D8A4dQ25ZEMZ
+	 sfgN+8FtNwrIp1iTYlHUoQsdAOYSESSHLKORhYXMYa2zUZ41d3WqeC/cbSAQRnOH+6kQetAp1NKN
+	 HpoB5LUNwOyit4QgOyKvmNWj+IBYM3l2NkbkxYnEKd04n6YwY153GAgY4x4VcP2aqAdcVBBwumm7
+	 MQozD1eUbvlFuiyCYc62PxTsBtY2K9282ksEHjZv8C+n2eAYc6cymTsGIaMEMXYd/qHoFOQqRrpk
+	 xW4gkKwaNDcf8f2BI7vhDPPEXspA2edQtTLfPhM2LeAzhsuwYDDAPLg6cqRj3s/7pYCCaB+eYheo
+	 aXw7JLIaNywIMYKvuelocy+h2dU3qQcBz3H1KvN9dF20PSNQobPtjZLGZw+j7N5f5oxQ1DIdedGu
+	 TeaTmbVN8yjImqMJB26SZlePUEpw==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,113 +71,235 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: remove obsolete tree_root check from
- btrfs_remove_ordered_extent()
-To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <94a9fd3ab28432d8cfa788472eff2ffe4530e8e8.1796933734.git.fdmanana@suse.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <94a9fd3ab28432d8cfa788472eff2ffe4530e8e8.1796933734.git.fdmanana@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3731.700.6.1.21\))
+Subject: Re: [PATCH 6/6] doc: document the test hooks
+From: Murphy Zhou <jencce2002@qq.com>
+In-Reply-To: <20261125212823.3389430-7-zlang@kernel.org>
+Date: Fri, 11 Dec 2026 10:40:19 +0800
+Cc: fstests@vger.kernel.org,
+ Andrey Albershteyn <aalbersh@redhat.com>,
+ cem@kernel.org,
+ Dave Chinner <david@fromorbit.com>,
+ linux-xfs@vger.kernel.org,
+ linux-btrfs@vger.kernel.org,
+ linux-ext4@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+X-OQ-MSGID: <DE54171F-C15A-4991-9FD1-76A8204557B1@qq.com>
+References: <20261125212823.3389430-1-zlang@kernel.org>
+ <20261125212823.3389430-7-zlang@kernel.org>
+To: Zorro Lang <zlang@kernel.org>
+X-Mailer: Apple Mail (2.3731.700.6.1.21)
 
 
 
-在 2026/12/11 06:46, fdmanana@kernel.org 写道:
-> From: Filipe Manana <fdmanana@suse.com>
-> 
-> In btrfs_remove_ordered_extent(), we skip calling
-> btrfs_delalloc_release_metadata() when the inode belongs to the tree root.
-> This check was historically needed for free space cache inodes, which live
-> in the tree root and did not follow the normal delalloc metadata
-> reservation path.
-> 
-> Write support for free space cache inodes has been removed recently, so
-> they no longer reach the delalloc or ordered extent paths, and no other
-> inode in fs_info->tree_root (such as the btree inode) uses ordered
-> extents. Therefore the check:
-> 
->     if (root != fs_info->tree_root) {
->         ...
->     }
-> 
-> always evaluates to true.
-> 
-> Remove the obsolete check and release delalloc metadata unconditionally,
-> matching btrfs_clear_delalloc_extent(). This was forgotten in commit
-> 86ba02e70d84 ("btrfs: stop special-casing free space inodes in the
-> delalloc accounting").
-> 
-> Signed-off-by: Filipe Manana <fdmanana@suse.com>
-
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-
-Thanks,
-Qu
+> On Nov 26, 2026, at 05:28, Zorro Lang <zlang@kernel.org> wrote:
+>=20
+> Add README.hooks describing the hook events, modes, the context hooks
+> receive and the limitations, with examples for both modes.
+>=20
+> Signed-off-by: Zorro Lang <zlang@kernel.org>
 > ---
->   fs/btrfs/ordered-data.c | 17 +++++++----------
->   1 file changed, 7 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/btrfs/ordered-data.c b/fs/btrfs/ordered-data.c
-> index ec8ca1ee7967..ff031320aa14 100644
-> --- a/fs/btrfs/ordered-data.c
-> +++ b/fs/btrfs/ordered-data.c
-> @@ -644,6 +644,7 @@ void btrfs_remove_ordered_extent(struct btrfs_ordered_extent *entry)
->   	struct btrfs_root *root = btrfs_inode->root;
->   	struct btrfs_fs_info *fs_info = root->fs_info;
->   	struct rb_node *node;
-> +	u64 release;
->   	bool pending;
->   
->   	btrfs_lockdep_acquire(fs_info, btrfs_trans_pending_ordered);
-> @@ -651,17 +652,13 @@ void btrfs_remove_ordered_extent(struct btrfs_ordered_extent *entry)
->   	spin_lock(&btrfs_inode->lock);
->   	btrfs_mod_outstanding_extents(btrfs_inode, -1);
->   	spin_unlock(&btrfs_inode->lock);
-> -	if (root != fs_info->tree_root) {
-> -		u64 release;
->   
-> -		if (test_bit(BTRFS_ORDERED_ENCODED, &entry->flags))
-> -			release = entry->disk_num_bytes;
-> -		else
-> -			release = entry->num_bytes;
-> -		btrfs_delalloc_release_metadata(btrfs_inode, release,
-> -						test_bit(BTRFS_ORDERED_IOERR,
-> -							 &entry->flags));
-> -	}
-> +	if (test_bit(BTRFS_ORDERED_ENCODED, &entry->flags))
-> +		release = entry->disk_num_bytes;
-> +	else
-> +		release = entry->num_bytes;
-> +	btrfs_delalloc_release_metadata(btrfs_inode, release,
-> +					test_bit(BTRFS_ORDERED_IOERR, &entry->flags));
->   
->   	percpu_counter_add_batch(&fs_info->ordered_bytes, -entry->num_bytes,
->   				 fs_info->delalloc_batch);
+> README.hooks | 156 +++++++++++++++++++++++++++++++++++++++++++++++++++
+> 1 file changed, 156 insertions(+)
+> create mode 100644 README.hooks
+>=20
+> diff --git a/README.hooks b/README.hooks
+> new file mode 100644
+> index 00000000..66cd4ddd
+> --- /dev/null
+> +++ b/README.hooks
+> @@ -0,0 +1,156 @@
+> +Hooks
+> +=3D=3D=3D=3D=3D
+> +
+> +Test hooks let you customize a test run without modifying fstests.  =
+Each
+> +hook is a script or executable that 'check' runs at specific points =
+during
+> +a test.  Register hooks with the --hook-pre-test, --hook-post-test, =
+and
+> +--hook-post-result options:
+> +
+> +        --hook-pre-test =
+path=3D/path/to/script[,mode=3Din|out][,match=3D<glob>]...
+> +
+> +Each option can be repeated; hooks run in the order given.  Without a
+> +match pattern, a hook runs for every test; otherwise, it runs only =
+when
+> +the test name (e.g. generic/482) matches at least one of the glob =
+patterns.
+> +Match patterns cannot contain whitespace or commas.
+> +
+> +Note: Relative paths are resolved from the fstests root directory =
+($here).
+> +      Tilde (~) expansion is not supported; use $HOME or an absolute =
+path.
+> +
+> +
+> +Events
+> +------
+> +
+> +pre-test
+> +        Runs right before each test starts (once per iteration when =
+using
+> +        -i or -L).
+> +
+> +post-test
+> +        Runs right after each test finishes, before golden output
+> +        comparison, passing the test's exit code.
+> +
+> +post-result
+> +        Runs once each test's final result (pass/fail/notrun/expunge) =
+is
+> +        determined, passing the result and runtime.  It runs even =
+when no
+> +        report format (-R) is requested.
+> +
+> +
+> +Modes
+> +-----
+> +
+> +mode=3Din (default)
+> +        The script is sourced in a subshell and has full access to =
+the
+> +        test environment (devices, mount points, options, and fstests
+> +        helpers).  It should define hook_execute(); scripts without =
+it
+> +        are silently skipped.
+> +
+> +mode=3Dout
+> +        The hook runs as a standalone executable (written in any
+> +        language).  It has no access to the test shell environment or
+> +        fstests helpers; instead, 'check' passes the hook context via
+> +        arguments and environment variables.  Requires env(1), and =
+the
+> +        hook file must be executable.
+> +
+> +
+> +Hook context
+> +------------
+> +
+> +Both modes run hooks with the same basic context:
+> +
+> +        $1              test name (e.g. generic/482)
+> +        $2              status: test exit code (post-test), final =
+result
+> +                        such as pass/fail/notrun/expunge =
+(post-result),
+> +                        or invalid (pre-test)
+> +        HOOK_EVENT      the event name (pre-test, post-test, =
+post-result)
+> +        runtime         test runtime in seconds (post-result only; =
+invalid
+> +                        for pre-test and post-test)
+> +        cwd             $here (the fstests root directory)
+> +        stdin           /dev/null
+> +        stdout/stderr   appended to $seqres.hooks
+> +
+> +In addition, mode=3Dout hooks receive the following 'check' variables =
+in
+> +their environment (mode=3Din hooks already inherit them).  =
+Unconfigured
+> +variables may be empty:
+> +
+> +        FSTYP section iters
+> +        TEST_DEV TEST_DIR SCRATCH_DEV SCRATCH_MNT
+> +        MKFS_OPTIONS MOUNT_OPTIONS
+> +        RESULT_BASE REPORT_DIR seqres seqnum
+> +
+> +Hook failures are logged to $seqres.hooks and never affect the test =
+result.
+> +
+> +
+> +Examples
+> +--------
+> +
+> +Trace a single test across multiple iterations with trace-cmd =
+(mode=3Din):
+> +
+> +        $ mkdir -p $HOME/wrapper
+> +        $ cat > $HOME/wrapper/trace-start <<'EOF'
+> +        hook_execute()
+> +        {
+> +                trace-cmd start -b 8192 -e xfs\* -e xlog\*
+> +        }
+> +        EOF
+> +
+> +        $ cd /path/to/xfstests/
+> +        $ mkdir -p hooks
+> +        $ cat > hooks/trace-stop <<'EOF'
+> +        hook_execute()
+> +        {
+> +                trace-cmd extract -o $seqres.trace.dat
+> +                trace-cmd reset
+> +                trace-cmd report -i $seqres.trace.dat > $seqres.trace
+> +        }
+> +        EOF
+> +
+> +        $ ./check --hook-pre-test =
+path=3D$HOME/wrapper/trace-start,match=3Dgeneric/482 \
+> +                  --hook-post-test =
+path=3Dhooks/trace-stop,match=3Dgeneric/482 \
+> +                  -i 100 generic/482
+> +
+> +Report each test result to an external framework (mode=3Dout):
+> +
+> +        $ mkdir -p /opt/fstests-hooks
+> +        $ cat > /opt/fstests-hooks/report.sh <<'EOF'
+> +        #!/bin/bash
+> +        case "$2" in
+> +        pass)    outcome=3Dpass ;;
+> +        fail)    outcome=3Dfail ;;
+> +        notrun)  outcome=3Dskip ;;
+> +        *)       outcome=3Derror ;;
+> +        esac
+> +        my-reporter --name "/$section/$1" --result "$outcome" =
+--runtime "$runtime"
+> +        EOF
+> +        $ chmod +x /opt/fstests-hooks/report.sh
+> +        $ ./check --hook-post-result =
+path=3D/opt/fstests-hooks/report.sh,mode=3Dout \
+> +                  -g quick
+> +
+> +Keep a hook inside the fstests tree and use a relative path (resolved
+> +from the fstests root directory):
+> +
+> +        $ cd /path/to/xfstests/
+> +        $ mkdir -p hooks
+> +        $ cat > myhooks/pre-greet.sh <<'EOF'
+> +        hook_execute()
+> +        {
+> +                echo "running $1"
+> +        }
+> +        EOF
+> +        $ chmod +x hooks/pre-greet.sh
+> +        $ ./check --hook-pre-test path=3Dhooks/pre-greet.sh =
+generic/001
+> +
+> +Run a pair of out-of-process hooks on every xfs test with a glob =
+match,
+> +repeating the same option (hooks run in the order given):
+> +
+> +        $ cd /path/to/xfstests/
+> +        $ cat > hooks1/notify.sh <<'EOF'
+> +        #!/bin/bash
+> +        echo "$1 finished with status $2" | logger -t fstests
+> +        EOF
+> +        $ cat > hooks2/save-log.sh <<'EOF'
+> +        #!/bin/bash
+> +        cp "$seqres.full" /var/log/fstests/"$seqnum=E2=80=9D.full
+Since mode=3Dout, can this script access $seqres etc?
+
+Thanks for the examples!
+> +        EOF
+> +        $ chmod +x hooks1/notify.sh hooks2/save-log.sh
+> +        $ ./check --hook-post-test =
+path=3Dhooks1/notify.sh,mode=3Dout,match=3Dxfs/0* \
+> +                  --hook-post-test path=3Dhooks2/save-log.sh,mode=3Dout=
+ \
+> +                  -g auto
+> --=20
+> 2.56.0
+>=20
+>=20
 

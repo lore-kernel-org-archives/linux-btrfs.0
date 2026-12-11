@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024392;
-	b=iOqsCTc72xknGnUqspzedcYmnGlwlf6FXQAgO2OHUTMWwXLvXD9RuB6R3+XLmGb/f9WQ
-	 Vi5YwPhRH3IsPtlGMwR53crtEDBJBMF32svFCRnFFo1iFClhdFD1pof67LFi+7alpbDm+
-	 4q3oQLmay41i0hVsxuTjmj4Oa8ylGfwomTeKl/GXr2qaBNjwAXomFDyy3J5DkGVnNqv+d
-	 9Y7Bpj1G8zdaEvvnmECwTcpKpnE8twc5dLyfE0WemnvQ7tsIHB0DLbcjTw9tXMLoKeFKh
-	 L93dGhCK/OCKmjEHzf2BJUYxky6rMUJjKlRRsjb2JsaaOzMQMhawz/Bzd71WeilOhnQ==
+	t=1797024713;
+	b=MAeEGgYKtYh1cAwywvMRgRiDSTwE6+z9J0wT4wKQkJHXwdjKVpnFUs5IkWSwC2UYTPTj
+	 Myn6H+0LJw+uupiEIl8t5fCbMglUlvu8ZKw6epflkGI9exK5q9XtjUj1txEaRm2sljn0L
+	 DfWtlGAoiK0f43NifjCjgvdkvGb2TLxS71cwnKJRkAQb3ri54j+MKy1z6G6KddMTPPY+C
+	 fA8DwQEf1CDU0ibHbC4n7lFzfFsiPa14neOskF+gCJz2oa7FJS8lbU7S9CzWab/csouho
+	 uiOBVlHux3o6gegT/W2PMu2FhrQIr+tFxxTer5gyPvhz0zQwkBw2hTybR0PSvLEqbEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024392;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=;
-	b=KH1vw25VHy3TkRvwM1Rs9/YBBZ5+XcDAdP8XA4fNkU25MN4YF/i1LjpLpOtiDSHc5yvk
-	 LT2HlGkRSgag4ZktS570zV2CAxXUvGqqAkXSfCoPop3/M8wVIG2U7GuoT+rXGoL4ZFXrh
-	 Y15g281yu8x5yE96Cz+K3kbBiztlDF2MI9IadZg84wj921hXSljfjGDLNISOKQX6S43Md
-	 /WBFt03g9O7DFCwUS3LOziCtMfIsE6HrovUCGfiOuVxhsZFPNXCbXcl7vagvoBgZJItGv
-	 k1xRC6PvjNm/0m8XVwbvxoWJlNhqEpExUgVsholZjuXZ8btwBrQrW9k3qAS2UZbm/rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pDat7n/n5JifXdStbJfmXcXhBKJs9zG0BLhEhcgmBt4=;
+	b=sodYej0IB78hB12Hr37CejJLTYmD2hzH8BBfaDlWnrYpvG0adeyxj1XzXUVBTcwbJ+UH
+	 KY9yI9fVvOz6Z7UiRh5mNux/Ou4KNYlTlCtsq1lpmzhM9m6jrAaf7zksLTCIla2U9pwN6
+	 CylypRJzF847TY1YGfGfGZN99FMkbQgY/Jklo8RZ+Vz37YEJ+AHVR/6G9jl/+BEcdv8K4
+	 PpdAF2QJCuEG4brdmn0sKBi+bAp/PdcPJ2gA0mW8bm89ig2uQH8dHsQwRdlmRAcBfdpE1
+	 byC8Fxp49SlsKEm9CHq26I/yPlMNTFk1M/lXrh8R4WvWqlowdckaOpBMoWrWz1IxPpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KT9ddGRs;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C980B606A331
-	for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 21:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C980B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933E7606A31A
+	for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 21:31:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 05B80EC03E5
-	for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 16:26:30 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:26:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024376;
-	 x=1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=
-	MDKzwnsk9tUsXPzxYG66MMTn31IdjE0l4AZ6EXXom+bxD5uQTv3wQrbzscSMTbNH
-	M5as+hWSOiRnam7rN3zuTQWqajlFTMtJ9OIV49OGRtNzqiB24DN1WZF0JUUGitBa
-	TzJqFuvTgGTUFg6aAlzQ/ghAdzrXua336hOvqR4b5xifMkrFkn5cHM3iecyQhXKX
-	nyY/Bv0wEMUmwnXmA/sqY6ovpvXatsW2RwI2wbOr3R70Fkcydy29KPuhNjsGxaX0
-	BMrz0Rmw0qpZaVf5Pc/SYHCPR/r7FqO8py+3wfYmNxq3sVbVSnRCDpyl1xzmr3bs
-	KxErZhDflwUmSPCQsCfVGA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024376; x=
-	1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=3
-	TNQ2nPMqFHxLgblPkbW1k/MHOs+SD85II4KQP29ePXWxYKU9UDKdRHw9bj3fyVc4
-	x3YVXrGJE4pPgvWjd4gbQEgY0kBC4Z3rim5LIuUf7wwidd7o41rH9T5hHU/JB6+J
-	aZmqzsHxRCJpdTtfFOhBeiu+OoKWxa5EXNh9IOuXgJF0+2Vn/n7LTa6QSpXmsBwM
-	pP8SCpuMevLrE+11WIcSh9W4ZSPG9uLsKnVp85F1iOm8VoVtrkHOhPLdfa0pCIZK
-	cBYQeyPE4lqXTg0mfadrHThDSGUt5CbgG+eOuypswdqFhfl5r3qQ1X1elIlh1L9I
-	gqpBpkQmmmo/2l0VjNDVg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797024376; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:gjcdoR2EQopXov/YylZXR6nahkBRieTfb8zXKxXSZ8W0Wio
-	gsgf38N0bNpdW5az2M9CfF4Mkka0aYlK3h2QpqmiafWfcFx6j6DH226NgeqLPIFJ
-	ciD0rlZj+w/PJW7CqM6p6Qo5dMu+EK9bAzsh0jZ9Q+Q2xfGa8JdvRukznxRzPrZs
-	a8LeO+Od4ep5ROVopicwPPzRzOq5aHUhjcFKXKBq/XuIucKzbP3mq6jK0iymyBgY
-	ViMDtzis39km/gE+fSY8dFF8FkiCMu0lAe60yeD5dv8e2qjbMOnBRVHXK1yfWCgt
-	ao4bWHdTzL2w4OwRl/AsreBYWb6E4VXNEgt54vQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:geBU2ylk5b8iSatfb0xIoGzRkTh37yt2ypJljcGreSk=:TVmLoRyIP0U0wVPn9uPxpac8U8dvmg/YzRkW9/4oTYk=;
-X-ME-Sender: <xms:bGocawcnMvfMLYERd5oZphw17F2kwq5cZ2tmea1UceoDEs57zLMjvA>
-    <xme:bGoca9C7bTf9qYtwciZES-ZR4FfynnwZ_GdBelGZbDE3TT67Mt1_g-3SNunl_MMJZ
-    AG79K2ky08nGjl-lBXICkPIYu3_MdIoq99ezTj0Ekq7Tjr3YSNLoNL-sw>
-X-ME-Proxy-Cause: dmFkZTEQJ6LxGvFwe1PnDE+g2Q15OghgRprsJWcAvFT6xV8XfoZJnm5FDpiNRDK5Pp3N7M
-    Zfp+dF4Eybd/5EHgvYw49XZyuyU8CblrxmLa51YnQSUa6lY7FEemgAJVNE+gNbO7TQL8zX
-    RW3tMu5aAhrmMz/hao4bQ2dL1Ehh7XD+kKyK4IOHyJiJ8xmI0qgC5fHzmfY9Vbd5KaBwGN
-    mIFxHGBuvIGxVOjNGEZ2G9IoouTh7bSBxlcVddFPzHUKkRdfmUkrZy8uxdZwSD2uGVRsRW
-    AnEXiC4/0za1TcR0egngl8ndyYVviDDDldk5pIRST2asQbtCR9efnVZt5hlqQ1yrWz6KCv
-    1pG1mnN9/NYM9MGqg31RjNfNxUZKeLdJMrewP0PWwDVIyxXuZsKuElQ/b9g5LV3b6mRrb8
-    r/vxoGSex7Wvif5CFJmC3q+FFMC/1gbGZ0RRhbAweMXYrDxEZSurT5xVdBWFBRDlEL2JEH
-    qwxYI32UbkiG1YZit9fIA9oKTO2QHiFTFSAMXrFvxalkSQoMknNeT+mx9Pywby4f0T9aTX
-    dz9HGuGi7kNwtby4jvluIfQKqr7lcLjWwjQBycbikvvT7nRReS7aHHWxnTgRxlCVM5QP0C
-    0btPrEcKwkJsk3FR1tRexYdWUgw6dxKsCcHfqtxi0P6FNNATFk4XPbPrgEcQ
-X-ME-Proxy: <xmx:cWoca6-ws5takan60byUJBTxg0YKr8VHStf5jcXY-b4vJ_BNhmB3gw>
-    <xmx:cWoca912tzIMk-Tfzmsnmm09UjXcIQVmTxHXnjttZFGKKDMtoCbGYg>
-    <xmx:cWoca9e75Mp-Ny1OftHNTxmvUqgmNR4i6NYyMasJJdd662XEPogbwQ>
-    <xmx:cWoca3CjfY-kh1WXcG_2AUEgdB16c2TJzE9XiPhHDdfMspxSzjPAwA>
-    <xmx:eGoca7RnLaKsuHmMxAxQFj1M-DWgQPE4Lwto1DCCv2QBOzkdkG0hj2Ip>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8FFEF32A009C; Fri, 11 Dec 2026 16:26:04 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KT9ddGRs
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ae474103so226366666b.3
+        for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 13:31:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797024711; x=1797629511; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pDat7n/n5JifXdStbJfmXcXhBKJs9zG0BLhEhcgmBt4=;
+        b=KT9ddGRsRpcN7nx5TVNekTehE1N+WW+6RnJ7TU7H6gy1PL9F13ccDpD16WiwUS7epc
+         AYP7vob9Pt+N1fbl3r24JU3EjLQk6fXDiy4yDYxdH1xsJR8FiqfbvMToNKBA+saxgIkB
+         E8lH2WqZILKaWIV1xnZrhr3ozbhNbQJWJrFbZGY3rxSZ8oPxn2M84NMr6ksoJ1PDA487
+         rNyLAkirJH+vpIvZoWydb7uAzt2y1MZTxZm0FleknQUGH3uDPS+EOkNLHT10FpNvyD1k
+         L4i1OYYJcbxE3YmSmaNkWUTQI3upZKIlCGuSUsvFGY2DM5CLKppsI2Q1HV5biLRWPCoc
+         cptA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797024711; x=1797629511;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pDat7n/n5JifXdStbJfmXcXhBKJs9zG0BLhEhcgmBt4=;
+        b=Pm2vmjOI7GVk2214+ZmqaMv0NVfYx0Iu6JcMzfYgZrNm/wn2wx9gpIMEpfrYSpB2ZX
+         jCkoq0+VKqwwNhw++ixjLu1oFlt5nXxKlAoTHF6zUvKqLSF2ie2OqXBldnIdqCYNTVmT
+         Sf65JnUnrxPeYF5v/PkWdPEe3XTuqbBPbHe0hfXAOtAkvGQ9D971yJ7PznGb7baajvqi
+         KiMnoZGxZUf0vdG9LRgmU6caZ0BnKB/dLh8f7wkd3VfLzv4Ab4kUjlaktj/61gZAl/hO
+         d5bgw6uA184wCYUHle5J2ybkshjYG4O59l3lkYjHu9c6viyTmEBKKkyDj5b6PdRbtWr2
+         tr0g==
+X-Gm-Message-State: AB4q+uFsfKdxB5HzaRCBy5xTdt3jnw5if1aTGUMAMXzlZv4kXvnW2zxk
+	Vi/GchxniYgZ9bV6k2THHqWK6mEcV5M73Q6HD6B3WHV9U5ag0h4tuZaU
+X-Gm-Gg: AZFdTZdcqm1K8AEG3KqirezFmBDsWu8a+EJ4M/iCg7V5dt6PRUxBfyTm2p+g3PCzUi4
+	C0x9hwUIH3Hy27iTKwNIS7uBWqvGKjp8WRVbOPcpQKtOpbcksWFDxlhbO0FQ0vjSFWomfHr8gZM
+	gdaYL/cfzZMi09sy9JVGCNvJTkr1ZGGWEg97en/69Gs/7+oDBVb2l1N01FFhyD3XgyLOqRxSFnG
+	wzYjZCyO66c97c5RtF5NdsiMVKlAWoOAXyVYxJbZ0DlQCQBp46XJbjfhZpwSsxFb3eNIkmzRj6c
+	zVAwmaKxpEPjixSL0ogMHS9U+mVl3HS+8IcLtDUtMhqjDoLF2aBOkqD3PCV9mtau3b7PhpXqOi1
+	od866dKDlH6+qrR0o661m4k//gLvORKcVia25aWhECNMt+0sA5PyRAvpNQWQ5SrIdGCS3orHo6z
+	YimONvpCEPLkqiboshUskMaGsA95YREEROQlkuphCY+uAtciAmfGXKTotwVZ6ZL46PAYb4aepPz
+	6JAZeFbjUyLvZ/SPq3gTOeM7CRy6DnCJNi1rt9B/aelK7IZXGENjQKyhyf71zEFa9wlingT7kJg
+	VFqKjrNeNhaPRq1okh7ig2Dc52r0iTbGXJax7yfG+oT0rTiQgVhHw08=
+X-Received: by 2002:a17:907:934c:b0:c55:46d2:ad04 with SMTP id a640c23a62f3a-c55d120e7fbmr294105166b.38.1797024710828;
+        Fri, 11 Dec 2026 13:31:50 -0800 (PST)
+Received: from torstein-desktop.internal ([2a01:799:3a1:9700:fe9:182b:6a1a:6197])
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c55d0985528sm123929066b.44.2026.12.11.13.31.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 13:31:50 -0800 (PST)
+Sender: Torstein Eide <torsteine@gmail.com>
+From: Torstein Eide <torsteine+linux@gmail.com>
+To: David Sterba <dsterba@suse.com>
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Torstein Eide <torsteine+linux@gmail.com>
+Subject: [PATCH v2] btrfs: end the repair when a repair read fails at submission
+Date: Fri, 11 Dec 2026 22:31:40 +0100
+Message-ID: <20261211213140.1690783-1-torsteine+linux@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cbe80e0b-b682-4a0f-811a-cabc28e22677@suse.com>
+References: <cbe80e0b-b682-4a0f-811a-cabc28e22677@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -115,92 +102,107 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 22:25:44 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "David Laight" <david.laight.linux@gmail.com>,
- "James Houghton" <jthoughton@google.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <7fbb1a2c-6806-471c-8520-214fe20a1e82@app.fastmail.com>
-In-Reply-To: <20261211163818.108a6263@pumpkin>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
- <20261211163818.108a6263@pumpkin>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026, at 17:38, David Laight wrote:
-> On Fri, 11 Dec 2026 10:32:26 -0500 James Houghton <jthoughton@google.c=
-om> wrote:
->> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de>=
- wrote:
->> >
->> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
->> > >
->> > > If we could make "runnable without an mm" compile-time enforceabl=
-e,
->> > > then I could get behind the static analysis argument. might_sleep=
-() is
->> > > a useful preexisting analogue. If might_sleep() could be made
->> > > compile-time-enforceable, then we could make the current->mm check
->> > > compile-time-enforceable too. =20
->> >
->> > I think I'd also prefer a compile time option here, but perhaps
->> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
->> > turned off in distros and mostly used for debugging, while
->> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
->> > and by kernel/configs/hardening.config, though the default is off.
->> >
->> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
->> > itself, as both the current->mm check and the object size check
->> > deal with runtime detection of usercopy bugs that can lead
->> > to data corruption. =20
->>=20
->> Putting the new check behind a Kconfig (that generally =3Dy) makes se=
-nse.
->>=20
->> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
->> on failure (and its checks are more expensive). I think many
->> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
->> want the new check.
->>=20
->> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
->> EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> Hiding it behind EXPERT doesn't seem right.
-> Isn't that usually used for options that are likely to break things.
-> Can't you just make options like HARDENED_USERCOPY enable it.
+generic/475 oopses in the first iteration with DUP data and metadata.
 
-I think hiding it behind EXPERT is fine here, though not absolutely
-necessary. The "config ... if EXPERT" pattern is common when there
-is an option that is dangerous to be turned off for normal users.
+### Reproduce
 
-    Arnd
+  MKFS_OPTIONS="-d dup -m dup" ./check generic/475
+
+1. dm-error fails all I/O, so a data read fails.
+2. The csum lookup of its repair read needs a csum tree block.
+3. That csum tree read fails too.
+4. The kernel oopses at address 0.
+
+### Cause
+
+A repair read has no end_io. Its completion goes through
+btrfs_check_read_bio() to btrfs_end_repair_bio().
+
+But btrfs_submit_chunk() can fail before it sends the read. It then
+ends the bio with btrfs_bio_end_io(), which calls the NULL end_io:
+
+ btrfs_check_read_bio()
+ | A read failed its csum or I/O.
+ |
+ \-repair_one_sector()
+   |
+   \-btrfs_submit_bbio()
+     | Repair read of the next mirror.
+     |
+     \-btrfs_submit_chunk()
+       |
+       |-btrfs_lookup_bio_sums()
+       | Returns -EIO, the csum tree read failed.
+       |
+       \-btrfs_bio_end_io()
+         |
+         \-bbio->end_io()
+           NULL, oops at address 0.
+
+### Fix
+
+Give the repair bio an end_io, btrfs_repair_submit_failed(). When the
+repair read fails before it is sent:
+
+1. The repair ends, and the original read gets the error.
+2. The other mirrors are not tried. Their csum lookups read the same
+   csum tree, so they fail too.
+
+Two repair bios can fail at the same time. Set the error with cmpxchg(),
+so the first error stays.
+
+Fixes: 7609afac6775 ("btrfs: handle checksum validation and repair at the storage layer")
+Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
+---
+v2:
+- Give the repair bio its own end_io, btrfs_repair_submit_failed(),
+  instead of a special case in btrfs_bio_end_io() (Qu Wenruo)
+- Set the error of the original bio with cmpxchg(), here and on the
+  "no mirror left" path (Sashiko)
+- Remove the reference to an unrelated patch
+
+v1: https://lore.kernel.org/all/20261211183802.1112404-1-torsteine+linux@gmail.com/
+
+ fs/btrfs/bio.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index 2e12a6d7e16f..5c8e60eaeecd 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -183,7 +183,7 @@ static void btrfs_end_repair_bio(struct btrfs_bio *repair_bbio,
+ 		mirror = next_repair_mirror(fbio, mirror);
+ 		if (mirror == fbio->bbio->mirror_num) {
+ 			btrfs_debug(fs_info, "no mirror left");
+-			fbio->bbio->bio.bi_status = BLK_STS_IOERR;
++			cmpxchg(&fbio->bbio->bio.bi_status, BLK_STS_OK, BLK_STS_IOERR);
+ 			goto done;
+ 		}
+ 
+@@ -202,6 +202,15 @@ static void btrfs_end_repair_bio(struct btrfs_bio *repair_bbio,
+ 	bio_put(&repair_bbio->bio);
+ }
+ 
++static void btrfs_repair_submit_failed(struct btrfs_bio *repair_bbio)
++{
++	struct btrfs_failed_bio *fbio = repair_bbio->private;
++
++	cmpxchg(&fbio->bbio->bio.bi_status, BLK_STS_OK, repair_bbio->bio.bi_status);
++	btrfs_repair_done(fbio);
++	bio_put(&repair_bbio->bio);
++}
++
+ /*
+  * Try to kick off a repair read to the next available mirror for a bad sector.
+  *
+@@ -264,7 +273,7 @@ static struct btrfs_failed_bio *repair_one_sector(struct btrfs_bio *failed_bbio,
+ 
+ 	repair_bbio = btrfs_bio(repair_bio);
+ 	btrfs_bio_init(repair_bbio, failed_bbio->inode, failed_bbio->file_offset + bio_offset,
+-		       NULL, fbio);
++		       btrfs_repair_submit_failed, fbio);
+ 
+ 	mirror = next_repair_mirror(fbio, failed_bbio->mirror_num);
+ 	btrfs_debug(fs_info, "submitting repair read to mirror %d", mirror);

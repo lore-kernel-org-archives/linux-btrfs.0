@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985078;
-	b=EsvRwsnIeE8HFiKJfbaHwmg26No4zPUuHUNJ0ukfzq1T2ZYRdNSEd0TPWrPs0+W305S/
-	 LheBOaOsXyvMHBCLZB+9swhQMuG5m+6XSeWODfGfE+/l/o1dNLLHFVrAP6+oJ7HhLIa04
-	 uLeHpPq9mbt+l4PaVf9JcGAdqhWcCMWczRvQ/HGGSuIrv8NFz+tUUDr6ddXUi0KbJX7+Q
-	 cHxbR4pDyrcjhx/dQhy3h9VSyWW11Axy4lPmFGZLgclaHMNpwZVajm/d4ntcVsdzj75Eb
-	 vfHEydzYyE9HAAPxy53eJCIPCmmSjItA2/KxNa8HQYwat9jN/S1AziKkDzi3ckltm6g==
+	t=1796985147;
+	b=EqNUbIwJ2PCdNRMqLJtoKdKiIRXXk9QP+0ZnEFsZR66UGtzbLjsE+PnpH1Mh07/FbcK1
+	 DzCwqXJ3sBVQFLWiV5mS9s3eGnGySfK8VRNeJcu+6Vyfqu7r7YrN3qGmKtTzhgKHB/1tb
+	 a1hC2i4YdQDAARNAilU48O7u/KL2dCSY3CYJiWOITxujX14kz8m22LcQkCOtQXw7cUvBU
+	 a68STo2PnAAmpWZYBqpFgj4VvjElel3gJdmGNctUTFPCs+ot/yHlovSLk+2lBqDJd5u3S
+	 AmgRVJyi1vqQgrIIdqF5pBrBX8ZWLtBOkG3NBawxp7GFs0qw+csJeQY34Nb0dF+3fCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985078;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=npEKlwSSmbQfXSMM1uG2RsD26lL5S3FBGqVC31nZBy4=;
-	b=qsxqh7jIitW/BR+wzb0DvMZR7au6vA+g0Gy6s9CNsNiFsg8CaU2JkRwCQ1iwsLrq/nSd
-	 HvBk3XdYLgchdZIT/CSWLPHDAnQCEL3Do9r4Tviy4ycz2EFlMSJPtqRTeBkefKtZg3j1z
-	 rA39jCulnahBisy3uYlAiDf3+qf236N2mQ+EVvhrRbMKhDrJ+TrVu1nQ49G083yhxaZbQ
-	 SrCBdtNNgNA1i+HkNLP9rUyo107LsmPgNsJY5R+/vKxW+mzCYLqmCndm7kjcs+ql72aFJ
-	 nSJNFFyTE8PZke7KXtAfUyoFaNTSPEU7uRjD1A3UXgUTemjhHOwu7CRhUrFjni+/hyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+	b=5AdaPY9HrCBdE5LqMB35+IMlCHn8uDaE7RSxfrgvOJeqIqVGdHdNuyM64BnFO9oUaXXm
+	 ZWM6CK3nb0bPojVFbR0QXqrrfeLXJWkTnh8FPe/kUKptUS/7DJ4JUR3heIOjAvk2lqaud
+	 Lg0c9MKUtW5i5ua3K6vqoBrpNDcB+LecxsFg5gcJjtCvQAOoZ5Fmk8xWWnsdfndmExGo1
+	 +bX44xVzH1RnR2ruT+NPGIXgnhRGJJua9Zwl2Xg8IbN8DVDpFQmw4BBgckXGwVLN7x0l1
+	 uo67/4/8JYgwVtNE5MwUSwZtkBl2Zc4UGBkLDpDlFaLzzHJVOJu7C2soNc5hNmxBtlw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orNWLSk1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD02A606A327;
-	Fri, 11 Dec 2026 10:31:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orNWLSk1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796985078;
-	b=hlbG017Bg4X7pufvDP+bVn7xJBT7rVS6vqEV1fgTs29vpIsYaVGpFndkbamgOXYEdq1K
-	 Z4CmCYPkBq8hexfxj+S13v1clDFBH3TztTu3mXANetOyfpNBHhkBHvggRR6/0Vu/7ZRzI
-	 uoastf9ESMNGWmxoZXQqP/yVC0pG0qEXFl/P9cI5oC4Q9hlPCi7GEEd2lABpsErykiXUx
-	 fDHHjtTg+EegtuKTMtuhZHQ2g2dQsZmNSiPpVFJ2yJKdf6/restDUsbIatuZJcPpfMKSO
-	 i6jA5vOLvS5zjFBW+IkIeRLyDrCB1kmHwEKaM/mkC5ZiAFGD0Jnw1ZbLGLdqvIC5XQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796985078;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=npEKlwSSmbQfXSMM1uG2RsD26lL5S3FBGqVC31nZBy4=;
-	b=aocW0ISL746TklDpSaORV8NH5xKbGZkwC/nhIAB8DssJgGKLEi4uWGdmwurmj/M8hdjJ
-	 3+O5NlPQWzEypbdLbQEdvjcx5bC0BRiwBW/LNKo195/ZfZR78usdJxYj+FX9JFW09q8LL
-	 mWBlczpC6JRyLxAHT3jrrhK0wImjJoC3vFj5/0EW2XstBkJXdnp2AE8HsKDXBLfouRUL5
-	 TsEWgEUfvm36Pb5md57hJ9V5wWDFpnEEj9w5AsG7kn2eEPblTzfkzJZp0MfM0LKiZ8NuX
-	 H7ocGgJMLtmnemrzUFAmmmtgZZfTnfKLdIBx4YENxw8L4nrrfhEXE/b0yAq4pTS8XlQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ds4FnnHc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B82BC1F00A04;
-	Fri, 11 Dec 2026 10:31:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985078;
-	bh=npEKlwSSmbQfXSMM1uG2RsD26lL5S3FBGqVC31nZBy4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=orNWLSk1M3PE0YUJyTYY7oFUYVc+wdCn3Amxq8flAGb3CRSPGD3jwisAV529wlSG+
-	 aBQtJFHCPV7ITs4F3r1ovQNc8WMzmM7zBysubQmNY4BGVopes3Uzm9JPgBAGmuC4jK
-	 CcbU1YJeswOqg29z2ocZuEpCl6FLy6MGcGtgcESkrXQ3QVrRQodqvGLnVwbQ22cMg4
-	 dIIGMhWTwz35rjg/LzlhZ2PJWqH1usH8J96PuUIj8BseL4IRKxuE4KabXiCQNaVGbP
-	 3E1aas6yJHSuIH0mFAX0pA3zs1bUkGaI1ae1pbYgXnKMXuD8zWCmWRSYGokIrXkCvu
-	 jWhvHArQg7w7g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43D0352785;
-	Fri, 11 Dec 2026 10:31:17 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 10:28:13 +0000
-Subject: [PATCH 6.1.y v2] btrfs: ensure no dirty metadata is written back
- for an fs with errors
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3636B606A31D
+	for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 10:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3636B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ds4FnnHc
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b0dba37a7fso6084717b3.0
+        for <linux-btrfs@vger.kernel.org>; Fri, 11 Dec 2026 02:32:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985146; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SRaHw+lORGYqhSuqcIi8r46Dwv6Ny34K3pIrCCT6uX92QJ4v9JnTCou0xJeAODreRj
+         OsRzxRX25+6GTfbEL5xFXhRVsd3oUSRB1BTLT4Huz3Juw4StmDb/JTMtigWhgpRQdWLE
+         1zb9PJqI2F9JZlksSbCcR4SMJ/aVB8xAozPmMgs/qt5jr6DwpS0rWYA8qFb+nsc7jcR3
+         fWsRVmJop+DJ9aBKNJLney0HAJ8b2N6R+Moon46l5FQ9e/4/xvJDagS5iIukzAOMFTeV
+         4+xOWccIOj+7DwKGE0xtGrAttgekaUhDZE/y+FvfSQ44XlkNnfznlPM+o8UEwvwlXHcz
+         DFqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        fh=zgXwplFaVbPuWuAGxv2BxphPfAauJlY/TK8iWCrLVMM=;
+        b=EoskgRYitEpcOD0mKIy2AWa7+tRLT9ukZ5VleTvg6XTLH2sUQkxs1QtYgusg6JuaZE
+         lypKR/X0TPqU7nZ3+u0FeIlwkIvwvSsl4zJXDIt5Tn9ixJoWe7GJQO/Rqjsex2YJkWYn
+         xwUFaG01KgGWs4Eyay2kkNTsPP//us01vU/qxOdhaBv3Yp+yC/MMLoCnFdiIaex7hd+j
+         UaCbC/tyeotCJaLLTGKqivdux1i0CWmBr0IUG+O3Tr2uDeijoQiBh4bma3PVZid75eNq
+         TWqRsOnMe41mWys3M1T9m84T3j3VrWeWBnTjN5+DYfWyNd93FyDvJvU0Q9gaiAkdCOQp
+         L84w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1796985146; x=1797589946; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        b=ds4FnnHc3UML43Y1IAgBSP2h+tE4oNCn6I5MnqoM4kX+oJRh/jec/we6nC9btBlyql
+         dG73js1hghypLOsvNzZFVdZchb8PNO8eBONSirg8mYZerMe0Fv+yw/LqJcbJZvqNFiNy
+         /bGpveYY7sV/hG9LWt+dszWdVBjBBr1EiAjhg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985146; x=1797589946;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FRKRjKfn6vEVQRuWb6SbXuzdtTYDVFYqQTTCvd36q0w=;
+        b=wzxpi7sRsKgbdBjGTd3DQwdICpXx+5bve4I11ov9ikV5UxB1pvq9ZbKxEVr+cGsk1A
+         hOEN82CPUbHPn2733Ng4WeWv80x9j3pIlBH2Tjj6Cqa+xjGNuxOSm7nDFUfgwWmCt61X
+         ousW/aIoWqmTARcNhBOA4QnjWFadku+AQKTGBJPNAK/x54GBan0YEs0PUQIay3FFYg56
+         wsGxrCXKZsF+2QWGMg8f7TPxd4wyUg48kpNUmw3iW1OIb4or21o3Q3ch0ObHDYyWiJPd
+         ZUompS52fGEeMlO7SS4N0wYs59r0OlO3n55L8DUyZmmwW67+VnXm1Y1cEf0VFTpbJyun
+         vJqg==
+X-Forwarded-Encrypted: i=1; AL+hErFIXcWeg4Rd1WaOjgVKRn5w1PclKsC3edR27euFZ1v8DnpR7B6yBlsXSTL0znyCTWhJfhjvLpRbv76Hiw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NWs+sajorRBOLAnwK6Iv0wcZmB7hzj/Jjk+M+t81rrNbTymyn
+	HqBEJ5r43Lz6MKnz1B4OwvEIWJpODRZfPnGGmrjEDy3mbYmTjMJpJs+SPCFxXh/wkw5T61lS/Lk
+	WvE5SozbM/M91TtsMeU7PQ8n8hS4LyVkBGl5pOtwb+A==
+X-Gm-Gg: AZFdTZc+wGCZYf4jRHCxt/U9w9MbzouoPGDPmOy/1SzmvzNueKzaD9i+lzfGmz4p/wk
+	DUbiUE9mnNnCacMRatE52LrGawEHAz/z9lsd0tGTY2FmCnzACzgnz/gDJBEMAGVTLz+fnL4BznL
+	i/ZfzcpGrqfaoPeD1NR6UtOPE90b0dr8OIq3C9K5q4AynGmpcI1yFra9myO3XX91Y1SRn+R4AId
+	PtxBj0PVU6WAzwwPcKSwE9u9zPbj6KGO0dtjKVYUDhdHycH/7/sK67+uJi7jC/nK/1FgzOqzc0t
+	sZQs8wSy63WRaesL492D6psRJzbYPILv1oecJ7kPEI0LO863OcJzLvXevqA6E6Wf0JqHMF0ILmB
+	lQbr2eV4gC03RPUCQKLpGP2MFk+3aY2ip+oBQiuG/qip6pi5Rzm2WtLdagDCBJQDmEAXEodMjU5
+	/fVDNnaGSkpTGCIRa49TaNNDOZON4Ld0UWsaxOtwdZ/3jenT6vpX2SPXA61YMM1vWqVEZC6my40
+	Z6HMCik9w9OOc09W0GYs2BMcX0fbSLHHrHS
+X-Received: by 2002:a05:690c:c50d:b0:8b4:fc2d:2fbd with SMTP id
+ 00721157ae682-8b75ea7c172mr10854877b3.22.1796985146266; Fri, 11 Dec 2026
+ 02:32:26 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 10:32:24 +0000
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 02:32:10 -0800
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,131 +106,32 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-btrfs-meta-61-v2-v2-1-166de6924ea5@certik.com>
-X-B4-Tracking: v=1; b=H4sIADzQG2sC/12NwQ7CIBBEf6XZs1sFdU38FeMB6GIxCobFRtP03
- wW9eZyXmTczCOfAAsduhsxTkJBiDXrVgRtNvDCGoWbQG01KK4W2ZC9452KQFE4avWHe0Z63ByK
- os0dmH15f5QmoV/0bzj8sT3tlV5quFa0RRptNdGNDwnEoKd2w8fX/DSzLB/RpqOSsAAAA
-X-Change-ID: 20261211-btrfs-meta-61-v2-faee465e3766
-To: stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>, 
- linux-btrfs@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796984892; l=3928;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=a/0vVoAPdC9dVDzpJxghr9pY2gmbNahdHiTrOY19Vxo=;
- b=hM+UNmQDQhdYcvBjI5tEsLFjvSKI7GLOapSUPnsxQa7kMdeU5xMzKT8E9GTKJZEfiKDUx/5qi
- YvWTPbzWJZ2D5RLm0IxzfZYuwHTlj7kEuldK5LijGW+Da7x4XL4A7K7
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 11 Dec 2026 04:31:53 -0600
+In-Reply-To: <dda00dfa-e1c7-4508-82f9-b1ab01876e4a@gmx.com>
+References: <20261211-btrfs-alsa-61-v1-0-93d2ccb0b18c@certik.com> <dda00dfa-e1c7-4508-82f9-b1ab01876e4a@gmx.com>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Fri, 11 Dec 2026 10:32:24 +0000
+X-Gm-Features: Aa3M54ojCtrDFq48h0TBpWWyNdjtq70nZtu9HNq0y1uSR5ec-XZIAybDaDPJr2o
+Message-ID: <CAFaZ9eoKggW2inHRE0cBG_RpyXST90Zrzwrj6GswRP6yUoHOoA@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+To: quwenruo.btrfs@gmx.com
+Cc: stable@vger.kernel.org, wqu@suse.com, dsterba@suse.com, 
+	linux-btrfs@vger.kernel.org, cassiogabrielcontato@gmail.com, tiwai@suse.de, 
+	linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Qu Wenruo <wqu@suse.com>
+On 2026/12/11 20:10, Qu Wenruo wrote:
+> Stop mixing two unrelated fixes.
+>
+> Mixing the two into a series makes no sense.
 
-commit 2618849f31e7cf51fadd4a5242458501a6d5b315 upstream.
+Agreed, sorry about that. I've resent them as two separate patches:
 
-[BUG]
-During development of a minor feature (make sure all btrfs_bio::end_io()
-is called in task context), I noticed a crash in generic/388, where
-metadata writes triggered new works after btrfs_stop_all_workers().
+https://lore.kernel.org/r/20261211-btrfs-meta-61-v2-v2-1-166de6924ea5@certik.com
+https://lore.kernel.org/r/20261211-alsa-oss-61-v2-v2-1-3e39e622aa95@certik.com
 
-It turns out that it can even happen without any code modification, just
-using RAID5 for metadata and the same workload from generic/388 is going
-to trigger the use-after-free.
+Please disregard this series. I won't bundle unrelated fixes again.
 
-[CAUSE]
-If btrfs hits an error, the fs is marked as error, no new
-transaction is allowed thus metadata is in a frozen state.
-
-But there are some metadata modifications before that error, and they are
-still in the btree inode page cache.
-
-Since there will be no real transaction commit, all those dirty folios
-are just kept as is in the page cache, and they can not be invalidated
-by invalidate_inode_pages2() call inside close_ctree(), because they are
-dirty.
-
-And finally after btrfs_stop_all_workers(), we call iput() on btree
-inode, which triggers writeback of those dirty metadata.
-
-And if the fs is using RAID56 metadata, this will trigger RMW and queue
-new works into rmw_workers, which is already stopped, causing warning
-from queue_work() and use-after-free.
-
-[FIX]
-Add a special handling for write_one_eb(), that if the fs is already in
-an error state, immediately mark the bbio as failure, instead of really
-submitting them.
-
-Then during close_ctree(), iput() will just discard all those dirty
-tree blocks without really writing them back, thus no more new jobs for
-already stopped-and-freed workqueues.
-
-The extra discard in write_one_eb() also acts as an extra safenet.
-E.g. the transaction abort is triggered by some extent/free space
-tree corruptions, and since extent/free space tree is already corrupted
-some tree blocks may be allocated where they shouldn't be (overwriting
-existing tree blocks). In that case writing them back will further
-corrupting the fs.
-
-CC: stable@vger.kernel.org # 6.6+
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ adapted to 6.1.y: guard the shared metadata bio submission path ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Sent on its own; v1 was wrongly bundled with an unrelated ALSA fix.
-
-6.1.y has no write_one_eb() bio submission and its BTRFS_FS_ERROR()
-is a boolean, so the check sits in btrfs_submit_metadata_bio(), after
-the read branch and before checksumming, and ends the bio with
--EROFS. Every metadata writeback bio in 6.1.y goes through it.
-
-Tested on v6.1.194: x86_64 W=1 builds of disk-io.o and extent_io.o,
-base vs patched, no new warnings; base and patched kernels pass the
-built-in btrfs sanity tests under QEMU/KVM. The error-state writeback
-path was checked in the source, not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- fs/btrfs/disk-io.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index e7b7e852b7aa..bdc76c8c047d 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -760,6 +760,15 @@ void btrfs_submit_metadata_bio(struct inode *inode, struct bio *bio, int mirror_
- 		return;
- 	}
- 
-+	/*
-+	 * If the fs is already in error status, do not submit any writeback
-+	 * but immediately finish it.
-+	 */
-+	if (unlikely(BTRFS_FS_ERROR(fs_info))) {
-+		btrfs_bio_end_io(bbio, errno_to_blk_status(-EROFS));
-+		return;
-+	}
-+
- 	/*
- 	 * Kthread helpers are used to submit writes so that checksumming can
- 	 * happen in parallel across all CPUs.
-
----
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261211-btrfs-meta-61-v2-faee465e3766
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+Thanks,
+Dickson

@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998972;
-	b=485cZgfvU0AHXGxieKIpar98n2posiwnXfDo2gesPJUNtgaqpcOvAoSmBiE6jHqFaObm
-	 xINQNCPjIjD9K9ltoHGZm5a1rECwvWJpsxReq/1UH6ZkeKV2uer4+sLfTXHhOpUWVgPvU
-	 W1beCWXR7l1ksDCDD8yc5TI2CyBPmKMvVZyJ4jryfM8fjb57ln5PpWK5VrFKtu+IvnJkA
-	 XS8vg5lcA2kmeL7h58Zedj2kzzzffOfz69GZzyb5EPVWxBEOlZ98uCkUNp1gkqqcU14ei
-	 8IWHAI6bbXtmlZ/k277xg/Ddb+HWeFinQCN3nOmL///YegIesnfsc0n2Sk9Lzq45ZQA==
+	t=1796998974;
+	b=lglJglOYo1DztT55OnevflPrZKeL/QetvfZOfxCGyLAqrt1MKT+55BLeSVPudfmArcI2
+	 lPQIWRBXshuV/sSrUOKkRgM/Vb618y2i1uDpbM0soyJ6lXX4JHeTliDh6y/NNQ5DPgMIm
+	 fWospzfayUqzFZZ5I6lysZSTMKhsaFE5SPGE6wa232UTJl6uTcakPA6WYMv23danvkD1x
+	 tzFoG+usV2+g5PCLSD0+RgVY79SOuOC1SnJvX3P5b4SEeTMRFeeapCQHr7mBaLXADzU+Y
+	 JhnG67qNKBIwptuclPgBSFnzahe3PjKYHddAqRjEuHxGC5thvvtsvybbDBnBpJklGnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998972;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QE1P1IZgeqB6vq8z/yr1EBfW9qZoFSPi5a+jJLU5xrE=;
-	b=HHHknOTu5mqxDMvWMv2yvgUlUJ/vuI0wl8Kqd7v+jtprBhroFKD84ex+UEr3f0xSr/TC
-	 RFi3uEqbSdpGBpwmD7XPMeYyUR59OKq+Z8x5SvQmJwYIeIpxCyXyk6MzxiwDf9rd+flLH
-	 WjuE4fIq5CqKM/L0eLsc2MCVQcZ+SpeE1jswHD5afj1GSMMrS7nuD1JDco0dFNGYB1RGD
-	 X4PeaOXhzIfZUqJSeAROXwRDS9VL3B+nQG0A2hWI2P/y1SwHrTGwwKnAJdjED3rol5xu8
-	 /1KdnjpMSR2rTwU3OWUGSJ/Hfbksn3E02o7NG6Ijom7QQMwEyjRnUMer+0Biw7QjTyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998974;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Rec01QEaS8EXyx9VVaPf5r16bShwmcPHdr29iyNbJUA=;
+	b=uwEm0dTEmkpXGHznQv66wh6LPjy7mwt94NozAo6e5zQ89ykM4WwAjEoFPHbt0RjBrfpB
+	 7GSWeohJdo8gtNkAGxzKB08lvS62iyucPD7WXos9JDdch7Iu3jsCfCOtlqedUhV3fe4Kx
+	 VyIdhBeD6lX2o1dmAYLQnM6ug0wefznxQdRl9lEXbPIefY65Nc597beZgh97sjne2HDaa
+	 rJeLsPkUM1ZFok+VyC9D24/dd9h4ZRegvAcShHyIv21938gbjBsyb0TJsz4pV4rUCbUN3
+	 0hts/gZY21yKwMCSV3T8yE+kyBtTcurtAJ2Sd/u7mooxSppzUdFG63AgTqDvCDE6pDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwsQmom;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+nIshfb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AE7606A32E;
-	Fri, 11 Dec 2026 14:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC91606A31A;
+	Fri, 11 Dec 2026 14:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwsQmom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD691F0093B;
-	Fri, 11 Dec 2026 14:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+nIshfb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70F411F00A04;
+	Fri, 11 Dec 2026 14:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998972;
-	bh=QE1P1IZgeqB6vq8z/yr1EBfW9qZoFSPi5a+jJLU5xrE=;
-	h=From:Subject:Date:To:Cc;
-	b=NXwsQmomeLw8za9eB4X6G3FbXGfX6jOiQ6rT0GyqZ0GHe+f7SY2dsP5IzJqGZKMov
-	 aAVRrsLU09x92vtE/60YKGWRG5D7WYflvDsOEVDrTnhyZQMDdrlfkOrtp4UxoVDiAF
-	 cbpetAAY60RzgfIJXYYliXf0A5Jurze34Y/56o4wP52YZH25/6z8PaMit5xdS++eq0
-	 4kD4hU3i5uZWaadzAC2YvWeOxsNRcgrlsz2EWPVBtlNXv7+LdBgyXJemrL73XN+P/T
-	 EdCoCsDEw6JIPe24Vx5xlX1IWzXSW2rrL4nsIfsIEKyWv5nYBi9X64D2vdBZHkikIn
-	 ajSWqdS+cTC+Q==
+	s=k20260515; t=1796998974;
+	bh=Rec01QEaS8EXyx9VVaPf5r16bShwmcPHdr29iyNbJUA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=N+nIshfbTxZ0P3PUxYxPHVhpl1PDjjUpc/Jv1B8N9emx7fN+ayqLgWV3bL3Ps/bh9
+	 7s6JTISgqyJFYMFZmVVJLdWakg28jd9kHzkF5ewx2X8UQy2RTzNjlw2ca2K9UWisUP
+	 ylZ0ON15Tp+U9Ju0eoFMa7GGZuEBAXs16H5b2Vgq+43nk0vwp3PF/kj/7yZYVzMHaF
+	 zkzuA2PurPCTkx/TVmA0on/kJuON5jHuuplEB5xdiZYgKn6P73G/lMkgm2bUnaFodn
+	 4Dh/wqq7rHb3263I6jJyCWn1FTuszca8PZHwPz+0Lu0jEpjlydwaxhqt2iZ3/HQiup
+	 j8/p9zu47Jo9Q==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/5] namespace: treat invalidated names like removed ones
-Date: Fri, 11 Dec 2026 15:22:16 +0100
-Message-Id: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
+Date: Fri, 11 Dec 2026 15:22:17 +0100
+Subject: [PATCH 1/5] btrfs: refuse lookups in a deleted subvolume
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -55,93 +54,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6DMAxF0a0gj2tEIuhvK6iDJJjifhIUh7QSY
- u8FOrxPT2cGocgkcC1miJRZOPg11KEANxh/J+RubdCVPiqtFH5CfOI7TD5himZE9tm8uDOJ8NI
- oVzdnV9uqgxUYI/X83fH29m+Z7INc2sTtYY0Q2mi8G7Yp94Knsil3HpblBzewAm6eAAAA
-X-Change-ID: 20261211-work-mount-trap-invalidate-951c458c4b0d
+Message-Id: <20261211-work-mount-trap-invalidate-v1-1-09daaefa03f1@kernel.org>
+References: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
+In-Reply-To: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3321; i=brauner@kernel.org;
- h=from:subject:message-id; bh=SMJTmDSMeUD6l9F9i48V9Xy90blMZk+KCI8hgNNGIRI=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAcu943D+neopvoF3yHBAkv8isnSCagnPPAYJ
- rNP8xSodBeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHLgAKCRCOsFbVPuyx
- LdScD/416Qq+WkugNUE5KiQ3hr5oQ3JTagJzFu/zRCIkglHxaPs6nF1O19ddcK+pno0poOzvhgH
- NFTZ10diGxj7CkGbALrot+H+LiR45T/4F2d745UMYuIf9XSZ6vm/wx6z0/aTbrsWAYgxXGyi/fu
- wKH2FOHL9mRt6ekmQrAVW9Tv2QkGhKadk2KxCBkXQwOmLp2XzrA249J4uo/vg1cbnGqTKeee9Q3
- 4zP8oMN7c2uX8oIe/FMrkgJAdWkFviKC8qJfr2CvMN3sjIjIkVVxvyAVi53f/UqhTiY9MySucq/
- 4nFQcNhUYt5xvlwJnAyikch1XA2TcfA19ZLgQB+z63p7cHVVzy4yV1YEQiVEgbiJ8BVjUU1xCUN
- +kcTaXYFp/aADUMRoDnCigguAAFGIaL49VfQqWSl8ShpDzPITuV7s5xmPiRi0wOhmqcxp6jocPX
- V8Ib71INqaem6/OxCvUz9K5B/4A9HrL1cMiLWEbXikf/g/TdsORJc3xsn54ViCgWNikOxMhrE4a
- AxEZez8EzPofO+OtyqYiVTy6yCKf3BlTZmTA4rCkfpfTXfUazu4JpfJSG1bAy0RDlnr5ONAlDRP
- S43ZkFqfULqfIymAbgw1mPECi1uxYas9FCPvg8oEPP4KnsolcTQmRBToaGppYCjr0TV/nnH0pZG
- +Jf12Ym2UxNCIqQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2575; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=hISdr3wtFf8Ulr5rCjsPZmKl3j0h6fPTmbsKobrcjPo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAcwrXdzV3y/Kb07AC/0tJJd5QCsjbKWNSYuX
+ EIAerhpJW2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHMAAKCRCOsFbVPuyx
+ LXTUD/42Bv6gCGqSMZNcSKqpKb6p+zQb7VJaCHAGdLFdcs67dHcry0oeLUThYaSkNTBeTeh+qS6
+ QhgtM2/3EcMmvNa7DxiOvyrM/7MZ7xN7hnzAtyiEum9Nf0AYIWrc9pjXHu0gASPoYh+I+1XGNzr
+ fR+SdLMuM2uP4Ahb72NfLMCbmjniyG8LRCF/7of49Jvf5CDrpOISE1bwYx41+TR+LRhUb+wjKgI
+ CVApgpIugrOj3epJY8XoBkVXJkqVo8verqm3Pj2Yg2kPsaAHvUk7jZrHMZM2AZLvJi+uK+MQ6kk
+ 5N6XwL7hWoZQoIYv5YrJbYXQS2qUnFv+r6SL39Xt0eVcCm4GWWT+Xhu7pgM8Pzqr8LeC97dkJH+
+ gPR2j3/zsOLoLCNV/XLbmnMATW4QHCMuMgfI+n93sb2m/fGBL6GlsZ2iFThu4n5NTQAN5FRkkfU
+ HvMBi+P6JzOaRlFyThdQIKKasaoi2R0OfptGoqeS53gFda/VzDBEcEYQoE8A6Oa66FxY5rApb86
+ /a4+0JAkPqqyovexVavipe8Fq7fx6o6nV/ITkLoF6AMfeLX95Hz04xGy6MFkjOu3NbHwn3fWgPY
+ mVp4LvMnBp5DSiGQMuP+OHlKu9xycR2mN4aqJpR3MUX7avqEmm+YKPZrDRA00MhjaI4ZwYZBmup
+ fqDSFDlqwFSanQA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-DCACHE_UNCOVERED is only raised for a name if dont_mount() was called on
-it before __detach_mounts() ran. But d_invalidate() gets to the name
-first in a lot of cases: a failed ->d_revalidate() on a network
-filesystem, FUSE_NOTIFY_DELETE, btrfs subvolume deletion, and debugfs,
-tracefs and binfmt_misc removing their own files. Then a walk that found
-the name before steps onto what the mounts covered. And a bind-mount of
-the name shows what was mounted on its root for as long as it exists.
+btrfs_delete_subvolume() sets the reference count of the root to zero,
+marks the root directory of the subvolume S_DEAD and calls
+d_invalidate() on it. That gets rid of everything that is mounted on or
+below it in every mount namespace. But the subvolume isn't gone. It is
+only dropped once the last inode goes away and a task that has its
+current working directory or an open file below the root keeps it
+around. Such a task can simply look up a name that had something
+mounted on top of it again and btrfs_lookup_dentry() hands out what the
+mount covered.
 
-d_invalidate() can't tell a removed name from a stale one so I stopped
-asking. Every name that is unhashed in __detach_mounts() is marked and
-the mounts on the root of their parent stay. For a stale name we retry a
-racing walk with LOOKUP_REVAL and a mount on the root of a bind-mount of
-it stays now. Everything reached through the name goes as before.
+Deleting a subvolume requires CAP_SYS_ADMIN in the initial user
+namespace or user_subvol_rm_allowed. So this is mostly an administrator
+deleting the snapshot of a container that is still running. Chris
+reproduced it both from the host and with user_subvol_rm_allowed from
+the container itself.
 
-I looked at a few other ways to do this:
+So refuse lookups in a root whose reference count is zero.
+We already do the same for file handles in btrfs_get_dentry(). Do it in
+btrfs_lookup() and fail with ENOENT without a negative dentry, just like
+a lookup in the S_DEAD root of the subvolume does. The names are still
+on disk and a negative dentry would make them look free: rename() over
+such a name triggers the WARN_ON() in btrfs_rename() and link() leaves a
+second index entry behind.
 
-(1) Mark every name but still get rid of everything on a stale one.
-    That fixes the walks but the bind-mounts still show what was
-    mounted on their root.
-
-(2) Make filesystems call dont_mount() before d_invalidate() when they
-    remove a name. That doesn't help when the server removed it and we
-    only notice in ->d_revalidate(). And every new caller would have to
-    remember to do it.
-
-(3) Don't unmount anything in d_invalidate() at all. That changes what
-    users of every network filesystem see when a mounted-on name goes
-    stale and leaves mounts behind nobody can reach anymore. That's a
-    lot bigger than this.
-
-Two filesystem patches come first. fuse would otherwise fail
-FUSE_NOTIFY_DELETE with -EBUSY for an entry that is the root of a
-bind-mount with a mount on top. And btrfs lets a task with its current
-working directory in a deleted subvolume look up the names below it
-again. No mark helps with fresh lookups so btrfs refuses them now.
-
+Fixes: 76dda93c6ae2 ("Btrfs: add snapshot/subvolume destroy ioctl")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (5):
-      btrfs: refuse lookups in a deleted subvolume
-      fuse: drop the mountpoint check from FUSE_NOTIFY_DELETE
-      namespace: treat an invalidated name like a removed one
-      selftests/filesystems: test walks racing d_invalidate()
-      selftests/filesystems: test mounts on names that a filesystem removes
+ fs/btrfs/inode.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
- fs/btrfs/inode.c                                   |  12 +-
- fs/dcache.c                                        |   4 +-
- fs/fuse/dir.c                                      |   4 -
- fs/namei.c                                         |   4 +-
- fs/namespace.c                                     |  25 +-
- include/linux/dcache.h                             |   2 +-
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
- .../filesystems/fuse/invalidate_reval_test.c       | 690 +++++++++++++++++++++
- .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
- .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
- .../selftests/filesystems/mount_cycle/config       |   1 +
- .../filesystems/mount_cycle/fs_removal_test.c      | 479 ++++++++++++++
- 13 files changed, 1209 insertions(+), 18 deletions(-)
----
-base-commit: a0c7ec6d5a6c1543b624612592aa43e0fc5ad03d
-change-id: 20261211-work-mount-trap-invalidate-951c458c4b0d
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index abaa33471456..677554b7b03b 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -6095,8 +6095,18 @@ static int btrfs_dentry_delete(const struct dentry *dentry)
+ static struct dentry *btrfs_lookup(struct inode *dir, struct dentry *dentry,
+ 				   unsigned int flags)
+ {
+-	struct inode *inode = btrfs_lookup_dentry(dir, dentry);
++	struct inode *inode;
++
++	/*
++	 * The subvolume is deleted and d_invalidate() has detached the mounts
++	 * on the names below it. Don't hand out what those mounts covered, and
++	 * don't make a name that is still on disk look free with a negative
++	 * dentry either. Fail like a lookup in the dead root of the subvolume.
++	 */
++	if (btrfs_root_refs(&BTRFS_I(dir)->root->root_item) == 0)
++		return ERR_PTR(-ENOENT);
+ 
++	inode = btrfs_lookup_dentry(dir, dentry);
+ 	if (inode == ERR_PTR(-ENOENT))
+ 		inode = NULL;
+ 	return d_splice_alias(inode, dentry);
+
+-- 
+2.53.0
 

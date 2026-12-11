@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969698;
-	b=BPQLt9RWvQGAOlIo56R5p7rUU+g0fTAz3wcL9TpySNXzwo8XQEm4OcMNJ2w9UewLh/Mi
-	 d/OpsVzRQjOpnUS74M0OnV47+E6pWkM+rC1MA97u8H3ZyfqmAC4ZSDSXVqbyCYNyS+hNv
-	 z0coSeZIbKiNs3nDMXL++xXDw8LvOEMlpGX00yvSibWzGz6tqUfG4rgkia3ERaLKj6FFk
-	 LtekXNbWHLWQQ2ecQPdRizcbYdK4aK5kJJwVAm7pTrIEzNXcaTOVlwWq40jkItv2DYI4b
-	 ONaJ8KAvjRNxGQFcELosmar1asEJDiLClbBsExvNL64ZHXC98XU8N6f9f+hx9Tngn5A==
+	t=1796969697;
+	b=nbpGUwpllZ8Lcv226f7QRp5kF0Yo/+zJfRR7G5pjXu7+ZpydsBe8eGv3JwrBFy0JjjDj
+	 ShrmqOuXSsO6/N53h+o6KAP6WIlK6UkfPB4O3G9K7WQX0QZcppfWj4d/xMXHS8hnlEbon
+	 bJmxvSvvA2h5Ix9pDKhixW8AtUsCfaaExKVJeNTco11ykNiijRFcOazuO05cx+ESzpRXG
+	 31W47VCH0Ru2xEPzqVUS0lBgjWE4jnB4KJ2ecCkn3XpCVALb2XLTZUSmneolvWq1+AqO4
+	 yv8sKpRARh9Kjqh6+e2AOBOIPseYtKCqGO3XO+ZA0rgu4hmPDSka6SphsZoFbldJ42w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969698;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969697;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
-	b=De7GgLQo19SfME8uxDDc3wR4lULwfph8mfmPMLJdqc1uIfDmM29OYeQ1sG67OyxbgQ2/
-	 r5FyGgsVdt6TO9dTsmwICxq33EQfaj7r79FGFMWelrsmSzHJTTZpaWTBhQW5EKqDac8mQ
-	 XdSwWJO63KijLqozignaVFnzwjs9ayzEscY+7MbQSKQpIvYlaW7pn9KydRUPeMLxNXNXI
-	 gxvSPmQRdQ3hyQPFXmG9CVE3CP/97clfa0p12tByElIg90qjQWxm1W1k84qmdZB4Kt5KW
-	 Jh3F0b7fyP+5KOxgnkVC1M8XQc1Cqxf4m15G+jum3ehGYcvOUCjbNFv0phKxCZS/yhg==
+	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
+	b=D0Zlx0I81FijumOpUFbnCIvqiNGH40LfvQwHEi17BnTJFilcSc2c0QmUdMPTsqAWERai
+	 KDVJxwecKIYKg+wWfVmWfUkbyfFCeryqhpRQL1taoH+29LSBudVJVghj5H+wgAeBsljdt
+	 FsEhPEadlH1xD9LCBNehOYdiJ2MYYjqo4jr75RWU5sfz4twxDjbZRpzhVAw6rxnwm95hI
+	 wgUeTAnnSDrkRhpUN9l5yHzrhQW1qIxuTfs/vR8XsLalhSq3ASSOiOHlGXtSp7WLo6DTX
+	 ID0y+RgttwUEuHsQWBgGCaA44nrRtRzyLrQdrdDdvLM49gIGy7ExDHaJ3YZaINXz9RQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp6aqflN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCwMoAhy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2284606A6B0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91628606A687;
 	Fri, 11 Dec 2026 06:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp6aqflN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCwMoAhy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796969697;
-	b=joFjNudq2P3NBGePGQIO2V5yfYIRdyW+jYiJ9T7G2dTv7inR8rMyrs2mNkYUC5PyD8/c
-	 dzCeOd/d1a66TmXYR/Cbj5gSXeO1+rdai3M/qcVXatJDJGthpjfS/Gm1Go2TTxknPddM2
-	 RkxBF7sXvQQHR1flYTJKGjOs/oSf0+CcSaJ7vG8f9/Ns3lJhYty6FrMm/GIZbK/H5iS/+
-	 +EejGN6VCJMcAMfzw5vO9n8QCQI0sXELhABjsHuqK7S7klVBvmZuYFtDIrpUC+Wthb22l
-	 n3TRU/xlJ7q0CcUAxmI0kazadNWfVGFJc0mboEhVmPM9EiWHGBpveELP/18Poh9kGrA==
+	b=2YTlevJwdrir/klDSgkJRQN7C/uh8VxcYJEgsPPnuK7tYr90I7kZNDHYyY2dJ7ObxJ03
+	 sootliMX7qTATRzfjjIYzL3FhRcGk5RDxsUfD5kxM3Uarlf5pHBEYwBXzzcHIRUrZifYT
+	 xSTvUvdFRLXkoxJdVhtTqThaAXf65+uUPB+emnctnz5ldUWCLJ7N1UxgwwNF52DB5MIvq
+	 kKuahVXEXRSzwGaP8IU6dbtrUi06b8assem8lEui+AwkOVON0QXJWbxLQ0DnPB082Vkys
+	 d7Y4WnpaA8MfDVaJu+8UskvY/0t/HcSphq8pyFiYVGR2+g9m7W+7cV+oogdG+itYdKg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796969697;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
-	b=C4FkQgFxKKr9vO4zTQECk8wyZFf1eOe0EE0KmO5yvf/K9tbNyDTSGwDaCC2oZNqzswSJ
-	 fH4x391Kc0XDQd7kRPYhW/4pb23UCoZMEicMyFtQWVuWyVMQKdZxGh+5/kT0/gj+geJzp
-	 9qpKPpht1vxxJoeJmPrsdMJN0FnLxReG3qkkebOrHMC6ccS0FQTemn0z1jLxUa72cDo50
-	 JQP4VL7njpDqPLaREaLgciQ7C7fxMsMmCoKkjVRJkss/19fimBngwe11Uj5RiAzkQdT91
-	 YD0hpy57upSNmiKpWMsAUxJ4xc1+fqQDMugGDS4r+FggW/4xSzdsuazSfE8CzYFP+Hw==
+	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
+	b=uHk8pdpDuUbv//uzrod9JIUPgJe9TmQ20dWedMNh8fyGUsgnSBRtYcGoRKrpiVm91/0b
+	 PFdCQe1f8LQlXQFnbR0+aztzO2VzbYxse8UgC2wdDR7LAph4AOltM2+7q0es9qdRqpbcc
+	 lg+4W+EYr09ieDh0CloVfIyDR2VokpVzFouMydo85ZyJmJMw6p9HxnT483eyKs+/HP4PS
+	 DflAQd4nWi7Ke9f6RHJn3NlT1wMNRXN7xGQepjRAKm/vSYAfKjem4MbEpo0VgRtyhsjpS
+	 Zck3KCsKOmhcLlIGFPbyuAG+TdrgsUZBM3n8GLuZ95N9fTuDkn3Tnmv8+JKguo6dajw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E5E11F00A07;
-	Fri, 11 Dec 2026 06:14:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E1E861F00A04;
+	Fri, 11 Dec 2026 06:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796969697;
-	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rp6aqflNmFI7YNv3LJKO2fdVsdfEuliG4dvp92ZU9qXKGTcfNXu9PWXt/MwJadLG7
-	 0Xn7nYKXaz2+3C+548qlUwgClDYNiVvoFnRS3Qk4QFTwt1WSPgaBwPMH97sSAR7GYu
-	 bPUlCXizneYIq3qj2gO5iRczY+xWOwiPckR2N7Abqmn4JtFulqNe4xB8mt420WklQx
-	 /ZlPm0f99qun7uCy0AEf1t+3sPIjVu3TGSksRBQXUI6dLHLYtGUcG/hWd9RFbQ3q0D
-	 6H4ZLKmu8wqUKrn+W/mV/OK25SSI7fU1JTjsvJylPQp+zKDvS3BGU7NgdrJFiHED90
-	 I8XOrHSZhpgKA==
+	bh=R/POTYe8xjTn1sVfxrZMLdz/NpJDysHKyVTKARbc8DQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TCwMoAhykkgMOYX/UU2bNK9MFRhASJ61TmphF11WAqjQS8tdGEzX+yieSBNeo9RIu
+	 zyqZCU3yEtw5KaFFONipSVnONhwtDK6uViIy6tdsWB3Omz7tkNWa61FAU1pne+e7Rh
+	 qA1uLgFAOx+uXZkWHXimZznRv57/QOLeP/GMm7Xl+PCFjvs2hPHyhpsI1wmATWh2+X
+	 kPtsf7DGjVBBoGDzHcH5a7CAq0jZmh4JQpDRLH6niscd/EqzgtVG/jh/r22ijo9Y6o
+	 v6N73Q8C5POp/sWdYzN3Mw+kRC1ynlRZ8HTOuL4q/2WjAs8G/qGzcvplirZy0onUwF
+	 zoqC3dStRKpyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AF6E752551;
+	by lkml.kernel.org (Postfix) with ESMTP id 6E48752539;
 	Fri, 11 Dec 2026 06:14:56 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:07:30 +0000
-Subject: [PATCH 6.1.y 1/2] btrfs: zstd: fix lost wakeup when waiting for a
- workspace
+Subject: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+Date: Fri, 11 Dec 2026 06:07:29 +0000
+Message-Id: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,9 +85,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-btrfs-tipc-61b-v1-1-e04d65f24c25@certik.com>
-References: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
-In-Reply-To: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
+X-B4-Tracking: v=1; b=H4sIACGTG2sC/1WNSw7CMAxEr1J5jQsOEFVcBbHIx6FBKK3igEBV7
+ 04CK5bzNPNmAeEcWeDULZD5GSVOqQbadOBGk66M0dcMaqc0KSK0JQfBEmeHmiwqM/jhcAxhzwR
+ 1NGcO8fUVnkH31L/h8sPysDd2pcla0RphtNkkNzYknHyZpjs2vv0/gXX9AAn+MI2oAAAA
+X-Change-ID: 20261211-btrfs-tipc-61b-2a8d845ff3e1
 To: stable@vger.kernel.org
 Cc: FAN YE <fy15309206903@gmail.com>, David Sterba <dsterba@suse.com>, 
  Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org, 
@@ -95,11 +96,11 @@ Cc: FAN YE <fy15309206903@gmail.com>, David Sterba <dsterba@suse.com>,
  Jakub Kicinski <kuba@kernel.org>, Jon Maloy <jmaloy@redhat.com>, 
  netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969249; l=2745;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969249; l=1052;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=Z0hLzoa3TMCG5Bzuc3K7ii7JYYKmm6t9cBQwI08g9Aw=;
- b=Px3hjxXqYaX9qV3twqgEiIORka9lpb1Lzh7Cpcbp15FJq4AdavVezJNvyLwXTGuccIfgzjzwA
- QEnClFNgqU5AorG+DS3IOxjV275XLU7g3U5mFzPuB+dAQoY0blpon5Q
+ bh=cXYcuaWWTzxOBT5W7RW2PRvGZSYweNB7jX6muwUZkdU=;
+ b=fLzXPhDvTkD8k9hN2rBFkxsaOFLlJOESFPKcShzTa18Z5P11akA5ycXZSAKO8urhv4Fu3C0sE
+ XxQjwokSwg4Ab6rXlhd6+N91/Au4LDuEOHHleVmAGAJbcejvWhMIqka
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -107,77 +108,37 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: FAN YE <fy15309206903@gmail.com>
+Two fixes that 6.6.y, 6.12.y and 6.18.y already have. Each patch
+notes what differs in this branch and what was tested.
 
-commit 2acb9f3d1cc8f65dc81ed55e238cbf8e5b60bff7 upstream.
+1. btrfs: zstd: fix lost wakeup when waiting for a workspace
+   (CVE-2026-98079), adapted to the global zstd workspace manager
+   used by 6.1.y.
+2. tipc: Dont send random pad bytes in RESET/ACTIVATE messages
+   (CVE-2026-98097), adapted to the three-argument strscpy().
 
-A writer can sleep forever in zstd_get_workspace() even though a workspace
-is free.  When zstd_alloc_workspace() fails, the task is queued on
-zwsm->wait and schedules unconditionally, never re-testing the pool.
-zstd_put_workspace() publishes the workspace and then calls cond_wake_up(),
-which only wakes when a sleeper is already visible, so a workspace returned
-between the failed allocation and prepare_to_wait() wakes nobody.  The
-window is wide: zstd_alloc_workspace() goes through kvmalloc() and may
-enter reclaim.
-
-Only a max level workspace triggers the wakeup and one is deliberately kept
-allocated as the fallback every waiter waits for, so once its wakeup is
-lost the writer stays in TASK_UNINTERRUPTIBLE until some other task happens
-to return one.  Re-check the pool after prepare_to_wait() has published the
-waiter, and use the workspace if one turned up.
-
-Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
-Assisted-by: Claude:claude-opus-5
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: FAN YE <fy15309206903@gmail.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ adapted to 6.1.y: use the global zstd workspace manager API ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.1.y has a single global zstd workspace manager (wsm) and
-zstd_find_workspace() takes only the level, so the re-check uses those.
-The logic is the upstream one.
-
-Tested on v6.1.194:
-- x86_64 allmodconfig W=1 build of fs/btrfs/zstd.o, base vs patched,
-  no new warnings
-- base and patched kernels under QEMU/KVM: btrfs sanity tests, then a
-  loop-mounted btrfs image with forced zstd level 3, four concurrent
-  writers, contents verified after remount. The lost-wakeup race was
-  not reproduced.
+Both were tested on v6.1.194.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
+---
+David Laight (1):
+      tipc: Dont send random pad bytes in RESET/ACTIVATE messages
+
+FAN YE (1):
+      btrfs: zstd: fix lost wakeup when waiting for a workspace
+
  fs/btrfs/zstd.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/tipc/link.c |  6 +++---
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261211-btrfs-tipc-61b-2a8d845ff3e1
 
-diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
-index 35a0224d4eb7..9dde3ed74d9c 100644
---- a/fs/btrfs/zstd.c
-+++ b/fs/btrfs/zstd.c
-@@ -286,8 +286,17 @@ struct list_head *zstd_get_workspace(unsigned int level)
- 		DEFINE_WAIT(wait);
- 
- 		prepare_to_wait(&wsm.wait, &wait, TASK_UNINTERRUPTIBLE);
--		schedule();
-+		/*
-+		 * Re-check after being queued: zstd_put_workspace() only wakes
-+		 * a queue that already has a sleeper, so a workspace returned
-+		 * since the failed allocation woke nobody.
-+		 */
-+		ws = zstd_find_workspace(level);
-+		if (!ws)
-+			schedule();
- 		finish_wait(&wsm.wait, &wait);
-+		if (ws)
-+			return ws;
- 
- 		goto again;
- 	}
-
--- 
-2.43.0
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
 
 

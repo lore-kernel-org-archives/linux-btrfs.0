@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796969698;
-	b=f5cMx5MMYl/XLCYU0RyiqQQT806w3uD4HQOTT9By7YhAo7NKdm8tP2zSNvhB873s03pQ
-	 3HA8ePoAqn/fnbUl9EZBEeAoLkezxlomODKJ27Ki/yJj529ZCuWSel5LBgZoltLJRllDf
-	 lYknZfMyiZNmKXsaCDtS1j01UUPmvV5u+NEWZyvJuL+2LPqHcUXHgBny4EbjOn1rgu0AF
-	 o6SZSBxYFSU63hsVIICi53mbvHRHzzw5HqxKkk1T1I4pJsr99r6vrTxhAzvnHsvB33zyp
-	 z5aBm+YPs5xaoEfuS/QsSE4A+3/FN0ZvaF0AWIiQOWW+vxAGo8z4GhXwDkq1PW++3Lw==
+	b=BPQLt9RWvQGAOlIo56R5p7rUU+g0fTAz3wcL9TpySNXzwo8XQEm4OcMNJ2w9UewLh/Mi
+	 d/OpsVzRQjOpnUS74M0OnV47+E6pWkM+rC1MA97u8H3ZyfqmAC4ZSDSXVqbyCYNyS+hNv
+	 z0coSeZIbKiNs3nDMXL++xXDw8LvOEMlpGX00yvSibWzGz6tqUfG4rgkia3ERaLKj6FFk
+	 LtekXNbWHLWQQ2ecQPdRizcbYdK4aK5kJJwVAm7pTrIEzNXcaTOVlwWq40jkItv2DYI4b
+	 ONaJ8KAvjRNxGQFcELosmar1asEJDiLClbBsExvNL64ZHXC98XU8N6f9f+hx9Tngn5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796969698;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=fDKW2vA8RXWxyanQproYuWnmCEvFG479vUxqdHXVi7w=;
-	b=RWgXZK9i59OG94NejQgVeRYagau+IsQPJvhdSmgL0RlKIBEeyCab4aEcKQH4F0+WPQBy
-	 nQjZncGH26+va3WhJUeD7Aevbfc2oAMG7N2AYNyDxA1vC7O9p+zu0bg/WFWkGYtc1ikOD
-	 R7KKChnAEPWTMlq6EOtkdafMm45SrRngM8SWt2xMeDXIf3Tijo0pnf5YUMofBP05FwQQy
-	 c/VeBnRuv5dSw7rsnZuHOOw5Z6R6aTDI+sDZ0CQmg395AESMyRyrgiwpGFBtY+66Dktw5
-	 ocECU+BFdBQ0d0taVFFLeX6MYwuRd5G1zqNksr4NPlXVkvJv6nmZAPPYuadh//e4oeg==
+	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
+	b=De7GgLQo19SfME8uxDDc3wR4lULwfph8mfmPMLJdqc1uIfDmM29OYeQ1sG67OyxbgQ2/
+	 r5FyGgsVdt6TO9dTsmwICxq33EQfaj7r79FGFMWelrsmSzHJTTZpaWTBhQW5EKqDac8mQ
+	 XdSwWJO63KijLqozignaVFnzwjs9ayzEscY+7MbQSKQpIvYlaW7pn9KydRUPeMLxNXNXI
+	 gxvSPmQRdQ3hyQPFXmG9CVE3CP/97clfa0p12tByElIg90qjQWxm1W1k84qmdZB4Kt5KW
+	 Jh3F0b7fyP+5KOxgnkVC1M8XQc1Cqxf4m15G+jum3ehGYcvOUCjbNFv0phKxCZS/yhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ua8PVnhU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp6aqflN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD5D606A680;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2284606A6B0;
 	Fri, 11 Dec 2026 06:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ua8PVnhU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp6aqflN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796969697;
-	b=slDLeWjZxAVMlmYS2Pn2EdS9hvP5x0iV+evaAFpIc6lfDcrYqZOvSLxREg/+qLfi/zwl
-	 aubmKsmfCX6XzJeumvbrKcM9Izno1H73hDQbZPQngXLeyme+W21U2diSFNyVTrurfZfSU
-	 rsbUHUfVwMF9nvIhssjxN2eOe1XPbGflLOcoD0DtsNIWJNqKTlmtOEqF/EDGSR0nEA/0u
-	 ifBGjXD9dao6Xkh8HDN7UNrnSJgekZXJwHG7q8X+MmaCqoTyvT4vHMRSrZzfXtS/2bD3h
-	 mA+TGG9Oqnl6uhbgSaxb+DYjs6vGhQz6q8oFumWdHDHjyA3eZwQONK+XKAcrKiYi6uw==
+	b=joFjNudq2P3NBGePGQIO2V5yfYIRdyW+jYiJ9T7G2dTv7inR8rMyrs2mNkYUC5PyD8/c
+	 dzCeOd/d1a66TmXYR/Cbj5gSXeO1+rdai3M/qcVXatJDJGthpjfS/Gm1Go2TTxknPddM2
+	 RkxBF7sXvQQHR1flYTJKGjOs/oSf0+CcSaJ7vG8f9/Ns3lJhYty6FrMm/GIZbK/H5iS/+
+	 +EejGN6VCJMcAMfzw5vO9n8QCQI0sXELhABjsHuqK7S7klVBvmZuYFtDIrpUC+Wthb22l
+	 n3TRU/xlJ7q0CcUAxmI0kazadNWfVGFJc0mboEhVmPM9EiWHGBpveELP/18Poh9kGrA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796969697;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=fDKW2vA8RXWxyanQproYuWnmCEvFG479vUxqdHXVi7w=;
-	b=byjXMtlqJGHM2EFuJvALcVvXhzwy4iVmRHzDMKsgBBd41Hx1Rs+oDarrAaY35hZozXy/
-	 I8Oh8JiHHwcUyzFPSYhd5qzksVHFjxllqUTVT2qtklQ6+PqFzW6ZO+7wXyBefrdNdD2t2
-	 ozdkjaCRwDwf1CcoSyqzAskw88hYW+nhKKag+AjFmjdTKKUKFYYqgUyWv22BaDvBqK+ZO
-	 VSwNav6J0ulXmYndPI3DPV8uIsQSiKezcIFsHIIK/OCggX7adAP6V6B1TVsy9ChfRT2XS
-	 Wc8SAXqkWLuYEftyquMvhim9j8f+lYv93b+EB4iFA/BTCNRD6A+CZSJFM0o0JJNSo0g==
+	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
+	b=C4FkQgFxKKr9vO4zTQECk8wyZFf1eOe0EE0KmO5yvf/K9tbNyDTSGwDaCC2oZNqzswSJ
+	 fH4x391Kc0XDQd7kRPYhW/4pb23UCoZMEicMyFtQWVuWyVMQKdZxGh+5/kT0/gj+geJzp
+	 9qpKPpht1vxxJoeJmPrsdMJN0FnLxReG3qkkebOrHMC6ccS0FQTemn0z1jLxUa72cDo50
+	 JQP4VL7njpDqPLaREaLgciQ7C7fxMsMmCoKkjVRJkss/19fimBngwe11Uj5RiAzkQdT91
+	 YD0hpy57upSNmiKpWMsAUxJ4xc1+fqQDMugGDS4r+FggW/4xSzdsuazSfE8CzYFP+Hw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 57C551F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E5E11F00A07;
 	Fri, 11 Dec 2026 06:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796969697;
-	bh=fDKW2vA8RXWxyanQproYuWnmCEvFG479vUxqdHXVi7w=;
+	bh=yas6gITeIwr8dmiH9QwKeWGgP8hCsLV8ENJZJxOLEnw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ua8PVnhUOZ9+nXRnVNWluh1m+vT5OiUuK39mgPNaZbaIxz5dpHWWJSNiL3GX41LNF
-	 KVEOgbC7hM3MH7z1gMIEFxftVvXcT8kmHRPdKtGZKva2Jyk07CBacCWS4w8XibroZI
-	 yb/8obesajW2qflrQ2nArmteOGWwiPh0Tkupf6fxSBelVdeyLiuTa6VXJerobGxWK4
-	 Q32Z4fIsAB8Xo+vaoV97DYEzWrux5LHoUiJqI/IxsIIINmJRNz8GXU0UseSHB5hKRu
-	 x28AaAMl4kJlXrmBom6nfGGIrIsLw19OYHHcUWI3AFLj+0ZWwHX2KqLQJGB2p+p4U2
-	 HAzCqzkBG8dYA==
+	b=Rp6aqflNmFI7YNv3LJKO2fdVsdfEuliG4dvp92ZU9qXKGTcfNXu9PWXt/MwJadLG7
+	 0Xn7nYKXaz2+3C+548qlUwgClDYNiVvoFnRS3Qk4QFTwt1WSPgaBwPMH97sSAR7GYu
+	 bPUlCXizneYIq3qj2gO5iRczY+xWOwiPckR2N7Abqmn4JtFulqNe4xB8mt420WklQx
+	 /ZlPm0f99qun7uCy0AEf1t+3sPIjVu3TGSksRBQXUI6dLHLYtGUcG/hWd9RFbQ3q0D
+	 6H4ZLKmu8wqUKrn+W/mV/OK25SSI7fU1JTjsvJylPQp+zKDvS3BGU7NgdrJFiHED90
+	 I8XOrHSZhpgKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8BE452553;
+	by lkml.kernel.org (Postfix) with ESMTP id AF6E752551;
 	Fri, 11 Dec 2026 06:14:56 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:07:31 +0000
-Subject: [PATCH 6.1.y 2/2] tipc: Dont send random pad bytes in
- RESET/ACTIVATE messages
+Date: Fri, 11 Dec 2026 06:07:30 +0000
+Subject: [PATCH 6.1.y 1/2] btrfs: zstd: fix lost wakeup when waiting for a
+ workspace
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-btrfs-tipc-61b-v1-2-e04d65f24c25@certik.com>
+Message-Id: <20261211-btrfs-tipc-61b-v1-1-e04d65f24c25@certik.com>
 References: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
 In-Reply-To: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
 To: stable@vger.kernel.org
@@ -95,11 +95,11 @@ Cc: FAN YE <fy15309206903@gmail.com>, David Sterba <dsterba@suse.com>,
  Jakub Kicinski <kuba@kernel.org>, Jon Maloy <jmaloy@redhat.com>, 
  netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969249; l=2802;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969249; l=2745;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=q/O8B7P02Evc6wAlEcBaw1twyidjP33poGddxRxsDzw=;
- b=4DS6TKJQmL3W25zF80T0NAEjqH0Zgsd6cYFsuEDKArSOGag1TAyRlmHSZYeUtcNaV1m94lmUt
- FLDEyOcS0KmAlyGuOfzoXCrBebsQixHA2IfXgjN4q81tZq3MeJ2TI4x
+ bh=Z0hLzoa3TMCG5Bzuc3K7ii7JYYKmm6t9cBQwI08g9Aw=;
+ b=Px3hjxXqYaX9qV3twqgEiIORka9lpb1Lzh7Cpcbp15FJq4AdavVezJNvyLwXTGuccIfgzjzwA
+ QEnClFNgqU5AorG+DS3IOxjV275XLU7g3U5mFzPuB+dAQoY0blpon5Q
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -107,73 +107,74 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: David Laight <david.laight.linux@gmail.com>
+From: FAN YE <fy15309206903@gmail.com>
 
-commit 81c600c26302a27852ed8b19c5f2f647ea3555c9 upstream.
+commit 2acb9f3d1cc8f65dc81ed55e238cbf8e5b60bff7 upstream.
 
-The interface name is passed in a fixed length (TIPC_MAX_IF_NAME) buffer.
-Replace the strcpy(data, l->if_name) with memcpy() so that the
-pad bytes are actually written (l->if_name[] is zero padded)
-rather than sending random bytes from the skb to the remote system.
+A writer can sleep forever in zstd_get_workspace() even though a workspace
+is free.  When zstd_alloc_workspace() fails, the task is queued on
+zwsm->wait and schedules unconditionally, never re-testing the pool.
+zstd_put_workspace() publishes the workspace and then calls cond_wake_up(),
+which only wakes when a sleeper is already visible, so a workspace returned
+between the failed allocation and prepare_to_wait() wakes nobody.  The
+window is wide: zstd_alloc_workspace() goes through kvmalloc() and may
+enter reclaim.
 
-Replace two other strcpy() with strscpy().
+Only a max level workspace triggers the wakeup and one is deliberately kept
+allocated as the fallback every waiter waits for, so once its wakeup is
+lost the writer stays in TASK_UNINTERRUPTIBLE until some other task happens
+to return one.  Re-check the pool after prepare_to_wait() has published the
+waiter, and use the workspace if one turned up.
 
-Fixes: e74a386d70c7 ("tipc: remove pre-allocated message header in link struct")
-Signed-off-by: David Laight <david.laight.linux@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20260829115813.188600-1-david.laight.linux@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.1.y: strscpy() requires an explicit size ]
+Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
+Assisted-by: Claude:claude-opus-5
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: FAN YE <fy15309206903@gmail.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ adapted to 6.1.y: use the global zstd workspace manager API ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-6.1.y has only the three-argument strscpy(), so the two converted
-calls pass sizeof() of the destination. The memcpy() change that
-stops the random pad bytes is the upstream one.
+6.1.y has a single global zstd workspace manager (wsm) and
+zstd_find_workspace() takes only the level, so the re-check uses those.
+The logic is the upstream one.
 
 Tested on v6.1.194:
-- x86_64 allmodconfig W=1 build of net/tipc/link.o, base vs patched,
+- x86_64 allmodconfig W=1 build of fs/btrfs/zstd.o, base vs patched,
   no new warnings
-- booted base and patched kernels under QEMU/KVM with TIPC set up in
-  single-node mode. A two-node exchange was not run, so the frame
-  contents were checked in the source only.
+- base and patched kernels under QEMU/KVM: btrfs sanity tests, then a
+  loop-mounted btrfs image with forced zstd level 3, four concurrent
+  writers, contents verified after remount. The lost-wakeup race was
+  not reproduced.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- net/tipc/link.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/btrfs/zstd.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/net/tipc/link.c b/net/tipc/link.c
-index 6c6d8546c578..9bdb054eafaa 100644
---- a/net/tipc/link.c
-+++ b/net/tipc/link.c
-@@ -528,7 +528,7 @@ bool tipc_link_create(struct net *net, char *if_name, int bearer_id,
- 	snprintf(l->name, sizeof(l->name), "%s:%s-%s:unknown",
- 		 self_str, if_name, peer_str);
+diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
+index 35a0224d4eb7..9dde3ed74d9c 100644
+--- a/fs/btrfs/zstd.c
++++ b/fs/btrfs/zstd.c
+@@ -286,8 +286,17 @@ struct list_head *zstd_get_workspace(unsigned int level)
+ 		DEFINE_WAIT(wait);
  
--	strcpy(l->if_name, if_name);
-+	strscpy(l->if_name, if_name, sizeof(l->if_name));
- 	l->addr = peer;
- 	l->peer_caps = peer_caps;
- 	l->net = net;
-@@ -599,7 +599,7 @@ bool tipc_link_bc_create(struct net *net, u32 ownnode, u32 peer, u8 *peer_id,
- 		snprintf(l->name, sizeof(l->name), "%s:%s", tipc_bclink_name,
- 			 peer_str);
- 	} else {
--		strcpy(l->name, tipc_bclink_name);
-+		strscpy(l->name, tipc_bclink_name, sizeof(l->name));
- 	}
- 	trace_tipc_link_reset(l, TIPC_DUMP_ALL, "bclink created!");
- 	tipc_link_reset(l);
-@@ -1923,7 +1923,7 @@ static void tipc_link_build_proto_msg(struct tipc_link *l, int mtyp, bool probe,
- 			msg_set_dest_session(hdr, l->peer_session);
- 		}
- 		msg_set_max_pkt(hdr, l->advertised_mtu);
--		strcpy(data, l->if_name);
-+		memcpy(data, l->if_name, TIPC_MAX_IF_NAME);
- 		msg_set_size(hdr, INT_H_SIZE + TIPC_MAX_IF_NAME);
- 		skb_trim(skb, INT_H_SIZE + TIPC_MAX_IF_NAME);
+ 		prepare_to_wait(&wsm.wait, &wait, TASK_UNINTERRUPTIBLE);
+-		schedule();
++		/*
++		 * Re-check after being queued: zstd_put_workspace() only wakes
++		 * a queue that already has a sleeper, so a workspace returned
++		 * since the failed allocation woke nobody.
++		 */
++		ws = zstd_find_workspace(level);
++		if (!ws)
++			schedule();
+ 		finish_wait(&wsm.wait, &wait);
++		if (ws)
++			return ws;
+ 
+ 		goto again;
  	}
 
 -- 

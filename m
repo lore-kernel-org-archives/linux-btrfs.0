@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980608;
-	b=oz3d14y5xg+XNro+VZSPHPHy4pK+bpPGC11aorOC6kAta8p+qARFtJXA9bh/x+ft/YeR
-	 0Tzlsu2kTavYT+8GOC83THFD0bZVyvDKBcfRv9ZuUh3PO7IkjxzXyFQ4kOUc6QB9FiMnL
-	 FeaF9dDF3Y5ZHL0TL0yU044wwGa56hCGtEqfZttIxM6sd8g1uQE6Qb8MC2QWvVPsK15nl
-	 mY8+3HdeerjrbvOHHeJ8YmObeo/dPdBQonBfJIMj6gVHlB/VIPBWN6i11496KoRhKuxNS
-	 gYAYBP3WGRT+2aduaKwVqtJWQjpvXXJGwsKQwPcAtmjbfpMccQs4bFALSGH1CcV+4QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980608;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=of69Lh9Lv95N7yRfAgNrYK9mWzjT9KVq0PyFmljeWG4=;
-	b=McpSJ2BGlUf5GvNEsDe+zhMCYE0Jlg5UKkaMb4xrWm3uG4WxeYEpgkW7+LD0Ow6lMXz1
-	 lkaNF2ANnsnsX0XFEcfjAucE9pSy3Nyy32SK8Yo8dU6BYQieaDKMpT8TW/CkJfX4KX1Xo
-	 j5d875dlTLh8/1CafrgZA6oO0wVe2DaesYbq9YLvsc7mnjEDT3Q5EFd7j8mrSwrNApBPw
-	 bdusS261uzPdN2pqYrunO5hx7ghlntHd+pOVxwKKf5PPjU3TzmOB2H3peNJCIUZEWzAgo
-	 NE79CoxaBhY21lAcf9yjei79lx3eSQ7JQX+wmO6GqAc1u3yxtQsmJY7qu5eswUkRtYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fcdI58ou;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fcdI58ou;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796981898;
+	b=J4e1jPKXMDuh75QiG5C9Flhj5C+X2zB1gEZvXeEs5zO668opupuz2o0bXdfRPmkg/swD
+	 LCDbcCHuRT5fX0SY8TfQGjGZc9iwakWazkwAGt53IDZFPNSbLkHZQAvLijJAujgReF2hG
+	 OYLxUDPREimoGEMTvVH0WFvgIQdRATJjWOgSLciNwufgUZumT34CXtTS3ZytwvTGD0Lk6
+	 lzQ56MBe7TsDmBqgnr1zALvA0VdiuHikTMtmgzbyRUGjDPWzGkP9y+632HiOWa131Q4iy
+	 GpgW/5R+5BkKlNnnLPRL77AMVu35M8/phoAJ6zspe46KGVlC/JhqAyR7xXu0rVzxabg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981898;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	b=lnmz78nlayGlAas8pRzYm80te2JFYAQCQtc4kjmzct3NrLCSKk3iAeadBdOi/vmwdoTn
+	 CMSzAUZo5TpwYwtC/9GQRZGT5UjRe7vOHss8MuDpen/DlIjvVlMfehNZfBFjjsp3sN93Y
+	 N5I/iI7awUIzJMLP7HL8R2QLI5e3PEbbngBfYf2b6wD4mCu6mq2WuJ7fjNODK1Wg95H+3
+	 1YB4LEBntvSdshRIr9tuaoNQlWjN9L0a7zN8rlLpMr8iZ15h/yhJ9P0pev1SBXUYnCmq0
+	 dBz3VfcHbVoiCCV6NmtOWmTMlnX8465MtHm5U+bzaeEE2H2jZRYUE2XtTejK2qY3Diw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbefQUJ9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF18606A327;
+	Fri, 11 Dec 2026 09:38:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbefQUJ9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796981898;
+	b=xdS7/xQfAwjCUbNbJ2PK0WSNqNJmEg8201PuM084HMiWX7UolX/iUwUp1yvoSGcGk7/X
+	 rAgZCTPKz8eO8QydC4S+AcktPHuBscmuWKU6uTrD01WANVzFOM/oAGw4da8L2bsowj8+K
+	 OlhD/yRBwP3+n6LQgB9f/OhrJfLkMPeaYzp8OWOOMHlJgT1wW6VXEtUixD6eD8GFECDO0
+	 m8kXFZKnc0hjKCXM4C7fEvSU+mQZFWZ364vtXDWdtSkbhLiqqgcgAjRL7rHjV6rJFWU0R
+	 6m/Py0/aF85DT1LiHemmC5sddd46h9faOKwLxxEhPzuz6b7QLZpLvQuPDsmYzsRAeBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796981898;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	b=jOVF5nF94ttYRSwgS1UInDVliHHvwiEJjh9IRYmOTcn5aTtiadEK7navJUhDJZUcxAZ6
+	 y2hHCy7+Li4FTfott0weoBJebJKGiRfB+5LM11OhWbXCn047z62yCLLAopRNJKvCxelWh
+	 r0hTans3viTLrFg6Xf2Nm5uNmxPHMCrjvdmH83ifK7ERYk7w7k3kvu6BXyduQ/TW8s/g/
+	 H0kQ/isaY/pp0tg11zzA7jEv8V7OsowRBaNQEryyHAHgKTsAYyR3LMosmJao7/dr0KmWC
+	 V91g2dPjSBmmGymehgCAmNvaXPhuDIZclecGATBdTNq9XDUn36Ea1IbO0r+CJki8sWQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A56B606A31A;
-	Fri, 11 Dec 2026 09:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A56B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fcdI58ou;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fcdI58ou
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6C300220B4;
-	Fri, 11 Dec 2026 09:15:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796980536; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=of69Lh9Lv95N7yRfAgNrYK9mWzjT9KVq0PyFmljeWG4=;
-	b=fcdI58ouGYdMhyUQWtPO0yHeApPdPWP/mmB6Z3LHBrbcFRASKCXnQFJtfoNOtLuFpPmLIa
-	7DVUirBa3w2md5j4rCGJtM9dGelTtFxkU0GGNGxOm6O44mUGfhdGn7Dv05Slc7wM/TgCXU
-	f30I+dbT5/FQaY4M367BIrxRyAfsUaU=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796980536; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=of69Lh9Lv95N7yRfAgNrYK9mWzjT9KVq0PyFmljeWG4=;
-	b=fcdI58ouGYdMhyUQWtPO0yHeApPdPWP/mmB6Z3LHBrbcFRASKCXnQFJtfoNOtLuFpPmLIa
-	7DVUirBa3w2md5j4rCGJtM9dGelTtFxkU0GGNGxOm6O44mUGfhdGn7Dv05Slc7wM/TgCXU
-	f30I+dbT5/FQaY4M367BIrxRyAfsUaU=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EEBDF13533;
-	Fri, 11 Dec 2026 09:15:31 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UjGPKy6/G2vNLwAAD6G6ig:T3
-	(envelope-from <wqu@suse.com>); Fri, 11 Dec 2026 09:15:31 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH v4 2/2] btrfs: always bounce direct reads for inodes with data checksum
-Date: Fri, 11 Dec 2026 19:45:08 +1030
-Message-ID: <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796980162.git.wqu@suse.com>
-References: <cover.1796980162.git.wqu@suse.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B09BF1F0092B;
+	Fri, 11 Dec 2026 09:38:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981898;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MbefQUJ9CWT9kcidIo9/uieq3C+kcWAUWX2+W7jYAdDznNlJ1ZDRigscuUMy/1Fli
+	 m/TlMO69DgxPsgEmNba7b+C826Vu3R6LmGteWxpx+jBTT+4mx6MkMm+5t4DdDq7/xT
+	 OZXX6AHEGbH+oR9/mchTL5elfsb6tcO/kk/+rCArH+noIZ49YLoJ3jWUp/e6TYAhnB
+	 kQ28pmetlyl91sQQHupDdEdklkG5gP5eV8LgucxJC59aT7D13YJn8yniAUoAbKMztP
+	 DnhplGdEpzcbWtyFQn7Z+K0jCv4G6BYi4x0ZghtFtfDlcykk3dQC6frWdguByJPUuE
+	 VqYkO52t4dgLw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 465EC5275E;
+	Fri, 11 Dec 2026 09:38:17 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+Date: Fri, 11 Dec 2026 09:32:28 +0000
+Message-Id: <20261211-btrfs-alsa-61-v1-0-93d2ccb0b18c@certik.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,245 +83,57 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
+X-B4-Tracking: v=1; b=H4sIACzDG2sC/1WNwQ6CMBBEf4Xs2UVasCH+CvGwLYvUkGK61WgI/
+ 26rJ4/zMvNmA+HoWeBcbRD56cWvIQd1qMDNFK6MfswZdKON0kqhTXESpEUIjcIT9X1n26Yj10L
+ e3CNP/vX1DWBqVb/h8sPysDd2qbhK0ZIw2kjBzQUJhzGt64KFH/8+YN8/JyyxBqYAAAA=
+X-Change-ID: 20261211-btrfs-alsa-61-5a884b304ac3
+To: stable@vger.kernel.org
+Cc: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>, 
+ linux-btrfs@vger.kernel.org, cassiogabrielcontato@gmail.com, 
+ Takashi Iwai <tiwai@suse.de>, linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981548; l=959;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=mIHk8LCEdz4Zd5nR0/mcRUoBhNPL/pNCaalYE5d20Uw=;
+ b=xawQ9jYYKNoAojF1JVPlnbioV44CLglwgOFmi3E48bKlqFuVwPt5Gp4mSzx2xAn1udIhIWO8u
+ bfiofa42dmwAIKPDbukHGUcIx7paKEmNB0odOPVJTzSyilfbrbd5mEt
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Currently btrfs direct reads go directly into the user pages. If user
-space modifies the buffer while the read is in flight (e.g. a Windows VM
-with cache=none), the data checksum verification may fail even though
-the on-disk data is fine.
+Two fixes that 6.6.y and newer already carry, both adapted to
+6.1.y. Each patch notes the difference and the tests that ran on
+v6.1.194.
 
-A false csum mismatch does not only output warnings, but also increases
-the device read error counter, which is persistent thus should be avoided.
-The write side is already handled by IOMAP_DIO_BOUNCE.
+1. btrfs: ensure no dirty metadata is written back for an fs with
+   errors (CVE-2025-40303)
+2. ALSA: pcm: oss: Fix setup list UAF on proc write error
 
-Avoid such false alerts by:
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-- Always bounce direct reads for inodes with data csum
-  Unlike the XFS lazy bounce, we can not afford a false alert to
-  persistently increase the error counter.
-
-  Reuse the iomap_bounce_read() helpers.  Their bounce bios are not
-  btrfs_bio, so the submit_ioend callback clones the bounce bio into a
-  btrfs_bio (sharing the same bio_vecs and folios) and submits it, which
-  keeps the csum verification and repair in the regular btrfs bio path.
-
-Some extra changes to support the bounce of direct reads:
-
-- Reject NOWAIT direct read which needs bounce
-  The same as bounce write path, as the bounce buffer allocation can
-  block.  Reads which do not submit any bio (holes and preallocated
-  extents) are not affected.
-
-- Skip the bounce if data csum is not used
-  Inodes with NODATASUM, or fs mounted with ignoredatacsums, have nothing
-  to verify.
-
-This will bring a small performance drop, around 7%.
-Which is definitely observable on modern NVME SSDs, but the overhead is
-still much smaller compared to data checksum:
-
- Fio command line:
-
- # fio --name=randread --filename $mnt/foobar --ioengine=libaio --size=4G \
-    --rw=randread --bs=64k --iodepth=64 --runtime=60 --time_based --direct=1
-
- The VM setup:
-
- 10 vCPUs (host-passthrough), 8G RAM, target storage has cache=none
- option, is backed by a cheap DRAM-less 1T mainstream PCIe4 SSD.
-
-                                 | Bandwidth (MiB/s) |   Diff
- --------------------------------+-------------------+-----------
- Nodatasum, zero-copy (Baseline) | 988               |     0
- Datasum, zero-copy (unpatched)  | 853               | -13.7%
- Datasum, bounce (patched)       | 794               | -19.6%
-
-The difference between data csum bounce and zero-copy is only 7%, which
-is much more acceptable than falling back to buffered IO.
-
-Meanwhile just enabling data checksum, even for the fastest CRC32C, the
-read performance drops around 13.7%.
-
-Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/bio.c       | 17 ++++++++++
- fs/btrfs/bio.h       |  3 ++
- fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 97 insertions(+), 1 deletion(-)
+Cássio Gabriel (1):
+      ALSA: pcm: oss: Fix setup list UAF on proc write error
 
-diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-index afff5811c8fc..7ae53f29ed90 100644
---- a/fs/btrfs/bio.c
-+++ b/fs/btrfs/bio.c
-@@ -70,6 +70,23 @@ struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
- 	return bbio;
- }
- 
-+/*
-+ * Allocate a btrfs_bio which shares the bio_vecs of @src, the caller must keep
-+ * the bio_vecs alive until the new bbio is freed.
-+ */
-+struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_inode *inode,
-+					u64 file_offset, btrfs_bio_end_io_t end_io,
-+					void *private)
-+{
-+	struct btrfs_bio *bbio;
-+	struct bio *bio;
-+
-+	bio = bio_alloc_clone(NULL, src, GFP_NOFS, &btrfs_bioset);
-+	bbio = btrfs_bio(bio);
-+	btrfs_bio_init(bbio, inode, file_offset, end_io, private);
-+	return bbio;
-+}
-+
- static struct btrfs_bio *btrfs_split_bio(struct btrfs_fs_info *fs_info,
- 					 struct btrfs_bio *orig_bbio,
- 					 u64 map_length)
-diff --git a/fs/btrfs/bio.h b/fs/btrfs/bio.h
-index bbf362b8668b..f3dc97863828 100644
---- a/fs/btrfs/bio.h
-+++ b/fs/btrfs/bio.h
-@@ -115,6 +115,9 @@ void btrfs_bio_init(struct btrfs_bio *bbio, struct btrfs_inode *inode, u64 file_
- struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
- 				  struct btrfs_inode *inode, u64 file_offset,
- 				  btrfs_bio_end_io_t end_io, void *private);
-+struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_inode *inode,
-+					u64 file_offset, btrfs_bio_end_io_t end_io,
-+					void *private);
- void btrfs_bio_end_io(struct btrfs_bio *bbio, blk_status_t status);
- 
- /* Submit using blkcg_punt_bio_submit. */
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index 14fefb08a554..47bcc0845a31 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -433,6 +433,12 @@ static u64 btrfs_dio_cow_write_len(struct btrfs_inode *inode,
- 	return min(cur, end) - start;
- }
- 
-+static bool need_read_bounce(const struct btrfs_inode *inode)
-+{
-+	return !(inode->flags & BTRFS_INODE_NODATASUM) &&
-+	       !test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &inode->root->fs_info->fs_state);
-+}
-+
- static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		loff_t length, unsigned int flags, struct iomap *iomap,
- 		struct iomap *srcmap)
-@@ -623,6 +629,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		goto unlock_err;
- 	}
- 
-+	/* Bounce buffer allocation can block, only needed if we really read from disk. */
-+	if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(inode)) &&
-+	    em->disk_bytenr != EXTENT_MAP_HOLE && !(em->flags & EXTENT_FLAG_PREALLOC)) {
-+		btrfs_free_extent_map(em);
-+		ret = -EAGAIN;
-+		goto unlock_err;
-+	}
-+
- 	if (write) {
- 		ret = btrfs_get_blocks_direct_write(&em, inode, dio_data,
- 						    start, &len, flags);
-@@ -903,12 +917,74 @@ static const struct iomap_dio_ops btrfs_dio_ops = {
- 	.bio_set		= &btrfs_dio_bioset,
- };
- 
-+static void btrfs_bounce_end_io(struct btrfs_bio *bbio)
-+{
-+	struct iomap_ioend *ioend = bbio->private;
-+	struct bio *orig_bio = ioend->io_bio.bi_private;
-+	const int error = blk_status_to_errno(bbio->bio.bi_status);
-+
-+	bio_put(&bbio->bio);
-+	iomap_bounce_read_end_io(ioend, orig_bio, error);
-+}
-+
-+/*
-+ * The bounce bio from iomap is not a btrfs_bio, so submit a btrfs_bio sharing
-+ * the same folios for the csum verification and repair.
-+ */
-+static void btrfs_bounce_submit_ioend(struct iomap_ioend *ioend)
-+{
-+	struct btrfs_bio *bbio;
-+
-+	bbio = btrfs_bio_alloc_clone(&ioend->io_bio, BTRFS_I(ioend->io_inode),
-+				     ioend->io_offset, btrfs_bounce_end_io, ioend);
-+	btrfs_submit_bbio(bbio, 0);
-+}
-+
-+static void btrfs_dio_read_bounce_end_io(struct bio *bio)
-+{
-+	struct iomap_ioend *ioend = iomap_ioend_from_bio(bio);
-+	struct btrfs_inode *inode = BTRFS_I(ioend->io_inode);
-+
-+	if (bio->bi_status) {
-+		btrfs_warn(inode->root->fs_info,
-+		"direct IO failed ino %llu op 0x%0x offset %#llx len %zu err no %d",
-+			   btrfs_ino(inode), bio->bi_opf, ioend->io_offset,
-+			   ioend->io_size, bio->bi_status);
-+	}
-+	btrfs_unlock_dio_extent(&inode->io_tree, ioend->io_offset,
-+				ioend->io_offset + ioend->io_size - 1, NULL);
-+	iomap_dio_bio_end_io(bio);
-+}
-+
-+static void btrfs_dio_read_bounce_submit_io(const struct iomap_iter *iter, struct bio *bio,
-+					    loff_t file_offset)
-+{
-+	struct iomap_ioend *ioend = iomap_init_ioend(iter->inode, bio, file_offset,
-+						     IOMAP_IOEND_DIRECT);
-+	unsigned int nofs_flag;
-+
-+	bio->bi_end_io = btrfs_dio_read_bounce_end_io;
-+	nofs_flag = memalloc_nofs_save();
-+	iomap_bounce_read(ioend, inode_to_fs_info(iter->inode)->sectorsize,
-+			  btrfs_bounce_submit_ioend);
-+	memalloc_nofs_restore(nofs_flag);
-+}
-+
-+static const struct iomap_dio_ops btrfs_dio_read_bounce_ops = {
-+	.submit_io		= btrfs_dio_read_bounce_submit_io,
-+	.bio_set		= &iomap_ioend_bioset,
-+};
-+
- static ssize_t btrfs_dio_read(struct kiocb *iocb, struct iov_iter *iter,
- 			      size_t done_before)
- {
- 	struct btrfs_dio_data data = { 0 };
-+	const struct iomap_dio_ops *dops = &btrfs_dio_ops;
- 
--	return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, &btrfs_dio_ops,
-+	if (need_read_bounce(BTRFS_I(file_inode(iocb->ki_filp))))
-+		dops = &btrfs_dio_read_bounce_ops;
-+
-+	return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, dops,
- 			    IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED, &data, done_before);
- }
- 
--- 
-2.56.1
+Qu Wenruo (1):
+      btrfs: ensure no dirty metadata is written back for an fs with errors
+
+ fs/btrfs/disk-io.c       |  9 +++++++++
+ sound/core/oss/pcm_oss.c | 21 +++++++++++++--------
+ 2 files changed, 22 insertions(+), 8 deletions(-)
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261211-btrfs-alsa-61-5a884b304ac3
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 

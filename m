@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032249;
-	b=e7sNZWJ9f2WnmaOZHcUT8v9PdIROpYONHkw+YAA0rGpGZB71h+Mr6/PEWsYQC+B7mwc2
-	 QaGXe8PA22OYxMs814VFBdhkvUaqV5v1WZk0vEJ3D5By38ZLWPvWOHUivRyIUVLbbfNxD
-	 20FRCAhILV38dUO2lzgwIG9weq0Kxb+nRX5SK99/McZcKz6yvXrqxBYpqWio8gEYqtFBc
-	 NDeQSy3L/+1ix054CT4xrkrHtqbmrUilsFXQYUaboJQYiXBg+dg/OIA5mognTn+5+L2VX
-	 5L3ldT1/6PBACir/+kpBM37Vlxh9d1X4p098ZVq8UBGiTAfiCGNyBxtE/q8LrzKISGw==
+	t=1797032256;
+	b=ztaGpd0sZ2cU3dXn1zh/pqNqqJxD/1By8aqgNsYRWSnNriPAIGjxEmKyKvT6flLH8oCd
+	 SMQlIYnvmmCfFT4NI8RQss97VAr5LCcXQVPuiI4PIypfSa5KTEu6DfWwZdhrpjiB7HNMQ
+	 Rg6Gr6HR3KkwOOl52/jIgvjvi/mwkxgVFjzIdiyVyRtWjlScVZ7Y6jwiiexRxrwGFeOxf
+	 MUCjPzo83CWD4RGgEwVsTyI/+iBSQ8wkrUtmcxQYpbEWdJ7lrH1Jh2Li8+lYztNxhOFob
+	 5P7/SYxdZFDuIcgkQyPbgYYPbJDzOkooCfGLbSN0+B1HWTJeMpkBVua2SMqhozQX5Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032256;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oX+yGMbJxHaWM70JTfQSXsmusVS86fF1ffOwNLzWNnM=;
-	b=eWeAYWuv4F1kxXRFwZMHkd2O70WF03EqSC5vtZpwDlFH+6M16xIEV2u9mA8FnhkGXRxK
-	 9d4RzjpHBY52sdvib4mmhxceaX7METwCKEJ1M1oJx172wm6r8/u0EdWESnU3LvG9+YSZB
-	 qOnyuS+8Mp3trtTqrpxpzALNkAa+Pz0hKSFSm3uQqR8zHrUfYJMWqKIB/wDxd5NrJPZEl
-	 So1gLZUARukaQuvogJ96zmrRuIXC1hy1FJAQo4/MdSY/6FC6ozvb1B8rI7fs9OVsqcbCY
-	 5C14YAb6XGgL99LdglsLGJ9af4nClA2RNcaNExtFbDiVecbCFx6RFauDNPwEoVVK1UA==
+	bh=0lU6YofXcD86i0BlT5kt/jzqKKIy0emRASB1FSLjy+A=;
+	b=0eTsIEiF34nNdu3QsVKSMCK/CD3XDFby1oJS+YWEuBSFGt9x9uqJWts9eua1JYDEnT9E
+	 aa+2NplBmPxVYkfsZB8mQ+Tf7zkUXq4MIFHtIUxL8CruPVISxNKE3Y6cEvctiuo3lVppw
+	 LmFEaoczS5NZAT9kkTH9QBaH+onfDxus6FE1IZtEov1L6WtG3glrGynz5hU3S/xGC6cs0
+	 Td2gVW3aopYZUtHeEW6l2/vQgTqxp8sDYh/2UsFT5pxAJ5zoD2+9aslL+Jg9E6x+j6mh9
+	 AujCQu9T4YklhHKOMEd49H/yo2XsvGOo7b+ExqSklFFbIxVdk6xh5Gqf/zNc61RsEfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mk25VYkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjgP4hGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6930606A327;
-	Fri, 11 Dec 2026 23:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0824606A682;
+	Fri, 11 Dec 2026 23:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mk25VYkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 582081F01567;
-	Fri, 11 Dec 2026 23:37:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjgP4hGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E5D1F01562;
+	Fri, 11 Dec 2026 23:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032249;
-	bh=oX+yGMbJxHaWM70JTfQSXsmusVS86fF1ffOwNLzWNnM=;
+	s=k20260515; t=1797032255;
+	bh=0lU6YofXcD86i0BlT5kt/jzqKKIy0emRASB1FSLjy+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mk25VYkWyuSWsqOMnkUHz/21ms123rANeEVx1QcdB9fag3p28Av4+FCP88Kiscgw9
-	 Yan5pNYyWhXTnlHxGG+u9AArqm/ttbNPpsRcyDpaN2ustqj3+SliPLPyrMRvXsZCpX
-	 HPe4IXF+bM8EDk5mIxfsyjnOmj+ijKovdgrbhtKgxVLFAHvJaPqcMv7/NkwcGr0Oa6
-	 wSHyZkh1Q53ty2MBgQk5HWepb4tHsPEoy5U+SYvO8/mtWlFgeksqPZDu8xqxmP2izX
-	 IugIaIeZYRDb+OiASog7EJ+uf78jP/3Xzew6LM7CwLTZMACuy6MWuSplzFzNSzlMKE
-	 493GrJ4R64B1A==
+	b=EjgP4hGsLQ193d5tfeke+XgUbF0mwxr5KshBq7mmubUFrli0iu/aGinWCtI8Kr+37
+	 DqXAINxKvlaeNfBZ7QRT0VDnZyhrgjDFpE9UvekMON0rYsG0JhjYyEjCskVtpvTRib
+	 aiEDGIHODYJuF49ITCht7NUMquhRt5QxF+5M66Dbvq0XuRqWaBDjURV1xeJBHzS0R1
+	 uWSmHsvJk3hZWEON7zSSI0l5EjJan4q4iG3kHCHmSEtlulEPO8g+GkrqkQk/lbwI9z
+	 yH2ShOkvBATAHPhsKhl4iiwNsdIWcZHV2t8jrSamlHn1LZHAX7S++EvMrFDPXDkAJV
+	 VAWNsCvXN/umA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,12 +51,10 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com,
-	Boris Burkov <boris@bur.io>,
-	David Sterba <dsterba@suse.com>
-Subject: [PATCH v22 03/26] fs: strip FS_VERITY_FL from FS_IOC_SETFLAGS
-Date: Sat, 12 Dec 2026 00:32:09 +0100
-Message-ID: <20261211233232.76047-4-aalbersh@kernel.org>
+	david@fromorbit.com
+Subject: [PATCH v22 05/26] iomap: use fsverity_is_building() to check for fsverity IO
+Date: Sat, 12 Dec 2026 00:32:11 +0100
+Message-ID: <20261211233232.76047-6-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -71,51 +69,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The common use of FS_IOC_GETFLAGS/SETFLAGS is get-modify-set loop.
-Filesystems could return verity status with GETFLAGS, attempting to then
-pass FS_VERITY_FL to SETFLAGS is not allowed.
+Recently, inode gained new I_VERITY_BUILDING flag. This flag indicates
+that inode is undergoing fsverity metadata construction. Previously, it
+was indicated by stale iomap flag on the IO, now we can check the inode
+instead.
 
-The ext4 and f2fs already treat FS_VERITY_FL in the set path as no-op,
-however, BTRFS returns -EOPNOTSUPP. So, the modification of other flags
-doesn't work on BTRFS for fsverity inodes.
-
-Make FS_VERITY_FL be silently ignored if it's attempted to be set on a
-file that didn't have it before. This fixes get-modify-set loop for
-BTRFS and anyone else, the ext4 and f2fs masking becomes no-op. The
-file_get/setattr() path is fine here as this flag is cleared right
-before fileattr_set_prepare(). The future fsverity support in XFS would
-also need it.
-
-Cc: Boris Burkov <boris@bur.io>
-Cc: David Sterba <dsterba@suse.com>
-Fixes: 146054090b08 ("btrfs: initial fsverity support")
+Fixes: 63e242afa466 ("iomap: introduce IOMAP_F_FSVERITY and teach writeback to handle fsverity")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/file_attr.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/iomap/buffered-io.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 3b249a0a6b36..f4f5ae465f1c 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -199,6 +199,16 @@ static int fileattr_set_prepare(struct inode *inode,
- 	if (err)
- 		return err;
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 5d789655b860..9fb75bb025e3 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1951,16 +1951,13 @@ static int iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+  * i_size, adjust end_pos and zero all data beyond i_size. Don't skip fsverity
+  * folios as those are beyond i_size.
+  */
+-static bool iomap_writeback_handle_eof(struct folio *folio,
+-		struct iomap_writepage_ctx *wpc, u64 *end_pos)
++static bool iomap_writeback_handle_eof(struct folio *folio, struct inode *inode,
++		u64 *end_pos)
+ {
+-	struct inode *inode = wpc->inode;
+ 	u64 isize = i_size_read(inode);
  
-+	/*
-+	 * FS_VERITY_FL is settable only via FS_IOC_ENABLE_VERITY; never through
-+	 * fileattr
-+	 *
-+	 * Treat it as a no-op so the FS_IOC_GETFLAGS/SETFLAGS round-trip
-+	 * doesn't break for other flags
-+	 */
-+	fa->flags &= ~FS_VERITY_FL;
-+	fa->fsx_xflags &= ~FS_XFLAG_VERITY;
-+
- 	/*
- 	 * Project Quota ID state is only allowed to change from within the init
- 	 * namespace. Enforce that restriction only if we are trying to change
+-	if (wpc->iomap.flags & IOMAP_F_FSVERITY) {
+-		WARN_ON_ONCE(folio_pos(folio) < isize);
++	if (fsverity_is_building(inode) && folio_pos(folio) >= isize)
+ 		return true;
+-	}
+ 
+ 	if (*end_pos > isize) {
+ 		size_t poff = offset_in_folio(folio, isize);
+@@ -2027,7 +2024,7 @@ int iomap_writeback_folio(struct iomap_writepage_ctx *wpc, struct folio *folio)
+ 
+ 	trace_iomap_writeback_folio(inode, pos, folio_size(folio));
+ 
+-	if (!iomap_writeback_handle_eof(folio, wpc, &end_pos))
++	if (!iomap_writeback_handle_eof(folio, inode, &end_pos))
+ 		return 0;
+ 	WARN_ON_ONCE(end_pos <= pos);
+ 
 -- 
 2.54.0
 

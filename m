@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065309;
-	b=wqqY2Pzezm492pJe+o8p+H6AVzCYY+NGSfBPNFFwFlv09zpkRpiGoljfVclBYeQHETX3
-	 6bOX66jQJ64Jt0ciyxUQdQckzueSPzkMmF5bNBV8N1skGFIo21N0zKp99tkRwDVJ5sMqd
-	 P59wOWtz+1Oo3XIsng0XgFDxqe9TuIWiBQ2ZXzKxzixzL2kvzS6kS2ZY9E3VMky8P86X7
-	 ZIk4haAgarBjLDk6Icl0yNMCAEqjrSnWPdtAadoiM+HcJSEpPuh8L8l+zCKyx2ma9d7kM
-	 F1k4+/yZNjf6o80Es6GrYZOjEjTzr+V0W2cCGyMMNbmU4Lt1Co47wmNAQ42sJCDCFmQ==
+	t=1797065323;
+	b=FvDx8XSyTtsXLcoJThOi6w61VcFRoR2wFmEVy8dlhakz5lBbNjxuf+zQHLdNrkGC1oMa
+	 ia+TXoYOk5xvE+le7z/ng6m2Ouse//pJRsybjSZFdwPtfxfLpxvz8Suwe6bTdLYUPdlm+
+	 Re5RapPqcLlWkitB+sr1qTKXPUoJtbpSEKD76d2M/rwZuHCZi8su8h+bBMnwi/WQu5CuL
+	 t3ybCiTTfJ6hbKR+KylLEAClElTcU6SCLkZq5wcqtpb8oCqp/TicsEwuatYiPCVkWyycK
+	 LgRyfBtGG4VJvteMMXzzs/tPYro/HDfWe6M2iZs6Gc4RVSdpeFz3KNZfc7pmO8zzXkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065323;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zDnVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=;
-	b=iPKGlnShX7AffjUCymLnhCMAM4HyS1x78IRwqaOJLb3wf9k9Xdhz01yc5w4vs2G1bOI0
-	 w5GqQh1jt20DGr5wqyVJ0cgIZhp/urD7JqqDbPMv45sG8pwjsRxVwFKVISCjfrAUKLl2S
-	 zWU5wQpZ/0E7+5RPmsGwM/ESZOE/QncVHCNiaJPdM0HSdYHjqLtZK361Ld+yHKsMcbFbn
-	 7EG4CQmmCLHn56F1xAHcWW8Z8abo+9u07N2oQc80PKjBRbA4LaWe2ViYaqL9aiD8tEsBi
-	 3igSM1PkxW5Wx9DJ1uS+vSyNmyybfgII4NA+mjhYbMzoxo7KosJAAFlzyGllNyHk7eQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PSXNeoduLp7z/tie0AJ+1wxgFLl+3mrcTfNyb1bW8AE=;
+	b=xn3vfFT9yceSG9LGmWENbM6Oakkhq2wHG0VpSdmCiC6e6qxQI2yshJPcqgwF7XYqqZt7
+	 wzX/6GF4HLoAl/Ik4rvOE+1XW/Sv2TfQGY3zwG+WuXfw01bNr41iuTxQWc6Kg1LswQA1j
+	 gAAC7WkhSQSfAl5xyXG+IBdCWvc66385M+q5utwvXT4P4mtapQrj2ARkYWj8tOXLWE7H8
+	 BWxro6l3HBTDemSvXY4jWSc8qpYvLwLNtrUppbUG9ZTon28xd8u9m1gAdEQnb/+XcHjuz
+	 rjv6MsHn1xzRoTGeBm5Uc0eJH2jb/3D6LRMQOICEKWP/1a9lwajcs6YvfMSro9BtmoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="DlRuw+/h";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F50606A31D;
-	Sat, 12 Dec 2026 08:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F50606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EE6606A686;
+	Sat, 12 Dec 2026 08:48:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27EE6606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DlRuw+/h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zD
-	nVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=; b=i40TQIvZ4c/ru2pKnF
-	DArksMF5XgRxvDoggilwD5jrUAfh36qa/s740+SEfNhKxC05896bsOC2EIlYlPzO
-	MoO91GZOeleUeZ0dGj1ZN13oWQFHBhFXHAUCXCMJAIfnt8uUaGgd2u2wpQ6eyzGA
-	8p2syO+T59EeXtfIP/JlYxNNk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=PS
+	XNeoduLp7z/tie0AJ+1wxgFLl+3mrcTfNyb1bW8AE=; b=DlRuw+/hwg+qnc5Y3m
+	d8wfoZy8/DgsSCXBiDbnnL52oQvQLPwl+p8LcT6/c28F5kTrX6FZAgE5x1COruQa
+	F3Aj483GtgeDZ6XLEtiMCVkdtz+QQQ+IeFsK3/AhdCYvhXs3nMHfNVKue9BmusMU
+	mlGrTs+v+avFN6AwIaOhJVMzg=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F_xGCh1rgA9NNQ--.24548S4;
-	Sat, 12 Dec 2026 16:48:08 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F_xGCh1rgA9NNQ--.24548S2;
+	Sat, 12 Dec 2026 16:48:07 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
 To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>
 Cc: Naohiro Aota <naohiro.aota@wdc.com>,
 	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] btrfs: zoned: split partially truncated ordered extents at endio
-Date: Sat, 12 Dec 2026 16:48:06 +0800
-Message-ID: <20261212084806.58876-3-zihengw03@163.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] btrfs: zoned: fix partial truncation in btrfs_finish_ordered_zoned()
+Date: Sat, 12 Dec 2026 16:48:04 +0800
+Message-ID: <20261212084806.58876-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212084806.58876-1-zihengw03@163.com>
-References: <20261212084806.58876-1-zihengw03@163.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -67,155 +63,197 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F_xGCh1rgA9NNQ--.24548S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GF1UXw13Cry5ZryxAF1rtFb_yoWxJryxpF
-	W7K3WfJr48Jws2kFs7ua10yw1Fgrs7J3WrJr98t39xAay3Jr1avryIvw1FyFyayr4kZr10
-	qr1UtrWUKF1DAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bepnPUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gi2B2sdCkhQCAAA37
+X-CM-TRANSID:_____wD3F_xGCh1rgA9NNQ--.24548S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF1kKrW3GF4DGr4rArW8JFb_yoWxJF48pF
+	Z0kF93Jr48JFyDCrW7Aay0qr1Sqrs7Xay7Ar1vg3sFvw45Jr4FvrWIya4Y9FWUGrZ2kF1U
+	urWDWrW3ur4DAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jAuciUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qe1BmsdCkdSywAA37
 
-In btrfs_finish_ordered_zoned(), the early return for
-BTRFS_ORDERED_TRUNCATED only handles fully truncated ordered extents
-(ordered->truncated_len == 0).  When an ordered extent is partially
-truncated (0 < ordered->truncated_len < ordered->disk_num_bytes),
-sectors at or beyond i_size are marked finished without submitting bios
-or adding btrfs_ordered_sum entries to ordered->csum_list.
+On Fri, Dec 04, 2026 at 02:20:49PM +0000, Johannes Thumshirn wrote:
+> This is quite a tricky part. As you already used an LLM to do this, can
+> you write a reproducer to test your fix?
 
-The loop then compares the accumulated csum length against
-ordered->disk_num_bytes and advances sum with list_next_entry(sum, list)
-without checking whether sum is already the last entry on
-ordered->csum_list.  This walks onto the list head inside struct
-btrfs_ordered_extent, reading garbage logical addresses and triggering
-WARN_ON_ONCE(!block_group) in btrfs_zone_finish_endio() as well as
-"Unable to find block group" errors.
+Thank you for pushing for a reproducer -- running it in QEMU
+(KASAN + LOCKDEP + BTRFS_DEBUG + BTRFS_ASSERT) on a zoned null_blk
+device turned out to be essential:
 
-Simply stopping the loop at list_is_last() and falling through to
-btrfs_rewrite_logical_zoned() is also insufficient because it leaves
-ordered->disk_num_bytes larger than the zone-append bytes actually
-written, breaking zoned accounting and causing hangs in testing.
+1. It reproduced the v1 bug within < 0.1s on unpatched v7.4-rc2
+   (97d73c825122): WARN_ON_ONCE(!block_group) in
+   btrfs_zone_finish_endio(), WARN_ON(end < start) at
+   fs/btrfs/extent_map.c:820 (via existing non-contiguous zoned splits),
+   and repeated "Unable to find block group for 3" / "for 4" errors from
+   reading past the end of ordered->csum_list.
+2. It empirically confirmed that v1 (stopping at list_is_last() without
+   splitting the written prefix) hangs by leaving
+   ordered->disk_num_bytes oversized, as noted in v1 review.
+3. After switching to splitting the written prefix with
+   btrfs_zoned_split_ordered(), the reproducer caught a second bug in
+   btrfs_split_ordered_extent() (patch 1/2): when
+   ordered->truncated_len >= len, BTRFS_ORDERED_TRUNCATED was left set
+   on the non-truncated head, triggering WARN_ON(end < start) in
+   btrfs_drop_extent_map_range() (when == len) and leaving
+   new->truncated_len == (u64)-1 (when > len).
 
-Stop advancing past the last entry on ordered->csum_list, and when
-len < ordered->disk_num_bytes split off the written len bytes via
-btrfs_zoned_split_ordered() so only [logical, logical + len) is
-registered while the unwritten tail (truncated_len == 0) is dropped and
-freed in btrfs_finish_one_ordered().  Compressed ordered extents are
-submitted whole so their csum_list always covers disk_num_bytes and
-never enters this split path.
+Reproducer
+==========
 
-Also move nodatasum dummy-csum freeing into a helper called from
-btrfs_zoned_split_ordered() before btrfs_finish_one_ordered(new), which
-avoids passing dummy csums into add_pending_csums() on both the new
-partial-truncation split and existing non-contiguous splits.
+Kernel cmdline (32 x 32 MiB sequential zones on null_blk):
+  null_blk.nr_devices=1 null_blk.zoned=1 null_blk.zone_size=32 \
+  null_blk.zone_nr_conv=0 null_blk.gb=1 null_blk.memory_backed=1 \
+  null_blk.bs=4096
 
-Found by LLM-assisted static analysis; reproduced and verified in
-QEMU (KASAN + LOCKDEP + BTRFS_DEBUG + BTRFS_ASSERT) on a zoned null_blk
-device across default, commit=1, nodatasum, and qgroups mounts followed
-by btrfs check --check-data-csum.
+Setup (-o commit=1 only shortens the default 30s commit interval so
+active zones finish quickly; default mount also reproduces on unpatched
+and passes on v2; v3 code is identical to v2):
+  mkfs.btrfs -f -O zoned -m single -d single /dev/nullb0
+  mount -o commit=1 /dev/nullb0 /mnt
+  gcc -O2 -Wall -Wextra -pthread -o repro repro.c
+  ./repro /mnt/testfile
+  umount /mnt
+  btrfs check --check-data-csum /dev/nullb0
 
-Fixes: 71df088c1cc0 ("btrfs: defer splitting of ordered extents until I/O completion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v1 -> v2:
-- Split off the written len bytes via btrfs_zoned_split_ordered() when
-  exiting the loop with len < ordered->disk_num_bytes, instead of
-  falling through with the oversized pre-truncation disk_num_bytes
-  (flagged in v1 review and confirmed to hang in QEMU testing).
-- Move nodatasum dummy-csum cleanup into btrfs_zoned_split_ordered() so
-  split-off ordered extents free dummy csums before finishing.
-- Added patch 1/2 to fix BTRFS_ORDERED_TRUNCATED handling in
-  btrfs_split_ordered_extent() (found when testing the reproducer).
-- v1: https://lore.kernel.org/r/20261204031023.1758536-1-zihengw03@163.com
+repro.c:
 
- fs/btrfs/zoned.c | 50 +++++++++++++++++++++++++++++++++---------------
- 1 file changed, 35 insertions(+), 15 deletions(-)
+  #define _GNU_SOURCE
+  #include <fcntl.h>
+  #include <pthread.h>
+  #include <setjmp.h>
+  #include <signal.h>
+  #include <stdatomic.h>
+  #include <stdio.h>
+  #include <string.h>
+  #include <sys/mman.h>
+  #include <unistd.h>
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index bdadc704c..3bc090cf3 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2111,6 +2111,28 @@ static void btrfs_rewrite_logical_zoned(struct btrfs_ordered_extent *ordered,
- 	write_unlock(&em_tree->lock);
- }
- 
-+static void btrfs_zoned_free_dummy_csums(struct btrfs_ordered_extent *ordered)
-+{
-+	struct btrfs_inode *inode = ordered->inode;
-+	struct btrfs_fs_info *fs_info = inode->root->fs_info;
-+	struct btrfs_ordered_sum *sum;
-+
-+	/*
-+	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
-+	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
-+	 * addresses and don't contain actual checksums.  We thus must free them
-+	 * here so that we don't attempt to log the csums later.
-+	 */
-+	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
-+	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
-+		while ((sum = list_first_entry_or_null(&ordered->csum_list,
-+						       typeof(*sum), list))) {
-+			list_del(&sum->list);
-+			kfree(sum);
-+		}
-+	}
-+}
-+
- static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
- 				      u64 logical, u64 len)
- {
-@@ -2125,6 +2147,7 @@ static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
- 	if (IS_ERR(new))
- 		return false;
- 	new->disk_bytenr = logical;
-+	btrfs_zoned_free_dummy_csums(new);
- 	btrfs_finish_one_ordered(new);
- 	return true;
- }
-@@ -2158,7 +2181,8 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
- 	logical = sum->logical;
- 	len = sum->len;
- 
--	while (len < ordered->disk_num_bytes) {
-+	while (len < ordered->disk_num_bytes &&
-+	       !list_is_last(&sum->list, &ordered->csum_list)) {
- 		sum = list_next_entry(sum, list);
- 		if (sum->logical == logical + len) {
- 			len += sum->len;
-@@ -2173,24 +2197,20 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
- 		len = sum->len;
- 	}
- 
-+	if (len < ordered->disk_num_bytes) {
-+		if (!btrfs_zoned_split_ordered(ordered, logical, len)) {
-+			btrfs_mark_ordered_extent_error(ordered);
-+			btrfs_err(fs_info,
-+				  "failed to split partially truncated ordered extent");
-+		}
-+		goto out;
-+	}
-+
- 	if (ordered->disk_bytenr != logical)
- 		btrfs_rewrite_logical_zoned(ordered, logical);
- 
- out:
--	/*
--	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
--	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
--	 * addresses and don't contain actual checksums.  We thus must free them
--	 * here so that we don't attempt to log the csums later.
--	 */
--	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
--	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
--		while ((sum = list_first_entry_or_null(&ordered->csum_list,
--						       typeof(*sum), list))) {
--			list_del(&sum->list);
--			kfree(sum);
--		}
--	}
-+	btrfs_zoned_free_dummy_csums(ordered);
- }
- 
- static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
+  static int g_fd;
+  static volatile char *g_map;
+  static atomic_int g_stop;
+  static __thread sigjmp_buf g_jmp;
+
+  static void sigbus_handler(int sig)
+  {
+          (void)sig;
+          siglongjmp(g_jmp, 1);
+  }
+
+  static void *mmap_writer(void *arg)
+  {
+          volatile unsigned char v = 1;
+
+          (void)arg;
+          while (!atomic_load(&g_stop)) {
+                  if (sigsetjmp(g_jmp, 1) == 0) {
+                          for (int i = 0; i < 16; i++)
+                                  g_map[i * 4096] = v;
+                          v++;
+                  }
+          }
+          return NULL;
+  }
+
+  static void *flusher(void *arg)
+  {
+          (void)arg;
+          while (!atomic_load(&g_stop))
+                  sync_file_range(g_fd, 0, 65536, SYNC_FILE_RANGE_WRITE);
+          return NULL;
+  }
+
+  static void *truncator(void *arg)
+  {
+          char buf[65536];
+
+          (void)arg;
+          memset(buf, 0x5a, sizeof(buf));
+          while (!atomic_load(&g_stop)) {
+                  if (pwrite(g_fd, buf, sizeof(buf), 0) < 0)
+                          continue;
+                  if (ftruncate(g_fd, 4096) < 0)
+                          continue;
+          }
+          return NULL;
+  }
+
+  int main(int argc, char **argv)
+  {
+          const char *path = argc > 1 ? argv[1] : "/mnt/testfile";
+          struct sigaction sa = { .sa_handler = sigbus_handler };
+          pthread_t t1, t2, t3, t4;
+
+          sigaction(SIGBUS, &sa, NULL);
+          g_fd = open(path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+          if (g_fd < 0 || ftruncate(g_fd, 65536) < 0) {
+                  perror("open/ftruncate");
+                  return 1;
+          }
+          g_map = mmap(NULL, 65536, PROT_READ | PROT_WRITE, MAP_SHARED,
+                       g_fd, 0);
+          if (g_map == MAP_FAILED) {
+                  perror("mmap");
+                  return 1;
+          }
+          pthread_create(&t1, NULL, truncator, NULL);
+          pthread_create(&t2, NULL, mmap_writer, NULL);
+          pthread_create(&t3, NULL, flusher, NULL);
+          pthread_create(&t4, NULL, flusher, NULL);
+          sleep(8); /* adjust duration as needed */
+          atomic_store(&g_stop, 1);
+          pthread_join(t1, NULL);
+          pthread_join(t2, NULL);
+          pthread_join(t3, NULL);
+          pthread_join(t4, NULL);
+          munmap((void *)g_map, 65536);
+          close(g_fd);
+          printf("repro: done\n");
+          return 0;
+  }
+
+Verification Results (QEMU x86_64, KASAN + LOCKDEP + BTRFS_DEBUG)
+=================================================================
+- Unpatched 97d73c825122:
+    Fails in < 0.1s with WARN at extent_map.c:820, WARN at
+    btrfs_zone_finish_endio(), and repeated
+    "BTRFS error (device nullb0): Unable to find block group for 3/4".
+- v1 patch (list_is_last only):
+    Hangs until timeout.
+- Patch 2/2 alone (without patch 1/2):
+    No block-group errors or hangs, btrfs check passes, but hits
+    WARN_ON(end < start) at fs/btrfs/extent_map.c:820.
+- Patch 1/2 + 2/2 (v3; code identical to v2, results recorded on v2):
+    0 warnings, 0 KASAN/LOCKDEP/BTRFS errors, clean ro remount readback,
+    and btrfs check --check-data-csum reports 0 errors across:
+      * default mount (45s run across default 30s commit) and -o commit=1
+      * -o commit=1,nodatasum
+      * multi-file concurrent writer + 8K sliced sync_file_range +
+        aligned and unaligned ftruncate sizes {0, 100, 4097, 12345,
+        28672, 4096} (covering out-of-order zone appends and all split
+        truncation branches)
+      * qgroups enabled (btrfs quota enable + quota check [7/7] clean)
+- Note on compress=zstd:
+    Under -o commit=1,compress=zstd, the multi-file stress variant hit
+    "root 5 inode 257 errors 400, nbytes wrong" identically on both
+    unpatched 97d73c825122 and the patched kernel (a separate
+    pre-existing issue).
+
+Changes in v3:
+- Reword the unclear sentence in patch 1/2 commit message per Johannes
+  Thumshirn. No code changes.
+- Posted the requested fstests test case separately ("btrfs: test
+  partial truncation of zoned ordered extents").
+
+v2: https://lore.kernel.org/r/20261205071730.77541-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261204031023.1758536-1-zihengw03@163.com
+
+Ziheng Wei (2):
+  btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
+  btrfs: zoned: split partially truncated ordered extents at endio
+
+ fs/btrfs/ordered-data.c |  3 ++-
+ fs/btrfs/zoned.c        | 50 ++++++++++++++++++++++++++++++++++---------------
+ 2 files changed, 37 insertions(+), 16 deletions(-)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
 2.43.0
 

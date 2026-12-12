@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065311;
-	b=d6XlBGbzn4joEa+DFwvpmhP0lfCdOOXhh0kQHXnJANiqfBOnNwwAYLXmv5KiSa05JOxV
-	 x6pPK3phG1YN+dOBNEunbWkfABkJNWhHcjtt8O/GRQloEVpnGnzNqHsupPY7quPDj9O2v
-	 HXoBNiGwTi3AistKErCXZP6etCueBlYibi5OphvetfNDBwfMgowYmX5RLWL60sSwJOdbE
-	 iPWsNnGd9Mok3SRKgCZQuUpqVYYu1hToZjCcrfzXb7kBM550lxj1UXFpAKd4Arrquo66w
-	 K7XIVdh9lAfLrZzgzW7rCjujzHmLayao/ypUI564oabqx/iDgVlIaSQ6bEjzJ2Vizkg==
+	t=1797065309;
+	b=wqqY2Pzezm492pJe+o8p+H6AVzCYY+NGSfBPNFFwFlv09zpkRpiGoljfVclBYeQHETX3
+	 6bOX66jQJ64Jt0ciyxUQdQckzueSPzkMmF5bNBV8N1skGFIo21N0zKp99tkRwDVJ5sMqd
+	 P59wOWtz+1Oo3XIsng0XgFDxqe9TuIWiBQ2ZXzKxzixzL2kvzS6kS2ZY9E3VMky8P86X7
+	 ZIk4haAgarBjLDk6Icl0yNMCAEqjrSnWPdtAadoiM+HcJSEpPuh8L8l+zCKyx2ma9d7kM
+	 F1k4+/yZNjf6o80Es6GrYZOjEjTzr+V0W2cCGyMMNbmU4Lt1Co47wmNAQ42sJCDCFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065309;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=pvQW3WpgRcS0Miqi8EqCDvJrGeJ1KCu5ciUVW/al8HM=;
-	b=a6qewgfNWxnuN58sJgV6j64eJP7IxrXFB7NsTIVUQoyvBCKEOCR9mhtM5yaenb965I6i
-	 MZOTkt9Djx7LHmOtoZ+ZUcAsuUsu8Lfr2s/zvLsqLe2cBh9/dk0mtRYL9jcy25U3OjM+G
-	 7anYfJXtLCQ1Uy1yZMc4C+FzgfaHsyUs6oSOHN6zyFsUyVMj4TNIi9ET4E18PIwbYuR83
-	 YxBU2mRpGi4UkWXhTfQGsaopuyvq/btadD64Hr+Vdkim17/Yo4pvrvXynhEaAvkeEzV90
-	 LtTMzXYU8WexJIknX7abQX2fZv1fyD9v2z93QggHWA4t7M7Fvf2sGDSC1fPqoRFt5Tw==
+	bh=zDnVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=;
+	b=iPKGlnShX7AffjUCymLnhCMAM4HyS1x78IRwqaOJLb3wf9k9Xdhz01yc5w4vs2G1bOI0
+	 w5GqQh1jt20DGr5wqyVJ0cgIZhp/urD7JqqDbPMv45sG8pwjsRxVwFKVISCjfrAUKLl2S
+	 zWU5wQpZ/0E7+5RPmsGwM/ESZOE/QncVHCNiaJPdM0HSdYHjqLtZK361Ld+yHKsMcbFbn
+	 7EG4CQmmCLHn56F1xAHcWW8Z8abo+9u07N2oQc80PKjBRbA4LaWe2ViYaqL9aiD8tEsBi
+	 3igSM1PkxW5Wx9DJ1uS+vSyNmyybfgII4NA+mjhYbMzoxo7KosJAAFlzyGllNyHk7eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fNUyNZDk;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC2D606A698;
-	Sat, 12 Dec 2026 08:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC2D606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F50606A31D;
+	Sat, 12 Dec 2026 08:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F50606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fNUyNZDk
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pv
-	QW3WpgRcS0Miqi8EqCDvJrGeJ1KCu5ciUVW/al8HM=; b=fNUyNZDkJIR+snOSbE
-	lTpAPL++M0wD+UNspQoroqoY3IKdDE7pbZXRViMhiQ/Xv6wUY8O0YpmJcTgoEmRt
-	Hal5K/5P+4ZAuy0fDar5ECkiRf8lmkTFMIIxT6P8dq1fLQcY6tp7VyrraH3FZlJK
-	DpWiXnPUg+wz2tnzisIxALCOc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zD
+	nVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=; b=i40TQIvZ4c/ru2pKnF
+	DArksMF5XgRxvDoggilwD5jrUAfh36qa/s740+SEfNhKxC05896bsOC2EIlYlPzO
+	MoO91GZOeleUeZ0dGj1ZN13oWQFHBhFXHAUCXCMJAIfnt8uUaGgd2u2wpQ6eyzGA
+	8p2syO+T59EeXtfIP/JlYxNNk=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F_xGCh1rgA9NNQ--.24548S3;
-	Sat, 12 Dec 2026 16:48:07 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F_xGCh1rgA9NNQ--.24548S4;
+	Sat, 12 Dec 2026 16:48:08 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
 To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
@@ -51,9 +51,9 @@ Cc: Naohiro Aota <naohiro.aota@wdc.com>,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
-Date: Sat, 12 Dec 2026 16:48:05 +0800
-Message-ID: <20261212084806.58876-2-zihengw03@163.com>
+Subject: [PATCH v3 2/2] btrfs: zoned: split partially truncated ordered extents at endio
+Date: Sat, 12 Dec 2026 16:48:06 +0800
+Message-ID: <20261212084806.58876-3-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212084806.58876-1-zihengw03@163.com>
 References: <20261212084806.58876-1-zihengw03@163.com>
@@ -67,58 +67,155 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F_xGCh1rgA9NNQ--.24548S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar18Gr13KFW3KFW7Jr1xuFg_yoW8ZF1rpF
-	WY9rWfKrn5Jwn7JrWUua4rtw4fWF1kCF4xCFn8trnxua95Xr17AryIyryFkay2grWxuFWj
-	gr1DtFZFqF1kAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jHMKtUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ge1BmsdCkdP-AAA3S
+X-CM-TRANSID:_____wD3F_xGCh1rgA9NNQ--.24548S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GF1UXw13Cry5ZryxAF1rtFb_yoWxJryxpF
+	W7K3WfJr48Jws2kFs7ua10yw1Fgrs7J3WrJr98t39xAay3Jr1avryIvw1FyFyayr4kZr10
+	qr1UtrWUKF1DAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bepnPUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gi2B2sdCkhQCAAA37
 
-btrfs_split_ordered_extent() passes ordered->flags to
-alloc_ordered_extent(), so the split-off head ordered extent inherits
-BTRFS_ORDERED_TRUNCATED with new->truncated_len initialized to (u64)-1.
+In btrfs_finish_ordered_zoned(), the early return for
+BTRFS_ORDERED_TRUNCATED only handles fully truncated ordered extents
+(ordered->truncated_len == 0).  When an ordered extent is partially
+truncated (0 < ordered->truncated_len < ordered->disk_num_bytes),
+sectors at or beyond i_size are marked finished without submitting bios
+or adding btrfs_ordered_sum entries to ordered->csum_list.
 
-When ordered->truncated_len > len, the split-off head [file_offset,
-file_offset + len) lies entirely before the truncation offset and is
-not truncated, yet BTRFS_ORDERED_TRUNCATED was left set on new with
-new->truncated_len still equal to (u64)-1.
+The loop then compares the accumulated csum length against
+ordered->disk_num_bytes and advances sum with list_next_entry(sum, list)
+without checking whether sum is already the last entry on
+ordered->csum_list.  This walks onto the list head inside struct
+btrfs_ordered_extent, reading garbage logical addresses and triggering
+WARN_ON_ONCE(!block_group) in btrfs_zone_finish_endio() as well as
+"Unable to find block group" errors.
 
-When ordered->truncated_len == len, the else branch set
-new->truncated_len = len while keeping BTRFS_ORDERED_TRUNCATED set.
-btrfs_finish_one_ordered(new) then computed unwritten_start =
-start + len = end + 1 > end and hit WARN_ON(end < start) in
-btrfs_drop_extent_map_range().
+Simply stopping the loop at list_is_last() and falling through to
+btrfs_rewrite_logical_zoned() is also insufficient because it leaves
+ordered->disk_num_bytes larger than the zone-append bytes actually
+written, breaking zoned accounting and causing hangs in testing.
 
-Clear BTRFS_ORDERED_TRUNCATED on new and subtract len from
-ordered->truncated_len whenever ordered->truncated_len >= len, so only
-a genuinely truncated split head keeps BTRFS_ORDERED_TRUNCATED set.
+Stop advancing past the last entry on ordered->csum_list, and when
+len < ordered->disk_num_bytes split off the written len bytes via
+btrfs_zoned_split_ordered() so only [logical, logical + len) is
+registered while the unwritten tail (truncated_len == 0) is dropped and
+freed in btrfs_finish_one_ordered().  Compressed ordered extents are
+submitted whole so their csum_list always covers disk_num_bytes and
+never enters this split path.
 
-Found while testing a zoned partial-truncation reproducer in QEMU+KASAN.
+Also move nodatasum dummy-csum freeing into a helper called from
+btrfs_zoned_split_ordered() before btrfs_finish_one_ordered(new), which
+avoids passing dummy csums into add_pending_csums() on both the new
+partial-truncation split and existing non-contiguous splits.
 
-Fixes: 52b1fdca23ac ("btrfs: handle completed ordered extents in btrfs_split_ordered_extent")
+Found by LLM-assisted static analysis; reproduced and verified in
+QEMU (KASAN + LOCKDEP + BTRFS_DEBUG + BTRFS_ASSERT) on a zoned null_blk
+device across default, commit=1, nodatasum, and qgroups mounts followed
+by btrfs check --check-data-csum.
+
+Fixes: 71df088c1cc0 ("btrfs: defer splitting of ordered extents until I/O completion")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Changes in v3:
-- Clarify the commit message wording per Johannes Thumshirn. No code
-  changes.
- fs/btrfs/ordered-data.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+v1 -> v2:
+- Split off the written len bytes via btrfs_zoned_split_ordered() when
+  exiting the loop with len < ordered->disk_num_bytes, instead of
+  falling through with the oversized pre-truncation disk_num_bytes
+  (flagged in v1 review and confirmed to hang in QEMU testing).
+- Move nodatasum dummy-csum cleanup into btrfs_zoned_split_ordered() so
+  split-off ordered extents free dummy csums before finishing.
+- Added patch 1/2 to fix BTRFS_ORDERED_TRUNCATED handling in
+  btrfs_split_ordered_extent() (found when testing the reproducer).
+- v1: https://lore.kernel.org/r/20261204031023.1758536-1-zihengw03@163.com
 
-diff --git a/fs/btrfs/ordered-data.c b/fs/btrfs/ordered-data.c
-index df74c75d6..1df12fee7 100644
---- a/fs/btrfs/ordered-data.c
-+++ b/fs/btrfs/ordered-data.c
-@@ -1309,7 +1309,8 @@ struct btrfs_ordered_extent *btrfs_split_ordered_extent(
+ fs/btrfs/zoned.c | 50 +++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 35 insertions(+), 15 deletions(-)
+
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index bdadc704c..3bc090cf3 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2111,6 +2111,28 @@ static void btrfs_rewrite_logical_zoned(struct btrfs_ordered_extent *ordered,
+ 	write_unlock(&em_tree->lock);
+ }
+ 
++static void btrfs_zoned_free_dummy_csums(struct btrfs_ordered_extent *ordered)
++{
++	struct btrfs_inode *inode = ordered->inode;
++	struct btrfs_fs_info *fs_info = inode->root->fs_info;
++	struct btrfs_ordered_sum *sum;
++
++	/*
++	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
++	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
++	 * addresses and don't contain actual checksums.  We thus must free them
++	 * here so that we don't attempt to log the csums later.
++	 */
++	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
++	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
++		while ((sum = list_first_entry_or_null(&ordered->csum_list,
++						       typeof(*sum), list))) {
++			list_del(&sum->list);
++			kfree(sum);
++		}
++	}
++}
++
+ static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
+ 				      u64 logical, u64 len)
+ {
+@@ -2125,6 +2147,7 @@ static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
+ 	if (IS_ERR(new))
+ 		return false;
+ 	new->disk_bytenr = logical;
++	btrfs_zoned_free_dummy_csums(new);
+ 	btrfs_finish_one_ordered(new);
+ 	return true;
+ }
+@@ -2158,7 +2181,8 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
+ 	logical = sum->logical;
+ 	len = sum->len;
+ 
+-	while (len < ordered->disk_num_bytes) {
++	while (len < ordered->disk_num_bytes &&
++	       !list_is_last(&sum->list, &ordered->csum_list)) {
+ 		sum = list_next_entry(sum, list);
+ 		if (sum->logical == logical + len) {
+ 			len += sum->len;
+@@ -2173,24 +2197,20 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
+ 		len = sum->len;
  	}
  
- 	if (test_bit(BTRFS_ORDERED_TRUNCATED, &ordered->flags)) {
--		if (ordered->truncated_len > len) {
-+		if (ordered->truncated_len >= len) {
-+			clear_bit(BTRFS_ORDERED_TRUNCATED, &new->flags);
- 			ordered->truncated_len -= len;
- 		} else {
- 			new->truncated_len = ordered->truncated_len;
++	if (len < ordered->disk_num_bytes) {
++		if (!btrfs_zoned_split_ordered(ordered, logical, len)) {
++			btrfs_mark_ordered_extent_error(ordered);
++			btrfs_err(fs_info,
++				  "failed to split partially truncated ordered extent");
++		}
++		goto out;
++	}
++
+ 	if (ordered->disk_bytenr != logical)
+ 		btrfs_rewrite_logical_zoned(ordered, logical);
+ 
+ out:
+-	/*
+-	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
+-	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
+-	 * addresses and don't contain actual checksums.  We thus must free them
+-	 * here so that we don't attempt to log the csums later.
+-	 */
+-	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
+-	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
+-		while ((sum = list_first_entry_or_null(&ordered->csum_list,
+-						       typeof(*sum), list))) {
+-			list_del(&sum->list);
+-			kfree(sum);
+-		}
+-	}
++	btrfs_zoned_free_dummy_csums(ordered);
+ }
+ 
+ static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
 -- 
 2.43.0
 

@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182689;
-	b=DkLMsBERYaVaQ8rBm1QMrh5+DBq+dQcdKT1oyQG6jzkvlJSjlTqWs3gfkvBvPIOZsSC6
-	 K0NxUMxwBoRgpOgNzD6z5plvZBYoA+jF/8pFGclfoLxynHIUqCStLAGuWUB1uAOGHyKAH
-	 B6RtD9MgFQn5vs2gi3ZxZmQoMVs4XOfKEbzQeZI7QZO80lTjTnuBJQuRODcvCYAzcxKZh
-	 KY6cJtpqpQd3JbTRIXeF21h2xXiimMCfeYcObaSfKIuC4vXXPVSKpMEu2o+jTcu/FJtPD
-	 EMsF3QyprqD/22DCJIq25dJIZmWlo1ZxDRnMWIAAR1Md0/qaoUaPhR813+XUER22kxw==
+	t=1797184243;
+	b=lvJ52KaODKqy3/v8wAxsW9uMa6e/HzhaZBkm1icydujquvBEP6gfjICHOEwo9sKhJq+w
+	 l/2XO89Qv+dqBRsJY6ZirbCrCFxjrEuP2Eqf7BBq8zYUNoB/0o62/EyRcfUgUiJEeXIzW
+	 HyKJfb91uvRaHj0x9OoFp830AKv4mDKZkTYqMNd+CQjYAtNMl887FiZ7jm2J1tkJyS9rG
+	 BKx1xSJAR4g+JF+eh1wQIU1MJvyokT5bJKZbuILBvX+qOrD/y3jY+vPZBW+1hqLiIxny+
+	 DftCCpFH1MPXyvtbWuABxJ0O4Ba+++iTuzY9urksVNFVbcePkkJD4O5ZiUR1UYKZGnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182689;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:Cc:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ban0nBlxmbfnNTy+shaLH2l5j+Tr293I8ZSGJc9AxUY=;
-	b=N2cft5cQKuYK3XdCxs5xZisMdR71MJaCSOMSsuZk5C94P0c+CWLOTencZnpa7InpScnp
-	 45UYhu4Tn7KXD6JMf8IfT9gFSGUypg7FEDXql/DjaiiMi/AkWxr7eNveNCAq16j/8h6n/
-	 iCfCtL55MyyQLXhW1myK8kw1tTr2DcdZPKVqaq65GAKkd3rBum3abXqFRf0x7VPOohLgc
-	 BeAs05xxd1HppPgOfOPtaVGzu7iVJEl2+C7gsMknGKnVG7NI27WmDB9i+Tm1GyRDufYQX
-	 sCO6tbr1Vpn9ilqjIVj2u77nN/K6HoaiS6A58GTIW2L1ZArg9BiOM8isatchRIldumw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184243;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+	b=pvhDHHIR3WkKUz/bksyMU2fPgamwrX+3NZRvQ5lcizm0lElqVny6i+9/tBr3m6BEttfg
+	 Wn3fcbNEEs0230r16gGSgiFryB+ZlAVgFiZ1mGHtIBZAyuX0M//U8tzWyZ5Cuiw93hU1+
+	 23fHoeX5QsHB0GErRhsOCbNVIPl53E7RPMcJ20jqxkVMnlXurXuiIJalrNOS8/Wye7q4s
+	 wvegGYB5y786jxF5PkiIfgqah1lNiLn7sigUJpKFkTOG7lm71rkW6/wlAU1ZPpShgUKmZ
+	 yGGwI94jkwYFm9sAljyDoUyAvQSC7Rmde+QpqPwoWOvUNkb184RPVe7mWUQZFsOVJ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMjdZ9Kb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2vUBYcS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84202606A31D;
-	Sun, 13 Dec 2026 17:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37985606A331;
+	Sun, 13 Dec 2026 17:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMjdZ9Kb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258491F00936;
-	Sun, 13 Dec 2026 17:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2vUBYcS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79401F01567;
+	Sun, 13 Dec 2026 17:50:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182689;
-	bh=Ban0nBlxmbfnNTy+shaLH2l5j+Tr293I8ZSGJc9AxUY=;
-	h=Date:Subject:To:References:Cc:From:In-Reply-To;
-	b=KMjdZ9KbeRUAzPi9bPhDKNiVVY5vSBQA1a6NTZcdKVi+j84MkPAk1qhwa9ZmVYo9e
-	 v4qp1VvflLsrfPHJDDHOtMoEXYKlVJlsZh6Z16RKlki+406hsgSDpKl+w8zWrcgCFG
-	 cx7UR6vFlkkC3NdanO+uDEk6FWjtj35WAN78frhiSBsdsI00mzUS5dqJ2mquAwsroV
-	 prcUp/oTF89doJDpK+GRcP592iKGCVR38+PYw69cTMqnnJRgqxR1vKBLvNPVQRhTA9
-	 whN65K8JdTgdoUcARRYPEzIVn+K8gbk1S7/SxWeRfytkoOkAQhl653Eu6GnF7V3KBZ
-	 d0TGptRWwWD9w==
-Message-ID: <109d3e10-0b5a-4c07-b19a-e43c3381b6f3@kernel.org>
-Date: Sun, 13 Dec 2026 22:54:44 +0530
+	s=k20260515; t=1797184242;
+	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=d2vUBYcS56Gjrl+u76/3DXU2x4xaJGokqeOiUpe1+evZ3cfT/0SJJ8weNmKMkdROK
+	 P1nXd/hmdhoom8XsiIey3EmJh52+DnZEisbmzPZdOru5SvvClv3pMurfVbLFTy2V2r
+	 vCKy+tg5XxtsAe3ctTooVFEIUmc6gB5qNGI5sItoV7CmwEFoE25lH0XJVvSv9cQ43T
+	 6/gbFReu738RBAhNjoYnhxC6vpDucz/GZtx7ipgbrpq+vMMAgGvM87lVmuVZ4H9Tn7
+	 NKEQJ+B3B4y9ja5sZd4a41/K6OmKjI6LXCA7mwpamWT4GVA2ISy9dFIn7fwaAZXQd8
+	 00bIsULzVEHhw==
+From: Anand Jain <asj@kernel.org>
+Date: Sun, 13 Dec 2026 23:20:04 +0530
+Subject: [PATCH v3 01/20] fstests: introduce _require_clone_mount() helper
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -51,171 +52,63 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 20/20] fstests: verify f_fsid for cloned filesystems
-To: Zorro Lang <zlang@kernel.org>
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
- <20261130-f_fsid-v2-20-c11fd1a5eaeb@kernel.org>
- <axbjDFRo6Mfu07xl@zlang-mailbox>
-Content-Language: en-US
-Cc: linux-f2fs-devel@lists.sourceforge.net, linux-ext4@vger.kernel.org,
- fstests@vger.kernel.org, linux-btrfs@vger.kernel.org,
- linux-xfs@vger.kernel.org
-From: Anand Jain <asj@kernel.org>
-In-Reply-To: <axbjDFRo6Mfu07xl@zlang-mailbox>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-f_fsid-v3-1-528f214bf54b@kernel.org>
+References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
+In-Reply-To: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
+ zlang@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1059; i=asj@kernel.org;
+ h=from:subject:message-id; bh=lqOoXplgAXW0fsKf9XDSfuRu3vMZmdyEhh4xBlGQzZM=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbj3tefjt0gODhr5N38/8qQics0Dm27fGi7wBVjonv
+ taYWx1e1FHKwiDGxSArpsgy96Nx/LueGY1W5yfegJnDygQyhIGLUwAmcqKH4X/FSRcfp5jqx5xp
+ bzaKV4sk1hU4c0q/tp7W8vf8zN+XXmcx/JX4cf+b0P/q3ibhzX8vH71Tea1kWljLGaUv3evkGpJ
+ q3vMDAA==
+X-Developer-Key: i=asj@kernel.org; a=openpgp;
+ fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-On 7/12/26 23:16, Zorro Lang wrote:
-> On Mon, Nov 30, 2026 at 07:03:22PM +0800, Anand Jain wrote:
->> Verify that the cloned filesystem provides an f_fsid that is persistent
->> across mount cycles, yet unique from the original filesystem's f_fsid.
->>
->> Signed-off-by: Anand Jain <asj@kernel.org>
->> ---
->>  tests/generic/908     | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++
->>  tests/generic/908.out |  2 ++
->>  2 files changed, 90 insertions(+)
->>
->> diff --git a/tests/generic/908 b/tests/generic/908
->> new file mode 100644
->> index 000000000000..ae30c0c263e4
->> --- /dev/null
->> +++ b/tests/generic/908
->> @@ -0,0 +1,88 @@
->> +#! /bin/bash
->> +# SPDX-License-Identifier: GPL-2.0
->> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
->> +#
->> +# FS QA Test No. 908
->> +# Check that the cloned filesystem provides an f_fsid that is persistent
->> +# across mount cycles if the block device maj:min remains unchanged.
->> +#
->> +# Currently, there are three different approaches for deriving statfs f_fsid:
->> +#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
->> +#   - Ext4: f_fsid is a hash of the uuid only.
->> +#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
->> +#            and a hash of the uuid and dev_t for cloned filesystems.
->> +#            Mount order determines which is identified as the original
->> +#            versus the cloned filesystem.
->> +#
->> +# For Btrfs and Ext4, use external tools to update the uuid
->> +# and ensure a unique/consistent f_fsid for cloned filesystems.
->> +
->> +. ./common/preamble
->> +
->> +_begin_fstest auto quick mount tempfsid
->> +
->> +_require_test
->> +_require_loop
->> +
->> +_fixed_by_fs_commit btrfs df84f6c77377 \
->> +        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
->> +_fixed_by_fs_commit btrfs c2a74ed0494c \
->> +        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
->> +_fixed_by_fs_commit btrfs 72de4807ba84 \
->> +        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
->> +
->> +_cleanup()
->> +{
->> +	cd /
->> +	rm -r -f $tmp.*
-> 
-> Do this after _destroy_cloned_loop_devs. And you might want to remove
-> TEST_DIR/$seq as well.
-> 
->> +	umount $mnt1 $mnt2 2>/dev/null
->     ^^^^^^
-> _unmount
-> 
->> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
+Add _require_clone_mount() to common/rc to check whether the filesystem
+supports mounting cloned block devices simultaneously. For Btrfs, it
+verifies kernel support for the temp_fsid feature, while skipping
+unsupported filesystem types with _notrun.
 
- fixed.
+Reviewed-by: Zorro Lang <zlang@kernel.org>
+Signed-off-by: Anand Jain <asj@kernel.org>
+---
+ common/rc | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
->> +}
->> +
->> +rm -rf $TEST_DIR/$seq 2>/dev/null
->> +mkdir -p $TEST_DIR/$seq
->> +# Setup base loop device and its clone
->> +devs=()
->> +_create_cloned_loop_devs devs
->> +mnt1=$TEST_DIR/$seq/mnt1
->> +mnt2=$TEST_DIR/$seq/mnt2
->> +mkdir -p $mnt1
->> +mkdir -p $mnt2
->> +
->> +# Mount both filesystems simultaneously using mandatory clone mount options
->> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
->> +						_fail "Failed to mount dev1"
->> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
->> +						_fail "Failed to mount dev2"
->> +
->> +# Capture baseline filesystem IDs for comparison
->> +fsid_scratch=$(stat -f -c "%i" $mnt1)
->> +fsid_clone=$(stat -f -c "%i" $mnt2)
-> 
-> Should we check that fsid_scratch and fsid_clone are not equal here?
-> 
+diff --git a/common/rc b/common/rc
+index 750a8d836ccd..e6d2acf84dc6 100644
+--- a/common/rc
++++ b/common/rc
+@@ -6193,6 +6193,21 @@ _force_inplace_writes()
+ 	esac
+ }
+ 
++_require_clone_mount()
++{
++	case "$FSTYP" in
++	xfs|ext4|f2fs)
++		# No kernel-side restriction; always supported
++		;;
++	btrfs)
++		_require_fs_sysfs_feature_attr temp_fsid
++		;;
++	*)
++		_notrun "$FSTYP does not support mounting cloned devices simultaneously"
++		;;
++	esac
++}
++
+ # Test that a filesystem can do writes to a file in place (without allocating
+ # new extents, without Copy-On-Write semantics).
+ _require_inplace_writes()
 
-fsid_scratch and fsid_clone can be the same for filesystem
-like ext4.
-I have updated the case below to handle filesystem-specific
-differences.
-
->> +
->> +# Verify that the fsids remain stable after a mount cycle, even when the
->> +# mount order is reversed.
->> +_unmount $mnt1
->> +_unmount $mnt2
->> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
->> +						_fail "Failed to mount dev2"
->> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
->> +						_fail "Failed to mount dev1"
->> +
->> +# Compare post mount-cycle values against the baseline
->> +fsid_mnt1=$(stat -f -c "%i" $mnt2)
->> +fsid_mnt2=$(stat -f -c "%i" $mnt1)
-> 
-> Assigning $mnt2 to fsid_mnt1 (and $mnt1 to fsid_mnt2) is quite confusing.
-> How about naming them fsid_first and fsid_second (or others you feel better).
-> 
-> Also, it looks like fsid_mnt2 isn't used anywhere later on. Shouldn't we
-> check it?
-> 
-
-Since filesystems manage the original and cloned f_fsid differently,
-I will encode that in the case statement below.
-
-Thanks, Anand
-
-
-> Thanks,
-> Zorro
-> 
->> +
->> +case "$FSTYP" in
->> +btrfs)
->> +	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
->> +		_fail "fsid does not match the original filesystem"
->> +	;;
->> +xfs|f2fs|ext4)
->> +	[[ "$fsid_mnt1" != "$fsid_clone" ]] && \
->> +		_fail "Cloned filesystem f_fsid is inconsistent"
->> +	;;
->> +esac
->> +
->> +echo Silence is golden
->> +
->> +_exit 0
->> diff --git a/tests/generic/908.out b/tests/generic/908.out
->> new file mode 100644
->> index 000000000000..e07ef7c28d50
->> --- /dev/null
->> +++ b/tests/generic/908.out
->> @@ -0,0 +1,2 @@
->> +QA output created by 908
->> +Silence is golden
->>
->> -- 
->> 2.43.0
+-- 
+2.43.0
 

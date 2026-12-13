@@ -1,46 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797158628;
-	b=dcsLEbB0UfqXpRpaDf6vDwSye/QnQBV9QG1y+T09dafo/WBdXEkYLeq4dHOUZ//HUARs
-	 0fFR4A1NmRrREcRyzkQuYZOFFeccHBFXcQOUn2LRLkmdw7WPn2gwFgNVlUyf8koBYbc/5
-	 RjELLWFc8SPNRoYmQn/LGZdsuuZ9UHGCDtt8eVurZ4yIH1LO6W+iWeWoDedTBwCwd7Ltl
-	 0iBksUuh6/X11KF2NYVnMyZggcOq4elShonVDBYjLwU8ilTjklF/iVKM0V4D3oejNaUNT
-	 MpXm/ZPqLOcKVQIrXboFHStEZR++qmXmHuN7g3BbXqUHP9jc5hInO47OtHRLbPWUetw==
+	t=1797173696;
+	b=P/cqi9YLKR3euoEobYNmrl1ld57Ro9mRN3KRD4Fsi6L+RYsR6ShPqlJu1RF6QJQBr3zU
+	 aucdcw3Ok+pV6hHmsOyY4u9sKBq7Mn0eFxjveK9o5e8y/3Ljipr8clSH1hknokLFN8970
+	 R/xYokdlZkIPae0LIJCmjge5izHdLjW1VAfC30YxTHiOTfZ3UdHN2HBVqOx7BXb5Z4z6q
+	 TCIlrVanHDsBXa3tqrkiO1aVcAKHyjmOpFqqP/bAqldwmrx8WmSwiU5jdS3REQaEy4uHm
+	 yrxGscJ/06gTMlWw37M8vDhtiN+8FKz32F3d3+Y7taLoHSk3NRJvVgmPUJj895LcYIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797158628;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uTfpT8VeGX+LLOi6Abltpez2PH2ZQ5pgcWS9P/SLDjs=;
-	b=3JfnqytYZaXFvwfnzucKzd8/9XQduWhmuDx0ZInLnajBKBoOdlwBZ2VlQEyybRkYUR0C
-	 Bnu2uQ0UuutlaxInfCY0GXlDSv/QXttDcYkZS3PXTD79m3yhDBXosfbosI2lrW/omdG9V
-	 scX9ezgSWf/UnhjT9pDO8mbdK94ryFaRd54UMdbKOxwy66KGt0JzdwnhVQ/BqIyh/iMwt
-	 3L+cSmMov/EjBxtwYFmuZm9RzE7MtgjQV+1HO4bjnvAr4J29uSOxEiTQUdtHGRzJH8bNa
-	 ECyQ7g4EjD2P8iaJg24dQbJKzL9qeyycIwq/gGqZQNCxSalmhxs0JUjdLi7PifHLdAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173696;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+	b=LJ6Vj3hBYdEcnkWL8khWmB4LgJHbczaezOK7Y/qzcdUnqJIO3dTrSNfN/eqSE9mCEqMk
+	 TYvbuFFGmFnvVK1gOMHCBiMN3VbbJ/xmZNW7y9JFwyWYgy2ouAXUXHz2XykRY1tgRpTu2
+	 z41xTTUSPkDZ7EvmhjIyrI3ig1AwyK3pp0ZzPwUZO/vBBAjYvnJP5CLAOPULqEB/e6c3g
+	 vuNvX8DG4E6ffTr0srf+LPaY34cOLTjj65SDQBYLQXfSjGyw/4A8eyznz+AjR4q0ZImM8
+	 CJL2gyVJpX3EHM+zJ5w87X/Ph+Us9D0dLPf8XktOu4uqosb/T5Y3facOQL7F+wfplVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=umail.furryterror.org;
-	spf=pass smtp.mailfrom=drax.hungrycats.org;
-	arc=none smtp.remote-ip=174.142.148.226
-Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2B2F606A31D
-	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 10:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B2F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
-Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
-	id 9718A1D610ED; Sun, 13 Dec 2026 05:43:41 -0500 (EST)
-Date: Sun, 13 Dec 2026 05:43:41 -0500
-From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
-To: Torstein Eide <torsteine+linux@gmail.com>
-Cc: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>,
-	linux-btrfs@vger.kernel.org, Chris Mason <mason@kernel.org>,
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2lfcEIm;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E87606A31D
+	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 14:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2lfcEIm
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5578d07096so318543666b.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 06:54:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797173694; x=1797778494; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+        b=m2lfcEImuskqBol2241hKPpDQ9I8CLNAhlT29OSqH2+tvNorlLMVz4D2Fy3j3DMaBp
+         vM+rG4WPWFiOdqL3Hm61HCYssTv1dyZuveGjBz/W9E+BFEM/fdyrf5Qa/MbYqeQoI546
+         HUKO4o5L3fwLfsDqHxf0yc2ZhtgO6KGRb+wasf7qh4c1fLYVx432yagVr/NkcyFiHr4X
+         h6VLMUvTKNe97nbxAY2O9HFc2uZlDozOxILJmgHQXQ8CkDFM2oAzIds60+CUQ9RAVEts
+         DgzQyOnkfvBo8BWVKjKtLZAjuUtKSt6xlE4Jk/Ze+lLE2Ffiq0jfNOQlalzdF9X1PAlQ
+         ujNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797173694; x=1797778494;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+        b=xbPfRDHw0E01dY5tt//VriSIP9uU6t89Dd5P9CRNyZFP48UZNvsvSe4e5bFJ3IFGZI
+         RCvDgCZ7PxX1O61G9cCJdboE+rKyrdBaN7zyvSxQ9tGcxQAxqqQ1GrMBzW6XSgP6KWr6
+         ALzhZGUcCLsNgPDhz2ZAkNnG2tuxz0oyt3gx9O5kKwKaia1GO/a0O+a6UaPgSCuwIwLZ
+         c/pkdyisbnBzlakhsQ4g0qxvl0iGqSR7imYWKJkG1vV35zNACh5E/OYslJ8XHDPw/Wkw
+         XPzs3otQiEKaD8By2SKeDgPrkvqRZvwbQ4r9HN7E7Qyi50KDw6gNitrQTDNgAADlCn+e
+         o5iw==
+X-Gm-Message-State: AB4q+uEzddaqPy78GOpbin4ykp9fUE4vTvGHEatku3J37XRyiyJq/M1w
+	fzzZLHlBmDODTQ5S7Bp0MXez5wIG6v5VfZFsqhUgovRhUfD7slxEWQ1f
+X-Gm-Gg: AZFdTZccvtC1xnf+dYUAD2moJbuur+4uPy/02Ut1/qhBpsTBmtjkpMCOCHUntoPwFg+
+	nICov8BnF7ICyjGqL8uaNZrj/OakKX80ERipnT7HepZYkJ/eP+wkzXOZ4fydYlht1E7aWUmoowb
+	q1WiiPbKnWomx3FzwzURWBDvQCny8iMkGCfPNx38v2CrbXH6DYg1v64izQBUQRtD8ZyNs4n8+T5
+	Me5O2BbXvDjputd1YFbubkt/5MtMOVGTIdjbyxVnxVpRddDsWIEj7irF8BoMAqRSkZSfK8FTACZ
+	7TSkXHxXW5R68EdV+tiNuRFwF1g9gzDbMSheHCc6DDUmvYDD18pQztAeMYjEELKMtw5xQt4WBHt
+	HkXDXNw3uUdRleZfiSDataUjSi0yOQvz1kVL/YqzvaQUgdzdqNKluSjDxFf3rdIREmM1UROFC/Q
+	oUoK2x4WFzaK5gWCA0HHB13H4l2n/mCXDyiR1G2mCNcvEHs9nKfKMTDefLMAkYKK2FJY+Rq1Gvu
+	L2yowcOOX98TK5uEj1SmnxEagl+IIfnQ0f0qXYdbulZU0neDZpn97Y5hrEqf9qYJavCdQCTDBA8
+	fIwpa0aN8pe4c0lhGOsOx3s3QTvVFIsl0qI4EBXIMhMacrRlb3Nd3XBV
+X-Received: by 2002:a17:907:3ea0:b0:c55:4a9e:a88f with SMTP id a640c23a62f3a-c55e936c18cmr312330166b.2.1797173694331;
+        Sun, 13 Dec 2026 06:54:54 -0800 (PST)
+Received: from torstein-desktop.internal ([2a01:799:3a1:9700:1ac5:9242:19d2:5bae])
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017892c4sm70413766b.23.2026.12.13.06.54.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 06:54:53 -0800 (PST)
+Sender: Torstein Eide <torsteine@gmail.com>
+From: Torstein Eide <torsteine+linux@gmail.com>
+To: Miroslav Cimerman <mc@raidlab.org>
+Cc: linux-btrfs@vger.kernel.org,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Miroslav Cimerman <mc@raidlab.org>
-Subject: Re: [PATCH v3] btrfs: end the repair when a repair read fails at
- submission
-Message-ID: <ax523e2-5VCzCtbU@hungrycats.org>
-References: <V2_MSGID>
- <20261212184520.3529835-1-torsteine+linux@gmail.com>
+	Qu Wenruo <wqu@suse.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] btrfs: fix NULL end_io call when submitting a repair read fails
+Date: Sun, 13 Dec 2026 15:54:42 +0100
+Message-ID: <20261213145449.1104512-1-torsteine+linux@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261123175633.2058431-1-mc@raidlab.org>
+References: <20261123175633.2058431-1-mc@raidlab.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -50,53 +103,12 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212184520.3529835-1-torsteine+linux@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 07:45:20PM +0100, Torstein Eide wrote:
-> ### Fix
-> 
-> In btrfs_bio_end_io(), end a repair bio as a failed repair:
-> 
-> 1. The repair ends, and the original read gets the error.
-> 2. The other mirrors are not tried. Their csum lookups read the same
->    csum tree, so they fail too.
+Tested on v7.4-rc6 (13781efe819f) with generic/475 and
+MKFS_OPTIONS="-d dup -m dup", 3 iterations: no oops, hang or warning.
+This is the btrfs_lookup_bio_sums() failure path in a repair read.
+Without the patch, the same test oopses at address 0 in the first
+iteration.
 
-Miroslav Cimerman posted a fix for the same NULL end_io crash on
-November 23:
-
-    https://lore.kernel.org/all/20261123175633.2058431-1-mc@raidlab.org/
-
-It keeps btrfs_end_repair_bio() in the path, so a repair bio that fails
-to submit counts as a failed read of that mirror and the next mirror is
-still tried.  Giving up is enough for a failed csum-tree read, because
-every mirror's lookup reads the same tree, but with the raid stripe
-tree only one mirror may fail to map, and the others can still repair
-the read.  I used a give-up fix like this one before Miroslav's patch
-was posted, and switched to his for that reason.
-
-Miroslav's notes say the btrfs_lookup_bio_sums() failure path was not
-tested, and that is your generic/475 case.  I tested his patch on that
-path, with injected csum lookup failures in repair reads on raid1,
-raid1c3, raid5 and raid6, and with injected map failures on raid1c3
-with the raid stripe tree: no oops or hang, and the read returned -EIO,
-or the data from another mirror where one was left.  generic/475 with
--d dup -m dup also passes on current misc-next with his patch: every
-iteration hit failed csum lookups in repair reads.
-
-Both patches still special-case the repair bio by bi_pool, which is
-what Qu objected to.  The systematic fix would be to make
-btrfs_end_repair_bio() the repair bio's end_io, and send every repair
-completion through btrfs_bio_end_io(), submit failures included.  A
-flag in struct btrfs_bio would mark the repair bio, and the data read
-completion would check its csum, where the device for the error stats
-is known, and pass a mismatch to btrfs_bio_end_io() as an error.  Then a
-failed read and a failed submission look the same to
-btrfs_end_repair_bio(), and the bi_pool checks in btrfs_check_read_bio()
-and the submit path go away.  Two traps: the repair bio is reused for
-each mirror, so pending_ios and status must be reset before each
-attempt, and the next mirror's submission has to be queued rather than
-made from the end_io, or a failure on every mirror nests once per
-mirror.  That could be a follow-up on top of Miroslav's fix, which is
-small enough for stable.
+Tested-by: Torstein Eide <torsteine+linux@gmail.com>

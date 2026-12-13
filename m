@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192584;
-	b=ubdVL0+yuR5/lnZCKU/EarZoTD1iVot8uewSV/+h6LHK1JhrSdPIj9WsqsZTWvrZ+JqV
-	 C8bH1IGUb2aDGhdpbpQUVtmtUbB3SPYXjf7M7om2DHb4YZQ7v+zh+9lMbLu+X06y0HDWC
-	 IjnZ06CTo2K4DaPLtPcStoy1JgnQWyADVG0rFzxJMYIsaw8CpAzRmJOH8IPSn7jrbh2zu
-	 7c270YLBrZn0yweH1HYXgD78EUo+mYVh5z0E/STUhH5qjiThuov1Ddl6OBDi6Xs7HdRvm
-	 +F4umQzY9jwLU680bBkO9qnqX9Kv9QdaMVWIYX3GVZvY5NAVvStGF8SxOsn/DKLlxyg==
+	t=1797197166;
+	b=natvDKQOpW07MHV4YfBXo/b0HeSK++hwNy2zmDPgUTm4h31YBLakIbgan3XiJhY1BBAN
+	 aQytPgMAWluhvt4uKO4xcMs/pS6u5ByhgtkFR7cvriHtNYCze6U/pn8Mdzn4LaGruYFHu
+	 ffKaY2kGm7JlsmlOHoUSUB9yUYB+xMmsg29rR5kVdhmc/pv/jbOXTIM7HUukGsdT0EbKF
+	 OjT9En9jx1Frx+AxkM+CNozdARN7DggwZA1JeDEvurhFX3iO0ae1Ifgn21hqdN0kUMDRM
+	 HIc1rEIQMRzJUt4n8K2BkKAgeGSn3V9P1e7pCF8lb/tXuhRXOKhoT04pErDo37zfzDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
-	b=jnLGaoS7o2iTlEiFEKDlF4YopckUDaDVOcGj19U7TyLLnTx7Fj0Lb8yj4OZUIqfWOKJP
-	 PxXrgpaSfsfhxdgKt00y2E7qOIpi0YgZaKZP0LDNXoNUXO+4geWzQQo8HLPjcBNu2oCLk
-	 YZ+xaK13LoG7ID4lNZaBIs6fWveSNh9/ckTcDEZ0DIeHfU9n6qHQ9hCD+OtMxfMTo/xxW
-	 aUSi5lvGd6cjSx9UgMa20bEl0tmmbyYneyXto4U8Le3Fkm44NQDtV8GQGqViT/R38pRgS
-	 gD9fV/Pucet3vZK6tpDelCeISKhfjO/cn8oN3pYbNxVqsip0TN0etkT8melMbJmT3uA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+	b=rtimMNvE6+JyIWWsSgSPkKAsSQOAlotDx4MneDWd7IG3qH2h1uqwF1e8jFXngTBeNtzE
+	 xC1ox3EzpvA1nlTYGufzqnXaQgq1BZ9ko9y4GzWUhzxpvMWOm0FKc3ttXA4jp97mkof0M
+	 cytLO/qB9wDOH/JkKYLMzLdyU1CRmRWcUjEusw0gysNKqeABH3BSDJWvrsdDQGJk8TVtG
+	 b78jfiSaKl6W2dvJTwK6LmC73kPtEqSihxBLuI2y7Gpm2AuohQ+Va5jQbMJb/DiNuS9ue
+	 iwNvtrSVTi6Rl2UWI9GgOlKOMAiyMU4LbET5Phst/T2JssHyAvLCSMWG6PZBQhhicTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gZHg9VJR;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA366606A327
-	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 20:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA366606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89083606A31D
+	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 21:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89083606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gZHg9VJR
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so590872a12.3
-        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 12:09:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b532103594so7757161fa.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 13:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797192582; x=1797797382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
-        b=gZHg9VJRqPNTSE22XekA9GPyl7umCTe1oPAA1Nfcdfd2IKqQnk5+fvkoM8ydrVb10Q
-         dkMFVRWbDpEq8t0X18ieeup0WBpjEc6R+FGcnMP5t368JIP7gsXfOT3RQ2c9NIR5uM3k
-         +PL+Gr2Fv/5VHkfFXUEe2pjPCq82CrVpdzP12S1lUhiqn+bB25GR138Io2++eDVeuhDw
-         40aWStgzRMf08HyollN7/kyHdRakHgFjvj9yNNH3Nn5/tcdQSyMUwZU2isWL+esA8feg
-         8XfbdEGl8nrnjFcTpwW3YpWxkZ4enE1nHuX0Fqd6skbNMoUR2G63DAGcvHnFYFv1o91G
-         GynQ==
+        d=gmail.com; s=20260707; t=1797197164; x=1797801964; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+        b=TPPjKy8wIvWWPIdDMS/MY2fTEQrEewHZ0S0bVBKUeT6umi1EbjICY0XgoFCndGBJYK
+         g25MaIM7Vbivm2X8iUAVazuXIBgaJ7ZPnmrYLG4zJGThY98bfiY27ZKp9gIyuJSXLPPA
+         8q7cIIfew8uku89AczFFYdBrj+qJ7oHcqAW1Lo4zHXzIkix5RHiu/qHe/VOd+GHoXRZk
+         t+nzUIz/t1bYGJgzW7Nf8Ea23oyQtcG21o1wxaxE+l7gN7cV/IM7c0mWM5agtX94SE3K
+         CP+jnLM3Z8KRaNbTQin12jd46vNNuHfL9TqO2DttU6MHqwdC5chQJvTkdi/Z6kjIwu8L
+         e6EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797192582; x=1797797382;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
-        b=D8dx8S118kyCgSL2SsAa4+VGJ8062R7xnB2anLs4AoTDIOWZIX4kzVYXFfFuK/2b5b
-         MZ5sSy29z6nU4hjw+lRfoY2al6dFZe9xaaaP+zX7Eq50AId9yTnBQDUaiRVM1lOWY3bj
-         rHcvpat2SVlzUs9Uo9I1nTrus7dMezw8v/ALhGinHankdl4qozmUt8Hmd0QhZ13k68YP
-         Kyrhqhg2ZWc1BrSjqZ99mJivnP745WJA+4xDIoAVmPL+FtKtWLrhPTvPYWPHJWWOKExH
-         MGkDSL2kFyoPCBAq3/L8KzRIJ2ruIvwQJ+q3dpTHzdyYyo6Ln0UZHutYrFlH9zLGbbTh
-         1A1A==
-X-Forwarded-Encrypted: i=1; AL+hErFYBzk7NvCzzYxLKdAJv9Bn4GRsJW6nZ+1EB0bQgRkaOMXU4MCnSxbpSGFAPuAmsOYM13oszz6ulkEvoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOjJipgLC+aDF7+QhVXapbsd/S796DH2ACnVV6vZF0nvz/9657
-	4crXwSV0FfkpfNAO/nnRu3Ev5GW2X892S6A3Qpv8SZrlhe9/k9A3pWLlSoCjntnt1eY=
-X-Gm-Gg: AZFdTZc/z71CF5MFWfTGAQe5aBWirvPENpFZ5J/aIAppXxRKge1wRZ8dycFCvOnmauR
-	1HPWRPJp5eaNwPISBi+nQqkRyAw+HoYscROZUgPDMre/LddHL6/hYCQ3RPI8SPA940yoAvJKVDb
-	s808ww8UwxpyBek3akONzgx2K8UuhGpy8MJBUs+l46pHj+j/zDI35qwKUcMEPaFKc4/aPVBJYSY
-	sKmsV5KFRvsii0luWmmZAKQ0ewy2WNtX1uBNZqo1rHuMt8WnnrULug8EG7XBttwf2cIjMkvrE8n
-	mlgPwNGyskCieZBJeWgaDEo3uIQNSlBvLaZMCzJ72b3xvuFtLdESbZSkWOusW0Oo6e4KsuBXHh7
-	+DQ43ecwG1eFSHdp1SOzf/+9xqbDpjPvGcnZTdXW3JDXBxyOLEc/l28Y6YWioAE3nUdezNDdIUY
-	548j0wGl6JJouwWGJhTUfNW2yz+aYIUkzSABQqQIIFsjRrsSrLvLHNU8TBc7Pv5392AbQh1PD2V
-	JPBfvvXZSmGK92gubsHmcUFLP5o/u4mzO5E1XeHpRNtLphAFi4dDnlLdRa+sbiR5cWctWOYFxbe
-	0HKXF1UbcKeV9L9Oo3PmFEM=
-X-Received: by 2002:a17:907:940a:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c55f398184dmr225948666b.37.1797192581875;
-        Sun, 13 Dec 2026 12:09:41 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2e7asm22453705ad.28.2026.12.13.12.09.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 12:09:39 -0800 (PST)
-Message-ID: <991b69e6-1b43-4ba0-addc-640610fc2c04@suse.com>
-Date: Mon, 14 Dec 2026 06:39:34 +1030
+        d=1e100.net; s=20260707; t=1797197164; x=1797801964;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+        b=QUaezy247wMWU6x6D+09/hVTfoLyywO/lO4cHSsPntG5E8TUcFuIVyaxM/lrWHg+F7
+         /UUIzKMWAX2tSjJvKgPiEGemsBk0v5raP/FQcu6bUSlidNgMAHPKF4H6gfjJD2Hs54OU
+         I7gCkgP25yUCfxP13NNnjIPxd6qacIPbcJJ0FNcv8Ea7xn2ZhBlOLdUSxC2ETV8OPDNn
+         6/yrvcM43oj+IAGsfterK22al6DYQtALRdaN79cj5oQbLUIBo3HR8+SM1Cp/XtcXr+Uv
+         QQbdqJ4eW48eueOIobJRDrQRepnAYXwp4Rvdr+ZcY4lCYx9n85L/TfhghShq0WqkxQWe
+         biaA==
+X-Forwarded-Encrypted: i=1; AL+hErGVdCp0V5TtdpvwtqZ6VU1VdpabRG/UqUnUiEad6/plNeYVu1egg2+bvv8ipYh49pGU4VhH66BBFwP9Ow==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoJ0fB0ibH8TMQshq60Dg/ZjKqMahJwCGG+CL1CAzuzRtoFPxx
+	9LXV+xx3TULiIaCCjrkK8v4LJe7xyPz6vRKSVTXR0Lp1E7YHlpBFWjC0
+X-Gm-Gg: AZFdTZfoWHsz4tBwn4W9fk5oCnDsKx0z/XQXTOElcrzqcRo3/XRlx2PixIyErgbkX/Z
+	O2McZPchVPFJKDAFHp225KAnsYznDvnZ3dcHuZQRWxbcuHA7/Tsw7JdTxfcktJaaqahpoANr4yO
+	o64NA45KvoCvO6j8aXGnG4qnk+w3MXZXNnr6eACyRPF7tDJBj7VvQQ2b6aq+WF/jlqE7Ofx0taM
+	T9xsW653YqDfBh7kxhdtGPLKPYrJO7FaDDYz8IdlGeXKcEI4W5Qf5WrBZJ5DF7ivz0r8K4o4D1R
+	4OXD6sOzuw6DKSxZv4J+PkS129JQXxFGGXad6rX16Iq+9rzf2H030FL0hZ3rBtCV6bMFknQjK1f
+	G8Uj9mJThNPvF/c5Y3TosJ+XL3yRpWbvdnhhUvmDcRAS6CmpbkWgnU2WocPyhrcEr0hhCUr+Fa6
+	wNOK4J2dIK97Je9zoS+VOhCkCQg+Y8vXTZYFpKgsQwUlm2C+qy/5xuSeG2xN2d0/667UBGUByKI
+	dtKkkNXOxElvCD0iDnTB5O3Qf6IHm+CwejvIOsA/ju0dlMmSk9zcNgCtxm1/yJPmp3xkhNtwsLB
+	OuHl2/aidWHsyyE7jECQqlxDlR3CD32zwwC08HXQAGNLKx7SIXDc13AA5/h8Mr1+j1SuBeQWCEO
+	ovReBmetErtN4WD33zN9/vswG8H77yEPxeqPRcEfSKlM66KZmNSR62j0FJOpatXlwHA==
+X-Received: by 2002:a05:6512:128b:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c5189db573mr919165e87.66.1797197163417;
+        Sun, 13 Dec 2026 13:26:03 -0800 (PST)
+Received: from BlackArch ([81.198.238.206])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd328dsm859589e87.63.2026.12.13.13.26.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:26:02 -0800 (PST)
+From: davispuh@gmail.com
+To: miklos@szeredi.hu
+Cc: fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
+Date: Sun, 13 Dec 2026 23:25:45 +0200
+Message-ID: <20261213212553.43715-1-davispuh@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,171 +101,37 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: fix NULL end_io call when submitting a repair read
- fails
-To: Miroslav Cimerman <mc@raidlab.org>, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Josef Bacik <josef@toxicpanda.com>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, linux-kernel@vger.kernel.org
-References: <20261123175633.2058431-1-mc@raidlab.org>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261123175633.2058431-1-mc@raidlab.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hi,
 
+On Fri, 11 Dec 2026 09:31, Linus Torvalds <torvalds@linux-foundation.org> wrote:
+>
+> Now, there's one subtle reason why we might accept more than 255
+> characters: Windows.
+> 
+> Apparently windows also has a 255 character limit, but when they did
+> their (completely broken garbage) UCS-2 thing, they made it be 255
+> UCS-2 characters.
+>
+> That's not the same thing as 255 full unicode characters, but if you
+> translate it to a sane format (ie UTF-8), it can become 765 bytes.
+>
+> Put another way: I think we at the VFS layer should limit path
+> components to that. And because 765 bytes is such an odd limit, let's
+> just make it be 1kB with the terminating zero byte.
 
-在 2026/11/24 04:26, Miroslav Cimerman 写道:
-> repair_one_sector() sets up the repair bio without an end_io callback.
-> Its completion does not need one. btrfs_check_read_bio() recognizes a
-> repair bio by its bio_set and hands it to btrfs_end_repair_bio().
-> 
-> btrfs_submit_chunk() can fail before the bio reaches a device, when
-> btrfs_map_block() or btrfs_lookup_bio_sums() returns an error. It then
-> ends the bio with btrfs_bio_end_io(), which calls bbio->end_io. For a
-> repair bio, that is a NULL pointer:
-> 
->    BUG: kernel NULL pointer dereference, address: 0000000000000000
->    Workqueue: btrfs-endio simple_end_io_work
->    RIP: 0010:0x0
->    Call Trace:
->     btrfs_submit_bbio+0xf1a/0x20f0
->     btrfs_check_read_bio+0x758/0x12e0
->     process_one_work+0x68d/0xf30
-> 
-> btrfs_bio_end_io(), btrfs_submit_chunk() and repair_one_sector() have
-> no frame of their own in the trace.
-> 
-> This can happen on the first submission in repair_one_sector() and on
-> the submission to the next mirror in btrfs_end_repair_bio(). On the raid
-> stripe tree, the mapping can fail for one mirror only.
-> btrfs_get_raid_extent_offset() returns -ENODATA when the stripe extent
-> does not list the device of that mirror.
-> 
-> Complete a repair bio that fails in btrfs_submit_chunk() like a failed
-> read of its mirror, from the end I/O workqueue. A read to a missing
-> device completes the same way. The repair code then tries the next
-> mirror, or fails the read when no mirror is left.
-> btrfs_end_repair_bio() needs the mirror number and the saved iterator.
-> A submission that fails in btrfs_map_block() sets neither, so set both.
-> Each retry runs as a new work item, so the retries do not nest.
-> 
-> A mirror whose submission failed counts as a bad mirror. When a later
-> mirror returns good data, btrfs_repair_bbio_failure() runs for that
-> mirror too. On a zoned file system, it starts a relocation of the block
-> group. Otherwise, it writes the good data to that mirror. This write
-> does not use the raid stripe tree, so it does not add a missing stripe.
-> After a transient error like -ENOMEM, it rewrites a good mirror.
-> 
-> Fixes: 7609afac6775 ("btrfs: handle checksum validation and repair at the storage layer")
-> CC: stable@vger.kernel.org # 6.6+
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Yes, please don't enforce filename limit smaller than 765 bytes.
+My use case is that I have a lot of Unicode filenames/paths on NTFS
+filesystem and I haven't been able to copy them to BTRFS filesystem due
+to `BTRFS_NAME_LEN`. This is why I have been planning on submitting a
+patch to increase it but never got to actually doing it...
+I don't remember if there also were issues with path length limit.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+PS. This is only reason why I still have this NTFS filesystem and I
+would rather copy files and delete it.
 
-Personally speaking I'm not a fan of allowing NULL end_io() for repair 
-bio and completely rely on the btrfs_check_read_bio() to handle it.
-
-But that will require a much larger change, and the current one is good 
-enough.
-
-I think we may want to rethink how we organize all those endio call 
-chain in the future.
-
-Thanks,
-Qu
-
-> ---
-> Found with FuzzyRAID, a fault-injection tester for RAID that is not
-> public at the moment: a repair read whose mapping failed, on zoned
-> RAID1.
-> 
-> The tests use a test-only injection that fails the mapping of repair
-> reads in btrfs_submit_chunk(). The file systems had bad blocks on the
-> data of one device, and reads went to that device. Without this patch,
-> the first failed repair read crashed the kernel in 5 of 5 runs: 3 on
-> RAID1C3, 1 on RAID10 and 1 on RAID6.
-> 
-> With this patch and the mapping failing for the first mirror each repair
-> read tries, RAID1C3 and RAID6 read all data from another mirror, in
-> 2 of 2 runs each. RAID1 has no third copy, and its reads returned -EIO
-> (1 run). With the mapping failing for every mirror, RAID1C3 and RAID6
-> returned -EIO too (1 run each). None of the 13 runs with this patch and
-> the injection switched on crashed or hung. 4 of them also had Josef's
-> patch below. Without the injection, both kernels read all data from
-> another copy. The btrfs_lookup_bio_sums() failure path is not tested.
-> 
-> RAID10 needs "btrfs: don't drop the error of the last split bio" from
-> Josef's data integrity series for the -EIO. Without it, a read that
-> spans both mirror pairs can return wrong data without an error. In
-> the 2 RAID10 runs with this patch alone, sha1sum read 7 of 8 files
-> without an error and got wrong data. That also happens without this
-> patch when both copies are bad: in 2 of 2 runs, 522241 and 522210 of the
-> 1048576 bytes of a file came back wrong. With both patches, the RAID10
-> reads returned -EIO in both runs, one with the first mirror failing and
-> one with every mirror failing.
-> https://lore.kernel.org/linux-btrfs/20261120-b4-btrfs-data-integrity-v3-1-4de4b91b826e@toxicpanda.com/
-> 
-> Kernels before 6.19 need a backport: simple_end_io_work() is
-> btrfs_end_bio_work() there, and 6.6 and 6.12 have no end_bbio label.
-> Backports can follow if needed.
-> 
-> The analysis, the fix and the tests were done with the help of an LLM. I
-> reviewed everything.
-> 
->   fs/btrfs/bio.c | 13 +++++++++++++
->   1 file changed, 13 insertions(+)
-> 
-> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-> index efbce4d549ff..46df424e9667 100644
-> --- a/fs/btrfs/bio.c
-> +++ b/fs/btrfs/bio.c
-> @@ -840,6 +840,19 @@ static bool btrfs_submit_chunk(struct btrfs_bio *bbio, int mirror_num)
->   		btrfs_bio_end_io(remaining, status);
->   	}
->   end_bbio:
-> +	/*
-> +	 * A repair bio has no end_io callback. Complete it like a failed read
-> +	 * of its mirror, from the end I/O workqueue. The repair code then tries
-> +	 * the next mirror. A direct call would nest once per mirror.
-> +	 */
-> +	if (bbio->bio.bi_pool == &btrfs_repair_bioset) {
-> +		bbio->mirror_num = mirror_num;
-> +		bbio->saved_iter = bbio->bio.bi_iter;
-> +		bbio->bio.bi_status = status;
-> +		INIT_WORK(&bbio->end_io_work, simple_end_io_work);
-> +		queue_work(btrfs_end_io_wq(fs_info, bio), &bbio->end_io_work);
-> +		return true;
-> +	}
->   	btrfs_bio_end_io(bbio, status);
->   	/* Do not submit another chunk */
->   	return true;
-> 
-> base-commit: 65101fe10b3008186b813b628ee3a611b0e70ce6
+Best regards,
+Dāvis Mosāns
 

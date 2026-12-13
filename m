@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150435;
-	b=CV7CaXXqpjW9S38tGVcHOgiw2HdTE1snjZxsQqOrMoY61DfvvQmw/NNKHVmwtkzlAbIu
-	 PvPSH99rNRwIEV6XnunWOdCifD9TMgRAp8uuLUnZK8Hap8L1PSIDFz36o6V4Gno8wcWj7
-	 zH9KkpkffqdbHmwfLmsYTsvGRxP8eG7RPSucfBMJ4DrBnuDK2o0Krvcb1SNOpzSshPhsm
-	 +dRCI2AAfi9Q2+XvW3/+PEMpE7L2gR8Si9nhM+8I80QYny9EDXguLYzIKnlU3HMhZz/m8
-	 R3OcDvfLluebucFhNT7fdKCUTzZvQHXoWf6zSU6UnAXZH6kaU5DrYXOGTgPKdx6CWzg==
+	t=1797153925;
+	b=wOqakQXy5vzZgdIzsdIr6zMelP81248BYSaGQd08qvYpOmjzvoXyerMdcypPTFXboljg
+	 2ITJ6hlFodYHulPsiYj63DpH5FZ+VZ0TsdXo5RDzDOhhFq8mk5gHuBACVsbGrX45b20uS
+	 QNM6z3hscrI/rwQgzdEHAPaZNcedETTskQPp5SOLNCVWmbporZmZc7kA7K/NqHd3pddYR
+	 3uiMDRWCbuYI/W90mQhocOVibHd4/BEK8rjleM3zqLTN/8Y2Wq1l2px8EQoX8GPtdx8yT
+	 2iuvRECz9vpcIOZKMz9U2AMyn/Kcj9+Xp3rWg08aCYpysM32zfzQWO02+R1omnEYz/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KJHvKQ/YCsGA2MwFpkem2pUXtLD6eNyWYSCZE4bl7KM=;
-	b=YW1+5ui3jW0sBVYGF2593aUnnOZHiX/yQ7GUvhAnb+eQdW7IZx7BN19H9C3UymXfHLM3
-	 6tIsAP/Ztw3XiJkbqTNHpYoKfaM/o0VFq6AgVMEzUxQx8Zm+p0qE/d0Eb97ldrIqpt3ly
-	 wvlmkcw4unc/hkyuUnsUek134p4o9pZvaGk05UvjsijC+G4V3F0nBlrxTikBPLAhL6OVT
-	 m5dcIZgfdWMCPMII/M3rEWwnJIB+MBaKFfZZf/Pl9XW5yWAQYDcWLTpvrygqem+8AiVUQ
-	 fLPc783zevi/UroJ65kH/1Plx2ssyRmgMMclWyJXdTLe9cAghkv6C4AwIdgeCpzGwJg==
+	bh=2s2ysNY+n5dxzZWF4RDJsvfp32sPf0Hg+R5eDejznNU=;
+	b=SqC6pUItVqyh240Q2TJwppIzSVt4yhTEAYWtpycbdJc1EG89aL7sAuUORv5BBrzj4URS
+	 JY/N4O7/baXHo4xCKIkfDJKI4Cc0cgG72gXxYP03x/mb+LEUKfJd4UJFbSEP4OnbRp4Bx
+	 z3DcH9n9rb5BFkhPA2ciRgsZ0yLgHaM1O++OCDVj5FJDznyFl4xfNm2GgFqWJqoE5kQPe
+	 /am+UnPOX0udGSUxpbj0oacQgqP4+xkOClg6GXLVF5SYnL/krvZ6QgX4xtOBmzlASKdKl
+	 Ol1L/jKOZDP3kUjYurV11Zsz8yX9/Y6OpEuS6w6UZu0abViotObFRfktkrQ5QG9VQ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dP/0PszF";
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2g0VmcL;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79371606A31D
-	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 08:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79371606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3008606A31D
+	for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 09:25:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3008606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dP/0PszF
-Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso762393a91.1
-        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 00:27:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2g0VmcL
+Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso10216815ad.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 01:25:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797150434; x=1797755234; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797153924; x=1797758724; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KJHvKQ/YCsGA2MwFpkem2pUXtLD6eNyWYSCZE4bl7KM=;
-        b=dP/0PszF4O4mrGtKBlo+gBWJR9MlSYUwfwOZDW3w35GSEAxH2VGZ6wMf5jVfEWgHC9
-         b6KoUx7VoxMxaDCf5TayHdJI13FXBmwgHs9O9gR+LudV/YjynCrVhcDfHKChmka149dD
-         DifTnxYD2PTFK6sZoezHdudbI1disQxAwRTjaVTjX1z4AJ0PbqPtV6W/ghyr7k7AOPVE
-         sbEikYtg3zJ/NFfyCBWrksBXPwNRBICxHCzigZoNPB4CAZVHpVPQZ2ROdBLYbEZliswH
-         iT6eVILwL6mQpHeOjz/u8P+Pprq55tAxsC4zV3N93qe40yuIy3y6pltze7boi2tQea4p
-         QtEg==
+        bh=2s2ysNY+n5dxzZWF4RDJsvfp32sPf0Hg+R5eDejznNU=;
+        b=E2g0VmcLhYlbDSWzuhbg8ZFA9qPFiWtVSB49NMSZ5wO0Y0g8s74ymLJq2V17y2PLvB
+         tuVbCU46VpzGt0LCzxNl4XmYvArKOEFvFNanbR1IV6oirSzaKajP2OHBeVyksipVFdy7
+         +v0vCjfbCnDurIQjyMTUgDnXW2sRENhxqForEAidkxFGqdyTizKXqIaXyhjkOAkkc+9j
+         jHa+H830NPILCioXtUQ92hD8Xg9+TXMeZTEah/xAGF91lYEgCeOeBmKlQYp8YFhRPeHe
+         xYo5lDfqlqc2Y5H/eeFA/e2/O2RSoVqTuw6E84Ys5vygDB7UYzrtUov2MfRgKgq2yfhO
+         DpNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797150434; x=1797755234;
+        d=1e100.net; s=20260707; t=1797153924; x=1797758724;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KJHvKQ/YCsGA2MwFpkem2pUXtLD6eNyWYSCZE4bl7KM=;
-        b=cKihIyWuBtZSgqvYb3FQeQX8XFoDe4ihnHNcO3I4QJS7bHLclBX5QouAWPH6GNF0QA
-         Gutz1If2di8tpIcCsEaRGevjs3vgcz+g8J/Pd+daMLAvjaSrH16fp/g9ldCP89eLhbPz
-         NL1GO3erdI+B/a5x18LrQanuk+wJTZNxCndny48t3EoYJhQ+/CPE2Dfv10t9vi547Obx
-         EKpC5sfEWtjlfDlbRZQ1t6p/qTRbBG18Zsg4XIQ5igMJj6mOzAasgZTIzgoRDxlHbTZb
-         yCl/9KGxN+BNp8TENxybK7XkpCIHGz5rJEyc4vfI2eGz5Vo1A45SgZGlRmkPKGbNMFPk
-         4Nlg==
-X-Gm-Message-State: AB4q+uHnFw75LZR14dsRbijiJc96F6MDCrqdFgXWljVOeZ/GO4gPzC+g
-	NeGrnY2bXsZOaPeMla8r6pQO+ejbYYmjaDM5+MgP4YgVBpXSrVVOpM8AwuR+F8WMqreO4nlS
-X-Gm-Gg: AZFdTZeJmI8lrXz5oMXD71DGb1S4OaudfYO2yN+tgrFpM3EU99bMnGc+mMzor787/JB
-	NwXvTpvGqT/hfvKc2B1nrw+nzgulRnFTcLU8cqPtkqVsR4WdErSL6riCgNbhZGeWsc0K0DB1ZrR
-	5dJLokmEIQFUm0LSxzRsQ3RjT3ki4qmfuO2Pd364TmSCiyJkAqKkWAzjTVVgUmbBkp9v6HE44X7
-	sjRaSsqH8xm0Pq6GBX6U63kkPCvUym7eUAGgGHy19DiKpcNKgROyOoPTUC1c8XkzaswlEgWZkh6
-	RCmB+RSOClz73yA0iXXMQ0QWxV0oGmA1B4/HSsxOfxmSlagzfc3IH9fw49k7btwwfWYgKODj2sF
-	wg7h3RrAGgxNGai+32UMRMh9TF1rdlc7YClCIVobGyqiZqBdYA7q5QvReditCZD6FWS7aquwFtQ
-	tUDvcpNbfGGMrritVTovbz8JX6VN8sOGdIYC6VxZb39NBKod2PeJzSMIa5n8YkggxE8X0MQOuAS
-	LxAAOyVtmQukU2qywrzZLHlXTrHsIPTjMC5R1p5EDJHqAsRUWYt9HcqPDt9epIIp5ORPkT+QwFh
-	sCNqPgh95otia3UatJUTUt7TQvIShLL2p+NukYz/ukscvlT1r6xBIkRZtGG1wQfRR3uDOJYSPfy
-	l9ZxFHwMoWCqOO4W7bVxId5vKilPB42dE3rSAsXondNEHVvDiNcaCzcM8WLKtJmOyW+vwu68+hn
-	IQFO34+Yo=
-X-Received: by 2002:a05:6a00:8009:b0:8e0:d480:816 with SMTP id d2e1a72fcca58-8e983f2efbamr2612581b3a.37.1797150433160;
-        Sun, 13 Dec 2026 00:27:13 -0800 (PST)
+        bh=2s2ysNY+n5dxzZWF4RDJsvfp32sPf0Hg+R5eDejznNU=;
+        b=ruoQueEsRivL5kyyMDDf5uTzYN0Q/9vSJfOsLTekKRY6v9fbCyPsayYMy0EfuDy9A3
+         PcinyT7mf0oELXgMQMDjSMw1Pu66KZlxbPrZSvXaY8CWtuxzJxMZ9xD742Dvj1QgWO3U
+         r1oI8aWvFsxDqYFBKamH7VH3MsFQmhKFGynWL+inWR8QOaRrvzDJojXS2oeqHBR9ghVn
+         +62vQh7sLSf530fnIF8d1a6YvdHvgFEancsLbTrzOTU5/JIj8qepA8cOCxQOJtL4U1BC
+         qB37ndWdgv03vwQ0imrezZ4ClMlDfA0hE81OcDIbfUSvcskW3LVBG4yNyMwNAj7Nwy5s
+         DZeQ==
+X-Gm-Message-State: AB4q+uGTaCVo3nxDeokZqq4ofFzoc0z/S18B4WHvIg8AKs83OM2yNExK
+	FXaXYa7N2EwXk49Z9C2fN7sQkETL6z+UJ6TYjwaJ3kN3KAAnpnSZRyN2
+X-Gm-Gg: AZFdTZe39UzcXXBgB2r2eK3+GuY1aXfgdLNfEtPhP83sT2mug6MxxvaeqnW6abpq2QP
+	U4KhC7/YPujwTSjjEg/2qDxSVha9uuUfdM7T/uME+kFcvdyH75ZHHY/4yrkvZd6zflvILG062Co
+	SS9MWgtB9Njo9QRlfjmrFktLMI4f5fHCKYCTo+BiTqJb5Y9ANPlcNWwEfjiTH28MHq+veSi+ZXw
+	jWkOvtvsM3wGv5Zl7v1b2ojD0JRMzYfctaIV33ocZZWMXWW+AcUzmFrNOxPgYq2L+7RiA+4lra1
+	4h/yIhENbz91Zm+7WP4ApUfl+0mPHZ1U7YHNm/HJLFoczOgxkkd8kpc0JyjbRzPXLuoOV3furEu
+	xX2CIMfBPLub2gjL9e+P1FNxkZqUA8tydlIOt31Q5AHlUPf4tQcIin8GZ0kKYVdQAEHNoa3aQl4
+	zNrEGgEwR59n3nGUzKIH/zKuCmXBB4QcOvAk3vZyDMP50IPLTcysncYIKXD6iehRknfFr/yrvYy
+	49F5tLgpGq33FynLmUtq1qb7OuCrm5gqBxfeRA7VNm13r48o9MEzZ+zwDie2b7Fc+MX9TJ7Ws70
+	DXx1HqJI50ooULmMrYjwt6e1j/dEXlwAD6e7qiQ93Ekt0op9Z0rjTq2TCMUIK3XV47s1VAMfbD0
+	ru+nN2aj4dPbI2C2QpTP2tcZsK37930ArNgLt0ArXxUf895Uid+HhU3p1HClFHX1tCx5lfz/V4U
+	6/EixeIsdccaggNEyMGJzboHg5Tl3j
+X-Received: by 2002:a17:902:f609:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f49f38930fmr27064445ad.2.1797153923452;
+        Sun, 13 Dec 2026 01:25:23 -0800 (PST)
 Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e53dsm1206389b3a.28.2026.12.13.00.27.10
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f91sm15554585ad.14.2026.12.13.01.25.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:27:12 -0800 (PST)
+        Sun, 13 Dec 2026 01:25:23 -0800 (PST)
 From: Yifan Deng <cucdylandeng@gmail.com>
 To: David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
@@ -84,9 +84,9 @@ To: David Sterba <dsterba@suse.com>,
 	Filipe Manana <fdmanana@suse.com>
 Cc: linux-btrfs@vger.kernel.org,
 	aisec@cuc.edu.cn
-Subject: [BUG] btrfs: inode block reserve leak in nocow_one_range() when ordered extent allocation fails
-Date: Sun, 13 Dec 2026 16:27:08 +0800
-Message-Id: <20261213082708.3761726-1-cucdylandeng@gmail.com>
+Subject: [BUG] btrfs: uncommitted transaction left in close_ctree() when btrfs_commit_super() fails
+Date: Sun, 13 Dec 2026 17:25:17 +0800
+Message-Id: <20261213092517.3942363-1-cucdylandeng@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -99,304 +99,265 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi David, Chris, Qu, Filipe, and linux-btrfs developers,
+Hi btrfs maintainers,
 
-Our customized syzkaller-based fuzzer hit WARNINGs in btrfs_destroy_inode()
-(non-zero inode->block_rsv.reserved and inode->block_rsv.size) followed by
-WARNING in check_removing_space_info() (space_info->bytes_may_use > 0)
-during unmount on kdave/btrfs-devel for-next (7.4.0-rc6-gd175eb4783a2),
-even though that tree already includes commit ccd58750bc96 ("btrfs: fix
-error path in nocow_one_range() that leads to inode block reserve leak").
+We found a reproducible kernel BUG in close_ctree() ->
+warn_about_uncommitted_trans() when btrfs_commit_super() fails (for instance
+with -ENOMEM under slab fault injection), leaving an uncommitted dirty
+transaction in fs_info->trans_list until unmount hits ASSERT(!found).
 
-We reproduced all three warnings deterministically with a standalone C
-reproducer on both kdave/btrfs-devel for-next (d175eb4783a2, with
-ccd58750bc96 merged) and unmodified torvalds/linux mainline 7.4.0-rc6
-(07aa4b02beee, Not tainted before the first warning).
-
-1. Affected Versions
-====================
-- Reproduced deterministically on:
+This was initially hit during fuzzing on kdave/btrfs-devel for-next
+(7.4.0-rc6-gd175eb4783a2), and we have reproduced it deterministically with a
+standalone C reproducer (without syzkaller) on both:
+  - unmodified torvalds/linux mainline 7.4.0-rc6-g07aa4b02beee (Not tainted)
   - kdave/btrfs-devel for-next 7.4.0-rc6-gd175eb4783a2
-    (commit d175eb4783a29f9582e17f1a3031f1ac1dd3ccd7, including
-    ccd58750bc96)
-  - torvalds/linux mainline 7.4.0-rc6-g07aa4b02beee
-    (commit 07aa4b02beee4a457f4d96b3a26d1a51faa2538f)
-- Related commits:
-  - Introduced by 13141df705b7 ("btrfs: make nocow_one_range() to do
-    cleanup on error").
-  - Partially addressed by ccd58750bc96 ("btrfs: fix error path in
-    nocow_one_range() that leads to inode block reserve leak"), which
-    fixes the race when btrfs_alloc_ordered_extent() succeeded and
-    btrfs_reloc_clone_csums() failed, while leaving the
-    IS_ERR_OR_NULL(ordered) failure paths leaking.
 
-2. Root Cause Analysis
-======================
-In kdave/btrfs-devel for-next (fs/btrfs/inode.c:1910-1987 on
-d175eb4783a2; lines 1883-1946 on mainline 07aa4b02beee),
-nocow_one_range() reads:
+========================================================================
+1. Root Cause Analysis
+========================================================================
 
-    static int nocow_one_range(struct btrfs_inode *inode, struct folio *locked_folio,
-                               struct extent_state **cached,
-                               struct can_nocow_file_extent_args *nocow_args,
-                               u64 file_pos, bool is_prealloc)
-    {
-        struct btrfs_ordered_extent *ordered = NULL;
-        const u64 len = nocow_args->file_extent.num_bytes;
-        const u64 end = file_pos + len - 1;
-        int ret = 0;
+In close_ctree() (fs/btrfs/disk-io.c), btrfs_error_commit_super() is only called
+early at line 4470 (mainline) / line 4456 (for-next):
 
-        btrfs_lock_extent(&inode->io_tree, file_pos, end, cached);
+    if (unlikely(BTRFS_FS_ERROR(fs_info)))
+        btrfs_error_commit_super(fs_info);
 
-        if (is_prealloc) {
-            struct extent_map *em;
+After qgroup rescan work (btrfs_qgroup_wait_for_completion() at line 4417 (mainline) / line 4403 (for-next)) or
+other activity leaves an uncommitted dirty running transaction on
+fs_info->trans_list, close_ctree() later calls btrfs_commit_super(fs_info) at
+line 4590 (mainline) / line 4579 (for-next):
 
-            em = btrfs_create_io_em(inode, file_pos, &nocow_args->file_extent,
-                                    BTRFS_ORDERED_PREALLOC);
-            if (IS_ERR(em)) {
-                ret = PTR_ERR(em);
-                goto error;
-            }
-            btrfs_free_extent_map(em);
-        }
-
-        ordered = btrfs_alloc_ordered_extent(inode, file_pos, &nocow_args->file_extent,
-                                             is_prealloc
-                                             ? (1U << BTRFS_ORDERED_PREALLOC)
-                                             : (1U << BTRFS_ORDERED_NOCOW));
-        if (IS_ERR(ordered)) {
-            if (is_prealloc)
-                btrfs_drop_extent_map_range(inode, file_pos, end, false);
-            ret = PTR_ERR(ordered);
-            goto error;
-        }
-
-        if (btrfs_is_data_reloc_root(inode->root)) {
-            ret = btrfs_reloc_clone_csums(ordered);
-            if (ret < 0)
-                goto error;
-        }
-
-        btrfs_put_ordered_extent(ordered);
-        extent_clear_unlock_delalloc(inode, file_pos, end, locked_folio, cached,
-                                     EXTENT_LOCKED | EXTENT_DELALLOC |
-                                     EXTENT_CLEAR_DATA_RESV, 0);
-        return ret;
-
-    error:
-        extent_clear_unlock_delalloc(inode, file_pos, end, locked_folio, cached,
-                                     EXTENT_LOCKED | EXTENT_DELALLOC |
-                                     EXTENT_CLEAR_DATA_RESV,
-                                     PAGE_UNLOCK | PAGE_START_WRITEBACK |
-                                     PAGE_END_WRITEBACK);
-        if (!IS_ERR_OR_NULL(ordered)) {
-            btrfs_finish_ordered_extent(ordered, file_pos, len, false);
-            btrfs_put_ordered_extent(ordered);
-        }
-
-        btrfs_err(inode->root->fs_info, ...);
-        return ret;
+    if (!btrfs_is_shutdown(fs_info)) {
+        ret = btrfs_commit_super(fs_info);
+        if (ret)
+            btrfs_err(fs_info, "commit super block returned %pe", ERR_PTR(ret));
     }
 
-Here is the accounting mismatch on the error paths:
+    kthread_stop(fs_info->transaction_kthread);
+    kthread_stop(fs_info->cleaner_kthread);
+    ...
+    warn_about_uncommitted_trans(fs_info);
 
-1. Before nocow_one_range() runs, EXTENT_DELALLOC holds an
-   inode->outstanding_extents count and the corresponding metadata
-   reservation in inode->block_rsv (size, reserved) and METADATA
-   space_info->bytes_may_use (393216 bytes / 0x60000 for one 4 KiB
-   extent).
+When btrfs_commit_super() fails, there are two failure paths that leave the
+open dirty transaction in fs_info->trans_list through kthread_stop() and trigger
+ASSERT(!found) inside warn_about_uncommitted_trans():
 
-2. Normally, btrfs_alloc_ordered_extent() -> alloc_ordered_extent()
-   (fs/btrfs/ordered-data.c:189, 226-228) calls
-   btrfs_mod_outstanding_extents(inode, 1), transferring metadata-release
-   responsibility to the ordered extent (released on finish via
-   btrfs_remove_ordered_extent() -> btrfs_delalloc_release_metadata()).
-   That is why commit ccd58750bc96 intentionally omits EXTENT_CLEAR_META_RESV
-   before calling btrfs_finish_ordered_extent() when ordered succeeded
-   and btrfs_reloc_clone_csums() failed.
+Path A (reproduced directly by our standalone C reproducer on mainline & for-next):
+  btrfs_commit_super()
+    -> btrfs_commit_current_transaction()      (fs/btrfs/transaction.c:2074 mainline / 2075 for-next)
+      -> btrfs_attach_transaction_barrier()    (fs/btrfs/transaction.c:928 mainline / 929 for-next)
+        -> start_transaction(..., TRANS_ATTACH) (fs/btrfs/transaction.c:736 mainline / 737 for-next)
+           kmem_cache_zalloc(btrfs_trans_handle_cachep, GFP_NOFS) returns NULL
 
-3. However, when btrfs_create_io_em() fails (ordered == NULL) or
-   btrfs_alloc_ordered_extent() fails (IS_ERR(ordered), e.g.,
-   kmem_cache_zalloc(btrfs_ordered_extent_cache, GFP_NOFS) returning NULL
-   -> -ENOMEM at fs/btrfs/ordered-data.c:189):
-   - alloc_ordered_extent() never reaches
-     btrfs_mod_outstanding_extents(inode, 1).
-   - At nocow_one_range()'s error: label, if (!IS_ERR_OR_NULL(ordered)) is
-     false, so btrfs_finish_ordered_extent() and
-     btrfs_delalloc_release_metadata() never run.
-   - Yet extent_clear_unlock_delalloc() is called with only
-     EXTENT_LOCKED | EXTENT_DELALLOC | EXTENT_CLEAR_DATA_RESV --
-     omitting EXTENT_CLEAR_META_RESV (and EXTENT_DELALLOC_NEW |
-     EXTENT_DEFRAG). Inside btrfs_clear_delalloc_extent()
-     (fs/btrfs/inode.c:2707-2716 on for-next; :2655-2664 on mainline),
-     EXTENT_DELALLOC is cleared and inode->outstanding_extents is
-     decremented to 0, while btrfs_delalloc_release_metadata(inode, len,
-     true) is skipped.
-   - Back in run_delalloc_nocow() (fs/btrfs/inode.c:2191-2194,
-     2241-2253 on for-next), nocow_end causes the error handler to skip
-     [cur_offset, nocow_end] because nocow_one_range() already cleaned
-     its range.
-   - In addition, when btrfs_create_io_em() fails on prealloc (before
-     btrfs_alloc_ordered_extent() runs), btrfs_qgroup_free_data() is not
-     called on the error path either.
+  Because allocation failed before joining/aborting the transaction,
+  BTRFS_FS_ERROR(fs_info) is NOT even set (device remains in state I [BTRFS_FS_STATE_NO_DELAYED_IPUT], not EAI).
+  btrfs_commit_super() returns -ENOMEM, close_ctree() only logs
+  "commit super block returned -ENOMEM", stops transaction_kthread, and leaves
+  fs_info->running_transaction dirty on fs_info->trans_list.
 
-4. As a result, 0x60000 (393216) bytes remain permanently leaked in
-   inode->block_rsv.size, inode->block_rsv.reserved, and
-   space_info->bytes_may_use until unmount triggers WARN_ON() in
-   btrfs_destroy_inode() (twice) and check_removing_space_info().
+Path B (observed in our original SyzCompass crash on for-next):
+  btrfs_attach_transaction_barrier() succeeds and enters btrfs_commit_transaction(),
+  which then aborts on -ENOMEM during early commit stages before setting
+  TRANS_STATE_COMMIT_PREP (fs/btrfs/transaction.c:2281-2283 btrfs_run_delayed_refs(),
+  or 2309-2311 btrfs_start_dirty_block_groups(), for-next). Those error exits jump
+  to lockdep_trans_commit_start_release: (transaction.c:2692-2695), calling
+  btrfs_end_transaction(trans) instead of cleanup_transaction(trans, ret).
+  Although __btrfs_end_transaction() (1154-1160) wakes transaction_kthread when
+  TRANS_ABORTED(trans) || BTRFS_FS_ERROR(info), close_ctree() immediately calls
+  kthread_stop(fs_info->transaction_kthread). Since transaction_kthread()
+  (disk-io.c:1662-1668) checks BTRFS_FS_ERROR(fs_info) before
+  schedule_timeout_interruptible(delay) and '} while (!kthread_should_stop());',
+  if it is sleeping there when kthread_stop() sets kthread_should_stop() and
+  wakes it up, it exits immediately without running btrfs_cleanup_transaction(fs_info).
 
-3. Decoded Kernel Logs
-======================
-Part A -- Unmodified torvalds/linux mainline 7.4.0-rc6-g07aa4b02beee
-(PREEMPT(full), CONFIG_BTRFS_DEBUG=y, CONFIG_FAILSLAB=y), fail_nth=7:
+In both paths, fs_info->trans_list is still non-empty when close_ctree() calls
+warn_about_uncommitted_trans() (disk-io.c:4625 mainline / 4614 for-next), logging
+dirty metadata bytes and hitting ASSERT(!found) at disk-io.c:4378 (mainline) /
+4364 (for-next).
 
-[   17.994194] FAULT_INJECTION: forcing a failure.
+========================================================================
+2. Decoded Kernel Logs & Reproducer Output
+========================================================================
+
+2.1 Unmodified mainline 7.4.0-rc6-g07aa4b02beee (Not tainted, fail-nth=4):
+
+Reproducer stdout:
+  Sweeping fail-nth=1..50 on /dev/loop0 (up to 5 attempts each)...
+  TRIGGERED at fail-nth=4 (attempt 1): child killed by signal 11
+
+Decoded dmesg:
+[   20.215968] BTRFS: device fsid 22222222-3333-4444-5555-666666666618 devid 1 transid 65 /dev/loop0 (7:0) scanned by repro_case18 (568)
+[   20.218731] BTRFS info (device loop0): first mount of filesystem 22222222-3333-4444-5555-666666666618
+[   20.218742] BTRFS info (device loop0): using crc32c checksum algorithm
+[   20.225155] BTRFS info (device loop0): turning on async discard
+[   20.225213] BTRFS info (device loop0): enabling free space tree
+[   20.290161] BTRFS info (device loop0): last unmount of filesystem 22222222-3333-4444-5555-666666666618
+[   20.290350] BTRFS info (device loop0): qgroup scan completed (inconsistency flag cleared)
+[   20.290391] FAULT_INJECTION: forcing a failure.
 name failslab, interval 1, probability 0, space 0, times 0
-[   17.994201] CPU: 0 UID: 0 PID: 331 Comm: repro_case17 Not tainted 7.4.0-rc6-g07aa4b02beee #6 PREEMPT(full)
-[   17.994205] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   17.994208] Call Trace:
-[   17.994209]  <TASK>
-[   17.994211]  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-[   17.994216]  should_fail_ex (lib/fault-inject.c:80 lib/fault-inject.c:181)
-[   17.994221]  should_failslab (mm/failslab.c:46)
-[   17.994230]  kmem_cache_alloc_noprof (mm/slub.c:4675 mm/slub.c:5011 mm/slub.c:5047)
-[   17.994235]  ? alloc_ordered_extent (fs/btrfs/ordered-data.c:189 (discriminator 2))
-[   17.994242]  alloc_ordered_extent (fs/btrfs/ordered-data.c:189 (discriminator 2))
+[   20.290399] CPU: 0 UID: 0 PID: 568 Comm: repro_case18 Not tainted 7.4.0-rc6-g07aa4b02beee #6 PREEMPT(full)
+[   20.290405] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   20.290407] Call Trace:
+[   20.290409]  <TASK>
+[   20.290411]  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+[   20.290423]  should_fail_ex (lib/fault-inject.c:80 lib/fault-inject.c:181)
+[   20.290431]  ? __pfx__raw_spin_lock_irqsave (??:?)
+[   20.290438]  should_failslab (mm/failslab.c:46)
+[   20.290445]  kmem_cache_alloc_noprof (mm/slub.c:4675 mm/slub.c:5011 mm/slub.c:5047)
+[   20.290451]  ? start_transaction (fs/btrfs/transaction.c:736)
+[   20.290457]  start_transaction (fs/btrfs/transaction.c:736)
+[   20.290460]  btrfs_commit_current_transaction (fs/btrfs/transaction.c:928 fs/btrfs/transaction.c:2074)
+[   20.290464]  close_ctree (fs/btrfs/disk-io.c:4343 fs/btrfs/disk-io.c:4590)
+[   20.290495]  ? __pfx__btrfs_printk (fs/btrfs/messages.c:105)
+[   20.290499]  ? __pfx_close_ctree (arch/x86/include/asm/atomic.h:23)
+[   20.290503]  ? evict_inodes (fs/inode.c:900)
+[   20.290509]  ? __pfx_evict_inodes (include/linux/list.h:1015)
+[   20.290512]  ? btrfs_sync_fs (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 fs/btrfs/super.c:1023)
+[   20.290520]  generic_shutdown_super (fs/super.c:723)
+[   20.290526]  kill_anon_super (fs/super.c:1315)
+[   20.290529]  btrfs_kill_super (fs/btrfs/super.c:2139)
+[   20.290532]  deactivate_locked_super (fs/super.c:558)
+[   20.290534]  cleanup_mnt (fs/namespace.c:1396)
+[   20.290539]  task_work_run (kernel/task_work.c:233 (discriminator 1))
+[   20.290545]  ? __pfx_task_work_run (kernel/task_work.c:190)
+[   20.290549]  exit_to_user_mode_loop (include/linux/resume_user_mode.h:50 kernel/entry/common.c:70 kernel/entry/common.c:101)
+[   20.290556]  do_syscall_64 (include/linux/irq-entry-common.h:207 include/linux/irq-entry-common.h:230 include/linux/entry-common.h:343 arch/x86/entry/syscall_64.c:107)
+[   20.290561]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
 ...
-[   17.994299]  btrfs_alloc_ordered_extent (fs/btrfs/ordered-data.c:321)
+[   20.290646] BTRFS error (device loop0 state I): commit super block returned -ENOMEM
+[   20.291431] BTRFS warning (device loop0 state I): transaction 69 (with 16384 dirty metadata bytes) is not committed
+[   20.291489] assertion failed: !found, in fs/btrfs/disk-io.c:4378
+[   20.292342] ------------[ cut here ]------------
+[   20.292345] kernel BUG at fs/btrfs/disk-io.c:4378!
+[   20.292359] Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+[   20.292915] CPU: 0 UID: 0 PID: 568 Comm: repro_case18 Not tainted 7.4.0-rc6-g07aa4b02beee #6 PREEMPT(full)
+[   20.479960] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   20.479960] RIP: 0010:close_ctree (fs/btrfs/disk-io.c:4378 fs/btrfs/disk-io.c:4625)
 ...
-[   17.994310]  run_delalloc_nocow (fs/btrfs/inode.c:1907 fs/btrfs/inode.c:2146)
-...
-[   17.994336]  btrfs_run_delalloc_range (fs/btrfs/inode.c:2422)
-...
-[   17.994372]  writepage_delalloc (fs/btrfs/extent_io.c:1685)
-...
-[   17.994381]  btrfs_writepages (fs/btrfs/extent_io.c:2965)
-...
-[   17.994381]  do_writepages (mm/page-writeback.c:2562)
-...
-[   17.994381]  filemap_writeback (mm/filemap.c:386)
-...
-[   17.994381]  sync_file_range (fs/sync.c:286)
-[   17.994381]  __x64_sys_sync_file_range (fs/sync.c:356 fs/sync.c:362 fs/sync.c:359 fs/sync.c:359)
-...
-[   17.994650] BTRFS error (device loop0): nocow_one_range failed, root=5 inode=263 start=0 len=4096: -ENOMEM
-[   17.994661] BTRFS error (device loop0): run_delalloc_nocow failed, root=5 inode=263 start=0 len=4096 cur_offset=0 oe_cleanup=0 oe_cleanup_len=0 untouched_start=4096 untouched_len=0: -ENOMEM
-[   17.994669] BTRFS error (device loop0): failed to run delalloc range, root=5 ino=263 folio=0 submit_bitmap=0 start=0 len=4096: -ENOMEM
-...
-[   18.075023] ------------[ cut here ]------------
-[   18.075031] WARNING: fs/btrfs/inode.c:8096 at btrfs_destroy_inode+0x575/0x6c0, CPU#0: repro_case17/331
-[   19.122340] Modules linked in:
-[   19.123556] CPU: 0 UID: 0 PID: 331 Comm: repro_case17 Not tainted 7.4.0-rc6-g07aa4b02beee #6 PREEMPT(full)
-[   19.126815] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   19.129724] RIP: 0010:btrfs_destroy_inode (fs/btrfs/inode.c:8096 (discriminator 1))
-...
-[   19.205898] ------------[ cut here ]------------
-[   19.205902] WARNING: fs/btrfs/inode.c:8097 at btrfs_destroy_inode+0x57e/0x6c0, CPU#1: repro_case17/331
-...
-[   19.303970] BTRFS info (device loop0): last unmount of filesystem 22222222-3333-4444-5555-666666666617
-[   19.308812] ------------[ cut here ]------------
-[   19.308818] WARNING: fs/btrfs/block-group.c:4329 at check_removing_space_info+0x1a4/0x2a0, CPU#0: repro_case17/331
-...
-[   19.388957] BTRFS info (device loop0 state I): space_info METADATA (sub-group id 0) has 32931840 free, is not full
-[   19.388999] BTRFS info (device loop0 state I): space_info total=33554432, used=163840, pinned=0, reserved=0, may_use=393216, readonly=65536 zone_unusable=0
+[   20.479960] Call Trace:
+[   20.479960]  <TASK>
+[   20.479960]  ? __pfx_close_ctree (arch/x86/include/asm/atomic.h:23)
+[   20.479960]  ? evict_inodes (fs/inode.c:900)
+[   20.479960]  ? __pfx_evict_inodes (include/linux/list.h:1015)
+[   20.479960]  ? btrfs_sync_fs (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 fs/btrfs/super.c:1023)
+[   20.479960]  generic_shutdown_super (fs/super.c:723)
+[   20.479960]  kill_anon_super (fs/super.c:1315)
+[   20.479960]  btrfs_kill_super (fs/btrfs/super.c:2139)
+[   20.479960]  deactivate_locked_super (fs/super.c:558)
+[   20.479960]  cleanup_mnt (fs/namespace.c:1396)
+[   20.479960]  task_work_run (kernel/task_work.c:233 (discriminator 1))
+[   20.479960]  ? __pfx_task_work_run (kernel/task_work.c:190)
+[   20.479960]  exit_to_user_mode_loop (include/linux/resume_user_mode.h:50 kernel/entry/common.c:70 kernel/entry/common.c:101)
+[   20.479960]  do_syscall_64 (include/linux/irq-entry-common.h:207 include/linux/irq-entry-common.h:230 include/linux/entry-common.h:343 arch/x86/entry/syscall_64.c:107)
+[   20.479960]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+[   20.479960]  </TASK>
+[   20.570762] ---[ end trace 0000000000000000 ]---
 
-Part B -- Confirmation on kdave/btrfs-devel for-next (7.4.0-rc6-gd175eb4783a2,
-with commit ccd58750bc96 already merged), fail_nth=7:
+2.2 kdave/btrfs-devel for-next 7.4.0-rc6-gd175eb4783a2-dirty (fail-nth=8):
 
-[   49.486001]  alloc_ordered_extent (fs/btrfs/ordered-data.c:189 (discriminator 21))
+Reproducer triggered at fail-nth=8 (attempt 1):
+[   41.666335] BTRFS info (device loop0): last unmount of filesystem 22222222-3333-4444-5555-666666666618
+[   41.666361] BTRFS info (device loop0): qgroup scan completed (inconsistency flag cleared)
+[   41.666406] FAULT_INJECTION: forcing a failure.
+name failslab, interval 1, probability 0, space 0, times 0
+[   41.666422] CPU: 3 UID: 0 PID: 9965 Comm: repro_case18 Tainted: G        W           7.4.0-rc6-gd175eb4783a2-dirty #1 PREEMPT(full)
 ...
-[   49.486021]  btrfs_alloc_ordered_extent (fs/btrfs/ordered-data.c:321)
-[   49.486045]  run_delalloc_nocow (fs/btrfs/inode.c:1934 (discriminator 257) fs/btrfs/inode.c:2187 (discriminator 257))
+[   41.666507]  start_transaction (fs/btrfs/transaction.c:737 (discriminator 21))
+[   41.666513]  btrfs_commit_current_transaction (fs/btrfs/transaction.c:929 fs/btrfs/transaction.c:2075)
+[   41.666519]  close_ctree (fs/btrfs/disk-io.c:4579)
 ...
-[   49.486348] BTRFS error (device loop1): nocow_one_range failed, root=5 inode=263 start=0 len=4096: -ENOMEM
-[   49.486360] BTRFS error (device loop1): run_delalloc_nocow failed, root=5 inode=263 start=0 len=4096 cur_offset=0 oe_cleanup=0 oe_cleanup_len=0 untouched_start=4096 untouched_len=0: -ENOMEM
-[   49.486372] BTRFS error (device loop1): failed to run delalloc range, root=5 ino=263 folio=0 submit_bitmap=0 start=0 len=4096: -ENOMEM
-...
-[   49.551053] inode->block_rsv.reserved
-[   49.551058] WARNING: fs/btrfs/inode.c:8158 at btrfs_destroy_inode+0x686/0x7d0, CPU#0: repro_case17/9340
-...
-[   50.890969] inode->block_rsv.size
-[   50.890974] WARNING: fs/btrfs/inode.c:8159 at btrfs_destroy_inode+0x694/0x7d0, CPU#0: repro_case17/9340
-...
-[   51.028579] BTRFS info (device loop1): last unmount of filesystem 22222222-3333-4444-5555-666666666617
-[   51.034287] space_info->bytes_pinned > 0 || space_info->bytes_may_use > 0
-[   51.034290] WARNING: fs/btrfs/block-group.c:4331 at check_removing_space_info+0x110/0x2c0, CPU#1: repro_case17/9340
-...
-[   51.186924] BTRFS info (device loop1 state I): space_info total=33554432, used=163840, pinned=0, reserved=0, may_use=393216, readonly=65536 zone_unusable=0
+[   41.666716] BTRFS error (device loop0 state I): commit super block returned -ENOMEM
+[   41.667612] BTRFS warning (device loop0 state I): transaction 149 (with 16384 dirty metadata bytes) is not committed
+[   41.667708] assertion failed: !found, in fs/btrfs/disk-io.c:4364
+[   41.668523] ------------[ cut here ]------------
+[   41.668529] kernel BUG at fs/btrfs/disk-io.c:4364!
+[   41.668767] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+[   41.783608] CPU: 3 UID: 0 PID: 9965 Comm: repro_case18 Tainted: G        W           7.4.0-rc6-gd175eb4783a2-dirty #1 PREEMPT(full)
+[   41.783608] RIP: 0010:close_ctree (fs/btrfs/disk-io.c:4364 (discriminator 6) fs/btrfs/disk-io.c:4614 (discriminator 6))
 
-4. Standalone C Reproducer
-==========================
-Requires CONFIG_FAULT_INJECTION=y, CONFIG_FAILSLAB=y,
-CONFIG_FAULT_INJECTION_DEBUG_FS=y, and CONFIG_BTRFS_DEBUG=y.
+(Original fuzzing report on the same for-next commit also hit the identical
+ASSERT(!found) at fs/btrfs/disk-io.c:4364 with
+"transaction 11 (with 32768 dirty metadata bytes) is not committed" after an
+-ENOMEM failure in add_delayed_ref() <- btrfs_free_tree_block() <-
+btrfs_force_cow_block() <- btrfs_run_delayed_refs() <-
+btrfs_commit_transaction() <- close_ctree().)
 
-Build and run on a clean 128 MiB btrfs image:
+========================================================================
+3. Standalone C Reproducer
+========================================================================
 
-  gcc -O2 -Wall -Wextra -o repro_case17 repro_btrfs_nocow_block_rsv_leak.c
-  truncate -s 128M img17.raw && mkfs.btrfs -q img17.raw
-  DEV=$(losetup -f --show img17.raw)
-  ./repro_case17 "$DEV" /mnt/test17
-  # Prints:
-  #   fail_nth=3 sync_file_range failed: Cannot allocate memory
-  #   fail_nth=4 sync_file_range failed: Cannot allocate memory
-  #   fail_nth=7 sync_file_range failed: Cannot allocate memory
-  losetup -d "$DEV"
+Tested with CONFIG_FAILSLAB=y, CONFIG_FAULT_INJECTION_DEBUG_FS=y,
+CONFIG_BTRFS_DEBUG=y, CONFIG_BTRFS_ASSERT=y, and panic_on_oops=0:
 
-Source (repro_btrfs_nocow_block_rsv_leak.c):
+  truncate -s 128M disk.img
+  mkfs.btrfs -f -U 22222222-3333-4444-5555-666666666618 disk.img
+  DEV=$(losetup -f --show disk.img)
+  mkdir -p /mnt/test18
+  gcc -O2 -Wall -Wextra -static -o repro_case18 repro_btrfs_close_ctree_uncommitted_trans.c
+  ./repro_case18 "$DEV" /mnt/test18 1 50
+
+--- repro_btrfs_close_ctree_uncommitted_trans.c ---
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Standalone reproducer for btrfs uncommitted transaction BUG() in close_ctree()
+ * when btrfs_commit_super() aborts under memory allocation failure.
+ *
+ * Usage:
+ *   ./repro_case18 <block_device> <mountpoint> [start_nth [end_nth]]
+ */
 
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/ioctl.h>
+#include <signal.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
-#ifndef SYNC_FILE_RANGE_WRITE
-#define SYNC_FILE_RANGE_WRITE 2
+#ifndef BTRFS_IOCTL_MAGIC
+#define BTRFS_IOCTL_MAGIC 0x94
 #endif
 
-#define NUM_FILES 40
+#ifndef BTRFS_QUOTA_CTL_ENABLE
+#define BTRFS_QUOTA_CTL_ENABLE 1
+#endif
+
+#ifndef BTRFS_QUOTA_CTL_DISABLE
+#define BTRFS_QUOTA_CTL_DISABLE 2
+#endif
+
+struct btrfs_ioctl_quota_ctl_args {
+	uint64_t cmd;
+	uint64_t status;
+};
+
+#ifndef BTRFS_IOC_QUOTA_CTL
+#define BTRFS_IOC_QUOTA_CTL \
+	_IOWR(BTRFS_IOCTL_MAGIC, 40, struct btrfs_ioctl_quota_ctl_args)
+#endif
 
 static int write_str_file(const char *path, const char *val)
 {
 	int fd = open(path, O_WRONLY | O_CLOEXEC);
+	ssize_t len;
+	ssize_t n;
+	int saved;
 
 	if (fd < 0)
 		return -errno;
-	ssize_t len = (ssize_t)strlen(val);
-	ssize_t n = write(fd, val, (size_t)len);
-	int saved = errno;
-
+	len = (ssize_t)strlen(val);
+	n = write(fd, val, (size_t)len);
+	saved = errno;
 	close(fd);
 	return (n == len) ? 0 : -(saved ? saved : EIO);
-}
-
-static int fail_nth_fd = -1;
-
-static void set_fail_nth(int val)
-{
-	char buf[32];
-	int n = snprintf(buf, sizeof(buf), "%d\n", val);
-
-	if (fail_nth_fd < 0)
-		return;
-	/*
-	 * Retry clearing to 0 if an unconsumed fail-nth trips fail_usercopy
-	 * inside kstrtouint_from_user().
-	 */
-	for (int i = 0; i < 16; i++) {
-		ssize_t w = write(fail_nth_fd, buf, (size_t)n);
-
-		if (w == n)
-			return;
-		if (errno != EFAULT && errno != ENOMEM) {
-			perror("write /proc/self/fail-nth");
-			return;
-		}
-	}
 }
 
 static void setup_failslab_debugfs(void)
@@ -407,148 +368,233 @@ static void setup_failslab_debugfs(void)
 
 	if (write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "N") < 0)
 		perror("disable failslab ignore-gfp-wait");
+}
 
-	fail_nth_fd = open("/proc/self/fail-nth", O_WRONLY | O_CLOEXEC);
-	if (fail_nth_fd < 0)
-		perror("open /proc/self/fail-nth");
+static void restore_failslab_debugfs(void)
+{
+	(void)write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "Y");
+}
+
+static int write_fail_nth(int fd, int nth)
+{
+	char buf[32];
+	int len;
+	int i;
+
+	if (fd < 0)
+		return -1;
+	len = snprintf(buf, sizeof(buf), "%d\n", nth);
+	if (len <= 0)
+		return -1;
+
+	/*
+	 * Retry clearing to 0 if an unconsumed fail-nth trips fail_usercopy
+	 * or slab allocation inside kstrtouint_from_user().
+	 */
+	for (i = 0; i < 16; i++) {
+		ssize_t n;
+
+		if (lseek(fd, 0, SEEK_SET) < 0 && errno != ESPIPE)
+			return -1;
+		n = write(fd, buf, (size_t)len);
+		if (n == len)
+			return 0;
+		if (errno != EFAULT && errno != ENOMEM)
+			return -1;
+	}
+	return -1;
 }
 
 static void safe_umount(const char *mnt)
 {
-	for (int i = 0; i < 50; i++) {
-		if (umount2(mnt, 0) == 0)
+	int i;
+
+	for (i = 0; i < 20; i++) {
+		if (umount(mnt) == 0)
 			return;
-		if (errno != EBUSY) {
-			perror("umount2");
+		if (errno == EINVAL)
 			return;
-		}
-		usleep(20000);
+		usleep(50000);
 	}
 	umount2(mnt, MNT_DETACH);
 }
 
-int main(int argc, char **argv)
+static int quota_ctl(int fd, uint64_t cmd)
 {
-	if (argc != 3) {
-		fprintf(stderr, "Usage: %s <dev> <mnt>\n", argv[0]);
-		return 2;
+	struct btrfs_ioctl_quota_ctl_args args;
+
+	memset(&args, 0, sizeof(args));
+	args.cmd = cmd;
+	return ioctl(fd, BTRFS_IOC_QUOTA_CTL, &args);
+}
+
+static void run_child_attempt(const char *dev, const char *mnt, int nth)
+{
+	int fail_fd;
+	int mnt_fd;
+	int ret;
+	int saved_errno;
+
+	fail_fd = open("/proc/self/fail-nth", O_WRONLY | O_CLOEXEC);
+	if (fail_fd < 0) {
+		perror("open /proc/self/fail-nth");
+		_exit(2);
 	}
 
-	const char *dev = argv[1];
-	const char *mnt = argv[2];
-	char path[512];
-	char buf_a[4096];
-	char buf_b[4096];
+	if (mount(dev, mnt, "btrfs", 0, NULL) < 0) {
+		perror("mount");
+		close(fail_fd);
+		_exit(1);
+	}
 
-	memset(buf_a, 'A', sizeof(buf_a));
-	memset(buf_b, 'B', sizeof(buf_b));
+	mnt_fd = open(mnt, O_RDONLY | O_DIRECTORY);
+	if (mnt_fd < 0) {
+		perror("open mountpoint");
+		close(fail_fd);
+		safe_umount(mnt);
+		_exit(1);
+	}
 
-	setup_failslab_debugfs();
-	mkdir(mnt, 0755);
+	/* Best-effort reset so ENABLE starts a fresh quota setup and rescan. */
+	(void)quota_ctl(mnt_fd, BTRFS_QUOTA_CTL_DISABLE);
+	if (quota_ctl(mnt_fd, BTRFS_QUOTA_CTL_ENABLE) < 0) {
+		fprintf(stderr, "quota enable failed (nth=%d): %s\n",
+			nth, strerror(errno));
+	}
 
-	if (mount(dev, mnt, "btrfs", 0, "nodatacow") < 0) {
-		perror("mount btrfs nodatacow");
-		write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "Y");
+	close(mnt_fd);
+
+	if (write_fail_nth(fail_fd, nth) < 0) {
+		perror("write fail-nth");
+		close(fail_fd);
+		safe_umount(mnt);
+		_exit(2);
+	}
+
+	ret = umount2(mnt, 0);
+	saved_errno = errno;
+
+	(void)write_fail_nth(fail_fd, 0);
+	close(fail_fd);
+
+	if (ret < 0) {
+		safe_umount(mnt);
+		if (saved_errno != ENOMEM) {
+			fprintf(stderr, "umount2(nth=%d) errno=%d (%s)\n",
+				nth, saved_errno, strerror(saved_errno));
+		}
+	}
+
+	_exit(0);
+}
+
+int main(int argc, char **argv)
+{
+	const char *dev;
+	const char *mnt;
+	int start_nth = 1;
+	int end_nth = 50;
+	int nth;
+	int attempt;
+	int triggered = 0;
+
+	if (argc < 3) {
+		fprintf(stderr,
+			"Usage: %s <block_device> <mountpoint> [start_nth [end_nth]]\n",
+			argv[0]);
 		return 1;
 	}
 
-	/*
-	 * Create files with committed 4 KiB extents on disk so later
-	 * overwrites take the run_delalloc_nocow() -> nocow_one_range() path.
-	 */
-	for (int n = 1; n <= NUM_FILES; n++) {
-		snprintf(path, sizeof(path), "%s/f_%d", mnt, n);
-		int fd = open(path, O_CREAT | O_RDWR | O_TRUNC | O_CLOEXEC, 0644);
+	dev = argv[1];
+	mnt = argv[2];
+	if (argc >= 4)
+		start_nth = atoi(argv[3]);
+	if (argc >= 5)
+		end_nth = atoi(argv[4]);
 
-		if (fd < 0) {
-			perror("open prep file");
-			goto out_umount;
-		}
-		if (pwrite(fd, buf_a, sizeof(buf_a), 0) != sizeof(buf_a)) {
-			perror("pwrite prep");
-			close(fd);
-			goto out_umount;
-		}
-		if (fsync(fd) < 0) {
-			perror("fsync prep");
-			close(fd);
-			goto out_umount;
-		}
-		close(fd);
+	if (start_nth < 1)
+		start_nth = 1;
+	if (end_nth < start_nth)
+		end_nth = start_nth;
+
+	if (mkdir(mnt, 0755) < 0 && errno != EEXIST) {
+		perror("mkdir");
+		return 1;
 	}
 
-	/*
-	 * Overwrite each file (creating delalloc + inode->block_rsv metadata
-	 * reservation), then inject a slab failure at increasing nth depths
-	 * during writeback so btrfs_alloc_ordered_extent() fails in
-	 * nocow_one_range() and leaks inode->block_rsv / bytes_may_use.
-	 */
-	for (int n = 1; n <= NUM_FILES; n++) {
-		snprintf(path, sizeof(path), "%s/f_%d", mnt, n);
-		int fd = open(path, O_RDWR | O_CLOEXEC);
-
-		if (fd < 0) {
-			perror("open overwrite file");
-			continue;
-		}
-		if (pwrite(fd, buf_b, sizeof(buf_b), 0) != sizeof(buf_b)) {
-			perror("pwrite overwrite");
-			close(fd);
-			continue;
-		}
-
-		set_fail_nth(n);
-		int ret = sync_file_range(fd, 0, sizeof(buf_b),
-					  SYNC_FILE_RANGE_WRITE);
-		int saved = errno;
-
-		set_fail_nth(0);
-		if (ret < 0)
-			printf("fail_nth=%d sync_file_range failed: %s\n",
-			       n, strerror(saved));
-
-		close(fd);
-	}
-
-out_umount:
-	set_fail_nth(0);
-	if (fail_nth_fd >= 0)
-		close(fail_nth_fd);
-	write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "Y");
 	safe_umount(mnt);
-	return 0;
+	setup_failslab_debugfs();
+
+	printf("Sweeping fail-nth=%d..%d on %s (up to 5 attempts each)...\n",
+	       start_nth, end_nth, dev);
+	fflush(stdout);
+
+	for (nth = start_nth; nth <= end_nth && !triggered; nth++) {
+		for (attempt = 1; attempt <= 5 && !triggered; attempt++) {
+			pid_t pid;
+			int status = 0;
+
+			pid = fork();
+			if (pid < 0) {
+				perror("fork");
+				restore_failslab_debugfs();
+				return 1;
+			}
+			if (pid == 0)
+				run_child_attempt(dev, mnt, nth);
+
+			if (waitpid(pid, &status, 0) < 0) {
+				perror("waitpid");
+				restore_failslab_debugfs();
+				return 1;
+			}
+
+			if (WIFSIGNALED(status)) {
+				printf("TRIGGERED at fail-nth=%d (attempt %d): child killed by signal %d\n",
+				       nth, attempt, WTERMSIG(status));
+				fflush(stdout);
+				triggered = 1;
+			} else if (WIFEXITED(status) && WEXITSTATUS(status) == 2) {
+				fprintf(stderr, "fail-nth interface unavailable, aborting.\n");
+				restore_failslab_debugfs();
+				return 1;
+			}
+		}
+	}
+
+	restore_failslab_debugfs();
+
+	if (!triggered)
+		printf("Completed sweep without child signal (check dmesg).\n");
+
+	return triggered ? 0 : 1;
 }
+---
 
-5. Discussion on Fix Direction
-==============================
-At nocow_one_range()'s error: label (fs/btrfs/inode.c:1962-1986 on
-for-next d175eb4783a2), ownership of the metadata reservation depends on
-whether btrfs_alloc_ordered_extent() succeeded:
+========================================================================
+4. Fix Discussion
+========================================================================
 
-1. Preserve commit ccd58750bc96 when !IS_ERR_OR_NULL(ordered)
-   (alloc_ordered_extent() already incremented inode->outstanding_extents
-   and transferred metadata-release responsibility to the ordered
-   extent): keep clear_bits as EXTENT_LOCKED | EXTENT_DELALLOC |
-   EXTENT_CLEAR_DATA_RESV before calling btrfs_finish_ordered_extent() and
-   btrfs_put_ordered_extent().
+In close_ctree(), if btrfs_commit_super() fails (ret != 0) or if
+BTRFS_FS_ERROR(fs_info) becomes set during btrfs_commit_super(),
+fs_info->trans_list can still contain an uncommitted running transaction once
+kthread_stop(fs_info->transaction_kthread) returns:
 
-2. When IS_ERR_OR_NULL(ordered) (either btrfs_create_io_em() or
-   btrfs_alloc_ordered_extent() failed, so no ordered extent owns the
-   reservation), pass EXTENT_LOCKED | EXTENT_DELALLOC |
-   EXTENT_DELALLOC_NEW | EXTENT_DEFRAG | EXTENT_DO_ACCOUNTING to
-   extent_clear_unlock_delalloc() (note that EXTENT_DO_ACCOUNTING in
-   fs/btrfs/extent-io-tree.h:70-71 expands to EXTENT_CLEAR_META_RESV |
-   EXTENT_CLEAR_DATA_RESV), and call btrfs_qgroup_free_data(inode, NULL,
-   file_pos, len, NULL); -- matching cow_one_range()'s free_reserved: path
-   (inode.c:1307-1313) and run_delalloc_nocow()'s untouched cleanup
-   (inode.c:2307-2314). (btrfs_qgroup_free_data() is a no-op if
-   alloc_ordered_extent() already cleared EXTENT_QGROUP_RESERVED, while
-   avoiding a qgroup leak if btrfs_create_io_em() failed earlier.)
+  - When start_transaction(..., TRANS_ATTACH) fails with -ENOMEM before
+    acquiring a handle (Path A), BTRFS_FS_ERROR(fs_info) is not even set, so
+    calling btrfs_error_commit_super() or btrfs_cleanup_transaction() only
+    under BTRFS_FS_ERROR(fs_info) would still miss the open transaction unless
+    btrfs_handle_fs_error() / btrfs_cleanup_transaction() is triggered on
+    btrfs_commit_super() failure as well (or !list_empty(&fs_info->trans_list)).
+  - When btrfs_commit_transaction() aborts cleanly via
+    lockdep_trans_commit_start_release: (Path B), mirroring open_ctree()'s
+    fail_trans_kthread: path -- calling btrfs_cleanup_transaction(fs_info)
+    after kthread_stop(fs_info->transaction_kthread) whenever ret != 0 or
+    BTRFS_FS_ERROR(fs_info) is set (and optionally running a final
+    BTRFS_FS_ERROR(fs_info) cleanup pass after the while loop in
+    transaction_kthread()) -- ensures any remaining aborted or uncommitted
+    transaction in fs_info->trans_list is cleaned up before
+    btrfs_check_quota_leak() / warn_about_uncommitted_trans().
 
-We would be happy to test a patch or prepare one based on your preferred
-approach.
-
-Best regards,
-Yifan Deng <cucdylandeng@gmail.com>
-Research Center for AISecurity, CUC (CyberUniCorn Team)
-School of Computer and Cyber Sciences, Communication University of China
+Thanks,
+Yifan Deng

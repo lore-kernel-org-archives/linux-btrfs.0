@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278449;
-	b=YWz4Mxd5Xtn2eYY52B6HQ4YvecC0zeMHEfk3g2bgAdgPuMNe0VpLCtl9uu/9EqfzJv+b
-	 HbLS+mjIjiqyHAWPJNqfMHbCIijlcNBvB/uh8taEex/A+jPhK2/DF9p6PrCPekdYLdqzL
-	 dVVm823v2r3YptVkDQilcptN+primbfFff+RDZiThC3YxICuqElu8xZ1YfE7qkQayQ4rI
-	 rr+Pu8id4EvRU6NCwDpPe3Siv7jc6qZA+eE+1fK8d4pMGme/CxIzvHH3lx3r0JqVLnvUy
-	 BfJ9gidyT3eQ2oKJi/qSh03wX3RFlDbl3AyLa25yy6rMp26jDp6kKFyOz8rw8V3oVwQ==
+	t=1797278602;
+	b=l3sKFWx7mxIjq+GZEbXWOEkJv4tPLtvxVvRVBup5JIuznTsY3i0LXdKJ1m/sZjOL2nuS
+	 894ZWgpyF7UNLzXCRMBiF1HFDONh0IaF+3diSPSfI1Q47Ptq7YjLtf7IW9GJS9O0zyCyn
+	 ke5HPucCfZT+1m+GHk+FucaMtG9iQbONhb3RetW57jP9lZaO+cTRLD/EAFfcoIj3w5gME
+	 7nFEzfiQrDFRy6o6PeZ891bl0OjEfR21sXk9SJQcvVl4MKXpAxoI3srgG3Q3dAk0PSQbN
+	 bZ9p/qVoVLXE/3bkBmSealmbZ5M9mH2i5h8vpfIZcQrMy/sNP3H7FLhlKbOfAE5a2kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278602;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XUFk/PW6JVGODPYPbZKtYwgH+CCC238G8iYyQoUGQMs=;
-	b=GYUu8Rgbzmt2e7vZdWJdxa6InvXsyYsHVjKo4EOdEQYB2ZSTCzDfxyKjDqNGGV7++ei2
-	 EMRwK10k1TXIwA6rsO0Bz3MLVwul9GPuaoJVxqwF8WkZGz2nX7Mxft/f7rnFIsgA76S+x
-	 2nHLnV4sVcqLnxCU9WFVPMPzr0WpJm0JL6Takn/so/voW+hNiyOYTElsWu3iYURZ9Rc84
-	 Afo6YCllYKFqKCUsKk9bpsi7d1uOZdZdnwEug0QWBkOS9I3Gtvedg5ZD6OhWlJ/LYjJcn
-	 BVo1R6lJ900WI08ExWQMNzSK4WULLoJXA8eae0TvGAndVisM95kmIksYxDnaRQ7h/uQ==
+	bh=JCxsh3I71MO9MdFKz9p71lP4556HJg9lXdL+u+fWGmQ=;
+	b=PjrlIfFLGsh6ccxZyiFQIrKa4v555r68xgYXDkB7+wmjmZtUL1a2MZd/0Nb2YpO87sk6
+	 c0ngXw8K1V7i/usUiIdd3ystx5kVoXgb1BPus/G6JFjFSzTs7AtXOMZzS02AFksMdHOvJ
+	 pvyQ1D7dkkUJTeTjFZw3/pRpHrfJ6iPt3RLffW0V9xizQqf5bHZxe04gFsGDSpBgPzvr6
+	 K4UUmkX5UDV9VgGDToP7gq/KNdLWp9vnEFW2ChtluieK+kanh/xxoikr7fditai8RVRb3
+	 18fVWZ7fyRhAj1iB7FNUFBxxvPIP4a0KUS2QCx8WOJfqUu8PBYl4JRFpzjvORWhrFhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OmhNpEwy;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=X7JlXllM;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448F0606A321
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 20:00:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448F0606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E901B606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 20:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E901B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OmhNpEwy
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so4206119a12.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:00:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=X7JlXllM
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2282043f8f.3
+        for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:03:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797278448; x=1797883248; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1797278600; x=1797883400; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XUFk/PW6JVGODPYPbZKtYwgH+CCC238G8iYyQoUGQMs=;
-        b=OmhNpEwyUfg7Qt6969nZ0dHddKEPk5QgQa7HePjflTHO3fzptGyg5OS0KfOQHPy9Nv
-         9caEVVO+fKtiLl/AL8OjeGRku5kTHZUenRIoq+jcwv4fr1/59ke8b3AY/L5QYTD+Zzsg
-         11a9bqa95gKF1Kn7F+9CznJt9dkLV4oyoTwnhMJZAnuVX/vDS7dwa4iKp0Kfzpq2NUYN
-         C/sV9vpstcqIVd/snNSTyRBwHskRgO9yTt3xgzBm95Du36a8cgjNy4q2oadLZtghoIJB
-         HShyHZrs5RTdKUsLlveeON3+6JNNfeWCbKwJruUgKhYmD76M8xyt5QOe6p+nYr2IRbZZ
-         wCcg==
+        bh=JCxsh3I71MO9MdFKz9p71lP4556HJg9lXdL+u+fWGmQ=;
+        b=X7JlXllMMT20TYHsn7EjWWtoeWkcS64m/hlLpthpPj73hygbVh7Lfkhlp18TcJrPbx
+         q7cjk4jnwHxrZbpv60yH6lTh3l3mV4jt2XvuMvmppeiR1zkTk9NtUrfoWkhJrATExjQT
+         1BeDpEepgLtnzp8ANpwEt8sWOz4uE/WyJKvghPWb28T4dLTVyGS5y0Jn435jyMKedc24
+         zCBC4iW01c1640jzXocmL7EIYUOzZtYFKXwbgIsdhkEF6sLFFogFS0oiur42i+UILZPQ
+         jX6J7xJxEv+JfUti53tKxvljUaPEZWIOqjUTsBz0kxbQjXDVjHQze6jog2X4ZYpUJ+IZ
+         yIHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278448; x=1797883248;
+        d=1e100.net; s=20260707; t=1797278600; x=1797883400;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XUFk/PW6JVGODPYPbZKtYwgH+CCC238G8iYyQoUGQMs=;
-        b=v1mhIrC0UHX0GOhW00OCMdnDyRVP9nlakgAcKpXBvRDLBKn/0csfOEvBxwQnOKmvmL
-         sLSytOWtJlAKls6EYoltw5AztR8HO+Hs/TeP2zutZ/H/M4ee2N93SQlzI5JGn3qpMaMj
-         G9D8BqqlUUtv4SINxN1NlKcC8SDoxHFWa/uB2JarskeRg0ylkKFt0mOnzhOG6qxpfDmK
-         30hYQuaz3Ap4o04g0F9u8OoAPt5FeImg2xrROEBIj23S9QxXxRQ5nxn4bx18Crr+slwv
-         bfSIgjhkZVRO+BUNTI1Nwr8Pt6nZMwhCgDhtvnGDeNBCGAhR85+ySoNyeFjHoHGK+TRg
-         Irjg==
-X-Forwarded-Encrypted: i=1; AL+hErG9egI+T1JHd/T0BvURwhDtTpTcx5/dqN5Bq4FUtlEdMCkcFYXktQnWU08CG5cG0edjectkSpyxfY8GMQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdgD6WWjerh78bO1j+mK/bAqol2duBtTPqGNblwNs745nf3FVU
-	PA5xtqYGDISNZOjdeg9Ck/1bhCkVK2oHXy970j4OS+I/TxuD1EacLFMW7j4HunpK+xs=
-X-Gm-Gg: AZFdTZdc7P8tSmOKx1BAMikoWS0fqGqhC+yjJ1xB5o8SRPkqiBOenSnoin7eZ3XQB8C
-	1OgfPk52AD79M5DJV8fzvpERGTKd3JxLNj37WDLamfJAJeODq+v9EWZE7wQ1Lom0r2/tMNmcm4+
-	71jz7X76Ns7v9T8N10Xa8mz47a6V3niXYnqAN2869Wf3zXgFi89IMIAD8zALAOS8+ZapLeG41YL
-	s7iTqCjyukspFXglS8nBlXqxWYtqnYxSn4juFg8m+SGSBrHo61v1qboVerFlnbEyVnWUZFKfSJE
-	p4FkSdIiHhOuMBmCc61nsC+v6cEb6/eatDvbrj5DHNvQLET4QWrmJXdGn5IXiQZ3Xbh9i52T1H3
-	gJqgq9DYpo/emt18MawJQCgEkGshiuabiaSf1BpNzSAoocUGLfc9H8KLO1rdoNDi8Aor5so0hx7
-	x60YhJzvGzuu9MAl8A9rlAHZhXVF+h26M+spxgi0y3HLLTHfuITse3LCWCqLNydnlsUgNocZ0Jg
-	zklTZ9Y/MaY+DRNVa2nhi13SG2YRvB5s5qRjXTaIZs2yT4c+43lkZLwLevDPNIoz6lsZ3G4dNHq
-	joHzjzpihIVKvuK34BRrFzU=
-X-Received: by 2002:a05:6402:e81:b0:6c6:2dec:7017 with SMTP id 4fb4d7f45d1cf-6c62dec764cmr2191877a12.14.1797278447469;
-        Mon, 14 Dec 2026 12:00:47 -0800 (PST)
+        bh=JCxsh3I71MO9MdFKz9p71lP4556HJg9lXdL+u+fWGmQ=;
+        b=W/MMoe1W8dTQoslxiWB2UWkIvtazRmKtVFj0z7u5N7RLlnnD+Imrf1zmvvNIDqD4bR
+         hhueA+2/OCW0h4So/XaXUanKjSOc+dcN7MfhppsWPYhs5m5mp58TYRlwJ0ZahKwiTZCh
+         9ktn3paZ5SmOUaFJPfKyk7Rs9ExToa//3wUqueusZpAYIv47vZsSWVVPI7IeHHiuppDR
+         o1Ko9NUM8qCXj3zVia7GtmnSrI+vVrxtbyonNUbuQaymMl0HwVTDLqqim144XR9aXgwM
+         C+LorypLo9jeJsAsd3XzQmjkCR7/IBuPrhjRnqRiSyb+SdQ14S3l1geIPbK0j7fFB14P
+         gScw==
+X-Forwarded-Encrypted: i=1; AL+hErHnprHmXldMQ12Jp2wKZjHJXb4fiIBtpgf01f7zc7Y9bvq88WKCij/GoMQrGYPsPD5xmoG7yHd8Nmqf/g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8k0p620X2Zha0Go3NNh2RxNaT5Cok8KO9/xL1pu00EaIVZ6dpp
+	uveE9WhWITGTtVn+ApG8g5p89LG8B1fjBLlMnJHtmBRBLjSr3HaGfFh1c8xZkGeuC89ipqITq3y
+	fP2w6Vs7QqA==
+X-Gm-Gg: AZFdTZfkQBrSNSmzeb4FgyyaJkOM1A0RkgAAHo8e3QhB+pdTEzniRVdO5H0pO1SQVMB
+	ZvXS7NtqK+9wWCQzq9mrk04Ip9PTMrs+ttCu0PpJ4KQPI7lZ6tHvdLM76hDS+DetKvC1OL2nfsA
+	UB0BDvOXXjh9qmQoYLpkOj+HzEgjHq3ySclmZFDtnJ7UQVK2vT8w58v9aZf+MwOolTcDLveNTM4
+	bRyHTP30azPm0xqVHqSyYtRI4drjB2QLtDXiLuRrc/DglVJynzgLIwASOxGC8991dKSpho4gU0P
+	UruAZr2moKcZ9ef1chMsfkVujHvlTYpA7HLhxo+huAfhkk9HILY16UJP+/WwNeDlJIY16jfn0T0
+	qaq3I33zNSy9ZTzlmIhk9W/DIvvjWGfhw36Fen0LBMz4tOG1T4bNnxdYqSPfIuZOZucaw4HtBqH
+	NOhA9Hr7xaMMcxqP6BDqWmGOO57Etcq2RWVglQLBiYQOBiIoI2MMqkn04kSnLh2pX5IXUU0tKnQ
+	xdtSX21TlWnTfWPFt6P0FeEWjdWGZXPJJbDCQvq3CgZZkGVgkhxD0PekhbCDHFnBS7MH2TsDuIQ
+	xmgX2kJ3XE0vfvWx+dVbGw==
+X-Received: by 2002:a05:600d:82f1:b0:4bd:812a:58f with SMTP id 5b1f17b1804b1-4bd812a071emr91691785e9.4.1797278600184;
+        Mon, 14 Dec 2026 12:03:20 -0800 (PST)
 Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba964sm51780885ad.75.2026.12.14.12.00.45
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535d066sm4346413b3a.37.2026.12.14.12.03.17
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 12:00:46 -0800 (PST)
-Message-ID: <ddc70a21-8be1-4905-bd46-4f502031d416@suse.com>
-Date: Tue, 15 Dec 2026 06:30:42 +1030
+        Mon, 14 Dec 2026 12:03:19 -0800 (PST)
+Message-ID: <0b2b1f25-b1ae-4f71-8014-35da6b679f52@suse.com>
+Date: Tue, 15 Dec 2026 06:33:15 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,10 +93,11 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: clear eb writeback flag before writeback tag in
- the buffer_tree
+Subject: Re: [PATCH v3] btrfs: fix delalloc handling on error in
+ nocow_one_range()
 To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <f72d442b1dbd12dbeed6ec51873b1fbe6b77e201.1797276428.git.fdmanana@suse.com>
+References: <325279265186ab90a3ecf5dad0a501c8ba71f185.1797257037.git.fdmanana@suse.com>
+ <70cd8b81717c3a17a8031b29551ed14d6cc83427.1797266423.git.fdmanana@suse.com>
 Content-Language: en-US
 From: Qu Wenruo <wqu@suse.com>
 Autocrypt: addr=wqu@suse.com; keydata=
@@ -122,99 +124,123 @@ Autocrypt: addr=wqu@suse.com; keydata=
  0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
  os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
  UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <f72d442b1dbd12dbeed6ec51873b1fbe6b77e201.1797276428.git.fdmanana@suse.com>
+In-Reply-To: <70cd8b81717c3a17a8031b29551ed14d6cc83427.1797266423.git.fdmanana@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/15 05:58, fdmanana@kernel.org 写道:
+在 2026/12/15 03:11, fdmanana@kernel.org 写道:
 > From: Filipe Manana <fdmanana@suse.com>
 > 
-> We have the following race:
+> In nocow_one_range() if we fail before creating the ordered extent, we
+> end up having two problems:
 > 
->    Task A (fs_info->endio_meta_workers)       Task B (close_ctree)
->    ---------------------------                --------------------
->    end_bbio_meta_write()
->      for each folio in eb:
->        btrfs_meta_folio_clear_writeback()
->      buffer_tree_clear_mark(eb,
->        PAGECACHE_TAG_WRITEBACK)
->                                               btrfs_commit_super()
->                                                 btrfs_commit_transaction()
->                                                   btrfs_btree_wait_writeback_range()
->                                                     -> PAGECACHE_TAG_WRITEBACK is
->                                                        clear, misses eb
->                                               invalidate_and_check_btree_folios()
->                                                 invalidate_inode_pages2()
->                                                   folio_wait_writeback() -> no-op
->                                                   try_release_extent_buffer()
->                                                     -> EXTENT_BUFFER_WRITEBACK is
->                                                        still set, returns 0 (-EBUSY)
->                                                 xa_for_each(&fs_info->buffer_tree)
->                                                   -> extent_buffer_under_io(eb) is
->                                                      true -> btrfs_warn() and
->                                                      WARN_ON_ONCE()
->      clear_and_wake_up_bit(
->        EXTENT_BUFFER_WRITEBACK, &eb->bflags)
+> 1) We leak space in the inode's block reserve.
+>     This is because when we don't have an ordered extent, which after
+>     decrementing outstanding_extents releases space reserved in the
+>     inode's block reserve with btrfs_delalloc_release_metadata() when
+>     btrfs_remove_ordered_extent() is called, we are not passing
+>     EXTENT_CLEAR_META_RESV to extent_clear_unlock_delalloc() so when
+>     it enters btrfs_clear_delalloc_extent(), it skips its call to
+>     btrfs_delalloc_release_metadata(), leaking space in the inode's
+>     block reserve.
 > 
-> Fix this by chaning end_bbio_meta_write() to clear EXTENT_BUFFER_WRITEBACK
-> from the eb right before clearing PAGECACHE_TAG_WRITEBACK from buffer_tree
-> and do both operations while holding the fs_info->buffer_tree lock.
+> 2) We are not freeing qgroup data space.
+>     When we create an ordered extent for a nocow (or prealloc) write,
+>     we release the qgroup data space when creating the ordered extent
+>     in alloc_ordered_extent(). So if we fail before entering
+>     alloc_ordered_extent(), we never free qgroup data space.
+> 
+> Fix these by doing the following:
+> 
+> 1) Pass EXTENT_CLEAR_META_RESV to extent_clear_unlock_delalloc() if we
+>     were not able to create the ordered extent.
+> 
+> 2) Explicitly call btrfs_qgroup_free_data() if we don't have an ordered
+>     extent.
 > 
 > Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Link: https://lore.kernel.org/linux-btrfs/20261213062324.3679300-1-cucdylandeng@gmail.com/
+> Link: https://lore.kernel.org/linux-btrfs/20261213082708.3761726-1-cucdylandeng@gmail.com/
+> Fixes: 13141df705b7 ("btrfs: make nocow_one_range() to do cleanup on error")
 > Signed-off-by: Filipe Manana <fdmanana@suse.com>
 
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 
 Thanks,
 Qu
+
 > ---
->   fs/btrfs/extent_io.c | 24 +++++++++++++++++++++++-
->   1 file changed, 23 insertions(+), 1 deletion(-)
 > 
-> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index 47b7d80b880e..143343abef80 100644
-> --- a/fs/btrfs/extent_io.c
-> +++ b/fs/btrfs/extent_io.c
-> @@ -2389,6 +2389,9 @@ static struct extent_buffer *find_extent_buffer_nolock(
->   static void end_bbio_meta_write(struct btrfs_bio *bbio)
->   {
->   	struct extent_buffer *eb = bbio->private;
-> +	struct btrfs_fs_info *fs_info = eb->fs_info;
-> +	XA_STATE(xas, &fs_info->buffer_tree, eb->start >> fs_info->nodesize_bits);
-> +	unsigned long flags;
+> V3: Address one more issue reported by Sashiko.
+> V2: Free qgroup data before unlocking range (Sashiko).
+> 
+>   fs/btrfs/inode.c | 30 +++++++++++++++++++-----------
+>   1 file changed, 19 insertions(+), 11 deletions(-)
+> 
+> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+> index 9f75a0bef4e4..53853407c037 100644
+> --- a/fs/btrfs/inode.c
+> +++ b/fs/btrfs/inode.c
+> @@ -1915,6 +1915,7 @@ static int nocow_one_range(struct btrfs_inode *inode, struct folio *locked_folio
+>   	struct btrfs_ordered_extent *ordered = NULL;
+>   	const u64 len = nocow_args->file_extent.num_bytes;
+>   	const u64 end = file_pos + len - 1;
+> +	u32 clear_bits = EXTENT_LOCKED | EXTENT_DELALLOC | EXTENT_CLEAR_DATA_RESV;
+>   	int ret = 0;
 >   
->   	if (bbio->bio.bi_status != BLK_STS_OK)
->   		set_btree_ioerr(eb);
-> @@ -2401,8 +2404,27 @@ static void end_bbio_meta_write(struct btrfs_bio *bbio)
->   	for (int i = 0; i < num_extent_folios(eb); i++)
->   		btrfs_meta_folio_clear_writeback(eb->folios[i], eb);
+>   	btrfs_lock_extent(&inode->io_tree, file_pos, end, cached);
+> @@ -1943,11 +1944,6 @@ static int nocow_one_range(struct btrfs_inode *inode, struct folio *locked_folio
+>   	}
 >   
-> -	buffer_tree_clear_mark(eb, PAGECACHE_TAG_WRITEBACK);
-> +	/*
-> +	 * Clear EXTENT_BUFFER_WRITEBACK before PAGECACHE_TAG_WRITEBACK while
-> +	 * holding the buffer_tree lock:
-> +	 *
-> +	 * 1) btrfs_btree_wait_writeback_range() scans buffer_tree by
-> +	 *    PAGECACHE_TAG_WRITEBACK under RCU. Clearing the flag (with the
-> +	 *    barrier in clear_and_wake_up_bit()) before clearing the xarray
-> +	 *    mark ensures a waiter that misses @eb in buffer_tree always sees
-> +	 *    EXTENT_BUFFER_WRITEBACK already cleared.
-> +	 *
-> +	 * 2) Holding the xarray lock prevents release_extent_buffer() from
-> +	 *    erasing and freeing @eb and prevents lock_extent_buffer_for_io()
-> +	 *    from setting PAGECACHE_TAG_WRITEBACK for a new writeback before we
-> +	 *    clear the old mark.
-> +	 */
-> +	xas_lock_irqsave(&xas, flags);
-> +	xas_load(&xas);
->   	clear_and_wake_up_bit(EXTENT_BUFFER_WRITEBACK, &eb->bflags);
-> +	xas_clear_mark(&xas, PAGECACHE_TAG_WRITEBACK);
-> +	xas_unlock_irqrestore(&xas, flags);
+>   	if (btrfs_is_data_reloc_root(inode->root)) {
+> -		/*
+> -		 * Errors are handled later, as we must prevent
+> -		 * extent_clear_unlock_delalloc() in error handler from freeing
+> -		 * metadata of the created ordered extent.
+> -		 */
+>   		ret = btrfs_reloc_clone_csums(ordered);
+>   		if (ret < 0)
+>   			goto error;
+> @@ -1955,11 +1951,24 @@ static int nocow_one_range(struct btrfs_inode *inode, struct folio *locked_folio
+>   
+>   	btrfs_put_ordered_extent(ordered);
+>   	extent_clear_unlock_delalloc(inode, file_pos, end, locked_folio, cached,
+> -				     EXTENT_LOCKED | EXTENT_DELALLOC |
+> -				     EXTENT_CLEAR_DATA_RESV, 0);
+> +				     clear_bits, 0);
+>   	return ret;
+>   
+>   error:
+> +	if (IS_ERR_OR_NULL(ordered)) {
+> +		/*
+> +		 * No ordered extent was created, so we must release the
+> +		 * delalloc metadata ourselves.
+> +		 */
+> +		clear_bits |= EXTENT_CLEAR_META_RESV;
+> +		/*
+> +		 * If btrfs_alloc_ordered_extent() failed, it has already freed
+> +		 * the qgroup data.
+> +		 */
+> +		if (!ordered)
+> +			btrfs_qgroup_free_data(inode, NULL, file_pos, len, NULL);
+> +	}
 > +
->   	bio_put(&bbio->bio);
->   }
->   
+>   	/*
+>   	 * Clear EXTENT_DELALLOC (decrementing outstanding_extents) and finish
+>   	 * folio dirty/writeback state before marking the ordered extent
+> @@ -1970,10 +1979,9 @@ static int nocow_one_range(struct btrfs_inode *inode, struct folio *locked_folio
+>   	 * released.
+>   	 */
+>   	extent_clear_unlock_delalloc(inode, file_pos, end, locked_folio, cached,
+> -				     EXTENT_LOCKED | EXTENT_DELALLOC |
+> -				     EXTENT_CLEAR_DATA_RESV,
+> -				     PAGE_UNLOCK | PAGE_START_WRITEBACK |
+> -				     PAGE_END_WRITEBACK);
+> +				     clear_bits, PAGE_UNLOCK |
+> +				     PAGE_START_WRITEBACK | PAGE_END_WRITEBACK);
+> +
+>   	if (!IS_ERR_OR_NULL(ordered)) {
+>   		btrfs_finish_ordered_extent(ordered, file_pos, len, false);
+>   		btrfs_put_ordered_extent(ordered);
 

@@ -1,80 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220255;
-	b=n25/jpPJ9YoUUW1wYLMxINNk9NsKUod0xCj8WC5wrzQg38HEKCnlGRHfzAYp8az+6xtM
-	 /FER8Cn4G+BHhNAbiYW8faePT1wuo2+ymdpfdqXWBo4QxUufOqSirArFhzJCaGorwsLt7
-	 tKJH2iYxzR8SB2HbfLVEh37uCK1+pTMnAJJVY/jy6h/fJnkZ6uhkh9BWkPrbJzWSbIcMb
-	 nS4PCrkitlYNd4J6db6pCd5y2aHUX9fNux0M07P0t4e8rr5xl2kBe0FyYdXZyrpEO9RrX
-	 LoCgXOcX1v+kXWikE89jGq6QG/cfpCzDmVQ+xObPQGIOTUgCSmmFz+uMX85u/GupT8g==
+	t=1797220257;
+	b=mdebfdE6NztmRynoEJjyWLQzHDDJfTW4I8xtav7nGR1EOxhdBy7PCDoALgONCstQvE3b
+	 b7vodY6NqaWZzB8KTos5VZT287CagpYC1d5jY85OUam5KrWGn0/g51ZJ9J2Y4wFRsfd/6
+	 jDMhHckYtKqCUIPSKrHUOSuBQbE7dHVGLSRn0O/cTiL0CjuteKqQdCWidtkgF+wYYHnW4
+	 ZY1xTLkvoFedsalGbH2M33q6sigTu+LIyn3cavoI2xMdhEQBoLS6S8uEFJech+aYN0xFY
+	 LZAo6LSgFl7PXUBahwqwKvI3W/YoOlGD104wliHmKz9f+rot4frD2/h6fDhItlexycQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220257;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
-	 X-Spam-Level;
-	bh=LIA5JAmGQSAh87GPV14BwIrKtK+ZnhQcPysRX+MgtFU=;
-	b=fFo7AO5UjaKoKjnJGWNLC0ezjOX0xhMqrxDbwWd068b9ni1DW7/TqWN2JYu4S8wE6b7l
-	 lxFXgp2FKnxHPDMTk5Xk3A6UfpJLi60yuZp9UPMGqZpXF+IOxc5LxWE5orQBJM+NM23pD
-	 A/ky5J84I+pGBgG/BMorZaoc35aitJnuwPXCglfsdrHxUAYQtlk7/PPt2IL0vLNUPHr44
-	 nP1Oc8SP/IsuARxzq2CeF2dqgOO+UPGCPdnratQ9j17POTHqpmteaRU77UETk8ZPkRWp/
-	 +hI7jCwPb4xmjZdgkKjbmYN6as95Yz+ER/oYnNE99jCPD86GHt+kmvrGHOsKsztCngw==
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=ovRfsKIkOX9qkeKazn5Ku6V0hTYOXBbiQZ9S9Pvw2/k=;
+	b=ogzojXU6GiFcKjz3knbkhltdpbGTNyFyDVJhzRSefwtSLvdtd19PgCN1D7cq3eVI2JpV
+	 EwXKHkTpuZ4GaxmC4nRfQxVcGhr376zRGsB0sO4v8yovJt5KLiC48y434vp2nohXw5eK0
+	 6pvuRluRwUpUznvBChI9i/mAknJ47SESPsiIndame5x8RzYufE6gBnzZZipZuajObCvCI
+	 sV8eObdhl0gRQHsrnpl4k6ErVH2GIZSwrMGn8Pj4mkRFm0s8pkvig+rxlGZ3/oKZrwQ9P
+	 Teejx7BRiGLstBLOPN4XfaHaQLkunxDtNmFtbdYSeCvHN310drM19Ky6mMJOv/DFwNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZhF18JAd;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZhF18JAd;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FwSjH6Ff;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FwSjH6Ff;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF3E606A327
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF3E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD0F606A32C
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD0F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZhF18JAd;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZhF18JAd
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FwSjH6Ff;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=FwSjH6Ff
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 01697227A6
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:46 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 75093227E6
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797220246; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=LIA5JAmGQSAh87GPV14BwIrKtK+ZnhQcPysRX+MgtFU=;
-	b=ZhF18JAdD9kv1ZeX4RpvXPhAL+kgw0JfDc5KmXPVgDDtMKLoQmBoEiAWG8STDMdMCEbKaI
-	DUX3lA82Gi2D+z9gvOSUu3z9bQfkGgKBK3ioC5A+x1idpNewrV9O6ldqxImi955uFnQ2X4
-	5H4avB6sySP6ODRakK2gwxEXDdinnIk=
+	t=1797220254; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovRfsKIkOX9qkeKazn5Ku6V0hTYOXBbiQZ9S9Pvw2/k=;
+	b=FwSjH6FfEvHYV54LqkGgh0ZLfxPYnV69jBpFCj41UZuR0cfsZ/bSiggx9EMd/j0C+T4KJ9
+	nQgoVFpG1fvdbdOVKEB57eeYc/pdqS6WHw7IsweXxQhHoM5wvHB5S0R5h8hoomGLONAXNO
+	sOlZxxyV447gcLDH55gdQlSOzCZKJ7Q=
 Authentication-Results: smtp-out1.suse.de;
-	none
+	dkim=pass header.d=suse.com header.s=susede1 header.b=FwSjH6Ff
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797220246; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=LIA5JAmGQSAh87GPV14BwIrKtK+ZnhQcPysRX+MgtFU=;
-	b=ZhF18JAdD9kv1ZeX4RpvXPhAL+kgw0JfDc5KmXPVgDDtMKLoQmBoEiAWG8STDMdMCEbKaI
-	DUX3lA82Gi2D+z9gvOSUu3z9bQfkGgKBK3ioC5A+x1idpNewrV9O6ldqxImi955uFnQ2X4
-	5H4avB6sySP6ODRakK2gwxEXDdinnIk=
+	t=1797220254; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovRfsKIkOX9qkeKazn5Ku6V0hTYOXBbiQZ9S9Pvw2/k=;
+	b=FwSjH6FfEvHYV54LqkGgh0ZLfxPYnV69jBpFCj41UZuR0cfsZ/bSiggx9EMd/j0C+T4KJ9
+	nQgoVFpG1fvdbdOVKEB57eeYc/pdqS6WHw7IsweXxQhHoM5wvHB5S0R5h8hoomGLONAXNO
+	sOlZxxyV447gcLDH55gdQlSOzCZKJ7Q=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B95801344F
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:44 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E851E1344F
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:52 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Q5PpBZRnH2v/DAAAD6G6ig
+	id Q5PpBZRnH2v/DAAAD6G6ig:T6
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:44 +0000
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:52 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v8 0/6] btrfs: delay compression to bbio submission time
-Date: Mon, 14 Dec 2026 14:20:05 +1030
-Message-ID: <cover.1797220143.git.wqu@suse.com>
+Subject: [PATCH v8 5/6] btrfs: implement uncompressed fallback for delayed bbio
+Date: Mon, 14 Dec 2026 14:20:10 +1030
+Message-ID: <2f60dc594e10db4bb93d95f63ca98cbfb3ff304a.1797220143.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797220143.git.wqu@suse.com>
+References: <cover.1797220143.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,227 +92,243 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00];
+X-Rspamd-Queue-Id: 75093227E6
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
 	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
+	MX_GOOD(-0.01)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.com:dkim];
 	TO_DN_NONE(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
-X-Spam-Flag: NO
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_COUNT_TWO(0.00)[2];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_TRACE(0.00)[suse.com:+]
 X-Spam-Level: 
+X-Spam-Score: -12.01
 
-[CHANGELOG]
-v8:
-- Rebased to the lateset for-next
-  Some minor conflicts due to recent ordered extent changes
+When compression fails (either bad ratio, fragmented free space) we have
+to fall back to uncompressed writes.
 
-- Fix a missing lockdep acquire for the parent OE
-  Where we didn't call btrfs_lockdep_acquire() for the parent OE.
+The uncompressed fallback is mostly the same as cow_file_range() but
+with some changes:
 
-- Only account the parent OE for ordered_bytes
-  To avoid double accounting.
-  Although I think this should not be a huge problem.
+- Endio function is slightly different from the compressed path
+  Only in the folio freeing handling.
 
-- Add small comments to address the false alerts from older Sashiko
-  Although I believe the older comments are not completely false alerts,
-  as at that time we indeed had some problems racing between OE and
-  incoming buffered writes.
+- Uncompressed fallback error handling
+  Since at this stage, the folios already have WRITEBACK flag set, we do
+  not need to do the usual page unlock/end writeback, but just free the
+  reserved space and call it a day.
 
-v7:
-- Fix the error handling of run_delalloc_delayed()
-  Again exposed by Sashiko and looks correct.
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+ fs/btrfs/inode.c | 164 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 162 insertions(+), 2 deletions(-)
 
-  Where other delalloc functions all lock the whole range, then alloc
-  EM/OEs with extent locked.
-  And the error handling is already assuming the full range has extent
-  lock held.
-
-  Follow the common behavior by locking the whole range first.
-
-v6:
-- Fix a bitmap race which is not protected
-  This is reported by Sashiko and looks correct.
-
-  There can be multiple bios submitted for the same delayed OE.
-  Thus the child_cleanup_bitmap needs to be protected from races.
-
-  Re-use btrfs_inode::ordered_tree_lock to prevent race.
-
-- Release qgroup reserved space on error path
-
-- Release EXTENT_DELALLOC_NEW and EXTENT_DEFRAG flags on error path
-
-- Call btrfs_drop_extent_map_range() during error handling
-  The point here is even if we failed to create the real child EM, there
-  is still a delayed EM created at run_delalloc_delayed().
-
-  Since the parent OE cleanup will not cover the error range, we also
-  need to drop the delayed EM.
-
-- Drop a duplicated xmpchg() call
-  btrfs_bio_end_io() is already doing it for us.
-
-The remaining comments from Sashiko are incorrect:
-
-- Double metadata delalloc releaseing
-  The out_free_reserve tag of try_submit_compressed() is only reached
-  when an error happens before an OE created.
-  So there is no child OE to do the cleanup. Furthermore
-  btrfs_removed_ordered_extent() won't release metadata on delayed
-  parent OE.
-
-  Thus the situation mentioned in the review is incorrect.
-
-- Data space leak
-  The data space is already converted from bytes_may_use to
-  bytes_reserved at a succesful btrfs_reserve_extent().
-
-  And later on error path btrfs_free_reserved_extent() will decrease
-  bytes_reserved.
-  Furthermore no parent OE will cleanup the range, so there is no
-  leak on data reserved space.
-
-  Although the io tree bits (EXTENT_DELALLOC_NEW and EXTENT_DEFRAG) is
-  still leaking.
-
-v5:
-- Fix an error handling path when compression writes failed after reserved
-  data extents
-  The current fallback behavior is different than the old async path,
-  and can lead to reserved space inbalance.
-
-  Follow the old async behavior that if an error is hit after reserved
-  a data extent, error out without falling back to uncompressed writes.
-
-- Fix an error handling path that both parent and failed child OEs are
-  doing the same cleanup twice
-  If a delayed child OE range hits some critical error without creating
-  an OE, e.g. failed to allocate the child OE itself, the child OE range
-  will be cleaned up.
-
-  But later parent OE will also cleanup any range that has no child OE,
-  it will clean the range again.
-
-  Fix it by changing the btrfs_ordered_extent::child_bitmap to
-  child_cleanup bitmap, which is initialized to all 1 when allocating
-  the OE, then cleared when:
-  * A new child OE is added
-  * A child OE range is already cleaned up
-    In either try_submit_compressed() or
-    submit_one_uncompressed_range().
-
-  So that the parent OE cleanup will skip any range that is covered by
-  an child OE or already cleaned up.
-
-- Fix reserved metadata space leak in child OE error path
-  If the child OE range failed to allocate an OE, the reserved metadata
-  space is not released, thus will require manual cleanup.
-
-- Fix a lockdep warning where the aquire and release is not paired
-
-- Mark the mapping as error when end_bbio_delayed() hit an error
-  To follow end_bbio_data_write().
-
-v4 RESEND:
-- Fix a conflict due to some rewording in for-next
-  Which prevents Sashiko to review the series.
-
-v4:
-- Fix a possible write path deadlock during reclaim
-  The delayed_bio_private structure is allocated during writeback, it
-  needs GFP_NOFS to avoid deadlock.
-
-- Use a dedicated workqueue for WQ_MEM_RECLAIM ability
-
-v3:
-- Various fixes to error handling
-  Mostly reported by LLM.
-
-- Use delayed bbios' pending_io to tracking child bbios
-  Which reduces the structure size of delayed_bio_private.
-
-- Extra full sync requirement for delayed writes
-  To avoid fast sync path to grab a delayed OE, which has no reliable
-  on-disk bytenr.
-
-v2:
-- Rebased to the latest for-next branch
-  Several minor conflicts:
-  * The removal of folio ordered flag
-  * The refactor of btrfs_mod_oustanding_extents()
-
-- Fix a random failure in btrfs/260
-  It turns out that the original filemap_flush() only triggers writeback
-  of dirty pages, but since our new compression happens after the bios
-  are submitted, there can be a race between inode->defrag_compression
-  clearing and compression path reading inode->defrag_compression.
-
-  This can cause btrfs to use the mount option other than the specified
-  defrag compression algo to do the compression.
-
-  Fix it by using filemap_write_and_wait_range(), which also avoids the
-  quirky double flush behavior.
-  
-- Fix a use-after-free bug where bio->bi_status is accessed after
-  bio_put()
-
-- Remove a mapping_set_error() call when try_submit_compressed() failed
-  As we still have uncompressed fallback, we should not set the mapping
-  as error.
-
-- Drop all allocated OEs along with the extent maps when
-  run_delalloc_delayed() failed
-  
-- Slightly reword the cover letter
-
-PoC->v1:
-- Fix the ordered extent leak caused by incorrect ref count of child OEs
-- Fix the reserved space leakage in ranges without a real OE
-- Fix the hang caused by incorrect extent lock/unlock pair
-  All exposed by fsstress runs
-
-- Fix the OE range check in btrfs_wait_ordered_extents() that affects
-  snapshot creation
-  All exposed by fstests runs
-
-
-Qu Wenruo (6):
-  btrfs: add delayed ordered extent support
-  btrfs: add skeleton for delayed btrfs bio
-  btrfs: introduce the skeleton of delayed bbio endio function
-  btrfs: introduce compression for delayed bbio
-  btrfs: implement uncompressed fallback for delayed bbio
-  btrfs: enable experimental delayed compression support
-
- fs/btrfs/bio.c          |   1 +
- fs/btrfs/bio.h          |   7 +
- fs/btrfs/btrfs_inode.h  |   3 +
- fs/btrfs/defrag.c       |  27 +-
- fs/btrfs/disk-io.c      |   8 +-
- fs/btrfs/extent_io.c    |  36 ++-
- fs/btrfs/extent_map.h   |   9 +-
- fs/btrfs/fs.h           |   5 +
- fs/btrfs/inode.c        | 607 +++++++++++++++++++++++++++++++++++++++-
- fs/btrfs/ordered-data.c | 180 +++++++++---
- fs/btrfs/ordered-data.h |  28 ++
- 11 files changed, 853 insertions(+), 58 deletions(-)
-
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index bac12c7a5abd..81632167233b 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -7904,10 +7904,159 @@ static int try_submit_compressed(struct btrfs_bio *parent)
+ 	return ret;
+ }
+ 
++static void end_bbio_delayed_uncompressed(struct btrfs_bio *bbio)
++{
++	struct delayed_bio_private *dbp = bbio->private;
++	struct btrfs_bio *parent = dbp->delayed_bbio;
++	struct folio_iter fi;
++
++	bio_for_each_folio_all(fi, &bbio->bio)
++		folio_put(fi.folio);
++	btrfs_bio_end_io(parent, bbio->bio.bi_status);
++	bio_put(&bbio->bio);
++}
++
++static struct btrfs_bio *child_bbio_from_page_cache(struct btrfs_bio *parent,
++						    u64 fileoff, u32 len)
++{
++	struct btrfs_inode *inode = parent->inode;
++	struct btrfs_fs_info *fs_info = inode->root->fs_info;
++	struct address_space *mapping = inode->vfs_inode.i_mapping;
++	struct btrfs_bio *bbio;
++	struct folio_iter fi;
++	u64 cur = fileoff;
++	int ret;
++
++	bbio = btrfs_bio_alloc(len >> fs_info->sectorsize_bits, REQ_OP_WRITE,
++			       inode, fileoff, end_bbio_delayed_uncompressed,
++			       parent->private);
++
++	while (cur < fileoff + len) {
++		struct folio *folio;
++		u32 cur_len;
++		bool queued;
++
++		folio = filemap_get_folio(mapping, cur >> PAGE_SHIFT);
++		if (IS_ERR(folio)) {
++			ret = PTR_ERR(folio);
++			goto error;
++		}
++		cur_len = min_t(u64, folio_next_pos(folio), fileoff + len) - cur;
++		queued = bio_add_folio(&bbio->bio, folio, cur_len,
++				    offset_in_folio(folio, cur));
++		/* There should be enough slots for the bio. */
++		if (WARN_ON(!queued)) {
++			ret = -EIO;
++			folio_put(folio);
++			goto error;
++		}
++		cur += cur_len;
++	}
++
++	return bbio;
++error:
++	bio_for_each_folio_all(fi, &bbio->bio)
++		folio_put(fi.folio);
++	bio_put(&bbio->bio);
++	return ERR_PTR(ret);
++}
++
++static int submit_one_uncompressed_range(struct btrfs_bio *parent, struct btrfs_key *ins,
++					 struct extent_state **cached, u64 file_offset,
++					 u32 num_bytes, u64 alloc_hint, u32 *ret_alloc_size)
++{
++	struct btrfs_inode *inode = parent->inode;
++	struct btrfs_root *root = inode->root;
++	struct btrfs_fs_info *fs_info = root->fs_info;
++	struct btrfs_ordered_extent *ordered;
++	struct btrfs_file_extent file_extent;
++	struct btrfs_bio *child = NULL;
++	struct extent_map *em;
++	u64 cur_end;
++	u32 cur_len = 0;
++	int ret;
++
++	ret = btrfs_reserve_extent(root, num_bytes, num_bytes, fs_info->sectorsize,
++				   0, alloc_hint, ins, true, true);
++	if (ret < 0)
++		return ret;
++
++	cur_len = ins->offset;
++	cur_end = file_offset + cur_len - 1;
++
++	file_extent.disk_bytenr = ins->objectid;
++	file_extent.disk_num_bytes = ins->offset;
++	file_extent.num_bytes = ins->offset;
++	file_extent.ram_bytes = ins->offset;
++	file_extent.offset = 0;
++	file_extent.compression = BTRFS_COMPRESS_NONE;
++
++	btrfs_lock_extent(&inode->io_tree, file_offset, cur_end, cached);
++
++	child = child_bbio_from_page_cache(parent, file_offset, cur_len);
++	if (IS_ERR(child)) {
++		ret = PTR_ERR(child);
++		child = NULL;
++		goto free_reserved;
++	}
++
++	em = btrfs_create_io_em(inode, file_offset, &file_extent, BTRFS_ORDERED_REGULAR);
++	if (IS_ERR(em)) {
++		ret = PTR_ERR(em);
++		goto free_reserved;
++	}
++	btrfs_free_extent_map(em);
++	ordered = btrfs_alloc_ordered_extent(inode, file_offset, &file_extent,
++					     1U << BTRFS_ORDERED_REGULAR);
++	if (IS_ERR(ordered)) {
++		ret = PTR_ERR(ordered);
++		goto free_reserved;
++	}
++	btrfs_dec_block_group_reservations(fs_info, ins->objectid);
++	btrfs_unlock_extent(&inode->io_tree, file_offset, cur_end, cached);
++
++	child->ordered = ordered;
++	child->private = parent->private;
++	child->end_io = end_bbio_delayed_uncompressed;
++	child->bio.bi_iter.bi_sector = ins->objectid >> SECTOR_SHIFT;
++	atomic_inc(&parent->pending_ios);
++	btrfs_submit_bbio(child, 0);
++	*ret_alloc_size = cur_len;
++	return 0;
++
++free_reserved:
++	if (child) {
++		struct folio_iter fi;
++
++		bio_for_each_folio_all(fi, &child->bio)
++			folio_put(fi.folio);
++		bio_put(&child->bio);
++	}
++	/* Check the comments at end of try_submit_compressed(). */
++	btrfs_drop_extent_map_range(inode, file_offset, cur_end, false);
++	btrfs_qgroup_free_data(inode, NULL, file_offset, cur_len, NULL);
++	btrfs_dec_block_group_reservations(fs_info, ins->objectid);
++	btrfs_free_reserved_extent(fs_info, ins->objectid, ins->offset, true);
++	btrfs_delalloc_release_metadata(inode, cur_len, true);
++	btrfs_clear_extent_bit(&inode->io_tree, file_offset, cur_end,
++			       EXTENT_LOCKED | EXTENT_DELALLOC_NEW | EXTENT_DEFRAG,
++			       cached);
++	clear_cleanup_bitmap(parent->ordered, file_offset, cur_len);
++	ASSERT(ret != -EAGAIN);
++	return ret;
++}
++
+ static void run_delayed_bbio(struct work_struct *work)
+ {
+ 	struct delayed_bio_private *dbp = container_of(work, struct delayed_bio_private, work);
+ 	struct btrfs_bio *parent = dbp->delayed_bbio;
++	struct btrfs_key ins;
++	struct extent_state *cached = NULL;
++	const u32 uncompressed_size = bio_get_size(&parent->bio);
++	const u64 start = parent->file_offset;
++	const u64 end = start + uncompressed_size - 1;
++	u64 cur = start;
++	u64 alloc_hint;
+ 	int ret;
+ 
+ 	/* Parent OE must be set. */
+@@ -7917,8 +8066,19 @@ static void run_delayed_bbio(struct work_struct *work)
+ 	if (ret <= 0)
+ 		goto finish;
+ 
+-	/* Uncompressed fallback is not yet implemented. */
+-	ASSERT(0);
++	alloc_hint = btrfs_get_extent_allocation_hint(parent->inode, start,
++						      uncompressed_size);
++	while (cur < end) {
++		u32 cur_len;
++
++		ret = submit_one_uncompressed_range(parent, &ins, &cached,
++						    cur, end + 1 - cur,
++						    alloc_hint, &cur_len);
++		if (ret < 0)
++			goto finish;
++		cur += cur_len;
++		alloc_hint = ins.objectid + ins.offset;
++	}
+ 
+ finish:
+ 	/*
 -- 
 2.56.1
 

@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797220258;
-	b=A6vlWP1pV266Jly/hxHIn+zJ7kbUsdsdfBIDNevDJzZfMnvvdrLSNhYePSJQ/srnQhFT
-	 zcSahWdQmB/P3XwlK0qd1jBnFlOgCi0pcHsaHTow+08aGPfTu3PV7BEtFANdDyEyrMdGs
-	 M8rX3ZnjyDtID/u5+KMvgXVymkKL0yraBGdF/FM968KTo05EIsftHNYMcKuMlQ9PNR62b
-	 eL3/McH6bj45duYm15EmD7ggqvDNU2RtH4FbumkqBiCQ4LrPc+fQp9hQOf7o5rBovoTuO
-	 xcCvkitBJ9AtxUdLsmPlqRN42J3PgzYR+M7JtYsUjG0xHr1x0UTtrf518mgYhY9tH0Q==
+	b=uj0TBOcHEIK6fG8jmBbigqEnI20pBqIGl7C4/37smgJSpvUoqdFiWSbmL/zUexEKdu2W
+	 LmgvteAP2LxNvgpGsOWRcEelRIsYBziw2ZoJ89EG+LWnNp7R9kgtVrA+qkwnvd/TuIE3u
+	 IZX1OFYmpDoZLkfRZMJFwtQpHasP6jMm4YunkQ1JsrZcI9duoU2mB6n/yLeu62Q8pubzz
+	 LsiAL6ePxm8+FFneY6OWNKpZOpWCwxlOCHp3dEwArEEpkfEVnr3pPjBg8DMLtkhPRp8cc
+	 9Ge2kjrZVuk2JKXxscIIhsLGb7Eyv+1Wwi2CzhnalJ/+P80XgrnZYsjum7lBY/HA3Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797220258;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=iYQ/deRft3iSrQR7xqRbmYBvSr/ydbZsh7PUDjlQPj4=;
-	b=de9tZkehX0l/1w0s2hvtt2+I6LY7D4WlCPYULoNS/DyZhlTWTLiksuqHgbL7L65zECSi
-	 0SvAl+XE3CnUjSWVM26Z1yJsf8+MqhPbSLNX6hLK068tA9gLG9kGumgnwK0hW/AVbiMFh
-	 c30NHKqgwLyjoxwHvQlPAgSERCPBsg0qJsTP4Thm7/MT7weWt1J+p//Wm+9+rhHk40/oC
-	 +MdBMgGzRTH9TBhIuzTdidwhCY2QybYfKuO8u1X9eS7e07Djo9FXqnOQf2KUgihOop9pk
-	 FGPS2Z+DWYy0ZkqciOqoMFFgG7jsTXeI5kcFHceNMJlT9e0+rE+oTxVpghlXBCQKr9Q==
+	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=kNHyWHDC+hP4Hf89npZ4UA8BdUn6dqa/1QNwg+8GFeo=;
+	b=EfSCG1fdtS+vK/06MOehxd3qIVC4BP27YqGffE3KX1pWtUV4ggJmtPibrO3xvmd3CT5H
+	 F/z/zGYb/SizUubc7FgQ4k8vOvsZsULjfpnuuU5tVtQCMf0oA8GDN2aZ+xW49qrST0Sxa
+	 IOJW5wprZs0lmY1NRqRnIfftGo74x6U5cAJFdRaQuojNT9AYqb0qFSHqiGjwXENLjoNQ2
+	 TvCKruiG1u80PY8FAX5wctAWkKMpvVHTxDFKagowh2Lgi1HZ95DDlEPmudP/A4rxTvBgz
+	 oTu7C9L77nksACpf1C+kpNs8mdycTCOYyK+I8ZrlWzfZDWZVKpaveqHD0HQqcep+J1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6g9Z6RT;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6g9Z6RT;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=opQLN0q1;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=opQLN0q1;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74967606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60844606A329
 	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74967606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60844606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6g9Z6RT;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=n6g9Z6RT
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=opQLN0q1;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=opQLN0q1
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 56BE7227D3
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:49 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A662A20201
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797220249; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797220255; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iYQ/deRft3iSrQR7xqRbmYBvSr/ydbZsh7PUDjlQPj4=;
-	b=n6g9Z6RTwmuHvAAccfhg8hS6U54dgQrBQZycJbP4/7J5flw2CQVsefjVB4Szzq+KbgtUhW
-	eP5QZTXk6BBwfhHRVs8yyGMNTaW7J0/oymfEe54p2A/l7wgjhGyz+daWBMkNkW1Uv0s2Xo
-	FC7+lwvnhS+/iUV0ZVDa63vFH4W3BZI=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=n6g9Z6RT
+	bh=kNHyWHDC+hP4Hf89npZ4UA8BdUn6dqa/1QNwg+8GFeo=;
+	b=opQLN0q12/X25Rrbo6B+x4WSjl7w+YrCiTvPIBWlMjle/EJOHoGBMMBh/nyaybA8bkaSpv
+	qFdwHGpuNSHZhafgG9jzTqLnGx8UnpdEIUlNtjpNetuuewzTF6ctFo/H9Kgnqi7NytKybe
+	k+Q8Uzb9HaRIqH3zVDBS+i2kxn+Es1Q=
+Authentication-Results: smtp-out2.suse.de;
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797220249; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797220255; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iYQ/deRft3iSrQR7xqRbmYBvSr/ydbZsh7PUDjlQPj4=;
-	b=n6g9Z6RTwmuHvAAccfhg8hS6U54dgQrBQZycJbP4/7J5flw2CQVsefjVB4Szzq+KbgtUhW
-	eP5QZTXk6BBwfhHRVs8yyGMNTaW7J0/oymfEe54p2A/l7wgjhGyz+daWBMkNkW1Uv0s2Xo
-	FC7+lwvnhS+/iUV0ZVDa63vFH4W3BZI=
+	bh=kNHyWHDC+hP4Hf89npZ4UA8BdUn6dqa/1QNwg+8GFeo=;
+	b=opQLN0q12/X25Rrbo6B+x4WSjl7w+YrCiTvPIBWlMjle/EJOHoGBMMBh/nyaybA8bkaSpv
+	qFdwHGpuNSHZhafgG9jzTqLnGx8UnpdEIUlNtjpNetuuewzTF6ctFo/H9Kgnqi7NytKybe
+	k+Q8Uzb9HaRIqH3zVDBS+i2kxn+Es1Q=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0886F1344F
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:47 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8F28C134E6
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:54 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Q5PpBZRnH2v/DAAAD6G6ig:T3
+	id Q5PpBZRnH2v/DAAAD6G6ig:T7
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:47 +0000
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 03:50:54 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v8 2/6] btrfs: add skeleton for delayed btrfs bio
-Date: Mon, 14 Dec 2026 14:20:07 +1030
-Message-ID: <31d9abc475340c7fac50b604280f803de3db1af3.1797220143.git.wqu@suse.com>
+Subject: [PATCH v8 6/6] btrfs: enable experimental delayed compression support
+Date: Mon, 14 Dec 2026 14:20:11 +1030
+Message-ID: <cddd1531275615c330998cc6d2f0b1562b1829a9.1797220143.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797220143.git.wqu@suse.com>
 References: <cover.1797220143.git.wqu@suse.com>
@@ -92,294 +91,257 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	RCPT_COUNT_ONE(0.00)[1];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DWL_DNSWL_BLOCKED(0.00)[suse.com:dkim];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_DN_NONE(0.00)[];
-	MIME_TRACE(0.00)[0:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:dkim,suse.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 56BE7227D3
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
 X-Spam-Flag: NO
+X-Spam-Level: 
 
-The objective of such new delayed btrfs bio infrastructure is to allow
-compressed write to go through the regular extent_writepage_io() path,
-instead of the async submission path.
+Instead of the existing async submission path, the new delayed bbio will
+handle compressed writes by:
 
-This will make it easier to align our write path to iomap.
+- Allocating delayed em/oe at run_delalloc_*() time
+  Thus no data extent is reserved at that time.
 
-The core ideas of delayed btrfs bio are:
+- Delayed bbio will be assembled at extent_writepage_io() time
 
-- A placeholder ordered extent created at delalloc time
-  No space is reserved at that time.
+- Delayed bbio will be intercepted just before submission
+  Which will run compression (or fall back to uncompressed writes) in
+  workqueue.
+  Data extents will only be reserved at that time, and the delayed em
+  will be replaced by real ones.
 
-- A delayed extent map created at delalloc time
-  It will have a special disk_bytenr (-4) to indicate the range is
-  delayed.
-  And a new EXTENT_FLAG_DELAYED flag.
+  Meanwhile the real OE will be added as a child of the parent delayed
+  OE, and when the parent OE finishes, the child OEs will be finished
+  with their file extents inserted.
 
-- Delayed btrfs bios will be limited to BTRFS_MAX_COMPRESSED size
-  As only compression will go through delayed btrfs bio.
+This has some benefits:
 
-- Delayed btrfs bios will have @is_delayed flag set
-  And such bio will have 0 as bi_sector, but will never be submitted
-  directly through btrfs_submit_bbio().
+- Higher concurrency
+  The old async submission held the folio and io tree range locked.
+  This meant we cannot even read the uptodate folio.
 
-  Currently the submission of a delayed btrfs bio is not here yet, and
-  will be implemented by later patches.
+  Furthermore although the compressed write is queued into a workqueue
+  for submission and extent_writepage_io() will skip the compressed
+  range, when we need to write the next folio of the compressed range,
+  we will need to wait for the folio to be unlocked.
 
-- Btrfs bio assembly mostly follows the regular path
-  There are several small exceptions:
-  * btrfs_bio_is_contig() needs to handle delayed disk_bytenr/bbio
-  * New bbio needs to have its is_delayed flag set if disk_bytenr
-    is EXTENT_MAP_DELAYED
+  This makes async submission less async.
 
-- Real ordered extents will be created at bbio submission time
-  This part is not implemented in this patch.
+- Future DONTCACHE writes support
+  We do not support DONTCACHE because that feature requires writeback path
+  to clear the folio dirty and submit them sequentially.
+
+  Meanwhile async submission makes the writeback async, breaking the
+  sequential submission requirement.
+
+  This is also why we need complex per-block tracking for writeback
+  flags, while iomap only requires a counter tracking.
+
+  With the new delayed compression, the lifespan of a folio aligns with
+  DONTCACHE and iomap.
+
+However there is also a change to the fsync() behavior:
+
+- Now an inode with compressed write will require full sync
+  We cannot do any fast sync, as that will grab the info from OE
+  directly, but since delayed OE is just a placeholder, all the OE info
+  cannot be trusted until the parent OE is finished.
+
+There is an extra handling for defrag, where we have to write and wait
+for the defrag range.
+This is to avoid clearing inode->defrag_compress before the compression
+starts.
+
+Finally this new experimental feature is not yet compatible with zoned,
+so for zoned btrfs it will go through the old compression path.
 
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/bio.c         |  1 +
- fs/btrfs/bio.h         |  7 +++++++
- fs/btrfs/btrfs_inode.h |  3 +++
- fs/btrfs/extent_io.c   | 31 ++++++++++++++++++++++++------
- fs/btrfs/extent_map.h  |  9 ++++++++-
- fs/btrfs/inode.c       | 43 +++++++++++++++++++++++++++++++++++++++++-
- 6 files changed, 86 insertions(+), 8 deletions(-)
+ fs/btrfs/defrag.c    | 27 ++++++++++++++---
+ fs/btrfs/extent_io.c |  5 ++-
+ fs/btrfs/inode.c     | 72 ++++++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 96 insertions(+), 8 deletions(-)
 
-diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-index 981e171a7919..2e85ebbefda8 100644
---- a/fs/btrfs/bio.c
-+++ b/fs/btrfs/bio.c
-@@ -754,6 +754,7 @@ void btrfs_submit_bbio(struct btrfs_bio *bbio, int mirror_num)
- {
- 	/* If bbio->inode is not populated, its file_offset must be 0. */
- 	ASSERT(bbio->inode || bbio->file_offset == 0);
-+	ASSERT(!bbio->is_delayed);
- 
- 	assert_bbio_alignment(bbio);
- 
-diff --git a/fs/btrfs/bio.h b/fs/btrfs/bio.h
-index bbf362b8668b..54c2ca46b6e3 100644
---- a/fs/btrfs/bio.h
-+++ b/fs/btrfs/bio.h
-@@ -95,6 +95,13 @@ struct btrfs_bio {
- 	/* Whether the bio is written using zone append. */
- 	bool can_use_append:1;
- 
-+	/*
-+	 * If the bio is delayed.
-+	 *
-+	 * A delayed bbio will not be directly submitted.
-+	 */
-+	bool is_delayed:1;
-+
- 	/*
- 	 * This member must come last, bio_alloc_bioset will allocate enough
- 	 * bytes for entire btrfs_bio but relies on bio being last.
-diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index 289d29a25915..c1b621ce85c8 100644
---- a/fs/btrfs/btrfs_inode.h
-+++ b/fs/btrfs/btrfs_inode.h
-@@ -644,5 +644,8 @@ u64 btrfs_get_extent_allocation_hint(struct btrfs_inode *inode, u64 start,
- struct extent_map *btrfs_create_io_em(struct btrfs_inode *inode, u64 start,
- 				      const struct btrfs_file_extent *file_extent,
- 				      int type);
-+struct extent_map *btrfs_create_delayed_em(struct btrfs_inode *inode,
-+					   u64 start, u32 length);
-+void btrfs_submit_delayed_write(struct btrfs_bio *bbio);
- 
- #endif
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index 47b7d80b880e..48c13f6e2062 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -168,12 +168,16 @@ static void submit_one_bio(struct btrfs_bio_ctrl *bio_ctrl)
- 
- 	/* Caller should ensure the bio has at least some range added */
- 	ASSERT(bbio->bio.bi_iter.bi_size);
--
-+	/* Delayed bbio is only for write. */
-+	if (bbio->is_delayed)
-+		ASSERT(btrfs_op(&bbio->bio) == BTRFS_MAP_WRITE);
- 	bio_set_csum_search_commit_root(bio_ctrl);
- 
- 	if (btrfs_op(&bbio->bio) == BTRFS_MAP_READ &&
- 	    bio_ctrl->compress_type != BTRFS_COMPRESS_NONE)
- 		btrfs_submit_compressed_read(bbio, bio_ctrl->compressed_em);
-+	else if (bbio->is_delayed)
-+		btrfs_submit_delayed_write(bbio);
- 	else
- 		btrfs_submit_bbio(bbio, 0);
- 
-@@ -728,6 +732,14 @@ static bool btrfs_bio_is_contig(struct btrfs_bio_ctrl *bio_ctrl,
- 	struct bio *bio = &bio_ctrl->bbio->bio;
- 	const sector_t sector = disk_bytenr >> SECTOR_SHIFT;
- 
-+	/* One is delayed bbio and one is not, definitely not contig. */
-+	if (bio_ctrl->bbio->is_delayed != (disk_bytenr == EXTENT_MAP_DELAYED))
-+		return false;
-+
-+	/* For delayed bbio, only need to check if the file range is contig. */
-+	if (bio_ctrl->bbio->is_delayed)
-+		return bio_ctrl->next_file_offset == file_offset;
-+
- 	if (bio_ctrl->compress_type != BTRFS_COMPRESS_NONE) {
- 		/*
- 		 * For compression, all IO should have its logical bytenr set
-@@ -753,7 +765,13 @@ static int alloc_new_bio(struct btrfs_inode *inode,
- 
- 	bbio = btrfs_bio_alloc(BIO_MAX_VECS, bio_ctrl->opf, inode,
- 			       file_offset, bio_ctrl->end_io_func, NULL);
--	bbio->bio.bi_iter.bi_sector = disk_bytenr >> SECTOR_SHIFT;
-+	if (disk_bytenr == EXTENT_MAP_DELAYED) {
-+		bbio->is_delayed = true;
-+		bbio->bio.bi_iter.bi_sector = 0;
-+	} else {
-+		bbio->is_delayed = false;
-+		bbio->bio.bi_iter.bi_sector = disk_bytenr >> SECTOR_SHIFT;
-+	}
- 	bbio->bio.bi_write_hint = inode->vfs_inode.i_write_hint;
- 	bio_ctrl->bbio = bbio;
- 	bio_ctrl->len_to_oe_boundary = U32_MAX;
-@@ -780,7 +798,7 @@ static int alloc_new_bio(struct btrfs_inode *inode,
- 		}
- 		bio_ctrl->len_to_oe_boundary = min_t(u32, U32_MAX,
- 				ordered->file_offset +
--				ordered->disk_num_bytes - file_offset);
-+				ordered->num_bytes - file_offset);
- 		bbio->ordered = ordered;
- 
- 		/*
-@@ -1818,7 +1836,6 @@ static int submit_write_sector(struct btrfs_inode *inode,
- {
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 6de6571dc346..2bf2724196e6 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -1363,6 +1363,7 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
  	struct btrfs_fs_info *fs_info = inode->root->fs_info;
- 	struct btrfs_ordered_extent *oe;
--	u64 block_start;
- 	u64 disk_bytenr;
- 	u64 extent_offset;
- 	const u32 sectorsize = fs_info->sectorsize;
-@@ -1870,8 +1887,10 @@ static int submit_write_sector(struct btrfs_inode *inode,
- 	ASSERT(oe->compress_type == BTRFS_COMPRESS_NONE);
- 	ASSERT(!test_bit(BTRFS_ORDERED_COMPRESSED, &oe->flags));
- 
--	block_start = oe->disk_bytenr + oe->offset;
--	disk_bytenr = block_start + extent_offset;
-+	if (test_bit(BTRFS_ORDERED_DELAYED, &oe->flags))
-+		disk_bytenr = EXTENT_MAP_DELAYED;
-+	else
-+		disk_bytenr = oe->disk_bytenr + oe->offset + extent_offset;
- 
- 	btrfs_put_ordered_extent(oe);
- 
-diff --git a/fs/btrfs/extent_map.h b/fs/btrfs/extent_map.h
-index 6f685f3c9327..aac77762948a 100644
---- a/fs/btrfs/extent_map.h
-+++ b/fs/btrfs/extent_map.h
-@@ -13,7 +13,8 @@
- struct btrfs_inode;
- struct btrfs_fs_info;
- 
--#define EXTENT_MAP_LAST_BYTE ((u64)-4)
-+#define EXTENT_MAP_LAST_BYTE ((u64)-5)
-+#define EXTENT_MAP_DELAYED ((u64)-4)
- #define EXTENT_MAP_HOLE ((u64)-3)
- #define EXTENT_MAP_INLINE ((u64)-2)
- 
-@@ -30,6 +31,12 @@ enum {
- 	ENUM_BIT(EXTENT_FLAG_LOGGING),
- 	/* This em is merged from two or more physically adjacent ems */
- 	ENUM_BIT(EXTENT_FLAG_MERGED),
-+	/*
-+	 * The real on-disk extent allocation is delayed until bio submission.
-+	 * For now it's only a placeholder with EXTENT_MAP_DELAYED as
-+	 * its disk_bytenr.
-+	 */
-+	ENUM_BIT(EXTENT_FLAG_DELAYED),
- };
- 
- /*
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 38f825b8e675..0131931aa83d 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -7711,10 +7711,51 @@ struct extent_map *btrfs_create_io_em(struct btrfs_inode *inode, u64 start,
- 		return ERR_PTR(ret);
+ 	unsigned long sectors_defragged = 0;
+ 	u64 isize = i_size_read(&inode->vfs_inode);
++	const u64 start = round_down(range->start, fs_info->sectorsize);
+ 	u64 cur;
+ 	u64 last_byte;
+ 	bool do_compress = (range->flags & BTRFS_DEFRAG_RANGE_COMPRESS);
+@@ -1414,7 +1415,7 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
  	}
  
--	/* em got 2 refs now, callers needs to do btrfs_free_extent_map once. */
-+	/* em got 2 refs now, callers need to do btrfs_free_extent_map once. */
- 	return em;
+ 	/* Align the range */
+-	cur = round_down(range->start, fs_info->sectorsize);
++	cur = start;
+ 	last_byte = round_up(last_byte, fs_info->sectorsize) - 1;
+ 
+ 	/*
+@@ -1485,10 +1486,28 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
+ 		 * need to be written back immediately.
+ 		 */
+ 		if (range->flags & BTRFS_DEFRAG_RANGE_START_IO) {
+-			filemap_flush(inode->vfs_inode.i_mapping);
+-			if (test_bit(BTRFS_INODE_HAS_ASYNC_EXTENT,
+-				     &inode->runtime_flags))
++			/*
++			 * For experimental delayed writeback, we must wait
++			 * for the range to be fully written back before
++			 * clearing inode->defrag_compress.
++			 *
++			 * Regular filemap_flush() will only start writeback,
++			 * which will only create delayed OEs. But the real
++			 * compression is happening later.
++			 * This means if we just flush but not wait for writeback,
++			 * the inode->defrag_compress clearing can race with
++			 * compression, so the requested compression algorithm
++			 * is not applied.
++			 */
++			if (IS_ENABLED(CONFIG_BTRFS_EXPERIMENTAL) && !btrfs_is_zoned(fs_info)) {
++				filemap_write_and_wait_range(inode->vfs_inode.i_mapping,
++							     start, last_byte);
++			} else {
+ 				filemap_flush(inode->vfs_inode.i_mapping);
++				if (test_bit(BTRFS_INODE_HAS_ASYNC_EXTENT,
++					     &inode->runtime_flags))
++					filemap_flush(inode->vfs_inode.i_mapping);
++			}
+ 		}
+ 		if (compress_type == BTRFS_COMPRESS_LZO)
+ 			btrfs_set_fs_incompat(fs_info, COMPRESS_LZO);
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index 48c13f6e2062..2b68516ba736 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -898,8 +898,11 @@ static int submit_one_block(struct btrfs_bio_ctrl *bio_ctrl,
+ 	 * If we have accumulated decent amount of IO, send it to the block
+ 	 * layer so that IO can run while we are accumulating more folios to
+ 	 * write.
++	 *
++	 * This doesn't apply to delayed bbio which is going to be
++	 * compressed.
+ 	 */
+-	else if (bio_ctrl->wbc &&
++	else if (bio_ctrl->wbc && !bio_ctrl->bbio->is_delayed &&
+ 		 bio_ctrl->bbio->bio.bi_iter.bi_size >= fs_info->writeback_bio_size)
+ 		submit_one_bio(bio_ctrl);
+ 	return 0;
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 81632167233b..541c5dd4731b 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -1654,6 +1654,69 @@ static bool run_delalloc_compressed(struct btrfs_inode *inode,
+ 	return true;
  }
  
-+struct extent_map *btrfs_create_delayed_em(struct btrfs_inode *inode,
-+					   u64 start, u32 length)
++static int run_delalloc_delayed(struct btrfs_inode *inode, struct folio *locked_folio,
++				u64 start, u64 end)
 +{
-+	struct extent_map *em;
++	struct btrfs_root *root = inode->root;
++	struct btrfs_fs_info *fs_info = root->fs_info;
++	struct extent_state *cached = NULL;
++	u64 cur = start;
 +	int ret;
 +
-+	em = btrfs_alloc_extent_map();
-+	if (!em)
-+		return ERR_PTR(-ENOMEM);
-+
-+	em->start = start;
-+	em->len = length;
-+	em->disk_bytenr = EXTENT_MAP_DELAYED;
-+	em->disk_num_bytes = 0;
-+	em->ram_bytes = 0;
-+	em->generation = -1;
-+	em->offset = 0;
-+	em->flags = EXTENT_FLAG_DELAYED | EXTENT_FLAG_PINNED;
-+
-+	ret = btrfs_replace_extent_map_range(inode, em, true);
-+	if (ret) {
-+		btrfs_free_extent_map(em);
-+		return ERR_PTR(ret);
++	btrfs_lock_extent(&inode->io_tree, start, end, &cached);
++	if (btrfs_is_shutdown(fs_info)) {
++		ret = -EIO;
++		goto error;
 +	}
-+
-+	/* em got 2 refs now, callers need to do btrfs_free_extent_map once. */
-+	return em;
-+}
-+
-+void btrfs_submit_delayed_write(struct btrfs_bio *bbio)
-+{
-+	ASSERT(bbio->is_delayed);
-+
 +	/*
-+	 * Not yet implemented, and should not hit this path as we have no
-+	 * caller to create delayed extent map.
++	 * Before publishing the delayed OE, force the next fsync to wait for
++	 * any delayed OE to finish, as the fast path cannot handle delayed OE
++	 * correctly.
 +	 */
-+	ASSERT(0);
-+	bio_put(&bbio->bio);
++	btrfs_set_inode_full_sync(inode);
++	while (cur < end) {
++		struct extent_map *em;
++		struct btrfs_ordered_extent *oe;
++		u32 cur_len = min_t(u64, end + 1 - cur, BTRFS_MAX_COMPRESSED);
++
++		em = btrfs_create_delayed_em(inode, cur, cur_len);
++		if (IS_ERR(em)) {
++			ret = PTR_ERR(em);
++			goto error;
++		}
++		btrfs_free_extent_map(em);
++		oe = btrfs_alloc_delayed_ordered_extent(inode, cur, cur_len);
++		if (IS_ERR(oe)) {
++			btrfs_drop_extent_map_range(inode, cur, cur + cur_len - 1, false);
++			ret = PTR_ERR(oe);
++			goto error;
++		}
++		btrfs_put_ordered_extent(oe);
++
++		cur += cur_len;
++	}
++	extent_clear_unlock_delalloc(inode, start, end, locked_folio, &cached,
++				     EXTENT_LOCKED | EXTENT_DELALLOC,
++				     PAGE_UNLOCK);
++	return 0;
++error:
++	if (start < cur) {
++		btrfs_drop_extent_map_range(inode, start, cur - 1, false);
++		btrfs_cleanup_ordered_extents(inode, start, cur - start);
++		extent_clear_unlock_delalloc(inode, start, cur - 1, locked_folio, &cached,
++			EXTENT_LOCKED | EXTENT_DELALLOC,
++			PAGE_UNLOCK | PAGE_START_WRITEBACK | PAGE_END_WRITEBACK);
++	}
++	if (cur < end) {
++		extent_clear_unlock_delalloc(inode, cur, end, locked_folio, &cached,
++			EXTENT_LOCKED | EXTENT_DELALLOC | EXTENT_DELALLOC_NEW |
++			EXTENT_DEFRAG | EXTENT_DO_ACCOUNTING,
++			PAGE_UNLOCK | PAGE_START_WRITEBACK | PAGE_END_WRITEBACK);
++		btrfs_qgroup_free_data(inode, NULL, cur, end + 1 - cur, NULL);
++	}
++	return ret;
 +}
 +
  /*
-  * For release_folio() and invalidate_folio() we have a race window where
-  * folio_end_writeback() is called but the subpage spinlock is not yet released.
+  * Run the delalloc range from start to end, and write back any dirty pages
+  * covered by the range.
+@@ -2479,9 +2542,12 @@ int btrfs_run_delalloc_range(struct btrfs_inode *inode, struct folio *locked_fol
+ 		return run_delalloc_nocow(inode, locked_folio, start, end);
+ 
+ 	if (btrfs_inode_can_compress(inode) &&
+-	    inode_need_compress(inode, start, end, false) &&
+-	    run_delalloc_compressed(inode, locked_folio, start, end, wbc))
+-		return 1;
++	    inode_need_compress(inode, start, end, false)) {
++		if (IS_ENABLED(CONFIG_BTRFS_EXPERIMENTAL) && !zoned)
++			return run_delalloc_delayed(inode, locked_folio, start, end);
++		else if (run_delalloc_compressed(inode, locked_folio, start, end, wbc))
++			return 1;
++	}
+ 
+ 	if (zoned)
+ 		return run_delalloc_cow(inode, locked_folio, start, end, wbc);
 -- 
 2.56.1
 

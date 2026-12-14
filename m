@@ -1,51 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238174;
-	b=eaAgC51kXjM+rs/e8CsRfkvOIcP1R+VyhPvJIvcqZCTmaURqJiYvChKks0C8dTSBoYqB
-	 S6PjWrSImA8x0iTonzi72zHQ42rvH/Tssv2hLvqDWpxv9EJI0g5eFOfTrpws9ygpdM+GP
-	 kHPw6GdREtOZ9E1Y+6T6wrRJa0oj3d3qNO+bIiHcftN7VHlkLTv20PL8hje2rX7+lTHlj
-	 YZ0EvOUQObLXFRieNNXYQCP2GR5QGegeuWDTKXWBWJnXVLLflXFFVBVnVpbYrDyO58jLF
-	 GRrPRMLE1h1WGP69fWfWvNxr8ZmhD8pRV4brpYiquLotpk6UASFP8lpqnfGLwspG0aQ==
+	t=1797238485;
+	b=Z9KcA+fr8sLBUjB8BIQtcmkx5g7m9HmT4n9vEw3KJhjF++VnsjKzP5fFioesSuRnB/9f
+	 IKSnTqfiUblOsTPXFIK8RYFXIMHzOKQNMi1FQr27fnuDuG82GvAgsgMMdqH4wDePgKVZn
+	 LYUNkwZvLwM5+V8tytT07rpnieKLSOiPllYbAM4J5MQK108BbwPmGVAw8U0OmUZSTye/V
+	 LWIV6t1ZYJzCnnjuCnLH3taHi636hi0zWl6y+t7Kd8hf4bkkkypQfvWBF1rtyZE+/6f3c
+	 MRGezG7PyUbr1u/ldmTnW+n0Us8z1hBZ81Z1FVpiltvfzsVhjueKIc8Mgkfjf510x6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238174;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=RGLX25ylbTBRB3M8XqPsLO9yU8aQSXwX3kLnNwsok0E=;
-	b=YESFBzjRFap7Ab0Gqpm3RM3H2TNQhlloyzntNgk2K2ictPMrBQFGiqIn06vTq16bhOva
-	 rBqNK9tmgc2CqAyilb5vgZMSahI4L/2U4U1oZTHolw+EKERBMp15in49+W/vELKri1SCr
-	 ahiYF+oDmD1/yug2U/W9rcYrTZqVQfvEttzKS37B56z/nJ4EQR+iH97DO8VjdF6KT7SBc
-	 k5mC03CWk4i9xquUmM7ktJnFmuETWKDRmYtvvuH47YLo/xNMnqnXuwl2olNQzBD09N93E
-	 SViR4Ek71seHi77RN/EJeSxeUgyL3tQFnEbdAM5CoJPPdw0uAOLe0PK+Nkvp2Z536Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238485;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=;
+	b=L+7HI6PSW+h03QFGa5R3vm6QHh07bN5hG0OlrB/6qptZjyLJ3fWJt8e9Lrr35TEjW7+y
+	 58yLBv1wRx1ik8EIDbwy9cG1eUkIY1rOF0WTtXASoMng8sLcooV1ejC1pgbY/RyGjmK8T
+	 QxnIRR4xGxiR69vaPODWQ3T3p3EFPfFbN83qCR5lgVzaz3nV6oMhulhKfAVNMBE9jhNvm
+	 IK5UA3V2/EAslQoUa4TfABps2uEMNLM4ClVFrix2GLsnoHt/Th6de+tqsvh3yLjShX2EY
+	 wJIqVpSOCj8sxY1Osesv88aHXV7NiAiL5KwrgpKofhJQ7rxnuRfx6t+BcXT88gwZOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B6E606A31D;
-	Mon, 14 Dec 2026 08:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89B6E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 5818A68C7B; Mon, 14 Dec 2026 09:49:30 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:49:29 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, fsdevel <linux-fsdevel@vger.kernel.org>,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	linux-xfs <linux-xfs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode
- state flag
-Message-ID: <20261214084929.GB10118@lst.de>
-References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-5-aalbersh@kernel.org> <20261214074455.GA8589@lst.de> <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68522606A31D;
+	Mon, 14 Dec 2026 08:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68522606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=; b=36ZFcAreBNszNSvNwncBSOqghp
+	iem09fLSG+eLHOsrbKToSehgKzCCplOTPfszuTV/TAnet4qBSpCYAMjcylQFOpJJUdK/Wi49Ne6Sx
+	Y6nqPjxnziH3NIuT04Y6PILecccW2OLuEcHg31eGrXmMX/owcTSGQHHpzX8xyIvPcQZhdR1erjXsk
+	s2Uk2sNJh2qu6lhDQZ4YqVAQobnR2N21Pii2/gaShP7e+JYnkFytFY9FnfaEw+cUCmOBebd8vX5Ou
+	Oj6axl/aRJ1xDkcbITRsl93p1TAkzGpNWfy/pTBs4DPICRCy4+H0siEKHmvaDnLHTzV90c5wLcsr3
+	JfXOfajA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1pU-00000006m2g-3TTa;
+	Mon, 14 Dec 2026 08:54:44 +0000
+Date: Mon, 14 Dec 2026 00:54:44 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iomap: don't rely on bi_vcnt when copying back
+ bounced reads
+Message-ID: <ax-u1Jj5uPnElfiU@infradead.org>
+References: <cover.1796980162.git.wqu@suse.com>
+ <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -57,13 +67,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Mon, Dec 14, 2026 at 09:45:07AM +0100, Andrey Albershteyn wrote:
-> Yes, but make sense for me to still have to return early. On a large
-> file calling enable() again would return immediately instead of
-> waiting for the original enable() to finish and then just fail. The
-> early return here is probably a much more common than the race found.
+Looks good:
 
-True.  Maybe add a comment that it is intentionally racy?
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+
+But you forgot to include the iomap maintainer, and this probably should
+be a separate series / individual patch given that noting in your patch
+2 relies on it.
+

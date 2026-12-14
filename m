@@ -1,80 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232683;
-	b=3ACdaWNU8AGAPGyQT35tDb9vPFV12np+nbCYSCQ2rJnRRmzNT7kuNxUQrAdgHLXZJsaP
-	 Bu4GwAHzUmyg3VslqfCGPHnAcpfUvSvw3vRQCwFvyDVA9TdxpDeB6Vn+nTxkEdoa5soMf
-	 10XAvLT7HdkUo8vkChvEVvZ0hiPcMBYVsoitDxctntyiDjpc9xnNtArP/b8NhMzpdvrGt
-	 CRwT1LlQm8vV+VPvo7moLAkUIZR0S2eMbCp3ae2DYOhvmsef4xX/d31mP1UzQu4YqB6Bv
-	 N0s/DicyI2KSPDuqlkzhFfmBgup75ubXdk4kR2j3x2CBzAD1YXmyYo1bAU6CzamCGfA==
+	t=1797234260;
+	b=mwNKSHvY8XC/UnecduCp7Lnrd0jqQA07WMw6hsXPzTG+wzxAn3DXUhn6za9QTZP8l3Cq
+	 Q/Oe23Kmlm+dbbieh9nP1UEWAiavcAMXy98CKVLKuQYlcIx24Z+kds9qUhj8rLNVfWR/7
+	 Ymmzp6EPncLgh3e89otpB0ymKr1CjevCvWC6pHQi+Lc4pWtgxcgCZkbiLmIKWxhJF5P2h
+	 SbjGkxRW+fX0vAYgauYdZm6Y6tJPXPqBR4xsyjTOUYaxJZKKrsjVaevAn1vKcoKG0dg93
+	 In1ICnkxa13pFPC47sWaL6nQrHoHhJH/Mmp+qORGw2VGSZzCcy2R+imBTBRFNb6P4lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232683;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
-	 X-Spam-Level;
-	bh=7Kb+o8WQ0tDidYJpd5qXV2cBAShjpUvZthi87i3Gogk=;
-	b=Wl/0mNjceGaVW2IMPW0dYemwPBXmSKnUGXh7qg67bIzSeoyRjQCvD5f/VSaCxaeOPkdN
-	 TgsLUi5LT7/A6b4PKU29oj5XQFU0QnH6CQOOD4kUFgiHfcCqQ4AUHMrSLSLaL+XOxeyqN
-	 rXLjlHCPv5+lG1DruaPLfgi/wQ+oH19mkJtu/OxDUBmvjygWiptHBN2shLvffIV5XrVBz
-	 vXEivDy/V/rDXrfIn32LiZO2WfTyY/QZm29QBJG4BzWZYx6vwGmzC3d9ZwkTuzid0QZsU
-	 HFigubhf9qHDWHIv+QYSJs4hPPY9++W80v/VcE7TvVC5pGSSbxP3+AbFEnvx3g/sHnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f/LypZhU97X7fCLqyDP4pv6bqaskAdG9hLQ7szNJ89w=;
+	b=SZ21BQCkDNFvDwVn7Nra+gz516h2sZn7IXREnp8VR9bMA/Gg6+wkaUxojZhgIgkbTcA5
+	 BGVdfqeJ6b8yvRCidzb2/a0CUJwGF8gKGnqQ/PTZTRwGiT711zsd6mhC2yCVNz8GbQtjp
+	 MhzFJqCehEgbImaPZ1Zc/h7pN2dwWtHsqZD0mq16fGB1RLNkoQiRwjIf65/p9Heb5+gMM
+	 Q9i/soPntMGF+dHvt6srplSoD6jZrEzyCsBBvMpNgwrL4fOeX6j9mP/oyfsXGUsIhVyXF
+	 dk7gEATNAL57UMjAcoxdukhXaUF3z9HM5RweoD0rdPS0l77bjl3Clh546r11VZ5qb8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GYBA5Olz;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GYBA5Olz;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RfdJ2dWo;
+	arc=none smtp.remote-ip=74.125.227.200
+Received: from mail-pi2-f8.google.com (mail-pi2-f8.google.com [74.125.227.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E545E606A33B
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 07:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E545E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86078606A327
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 07:44:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86078606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GYBA5Olz;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=GYBA5Olz
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9A13E22213;
-	Mon, 14 Dec 2026 07:18:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797232680; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=7Kb+o8WQ0tDidYJpd5qXV2cBAShjpUvZthi87i3Gogk=;
-	b=GYBA5OlzYRNf/EFvQDNOajKA+uGwVVv3ex0Z4o1DwIpWmm2nPyKDrzpeIo1fQ47WoTn5eu
-	bT/b1JjcgCIk36evUVcAiruiEICTraHAd/nC9PKOePyDVgsIicdKVJP+NxImOnHVVh4vGc
-	Feg3YYNSKzm07rxEq17GKFKUdpSgduM=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797232680; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=7Kb+o8WQ0tDidYJpd5qXV2cBAShjpUvZthi87i3Gogk=;
-	b=GYBA5OlzYRNf/EFvQDNOajKA+uGwVVv3ex0Z4o1DwIpWmm2nPyKDrzpeIo1fQ47WoTn5eu
-	bT/b1JjcgCIk36evUVcAiruiEICTraHAd/nC9PKOePyDVgsIicdKVJP+NxImOnHVVh4vGc
-	Feg3YYNSKzm07rxEq17GKFKUdpSgduM=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B736B13353;
-	Mon, 14 Dec 2026 07:17:58 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id g4nHNSWYH2s7UgAAD6G6ig
-	(envelope-from <wqu@suse.com>); Mon, 14 Dec 2026 07:17:58 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Yifan Deng <cucdylandeng@gmail.com>
-Subject: [PATCH] btrfs: cleanup the transaction if btrfs_commit_super() failed
-Date: Mon, 14 Dec 2026 17:47:31 +1030
-Message-ID: <3be084435a724c5da3e82d75e6538bae8086e13a.1797232629.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RfdJ2dWo
+Received: by mail-pi2-f8.google.com with SMTP id 41be03b00d2f7-ce1bc87b94aso62769a12.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 13 Dec 2026 23:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797234260; x=1797839060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f/LypZhU97X7fCLqyDP4pv6bqaskAdG9hLQ7szNJ89w=;
+        b=RfdJ2dWoc7/BEDPBQXtbi+r78MN5beppktRqtxCqEBo4bddh7HJps6whbLy5oUIopC
+         ZJnPdrNIxi27XwDo7NDa71Ka2i91vUMCXkg9WmHWDGxhqSEv3LR6BdgSuk1Zm6l1WNXh
+         tYmWEpm8SsgyiDNMRfFzBbEKKqgN8ZdEPTGAUAvibom6PTy3+VOWx/0LJexfv4fW3PVc
+         B5Y1MNBGI2UwA4SNAWukWP5LApcl7ic2VB4cczgka2XePLRUW/9wz8CyfemAk+IFFdAu
+         fcvg648J78yzulkX7BbUz7wR0y+Q17yalMekfb49hiscEBuYpPdoE6o/Tpj74cBZglbh
+         oeMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797234260; x=1797839060;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f/LypZhU97X7fCLqyDP4pv6bqaskAdG9hLQ7szNJ89w=;
+        b=l1cHNfLJWmZjF9rzEmrfaloZE2SrswqeS4sNE+pe4xtx09eHdMU/ITOJnMOVnkngRr
+         5I2MffeRzt5JXL46n0eZn+1JojTCt2SFbazH0U0g7kwCpijDFEF8AxPl7LXWzWBIPq0d
+         oOkcChu7A4gSCBFF9chbBptVE2ussJo5egdlNHTnlcuJI2Nlype4SoFn0WGkQKXY5o/6
+         T24B3Zq68nYt0yNtOBD4ynAxHZPsFxAwPESCx4rpgkaxigKfwe0/mk9EaDr1wSNqbTXk
+         e7SpdUIw6PojxNyTbnQpcanYC4+rTzApR3nDpwb9MwxSHkBVM14URmNKvWvM8twnSxJI
+         uC2Q==
+X-Gm-Message-State: AB4q+uHBm2XXhcG9XL8FS67186Z58EQsHMfeWLJakCsu2Jfecyg5CtD+
+	grFDNHVo2vG8RcAl04s5NcoM6x09hYjoPL5ufMdRIduZwMgsNp5VaijTQdlOmqwhISAogA==
+X-Gm-Gg: AZFdTZdeKiefOurPI9RExoUxl1zN6Sk5Lo8EYv9XYMcO3ixuT9qYRtgLXPeLbsFxNPg
+	uMR0S+6uoYfuaSM978iX+qF4qjLoFaypj4LLc5eQp6wxKDFAQmI6w3aGoxz+Vpo7apZGpzOCbrC
+	ci0Pt4De8fZy9L34IG423EW4Fv9jHt+FqIbxCnkwvfHb75WYNnnazXPNEdZUb6ZscfE7flF8fsT
+	WacJf1HYZIzxXXqFgr7DXJlR1tNzLzcBW5zqcoM73ELPWFlGUYghAVMSqfSpDu1Eg3mxDsgo49Z
+	mELlt8arGUZL+X0O1YRLXumxByL7oXwEWZ6N7awqw4u2m2w8CPuQkXTYT6AGTQMCfqd1HspwTzz
+	gh319Fr26hXWSJ9KGOyERQzr8yPsL+9zpuGu1C5dvvepKiovObeXSw/e+jTdyr3nKpKSm45zwnV
+	qhkMD3Y1RmeZzGPr89+RevHgPoUj3g2flE5WGsuLLtlX6YQLpxMe4jdEIkbXhm2bpN5f9tGovXw
+	YVB/VOgCxWNJH5vn/wK6sdGziTu84SmCJksIdK9DRJisJxz8E+DEOs/ju19vNLcVc+xLH5vwPqg
+	X+v7PFi6c1i4cAVRanHWsLlcCf3EEpUYg//ZSUmPpPM10p9pnE0fxAqLcmdnT7lPBROdy8pAEDT
+	iwsQU7YE3VjUHFqG30mD0TMGdL0vSYSB5MNARfbUmeCiCiacFhg4NPctq8b28dCsyFkNPtNUUPz
+	IiSbPz7b0=
+X-Received: by 2002:a05:6a00:2da1:b0:8e0:4cad:4928 with SMTP id d2e1a72fcca58-8e9eb2a2bd0mr4071641b3a.53.1797234259512;
+        Sun, 13 Dec 2026 23:44:19 -0800 (PST)
+Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff157sm2843536b3a.1.2026.12.13.23.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:44:19 -0800 (PST)
+From: Yifan Deng <cucdylandeng@gmail.com>
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org
+Subject: Re: [PATCH] btrfs: cleanup the transaction if btrfs_commit_super() failed
+Date: Mon, 14 Dec 2026 15:44:15 +0800
+Message-Id: <20261214074415.189958-1-cucdylandeng@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <3be084435a724c5da3e82d75e6538bae8086e13a.1797232629.git.wqu@suse.com>
+References: <3be084435a724c5da3e82d75e6538bae8086e13a.1797232629.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,106 +98,30 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_CC(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
 
-In btrfs_commit_super() we call btrfs_commit_current_transaction() to
-current the running transaction.
+Hi Qu,
 
-But we can hit the following case, where we fail before trying to commit
-the transaction:
+Thank you for the quick fix! Handling this inside btrfs_commit_super()
+also nicely covers the remount-RO failure path so a subsequent unmount
+does not see an uncommitted transaction on a read-only fs without
+BTRFS_FS_ERROR set.
 
-  btrfs_commit_super()
-  \-btrfs_commit_current_transaction()
-    \-btrfs_attach_transaction_barrier()
-      \-start_transaction()
-        \-kmem_cache_zalloc()
-	  Failed, very unlikely, mostly error injected.
+I applied this patch on top of mainline 7.4.0-rc6 (07aa4b02beee) with
+KASAN, BTRFS_DEBUG/BTRFS_ASSERT, and FAILSLAB enabled, and verified it
+against:
+- Repeated sweeps of our original unmount reproducer (125 runs across
+  fail-nth=1..5) plus targeted unmount runs hitting both
+  start_transaction(..., TRANS_ATTACH) and early btrfs_run_delayed_refs()
+  -ENOMEM paths
+- RW -> RO remount failslab tests confirming btrfs_commit_super() marks
+  BTRFS_FS_ERROR (blocking RW remount with -EINVAL) and cleans up the
+  running transaction so subsequent unmount completes cleanly
+- Normal mount, RW -> RO -> RW remount, and unmount lifecycle checks
 
-Then we return ENOMEM, leaving the fs with a possibly running
-transaction.
+All tests passed cleanly (kernel Not tainted) with no ASSERT() failures,
+KASAN reports, or kernel warnings in dmesg.
 
-Then later warn_about_uncommitted_trans() will be triggered for the
-running transaction. This is not a big deal, but the ASSERT() will not
-make a lot of test bots happy.
+Tested-by: Yifan Deng <cucdylandeng@gmail.com>
 
-Do cleanup the transaction and mark the fs error inside
-btrfs_commit_super().
-
-This will affect 3 call sites:
-
-- remount RO
-  Now the fs will be immediately marked as error at remount time.
-
-- unmount
-- log replay
-  No behavior change, just a proper error message instead of triggering
-  warn_about_uncommitted_trans().
-
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/20261213092517.3942363-1-cucdylandeng@gmail.com/
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/disk-io.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 833fb43a2962..37c6f8b0e181 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4324,6 +4324,8 @@ void btrfs_drop_and_free_fs_root(struct btrfs_fs_info *fs_info,
- 
- int btrfs_commit_super(struct btrfs_fs_info *fs_info)
- {
-+	int ret;
-+
- 	mutex_lock(&fs_info->cleaner_mutex);
- 	btrfs_run_delayed_iputs(fs_info);
- 	mutex_unlock(&fs_info->cleaner_mutex);
-@@ -4333,7 +4335,19 @@ int btrfs_commit_super(struct btrfs_fs_info *fs_info)
- 	down_write(&fs_info->cleanup_work_sem);
- 	up_write(&fs_info->cleanup_work_sem);
- 
--	return btrfs_commit_current_transaction(fs_info->tree_root);
-+	ret = btrfs_commit_current_transaction(fs_info->tree_root);
-+	/*
-+	 * We may failed before calling btrfs_commit_transaction().
-+	 * In that case we need to mark the fs as error and cleanup the
-+	 * transaction.
-+	 */
-+	if (unlikely(ret < 0)) {
-+		btrfs_handle_fs_error(fs_info, ret,
-+				"failed to commit the current transaction: %d",
-+				      ret);
-+		btrfs_cleanup_transaction(fs_info);
-+	}
-+	return ret;
- }
- 
- static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
--- 
-2.56.1
-
+Best regards,
+Yifan Deng

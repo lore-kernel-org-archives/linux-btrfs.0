@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250141;
-	b=z9yDtR+WZI5iZ7kUpsInZ2BMw3dijKX+czguCi7MnMarTh+VvT7efuLD7IXlmOD13CtZ
-	 AmUxYR98tAcrtQrMalND+RwV3/tXnQEm72kp3rjzR8VQi6hfmw/SDRDY+gZzfbc4vVVQV
-	 dB9DvqRgLAMa9A8++fMop/1Cy3fiFuh03vr/9xrGOpYiPCJgYksEzHyovmU8cZ/Iz8bt1
-	 9i/0Jk1fbLxlnJBG4jYgzZgUJCJLO/RC61JPG2Y/kOGrBbXks5QpLnQRRtKFGqXz6JAzB
-	 vb4hAg10ckC3CYbJshiPkbVHVVyQRkidrq4/MlkZFQNR6r1L+WvgeloROEHV56wQE0A==
+	t=1797251115;
+	b=iQL9PStykQhZqUKghOL4WJo/UWAw8eCLY5shmiFU6vxjOa7Slv9dip9cB0jRn6uZ+JsF
+	 VirrlWX48wxp/13xIh3oVG34Y5JDzLUK8cAGv0v8hfssbwU95VPIbxHYUIeW7SeVr0SeR
+	 YHfBkkO+u1jQCe+vVzO3+nRHkzrmhr6C5WdCOShI3lLCvmiKqEEVgWB/LHDdvvKGTETul
+	 EkiCxbUzRsNEo56eNJRX8VIfIbDAimJEjUn9Ln0siWk16cOD9Mmi7f7tz/+Q0Pw9OzkfG
+	 0XZ9oeVbYsHXm83daSu/+QgfXArrVYcBelwfQCehX1XpBIr/iKgP4pjklWBQymTCkBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251115;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7kN3XDM7C74kGsLwRdd348c35HEIKZFfYOT/hq1P/OQ=;
-	b=vWwuHmgkPMo8zpDH2kFAFA7yEZ6O0ZEKaWYWuQJinussDvf6m0LmAWjLp6xtBsiuD1kX
-	 3jZUN1KjVPwLWobL//NqSAqERILl0bcT6prkUoI3v8dkF6qgqVbOR8p7JKZK65PYFcF7J
-	 pSVoI0JCBd6vmsgdtOKS/bOJhegkKPDpa7sx8iRkYmasJG0N8SVk4TGtO1swz/FdE5ygZ
-	 e6s5f9mL3rYLdru5wxQ/fmL2y9j9o1c47NeyZtkfqrHNmq+Tow0JW+DyeIAGV9QcVtfpe
-	 icu8XxCmzrAElq9bp1p9nx8Fm5UgR0kfpdQMVrhefMT3KFyhWQtWu4np6cjCDarOr0g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eU04FBF4d1+JrWj8B4z1y7Qw7RSvXylvDBRXBPOe32M=;
+	b=3OJH/RwoJT4jQWvNzA27JRuYEtLGZlkypPODlaPAyxxUDonVs2s9YuqmPdowRifoxUoq
+	 +T5BmKf/YnQfZ/Tt9Jazro4zSd/OSmu8m2/liU3ItWWA6n+1PNkfBjqKI/FS7HFbO3BR8
+	 eGiuDuORhqXcvaxbWX90BdyPGSiGnyIKTdNLkO2jxVXZbBpU4gsf0v355UmrLDciO7jtO
+	 co1lZJYMvAGm1a65HjHL0vNpYldruTHo9mOfk7qwT7oY+QFffn6IySEm+FQekgmtHBd/+
+	 giIUBDHIPW3HLZ8fE2yzKtQR/cGQ8qA46itzXsKT6vmM5qrFpeVEWrZ7lANqBXyeWlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyAtPBxW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiVgWIzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CD4606A31D
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:09:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97D3606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyAtPBxW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6A01F00936
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:09:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiVgWIzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359731F00936
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:25:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250141;
-	bh=7kN3XDM7C74kGsLwRdd348c35HEIKZFfYOT/hq1P/OQ=;
-	h=From:To:Subject:Date;
-	b=GyAtPBxW68SKB02ALFN/GlmF78YY4/U+V2hfR8hZlgJVgmoNAyKYL5FSrtX0jA0NY
-	 40KmRroLlvhST6m28qwgHGdNcyORkmCPMM2HE1OVD/zDxCHxsJTkYbETHzso+0M5II
-	 XcwPu718ammWcdlq6Sn2hbPIptj6qwAhFbWjz4XSYmiuRPUAwWgYuigcc78T4ROjZO
-	 pyM+WKy32TpwlYs2rn5WcDWtAmxm7yqYSflUSkXrUnScpiEDC0arCgjXKljoNVinT4
-	 CtW/9JOjz7/LRZSi1Etpq9pTLqoINDXf5Ww8Tu4HyPivZNWcL9jzFtY4mFdB6CfaiK
-	 ohvdf+/2MdSfQ==
+	s=k20260515; t=1797251114;
+	bh=eU04FBF4d1+JrWj8B4z1y7Qw7RSvXylvDBRXBPOe32M=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=kiVgWIzd/XFbOJTi5/ZOYn+vmjdkhyEWA5cKVZKrbafoAw3YsRLGKnVzWJ0KuEyyZ
+	 ZZzatk2OGeFY/6zxbgIDRFomFaKj5f5KTU8vVmxeNgJWVrj8MN2rTMYW2E56LWrRhy
+	 lK9XGPP14CX8sfp1oKdIdlwBgg2XacL9u2WtdHspX/0/J0qfIi437AZaiApuTLI9s9
+	 4nvBhMNJ8hZ4pQxNdYpNsTIdBa9TSNsN4ZhCYsICwEwhWJ3Gw1ms7RFgpYPECY2Cuj
+	 5TPBZgDZeBemCpCfS+T8ZTx9a+lw+H0EpEyrej8P+LxLdadNOOL8HKagryuLnc4R8L
+	 1s0KqrmmdOBpQ==
 From: fdmanana@kernel.org
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: handle disabled qgroup mode in in qgroup_mode_show()
-Date: Mon, 14 Dec 2026 12:08:47 +0000
-Message-ID: <5a23ece9a24afebc3f1bd4daa65811f59a7665f1.1797250058.git.fdmanana@suse.com>
+Subject: [PATCH v2] btrfs: handle disabled qgroup mode in in qgroup_mode_show()
+Date: Mon, 14 Dec 2026 12:25:11 +0000
+Message-ID: <5b21ae3704e45446c7edfd43d4ae00177bae0371.1797251017.git.fdmanana@suse.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <5a23ece9a24afebc3f1bd4daa65811f59a7665f1.1797250058.git.fdmanana@suse.com>
+References: <5a23ece9a24afebc3f1bd4daa65811f59a7665f1.1797250058.git.fdmanana@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -106,9 +108,12 @@ making it print the string "disabled" if BTRFS_FS_QUOTA_ENABLED is not
 set.
 
 Link: https://sashiko.dev/#/bug/linux-c2e4f31c-fb82-4b3f-b4c0-23323f4760f8
-Fixes: 49e5fb46211d ("btrfs: qgroup: export qgroups in sysfs")
+Fixes: 0182764a21b2 ("btrfs: sysfs: expose quota mode via sysfs")
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 ---
+
+V2: Correct the Fixes tag with the right commit.
+
  fs/btrfs/sysfs.c | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 

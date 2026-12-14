@@ -1,86 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239839;
-	b=pEDq9ZA0wenCn/+cuPyBrz6gTuuXCNJEl9zOxNWX6ZTnFupw3CsSgU22Cfwy4SY4blBG
-	 +PFHKZcSUz2FQRVC23zrdV8HyE1emR2Bc+a+Ulu6bD9hvT4i2ZILyFHv2N/nG/8VvsLmb
-	 WPURSfxRPoQ8Z4Q0eqUWWlfNr4r/YTUSpcAEpQ3xujdAM8RIcuE6onYUQWXs1bu8wEF+n
-	 VOwOwX4kH7AEh2E6LmKXekjcsj6xyQrf9bjsOq1c+pJn4O5YqKcPFeNgvXOP6/UMrV2OD
-	 jNNHLra+CbdnXKRB057+hANSj7IrIXRsXXmyLphJGt5bf6rcGfTP2Hu3ZCOLCYQkK0g==
+	t=1797250141;
+	b=z9yDtR+WZI5iZ7kUpsInZ2BMw3dijKX+czguCi7MnMarTh+VvT7efuLD7IXlmOD13CtZ
+	 AmUxYR98tAcrtQrMalND+RwV3/tXnQEm72kp3rjzR8VQi6hfmw/SDRDY+gZzfbc4vVVQV
+	 dB9DvqRgLAMa9A8++fMop/1Cy3fiFuh03vr/9xrGOpYiPCJgYksEzHyovmU8cZ/Iz8bt1
+	 9i/0Jk1fbLxlnJBG4jYgzZgUJCJLO/RC61JPG2Y/kOGrBbXks5QpLnQRRtKFGqXz6JAzB
+	 vb4hAg10ckC3CYbJshiPkbVHVVyQRkidrq4/MlkZFQNR6r1L+WvgeloROEHV56wQE0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/8tWSGrA266pncu+835ERi48mMRMw78lcj0ojrcaop8=;
-	b=XNbARBTxSqY+r+Nnpi+WccBBeSr0NZYNoRQrv0qO8gnKkFYDYBjH+MnWKF27NyPT3mvN
-	 rTuUHF1qjpWH1HvEQIp43zPZwP14/L6chsFRFJeHr091OyPk7u0ZyljcPaf1IhXZxQSiq
-	 buLxMcTMqqdhUX32HgZ0j25+qBQjYrooddNSoCyaUmtyMkNqIjh+AGP+A3sqv9EgJLMqR
-	 GhcbKmnP10dWGhj3g2BpvIXWCpORFDQcFl+kVNawOPp8mAcAcGrc49P4SIpifdp/Re59e
-	 rg2P59W7isKSTTbL99/bp5QEDCOtfs+dGxAfS+5IXmlhDB7OmITVhZxEjJo0eXeKiGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250141;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7kN3XDM7C74kGsLwRdd348c35HEIKZFfYOT/hq1P/OQ=;
+	b=vWwuHmgkPMo8zpDH2kFAFA7yEZ6O0ZEKaWYWuQJinussDvf6m0LmAWjLp6xtBsiuD1kX
+	 3jZUN1KjVPwLWobL//NqSAqERILl0bcT6prkUoI3v8dkF6qgqVbOR8p7JKZK65PYFcF7J
+	 pSVoI0JCBd6vmsgdtOKS/bOJhegkKPDpa7sx8iRkYmasJG0N8SVk4TGtO1swz/FdE5ygZ
+	 e6s5f9mL3rYLdru5wxQ/fmL2y9j9o1c47NeyZtkfqrHNmq+Tow0JW+DyeIAGV9QcVtfpe
+	 icu8XxCmzrAElq9bp1p9nx8Fm5UgR0kfpdQMVrhefMT3KFyhWQtWu4np6cjCDarOr0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gbLaoDuR;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyAtPBxW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CC3606B5AE
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 09:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CC3606B5AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CD4606A31D
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gbLaoDuR
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so3740062a12.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 01:17:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797239836; x=1797844636; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/8tWSGrA266pncu+835ERi48mMRMw78lcj0ojrcaop8=;
-        b=gbLaoDuRkl1C6owJ1CpKkQXHS98Ncl/HNO/pHeZ7GHK6ft5dALxfj2L50RxkO510ED
-         Bs438dUTiaXhCYNlAS0C8y/a5bPq/RC5LoM2PC+Vw0uQhcrY2l+qLzgeOHO+ebS916Mn
-         v4Rk51smp4hMhdWKgpe+IlJT03qvUJ3XcSmhVH6Ku8LRUun6q03HVNawbNP/cPiKNDUb
-         xsHuIw1TaB4GqRZo4DIddV/JkHh4T/Q9NQt12HU2X83TpuiWrLQv5nHI/yPUFmYzT8Di
-         qqvgOfFQ3mZ9EcCCTsq1RnQrQS4zvPdExcT3JYxVILnUDfBkzmNXjmt3kqHr2r5kvkWS
-         voCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239836; x=1797844636;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/8tWSGrA266pncu+835ERi48mMRMw78lcj0ojrcaop8=;
-        b=nfq3Rq+SZdGEKELa1hVrRY9XFuQTMbYdw4jatd2m6GEh5cwhv3yVzv93Y+6VnSRZh9
-         n7qosgV6kto6Nk5ZqXF8xeY41Xabl0xJ4xwxl805enDlgBo6bWvVjEkIW2wzaVOG63mG
-         dD8ggLnMJuflGrXlXazjmM+iUEsmeZkCLAG/397sY01pTcgiioT2OgABzQFpiu11a9dm
-         82G56s99lZuoTn3/6HofAkEYO8BPqT2rwqCmf5RhDH9KirjGhA0PQ8Ku+c9FhCUgvUoi
-         hYPOC43cx+I3GfFOKySZbNJoumBSF++IPOo2AvLzBYAoH1O20aReC84kI87K2w/RH2DO
-         EE4g==
-X-Gm-Message-State: AB4q+uEyjahb6lmELXLIMOIScR0HP4gBYlbi5NxhMjIb5N++xcKiulGK
-	shiFahYSN6/yS1yi2atyWKtaf/fTqiCuDaiSiTeW1R2ZPDJIV8V/BR0RHILVjh2e0ck=
-X-Gm-Gg: AZFdTZcEyo6MbfVztFKwgACfnQ1zeDOr2SK+rT3lcwlPzh2OAU08jkO2hHWP92GOA8d
-	kGf2AruMmUi10sj2NlDlbGsoiVoYmYuXv1bIZoeAWZJD5XBmNV8JJniUMFkvEOddbUYwljxFZIm
-	/QKN4+ZYYGHp83WVqCmFQlvvez9QJu1wY96sryWYGoN0VuDAzCHiTjpOATSDN4YMI8Lb+WQB6uf
-	uFWkuRJNKA/lEo3mpBePDwZU0XeF0iuciVpNKPmUU7pa5Ct4rDr40pkO/zM1+p5BOwZ4nwV+HTL
-	aVULVY9OTXMaFrQKnMm5MuKwUbC7TpF037mK2f1/7yS91BnCIOsE4K32XR6wLlG606R172lXkc4
-	9mdP2Ekmrx9oMzJ3DeIdKhrFowX1Vw6RU6U9Bzu86oJyeZRqtCC3hcgun5KoGPXPLwRK4T1Kxu/
-	fNSktajFiyJ89Jn33429HeLLprRjxUOF1VFXSD17QkK1BI6dJ8rvRGdNHx7n5sJDy+mx+5n5IK/
-	xho0QNJfciF2Mi8NbOtouXkdBv68uQtnL0k0G3Rwx0QV+5BhPybjUy946576IyT46fqvlzqeeRA
-	2D9M+0psrZqioFug//WUI8Tfp6qZu+CkcxwKirAbwmw=
-X-Received: by 2002:a05:6402:2355:b0:6ac:73f8:2e4f with SMTP id 4fb4d7f45d1cf-6c6fa6d0217mr207636a12.29.1797239836453;
-        Mon, 14 Dec 2026 01:17:16 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff558sm3078964b3a.4.2026.12.14.01.17.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:17:15 -0800 (PST)
-Message-ID: <282670c6-5dff-4766-b8bf-fca3b064f0b2@suse.com>
-Date: Mon, 14 Dec 2026 19:47:10 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyAtPBxW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6A01F00936
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 12:09:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250141;
+	bh=7kN3XDM7C74kGsLwRdd348c35HEIKZFfYOT/hq1P/OQ=;
+	h=From:To:Subject:Date;
+	b=GyAtPBxW68SKB02ALFN/GlmF78YY4/U+V2hfR8hZlgJVgmoNAyKYL5FSrtX0jA0NY
+	 40KmRroLlvhST6m28qwgHGdNcyORkmCPMM2HE1OVD/zDxCHxsJTkYbETHzso+0M5II
+	 XcwPu718ammWcdlq6Sn2hbPIptj6qwAhFbWjz4XSYmiuRPUAwWgYuigcc78T4ROjZO
+	 pyM+WKy32TpwlYs2rn5WcDWtAmxm7yqYSflUSkXrUnScpiEDC0arCgjXKljoNVinT4
+	 CtW/9JOjz7/LRZSi1Etpq9pTLqoINDXf5Ww8Tu4HyPivZNWcL9jzFtY4mFdB6CfaiK
+	 ohvdf+/2MdSfQ==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: handle disabled qgroup mode in in qgroup_mode_show()
+Date: Mon, 14 Dec 2026 12:08:47 +0000
+Message-ID: <5a23ece9a24afebc3f1bd4daa65811f59a7665f1.1797250058.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -90,64 +54,101 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] iomap: don't rely on bi_vcnt when copying back
- bounced reads
-To: Christoph Hellwig <hch@infradead.org>
-Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org
-References: <cover.1796980162.git.wqu@suse.com>
- <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
- <ax-u1Jj5uPnElfiU@infradead.org>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <ax-u1Jj5uPnElfiU@infradead.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+From: Filipe Manana <fdmanana@suse.com>
 
+In qgroup_mode_show(), triggered when reading the sysfs file
+/sys/fs/btrfs/<uuid>/qgroups/mode, we take the fs_info->qgroup_lock
+spinlock and then assert that qgroups are enabled (that fs_info->flags
+has BTRFS_FS_QUOTA_ENABLED set). This assertion can be triggered during
+a time window when qgroups are being enabled, as reported by Sashiko:
 
-在 2026/12/14 19:24, Christoph Hellwig 写道:
-> Looks good:
-> 
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> 
-> But you forgot to include the iomap maintainer,
+  CPU 0                               CPU 1
+  -----                               -----
+  btrfs_quota_enable()
+    btrfs_sysfs_add_qgroups();
+    mutex_unlock(qgroup_ioctl_lock);
 
-Not sure if nowadays maintainers are still happy seeing patches CCed to 
-them, especially considering how many LLM generated ones are already 
-CCing maintainers.
+                                      qgroup_mode_show()
+                                        spin_lock(&fs_info->qgroup_lock);
+                                        ASSERT(btrfs_qgroup_enabled(fs_info));
+                                        // BUG: flag not yet set
+                                        spin_unlock(&fs_info->qgroup_lock);
 
-> and this probably should
-> be a separate series / individual patch given that noting in your patch
-> 2 relies on it.
+    spin_lock(&fs_info->qgroup_lock);
+    set_bit(BTRFS_FS_QUOTA_ENABLED,
+            &fs_info->flags);
+    spin_unlock(&fs_info->qgroup_lock);
 
-Right, the two patches can be merged separately. The btrfs one doesn't 
-really rely on it. It's just exposed during development.
+It can also be triggered while disabling quotas or while mounting a
+filesystem:
 
-Thanks,
-Qu
+1) During btrfs_quota_disable(), BTRFS_FS_QUOTA_ENABLED is cleared
+   before waiting for rescan completion, flushing reservations, and
+   starting a transaction, while btrfs_sysfs_del_qgroups() is only
+   called later in btrfs_free_qgroup_config().
+
+2) When mounting a filesystem we go to btrfs_read_qgroup_config(), which
+   early on calls btrfs_sysfs_add_qgroups(), creating the qgroups/mode
+   sysfs file and then much later, at the end of the function, we set
+   BTRFS_FS_QUOTA_ENABLED in fs_info->flags.
+
+So we have 3 similar time windows when the sysfs qgroups/mode file exists
+but BTRFS_FS_QUOTA_ENABLED() is not set, triggered an assertion failure
+if someone reads the sysfs file. An assertion is affectively a BUG_ON(),
+triggering a crash, and assertions are enabled by default for some distros
+like SUSE SLE (CONFIG_BTRFS_ASSERT=y).
+
+Instead of reorganizing the creation and deletion of sysfs qgroup files,
+fix this instead by handling not enabled qgroups in qgroup_mode_show(),
+making it print the string "disabled" if BTRFS_FS_QUOTA_ENABLED is not
+set.
+
+Link: https://sashiko.dev/#/bug/linux-c2e4f31c-fb82-4b3f-b4c0-23323f4760f8
+Fixes: 49e5fb46211d ("btrfs: qgroup: export qgroups in sysfs")
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
+ fs/btrfs/sysfs.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
+index 3e90e7858d3f..6903eb6b37a4 100644
+--- a/fs/btrfs/sysfs.c
++++ b/fs/btrfs/sysfs.c
+@@ -2280,23 +2280,27 @@ static ssize_t qgroup_mode_show(struct kobject *qgroups_kobj,
+ 				char *buf)
+ {
+ 	struct btrfs_fs_info *fs_info = to_fs_info(qgroups_kobj->parent);
++	enum btrfs_qgroup_mode mode;
+ 	ssize_t ret = 0;
+ 
+ 	spin_lock(&fs_info->qgroup_lock);
+-	ASSERT(btrfs_qgroup_enabled(fs_info));
+-	switch (btrfs_qgroup_mode(fs_info)) {
++	mode = btrfs_qgroup_mode(fs_info);
++	spin_unlock(&fs_info->qgroup_lock);
++
++	switch (mode) {
+ 	case BTRFS_QGROUP_MODE_FULL:
+ 		ret = sysfs_emit(buf, "qgroup\n");
+ 		break;
+ 	case BTRFS_QGROUP_MODE_SIMPLE:
+ 		ret = sysfs_emit(buf, "squota\n");
+ 		break;
++	case BTRFS_QGROUP_MODE_DISABLED:
++		ret = sysfs_emit(buf, "disabled\n");
++		break;
+ 	default:
+-		btrfs_warn(fs_info, "unexpected qgroup mode %d\n",
+-			   btrfs_qgroup_mode(fs_info));
++		btrfs_warn(fs_info, "unexpected qgroup mode %d\n", mode);
+ 		break;
+ 	}
+-	spin_unlock(&fs_info->qgroup_lock);
+ 
+ 	return ret;
+ }
+-- 
+2.53.0
+

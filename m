@@ -1,118 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275257;
-	b=Pq88f2SOlAq2glOG0cPf/ksd6i2cW7aa3rDybfHpEutm04WNtekp1Mv8mKbfn7whpzdP
-	 tVCGHl2RO3nLlafDBmlr+ld4fhivJ4KzG+nMQWB+lGnTLTsyQKxGoC4AdJLWXbZS6rhcU
-	 q09yiLf4qLDnraQGBUoFn5k189i20cJKa7K7NgvAoTWV9WLdBC4Dh1V2DagfxwMuisKCy
-	 0BMtowWrId50S3g2yh4wlMDKReKeW2lDkvN9ab9VTvkW+zBxJ2jbRckEqgGhulArbPA45
-	 DWaAzAp+RddWF+ksWPvgpwz+itCwBOHip8IjE0jdwuTf+3XZcVXQdv2e8gF0xSeW4Jw==
+	t=1797275419;
+	b=t/hK3kCJkrMYCsqJiJUBkTxk7i8x7dsR3U+p+hyq3Rrw3DSKHOLsRz8ZZhECm2OsjNED
+	 RloZclb8WhDe0uEAL0RK4rh2WgW3/xmbNzcvZNaByDXze2NsEGRzaabpe/yBAVvi8jF22
+	 dpeitFjzP5/1EPBcIFUAFVNn9JJOrEGtTEW1EUYUxxBHCfMTZMdRRem7HowQTW6zOsuuw
+	 vW4gKPRQMwnPPXdlvoGzWsEDXL5zaKMTUBaC+uqVVEv7gUdUIdwDKtUNVQrTakP/yl1IM
+	 0d8G7eR+rhGRfLpTd+emirt27PSbJHFdzcYcCFcw36JxlwxLm2y9gu+ZtrskZ5smLCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275419;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
-	b=ggGHvQlO/BRxrTYKaXE3+y38lI6eoHfZ1LOmy0DuNBQUsbOfYIhA9wPIn3g1FM5+AoFC
-	 JWDW+lqwFgPNzbxafD2819vAUnjMzKefYtNkmHQEhOmdef/O7yWNMQLMSBCPpzeAlsui8
-	 O83yUHwWm64dQSSiB7rh/2Qfp04RIYt8lmYHS/Tsvmqecb+WdGQwz7kbzI/0K9kvOJV5V
-	 yEHHxWs+/Q6nuKyTf5oW8Nfj88P57i3DwjAuu4gzIKz5WZvIoONmpszUqS4R7y/VhVxPS
-	 JBN/tv2ZBdGTURRCTCDM8qtj/jCw5CpVuOnUW6W1afBBDIwY18EU3MrTJu0vi2YiffA==
+	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
+	b=VSQMQqhn9jAKC+DoRpO52VxzHRlcGogWhob5nvIZRlMWgdxPVGZOa+b1+4bZ1zAR5brE
+	 HnK0011uFibRjMsjsfpSnih1tBty/C4mVvC7NGVQmYLwDTcJ5xB7/rxNSlYrQ89W5UpCH
+	 alLHfbpswLAg1sgWOANKpJ/h0enBvVWh+oN4RRFd/N4D5k6X9UO+yYe43F0mYcDjpchLs
+	 qrKvILW0cHyAjyAaZ24bj5EGOqM4wSS6YMvh0LmBv3FW64Jo2MCLG/WEdHod1baBEbzEm
+	 qG9ERijc8spbAj1I1e+6pOwLdP5wyA/N3bWeh3WInEWh2+CKkq23pHt0Aelyp10vrEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R8pKYfjJ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZmhNo6uh;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mmt6un5b;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1BF606A322
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 19:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E1BF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C07606A33D
+	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 19:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C07606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R8pKYfjJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZmhNo6uh;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mmt6un5b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797275256;
+	s=mimecast20190719; t=1797275418;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
-	b=RTeLVNJ8a4woN4kIpKh7BrkAz85j18r5t86hO8Y/Dd/Pfq4iCWoWDCbEBW2Wd1EELpP1BX
-	V+/196GAROdX2M1tG/JWbA69Nq89wQTzWqUgXXRWGt9TqDRzrcXQgTBV61YXiKHmdFTM07
-	dRixed4nSLP3hEVKQ/jtUFqTU3qSWD8=
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
- [209.85.128.200]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
+	b=ZmhNo6uhtwZcMpSspAXNKzWeNafVxahW4KU0nR/HeNaFUeBT4kAaGh8qnBX2Z+4UU/gsHp
+	gFLd/ZyAp0CFyAJpRCIU7O4eJFTjquJyvoAeyFe1VK1ixT5cLh0CkbQooBL5KdpMl0avLo
+	RVDT2hRIZyuyxryMXIyE7IvnWPLrZC0=
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
+ [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-531-Cm-vKdSwNWeD3tZCEylm6Q-1; Mon, 14 Dec 2026 19:07:34 +0000
-X-MC-Unique: Cm-vKdSwNWeD3tZCEylm6Q-1
-X-Mimecast-MFC-AGG-ID: Cm-vKdSwNWeD3tZCEylm6Q_1797275254
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b2fb1f981fso53790337b3.0
-        for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 11:07:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275254; cv=none;
+ us-mta-141-8UxQKSI7OViXg-RcskcZjw-1; Mon, 14 Dec 2026 19:10:16 +0000
+X-MC-Unique: 8UxQKSI7OViXg-RcskcZjw-1
+X-Mimecast-MFC-AGG-ID: 8UxQKSI7OViXg-RcskcZjw_1797275415
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-680708d94b6so2500578d50.2
+        for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 11:10:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275415; cv=none;
         d=google.com; s=arc-20260327;
-        b=Zj6x1g2RiY900wlznxosyA+ZV24+6Gs7LeE7VXPfGajQJdclQz/cXPi2vknZ0QvvTX
-         l5yWqwoewoZVLshRSJM9sHBrfV6n81d/9pvYrZpKqIJtCTWgi7xfZ7tCLaJxG8Z8zF5t
-         YMr3hs+xcf0Kn/mUqQJY7cAF1ZX+g37F1sSTzaC2uwUuFLjMgw7Z7f+rljDCWYPT1EBf
-         gB90Rn69HtFN95IigO6taxqFktkdu43CFMTWntPQ6+LnTMCP1Qz24gexAcuLska031Vi
-         94GpZjaYOWzR6HmcQdFKDJcZ2cL1k2PWWCWPPUt9WGx/7H7YuA40oddJgt7nt4BCyx0j
-         24FQ==
+        b=qVwrAhHc0FPye1hMQiP9UJQPzBAdr5CAHJ4T2+26O7eeWXjzFnQzTf8WRXzEoUc4VA
+         Q0zLBW0Idqj2tDzkzH1Vpl5hd6T4qhhPNBpzvN14BaFFJhk5sXf6k3KWq4icHeIBDlkb
+         /VT2CDmJiUO1SISfa4XoarFFwAuP3bajfpx3k8UVN97U/aESpTZcN5sgJGQxedlBY9EN
+         PrF8ORXY7fJxu3roajoOMQa6dVGwNKjj8U/PoNiGOKNYB5LffknkRih3eeDKTzVNyG6T
+         boS+zxIJYqy5MaTGFGQagbCnLEIHHaw1BgCnjXn17wtw2OEgw7KVPxLka7t/ZiOb1QXA
+         SpTQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
-        fh=Ksdjsq1qQLLBDig6YgEGso/it/QCgRjQsnUS2hPKTGo=;
-        b=q6cZ7bVBR7I0Ovr4zKSAODF05swSNUZSph4qhbOYOerjVbxUkgeqEBhvbSCDBlpL5a
-         LhlTZ5YKrOknOQjB1RfoNaPctJyGZ1QWcYgyWCrYSw+SBlfa+18IdfpB2oAds7Xph2JX
-         d3UVrQjADcC+Fak6kGUVvKqJWczw6kocG/xeNT5vGYL04+7PoXhtEQaRq/5tAe/yr+7p
-         OeUVfcN2/eTF6kW5+uberGnMsZxf6OIttKgndj6DLUjIPQCRQHeC2A0dupkC1EFxZMnp
-         ls+TrtXYMHCxMMbuju60mo61A+rhuyN8U9+jXcAQy0MuQE5kBx/RcTIE9UNKf7N9W8Qv
-         5eBQ==;
+        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
+        fh=V/Rw8dUVMn8PzMzEEsxhjvP36d6DBbG1EBxbvTd6CRU=;
+        b=QUAWrjqwh7ysHWqgRj3fXmPzqvIQ0qc/rgyRU1AGf2fY7dawDmF212dj2Op9vLUya8
+         3CUTTUOuDq3yN8lPkvY8qdTzfBtFy1s4RhYNwKU5i3E8cYhnpDpi8VO0a/3G+bBYEzg9
+         eghAFBL4wIgUnbz9IvlsD2RzcaY5I0Jbr2lp79yFrcmc/L9WtbdeGAOOAP89s3yDumkb
+         MaPukxRnpUW+MwNRK7vVur9fA6/CYdE8R6Ln2Z4ErhTtMc8z926IaVCgu1Ay3bvCxzNu
+         5y7PrXuYo0jrkX3bYK4Wze5sFl4P2naZiA0oXzKm+Ow9WFVLOOGUI8Nu4Gn6uRLj4BFM
+         Fp8Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797275254; x=1797880054; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797275415; x=1797880215; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
-        b=R8pKYfjJDiwP1m5s4yYIH/21Yqow3ZHkJ0Ku7jffj0T87d+8AU0igum3LMdYT9qKw7
-         uiVOQD2WgFECS7o/ucKilYZdv3sfGu9ZXxqpbTLQUsThQ0KAgI8eihXxuiTy7YFXZi/l
-         EY2tcOkjzX3t/QrbnqFIudSD5NgF+QXAzN0WG6b3fP3ql6Fxsanb/bJir50YSiGh3/mS
-         W8yBli8MHd6H1XWD4QlP31lIcPabX1h6+jjVW/cV06UmPPvY3hUtbymcdHLzaeLfMccT
-         E2laPcuR6TT2WihDM8jD8VfFuDkt2vIaiL4vP8VESukspiZWUPSy3bpVBlWF60D03b5f
-         RYMQ==
+        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
+        b=Mmt6un5bCmG+yfdUML0DvZuvGVsIXFm3diG3yhro/9i2dadGMB9gY7rTIJsf8qslct
+         FZUcmu0aKh6KdITLHm5H3lD1rLP2QoPiyngALa5kPpjt6HqtO0Y0B7GIgPNawK3K2aW8
+         8SquG5+W4CWNkDZjc//KpQOGpyQ24BU9iYXT6wX6u3nchybioVzJ7o9rKKQviXZA22Ur
+         g/QeB66hautuz2uoN+nQvHV2SpKKTpRc3PsRHIDLtwr/J+Xwq6dBTscUlCRupje4oqK2
+         ULw2hQ3DtAe2j37WJgXz/07VoSaWaR3KaDbNoG69IOzj9VJ+SBBOnQZ7zbALGBH1jO6N
+         qyeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275254; x=1797880054;
+        d=1e100.net; s=20260707; t=1797275415; x=1797880215;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
-        b=Gp8rvz4TrJUbYqvQZNvkWJrPEGCOs5CiX5dThQVS1xNewv0uUexGTR2Zch0Y3bN9DQ
-         23BdSBy+1Ce4VqG8rgDh+ACrHkdoLZqFedpg0qCdF7gOieLrKzjhixBd7zw0hbnxin3Y
-         sIJIVvJoAFMofDMp6661F8NCXEqjEpsJpwXqOTTQCrGr0zIb8H8LriczYQ54GTvw8f7c
-         UdMSRoCMl2y43Za69XnFB7aS/J+V0phLJJmngmQWDJA/N3P5Uk7016n1ksrnSQjT8ipm
-         bDQm5OrUQrEulMBLDb6D5WKwn+nFd/gyl7To61c5GMTSQ2y7dSc8baLwzDZygXSFVM9Q
-         o6aA==
-X-Forwarded-Encrypted: i=1; AL+hErHVkUcImpOGbqhABNdAsvjahdSob007YIusu/Yz2HWP+UbKRLx9EYz96FA5uBUiFjMB72iXwZrTzQjEsA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx/2CYywnZ0rE8caCxxmNVYoX/8pJIxVoZd6m3js04BVpKP4xT
-	4cLyEUo4PqYvDRxVlaBX8bACKNy+AI+K+B0XLtAquHwAaaBccHhBx5f1FsmbPCzkdvg/qqIzw1p
-	fFpbPOsvSUvr/tKtB3DhVhUn9GwI/VuPjUVtjb4lbvLA94Kocpdm1hC2O2I5NaYu1nrVKtrQlnO
-	AMap4TYhyOFtiZFOGW0OJPE2Tnv7fLxBG7XdO4k5g=
-X-Gm-Gg: AZFdTZfaxMeOmcpRcDqiVphISv7p4EqjSW3SJ7u/HBQ31tAnhbhsW2M8Ju07eNgQH+6
-	6ovHb7yoaNlFUWwRgM7jSamsm0yCY+HqrQDy+GJ+1l9xNiA9bhi+v/aeDXMROQnr9LHxKjTZRci
-	pc3msX3Ntr7nNQaiPVMK2tKkO5Pn0gv9g/ZYTyBffU7mRalVAUJqbXRnC3hMixaXeahrVI/2ehy
-	Nkepu1my5kwZxLQGF98OVqxff8Cs1TDhqxi3IZvDv8u/w==
-X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id 956f58d0204a3-68067dc8439mr3393930d50.22.1797275253789;
-        Mon, 14 Dec 2026 11:07:33 -0800 (PST)
-X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id
- 956f58d0204a3-68067dc8439mr3393910d50.22.1797275253066; Mon, 14 Dec 2026
- 11:07:33 -0800 (PST)
+        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
+        b=CHmThwJ0BcgF/bVzaYprjx+sdmzw/dnTHlD/ltBxkmiYW7d8uzlr5cPIRl7P1Clr+F
+         18CFbaBZwRaOLnMauGFEWx8jLf6mfyHbde0O3AydKg2NIGd8mWS6psahf7XZPMt9I0YD
+         o40lwPtTgAcs+XI5GkCveCCrk1wKwD49Gd8V9UdvswVM1aEmLMRGMKNUoqs+e1ViqKsb
+         Hv0bIoRLS8EL8KcfeE+cIHdSTUMQXGrgRR0EYa0Qgaa1jmp/GejjbpSIpJ6BkH5+tv7M
+         e57NbWSqXbGA1FTAVTTQNG1OviiZZERmeQfeBbT80UWSBYMJLnC6sIZsu8WB8DAb7nEc
+         GGZg==
+X-Forwarded-Encrypted: i=1; AL+hErH7KBEYRSNzYn8HIv9f98B8zx2FMoBvIXTFyMrF7Tp/2BldsCCg1xoqq3TmphXhNXOTsLY2Jx+NrZ1I6Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE61ZCzbcYrSAjJsBn3+deTSBpDImn82Mc6iBwg6kJQkOmDwyVi
+	JBmdXzndExHIipzHXazCv4NiZyZFPW1f1UB7Xg+oUhl/r6zlv0WbiVAGgFXBe04vJctNGExuSk3
+	mmuDPIRF5oXZwZI7xc9yVBCRdzdImm2fcgymfjZsZoh/4qDyfTuJ7aCt7dCAHYz/6zC2GdThHes
+	DNJdEcRTAIuoFx8kE4d+G0m2hPNwqkgCbsoiY0bJM=
+X-Gm-Gg: AZFdTZfb0qmWP7LT/1g04RVSYGqXnblWAiglWnqFhVBRSJi4ivIinQdNpWcoI40nfGS
+	+0GcR/scUYkaclAUU9MkKcNhy0uYXuJIwqjMFr58Pku4eCUJpK88/cliAn5NIgOAydqzHb9oUEH
+	6yrQsHdiuIZLLiUMFjve50utxQafj7HigcjKuId0M27uhANayw9Sz5nR1KQPRYeXt2m8KfTWrSU
+	SiSNXXKRn6iDa6sxKn0rAqo6de/Hpocp3xlvPcGeNTb4w==
+X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id 956f58d0204a3-68067e16295mr2466112d50.116.1797275415152;
+        Mon, 14 Dec 2026 11:10:15 -0800 (PST)
+X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id
+ 956f58d0204a3-68067e16295mr2466098d50.116.1797275414715; Mon, 14 Dec 2026
+ 11:10:14 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -122,14 +122,13 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
-In-Reply-To: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
+In-Reply-To: <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
 From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Mon, 14 Dec 2026 20:07:21 +0100
-X-Gm-Features: Aa3M54q5pm0-xqBWdvQTfNuQvtbcEH2PmDlPArE2c80WlRFrgq6p8sbD-1Yzu3g
-Message-ID: <CAHc6FU75hJ6UpOO5KUmLJpXsNSwiVug5=o9iChpxSsbH=W+6ew@mail.gmail.com>
-Subject: Re: [PATCH 0/9] fs: don't copy fiemap extents to userspace under
- filesystem locks
+Date: Mon, 14 Dec 2026 20:10:02 +0100
+X-Gm-Features: Aa3M54q81AxzK5q0CBe70u0xA38VaSitncQ2tERB40OCIFM9ArxO8ZAEkeKLYJU
+Message-ID: <CAHc6FU7xaLucNpiwT_MXLVU98uozRnKOCHcH4-YcroRN8rQ8Tw@mail.gmail.com>
+Subject: Re: [PATCH 6/9] gfs2: don't handle page faults in gfs2_fiemap()
 To: Christian Brauner <brauner@kernel.org>
 Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org, 
 	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
@@ -137,124 +136,66 @@ Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.
 	ocfs2-devel@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 at 17:44, Christian Brauner <brauner@kernel.org> wrote:
-> FS_IOC_FIEMAP copies every extent to userspace from inside ->fiemap().
-> So the copy and with it any page fault on the caller's extent array
-> happens under whatever the filesystem holds at that point. For ext4
-> that's inode_lock_shared(), for xfs it's the iolock, nilfs2 even holds
-> inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
-> directories so there it's the i_rwsem of the directory.
+On Mon, 14 Dec 2026 at 17:43, Christian Brauner <brauner@kernel.org> wrote:
+> Commit e411d74cc5ba ("gfs2: fiemap page fault fix") disabled page faults
+> around iomap_fiemap() and faulted in the extent array by hand because a
+> page fault on the extent array could take the inode glock recursively.
 >
-> We should avoid taking page faults under filesystem locks. A page fault
-> can take a very long time. It can wait for reclaim, for a memcg that's
-> at its limit, for a FUSE server or for userfaultfd. And everyone who
-> needs the lock waits.
->
-> And the page fault can end up in the same filesystem again. The extent
-> array can be a mapping of the file that is being mapped. We've been
-> fixing bugs caused by this in individual filesystems for a while now:
->
-> * commit b0ad381fa769 ("btrfs: fix deadlock with fiemap and extent locking")
-> * commit 04100f775c2e ("ocfs2: fix recursive semaphore deadlock in fiemap call")
-> * commit e411d74cc5ba ("gfs2: fiemap page fault fix")
->
-> That's three different workarounds for the same bug in three
-> filesystems and none of them helps anyone else. The gfs2 one doesn't
-> even help gfs2 with the directory case because it faults the array in
-> with i_rwsem held. Everyone else is still exposed and the next
-> filesystem that takes a new lock in ->fiemap() will run into the same
-> problem.
->
-> So let's fix this in the VFS for all filesystems.
-
-Thanks, this is a much appreciated improvement.
-
-
-> fiemap_fill_next_extent() stores the extents in a kernel buffer and we
-> copy them to userspace after ->fiemap() returned when the filesystem
-> doesn't hold any locks anymore. The buffer is a single page, same as the
-> buffer btrfs uses. I'm not allocating anything based on fm_extent_count.
-> Userspace can ask for 76 million extents.
->
-> If the caller's array has room for more extents than fit into the page
-> and the filesystem stopped because the page was full we call ->fiemap()
-> again for the range behind the last extent. That is what userspace has
-> to do anyway when its array is too small. filefrag, xfs_io and e4defrag
-> all do it and btrfs and cifs already do it internally. A request that
-> only counts extents doesn't need a buffer and nothing changes for it.
->
-> Unfortunately two filesystems get continuing behind the last extent
-> wrong today:
->
-> * btrfs reports the same extents again if the range starts in the
->   middle of a prealloc extent or a hole that has delalloc ranges in it.
->   That's already a bug without this series. filefrag gets duplicates
->   and never gets past that extent. And btrfs does the same to itself
->   when it restarts after it flushed its own buffer. With 100 delalloc
->   ranges in a prealloc extent a single fiemap call returns 100000
->   extents of which 99872 are duplicates and a request that only counts
->   extents spins in the kernel until writeback got rid of the delalloc
->   ranges.
->
-> * EXT4_IOC_GET_ES_CACHE reports nothing if it starts in a gap of the
->   extent status cache.
->
-> What changes for userspace:
->
-> * A caller with a large array could rely on most filesystems mapping
->   all extents without dropping i_rwsem. Now it's dropped after each
->   page of extents, i.e., after 73 extents with 4k pages. So the file can
->   change in between just like it can between two calls. I don't think
->   that's a problem. It was never a snapshot as neither writeback nor
->   mmap writes care about i_rwsem and all the tools I looked at have to
->   continue across calls anyway.
->
-> * If the extent array is bad we only notice after a page of extents has
->   been mapped. It's still -EFAULT.
->
-> * btrfs reports a prealloc extent from the start of the range if the
->   range starts in the middle of it. That's what ext4 and xfs do for all
->   extents.
->
-> I've compared the fiemap output of v7.4-rc1 and this series for files
-> and directories on ext4, ext2, xfs, btrfs, f2fs, nilfs2, gfs2, ocfs2,
-> ntfs3 and overlayfs from the same images. It's identical apart from the
-> things above. The fstests fiemap group gives the same results on ext4,
-> xfs, btrfs and f2fs. And there's a selftest.
->
-> Mapping a file with 100000 extents is about 6% faster on ext4 and about
-> 12% faster on xfs because we do one copy_to_user() per page of extents
-> instead of one per extent. btrfs is unchanged.
->
-> The workarounds in btrfs, ocfs2 and gfs2 are removed in this series.
+> The extents are copied to userspace after ->fiemap() returned now so
+> there can't be a page fault under the glock anymore. Remove it again.
 >
 > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 > ---
-> Christian Brauner (9):
->       btrfs: don't report ranges in front of the fiemap range
->       ext4: continue EXT4_IOC_GET_ES_CACHE behind a gap in the cache
->       fs: add vfs_fiemap()
->       ext4: use vfs_fiemap() for EXT4_IOC_GET_ES_CACHE
->       fs: copy fiemap extents to userspace after ->fiemap() returned
->       gfs2: don't handle page faults in gfs2_fiemap()
->       ocfs2: don't drop ip_alloc_sem in ocfs2_fiemap()
->       btrfs: remove the fiemap extent buffer
->       selftests/filesystems: add fiemap tests
+>  fs/gfs2/inode.c | 16 ----------------
+>  1 file changed, 16 deletions(-)
 >
->  Documentation/filesystems/fiemap.rst              |  17 +-
->  fs/btrfs/fiemap.c                                 | 165 ++----------
->  fs/ext4/extents.c                                 |  16 +-
->  fs/ext4/ioctl.c                                   |  29 +--
->  fs/gfs2/inode.c                                   |  16 --
->  fs/ioctl.c                                        | 163 +++++++++---
->  fs/ocfs2/extent_map.c                             |   6 -
->  include/linux/fiemap.h                            |   8 +-
->  tools/testing/selftests/filesystems/.gitignore    |   1 +
->  tools/testing/selftests/filesystems/Makefile      |   2 +-
->  tools/testing/selftests/filesystems/fiemap_test.c | 297 ++++++++++++++++++++++
->  11 files changed, 489 insertions(+), 231 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261214-work-fiemap-kbuf-9bc1be299b5f
+> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
+> index 2c2dc459c037..fccfa8d42873 100644
+> --- a/fs/gfs2/inode.c
+> +++ b/fs/gfs2/inode.c
+> @@ -2206,14 +2206,6 @@ static int gfs2_getattr(const struct mnt_idmap *idmap,
+>         return 0;
+>  }
+>
+> -static bool fault_in_fiemap(struct fiemap_extent_info *fi)
+> -{
+> -       struct fiemap_extent __user *dest = fi->fi_extents_start;
+> -       size_t size = sizeof(*dest) * fi->fi_extents_max;
+> -
+> -       return fault_in_safe_writeable((char __user *)dest, size) == 0;
+> -}
+> -
+>  static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>                        u64 start, u64 len)
+>  {
+> @@ -2223,22 +2215,14 @@ static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>
+>         inode_lock_shared(inode);
+>
+> -retry:
+>         ret = gfs2_glock_nq_init(gl, LM_ST_SHARED, 0, &gh);
+>         if (ret)
+>                 goto out;
+>
+> -       pagefault_disable();
+>         ret = iomap_fiemap(inode, fieinfo, start, len, &gfs2_iomap_ops);
+> -       pagefault_enable();
+>
+>         gfs2_glock_dq_uninit(&gh);
+>
+> -       if (ret == -EFAULT && fault_in_fiemap(fieinfo)) {
+> -               fieinfo->fi_extents_mapped = 0;
+> -               goto retry;
+> -       }
+> -
+>  out:
+>         inode_unlock_shared(inode);
+>         return ret;
+>
+> --
+> 2.53.0
 
+Reviewed-by: Andreas Gruenbacher <agruenba@redhat.com>
+
+Thanks,
 Andreas

@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235615;
-	b=iJFsmKVzoOTtFvV81YakX8ABDR8L0hT0DqrdA1DCekZMvHF+EgFekILKITCt7KAxpSJO
-	 ZbC0JpDDiH5aIujgk7dbS6TVMNE8L5/ojWhddE+AeajkoWhN+o0/Rzl8UMSA+xImsJSBZ
-	 xtzncc7aywIQPzX48lEO/pOYtU2KjBitWT0EvSGlIeGQlLN4LpFVjfmBTx3r0dV8br1IF
-	 7DxtrKf1LlhbD/YAyL4R+wv5GZHGg078+QAazZNXvgKhl730c1Z70trGXTbM1tc53Kavp
-	 8r736EMeJT5hUpJVAvJdSOwAfi/MpqQbKvmUL3HA4aQ7xHDvuj9ipbeQDwjGtN8G1qQ==
+	t=1797237913;
+	b=XqbYh5x4auFjMJRNeMr6lggcxz9QkFwDauiZ3LYiFrF8jmjCN+PQiJzlqhz19m8KNnl5
+	 +AfGKhX6po2/hhmS1kBrmnosWwHoDbZ0yWwz5A/Y2V5GuKCFGZO2MRTRcASGlqIQxYO+/
+	 +Ln4Rt0aDdp4YAT4tm++jGGSW/dcvmmMl+tmpRyb+BFaj3lOcmOzRuoSLshGw2doP1YFE
+	 16PrLhj8W7i+2EEJyEcBoTQwGXOM3N8Nov1Sf4BfCaQ8kfbsXipBIHXHkM9Fi3qFoZLFW
+	 SvYBaR+mLW18PvUi02UQqOc17PYoc8t53a7MDd3+lq0Ja0yoA6Y35hXEAXhKSZFYNYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235615;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=4iUyKBXtFnAbGncl7EMgwh4tqNAI7nsxi628FXpvhEM=;
-	b=tNstAjN/1Jg47IAbvCJ45ykPKDe7YcrBgOwhPA3ZqKAus31but6YBCeQi1D8lW3EWNdm
-	 CByo++pZAZ1UxtJXJvk2DmpWN83cMF7Pvb9Q4NYJc/tFQoOFBxqrFq1YaBVQJw95sxZ+X
-	 oOujPWlpeIdCO6R5kyZYqMsbBWQfTSeSfeIflTw6xPmo2rhlXxsjsZ4OZ6rlPLeLk8Y4r
-	 KAGOmhxi6MhGViftxPEQIkrJtMce5iWRcxS1c799qksEMUpVOrmwDbEWyo946BUUUAqBT
-	 Mi2/2Ug31fe2llUhdp88LVyy2nKJl5/c5N2kykJggrXbePCTGIbQJCSL76kDgmTSy3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	b=5O7VPpkh3jw+n/FtcyWU1/3BopxOK/KJXgf4GmN3iyy95xAr8yqwaGORJdP8YtVEAOsU
+	 hRe2mKtES8G0nKaxHBk9BmmqAt8tVqjuR3cpJg/P2k9XYq5ZYihxG7Byz0mdNszpwVdNy
+	 c3BOALd0SjuEtMu0Y/+3utc5F1CInGuueVZQoNYR40dS/zbVYrciA/m7K3piUEKnycMo3
+	 kIXebVJbsvZYa4rNFxPX3Yq5wbyXsa+oqJrCz/BkyaKEWzdDsrBfHiFY7uzE13FzYwPZw
+	 CRdSH9SNHA1Alhw/mg74MS6dzNVDtxma18+560c21kHPqT3llZw3S4RaaCToB/i497w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WkKV+rCo;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WkKV+rCo;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BtWS/Pv5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EB2606A31D
-	for <linux-btrfs@vger.kernel.org>; Mon, 14 Dec 2026 08:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49EB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1E4606A32C;
+	Mon, 14 Dec 2026 08:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WkKV+rCo;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WkKV+rCo
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 1E5B51FB0D;
-	Mon, 14 Dec 2026 08:06:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797235613; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4iUyKBXtFnAbGncl7EMgwh4tqNAI7nsxi628FXpvhEM=;
-	b=WkKV+rCoqOse9YhtAJdprBnFUF2iQnFjQiudwLLb792R43mLSAXUzOZ1SNj9vGOO58e/QQ
-	fbI+jWlBsRJeKBazbiZ5iiIvEVg/rfbAq2TbfJaR8IC6/RGC/UM3JKvA/xICebPN/oJRVo
-	Uq2nVJfTfRNZZ2Bvs9N3fDv1GR56W/s=
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=WkKV+rCo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797235613; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4iUyKBXtFnAbGncl7EMgwh4tqNAI7nsxi628FXpvhEM=;
-	b=WkKV+rCoqOse9YhtAJdprBnFUF2iQnFjQiudwLLb792R43mLSAXUzOZ1SNj9vGOO58e/QQ
-	fbI+jWlBsRJeKBazbiZ5iiIvEVg/rfbAq2TbfJaR8IC6/RGC/UM3JKvA/xICebPN/oJRVo
-	Uq2nVJfTfRNZZ2Bvs9N3fDv1GR56W/s=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A3B3D1344F;
-	Mon, 14 Dec 2026 08:06:51 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id G4C5AJujH2v3BQAAD6G6ig
-	(envelope-from <wqu@suse.com>); Mon, 14 Dec 2026 08:06:51 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Yifan Deng <cucdylandeng@gmail.com>
-Subject: [PATCH v2] btrfs: cleanup the transaction if btrfs_commit_super() failed
-Date: Mon, 14 Dec 2026 18:36:32 +1030
-Message-ID: <bc76a4dd3d1f6333a0bcdcaf46c1d78a1e8d455f.1797235558.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtWS/Pv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F671F00936;
+	Mon, 14 Dec 2026 08:45:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237913;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BtWS/Pv5OMQeN8F83QmR4qkUMQcwC3utW0pxfR50MAZC+75KafLNQHPTEqUEvAPEO
+	 2v/+ktmEZTeM6RARLbOYXc20jdgk8DXpENZMnZnB58XGZBJfCHHEEEgaDmXcm3Afnq
+	 juZA0ONPJHD2xGvnDDxtw7LnQ0x3czo16M7pZU96auZ2A4qHiWVE4Bb8dqIOxZwcG8
+	 PL+nWaPfL+3aTl56HrT8q40jF7lK+khTnWRb1dNxo4DIO0SFhNO1kJ5lGtkO4qNXU6
+	 y9p18yW7z+4pkomTWkjJqrWQYkNY8RP2fuOM1+q+qUKG+qKewv5yxc9IeZEPfmKVzI
+	 9/CfHFjeOKfPA==
+Date: Mon, 14 Dec 2026 09:45:07 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	linux-xfs <linux-xfs@vger.kernel.org>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode state
+ flag
+Message-ID: <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261211233232.76047-1-aalbersh@kernel.org>
+ <20261211233232.76047-5-aalbersh@kernel.org>
+ <20261214074455.GA8589@lst.de>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,137 +62,53 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:dkim,suse.com:email];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 1E5B51FB0D
-X-Spam-Flag: NO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214074455.GA8589@lst.de>
 
-In btrfs_commit_super() we call btrfs_commit_current_transaction() to
-current the running transaction.
+On 2026-12-14 08:44:55, Christoph Hellwig wrote:
+> On Sat, Dec 12, 2026 at 12:32:10AM +0100, Andrey Albershteyn wrote:
+> >  	trace_fsverity_enable(inode, &params);
+> >  
+> > +	if (fsverity_is_building(inode)) {
+> > +		err = -EBUSY;
+> > +		goto out;
+> > +	}
+> 
+> As pointed out by Sashiko the unlocked test is kinda racy.  But with
+> the new locking from Eric, we probably don't really need it anyway.
 
-But we can hit the following case, where we fail before trying to commit
-the transaction:
+Yes, but make sense for me to still have to return early. On a large
+file calling enable() again would return immediately instead of
+waiting for the original enable() to finish and then just fail. The
+early return here is probably a much more common than the race found.
 
-  btrfs_commit_super()
-  \-btrfs_commit_current_transaction()
-    \-btrfs_attach_transaction_barrier()
-      \-start_transaction()
-        \-kmem_cache_zalloc()
-	  Failed, very unlikely, mostly error injected.
+> 
+> >  	err = vops->begin_enable_verity(filp);
+> > -	if (err)
+> > +	if (!err) {
+> > +		spin_lock(&inode->i_lock);
+> > +		inode_state_set(inode, I_VERITY_BUILDING);
+> > +		spin_unlock(&inode->i_lock);
+> > +	} else {
+> >  		goto out_unlock;
+> > +	}
+> 
+> Not sure if I missed this last time, or it is new, but the structure
+> here is a bit odd.  Please stick to the normal goto on error and not
+> hide it in an else:
 
-Then we return ENOMEM, leaving the fs with a possibly running
-transaction.
+sure
 
-Then later warn_about_uncommitted_trans() will be triggered for the
-running transaction. This is not a big deal, but the ASSERT() will not
-make a lot of test bots happy.
+> 
+> 	if (err)
+> 		goto out_unlock;
+> 
+> 	spin_lock(&inode->i_lock);
+> 	inode_state_set(inode, I_VERITY_BUILDING);
+> 	spin_unlock(&inode->i_lock);
+> 
+> 
 
-Do cleanup the transaction and mark the fs error inside
-btrfs_commit_super(), and also update btrfs_cleanup_one_transaction() to
-update @cur_trans->aborted to the fs error code, so that a running
-btrfs_ioctl_wait_sync() can properly get the error.
-
-This will affect 3 call sites:
-
-- remount RO
-  Now the fs will be immediately marked as error at remount time.
-
-- unmount
-- log replay
-  No behavior change, just a proper error message instead of triggering
-  warn_about_uncommitted_trans().
-
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/20261213092517.3942363-1-cucdylandeng@gmail.com/
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
-Changelog
-v2:
-- Check BTRFS_FS_ERROR() before calling btrfs_handle_fs_error() to avoid
-  overwriting the existing error code
-
-- Update btrfs_cleanup_one_transaction() to handle race between RO
-  remount and btrfs_ioctl_wait_sync()
----
- fs/btrfs/disk-io.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 833fb43a2962..2d551de00a78 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4324,6 +4324,8 @@ void btrfs_drop_and_free_fs_root(struct btrfs_fs_info *fs_info,
- 
- int btrfs_commit_super(struct btrfs_fs_info *fs_info)
- {
-+	int ret;
-+
- 	mutex_lock(&fs_info->cleaner_mutex);
- 	btrfs_run_delayed_iputs(fs_info);
- 	mutex_unlock(&fs_info->cleaner_mutex);
-@@ -4333,7 +4335,20 @@ int btrfs_commit_super(struct btrfs_fs_info *fs_info)
- 	down_write(&fs_info->cleanup_work_sem);
- 	up_write(&fs_info->cleanup_work_sem);
- 
--	return btrfs_commit_current_transaction(fs_info->tree_root);
-+	ret = btrfs_commit_current_transaction(fs_info->tree_root);
-+	/*
-+	 * We may failed before calling btrfs_commit_transaction().
-+	 * In that case we need to mark the fs as error and cleanup the
-+	 * transaction.
-+	 */
-+	if (unlikely(ret < 0)) {
-+		if (!BTRFS_FS_ERROR(fs_info))
-+			btrfs_handle_fs_error(fs_info, ret,
-+				"failed to commit the current transaction: %d",
-+					      ret);
-+		btrfs_cleanup_transaction(fs_info);
-+	}
-+	return ret;
- }
- 
- static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
-@@ -4961,7 +4976,9 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
- {
- 	struct btrfs_fs_info *fs_info = cur_trans->fs_info;
- 	struct btrfs_device *dev, *tmp;
-+	int error = BTRFS_FS_ERROR(fs_info);
- 
-+	WRITE_ONCE(cur_trans->aborted, error);
- 	btrfs_cleanup_dirty_bgs(cur_trans, fs_info);
- 	ASSERT(list_empty(&cur_trans->dirty_bgs));
- 
 -- 
-2.56.1
-
+- Andrey

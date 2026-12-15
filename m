@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351868;
-	b=WETAJX5uzr+5LQ3+IUmGEP5hO9Ur65/q85tcDY01G2xSXIhkyg5VNcyXpkz4Kmt0DnN6
-	 DPuSxP6l60Av+pvzTRaTd5JGsbr49IFuhnH5GdNVX15zW57MlTtCv6LC7kFzx6QPEPm6S
-	 SekCIvHyuygO+So2qi5RpHE9799RT8Wrl9nxkmHktdFOjczWH8g06rPLnNdEdojmqzVqf
-	 iuJOQFZiFLvVqt07yD1bYSYeFY8Row/Qnd5veySnTxXmnv2uc5e+ypVW4hsfMCX2nzSjG
-	 H9Mw5d0kVxLcuOzTte2cvf1eqgbTw2RQ0XXZ9BXSpOhVPLjY0Kxy5eSr+Sd+FQ+hMwg==
+	t=1797351989;
+	b=Nhfpys4qX+6lNThD4Mgy+KNX0AXc/hGIFRGr5jaE0ri6VX5+t8jMzT902Sc5WpeTDRb2
+	 Qdny70LmzyBFpHBjJQyXcOtc+6VSjp1Uvo3YybCCP/j7jdHI0M1+LLbKnXpNH9IB0a3Bd
+	 R1tyaw1jyr63a0SaU/oOUEAO7dbR3Fw7cWWxu+m2Q3jf6JoM0byqh8hcIQ3ZptxxpEUF/
+	 DhshSRgfUmrgTzVWoweRX6vq6mZraIB3o9R6PcSHs2Hh/us1tSx1bq1tFFkaZ5a0NI6G4
+	 Wd/YksG8XChlGK8Zdqdy0Dk5n0oS9ppFJUiH2RHMG8K/XK1DxP+eex3eX7tq5mA0xNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351989;
 	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PgHzmHTI3tmsq2ttDu6H3NOHUsedm/wJA8m/2VmlYYg=;
-	b=fTBwfhdut2EPEWLJxKsX4e4edIfz0Kz80LKvcu7rsUvLeW7e1aYXOGtXQJjrvNLDDfqR
-	 IzvAlLwK1j6KJT+FyqTCC87hpZV+pOLoUzlurt+QR0o4BhH+XRMSvkamlwGC+OD1YVBd/
-	 CaVYkrCQyzDbGvNpC4Om5INSZY0wgWBBlXuS1i0dm+CMnefIRjacnuT4GdWO17yTLaP6C
-	 OpEJai+zvD5SiBmTHjgL7U7q5X69SjHMogBldjhP4PYdav56j2mut2Eg4eXOoGaUCAWT5
-	 3nSHKRIc7vBOAPO9qGEdFUQHgljlUt04ceorqgckhxbw1CA2FUDXMraL1YQeG9KL2Cg==
+	bh=f6fzabdpyWxw/u1nKFpaS24UpGg5uVlF6wUhu4kbflc=;
+	b=SWhxsopJWsJjuCAqne9o3+UcBP9jvU4lK5645wG0iBaP+D9NL6RzAreiHkw9kGKna6cu
+	 W7qClz7GfFrXZdr8ImpEAQyqX+F9CsINeWDPmgTKu0FrBuKb63ZtSY7Ik7M1tWieSNyqN
+	 duVZ4BRzqEhT0izwDP22MWy953qvFVDiFALrsXJK0tOyEXicGded8DYCBJs/6g433K+cM
+	 i+vwYhBk0xQPVceo0EARNKSwwGlXB9ZJsPwCI9iyhGbcdr8agF9yrFhJ7ZS7cBO3C8G56
+	 IeZDljdqMkogGwBg6fLHYZB1pzGgjRsD+b1mYl3z+DJ4x7/6BoSvXpd+qnRCjP5NXfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lb69/mhd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjanpEIw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0ABD606A322
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 16:24:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831FF606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 16:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lb69/mhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B341F01566
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 16:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjanpEIw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E3A1F01564
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 16:26:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351868;
-	bh=PgHzmHTI3tmsq2ttDu6H3NOHUsedm/wJA8m/2VmlYYg=;
+	s=k20260515; t=1797351989;
+	bh=f6fzabdpyWxw/u1nKFpaS24UpGg5uVlF6wUhu4kbflc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Lb69/mhdkD3txsgZpXcNMaXFnnoqUf0icPL5y/JMZchvnv0tB3wcosoHv7ai5mgo/
-	 DmNxKyKf/Yq9/NURGASsgs5f7Ju88MBqoofhNOq4F1eEOB98u4+dftwiA10gHpl2fx
-	 luWDPSCIbkR2QJVbty8Ofjv7TLwE8puwMsBwA4WvEyn0/pw/jjVxvRmynypWmSrsNn
-	 IfJ+K2GbQhNj788yyAntVcHsxg7hqMC1cjuG81ohBT0X+WK4P1C02xGymi0CkOTojC
-	 oRk3XQIETNlsukzoNTmsJqSxZfmepf6VJICNxPBIyUnabKwLTjzv74sR52BJxnH+q4
-	 IEblnzuHgIArg==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso791507e87.2
-        for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:24:28 -0800 (PST)
-X-Gm-Message-State: AB4q+uEbiieinPAI7yahx5F6c9ynf90w+vy96c4ptW0/nk/L0treJ5M6
-	CRIMQMC55O8YvnaTE0WyWbOUjUemDE8Ivu4Ty8S5mmSSNpkj9BK7/bgC6UhhKPwrScrHlJJPhcc
-	A1UIH0NgD6omI2mR3g0szrGKQV6lSk6s=
-X-Received: by 2002:a05:6512:3a96:b0:5bf:dca8:f2a0 with SMTP id
- 2adb3069b0e04-5c53f09a266mr1080369e87.59.1797351866761; Tue, 15 Dec 2026
- 08:24:26 -0800 (PST)
+	b=UjanpEIwMoaE3+mw5zcM2fcjp4I22h5QhkAWI70jSj6YDyziCwNNIM1IRTZsNE4Ue
+	 jLP00ZhNucjjG9mY6YMLtkMbCaKmNekTJB/+M5hI4wXsgFca8cQWZVB80Y3wCl/ziw
+	 U0aE/J+YvML3OnqR9oWXn+PIb+7bSln5YoKeQivR8nEfpgISGTPV/KQ8S+Wg7IjulP
+	 TuuX52kwtRqzOx1OEToqU00o13EIdrcbvIpnMdAyPjafw+3zP5yUA5QPS+f+6mQId8
+	 iAZXKIpV1Gza3MAfekerb1+TzT1I8xl30qmOVK/eh79LvahVWQF3c7AZKTL7j94xiq
+	 r0ZJwiXJR1wIg==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso813119e87.0
+        for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:26:29 -0800 (PST)
+X-Gm-Message-State: AB4q+uEHMNIyDZeWhDsHaB1SOQX9XlOH6zaADyOt/oC5wRG3O51elwwj
+	b7xCChNfIMw1eMKxv3E4UxKsPYxCXbrWZ/WDLiLeAq2UOK1h9Y5fzQ2cvkaREO/s4mZbkyRW5+Q
+	EdevndczCTo+icNK9COAYtuf11GQxqt4=
+X-Received: by 2002:a05:6512:3d8f:b0:5c3:994a:403a with SMTP id
+ 2adb3069b0e04-5c518815b93mr3369811e87.10.1797351987600; Tue, 15 Dec 2026
+ 08:26:27 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,115 +58,76 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797307802.git.wqu@suse.com> <61da1ffa8d771584ee032332c134bb61c34a62af.1797307802.git.wqu@suse.com>
-In-Reply-To: <61da1ffa8d771584ee032332c134bb61c34a62af.1797307802.git.wqu@suse.com>
+References: <20261215152031.3774421-1-uaydin@amazon.de>
+In-Reply-To: <20261215152031.3774421-1-uaydin@amazon.de>
 From: Filipe Manana <fdmanana@kernel.org>
-Date: Tue, 15 Dec 2026 16:23:49 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5uvMrDQs-f+G7ZdJZt48DzmdSdr8avS8vYsE2i3P=VUg@mail.gmail.com>
-X-Gm-Features: Aa3M54q1Mo7zCMPcv56QmKX2fB9X_vRbo0GcuYRr_WIoOj4pURs9kXdfh5dSHXI
-Message-ID: <CAL3q7H5uvMrDQs-f+G7ZdJZt48DzmdSdr8avS8vYsE2i3P=VUg@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] btrfs: set BTRFS_INODE_PREALLOC flag with the
- inserted prealloc extent
-To: Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org
+Date: Tue, 15 Dec 2026 16:25:51 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H7GLnTzxO0PviTmUpxxmO6dj4bXshwKbd84veCQQ11ENw@mail.gmail.com>
+X-Gm-Features: Aa3M54qbE8fifbQWAbW4TBQGhCqnFOumK8MX7eVB1kmQ8mcaulyaSF0DJgPzyGg
+Message-ID: <CAL3q7H7GLnTzxO0PviTmUpxxmO6dj4bXshwKbd84veCQQ11ENw@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: load properties of inodes whose back references
+ start a leaf
+To: Umut Ulas Aydin <uaydin@amazon.de>
+Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
+	Chris Mason <mason@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 4:12=E2=80=AFAM Qu Wenruo <wqu@suse.com> wrote:
+On Tue, Dec 15, 2026 at 3:25=E2=80=AFPM Umut Ulas Aydin <uaydin@amazon.de> =
+wrote:
 >
-> [BUG]
-> btrfs_replace_file_extents() can split the replacement across several
-> transactions, when btrfs_drop_extents() runs out of the temporary block
-> reserve for a fragmented range.
+> btrfs_read_locked_inode() starts looking for properties at the first
+> xattr found right after the inode item, or at the end of what it scanned
+> when it found none: the end of the leaf, or after 8 back references.
+> iterate_object_props() stops at the first item that isn't an xattr. So
+> when the inode item is the last item of its leaf, the next leaf starts
+> with the inode's INODE_REF and the properties are never loaded; the same
+> happens for an inode with more than 8 back references before its xattrs.
 >
-> If it fails after the first transaction already inserted part of the new
-> prealloc extent, btrfs_prealloc_file_range() bails out before setting
-> BTRFS_INODE_PREALLOC, while the prealloc extent is already inserted:
+> The property is still on disk and `btrfs property get` shows it, but
+> after the inode is evicted the kernel ignores it: a file with
+> compression=3Dzstd on a filesystem mounted without compression is written
+> uncompressed. In a test with 300 files with 0-14 xattrs each, 3 of 150
+> files with the property lost it on a cold read with 16 KiB nodes, and 14
+> of 150 with 4 KiB nodes, on the stock module.
 >
->   fallocate(FALLOC_FL_KEEP_SIZE)
->   \-btrfs_prealloc_file_range()
->     \-insert_prealloc_file_extent()
->       \-btrfs_replace_file_extents()
->         |-btrfs_drop_extents()
->         | Failfast rsv exhausted, returns -ENOSPC.
->         |
->         |-btrfs_insert_replace_extent()
->         | Part of the new prealloc extent is inserted beyond EOF.
->         |
->         |-btrfs_update_inode()
->         | The inode item is updated without BTRFS_INODE_PREALLOC.
->         |
->         |-btrfs_end_transaction()
->         \-btrfs_start_transaction()
->           Failed, e.g. -ENOSPC.
+> Skip the inode's back references instead of stopping at them.
 >
-> [CAUSE]
-> BTRFS_INODE_PREALLOC is only set after insert_prealloc_file_extent()
-> succeeded, but the insertion can be done partially by a previous
-> transaction.
-
-I would change the wording here.
-Saying "previous transaction" is inaccurate because it doesn't matter
-if the partial insertion occurred in a previous transaction or the
-current one.
-
-Just say: "... but the insertion could have been done partially."
-
-With that update:
+> Fixes: 63541927c8d1 ("Btrfs: add support for inode properties")
+> Signed-off-by: Umut Ulas Aydin <uaydin@amazon.de>
 
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-Thanks.
+Thanks. I pushed it to the for-next branch on github.
 
->
-> [FIX]
-> Set BTRFS_INODE_PREALLOC in btrfs_insert_replace_extent() after a new
-> prealloc extent is inserted.
->
-> Fixes: 8fccebfa534c ("btrfs: fix metadata reservation for fallocate that =
-leads to transaction aborts")
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
 > ---
->  fs/btrfs/file.c  | 9 ++++++++-
->  fs/btrfs/inode.c | 1 -
->  2 files changed, 8 insertions(+), 2 deletions(-)
+>  fs/btrfs/props.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >
-> diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-> index 260b9499efd2..7166f2e4a3c6 100644
-> --- a/fs/btrfs/file.c
-> +++ b/fs/btrfs/file.c
-> @@ -2406,8 +2406,15 @@ static int btrfs_insert_replace_extent(struct btrf=
-s_trans_handle *trans,
->                 ret =3D btrfs_inc_extent_ref(trans, &ref);
->         }
->
-> -       if (!ret)
-> +       if (!ret) {
->                 extent_info->insertions++;
+> diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
+> index 271f169aa5b06..445a7aa894226 100644
+> --- a/fs/btrfs/props.c
+> +++ b/fs/btrfs/props.c
+> @@ -191,6 +191,13 @@ static int iterate_object_props(struct btrfs_root *r=
+oot,
+>                 btrfs_item_key_to_cpu(leaf, &key, slot);
+>                 if (key.objectid !=3D objectid)
+>                         break;
 > +               /*
-> +                * A new preallocated file extent is inserted.
-> +                * Inode flag should reflect this.
+> +                * The iteration starts after the inode item. If that ite=
+m ended
+> +                * its leaf, the next leaf starts with the inode's back r=
+eferences,
+> +                * and the xattrs come after them.
 > +                */
-> +               if (extent_info->is_new_extent)
-> +                       inode->flags |=3D BTRFS_INODE_PREALLOC;
-> +       }
+> +               if (key.type < BTRFS_XATTR_ITEM_KEY)
+> +                       goto next_slot;
+>                 if (key.type !=3D BTRFS_XATTR_ITEM_KEY)
+>                         break;
 >
->         return ret;
->  }
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 419cd4c96e18..57577b1bea1d 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -9343,7 +9343,6 @@ int btrfs_prealloc_file_range(struct inode *inode, =
-int mode,
->                 inode_inc_iversion(inode);
->                 if (update_times)
->                         inode_set_ctime_current(inode);
-> -               BTRFS_I(inode)->flags |=3D BTRFS_INODE_PREALLOC;
->                 if (!(mode & FALLOC_FL_KEEP_SIZE) &&
->                     (actual_len > inode->i_size) &&
->                     (cur_offset > inode->i_size)) {
+>
+> base-commit: d175eb4783a29f9582e17f1a3031f1ac1dd3ccd7
 > --
-> 2.56.1
+> 2.50.1
 >
 >

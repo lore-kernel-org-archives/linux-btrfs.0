@@ -1,101 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368950;
-	b=a8jLHIPZz9VxCxOXANHf3c9wfMhbl5dnHvK50cmAfRI3IGLgh9Z2w/5/q6XxoV3EBQNO
-	 f9nUyCqCyCDBFE/b2mS3DXfvqtecHQUikCRvqef2qeDQ30YURTKzqWfU6ZTbv6ag4zGW8
-	 feKt+bgICctkzx9NlapTNoqxMLOpwlG3GEkL31Uq7Srqd9HIyBJpOkvjIBa0NlroSufsS
-	 DM0p5y01T/zQmjLDdvi8Y/6e6nzE2li5jq/sdaGYAGnTwbewa+QmX9nLnzXmUhfck2M3U
-	 frJHy3SAlt6+c/FN8F3t4ONO6UJGfDEKlu4komrMzimG3oBofvRr5ngMd6d47Svth7A==
+	t=1797374279;
+	b=ZhMc2doIbFy9PAd6fKt4x6vH7bzezPgEodkJNY3xoSTtpU5JRJwGlAo4OR43pZyMarkJ
+	 KICrzshqT7V8drK0RAw5oOAJd4pwhxF6yUoLGxR+wlIfvGVmpb1xhNIDrJqP5klJY4bWH
+	 eQeVrCW4UyE7kaUxIz3JDyyJQW3eKARd10Fqt0XwzwAkXdE5CRtEKePgPAu8MFPLwR22M
+	 R6x7Eqda5odn6WuuRike9PFRDctJHisqyd1SKDtNHQs9uWXCgnvxClqAwsa4N5YdQ4B9h
+	 rYiLYEmPNGxCgVUSOjvgfnR7bebf6NBYTGVnvDmRJBcqelGiE6vFJasUmmouq5cIRrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=JIjiHhb9izh+ExvzFq8E8Mn1nFGAiY/6WtPCmBL/7WA=;
-	b=FPJIgUfmC5QNk7xcAS1GiIhvUr/CSJAbfgVD6QOUZ4adKI0BCKH4q7kjRLPMBBlJ9Juj
-	 K78/iGKNr39jAmcRlGM6i8wtkp4pU/cK2XP9OaEGmdEKt1/LZgy+TFQCwebaUiW9lkZ8W
-	 lEU4d/tWT3epiBVvHqWVljYZGdxWv44NjGgFvrjbOU6kqJsbW2fIggeN9y27wFYLN3oGb
-	 LNQpuvPVkkl2fJE3R7TyQ2cb4toFBy7ACwzDgJygnuDyNvrGwKSwgtagf7OO8Vq3+n/pP
-	 PmRPg1xW2M6vnYlpMfjwrmkNupYDDdCGhNu1MgxqYaash98tlNlKhS+TjiGdu0PlPpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=BiuQW3HLEZIof0ErkrUpLxodnSO9w5W/pUGsXYNWIt8=;
+	b=c9wzsxu1YuQI+3SYPo9PcuVcKLdBtGZTT9srVW4Xuyxpe909GqqCmXJ9q+PF+u44FdMC
+	 hERRdu9o7d/y9nUEB9ONsBM4GyDmB7qOU76YCCj6aN8BFfd/kgF8Xq2A/QLIv7oJlY3L8
+	 Hfg+r3FkmtvkzDrDGsu80lHUryYe0mnnAV158065LssBrsO0xevznkVL9TnSXYOoqM2Ky
+	 lH6Tf2sBY6g6Vx3AQsXojdQwy1agf6PBCkWRs+3GBbPHsE7cJYlSjQ0HqtadfzUFnFpKk
+	 qfa9dC9WnfVHigfMj9ttrB/2kdLqeFpsmqBbHmCNen87Gr2AbUJhjk1vJWwOWmZuaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=konsulko.com;
-	spf=pass smtp.mailfrom=konsulko.com;
-	dkim=pass header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=lFvkiVqM;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=laXXa1e4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gVpeM8Nl;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83D2606A31D
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 21:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C83D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=konsulko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59632606A326
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 22:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59632606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=lFvkiVqM
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71bf012f440so855042eaf.0
-        for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 13:09:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797368949; x=1797973749; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JIjiHhb9izh+ExvzFq8E8Mn1nFGAiY/6WtPCmBL/7WA=;
-        b=lFvkiVqMwPPeEieTXPybNPqLReeib2DAXJod5/kkBtzq3wL27P0VDZomCJRPTcFNxX
-         uA6XShkKUq5UtrZd81iXA14UNdjMq2s547wJFUI9pDY/7Tqh9OBnIiAEqN1p8I5bfYO8
-         XCHig7WIu+QNeWPR8RSWqlqqwjIEt6lcXCS6Y=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368949; x=1797973749;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JIjiHhb9izh+ExvzFq8E8Mn1nFGAiY/6WtPCmBL/7WA=;
-        b=XkI0q9TSiUvFhun95aH+LQ/K+01yX61Vd+G5t0doj0W8f44/rtZ/Ox71yobOLScgbL
-         SINhadJ09qtsQQkeO2yyWZmLPAq8LcaPcHIttHBre6ipl3xyrFiqVcLVFAj38MTsCgC9
-         b1io27bnRRvZadS7iuUsRK6K9TOIm79LFMPIEuEMZig1sd9+dgsN4VnJCXXhfWbSfvi6
-         cbpNy+QYxE0dYaD/zrblHg18JfPwDkEEPUOXDrbu/DXomXTjtSkD+NBXbosJNu2NG/zx
-         01SFncVBgVIGgab4JvMPXEFhPenuG98VNaw1yDrqrMqI4Km6COt1mM52z1oIssUm0Ij6
-         0Q2g==
-X-Forwarded-Encrypted: i=1; AL+hErGiBbGx2KGrEWjkQaTEieFSbVGKEApW3a2vR5DZknrv+W1KS5mFc1kV8ilOVst7bmKLb8EoRFEOVNzJfw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwL6kBNhD4eEusTwH4LEOTuAo9M57QpESizU2d5VYQpf/5IwPz
-	5JB5bbTyn7l0WGp68xsgoqnQQ9Rg6kMtXVOWzO0wwwbfP7GfqMQzf/8rRbUb9kd5o1I=
-X-Gm-Gg: AZFdTZfTpJVAUtRcb8MiIXU10kkD+Wg9GDb9ZXfBU1AeuWsh0+sNPvwBIUMaONOMWf6
-	Isek64p4hulQpU8GRtbNieDVPLHXbWLrcO/8aVrM1joVm9JRTXtf4mEuD7xAMciF+aHfTHGu3tj
-	RPbRl42Hdy16/IzYNZwo5tnGHNz5hcUk7c8iI6hktqaZ2HqlnQrjWIooXVTnl0NkynpN6TVKX+K
-	W3UNdLUsDvmHMfNcDqadRd1kkmgSyqiQ7wubUEzNKyA00E5jH35UzJjLBDRnOAuUlrHkaspbZL7
-	TLfLwcFIxR5GcNDoO9wOZdoxZlY/L9HIuM5TgYHD5j8TieCeNbX1a0lB2NBAtfjBF7QKKLW2tDn
-	I1ZR4OGkFqG4A5Do7QhoKKHBKs5iXNLAZareqItjuzggJiktbTDumlYZqQccR/MbrlO5srm2nR2
-	RPRwoLP+9X3hrCMys5TACh+Hsz5X/vKpLKUJY+EUM07XX5XBh4OI8vdoI8IEikaDm/IdGQJsPSG
-	QX8XlVdtH8rEZloHTEmFg/AqhOrIY3WToluguEEHx8Dj4u/7ETXkhiCX9d4ZgEie03xu+yB5Zb9
-	/0zrwSdWqkycwpsJZo+m4qj1qNXDMBVsF+fCbyceYVifjYtS2NFRYVlzkAtvMj3Dww5EPN/qqvI
-	cY0ZFrfECm/jELp/0zVP+6L1fzYf/jhrvaE1Kjv52kj9EJxeVMKz8Cyci6ArQh5GSlMUl4WkCnC
-	lewYZHOEru44v9OukrIGruJF24bDjwSA==
-X-Received: by 2002:a05:6820:c2d1:20b0:71d:f9da:c1fc with SMTP id 006d021491bc7-71f69c4db13mr290139eaf.70.1797368948786;
-        Tue, 15 Dec 2026 13:09:08 -0800 (PST)
-Received: from [127.0.1.1] (fixed-189-203-100-56.totalplay.net. [189.203.100.56])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596142c8csm3049218a34.7.2026.12.15.13.09.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 13:09:08 -0800 (PST)
-From: Tom Rini <trini@konsulko.com>
-To: u-boot@lists.u-boot-project.org, 
- Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- Bradley Morgan <bradley.morgan@linux.dev>, 
- =?utf-8?q?Marek_Beh=C3=BAn?= <kabel@kernel.org>, Qu Wenruo <wqu@suse.com>, 
- Joao Marcos Costa <joaomarcos.costa@bootlin.com>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, Peng Fan <peng.fan@nxp.com>, 
- Jaehoon Chung <jh80.chung@samsung.com>, 
- Tanmay Kathpalia <tanmay.kathpalia@altera.com>, linux-btrfs@vger.kernel.org
-In-Reply-To: <20261125124259.95636-1-pepe.schlehofer@gmail.com>
-References: <20261125124259.95636-1-pepe.schlehofer@gmail.com>
-Subject: Re: [PATCH 0/6] Avoid 64-bit divisions that need __udivdi3() or
- __umoddi3()
-Message-Id: <179736894760.528351.1274559488164218322.b4-ty@konsulko.com>
-Date: Tue, 15 Dec 2026 15:09:07 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=laXXa1e4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gVpeM8Nl
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 5EBEA140019F
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 17:37:57 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 17:37:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1797374277; x=1797460677; bh=BiuQW3HLEZ
+	Iof0ErkrUpLxodnSO9w5W/pUGsXYNWIt8=; b=laXXa1e4zdDtigXu9TNY1+iF2N
+	f2nTdQbaF3hNGsTTlJKtq6P3gnnZ6nv9KgGy7YpToYaJKuiA4y+D5bfZxO3bqgDZ
+	SHA3xSXkZDxe0Sj/1toKKwRcNkijJb4r0xR8KmVkIFfh5SnVnqvyCY8+vK3MMC5R
+	xZQDrEegOLieOprNWDr7j2tvV4eMutkN5wnoFz0Ag/s+j21zDwXVkXBRXTmWXBgR
+	Q+o0iQIWJuZ88z8io3ESGl/cEoGWI7mqqUsrZO3nqgOaqjttk3CVH48z/BhAhcdu
+	GKpabXIUd4pfpv3TYb34E4bIVb7qft0grEmARFlKgPzMqIDQIbif33atnTOg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797374277; x=1797460677; bh=BiuQW3HLEZIof0ErkrUpLxodnSO9w5W/pUG
+	sXYNWIt8=; b=gVpeM8Nlp4mAJbPWgaye1d80ocpdQTIv7bhlzsZ+AlECs+lrowv
+	AXeoR/nXjcnHx9WwpAPNx1B1VCOP6DXVnhScMk9vftzG67PDBg9WgUQidVLyt1pM
+	w0TKY3IXDjdpAVmIXpmG6aI0UPbaneUREpAIVLqFHcjln6gj3ETavgh6n4qKwlDW
+	JVqHFYhnsmQRnp4GGyTNFmm9HJLDQtvDGLToU+Tg7l/IoZM4EhO0Kd8pO1G6S2ue
+	iFbP//4g9b3N9ghIyMbFxLOh7q54r75fNSlFvUx1poPScgMmM5pGZYlLFqS7Tk+3
+	EdHessL0fM5zJVa8yZjEEdXWfItGE0mDHfQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797374277; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:t9ikAb5WVxRyNP5ku7y2aJHs+v2/5zJgxi0omNcnkyDzi1g
+	XLFf5FiJO2/TntcNsV6L+rVAPq2IHpEKrviKCxPB19ptZHGLSzXd19jZzdhvHox0
+	ZSITYrrnm8tSjt7WdsOl+aiWa3hAyvU2GgiU0ojDiC55vnra0RdL4Bxa0mb0w22v
+	cSWJfSLSsRniDc+hMJvrNpHYUmX1U+vqf3PAZ2DYTFJs7GHuUlrridDFte+3r6a8
+	3QJyUo/XrsZF/0ZZpWgBK6gbHbtRp0SqcPaivjT5pYJuPZ+zT5+GEbmFi0vMUQ5M
+	Fngq/6WQLFAo/4xajonSjNCduIx5HlhyCeEuHhw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QqVqm0CCK5i0SouTgwz9yfXuhcwqgaKa78eHq1KHR5Y=:JHT8BPAUe7AFM8Lnkjrx8fQEVr5434lpb2mU/+avF9U=;
+X-ME-Sender: <xms:RMEha8ua4S15eZPW495imNT7c0vax81fIjdkrb_do-EDMmeHADlu3g>
+    <xme:RMEha3RYZdAWzAI1IewETryxOjRiOWVJ3dZC2F5zmbD8mBe7urpKdMIkMYYNX01t0
+    _VFJW_Ij6lT9ZE9_EhCLd3tPzIXDae9E5Cqyrt5QnMy15LDn7SVDV_E>
+X-ME-Received: <xmr:RMEhayMX0JijfBstuwHHyWkxnEE5zy_4cXcdrgMWYRukVFemCQaMhuOl>
+X-ME-Proxy-Cause: dmFkZTFCWxyztAyCjqWNoScFJNp+zYW7U3vQKX/LUgQtslPb6F9G611mkkvzPOS5GB1Fz8
+    Ue9Aq26ViGY6FWxhN6hXemdgfwGIcP6pwFva3TlHAcVy5Ip+GicrSKm71HCpgr4ns9Jz6S
+    /lHzKnjPt/xXK6a1AAIOggeQE+aSXOGfHWoKMQduP8wn2bEnb+cG3WdPymm5YG82jzqrrm
+    TgtqFpv7BeBIBrs8QQ5s/uF1dYOLgqj00LCiaAuKpeuHPUVWeL6+zJ+2U4pfF/5ocFxcSD
+    dioHGgjW0QcnnRTpoSpmXDP0lv+89KHQR0gXurdLz65BER9xuats4pesGakKNeAVeEtxYg
+    wPGJZvtlZUE6A/WtVIBPXhSty77435ozL/8KDKfupChJ2IDmr8hZsWc5h0MXOoa1TWQ28o
+    l0GQYKhsw39nuZQWh+w550BiiJjJP5zk3HbuH2UUzjsNwDmUBUmkN8G/u0CM5EN8TrwOEe
+    Ln0tkHH+XtpaKmVBwHY3Z1A/LmThZ5nAJWuniTsxPUyYanSUhBi5ItRoaY8V15sVDoWTq3
+    Z7tFIWuvwla+8jPpav9AzRUGa4caQTBAESIgfV7r/nFWSbRdaE26H3IoNENamINfB++eMq
+    BDZ7qTO6hU1akP6n/jGXfhmraOOli9I3mruu6oGJgQBa1kh2XKPeD5jL7Gow
+X-ME-Proxy: <xmx:RMEha8aZPQK6Si78GE8m62MzAkII135YUgl_9uQKw2eDd3IoDmV7rA>
+    <xmx:RcEha8xw1UqAofXkAvN98oOzpVa8i4TX4eyu2zm4REFi8gFd9FqQSQ>
+    <xmx:RcEha3I1dZ9veqo4O9wTHdUJMs4DelMdN3QNfoD6QRxRQJGCQaaDXw>
+    <xmx:RcEha2rAFveBWifLVPpgxEBRNFuniniRXULRf6PypbNgnwemt_EGmA>
+    <xmx:RcEha8NYVk7kFUi22TXooyRcGgdb3hvJnhRgdKRpcUW_cb2UbZ6asSE0>
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 17:37:56 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
+To: fdmanana@kernel.org, fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, Filipe Manana <fdmanana@suse.com>
+Subject: Re: [PATCH] btrfs: test rename exchange with subvolume stubs
+In-Reply-To: <35ae48a4921b42b89843f00b24608eba25f4647b.1795799439.git.fdmanana@suse.com>
+References: <35ae48a4921b42b89843f00b24608eba25f4647b.1795799439.git.fdmanana@suse.com>
+Date: Tue, 15 Dec 2026 14:38:36 -0800
+Message-ID: <87bj6mxj83.fsf@bur.io>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,45 +121,94 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.0
+Content-Type: text/plain
 
-On Wed, 25 Nov 2026 13:42:53 +0100, Josef Schlehofer wrote:
+fdmanana@kernel.org writes:
 
-> U-Boot's private libgcc does not provide __udivdi3() and __umoddi3().
-> v3 of the mpc85xx LTO series links mpc85xx LTO builds with it and added
-> both routines [1]. Christophe Leroy asked why the callers do not avoid
-> '/' and '%' on 64-bit operands instead, and Tom Rini asked to update
-> the common code [2].
-> 
-> Patches 1-4 avoid the divisions that make the mpc85xx LTO builds call
-> __udivdi3() or __umoddi3(), in btrfs, squashfs, mmc_berase() and
-> get_win_cnt() of the mpc8xxx PAMU code. They do not depend on each
-> other. Patch 5 removes fs/btrfs/dev.c, which nothing uses and which
-> holds another 64-bit modulo. Patch 6 converts the remaining divisions
-> in btrfs. U-Boot never runs them, but builds without LTO still link the
-> ones in the RAID5/6 code. My reply in that thread announced these
-> conversions for v4 of the LTO series. They are sent on their own
-> instead.
-> 
-> [...]
-
-Applied to u-boot/next, thanks!
-
-[1/6] fs: btrfs: Avoid a 64-bit modulo in __btrfs_devread()
-      commit: 685558ae3d865767e31b3184f1e3c53485f7a256
-[2/6] fs/squashfs: Avoid 64-bit divisions
-      commit: 1a17283d8cba0accfa570a37e1cdbff1ca538d2b
-[3/6] mmc: Use div_u64() in mmc_berase()
-      commit: f0c659f93b9b5dfa126cf54546ef00d24d41f706
-[4/6] powerpc: mpc8xxx: Avoid a 64-bit division in get_win_cnt()
-      commit: 424425943d5a4c97052b5fa6d97c0b85e35c9f90
-[5/6] fs: btrfs: Remove the unused dev.c
-      commit: f895b3376aaefa6098e87bb9f313d608430dc5c3
-[6/6] fs: btrfs: Avoid the remaining 64-bit divisions
-      commit: a34893a9956bec27e1166e7129047ccf93d291f2
--- 
-Tom
-
-
+> From: Filipe Manana <fdmanana@suse.com>
+>
+> Test rename exchange using subvolume stubs found in snapshots.
+> These operations should fail and the filesystem should continue in RW
+> mode (no transaction aborts happened).
+>
+> This exercises a bug in btrfs that is fixed by the patch:
+>
+>   btrfs: reject rename exchange operations with subvolume stubs
+>
+Reviewed-by: Boris Burkov <boris@bur.io>
+> Signed-off-by: Filipe Manana <fdmanana@suse.com>
+> ---
+>  tests/btrfs/365     | 49 +++++++++++++++++++++++++++++++++++++++++++++
+>  tests/btrfs/365.out |  5 +++++
+>  2 files changed, 54 insertions(+)
+>  create mode 100755 tests/btrfs/365
+>  create mode 100644 tests/btrfs/365.out
+>
+> diff --git a/tests/btrfs/365 b/tests/btrfs/365
+> new file mode 100755
+> index 00000000..5d493451
+> --- /dev/null
+> +++ b/tests/btrfs/365
+> @@ -0,0 +1,49 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 SUSE S.A.  All Rights Reserved.
+> +#
+> +# FS QA Test 365
+> +#
+> +# Test rename exchange using subvolume stubs found in snapshots.
+> +# These operations should fail and the filesystem should continue in RW mode (no
+> +# transaction aborts happened).
+> +#
+> +. ./common/preamble
+> +_begin_fstest auto quick rename subvol snapshot
+> +
+> +. ./common/renameat2
+> +
+> +_require_renameat2 exchange
+> +_require_scratch
+> +
+> +_fixed_by_kernel_commit xxxxxxxxxxxx \
+> +	"btrfs: reject rename exchange operations with subvolume stubs"
+> +
+> +_scratch_mkfs >> $seqres.full 2>&1 || _fail "mkfs failed"
+> +_scratch_mount
+> +
+> +_btrfs subvolume create $SCRATCH_MNT/subvol
+> +_btrfs subvolume create $SCRATCH_MNT/subvol/inner_subvol
+> +
+> +mkdir $SCRATCH_MNT/subvol/dir
+> +touch $SCRATCH_MNT/subvol/file
+> +
+> +_btrfs subvolume snapshot $SCRATCH_MNT/subvol $SCRATCH_MNT/snap
+> +
+> +# Source is a directory, destination is subvolume stub, should fail with -EPERM.
+> +$here/src/renameat2 -x $SCRATCH_MNT/snap/dir $SCRATCH_MNT/snap/inner_subvol
+> +
+> +# Source is a file, destination is subvolume stub, should fail with -EPERM.
+> +$here/src/renameat2 -x $SCRATCH_MNT/snap/file $SCRATCH_MNT/snap/inner_subvol
+> +
+> +# Source is a subvolume stub, destination is directory, should fail with -EPERM.
+> +$here/src/renameat2 -x $SCRATCH_MNT/snap/inner_subvol $SCRATCH_MNT/snap/dir
+> +
+> +# Source is a subvolume stub, destination is file, should fail with -EPERM.
+> +$here/src/renameat2 -x $SCRATCH_MNT/snap/inner_subvol $SCRATCH_MNT/snap/file
+> +
+> +# Test that the filesystem did not turn into RO mode due to a transaction abort.
+> +touch $SCRATCH_MNT/foo
+> +
+> +# success, all done
+> +_exit 0
+> diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
+> new file mode 100644
+> index 00000000..390f4458
+> --- /dev/null
+> +++ b/tests/btrfs/365.out
+> @@ -0,0 +1,5 @@
+> +QA output created by 365
+> +Operation not permitted
+> +Operation not permitted
+> +Operation not permitted
+> +Operation not permitted
+> -- 
+> 2.53.0

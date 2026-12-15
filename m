@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325163;
-	b=bmMTpm8ak5BgmDqHswC23skvbE1Umf/UahUDpGsfdTDtynWWI4UCIsHnpD7F1L2dlbsh
-	 zzJodNQ0wqszaW3UsCqZJkxaWS031hC/9qQZ4rq+6DEnC1MDnMposPSHNdZV27eK8Ps3H
-	 ScG0AU6+NwjrDsBQoE/NRAJUFIviqdlSJV87sGwKycoGMSCfc9tYRdpNQmBgdGiAiWIrs
-	 iNoS79HtLibzJlxEnd7JFFd5AWBlvr7USo0nnYjsI0FqyODEM++qt2K1cUdL8EW31ZK8+
-	 Vx0rl+f93z07ASnhfK8sb3k1qtKacApZ2TaN8/+HhPZPV5WXUITKrRKqgFahg03nTAw==
+	t=1797325169;
+	b=YAMat0CocC6znvM9ZYL+mBq2TiJuxdIzIkjEPtP5oHKq2kGCp2MDyBWgiX11p0v9r9bj
+	 P1YoCC5LfU/AEYiJgtD1R/FEcBwt1Q65+bU58Pc14gFWdlWPwW41qaQUiTxTSMLKzNLOy
+	 rwKVacVzdZFROCKVVymQe5jmPxJYX2ZbP2NimnIOhlLKNiGKwkNE2Ls0uYT6FIknCwqqM
+	 xc5+VtP7zY02zg5a8Dj5x2gVEwwA4YBhTyowVKSzToQtsxpSCbedV+ldaAPPbxEnSjZYh
+	 fqYN+IudX9FtAgAwKglNImAhfjLxdatr8OHuOEwH0WFbdPWoP14IqHFgsU5wlpPUfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325163;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=xnVTS71ezPgoo5pUWhFTZJdmLw8ApmPE8HxQFWHdUGA=;
-	b=2CxWskEm6qm4XQVvSS5emLTZwQMQdVYSLkoiEN40nyw2u9ZF0JKJmKDY8+YVvzE3+A2Y
-	 G43AUK358qRRq/T2fEjm9W/qDXZN/lez0hnF7F6FZuZ8fUbRl0PiU2tLiAXXeuuGkO5z5
-	 yVX1Q2ley0pFkQG37hoSKKi463dCBwXhekREttKxBnOampAOJPRlcZvZnsQYx2FHHC951
-	 h/qVJPPTigvGziCPpR22y/7WtWIIR1N9stlGQ22pOBU53HdDepoEvvG1zxbi2Jc2qUnII
-	 aTIkTfw6mxq2sZpEztIXrcT+AnZSKinbuCHLQ692Wl4IQPzUNwpWURJcyd1z4bArzmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325169;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tTbEr/WNqrU9PtQ20oOmVhDhLvcRFqAWEycoU1qhk14=;
+	b=Wf1jB0eu0q98FfhNlAomilzl/0J2Om2O/Cl6NUi+zKRZ/JaZ26j4E6n1+72RE3gK8Zq6
+	 D03G4pJOWS6awtyySz9AALGViF0E9NOHLX9wTWQrh3JzTuZKY4dpTfkBII9sXWJW3/3j6
+	 uU/c8dllcc1ig+/Mc/Gx1QaDjC3xw1+Y2dmD4NzgGup7ZWdJfp4CFpyej4dSFBVbKsIU7
+	 BMLvwQmonvUyZkZjCiE6Ki9MokRzPCW7hMM3SDL83Rb+DKqVRPxPCKAr9FDoMN1v0/wTa
+	 TBNqr2mVx1ZPLVO/7huvb+1nI1AxhJWxByl684uOGhsShgPx47ljJzCqn5Pmhp4TPQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Z6rHjCIP;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Z6rHjCIP;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mrEt/8Xf";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8270D606A321
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8270D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD54606A31D;
+	Tue, 15 Dec 2026 08:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Z6rHjCIP;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Z6rHjCIP
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id CB40C2260E
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:59:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797325160; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xnVTS71ezPgoo5pUWhFTZJdmLw8ApmPE8HxQFWHdUGA=;
-	b=Z6rHjCIPZFTjrcCBhKIACp+i+EUmxJ7rAqrEegff6cUgOJUMj2wXP6v+MXgRb+H1fSaS8A
-	JpKT9g0DkHZsLNYPMsKMe68g5/KrJ9KqQJKh6lKnsCwb7/PgoUXMVcCuKtVDMYmJI1xCtN
-	gJZjGS0XasHfI7EFQ5wYlzX04AeOCas=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797325160; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xnVTS71ezPgoo5pUWhFTZJdmLw8ApmPE8HxQFWHdUGA=;
-	b=Z6rHjCIPZFTjrcCBhKIACp+i+EUmxJ7rAqrEegff6cUgOJUMj2wXP6v+MXgRb+H1fSaS8A
-	JpKT9g0DkHZsLNYPMsKMe68g5/KrJ9KqQJKh6lKnsCwb7/PgoUXMVcCuKtVDMYmJI1xCtN
-	gJZjGS0XasHfI7EFQ5wYlzX04AeOCas=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A8AF913505
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:59:19 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id osKcK2MBIWstBQAAD6G6ig:T3
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 08:59:19 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v2 2/2] btrfs: tree-checker: validate btrfs qgroup relation key
-Date: Tue, 15 Dec 2026 19:28:53 +1030
-Message-ID: <fb70951398e8d51a2b62f753a7e1c9b2c10f2fa6.1797325049.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797325049.git.wqu@suse.com>
-References: <cover.1797325049.git.wqu@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrEt/8Xf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5914A1F01564;
+	Tue, 15 Dec 2026 08:59:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325168;
+	bh=tTbEr/WNqrU9PtQ20oOmVhDhLvcRFqAWEycoU1qhk14=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mrEt/8XfF3jmvCUCLbLMtAlA8b+1V+EwXjaI22R4fWseoK7MjFD1dMzppZXeTxc68
+	 rdqOwGpARqNvJCwrCvO4iKgzJDf+narIHjXxUn8pEp1vWGqXUh97Dx1j7lz4YCMzy7
+	 uygDls1thDV60bJWTRzh54G+q8IMBg2PwrJr5h0OV5aBWtvVXnjWPqhLKcHaqB6jWh
+	 1x3xT/ilvrRakQVtM2FWH8HUEigFUynAl4E0mncyLbKkyM8tMUfuNy9+Mu9v9eBV5V
+	 QuHtoCszjHX3m7gXZOlQ5vrQftgWdjtzMsFFaJwnI3Kr4NoliUmXRLqVWdAm6kWs71
+	 obrE0Ran8hSiw==
+Date: Tue, 15 Dec 2026 09:59:24 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev
+Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after
+ ->fiemap() returned
+Message-ID: <20261215-filmhochschule-echten-brodeln-a73ff4d9f3c0@brauner>
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+ <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org>
+ <20261215080337.GC26944@lst.de>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -90,101 +61,51 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215080337.GC26944@lst.de>
 
-The validation is pretty simple:
+On Tue, Dec 15, 2026 at 09:03:37AM +0100, Christoph Hellwig wrote:
+> On Mon, Dec 14, 2026 at 05:35:46PM +0100, Christian Brauner wrote:
+> > FS_IOC_FIEMAP passes the caller's extent array to the filesystem and
+> > fiemap_fill_next_extent() copies each extent to userspace from inside
+> > ->fiemap(). So the copy runs under whatever the filesystem holds at that
+> > point. ext4 holds inode_lock_shared(), xfs holds the iolock, nilfs2
+> > holds inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
+> > directories so there it is the i_rwsem of the directory. A page fault in
+> > the extent array holds that lock for as long as the fault takes. With
+> > userfaultfd a fiemap on an ext4 directory blocks every create in that
+> > directory and, once a create is waiting, every lookup of an uncached
+> > name until the fault is resolved:
+> 
+> That's not really any different than say a file read?
 
-- The item size should be 0
+Yes, which is also a problem.
 
-- The qgroupid in key->objectid and key->offset should have different
-  levels
+> > The extent array can also be a mapping of the file that is being mapped.
+> > btrfs, ocfs2 and gfs2 all deadlocked that way and all three have their
+> > own workaround. btrfs collects the extents in a buffer first, ocfs2
+> > drops ip_alloc_sem around the copy and gfs2 disables page faults and
+> > retries.
+> 
+> All of them have the problem of taking the same lock over copying
+> to/from user that they also take in the page fault handler.  Which
+> is a massive pain in the but and requires horrible workaround in
+> I/O path.  We really need to fix that.
 
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/tree-checker.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+Yes.
 
-diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
-index 61c2c4b130f9..9bd75638ec38 100644
---- a/fs/btrfs/tree-checker.c
-+++ b/fs/btrfs/tree-checker.c
-@@ -30,6 +30,7 @@
- #include "inode-item.h"
- #include "dir-item.h"
- #include "extent-tree.h"
-+#include "qgroup.h"
- 
- /*
-  * Error message should follow the following format:
-@@ -2174,6 +2175,34 @@ static int check_qgroup_status_item(const struct extent_buffer *leaf, int slot)
- 	return 0;
- }
- 
-+static int check_qgroup_relation_item(const struct extent_buffer *leaf,
-+				      const struct btrfs_key *key, int slot)
-+{
-+	const u64 qg1 = key->objectid;
-+	const u64 qg2 = key->offset;
-+
-+	if (unlikely(btrfs_item_size(leaf, slot))) {
-+		generic_err(leaf, slot,
-+		"invalid qgroup relation item size, has %u expect 0",
-+			    btrfs_item_size(leaf, slot));
-+		return -EUCLEAN;
-+	}
-+	/*
-+	 * The relation key exist for both src->dst and dst->src.
-+	 * So here we only reject level(objectid) == level(offset) case.
-+	 */
-+	if (unlikely(btrfs_qgroup_level(qg1) == btrfs_qgroup_level(qg2))) {
-+		generic_err(leaf, slot,
-+		"invalid qgroup relation levels, %hu/%llu and %hu/%llu",
-+			    btrfs_qgroup_level(qg1),
-+			    btrfs_qgroup_subvolid(qg1),
-+			    btrfs_qgroup_level(qg2),
-+			    btrfs_qgroup_subvolid(qg2));
-+		return -EUCLEAN;
-+	}
-+	return 0;
-+}
-+
- static int check_remap_key(const struct extent_buffer *leaf,
- 			   const struct btrfs_key *key, int slot)
- {
-@@ -2569,6 +2598,9 @@ static enum btrfs_tree_block_status check_leaf_item(struct extent_buffer *leaf,
- 	case BTRFS_QGROUP_STATUS_KEY:
- 		ret = check_qgroup_status_item(leaf, slot);
- 		break;
-+	case BTRFS_QGROUP_RELATION_KEY:
-+		ret = check_qgroup_relation_item(leaf, key, slot);
-+		break;
- 	case BTRFS_IDENTITY_REMAP_KEY:
- 	case BTRFS_REMAP_KEY:
- 	case BTRFS_REMAP_BACKREF_KEY:
--- 
-2.56.1
-
+> > Note that a caller with a large array could rely on most filesystems
+> > mapping all extents without dropping i_rwsem so far. Now it is dropped
+> > after each page of extents, i.e., after 73 extents with 4k pages, and
+> > the file can change in between just like it can change between two
+> > calls. Also, if the extent array is bad we only notice after a page of
+> > extents has been mapped and not at the first extent.
+> 
+> That is a fairly low limit.  And at the same time a really large
+> allocation.  File systems generally have a count of extents per inode
+> that could help with sizing - it would not be correct for range queries,
+> but for the common all file query it is very useful.
+> 
+> For that we'd need to keep the user copy logic inside the method, which
+> seems relatively easily doable.a

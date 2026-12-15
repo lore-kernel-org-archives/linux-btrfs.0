@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321574;
-	b=0rZOLgzHdxMXsM880mmrgtpDvKUsiBXm04fMbVWn/LQECPeXGZ5OBeO5Q+yQYu+0UAxc
-	 W5c2FPFi9MOeu6yA57eXG3PeawNZ5T9J4OkXt04vjLzMtx1ZFawh9diFvpqD60ASdX9VJ
-	 mTEl0oqlTIfnHPRmxGqSUg257RCcYb7HlwBJLQxj1qgDjBHRCpEkXypXDjPQ65VE/fYDJ
-	 CdhAakE6tbga9IF8r2yJ3i2KNolU87mo88iIaQm3lQqlAWFA77Sg6rvAz0Kk22nN5Z0pa
-	 P+VLcJ8fcbgDOBFERnL8IlA0DUxIqSHCEuqhQnuYogIJZXCtEk5tIm1gefNm9Taj6iQ==
+	t=1797321576;
+	b=2ExAxf1RiV1wON/lk7TrfTPymH3ZJbxZ6tplvUS/o7H+zPF7va2bI6dJkS7F96JpvWkA
+	 F9g2q3agpq4eEhAltUPrMDNQc4Fn1DjCur4hE5r/l2cejP6lW/SFwpL3bTNyDoxrXL07y
+	 f7eVQj65EI72Mut5Egioyw9HYDoqVhRyJZyKSyEbMWXMvC05elzdeMd5WGgMpTpRVXNrZ
+	 fax4io4/gWB8rTN+04HJ3e11s/BFeEhwcSDWWh7hQB8ULdlqSyKQj/RVHc82Y+YDXGNFG
+	 uZxR8ZFRXAH2NNk5jGj2I57Cap0D24pihQKxQZH6F4XHztNwXOc0QUnE1rKc6stQScQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321574;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=8lk0RbuCipd6xa9NoPOoHXp0R1fjJyvEN5pfrlpLqaI=;
-	b=zm5L/yDjMZFuX7QjpKf+tfYgOYUMHQUkXVE9zumnMWSSD3upZjjBdryUrvgFgzZu9rvX
-	 LPx9qmhNXipYIV6YsEMujGEWquj/6sqgtFGpF8MyVb853pf46ZS5WixQHmVU3zg+4BX9w
-	 cqssmoFWVHRkbNukzbAzu6u1/ezVTXpikwSxS4PpY0P/8WvNA6PvSEeFQLyexNWO4UVGH
-	 U7H/ZC4KT4Cbk0Q71mD3a1zhV8tU/Q2baCg+R3XjaBirLirNkSJCsro1OjLfSQu9Lttbs
-	 HS//h1OH6DhiWcVcz/C/Ks0mMMVEpsZqC1HwDIpL8jqvn0zGvDR//HLzWBDiffZmUvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321576;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
+	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=RkWlsF4OcK18TsClNGkeRTwtD42p99YLcSfM5A6JDAE=;
+	b=GhKzePWcADf0itAv/sgbd5VYRgHi93ArW+5Acd0cVkOt36b6CVMznJ8EZivvq/vnJ4pt
+	 eW36mSego83U4V4Rk4L1zKN+aAoUe2UvGWPlobbBZHf2oN9Ulj5YKKddXr3tUD9Q3vGLr
+	 oNNcimY//sIcPjCetvK83SCtbsfzhRvVWfKeAAji6VmcBW+4Lb0oFLUm9X0HRxipF3CPN
+	 dJu7xYDca2gnDYGV0bTARpO3yjjwrsWUl59LPbtnasQ3Oiib5g4wZpd0bKywXQGHMwD+o
+	 O8wKJWFR3ItM1G/uI8SSxZRu6Vh64J3h2zE1npJuucKsumMs/lKNnNX4qcANHx7pPcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=TQKmtgFT;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=TQKmtgFT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC26606A31F;
-	Tue, 15 Dec 2026 07:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC26606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 6534868D13; Tue, 15 Dec 2026 08:59:30 +0100 (CET)
-Date: Tue, 15 Dec 2026 08:59:30 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>,
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev,
-	ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH 3/9] fs: add vfs_fiemap()
-Message-ID: <20261215075930.GB26944@lst.de>
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-3-f7b64765130b@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AFE606A33A
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 07:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AFE606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=TQKmtgFT;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=TQKmtgFT
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 886F41F385
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 07:59:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797321573; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=RkWlsF4OcK18TsClNGkeRTwtD42p99YLcSfM5A6JDAE=;
+	b=TQKmtgFTQTgA9cOcKpp9RjIQ6mnHiAm+RNA1fKFL6c3s+Y3HKD9xulDePZ5+yRsPKzjLXp
+	q5NiloBqGipi9r5P7LZOcQD7ZNnFmT1OgU1JWdldkaQEXn2H1x0u6W4vOfxtsGc1k/fZRJ
+	WJZCwlCq02/wJ9dfaLVvqk0KQrbWRUM=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=TQKmtgFT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797321573; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=RkWlsF4OcK18TsClNGkeRTwtD42p99YLcSfM5A6JDAE=;
+	b=TQKmtgFTQTgA9cOcKpp9RjIQ6mnHiAm+RNA1fKFL6c3s+Y3HKD9xulDePZ5+yRsPKzjLXp
+	q5NiloBqGipi9r5P7LZOcQD7ZNnFmT1OgU1JWdldkaQEXn2H1x0u6W4vOfxtsGc1k/fZRJ
+	WJZCwlCq02/wJ9dfaLVvqk0KQrbWRUM=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7019E13408
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 07:59:32 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id /IjpLmPzIGsXSQAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 07:59:32 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH 0/2] btrfs: validate qgroup levels
+Date: Tue, 15 Dec 2026 18:29:07 +1030
+Message-ID: <cover.1797321482.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -51,22 +84,52 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-work-fiemap-kbuf-v1-3-f7b64765130b@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 886F41F385
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:dkim];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_COUNT_TWO(0.00)[2];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_TRACE(0.00)[suse.com:+]
+X-Spam-Level: 
+X-Spam-Score: -12.01
 
-On Mon, Dec 14, 2026 at 05:35:44PM +0100, Christian Brauner wrote:
-> Split out vfs_fiemap() from ioctl_fiemap() and let the caller pass the
-> function that maps the extents. ext4 has a copy of ioctl_fiemap() for
-> EXT4_IOC_GET_ES_CACHE and can use the helper instead.
+The first one is a low priority bug report from Sashiko, where unchecked
+src/dst pair can lead to incorrect in-memory relationship.
 
-vfs_ helpers tend to wrap the method call, so I think this is a bit
-misnamed.  fiemap_helper()?
+The second one is to reject invalid relationships in tree-checker.
 
-> +EXPORT_SYMBOL(vfs_fiemap);
+Qu Wenruo (2):
+  btrfs: always validate the qgroup relationship before assign/delete
+  btrfs: tree-checker: validate btrfs qgroup relation key
 
-And this really should not be a kernel-wide export.  The ext4 use
-should never have happend, but new things like that certainly should
-not.  EXPORT_SYMBOL_FOR_MODULES(, .. "ext4") please.
+ fs/btrfs/qgroup.c       | 10 +++++++++-
+ fs/btrfs/tree-checker.c | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+
+-- 
+2.56.1
 

@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797297267;
-	b=0xxUZkqbIyL60rvT6HeonAjYcdkRaeyT4tuPnD5HrogbtQFmHryyWYuoztR5WGOMSUKp
-	 X4ye6dmTOSK5m+oUZgVrlL5TjLCMHU5j3CnvD/y4bdCplDunfPb8w/BkbInjZoUE3usty
-	 L9Zwt+1LUroEEjhe05QbGP8+YGmQmJbKOxWbzlJZc36tXV2rVX6nXX7+nK0dW5hYb93ca
-	 yL6aLz04sO/B1WDxIo9SwHVOJSwztTXC3B6jDS0k0BI7vFZ4kvWhJvSMpkRiuc7+lP9LX
-	 sy+IQGatolvan84ZwO5Sj7SUSVIXGKCgJvW/eKR5WjOchyXg7RncsvekvOWqIx0CFog==
+	b=FnIdl73QfTTiA8fMCwXRFCAeRUBdDvIMKxmi3Hc3sLdCfunAWGTkiF90ndGP1JJ6EPJe
+	 Imid2qXKWca8Jea4aCdkewkQSGLm9EUyz+wdiWtC3kyIgzjvL3S1u4OabrMA4cKuGqFrl
+	 3509UV7SZ6mFTDqOxGFeBZiZu/xibkjdzgI2lGiMo/8bd1KoLMhFpC7J8KqBcfFHQWjB7
+	 tbXQ3RFIQXiwjjkH7ZhgA4ps7gxxkLGavMIfKQ2/Lmf//eWqLa48ulIvv6SDm2E+prByF
+	 sSbhfh8/zbmgdR4pv2yqsAf+9rqjBietY37vufx4I9u8TKPNKzz3F5TRzKnw2xq3OJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797297267;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
-	b=j/yyOdauFlwI9CIchu2IYt7lxdRqmbFtPHCEoZiSO3ZOyh2TAa6rkFy3/59O/r+VJmJa
-	 WIGmT87887ElooONHjsUaV/yczDt/5B1ytU+1yslONgryXIHfhWh5TGFLi4crT7uVkdzN
-	 qo+zevHqnulDlNZcaW2dzU1PbS6dlf4YCEnmcr9DwDl8dIhkp5QeTxAsRwcZUnr3sF0XR
-	 92YwSejt5/IJq1DJN8GV5w+Wxc+sNaTs7dXGxW8bSruhpdWVaYSgiWTdyWzk9mFkROKur
-	 Hc9U7k1amPHyPAk1Px6qhizmlqdeWfSddDvxizl0pTyLDdVWNJronvQo1flEMcG8csA==
+	bh=SYJY57b+9VlzkDc0Df7xcjzd00vAOJO+gCp3gDQjx7I=;
+	b=rXkOpm28EpK6zI3KJ0kTiuPgDFgs5GB9P5X66wRe7N6UJ+du+2JASWWLhs7I2/TBYP1Y
+	 IB87/LjecwucZb6T9hDsmDbDdqqqFjOohMDSFo5ylFWPjo8XmcaDl3YDk4XMVRgGBeR5F
+	 tI25pAsStrWBfWwjnIuYzRO5m7XTSJ+dcX/I3Z47rxUoBLDFpyvoBtsC4oCrPIwHRrRL9
+	 VdYCyNS9mjTLFOktBbYyjuByIbrpMDADlgmGxCdx7JU9RJ0EqfN8kCFNIWmkhfaTLnbG8
+	 LiYtf7ZbpRPqhlZQk7wwj08tFhoTG7vgC4rpx9YyPDZivAtdqATRB41JG2NJ5pLFfGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdbyyNXs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTgEfWcO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301F3606A6A6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B492606A6AD;
 	Tue, 15 Dec 2026 01:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdbyyNXs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTgEfWcO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797297267;
-	b=Q0iy436x3Ok+LiMP/20szuFQN+YXAIXyQ3xMxwrSR0aG7btv8RU+bZGhhmglJ3TWS8CU
-	 leEgS3EJSF/93BS+/3812fNzXenesmUfIoJQyVt/ixBCs1/G1g7BCcLDCrtO5UOGk5BRQ
-	 SaqseZuikd8hOcOv6/+nYUZ9zda4FMRenT/Hsmwxckuboqel93ZQ7Kbyj0llVj7VCM7ym
-	 JLC3wZWPv0B0hR0fhD4nvIsiPj0P2v3QwwR+MyVIc86Bv3vKGycx72IUZMtpX+ldfMFRu
-	 XhFrjTK/vGgU9GX7w14SwBOPmry/OtEM2y/9WDFrkeJXj+LGP0OqNzJmmKc3jNUZcdA==
+	b=KPjQPfRxR8K7WOWPku3f1x/i/a6KojzmAbEvf0+w++Shj2LIeHMsmK8Dm1cc3wudLtxO
+	 saIrirmuNTYIyBZP95yqUnvRTLkTYQ9DQeCaOaCezcRofSgoZq/j0mfT2dtWBpfGgZNJ9
+	 IulEIRrsBukTum7lazLJG+hgl7z65sPx2EMM25uQWWhh9Qw4VxoQFqlnR3ZDouCUDr2i2
+	 vYu5WXunxH+cfFr7JV3bmLR/9XKtYZmZ55Qz5UUBCRBvpZSUPhcsOUkj58aT/Q+cQmx3P
+	 ocd1oh4KSlXE0WAOM2R8O5KfBnCqUefYMhEtxmKI3kM2OOoMhZaZL7+q2D1wUiaBFBQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797297267;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
-	b=li+bvnzVW1Hg7EcmvKgIyyUMgz1iKJ/c+5rT96Yz9fEdx/Q3vZHaZruFc6QslJpiy4KX
-	 t6/fwe8b1ZqOLpyU0QQ/MntOb1W6m4z+EieTHYpiThVsx4sjK/BUgTpjokM96WvNRoFe6
-	 BIlpFBEUTz7PuGceMAqo6iZR5lSDWBGjyEly6pLyoYVGDhpy6N/HFwIBEtJsItGs9ISyO
-	 6TbMNiFsay3mZhKJYmkmkbPtxE9YxqLvvtgn0AJDuc6lshXV7phC2tcpW5OzwfKj6gYY9
-	 mNyF5FuS5X/86S8+/FEj0up6VRfx6M0HqDou49BVhuAMAYjgUiUC2CoUu+ljAdhD3IQ==
+	bh=SYJY57b+9VlzkDc0Df7xcjzd00vAOJO+gCp3gDQjx7I=;
+	b=f/qYUHezkTlEx1K6JK6+SCzgx2b9hAhRZAWzRyGKv6jFhHitbqLdJoxoiLRgt7Jhwliz
+	 pxjoGUcdANf72kjdiYn4ey5C5KSVElqSOw7w6DTrwoY8k8ZMJApZjBC/byWwPNTygjg0Q
+	 LA2rMobGgK95ZT1Xg+qpfT4HaQ3f99+HpavakMIkJMJqAIT8F32p76aArhG7QjG3vsapX
+	 7YFDiAnpr+EK00mxer9nE2MOnoDaO9Arilr3MUJe4Mp+6P8yOUX58/E+QmybQ3yzd3ERh
+	 qlP08LYKmkdrVdCnhgBKnJJKXcjGNpP7MTH72J5jP57ylUOxin9woFMQb6WnFbYN62Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 207381F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 550AF1F01567;
 	Tue, 15 Dec 2026 01:14:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797297267;
-	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
+	bh=SYJY57b+9VlzkDc0Df7xcjzd00vAOJO+gCp3gDQjx7I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LdbyyNXsx3RM4f29n36USyN3X2CK5EQUlbXkZ5/5CPgzjTFuISXtgOdsTMfUO+Bkm
-	 Ob6PO/Pp4zZaNOgSovTe4yNmN5QbATUH65GpKODKoUe+gYzt/fWKjlel8suBkp/Gzz
-	 NXK5S4svRRYTOmH/hNDW8zWb85s5orxiY3TKP1ZtCoagVXyK+a/eD2tsSGtihgTYj4
-	 bkK7AniR8qbbitg7QiXNZo16sVwkTBocQJduruLSPyyvyI86omaHC2D4CFMO7y72Bc
-	 rLiunZW8YIY2b8Cud+KRiWOkONBMapqKLLJ1aH3NYU0PMiBVHk1voFxnhGY62vqKUw
-	 D9cATnTthJ9Kw==
+	b=aTgEfWcOrjYE3tVtqo5v4Bnsj+aINe+YRbZfJF9DQGPYCDk89ES0hj9W9aaxeyr5g
+	 29zw8xDbY0gqvkgfyCHw0fNdOUK05o7N2SbZ1yMzb3DMWcfGa+1R04DOEd64bQsb+I
+	 VByhRLKDuwRCPo/eUinvMvGUH0P7jRplrFTda4EExM01EpFwwVzVJwnj3EYGWVBoWW
+	 u3foXaTrWs8mAGOxixx0v5tBIaarCxDBcQ0xv1Oml18zP29SYvAdBFQoWJSf3VYB9c
+	 tT2Aymbyw2LhTLmxhjxj/W4XGTU8aaOvBYOFw9XuQR3WJzwpr8VVmQwtdRnGClk5zB
+	 ClilTSBhW36Hg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A4AD553EDE;
+	by lkml.kernel.org (Postfix) with ESMTP id D966153EE2;
 	Tue, 15 Dec 2026 01:14:25 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 15 Dec 2026 02:14:26 +0100
-Subject: [PATCH v4 3/4] btrfs: test a shrinking truncate close to the
- qgroup limit
+Date: Tue, 15 Dec 2026 02:14:27 +0100
+Subject: [PATCH v4 4/4] btrfs: test a failed truncate of a compressed
+ inline extent
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-btrfs-dio-cow-rewrite-v4-3-f4a25a34c2ef@proton.me>
+Message-Id: <20261215-btrfs-dio-cow-rewrite-v4-4-f4a25a34c2ef@proton.me>
 References: <20261215-btrfs-dio-cow-rewrite-v4-0-f4a25a34c2ef@proton.me>
 In-Reply-To: <20261215-btrfs-dio-cow-rewrite-v4-0-f4a25a34c2ef@proton.me>
 To: fstests@vger.kernel.org
@@ -92,13 +92,13 @@ Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
  Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4144;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5779;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=C+7oz8+VQPjZdlZEagXQHBPngaC3Edg/cCzNLiweDbA=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKQVl80tmyDZqfXm+fMNGrwD7i8tyuNIEeV4azu9sV
- P/b91Gvo5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABOZ8YCRoV3bdfXdpOnTyjXC
- JiVnCeiJvrlzz2NLl2XkvN82pedD/jL8r3CI6D1Sqrqyt9ngYYnEAovFZ2Y/LX2lETBfz1w1JX0
- qHwA=
+ bh=g5OmKypSxi2IUoMJGxZEEcyFV8JhpkxoV1gzy1TXANg=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKQUOzgz8Sy8oH62/2d6kZZlx3+PxwqXT97R13mq5M
+ s2Y2eBCRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACaiv57hf+Raa32mekveGUcO
+ 7Pj26mGfP8+3hPhF4r+vPnaouvaQQZGR4Vvg2mP1/44bp06daagzJc3I94ZwzqX5hyuLeR4rF1s
+ f4AQA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,106 +109,143 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-If a shrinking truncate fails with EDQUOT after the ordered extent of
-the dirty block at the new EOF has lowered disk_i_size, file extent
-items past the new EOF stay in place. A later write past EOF then makes
-btrfs check report "nbytes wrong". The test truncates one file per
-block of qgroup headroom, from 0 to 192 KiB, writes past the new EOF,
-and lets the fsck at the end check the byte counts.
+A compressed inline extent cannot be shrunk in place, so a shrinking
+truncate reserves space for its last block and zeroes the rest of the
+block outside the transaction, after it has set the inode's disk_i_size
+to the new size. When that reservation failed with EDQUOT, the file kept
+the new size although the inline extent still held the old data, and
+after the next inode update a read through mmap of the last page
+returned the old bytes past EOF. The test truncates a 3000-byte file to
+1000 bytes at qgroup headrooms from 0 to 192 KiB in steps of 4 KiB, each
+on its own file, touches it and remounts. A truncate that failed must
+have left the size at 3000, and the last page must hold zeroes past EOF.
 
 This exercises a bug fixed by the following kernel patch:
 
-  btrfs: do not enforce qgroup limits on truncate transactions
+  btrfs: keep the size when truncating a compressed inline extent fails
 
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- tests/btrfs/368     | 70 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/368.out |  2 ++
- 2 files changed, 72 insertions(+)
+ tests/btrfs/369     | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/369.out |   2 +
+ 2 files changed, 105 insertions(+)
 
-diff --git a/tests/btrfs/368 b/tests/btrfs/368
+diff --git a/tests/btrfs/369 b/tests/btrfs/369
 new file mode 100755
-index 00000000..d4e0aa8b
+index 00000000..4dd16003
 --- /dev/null
-+++ b/tests/btrfs/368
-@@ -0,0 +1,70 @@
++++ b/tests/btrfs/369
+@@ -0,0 +1,103 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
 +#
-+# FS QA Test 368
++# FS QA Test 369
 +#
-+# Test that a shrinking truncate close to the qgroup limit keeps the number
-+# of bytes used by the file right. The truncate used to fail with EDQUOT
-+# after the ordered extent of the dirty block at the new EOF had lowered
-+# disk_i_size to the new size, which left the file extent items past the
-+# new EOF in place. A later write past EOF then added its length to the
-+# inode's byte count without subtracting the extents it replaced, and
-+# "btrfs check" reported "nbytes wrong".
++# Test that a shrinking truncate of a file whose only extent is a compressed
++# inline extent keeps the file's size when it fails at the qgroup limit.
++# Such an extent cannot be shrunk in place, so the truncate zeroes the rest
++# of its block outside the transaction, after it had already set the
++# inode's on-disk size to the new size. When the zeroing failed with
++# EDQUOT, the file kept that new size although the inline extent still
++# held the old data. The next inode update wrote the size to the inode
++# item, and a read through mmap of the last page returned the old bytes
++# past EOF.
++#
++# This only shows on a kernel that has "btrfs: do not enforce qgroup limits on
++# truncate transactions". Without it the truncate already fails when it starts
++# its transaction, or the block fits too, and the test passes.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick qgroup limit
++_begin_fstest auto quick qgroup limit compress
 +
 +_require_scratch
 +_require_qgroup_rescan
-+# A nodatacow write reuses the leftover extents, so the count stays right.
-+_require_btrfs_no_nodatacow
++_require_xfs_io_command "fiemap"
++_require_xfs_io_command "mmap"
 +
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: do not enforce qgroup limits on truncate transactions"
++	"btrfs: keep the size when truncating a compressed inline extent fails"
 +
 +_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
-+_scratch_mount
++# max_inline=2048 is the default; name it so a MOUNT_OPTIONS value does not
++# turn off inline extents.
++_scratch_mount "-o compress=zlib,max_inline=2048"
 +blksz=$(_get_block_size "$SCRATCH_MNT")
 +$BTRFS_UTIL_PROG quota enable "$SCRATCH_MNT" >> "$seqres.full"
 +_qgroup_rescan "$SCRATCH_MNT" >> "$seqres.full"
 +
-+old_size=$((64 * blksz))
-+# Inside a block, so that the truncate writes that block back first.
-+new_size=$((24 * blksz + 2160))
++old_size=3000
++new_size=1000
 +max_headroom=196608
-+# Every file keeps its old blocks plus the 1M written past its new EOF.
-+nr_files=$((max_headroom / blksz + 1))
-+_require_fs_space "$SCRATCH_MNT" \
-+	$((nr_files * (old_size + blksz + 1048576) / 1024 + 65536))
++[ "$blksz" -gt "$old_size" ] || _notrun "needs blocks larger than $old_size bytes"
 +
-+# The truncate fails only when the qgroup headroom fits the write of the
-+# block at the new EOF but not the truncate's transaction, a window that
-+# depends on the node size: try every headroom up to 192 KiB in steps of a
-+# block, each on its own file.
-+for ((headroom = 0; headroom <= max_headroom; headroom += blksz)); do
++# The zeroing fails only when the qgroup headroom is too small for the
++# reservation of the block, which depends on the node size: try every
++# headroom up to 192 KiB in steps of 4 KiB, each on its own file.
++for ((headroom = 0; headroom <= max_headroom; headroom += 4096)); do
 +	f=$SCRATCH_MNT/file.$headroom
-+	$XFS_IO_PROG -f -c "pwrite -S 0xcd 0 $old_size" "$f" >> "$seqres.full"
++	# One compressed inline extent.
++	$XFS_IO_PROG -f -c "pwrite -S 0xab 0 $old_size" "$f" >> "$seqres.full"
 +	# Qgroup numbers are only updated when the transaction commits.
 +	_scratch_sync
++	if [ "$headroom" = 0 ]; then
++		# FIEMAP_EXTENT_INLINE (0x200) and FIEMAP_EXTENT_ENCODED (0x8)
++		# shellcheck disable=SC2016 # $NF is an awk field
++		flags=$($XFS_IO_PROG -c "fiemap -v" "$f" |
++			$AWK_PROG '$1 == "0:" { print $NF }')
++		(( (flags & 0x208) == 0x208 )) ||
++			_notrun "no compressed inline extent (fiemap flags $flags)"
++	fi
 +	# shellcheck disable=SC2016 # $1 and $2 are awk fields
 +	rfer=$($BTRFS_UTIL_PROG qgroup show --raw "$SCRATCH_MNT" |
 +		$AWK_PROG '$1 == "0/5" { print $2 }')
 +	$BTRFS_UTIL_PROG qgroup limit $((rfer + headroom)) 0/5 "$SCRATCH_MNT"
-+	# Errors are expected here: either step can hit the limit.
-+	{
-+		$XFS_IO_PROG -c "pwrite -S 0xef $((new_size / blksz * blksz)) $blksz" "$f"
-+		$XFS_IO_PROG -c "truncate $new_size" "$f"
-+	} >> "$seqres.full" 2>&1
-+	echo "headroom $headroom: size $(stat -c %s "$f")" >> "$seqres.full"
++	if $XFS_IO_PROG -c "truncate $new_size" "$f" >> "$seqres.full" 2>&1; then
++		echo ok > "$tmp.result.$headroom"
++	else
++		echo failed > "$tmp.result.$headroom"
++	fi
++	echo "headroom $headroom: truncate $(cat "$tmp.result.$headroom")," \
++		"size $(stat -c %s "$f")" >> "$seqres.full"
 +	$BTRFS_UTIL_PROG qgroup limit none 0/5 "$SCRATCH_MNT"
-+	# A write past the new EOF, over the old extents if they are still
-+	# there.
-+	size=$(stat -c %s "$f")
-+	$XFS_IO_PROG -c "pwrite -S 0x11 $(((size + blksz - 1) / blksz * blksz)) 1M" \
-+		"$f" >> "$seqres.full"
++	# Any inode update writes the in-memory size to the inode item.
++	touch "$f"
 +done
 +
-+# The fsck at the end of the test checks the files' byte counts.
++# shellcheck disable=SC2119 # it takes no arguments here
++_scratch_cycle_mount
++
++for ((headroom = 0; headroom <= max_headroom; headroom += 4096)); do
++	f=$SCRATCH_MNT/file.$headroom
++	size=$(stat -c %s "$f")
++	if [ "$(cat "$tmp.result.$headroom")" = failed ]; then
++		[ "$size" = $old_size ] ||
++			echo "headroom $headroom: failed truncate left size $size"
++	else
++		[ "$size" = $new_size ] ||
++			echo "headroom $headroom: truncate left size $size"
++	fi
++	# The kernel maps the whole last page: past EOF it must hold zeroes.
++	# shellcheck disable=SC2016 # awk fields and variables
++	stale=$($XFS_IO_PROG -r -c "mmap -r 0 4096" \
++		-c "mread -v $size $((4096 - size))" "$f" |
++		$AWK_PROG '{ for (i = 2; i <= 17 && i <= NF; i++)
++			if ($i ~ /^[0-9a-f][0-9a-f]$/ && $i != "00") n++ }
++			END { print n + 0 }')
++	[ "$stale" = 0 ] ||
++		echo "headroom $headroom: $stale old bytes past EOF at size $size"
++done
++
 +echo "Silence is golden"
 +_exit 0
-diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
+diff --git a/tests/btrfs/369.out b/tests/btrfs/369.out
 new file mode 100644
-index 00000000..57f74658
+index 00000000..65fd0b64
 --- /dev/null
-+++ b/tests/btrfs/368.out
++++ b/tests/btrfs/369.out
 @@ -0,0 +1,2 @@
-+QA output created by 368
++QA output created by 369
 +Silence is golden
 
 -- 

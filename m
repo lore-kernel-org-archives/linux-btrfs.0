@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346587;
-	b=cy73XRjigFb5GB4pBjVPfM1ShqEoM1Cos9ClF6tDECNw8wL96jQjj40/0vv2p/s4Nlgf
-	 YNvfQzQaprAaBIXmmNjFA701/4q26OuZjmjvj9dHrPd5xcJqCSnqqoXtEPSqfYI5RQEvb
-	 Z8R3eommAcmSRz2TZrtAQGQfcMvjzjkEwUWcfqSCRZs2CyGH7LM6Uy4ZqEa4xATiLhBMV
-	 Ixj5/oAt1317uY/3hj+CQlRP2razBP+VLWDY2Oveqs9ZvWu79n0y7pJ0IhB9opDVqdGMp
-	 Y3MgQfiioKdBm8BiOEFkJJrrB1EzYzGNYCJDRp2Yj9NE0hzwztD0iUeCof8grPiuvlQ==
+	t=1797348073;
+	b=vYu8WHRq2HyDyhV8u87H3d8wFulZJj7lOPAqhSID18CqJpaoXTsTdkdVoTV2v76iMS1k
+	 HKA1m4zlfv8K+7RZj1EHRHv7jsyN/jaCH1W7eTwLPrcsoh247ZmWB7ZBE6v8t8TjR3R+A
+	 CvA4QCe54Qzlb/saUPJ9iMh/3Ll0Vv5uGIMeF7ArlGRTbftY0ezvdsB5hE6AS0182xhb7
+	 GfllGBsantT1zVTGKH8rJu2D/sCMfSGclLR7gtf9zCUK6Rne+WmG4q/wcYZxQBbUSNAnQ
+	 +DPaKUhdDV/cbKhZyT4vz0U0FvMQv/HIyvCj4u8g4Tq4eepV/37a36iSkdZvcTzQ6+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346587;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=3v9aLa/oBsh5jKr8v1P2HY8uRRpxnsDLKZj5jCZOmdhyQhZ7KSIN/Sxmnrw9AgzO8H+u
-	 OLLiCcgDOrM2Ger6EFKmz0V5tznS1CWOhdmEL0XQGKKKwacbvEGBFeDj8K+Pbln9jCwB4
-	 KNTK5fVKqaWb6oiINXTtINzmWFn3wShrq0+WQfWzz4ojqPDG0BJB4IaR3c0Q7JZWHkgPQ
-	 Qj6tZf2EP2iYLQ3hkYP4/+zaGzkUMXTSmrSNkTfwylPz+XZg60f054tO096lZtr2BQ/E0
-	 qvBgvAQZJov8uMoqbFaapUniRfcJoSTH25unuGAVJ/cYnAj3RiZz0k8U4o+fnqdxKEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348073;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=lTeAfL7SlUb65uDdqpCr6cB/4yJRkC5+BtDqEVe/XwE=;
+	b=f7OAZGyg4ElCVYNQcM0T83kwE0LOaObCF64LP8dpwXItjbaMRJpJ6GKv9Zk2nAmvCb1f
+	 u1nr9luwkrFqSxFqoPk2y0LpcR1g6SDhWTvESbmuBPM6dnop/o+9WNUEtHieriaRskMAg
+	 DhVcR7NT/cqyspo5PvRsyrKHqAqSy+GAQ9qgD2gdRxuccKDyxxUQv9JagYDZcvog0/YfF
+	 m6qo0YE72jhxXB+vfunKqt/q4XnbqQ3S3sIZ/2vTr1jMxT2lTW1zuB+cwyOKFIFy9qPGl
+	 zD+qWz2diNoBl3evzUBeci4jABMTrFHxgto4GZJ3k0WWJBbqfptKotQVuXWAVnfMi9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="JCEn/6zE";
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31D;
-	Tue, 15 Dec 2026 14:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BA0606A31D
+	for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 15:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BA0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5FFFE1F7F7;
-	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797346579; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=e2PV7S2Tlbf/8g7J75JunIjaio5QBsjcmV+1KUgRkQwYcQETR62HnQ6G0+/QqWAKccIHuc
-	Ni5M4dJz2nG7Hi52tYTKEM/zYivi+aTnuljMGft5Fu19IUeDuZBSFBNADFrm1dm4oZgO++
-	lFkT67R078C+0DeEzPRN3w4ekxBg4E0=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797346578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=K1fcwgSfhGbvBzTwQ4I14hXutWYgrH2b4c+pEg56WuBJNgnUB4yOd3NfneX5wiOBOPOlwE
-	gHo1lVYbpGkjOqm4NH6pFi/S44PPLiZnm/sAa/nToDQITyC29OVctmShreCebN2qmjSaNO
-	Ld54Wz31SjKyFVbOVUkMlkD2BpFYXeA=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20AD213408;
-	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id mJ24AhJVIWsqegAAD6G6ig
-	(envelope-from <neelx@suse.com>); Tue, 15 Dec 2026 14:56:18 +0000
-From: Daniel Vacek <neelx@suse.com>
-To: gregkh@linuxfoundation.org,
-	Chris Mason <clm@fb.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Sterba <dsterba@suse.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Omar Sandoval <osandov@fb.com>
-Cc: PeterNaulls@eaton.com,
-	neelx@suse.com,
-	stable@vger.kernel.org,
-	wqu@suse.com,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
-Date: Tue, 15 Dec 2026 15:56:11 +0100
-Message-ID: <20261215145612.1295861-1-neelx@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121513-creative-circus-9015@gregkh>
-References: <2026121513-creative-circus-9015@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=JCEn/6zE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797348071; x=1828884071;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=lTeAfL7SlUb65uDdqpCr6cB/4yJRkC5+BtDqEVe/XwE=;
+  b=JCEn/6zEl/lPfMWv/SFfc2YHv+CZi0N2ttlgDlSNNdEMkzkz5UJpl4rz
+   WPvlJuEkTEUEnsE6dCTTHNvwj0RH+xNA/QdaVcocnzSdYm1MH0S7QaVq7
+   iMyVcrTTUhzpQL2CDxfkrPlauIpuC9+X0ujPeKn9rWDVxXhYsy6e1dQ5W
+   nZGiRR9wBLzobSclcqDkFqxY4x7WARa5jf1xruO8Ul9sKbdVXtJUHwYHo
+   KvTfaHgc6TN3EPBRHsO5aEZKh/7AtGj6pnKW8XXvtd/S2G7V3y9PpJhOT
+   hYFdJz2VHUaq+qrEpPsEuBFHgQ0OO+To/w9v+lpuaM5iYPoFBLo22nqWd
+   A==;
+X-CSE-ConnectionGUID: qQvlrw7wQfuKjD2s6qj1gg==
+X-CSE-MsgGUID: 4Y8HhophQvyqCBWXe1Tpdg==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794873600"; 
+   d="scan'208";a="36993623"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:21:09 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:27749]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.61.172:2525] with esmtp (Farcaster)
+ id 99fba8f0-8263-4c6d-b4c0-7c10559f0147; Tue, 15 Dec 2026 15:21:08 +0000 (UTC)
+X-Farcaster-Flow-ID: 99fba8f0-8263-4c6d-b4c0-7c10559f0147
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 15 Dec 2026 15:21:08 +0000
+Received: from dev-dsk-uaydin-1c-f236e99d.eu-west-1.amazon.com (10.15.22.141)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 15 Dec 2026 15:21:07 +0000
+From: Umut Ulas Aydin <uaydin@amazon.de>
+To: <linux-btrfs@vger.kernel.org>
+CC: Umut Ulas Aydin <uaydin@amazon.de>, David Sterba <dsterba@suse.com>,
+	"Chris Mason" <mason@kernel.org>
+Subject: [PATCH] btrfs: load properties of inodes whose back references start a leaf
+Date: Tue, 15 Dec 2026 15:19:43 +0000
+Message-ID: <20261215152031.3774421-1-uaydin@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,159 +83,53 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	URIBL_BLOCKED(0.00)[suse.com:email,eaton.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,eaton.com:email];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Peter reported [1] that running multiple RR tasks doing sync() on fully
-preemptible kernel may starve other/normal sync() tasks due to
-fs_info::trans_lock turned into rt_mutex.
+btrfs_read_locked_inode() starts looking for properties at the first
+xattr found right after the inode item, or at the end of what it scanned
+when it found none: the end of the leaf, or after 8 back references.
+iterate_object_props() stops at the first item that isn't an xattr. So
+when the inode item is the last item of its leaf, the next leaf starts
+with the inode's INODE_REF and the properties are never loaded; the same
+happens for an inode with more than 8 back references before its xattrs.
 
-This is caused by RR tasks contending over the mutex with priority over
-other tasks, which in turn lack progress and they are no longer able to
-remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+The property is still on disk and `btrfs property get` shows it, but
+after the inode is evicted the kernel ignores it: a file with
+compression=zstd on a filesystem mounted without compression is written
+uncompressed. In a test with 300 files with 0-14 xattrs each, 3 of 150
+files with the property lost it on a cold read with 16 KiB nodes, and 14
+of 150 with 4 KiB nodes, on the stock module.
 
-The offenders start looping in wait_for_commit() expecting the completed
-transactions to get off the trans_list but since they're bouncing the
-trans_lock the tasks with other/normal priority which are about to delist
-such transactions never get a chance to do so due to lower priority.
+Skip the inode's back references instead of stopping at them.
 
-A simple reproducer can be found in the mentioned email thread [1].
-
-The situation can be resolved by boosting the priority of the starved
-tasks or dropping priority of the offenders. Thought this fix prevents
-the situation from happening in the first place. We simply delist the
-transactions before changing them to completed state. That breaks the
-loop condition.
-
-[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
-
-Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
-Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
-CC: stable@vger.kernel.org # 5.15+
-Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-(cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
-Signed-off-by: Daniel Vacek <neelx@suse.com>
+Fixes: 63541927c8d1 ("Btrfs: add support for inode properties")
+Signed-off-by: Umut Ulas Aydin <uaydin@amazon.de>
 ---
-cherry-pick: A simple prototype change:
+ fs/btrfs/props.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
---	btrfs_cleanup_one_transaction(trans->transaction);
-+-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--+	btrfs_cleanup_one_transaction(cur_trans);
-++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
+diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
+index 271f169aa5b06..445a7aa894226 100644
+--- a/fs/btrfs/props.c
++++ b/fs/btrfs/props.c
+@@ -191,6 +191,13 @@ static int iterate_object_props(struct btrfs_root *root,
+ 		btrfs_item_key_to_cpu(leaf, &key, slot);
+ 		if (key.objectid != objectid)
+ 			break;
++		/*
++		 * The iteration starts after the inode item. If that item ended
++		 * its leaf, the next leaf starts with the inode's back references,
++		 * and the xattrs come after them.
++		 */
++		if (key.type < BTRFS_XATTR_ITEM_KEY)
++			goto next_slot;
+ 		if (key.type != BTRFS_XATTR_ITEM_KEY)
+ 			break;
+ 
 
----
- fs/btrfs/disk-io.c     | 18 +++++++-----------
- fs/btrfs/transaction.c | 15 +++++----------
- 2 files changed, 12 insertions(+), 21 deletions(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index c6b43e61460f..b5781ff4c813 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
- 			   trans->transid, dirty_bytes);
- 		btrfs_cleanup_one_transaction(trans, fs_info);
- 
--		if (trans == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&trans->list);
--
- 		btrfs_put_transaction(trans);
- 		trace_btrfs_transaction_commit(fs_info);
- 	}
-@@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans,
- 				     EXTENT_DIRTY);
- 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
- 
--	cur_trans->state =TRANS_STATE_COMPLETED;
-+	spin_lock(&fs_info->trans_lock);
-+	if (cur_trans == fs_info->running_transaction)
-+		fs_info->running_transaction = NULL;
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
-+
-+	cur_trans->state = TRANS_STATE_COMPLETED;
- 	wake_up(&cur_trans->commit_wait);
- }
- 
-@@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
- 		}
- 		btrfs_cleanup_one_transaction(t, fs_info);
- 
--		spin_lock(&fs_info->trans_lock);
--		if (t == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&t->list);
--		spin_unlock(&fs_info->trans_lock);
--
- 		btrfs_put_transaction(t);
- 		trace_btrfs_transaction_commit(fs_info);
- 		spin_lock(&fs_info->trans_lock);
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index ea0382b1a8b3..c430f70799f6 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
- 
- 	spin_unlock(&fs_info->trans_lock);
- 
--	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--
--	spin_lock(&fs_info->trans_lock);
--	if (cur_trans == fs_info->running_transaction)
--		fs_info->running_transaction = NULL;
--	spin_unlock(&fs_info->trans_lock);
-+	btrfs_cleanup_one_transaction(cur_trans, fs_info);
- 
- 	if (trans->type & __TRANS_FREEZABLE)
- 		sb_end_intwrite(fs_info->sb);
-@@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 		btrfs_clear_space_info_full(fs_info);
- 
- 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
-+
-+	spin_lock(&fs_info->trans_lock);
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
- 	/*
- 	 * We needn't acquire the lock here because there is no other task
- 	 * which can change it.
-@@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 	wake_up(&cur_trans->commit_wait);
- 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
- 
--	spin_lock(&fs_info->trans_lock);
--	list_del_init(&cur_trans->list);
--	spin_unlock(&fs_info->trans_lock);
--
- 	btrfs_put_transaction(cur_trans);
- 	btrfs_put_transaction(cur_trans);
- 
+base-commit: d175eb4783a29f9582e17f1a3031f1ac1dd3ccd7
 -- 
-2.53.0
+2.50.1
 

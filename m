@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447134;
-	b=JBENsHY+YnlZpneArfs9DMoN65Rgjyg5Iphjnul0uZOUtg3zIGIQE7S9edD53GHhH2b3
-	 rQEIshq3waLCytRY3qs4yQFDwVqhorNwRU6OSKFqxDf20P+QnEdLLISGM1aP/Kt/+qecB
-	 29NsUhm9Hdzaj1LgJ9W3d6y/CITNIvtNtnzpryxVMxU3/IIILGFWGXJq7Zrv4bckiSiPT
-	 +7OwFw7MAYVlnMy/q7H/8ih2ujSBhS2VyNzUnWaGrXLz8eKyuPMbTCCZF2GvpfnQxjzg+
-	 ZhT+kMmAQZXltawDqUvz4hcx2ww6GW2XkGYiaEklEeo6m2QU4zHpdHp0i2K/XN0cy0A==
+	t=1797447772;
+	b=WHEakAPWz1PwQj3S4yUgeSSrrT/WcD23s8PMbftkXGUvIt9HpNyQGyTU+VV9wOuF+A/U
+	 lQXYVvXRTVJUbPPkGQ5a+7fR9VQDQkW5qG1e74yuaN/fwQW2wNS7PZX0O2LH1QL2Jsupw
+	 QE4Nd1jFIAYfSbLC4aKfgpm4BQ29FQG9L+wylKCIrYRtRb7GOqLtkjNWkrGGAS6iQQ0Sl
+	 zoAcIgGBMorrtDB4AgUeKdZA/DBRCU9DLXm9FuMe7VjYWPfVC4m5sUZh3PwRLasOEmz70
+	 tHNLC7Pgb9nZAnypH7j0InThLUcY/fCkx/sMnguNxBtg3x0rzgmj6WpI8q6Mh8zvsyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447134;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uQONaEOYL+6yXRDELs4coYXCiU/uq4H5tl3IaLLN6sY=;
-	b=cD+Wch5gdvGSrjIprN9KIFbmQ8S8OwrUZ/CRQLHsypGZRxIEqqth9lUTZmJyuxl66h+w
-	 FiT6BZLPm2QiB5y7Fwx4Njkk9/FYGbK7LdUNRZFmVEasMV+FfpeIxVcGE5/B0s060Ptk8
-	 PT3n10YvOVtIDpq+zZEBYAINm+YMAHBhH0x5AaGcCMucHhZo9+Lhv5Evi6Y0NFTlilHMH
-	 e4gJ1g5tdOGTmBSl0gYWuY6nS5/YHrIk8jAxyrsDlB3X4iE5RSs/SB9mFfitz8CwgLsO8
-	 irzkizehKQvzvGxKdjFpbFC49p0ci1/UMp0qtWagRYBOqhA36fC/DS178sLGco3KVUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447772;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eR7hnKH28j3072axChzIIXtSYfOotnfkhYG8q9hmeeU=;
+	b=yParxcrollGVTQ4RoCDcwkzcJ8aQcI/m/F6uVhl85xe8vtsoutX/XAH6W75osriXxneq
+	 XokFzjkLekSBIBdxed4Vnr5ZvS3Soq0RpdJY0qPh8Os+e2Xlw+L4OsThQT7Z56nCoXPNi
+	 AGoKaRybB0PLgVp0lcoSSiOBA8EdYXcqapgV3VbxZjyK5tE54nXksr5ABgvRw/G/AyaNB
+	 9mJQIDxVoePWj+gOYpMeu6znnC9K+NlrGNu7pfgr5UOVEEHk1aipTASLfOeh5WcPpeaMW
+	 TBVO5zYLXyxebI4grzE/uNH4w2EVq0212T6X63ZRYYF52zyk1lQYUoIJTt4yp/lorwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuoiUQ+N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnQ6x8cP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F5E606A321
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A835B606A31D
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 19:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuoiUQ+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5E51F0156D
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:52:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnQ6x8cP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17E91F00936
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 19:02:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447133;
-	bh=uQONaEOYL+6yXRDELs4coYXCiU/uq4H5tl3IaLLN6sY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nuoiUQ+NvRWs6WQgw5PTEphhpWzIPhh1gCJl+Oug18C5d6hiLA+/Sw6zSxzUHhINY
-	 DvHEb+M7tXK7Hkms4FCrWkoEJqbmqG18s026L8L++f3600RjkDVeVtlsetvf3eJp3K
-	 K2Xnj75ANagJcuo6ulI6aQS5r5Ad0HVW6flvJkl2qlHnF7nyPTNskV5wMMyzGcYDT2
-	 bhcwl5rCioj4fZ+Iwm9W9LPLbR9Tum7IgbgRxoDuEvRvGz9T/f9SYq4QOphZdEtOLq
-	 vCqwAsVBFcRnIfYtw8QwPTXbn1QpUxGn2sz01NSD/0xwbEM8OhPkiW/aXWgbzclpX3
-	 DvNo6jVXct8aA==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c54aa00e9bso1324926e87.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 10:52:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEd/++tvreIlGSM6lUCKS8lhhtEclGESpV7Pynfewj/QXUCQScvci8QpV9il9W5LgVHi1R4nz/2ZOxjbg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3iIltT35UrW88iLXeJr9RyoGX9b26sECREHapAePOKHCLAsZh
-	M0iytVLr5VUVycWzJVrx3JGg2BNzvyM3aEsyqBM+eDbcn+fdrvT8d6eou2OSpvh4dBGOxZ2XDFZ
-	7TCgMk7BJ0GOo7Y1d9q+0FDaWcQTXHJc=
-X-Received: by 2002:a05:6512:b84:b0:5c3:9d88:4745 with SMTP id
- 2adb3069b0e04-5c54c00704amr1110203e87.67.1797447132035; Wed, 16 Dec 2026
- 10:52:12 -0800 (PST)
+	s=k20260515; t=1797447772;
+	bh=eR7hnKH28j3072axChzIIXtSYfOotnfkhYG8q9hmeeU=;
+	h=From:To:Subject:Date;
+	b=ZnQ6x8cP9z1GszfCMROYVWFVsU12VXpgUEq1P1CH9GpVK6P9hgLjj/1IDNuI1zots
+	 O5AKXLc+//3oDxkdMj92uJIc7jt0RLKbf1850ayv6FMj/dCiCjF27JVMIVnN0+cqhC
+	 MDysnoLwft7cx0vT2Gx1JuEQg9Yqx4TapLLqHJaEFaofmk70USxfbBvhCzUMRuc7oN
+	 aCYXSZo+WR71f3ma6jhd3ge/ofQcnwHZ2i7dYRv7CapdvbXPcReoVVRWd/0fCdl/EG
+	 I7q57YMmvQUymgrehdu9VZG0+VUtvpC3CF/X/q+9K8p0UqyPtBhKZd4ZtMolg69vw4
+	 xinPpbXWnHu+w==
+From: fdmanana@kernel.org
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: fix PM suspend with fs freezing when qgroup rescan worker is running
+Date: Wed, 16 Dec 2026 19:02:47 +0000
+Message-ID: <2fd12d9ce543c8fdfedb2a824eedd7a9c90e02b0.1797447499.git.fdmanana@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,115 +54,237 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216141343.1552280-1-usama.arif@linux.dev>
-In-Reply-To: <20261216141343.1552280-1-usama.arif@linux.dev>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 16 Dec 2026 18:51:35 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H7+8LTP3bXUW4KJcto3CuQaYxVL-zZHwYV8Kt5nG0LX2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pe_RQyfcgeucZFRecmXAhczFb6Gp93GR4kl670FQmsgiOBFpuHcORUpnU
-Message-ID: <CAL3q7H7+8LTP3bXUW4KJcto3CuQaYxVL-zZHwYV8Kt5nG0LX2Q@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: keep the blkcg association of mirrored write clones
-To: Usama Arif <usama.arif@linux.dev>
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, mason@kernel.org, 
-	wqu@suse.com, johannes.thumshirn@wdc.com, boris@bur.io, josef@toxicpanda.com, 
-	tj@kernel.org, loemra.dev@gmail.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 2:16=E2=80=AFPM Usama Arif <usama.arif@linux.dev> w=
-rote:
->
-> btrfs_submit_mirrored_bio() writes the last mirror with the original bio
-> and every other mirror with a clone from bio_alloc_clone(NULL, ...).
-> __bio_clone() copies the blkcg association only to a clone that has a
-> bdev, so bio_set_dev() later associates these clones with the blkcg of
-> the submitting task instead of the one wbc_init_bio() gave the original.
->
-> The copies of one write are thus charged to different cgroups whenever
-> the data is written back from outside the cgroup that owns it.  When the
-> flusher writes back a cgroup's data on DUP, RAID1* or RAID10, only the
-> last copy is charged to that cgroup and the others go to the root
-> cgroup.  On DUP the cgroup pays for half of its writes, and io.max,
-> io.latency and iocost on a device holding one of the other copies of a
-> RAID1* or RAID10 chunk do not see them at all.  Data submitted by the
-> async compression workers is not affected, as they attach themselves to
-> the owner's blkcg.
->
-> Tree blocks are split the other way round: they belong to the root
-> cgroup, but when a task writes them from fsync or a transaction commit,
-> the copies other than the last are charged to that task.
->
-> Pass the bdev of the target device, as was done before the clone lost
-> it, so that every copy inherits the association of the original bio.
-> stripes[].dev is never NULL, and btrfs_submit_dev_bio() still fails the
-> clone when the device is missing.  All copies of a tree block now go to
-> the root cgroup, as with single-copy metadata: 2000 4 KiB fsyncs from
-> one cgroup on -m dup were charged 151 MiB before and 16 MiB after.
->
-> In a VM with mkfs.btrfs -d dup and io.max wbps=3D32MiB/s on the writer's
-> cgroup, syncing 64 MiB of its dirty data from the root cgroup (128 MiB
-> on the device) took 2.0 s before and 4.0 s after.
->
-> Fixes: c3a62baf21ad ("btrfs: use chained bios when cloning")
-> CC: stable@vger.kernel.org
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+From: Filipe Manana <fdmanana@suse.com>
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+btrfs_qgroup_rescan_worker() runs on a WQ_FREEZABLE workqueue
+(fs_info->qgroup_rescan_workers) and loops over the extent tree calling
+btrfs_start_transaction() for each leaf.
 
-Looks good.
-I will push it to the for-next branch on github, thanks.
+When the filesystem is frozen prior to workqueue freezing (for example
+during PM suspend with filesystem freezing enabled, or userspace FIFREEZE
+followed by suspend), the rescan worker can block indefinitely in
+sb_start_intwrite() inside start_transaction() or when it waits for ENOSPC
+flushing while reserving metadata space in start_transaction() - as the
+ENOSPC flushing workers do call btrfs_join_transaction() (in
+space-info.c:flush_space()), which results in calling sb_start_intwrite()
+in start_transaction(), blocking due to the freezing.
 
-> ---
->  fs/btrfs/bio.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
->
-> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-> index afff5811c8fc58..9928d203772f68 100644
-> --- a/fs/btrfs/bio.c
-> +++ b/fs/btrfs/bio.c
-> @@ -507,6 +507,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io=
-_context *bioc, int dev_nr)
->  {
->         struct bio *orig_bio =3D bioc->orig_bio, *bio;
->         struct btrfs_bio *orig_bbio =3D btrfs_bio(orig_bio);
-> +       struct btrfs_device *dev =3D bioc->stripes[dev_nr].dev;
->
->         ASSERT(bio_op(orig_bio) !=3D REQ_OP_READ);
->
-> @@ -515,11 +516,13 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
-io_context *bioc, int dev_nr)
->                 bio =3D orig_bio;
->                 bio->bi_end_io =3D btrfs_orig_write_end_io;
->         } else {
-> -               /* We need to use endio_work to run end_io in task contex=
-t. */
-> -               bio =3D bio_alloc_clone(NULL, orig_bio, GFP_NOFS, &btrfs_=
-bioset);
-> +               /* Only a clone with a bdev inherits the blkcg of orig_bi=
-o. */
-> +               bio =3D bio_alloc_clone(dev->bdev, orig_bio, GFP_NOFS,
-> +                                     &btrfs_bioset);
->                 bio_inc_remaining(orig_bio);
->                 btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
->                                orig_bbio->file_offset, NULL, NULL);
-> +               /* We need to use endio_work to run end_io in task contex=
-t. */
->                 bio->bi_end_io =3D btrfs_clone_write_end_io;
->         }
->
-> @@ -527,7 +530,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io=
-_context *bioc, int dev_nr)
->         bio->bi_iter.bi_sector =3D bioc->stripes[dev_nr].physical >> SECT=
-OR_SHIFT;
->         bioc->stripes[dev_nr].bioc =3D bioc;
->         bioc->size =3D bio->bi_iter.bi_size;
-> -       btrfs_submit_dev_bio(bioc->stripes[dev_nr].dev, bio);
-> +       btrfs_submit_dev_bio(dev, bio);
->  }
->
->  static void btrfs_submit_bio(struct bio *bio, struct btrfs_io_context *b=
-ioc,
-> --
-> 2.53.1-Meta
->
->
+That causes freeze_workqueues_busy() to stall until the freezer times out,
+which logs the following in dmesg/syslog:
+
+  [86027.036465] Freezing remaining freezable tasks
+  [86047.040288] Freezing remaining freezable tasks failed after 20.004 seconds (0 tasks refusing to freeze, wq_busy=1):
+  [86047.040304] Showing freezable workqueues that are still busy:
+  [86047.040318] workqueue btrfs-qgroup-rescan: flags=0x2000e
+  [86047.040322]   pwq 48: cpus=0-11 flags=0x4 nice=0 active=1 refcnt=14
+  [86047.040338]     in-flight: 100850:btrfs_work_helper [btrfs] for 20s
+
+Fix this by pausing qgroup rescan cleanly when the filesystem freezes
+and resuming it after thaw:
+
+1) In btrfs_qgroup_rescan_worker(), acquire SB_FREEZE_WRITE via
+   sb_start_write_trylock() before starting each leaf's transaction and
+   before the final qgroup status item update transaction, releasing it
+   with sb_end_write() once the transaction ends. Holding SB_FREEZE_WRITE
+   prevents freeze_super() from advancing to SB_FREEZE_FS while a leaf
+   transaction (including any nested ENOSPC flushing) is active. And if
+   sb_start_write_trylock() returns false, the worker pauses immediately
+   without blocking on sb_start_intwrite() inside start_transaction(),
+   keeping BTRFS_QGROUP_STATUS_BIT_RESCAN set.
+
+2) In btrfs_freeze(), call btrfs_qgroup_wait_for_completion() before
+   btrfs_commit_current_transaction() so the worker finishes pausing
+   (and its progress/flags are persisted) before freeze completes.
+   Because the VFS has already locked and drained SB_FREEZE_WRITE before
+   invoking ->freeze_fs(), the worker cannot enter a new transaction.
+
+3) In btrfs_qgroup_rescan_resume(), guard against double queueing under
+   fs_info->qgroup_rescan_lock and call reinit_completion() before
+   re-queueing, since a paused worker previously called complete_all().
+
+4) Implement btrfs_thaw_super() to call thaw_super() and, once the
+   filesystem is fully thawed (BTRFS_FS_FROZEN cleared and writable),
+   call btrfs_qgroup_rescan_resume(). Doing this after thaw_super()
+   ensures SB_FREEZE_WRITE is already unlocked before the worker runs.
+
+A test case for fstests will follow soon.
+
+Link: https://sashiko.dev/#/bug/linux-4d44a511-02f2-4b2c-b856-b2097e40033b
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+---
+ fs/btrfs/qgroup.c | 62 +++++++++++++++++++++++++++++++++++------------
+ fs/btrfs/super.c  | 25 +++++++++++++++++++
+ 2 files changed, 71 insertions(+), 16 deletions(-)
+
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index a3bdd7c9749f..18a17126f546 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -3911,6 +3911,8 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
+ 	int ret = 0;
+ 	bool cancelled = false;
+ 	bool stopped = false;
++	bool frozen = false;
++	bool sb_write_locked = false;
+ 	bool did_leaf_rescans = false;
+ 
+ 	if (btrfs_qgroup_mode(fs_info) == BTRFS_QGROUP_MODE_SIMPLE)
+@@ -3929,8 +3931,24 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
+ 	path->skip_locking = true;
+ 
+ 	while (!ret && !(stopped = rescan_should_stop(fs_info))) {
++		/*
++		 * Acquire SB_FREEZE_WRITE in a non-blocking way before starting
++		 * a transaction (and any ENOSPC space flushing inside it).
++		 * If the filesystem is freezing or frozen, pause the rescan
++		 * instead of blocking in sb_start_intwrite() (done by
++		 * btrfs_start/join_transaction()) on a WQ_FREEZABLE workqueue.
++		 * Holding SB_FREEZE_WRITE prevents freeze_super() from
++		 * advancing to SB_FREEZE_FS for the duration of this leaf.
++		 */
++		if (!sb_start_write_trylock(fs_info->sb)) {
++			stopped = true;
++			frozen = true;
++			break;
++		}
++
+ 		trans = btrfs_start_transaction(fs_info->fs_root, 0);
+ 		if (IS_ERR(trans)) {
++			sb_end_write(fs_info->sb);
+ 			ret = PTR_ERR(trans);
+ 			break;
+ 		}
+@@ -3947,6 +3965,7 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
+ 		} else {
+ 			btrfs_end_transaction(trans);
+ 		}
++		sb_end_write(fs_info->sb);
+ 	}
+ 
+ out:
+@@ -3965,15 +3984,26 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
+ 	 * race with a concurrent quota disable, which has already set
+ 	 * fs_info->quota_root to NULL and cleared BTRFS_FS_QUOTA_ENABLED at
+ 	 * btrfs_quota_disable().
++	 *
++	 * If the filesystem is freezing or frozen, skip starting a new
++	 * transaction and leave BTRFS_QGROUP_STATUS_BIT_RESCAN set so the
++	 * rescan resumes (and persists its final status) after thaw.
+ 	 */
+-	if (did_leaf_rescans) {
+-		trans = btrfs_start_transaction(fs_info->quota_root, 1);
+-		if (IS_ERR(trans)) {
+-			ret = PTR_ERR(trans);
++	if (did_leaf_rescans && !frozen) {
++		if (sb_start_write_trylock(fs_info->sb)) {
++			sb_write_locked = true;
++			trans = btrfs_start_transaction(fs_info->quota_root, 1);
++			if (IS_ERR(trans)) {
++				ret = PTR_ERR(trans);
++				trans = NULL;
++				btrfs_err(fs_info,
++			  "failed to start transaction for status update: %pe",
++					  ERR_PTR(ret));
++			}
++		} else {
++			stopped = true;
++			frozen = true;
+ 			trans = NULL;
+-			btrfs_err(fs_info,
+-				  "fail to start transaction for status update: %pe",
+-				  ERR_PTR(ret));
+ 		}
+ 	} else {
+ 		trans = NULL;
+@@ -3999,6 +4029,8 @@ static void btrfs_qgroup_rescan_worker(struct btrfs_work *work)
+ 
+ 	if (trans)
+ 		btrfs_end_transaction(trans);
++	if (sb_write_locked)
++		sb_end_write(fs_info->sb);
+ 
+ 	if (ret < 0) {
+ 		btrfs_err(fs_info, "qgroup scan failed with %pe", ERR_PTR(ret));
+@@ -4172,20 +4204,18 @@ int btrfs_qgroup_wait_for_completion(struct btrfs_fs_info *fs_info,
+ 	return ret;
+ }
+ 
+-/*
+- * this is only called from open_ctree where we're still single threaded, thus
+- * locking is omitted here.
+- */
+-void
+-btrfs_qgroup_rescan_resume(struct btrfs_fs_info *fs_info)
++void btrfs_qgroup_rescan_resume(struct btrfs_fs_info *fs_info)
+ {
+-	if (test_bit(BTRFS_QGROUP_STATUS_BIT_RESCAN, &fs_info->qgroup_flags)) {
+-		mutex_lock(&fs_info->qgroup_rescan_lock);
++	mutex_lock(&fs_info->qgroup_rescan_lock);
++	if (btrfs_qgroup_full_accounting(fs_info) &&
++	    test_bit(BTRFS_QGROUP_STATUS_BIT_RESCAN, &fs_info->qgroup_flags) &&
++	    !fs_info->qgroup_rescan_running) {
++		reinit_completion(&fs_info->qgroup_rescan_completion);
+ 		fs_info->qgroup_rescan_running = true;
+ 		btrfs_queue_work(fs_info->qgroup_rescan_workers,
+ 				 &fs_info->qgroup_rescan_work);
+-		mutex_unlock(&fs_info->qgroup_rescan_lock);
+ 	}
++	mutex_unlock(&fs_info->qgroup_rescan_lock);
+ }
+ 
+ #define rbtree_iterate_from_safe(node, next, start)				\
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index 691b5d36e618..4acc4f6ec296 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -2322,6 +2322,12 @@ static int btrfs_freeze(struct super_block *sb)
+ 	struct btrfs_fs_info *fs_info = btrfs_sb(sb);
+ 
+ 	set_bit(BTRFS_FS_FROZEN, &fs_info->flags);
++	/*
++	 * Wait for any running qgroup rescan worker to pause. Since VFS has
++	 * already locked and drained SB_FREEZE_WRITE, the worker cannot start
++	 * another leaf scan or transaction and will exit.
++	 */
++	btrfs_qgroup_wait_for_completion(fs_info, false);
+ 	/*
+ 	 * We don't need a barrier here, we'll wait for any transaction that
+ 	 * could be in progress on other threads (and do delayed iputs that
+@@ -2416,6 +2422,24 @@ static int btrfs_unfreeze(struct super_block *sb)
+ 	return 0;
+ }
+ 
++static int btrfs_thaw_super(struct super_block *sb, enum freeze_holder who,
++			    const void *owner)
++{
++	struct btrfs_fs_info *fs_info = btrfs_sb(sb);
++	int ret;
++
++	/*
++	 * thaw_super() calls btrfs_unfreeze(), which clears BTRFS_FS_FROZEN,
++	 * and unlocks freeze levels from SB_FREEZE_FS down to SB_FREEZE_WRITE.
++	 */
++	ret = thaw_super(sb, who, owner);
++	if (!ret && !test_bit(BTRFS_FS_FROZEN, &fs_info->flags) &&
++	    !sb_rdonly(sb) && !BTRFS_FS_ERROR(fs_info))
++		btrfs_qgroup_rescan_resume(fs_info);
++
++	return ret;
++}
++
+ static int btrfs_show_devname(struct seq_file *m, struct dentry *root)
+ {
+ 	struct btrfs_fs_info *fs_info = btrfs_sb(root->d_sb);
+@@ -2544,6 +2568,7 @@ static const struct super_operations btrfs_super_ops = {
+ 	.free_inode	= btrfs_free_inode,
+ 	.statfs		= btrfs_statfs,
+ 	.freeze_fs	= btrfs_freeze,
++	.thaw_super	= btrfs_thaw_super,
+ 	.unfreeze_fs	= btrfs_unfreeze,
+ 	.nr_cached_objects = btrfs_nr_cached_objects,
+ 	.free_cached_objects = btrfs_free_cached_objects,
+-- 
+2.53.0
+

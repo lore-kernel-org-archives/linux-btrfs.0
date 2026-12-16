@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445796;
-	b=wQSYiM7z1J/B+eu+MiilU4EumMJZBVcHvz8mPtDQyv0XBCT93fYG4FsDgEKOkEefnKGl
-	 evZGWadp8g/HMTUrXAw93Xu9Tuebn4o1socSzpsZHsvgQ3pilGEoFT1ZlftGVX6fYi3X9
-	 JAhqm+S9lU/SrGUYB4mFihIW0wE8WLkp7044hWKuc0PkhrByuFTr/AeAUKSIvctHk3uq7
-	 4xkcHQC9qBnTpNsyR6ZHz3fnHq2zTD3Yt2xZWW1Wd1EB19GWxZ3Yu+kPNIcWKa8wvmzAs
-	 3uh6ekbMrysfBdIQdbQi74KmRys2e5oVO+EbBmhfE+HenyzXt4ZGQAVCDgU9Q4k7tJw==
+	t=1797447134;
+	b=JBENsHY+YnlZpneArfs9DMoN65Rgjyg5Iphjnul0uZOUtg3zIGIQE7S9edD53GHhH2b3
+	 rQEIshq3waLCytRY3qs4yQFDwVqhorNwRU6OSKFqxDf20P+QnEdLLISGM1aP/Kt/+qecB
+	 29NsUhm9Hdzaj1LgJ9W3d6y/CITNIvtNtnzpryxVMxU3/IIILGFWGXJq7Zrv4bckiSiPT
+	 +7OwFw7MAYVlnMy/q7H/8ih2ujSBhS2VyNzUnWaGrXLz8eKyuPMbTCCZF2GvpfnQxjzg+
+	 ZhT+kMmAQZXltawDqUvz4hcx2ww6GW2XkGYiaEklEeo6m2QU4zHpdHp0i2K/XN0cy0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445796;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=A/K6YY3+/M9O5I4MaSSxFI5YVQjl2asr/uYNaVy+LuI=;
-	b=rTdLKvgCyF9tu3Tycytn+BdYmDXoLRml2/ZuMVIMTuDYi1IyrGv59p3xqZIWIcvkNRKE
-	 byKfeRZ9Bc3eE3LY4JDH9ICYtE8Hce8SGFCEkxPyrs/kCuEw9rw8ee1JWF8fruCLdJ4ar
-	 hz3BeI80+k0pBY7I3tceNFrun1R+BfwC9r11WtsM3s0z7ZEzRER5ITXPMQJIfmnBj8od/
-	 9nFN2+aFc3uGPV92qgX7u5wAwv6sjL+vSS6QeeKJBMnxOU3SmCwPFxgQWQgHxUuTQ9+dc
-	 JtkAHZwjICFS7wzKo2WxKBCy7lKEP8IBZ6nAWTn2R/VDudawwEkZ6HT61ijGWjSjmHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447134;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uQONaEOYL+6yXRDELs4coYXCiU/uq4H5tl3IaLLN6sY=;
+	b=cD+Wch5gdvGSrjIprN9KIFbmQ8S8OwrUZ/CRQLHsypGZRxIEqqth9lUTZmJyuxl66h+w
+	 FiT6BZLPm2QiB5y7Fwx4Njkk9/FYGbK7LdUNRZFmVEasMV+FfpeIxVcGE5/B0s060Ptk8
+	 PT3n10YvOVtIDpq+zZEBYAINm+YMAHBhH0x5AaGcCMucHhZo9+Lhv5Evi6Y0NFTlilHMH
+	 e4gJ1g5tdOGTmBSl0gYWuY6nS5/YHrIk8jAxyrsDlB3X4iE5RSs/SB9mFfitz8CwgLsO8
+	 irzkizehKQvzvGxKdjFpbFC49p0ci1/UMp0qtWagRYBOqhA36fC/DS178sLGco3KVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAzrNEev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuoiUQ+N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5E0606A320
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F5E606A321
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAzrNEev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058B81F01566
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:29:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuoiUQ+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5E51F0156D
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445796;
-	bh=A/K6YY3+/M9O5I4MaSSxFI5YVQjl2asr/uYNaVy+LuI=;
+	s=k20260515; t=1797447133;
+	bh=uQONaEOYL+6yXRDELs4coYXCiU/uq4H5tl3IaLLN6sY=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QAzrNEevDm5o50Yu6o+WiXfRPELQUSZYX3Syw6qOjdN99I5u7g77if/g/V4j7+sHt
-	 D2Lw/AYv2Xd3nOw2eEapSOvfeDNclPX8FnPFWZsSznnYHCldTu51V8BM5TNVTsuB7E
-	 fc3JqST4+sPBg+3lE/Vt5yF2evdAEiOXG3fW8RRq3folUYddNUbo6iLVtFzW3tCp5s
-	 tVlUfffZvMMJbMgEN/PKBMxMt6vzHyJyg6uSD9VlPOzyvyRqUo/qKO63v8e67iiFkg
-	 5B+Wi+IsRgQ2AZ2pQR/svJkqE03er2kwCnXIaYItm3A8A72BSdYBdc/PVTjYisDEi6
-	 dFWhr+bzFmSyA==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3974c774fso1850434e87.3
-        for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 10:29:55 -0800 (PST)
-X-Gm-Message-State: AB4q+uESYaJhQGVsay5NxxpjTl/LUgrUtxrBrtwKqY22kAXObLcBX61H
-	3wHvbXC+LgWFX0ui5ot8Yez9VKA8gm65nKCzbzAepcNsRNpAHGrgAx2nbomJndvg4U/5EcYDHZP
-	h66/IQt15V/KRtSjX3aou9NU8P6yK/gc=
-X-Received: by 2002:a05:6512:753:b0:5c5:49fd:1b5d with SMTP id
- 2adb3069b0e04-5c54dbc6460mr693863e87.9.1797445794371; Wed, 16 Dec 2026
- 10:29:54 -0800 (PST)
+	b=nuoiUQ+NvRWs6WQgw5PTEphhpWzIPhh1gCJl+Oug18C5d6hiLA+/Sw6zSxzUHhINY
+	 DvHEb+M7tXK7Hkms4FCrWkoEJqbmqG18s026L8L++f3600RjkDVeVtlsetvf3eJp3K
+	 K2Xnj75ANagJcuo6ulI6aQS5r5Ad0HVW6flvJkl2qlHnF7nyPTNskV5wMMyzGcYDT2
+	 bhcwl5rCioj4fZ+Iwm9W9LPLbR9Tum7IgbgRxoDuEvRvGz9T/f9SYq4QOphZdEtOLq
+	 vCqwAsVBFcRnIfYtw8QwPTXbn1QpUxGn2sz01NSD/0xwbEM8OhPkiW/aXWgbzclpX3
+	 DvNo6jVXct8aA==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c54aa00e9bso1324926e87.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 10:52:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEd/++tvreIlGSM6lUCKS8lhhtEclGESpV7Pynfewj/QXUCQScvci8QpV9il9W5LgVHi1R4nz/2ZOxjbg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3iIltT35UrW88iLXeJr9RyoGX9b26sECREHapAePOKHCLAsZh
+	M0iytVLr5VUVycWzJVrx3JGg2BNzvyM3aEsyqBM+eDbcn+fdrvT8d6eou2OSpvh4dBGOxZ2XDFZ
+	7TCgMk7BJ0GOo7Y1d9q+0FDaWcQTXHJc=
+X-Received: by 2002:a05:6512:b84:b0:5c3:9d88:4745 with SMTP id
+ 2adb3069b0e04-5c54c00704amr1110203e87.67.1797447132035; Wed, 16 Dec 2026
+ 10:52:12 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,282 +59,115 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796980162.git.wqu@suse.com> <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
-In-Reply-To: <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
+References: <20261216141343.1552280-1-usama.arif@linux.dev>
+In-Reply-To: <20261216141343.1552280-1-usama.arif@linux.dev>
 From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 16 Dec 2026 18:29:17 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4_eF5t_YbmkwMdT38a3FiZcvNfWTQo6_r0hvNzHHF3hg@mail.gmail.com>
-X-Gm-Features: Aa3M54qK-DbhOnJi_a_fT2Z1b3n93d7GGnVwJ_hMiIcagYw3DjTH0Yxx2iep9fI
-Message-ID: <CAL3q7H4_eF5t_YbmkwMdT38a3FiZcvNfWTQo6_r0hvNzHHF3hg@mail.gmail.com>
-Subject: Re: [PATCH v4 2/2] btrfs: always bounce direct reads for inodes with
- data checksum
-To: Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-xfs@vger.kernel.org
+Date: Wed, 16 Dec 2026 18:51:35 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H7+8LTP3bXUW4KJcto3CuQaYxVL-zZHwYV8Kt5nG0LX2Q@mail.gmail.com>
+X-Gm-Features: Aa3M54pe_RQyfcgeucZFRecmXAhczFb6Gp93GR4kl670FQmsgiOBFpuHcORUpnU
+Message-ID: <CAL3q7H7+8LTP3bXUW4KJcto3CuQaYxVL-zZHwYV8Kt5nG0LX2Q@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: keep the blkcg association of mirrored write clones
+To: Usama Arif <usama.arif@linux.dev>
+Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, mason@kernel.org, 
+	wqu@suse.com, johannes.thumshirn@wdc.com, boris@bur.io, josef@toxicpanda.com, 
+	tj@kernel.org, loemra.dev@gmail.com, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 9:17=E2=80=AFAM Qu Wenruo <wqu@suse.com> wrote:
+On Wed, Dec 16, 2026 at 2:16=E2=80=AFPM Usama Arif <usama.arif@linux.dev> w=
+rote:
 >
-> Currently btrfs direct reads go directly into the user pages. If user
-> space modifies the buffer while the read is in flight (e.g. a Windows VM
-> with cache=3Dnone), the data checksum verification may fail even though
-> the on-disk data is fine.
+> btrfs_submit_mirrored_bio() writes the last mirror with the original bio
+> and every other mirror with a clone from bio_alloc_clone(NULL, ...).
+> __bio_clone() copies the blkcg association only to a clone that has a
+> bdev, so bio_set_dev() later associates these clones with the blkcg of
+> the submitting task instead of the one wbc_init_bio() gave the original.
 >
-> A false csum mismatch does not only output warnings, but also increases
-> the device read error counter, which is persistent thus should be avoided=
-.
-> The write side is already handled by IOMAP_DIO_BOUNCE.
+> The copies of one write are thus charged to different cgroups whenever
+> the data is written back from outside the cgroup that owns it.  When the
+> flusher writes back a cgroup's data on DUP, RAID1* or RAID10, only the
+> last copy is charged to that cgroup and the others go to the root
+> cgroup.  On DUP the cgroup pays for half of its writes, and io.max,
+> io.latency and iocost on a device holding one of the other copies of a
+> RAID1* or RAID10 chunk do not see them at all.  Data submitted by the
+> async compression workers is not affected, as they attach themselves to
+> the owner's blkcg.
 >
-> Avoid such false alerts by:
+> Tree blocks are split the other way round: they belong to the root
+> cgroup, but when a task writes them from fsync or a transaction commit,
+> the copies other than the last are charged to that task.
 >
-> - Always bounce direct reads for inodes with data csum
->   Unlike the XFS lazy bounce, we can not afford a false alert to
->   persistently increase the error counter.
+> Pass the bdev of the target device, as was done before the clone lost
+> it, so that every copy inherits the association of the original bio.
+> stripes[].dev is never NULL, and btrfs_submit_dev_bio() still fails the
+> clone when the device is missing.  All copies of a tree block now go to
+> the root cgroup, as with single-copy metadata: 2000 4 KiB fsyncs from
+> one cgroup on -m dup were charged 151 MiB before and 16 MiB after.
 >
->   Reuse the iomap_bounce_read() helpers.  Their bounce bios are not
->   btrfs_bio, so the submit_ioend callback clones the bounce bio into a
->   btrfs_bio (sharing the same bio_vecs and folios) and submits it, which
->   keeps the csum verification and repair in the regular btrfs bio path.
+> In a VM with mkfs.btrfs -d dup and io.max wbps=3D32MiB/s on the writer's
+> cgroup, syncing 64 MiB of its dirty data from the root cgroup (128 MiB
+> on the device) took 2.0 s before and 4.0 s after.
 >
-> Some extra changes to support the bounce of direct reads:
->
-> - Reject NOWAIT direct read which needs bounce
->   The same as bounce write path, as the bounce buffer allocation can
->   block.  Reads which do not submit any bio (holes and preallocated
->   extents) are not affected.
->
-> - Skip the bounce if data csum is not used
->   Inodes with NODATASUM, or fs mounted with ignoredatacsums, have nothing
->   to verify.
->
-> This will bring a small performance drop, around 7%.
-> Which is definitely observable on modern NVME SSDs, but the overhead is
-> still much smaller compared to data checksum:
->
->  Fio command line:
->
->  # fio --name=3Drandread --filename $mnt/foobar --ioengine=3Dlibaio --siz=
-e=3D4G \
->     --rw=3Drandread --bs=3D64k --iodepth=3D64 --runtime=3D60 --time_based=
- --direct=3D1
->
->  The VM setup:
->
->  10 vCPUs (host-passthrough), 8G RAM, target storage has cache=3Dnone
->  option, is backed by a cheap DRAM-less 1T mainstream PCIe4 SSD.
->
->                                  | Bandwidth (MiB/s) |   Diff
->  --------------------------------+-------------------+-----------
->  Nodatasum, zero-copy (Baseline) | 988               |     0
->  Datasum, zero-copy (unpatched)  | 853               | -13.7%
->  Datasum, bounce (patched)       | 794               | -19.6%
->
-> The difference between data csum bounce and zero-copy is only 7%, which
-> is much more acceptable than falling back to buffered IO.
->
-> Meanwhile just enabling data checksum, even for the fastest CRC32C, the
-> read performance drops around 13.7%.
->
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
-> ---
->  fs/btrfs/bio.c       | 17 ++++++++++
->  fs/btrfs/bio.h       |  3 ++
->  fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
->  3 files changed, 97 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-> index afff5811c8fc..7ae53f29ed90 100644
-> --- a/fs/btrfs/bio.c
-> +++ b/fs/btrfs/bio.c
-> @@ -70,6 +70,23 @@ struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs=
-, blk_opf_t opf,
->         return bbio;
->  }
->
-> +/*
-> + * Allocate a btrfs_bio which shares the bio_vecs of @src, the caller mu=
-st keep
-> + * the bio_vecs alive until the new bbio is freed.
-> + */
-> +struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_in=
-ode *inode,
-> +                                       u64 file_offset, btrfs_bio_end_io=
-_t end_io,
-> +                                       void *private)
-> +{
-> +       struct btrfs_bio *bbio;
-> +       struct bio *bio;
-> +
-> +       bio =3D bio_alloc_clone(NULL, src, GFP_NOFS, &btrfs_bioset);
-> +       bbio =3D btrfs_bio(bio);
-> +       btrfs_bio_init(bbio, inode, file_offset, end_io, private);
-> +       return bbio;
-> +}
-> +
->  static struct btrfs_bio *btrfs_split_bio(struct btrfs_fs_info *fs_info,
->                                          struct btrfs_bio *orig_bbio,
->                                          u64 map_length)
-> diff --git a/fs/btrfs/bio.h b/fs/btrfs/bio.h
-> index bbf362b8668b..f3dc97863828 100644
-> --- a/fs/btrfs/bio.h
-> +++ b/fs/btrfs/bio.h
-> @@ -115,6 +115,9 @@ void btrfs_bio_init(struct btrfs_bio *bbio, struct bt=
-rfs_inode *inode, u64 file_
->  struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
->                                   struct btrfs_inode *inode, u64 file_off=
-set,
->                                   btrfs_bio_end_io_t end_io, void *privat=
-e);
-> +struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_in=
-ode *inode,
-> +                                       u64 file_offset, btrfs_bio_end_io=
-_t end_io,
-> +                                       void *private);
->  void btrfs_bio_end_io(struct btrfs_bio *bbio, blk_status_t status);
->
->  /* Submit using blkcg_punt_bio_submit. */
-> diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-> index 14fefb08a554..47bcc0845a31 100644
-> --- a/fs/btrfs/direct-io.c
-> +++ b/fs/btrfs/direct-io.c
-> @@ -433,6 +433,12 @@ static u64 btrfs_dio_cow_write_len(struct btrfs_inod=
-e *inode,
->         return min(cur, end) - start;
->  }
->
-> +static bool need_read_bounce(const struct btrfs_inode *inode)
-> +{
-> +       return !(inode->flags & BTRFS_INODE_NODATASUM) &&
-> +              !test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &inode->root->fs_i=
-nfo->fs_state);
-> +}
-> +
->  static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
->                 loff_t length, unsigned int flags, struct iomap *iomap,
->                 struct iomap *srcmap)
-> @@ -623,6 +629,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode=
-, loff_t start,
->                 goto unlock_err;
->         }
->
-> +       /* Bounce buffer allocation can block, only needed if we really r=
-ead from disk. */
-> +       if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(=
-inode)) &&
-> +           em->disk_bytenr !=3D EXTENT_MAP_HOLE && !(em->flags & EXTENT_=
-FLAG_PREALLOC)) {
-> +               btrfs_free_extent_map(em);
-> +               ret =3D -EAGAIN;
-> +               goto unlock_err;
-> +       }
-> +
->         if (write) {
->                 ret =3D btrfs_get_blocks_direct_write(&em, inode, dio_dat=
-a,
->                                                     start, &len, flags);
-> @@ -903,12 +917,74 @@ static const struct iomap_dio_ops btrfs_dio_ops =3D=
- {
->         .bio_set                =3D &btrfs_dio_bioset,
->  };
->
-> +static void btrfs_bounce_end_io(struct btrfs_bio *bbio)
-> +{
-> +       struct iomap_ioend *ioend =3D bbio->private;
-> +       struct bio *orig_bio =3D ioend->io_bio.bi_private;
-> +       const int error =3D blk_status_to_errno(bbio->bio.bi_status);
-> +
-> +       bio_put(&bbio->bio);
-> +       iomap_bounce_read_end_io(ioend, orig_bio, error);
-> +}
-> +
-> +/*
-> + * The bounce bio from iomap is not a btrfs_bio, so submit a btrfs_bio s=
-haring
-> + * the same folios for the csum verification and repair.
-> + */
-> +static void btrfs_bounce_submit_ioend(struct iomap_ioend *ioend)
-> +{
-> +       struct btrfs_bio *bbio;
-> +
-> +       bbio =3D btrfs_bio_alloc_clone(&ioend->io_bio, BTRFS_I(ioend->io_=
-inode),
-> +                                    ioend->io_offset, btrfs_bounce_end_i=
-o, ioend);
-> +       btrfs_submit_bbio(bbio, 0);
-> +}
-> +
-> +static void btrfs_dio_read_bounce_end_io(struct bio *bio)
-> +{
-> +       struct iomap_ioend *ioend =3D iomap_ioend_from_bio(bio);
-> +       struct btrfs_inode *inode =3D BTRFS_I(ioend->io_inode);
-> +
-> +       if (bio->bi_status) {
-
-We can have an unlikely() here.
-
-> +               btrfs_warn(inode->root->fs_info,
-> +               "direct IO failed ino %llu op 0x%0x offset %#llx len %zu =
-err no %d",
-
-We could add "read" to make it clear it's a read operation:  "direct
-IO read failed...."
-
-Either way, it looks good:
+> Fixes: c3a62baf21ad ("btrfs: use chained bios when cloning")
+> CC: stable@vger.kernel.org
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-Thanks.
+Looks good.
+I will push it to the for-next branch on github, thanks.
 
-> +                          btrfs_ino(inode), bio->bi_opf, ioend->io_offse=
-t,
-> +                          ioend->io_size, bio->bi_status);
-> +       }
-> +       btrfs_unlock_dio_extent(&inode->io_tree, ioend->io_offset,
-> +                               ioend->io_offset + ioend->io_size - 1, NU=
-LL);
-> +       iomap_dio_bio_end_io(bio);
-> +}
-> +
-> +static void btrfs_dio_read_bounce_submit_io(const struct iomap_iter *ite=
-r, struct bio *bio,
-> +                                           loff_t file_offset)
-> +{
-> +       struct iomap_ioend *ioend =3D iomap_init_ioend(iter->inode, bio, =
-file_offset,
-> +                                                    IOMAP_IOEND_DIRECT);
-> +       unsigned int nofs_flag;
-> +
-> +       bio->bi_end_io =3D btrfs_dio_read_bounce_end_io;
-> +       nofs_flag =3D memalloc_nofs_save();
-> +       iomap_bounce_read(ioend, inode_to_fs_info(iter->inode)->sectorsiz=
-e,
-> +                         btrfs_bounce_submit_ioend);
-> +       memalloc_nofs_restore(nofs_flag);
-> +}
-> +
-> +static const struct iomap_dio_ops btrfs_dio_read_bounce_ops =3D {
-> +       .submit_io              =3D btrfs_dio_read_bounce_submit_io,
-> +       .bio_set                =3D &iomap_ioend_bioset,
-> +};
-> +
->  static ssize_t btrfs_dio_read(struct kiocb *iocb, struct iov_iter *iter,
->                               size_t done_before)
->  {
->         struct btrfs_dio_data data =3D { 0 };
-> +       const struct iomap_dio_ops *dops =3D &btrfs_dio_ops;
+> ---
+>  fs/btrfs/bio.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
 >
-> -       return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, &btrfs_dio_=
-ops,
-> +       if (need_read_bounce(BTRFS_I(file_inode(iocb->ki_filp))))
-> +               dops =3D &btrfs_dio_read_bounce_ops;
-> +
-> +       return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, dops,
->                             IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED=
-, &data, done_before);
+> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+> index afff5811c8fc58..9928d203772f68 100644
+> --- a/fs/btrfs/bio.c
+> +++ b/fs/btrfs/bio.c
+> @@ -507,6 +507,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io=
+_context *bioc, int dev_nr)
+>  {
+>         struct bio *orig_bio =3D bioc->orig_bio, *bio;
+>         struct btrfs_bio *orig_bbio =3D btrfs_bio(orig_bio);
+> +       struct btrfs_device *dev =3D bioc->stripes[dev_nr].dev;
+>
+>         ASSERT(bio_op(orig_bio) !=3D REQ_OP_READ);
+>
+> @@ -515,11 +516,13 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
+io_context *bioc, int dev_nr)
+>                 bio =3D orig_bio;
+>                 bio->bi_end_io =3D btrfs_orig_write_end_io;
+>         } else {
+> -               /* We need to use endio_work to run end_io in task contex=
+t. */
+> -               bio =3D bio_alloc_clone(NULL, orig_bio, GFP_NOFS, &btrfs_=
+bioset);
+> +               /* Only a clone with a bdev inherits the blkcg of orig_bi=
+o. */
+> +               bio =3D bio_alloc_clone(dev->bdev, orig_bio, GFP_NOFS,
+> +                                     &btrfs_bioset);
+>                 bio_inc_remaining(orig_bio);
+>                 btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
+>                                orig_bbio->file_offset, NULL, NULL);
+> +               /* We need to use endio_work to run end_io in task contex=
+t. */
+>                 bio->bi_end_io =3D btrfs_clone_write_end_io;
+>         }
+>
+> @@ -527,7 +530,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io=
+_context *bioc, int dev_nr)
+>         bio->bi_iter.bi_sector =3D bioc->stripes[dev_nr].physical >> SECT=
+OR_SHIFT;
+>         bioc->stripes[dev_nr].bioc =3D bioc;
+>         bioc->size =3D bio->bi_iter.bi_size;
+> -       btrfs_submit_dev_bio(bioc->stripes[dev_nr].dev, bio);
+> +       btrfs_submit_dev_bio(dev, bio);
 >  }
 >
+>  static void btrfs_submit_bio(struct bio *bio, struct btrfs_io_context *b=
+ioc,
 > --
-> 2.56.1
+> 2.53.1-Meta
 >
 >

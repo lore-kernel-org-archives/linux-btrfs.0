@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444570;
-	b=tskHJwpv9GCSUoiYhJend8BfGbD7I0hXaV5yiFwX2oIkhvu6VNhVhWVLkybEEFGxbT1I
-	 24OQRqw7Z/mBJejuzpp5zpQatlNiKrqD0r6g4JeOXInRN85ZC0Skdm/jQuyCRI3lBmYAa
-	 iUM05p/m31mbeSlXeO5vrH4nb/pfj1cM7fyAQeiFf2SAxGLL0QFb7Hpd+umQQdEckoRlJ
-	 Dnl+SWKc+nO5Vjh4w0osIHzxdDliIacA8VwDIug2pyl+Qfpaj63kwQ0pHfs1tllX85ivj
-	 BdZJuqidgriLV/G5vKaEEDBQiTIQmw051z5jPZmqvhtmg8gpeeerZ+LiLX7Yfx2TxQA==
+	t=1797445796;
+	b=wQSYiM7z1J/B+eu+MiilU4EumMJZBVcHvz8mPtDQyv0XBCT93fYG4FsDgEKOkEefnKGl
+	 evZGWadp8g/HMTUrXAw93Xu9Tuebn4o1socSzpsZHsvgQ3pilGEoFT1ZlftGVX6fYi3X9
+	 JAhqm+S9lU/SrGUYB4mFihIW0wE8WLkp7044hWKuc0PkhrByuFTr/AeAUKSIvctHk3uq7
+	 4xkcHQC9qBnTpNsyR6ZHz3fnHq2zTD3Yt2xZWW1Wd1EB19GWxZ3Yu+kPNIcWKa8wvmzAs
+	 3uh6ekbMrysfBdIQdbQi74KmRys2e5oVO+EbBmhfE+HenyzXt4ZGQAVCDgU9Q4k7tJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444570;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Mud642Y6UWgo+lawgITStSLsvbqYHtf4PrVEz6+cozI=;
-	b=12Hn063LhgsffdevwyVCEwjtaelBtsofH8TuYNgvIYWgklJD0x1bhW3d5+fVg36ZmhBh
-	 +7lISYHtuJbicrfGzpOZwKD++UQbjcD4JCRLB91WFV5Y0VNmDEuLDDARjWkpMkQKoeD5M
-	 y0VHiSN/GUWFrdj4JER8hT0gc8JNBExPh3XcJLeqR5sRYOvptsfPWjrMoc6a/1ltd0q1D
-	 sm+QZ+fMDRnqdfbmgV+vpm69pMNig+v5xAPkrCmLi+uz0uovq8rhe+GbIH0rhKqmW777H
-	 vTZDqYR7dBeO4A8I/Rdslq1Z6zmAgNQRZRgVDx7KrzX0LjxKJ+1Xo5n/PI3gndVJZlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445796;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A/K6YY3+/M9O5I4MaSSxFI5YVQjl2asr/uYNaVy+LuI=;
+	b=rTdLKvgCyF9tu3Tycytn+BdYmDXoLRml2/ZuMVIMTuDYi1IyrGv59p3xqZIWIcvkNRKE
+	 byKfeRZ9Bc3eE3LY4JDH9ICYtE8Hce8SGFCEkxPyrs/kCuEw9rw8ee1JWF8fruCLdJ4ar
+	 hz3BeI80+k0pBY7I3tceNFrun1R+BfwC9r11WtsM3s0z7ZEzRER5ITXPMQJIfmnBj8od/
+	 9nFN2+aFc3uGPV92qgX7u5wAwv6sjL+vSS6QeeKJBMnxOU3SmCwPFxgQWQgHxUuTQ9+dc
+	 JtkAHZwjICFS7wzKo2WxKBCy7lKEP8IBZ6nAWTn2R/VDudawwEkZ6HT61ijGWjSjmHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/IbwUAu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAzrNEev;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B270606A33E
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5E0606A320
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/IbwUAu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1490F1F00936
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:09:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAzrNEev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058B81F01566
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 18:29:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444570;
-	bh=Mud642Y6UWgo+lawgITStSLsvbqYHtf4PrVEz6+cozI=;
+	s=k20260515; t=1797445796;
+	bh=A/K6YY3+/M9O5I4MaSSxFI5YVQjl2asr/uYNaVy+LuI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=J/IbwUAu4Zxt+og1RChFBF+B4+OjSjeE3MyoIQYhOii5O0zsOSypttveu8EdG2O2z
-	 2A5BWTeDU3KMIV73Q9pi33EgVP28X2n+9Idpxvn6jQHZ1B+zCAmQ0vt6NklBeoMiQX
-	 M+YxzyxBpsHtx9q4uqVERhFwwjS3lvcmY80wdrV6ZBVy4B/DA2q9/V/rm0TvgIsPCa
-	 TZ/GdmLhCHZK70FFoVaoaU4NbYCfH5K1noZXYrwtVDdT1evDbDOR7IC35ypusg3btb
-	 JthZUzgH/kxSm8HX1Iwxi8EVmq5/iEJVaIsMgf5h9rrW/G9TNn6/f3Zjt4UKBAAuoK
-	 RlgxoT/QLUs6A==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso1604622e87.2
-        for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 10:09:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGVcasekS0nDo2mWzlwO68S4znJf0X7StK1B+09HAp0AtJeSuyb/vxzkxuYerKL9Ics45Gpyzz3aGYFzw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeDLE6TNl0LTOjvMIxZyiJtUs0kKJa0qlInwtmO8QuwGZZOT8m
-	BXao146s2V+xzotsJZARwwcaz5ZrQ0Z1s9yJux4xHFW1ux/Fdy4LGKRi5nMGmP9kp2WilWkwmEH
-	RQ+0TUk7KB7nbS90CtUjkHdk9heWNdJo=
-X-Received: by 2002:a05:6512:159d:b0:5c5:4aa5:6b55 with SMTP id
- 2adb3069b0e04-5c54bcd0e5amr1094721e87.2.1797444568514; Wed, 16 Dec 2026
- 10:09:28 -0800 (PST)
+	b=QAzrNEevDm5o50Yu6o+WiXfRPELQUSZYX3Syw6qOjdN99I5u7g77if/g/V4j7+sHt
+	 D2Lw/AYv2Xd3nOw2eEapSOvfeDNclPX8FnPFWZsSznnYHCldTu51V8BM5TNVTsuB7E
+	 fc3JqST4+sPBg+3lE/Vt5yF2evdAEiOXG3fW8RRq3folUYddNUbo6iLVtFzW3tCp5s
+	 tVlUfffZvMMJbMgEN/PKBMxMt6vzHyJyg6uSD9VlPOzyvyRqUo/qKO63v8e67iiFkg
+	 5B+Wi+IsRgQ2AZ2pQR/svJkqE03er2kwCnXIaYItm3A8A72BSdYBdc/PVTjYisDEi6
+	 dFWhr+bzFmSyA==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3974c774fso1850434e87.3
+        for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 10:29:55 -0800 (PST)
+X-Gm-Message-State: AB4q+uESYaJhQGVsay5NxxpjTl/LUgrUtxrBrtwKqY22kAXObLcBX61H
+	3wHvbXC+LgWFX0ui5ot8Yez9VKA8gm65nKCzbzAepcNsRNpAHGrgAx2nbomJndvg4U/5EcYDHZP
+	h66/IQt15V/KRtSjX3aou9NU8P6yK/gc=
+X-Received: by 2002:a05:6512:753:b0:5c5:49fd:1b5d with SMTP id
+ 2adb3069b0e04-5c54dbc6460mr693863e87.9.1797445794371; Wed, 16 Dec 2026
+ 10:29:54 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,135 +58,282 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216093955.79961-1-glass.su@suse.com>
-In-Reply-To: <20261216093955.79961-1-glass.su@suse.com>
+References: <cover.1796980162.git.wqu@suse.com> <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
+In-Reply-To: <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
 From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 16 Dec 2026 18:08:52 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H6-FNXK-OTJEDeDDs7aLHAaTKV-qbg+saLOkySjhAkkXw@mail.gmail.com>
-X-Gm-Features: Aa3M54oBuA1hvKQPZzslq6y8gUTl75zMYLfCvFo-TFd_STmwa9DdT0N8lVKKhhI
-Message-ID: <CAL3q7H6-FNXK-OTJEDeDDs7aLHAaTKV-qbg+saLOkySjhAkkXw@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: call _btrfs_get_fsid instead of findmnt
-To: Su Yue <glass.su@suse.com>
-Cc: fstests@vger.kernel.org, l@damenly.org, linux-btrfs@vger.kernel.org
+Date: Wed, 16 Dec 2026 18:29:17 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H4_eF5t_YbmkwMdT38a3FiZcvNfWTQo6_r0hvNzHHF3hg@mail.gmail.com>
+X-Gm-Features: Aa3M54qK-DbhOnJi_a_fT2Z1b3n93d7GGnVwJ_hMiIcagYw3DjTH0Yxx2iep9fI
+Message-ID: <CAL3q7H4_eF5t_YbmkwMdT38a3FiZcvNfWTQo6_r0hvNzHHF3hg@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] btrfs: always bounce direct reads for inodes with
+ data checksum
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-xfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 9:40=E2=80=AFAM Su Yue <glass.su@suse.com> wrote:
+On Fri, Dec 11, 2026 at 9:17=E2=80=AFAM Qu Wenruo <wqu@suse.com> wrote:
 >
-> btrfs/285 fails like this, after
-> btrfs/284 left its last filesystem on the scratch device:
+> Currently btrfs direct reads go directly into the user pages. If user
+> space modifies the buffer while the read is in flight (e.g. a Windows VM
+> with cache=3Dnone), the data checksum verification may fail even though
+> the on-disk data is fine.
 >
->   cat: /sys/fs/btrfs/<uuid of 284's fs>/allocation/data/size_classes:
->   No such file or directory
+> A false csum mismatch does not only output warnings, but also increases
+> the device read error counter, which is persistent thus should be avoided=
+.
+> The write side is already handled by IOMAP_DIO_BOUNCE.
 >
-> Some btrfs tests call `findmnt -n -o UUID` to get fsid but
-> findmnt reads the UUID from the udev database not from the kernel.
-> Right after mkfs + mount, udev may not have processed the change
-> event for the new superblock yet, so findmnt returns the UUID of
-> the previous filesystem on the device and the sysfs path does not exist.
+> Avoid such false alerts by:
 >
-> The race can be reproduced with:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
->   for i in $(seq 100); do
->         mkfs.btrfs -fq $dev; mount $dev $mnt
->         f=3D$(findmnt -no UUID $mnt)
->         r=3D$(btrfs fi show $mnt | awk '/uuid:/ {print $NF}')
->         [ "$f" !=3D "$r" ] && echo "stale: $f, real: $r"
->         umount $mnt
->   done
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
+> - Always bounce direct reads for inodes with data csum
+>   Unlike the XFS lazy bounce, we can not afford a false alert to
+>   persistently increase the error counter.
 >
-> So use _btrfs_get_fsid, which calls "btrfs filesystem show" and gets the
-> fsid from sysfs in btrfs/10,215,282,296.
-> For btrfs/285, call _get_fs_sysfs_dev_attr.
+>   Reuse the iomap_bounce_read() helpers.  Their bounce bios are not
+>   btrfs_bio, so the submit_ioend callback clones the bounce bio into a
+>   btrfs_bio (sharing the same bio_vecs and folios) and submits it, which
+>   keeps the csum verification and repair in the regular btrfs bio path.
 >
-> Signed-off-by: Su Yue <glass.su@suse.com>
+> Some extra changes to support the bounce of direct reads:
+>
+> - Reject NOWAIT direct read which needs bounce
+>   The same as bounce write path, as the bounce buffer allocation can
+>   block.  Reads which do not submit any bio (holes and preallocated
+>   extents) are not affected.
+>
+> - Skip the bounce if data csum is not used
+>   Inodes with NODATASUM, or fs mounted with ignoredatacsums, have nothing
+>   to verify.
+>
+> This will bring a small performance drop, around 7%.
+> Which is definitely observable on modern NVME SSDs, but the overhead is
+> still much smaller compared to data checksum:
+>
+>  Fio command line:
+>
+>  # fio --name=3Drandread --filename $mnt/foobar --ioengine=3Dlibaio --siz=
+e=3D4G \
+>     --rw=3Drandread --bs=3D64k --iodepth=3D64 --runtime=3D60 --time_based=
+ --direct=3D1
+>
+>  The VM setup:
+>
+>  10 vCPUs (host-passthrough), 8G RAM, target storage has cache=3Dnone
+>  option, is backed by a cheap DRAM-less 1T mainstream PCIe4 SSD.
+>
+>                                  | Bandwidth (MiB/s) |   Diff
+>  --------------------------------+-------------------+-----------
+>  Nodatasum, zero-copy (Baseline) | 988               |     0
+>  Datasum, zero-copy (unpatched)  | 853               | -13.7%
+>  Datasum, bounce (patched)       | 794               | -19.6%
+>
+> The difference between data csum bounce and zero-copy is only 7%, which
+> is much more acceptable than falling back to buffered IO.
+>
+> Meanwhile just enabling data checksum, even for the fastest CRC32C, the
+> read performance drops around 13.7%.
+>
+> Signed-off-by: Qu Wenruo <wqu@suse.com>
+> ---
+>  fs/btrfs/bio.c       | 17 ++++++++++
+>  fs/btrfs/bio.h       |  3 ++
+>  fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
+>  3 files changed, 97 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+> index afff5811c8fc..7ae53f29ed90 100644
+> --- a/fs/btrfs/bio.c
+> +++ b/fs/btrfs/bio.c
+> @@ -70,6 +70,23 @@ struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs=
+, blk_opf_t opf,
+>         return bbio;
+>  }
+>
+> +/*
+> + * Allocate a btrfs_bio which shares the bio_vecs of @src, the caller mu=
+st keep
+> + * the bio_vecs alive until the new bbio is freed.
+> + */
+> +struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_in=
+ode *inode,
+> +                                       u64 file_offset, btrfs_bio_end_io=
+_t end_io,
+> +                                       void *private)
+> +{
+> +       struct btrfs_bio *bbio;
+> +       struct bio *bio;
+> +
+> +       bio =3D bio_alloc_clone(NULL, src, GFP_NOFS, &btrfs_bioset);
+> +       bbio =3D btrfs_bio(bio);
+> +       btrfs_bio_init(bbio, inode, file_offset, end_io, private);
+> +       return bbio;
+> +}
+> +
+>  static struct btrfs_bio *btrfs_split_bio(struct btrfs_fs_info *fs_info,
+>                                          struct btrfs_bio *orig_bbio,
+>                                          u64 map_length)
+> diff --git a/fs/btrfs/bio.h b/fs/btrfs/bio.h
+> index bbf362b8668b..f3dc97863828 100644
+> --- a/fs/btrfs/bio.h
+> +++ b/fs/btrfs/bio.h
+> @@ -115,6 +115,9 @@ void btrfs_bio_init(struct btrfs_bio *bbio, struct bt=
+rfs_inode *inode, u64 file_
+>  struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
+>                                   struct btrfs_inode *inode, u64 file_off=
+set,
+>                                   btrfs_bio_end_io_t end_io, void *privat=
+e);
+> +struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_in=
+ode *inode,
+> +                                       u64 file_offset, btrfs_bio_end_io=
+_t end_io,
+> +                                       void *private);
+>  void btrfs_bio_end_io(struct btrfs_bio *bbio, blk_status_t status);
+>
+>  /* Submit using blkcg_punt_bio_submit. */
+> diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+> index 14fefb08a554..47bcc0845a31 100644
+> --- a/fs/btrfs/direct-io.c
+> +++ b/fs/btrfs/direct-io.c
+> @@ -433,6 +433,12 @@ static u64 btrfs_dio_cow_write_len(struct btrfs_inod=
+e *inode,
+>         return min(cur, end) - start;
+>  }
+>
+> +static bool need_read_bounce(const struct btrfs_inode *inode)
+> +{
+> +       return !(inode->flags & BTRFS_INODE_NODATASUM) &&
+> +              !test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &inode->root->fs_i=
+nfo->fs_state);
+> +}
+> +
+>  static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+>                 loff_t length, unsigned int flags, struct iomap *iomap,
+>                 struct iomap *srcmap)
+> @@ -623,6 +629,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode=
+, loff_t start,
+>                 goto unlock_err;
+>         }
+>
+> +       /* Bounce buffer allocation can block, only needed if we really r=
+ead from disk. */
+> +       if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(=
+inode)) &&
+> +           em->disk_bytenr !=3D EXTENT_MAP_HOLE && !(em->flags & EXTENT_=
+FLAG_PREALLOC)) {
+> +               btrfs_free_extent_map(em);
+> +               ret =3D -EAGAIN;
+> +               goto unlock_err;
+> +       }
+> +
+>         if (write) {
+>                 ret =3D btrfs_get_blocks_direct_write(&em, inode, dio_dat=
+a,
+>                                                     start, &len, flags);
+> @@ -903,12 +917,74 @@ static const struct iomap_dio_ops btrfs_dio_ops =3D=
+ {
+>         .bio_set                =3D &btrfs_dio_bioset,
+>  };
+>
+> +static void btrfs_bounce_end_io(struct btrfs_bio *bbio)
+> +{
+> +       struct iomap_ioend *ioend =3D bbio->private;
+> +       struct bio *orig_bio =3D ioend->io_bio.bi_private;
+> +       const int error =3D blk_status_to_errno(bbio->bio.bi_status);
+> +
+> +       bio_put(&bbio->bio);
+> +       iomap_bounce_read_end_io(ioend, orig_bio, error);
+> +}
+> +
+> +/*
+> + * The bounce bio from iomap is not a btrfs_bio, so submit a btrfs_bio s=
+haring
+> + * the same folios for the csum verification and repair.
+> + */
+> +static void btrfs_bounce_submit_ioend(struct iomap_ioend *ioend)
+> +{
+> +       struct btrfs_bio *bbio;
+> +
+> +       bbio =3D btrfs_bio_alloc_clone(&ioend->io_bio, BTRFS_I(ioend->io_=
+inode),
+> +                                    ioend->io_offset, btrfs_bounce_end_i=
+o, ioend);
+> +       btrfs_submit_bbio(bbio, 0);
+> +}
+> +
+> +static void btrfs_dio_read_bounce_end_io(struct bio *bio)
+> +{
+> +       struct iomap_ioend *ioend =3D iomap_ioend_from_bio(bio);
+> +       struct btrfs_inode *inode =3D BTRFS_I(ioend->io_inode);
+> +
+> +       if (bio->bi_status) {
+
+We can have an unlikely() here.
+
+> +               btrfs_warn(inode->root->fs_info,
+> +               "direct IO failed ino %llu op 0x%0x offset %#llx len %zu =
+err no %d",
+
+We could add "read" to make it clear it's a read operation:  "direct
+IO read failed...."
+
+Either way, it looks good:
 
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 
-Looks good, thanks.
+Thanks.
 
-> ---
->  tests/btrfs/010 | 2 +-
->  tests/btrfs/215 | 2 +-
->  tests/btrfs/282 | 2 +-
->  tests/btrfs/285 | 3 +--
->  tests/btrfs/296 | 2 +-
->  5 files changed, 5 insertions(+), 6 deletions(-)
+> +                          btrfs_ino(inode), bio->bi_opf, ioend->io_offse=
+t,
+> +                          ioend->io_size, bio->bi_status);
+> +       }
+> +       btrfs_unlock_dio_extent(&inode->io_tree, ioend->io_offset,
+> +                               ioend->io_offset + ioend->io_size - 1, NU=
+LL);
+> +       iomap_dio_bio_end_io(bio);
+> +}
+> +
+> +static void btrfs_dio_read_bounce_submit_io(const struct iomap_iter *ite=
+r, struct bio *bio,
+> +                                           loff_t file_offset)
+> +{
+> +       struct iomap_ioend *ioend =3D iomap_init_ioend(iter->inode, bio, =
+file_offset,
+> +                                                    IOMAP_IOEND_DIRECT);
+> +       unsigned int nofs_flag;
+> +
+> +       bio->bi_end_io =3D btrfs_dio_read_bounce_end_io;
+> +       nofs_flag =3D memalloc_nofs_save();
+> +       iomap_bounce_read(ioend, inode_to_fs_info(iter->inode)->sectorsiz=
+e,
+> +                         btrfs_bounce_submit_ioend);
+> +       memalloc_nofs_restore(nofs_flag);
+> +}
+> +
+> +static const struct iomap_dio_ops btrfs_dio_read_bounce_ops =3D {
+> +       .submit_io              =3D btrfs_dio_read_bounce_submit_io,
+> +       .bio_set                =3D &iomap_ioend_bioset,
+> +};
+> +
+>  static ssize_t btrfs_dio_read(struct kiocb *iocb, struct iov_iter *iter,
+>                               size_t done_before)
+>  {
+>         struct btrfs_dio_data data =3D { 0 };
+> +       const struct iomap_dio_ops *dops =3D &btrfs_dio_ops;
 >
-> diff --git a/tests/btrfs/010 b/tests/btrfs/010
-> index f6114c59619b..ed3851227b87 100755
-> --- a/tests/btrfs/010
-> +++ b/tests/btrfs/010
-> @@ -42,7 +42,7 @@ done
->  sync
->
->  # Make sure that we didn't leak any metadata space.
-> -uuid=3D"$(findmnt -n -o UUID "$TEST_DIR")"
-> +uuid=3D"$(_btrfs_get_fsid "$TEST_DIR")"
->  cd "/sys/fs/btrfs/$uuid/allocation"
->  echo "$(($(cat metadata/bytes_may_use) - $(cat global_rsv_reserved))) by=
-tes leaked" | grep -v '^0 '
->
-> diff --git a/tests/btrfs/215 b/tests/btrfs/215
-> index bd82fb79bfb0..ce9d360f07ca 100755
-> --- a/tests/btrfs/215
-> +++ b/tests/btrfs/215
-> @@ -52,7 +52,7 @@ else
->         _notrun "this test doesn't support sectorsize $blocksize with pag=
-e size $pagesize yet"
->  fi
->
-> -uuid=3D$(findmnt -n -o UUID "$SCRATCH_MNT")
-> +uuid=3D$(_btrfs_get_fsid "$SCRATCH_MNT")
->
->  if [ ! -e /sys/fs/btrfs/$uuid/bdi ]; then
->         _notrun "bdi link not found"
-> diff --git a/tests/btrfs/282 b/tests/btrfs/282
-> index e3bce0fe99f3..7ad9cecfed3f 100755
-> --- a/tests/btrfs/282
-> +++ b/tests/btrfs/282
-> @@ -39,7 +39,7 @@ fi
->  _scratch_mkfs >> $seqres.full 2>&1
->  _scratch_mount
->
-> -uuid=3D$(findmnt -n -o UUID $SCRATCH_MNT)
-> +uuid=3D$(_btrfs_get_fsid $SCRATCH_MNT)
->
->  devinfo_dir=3D"/sys/fs/btrfs/${uuid}/devinfo/1"
->
-> diff --git a/tests/btrfs/285 b/tests/btrfs/285
-> index fb4b4e1f4ac9..77e289cc77a7 100755
-> --- a/tests/btrfs/285
-> +++ b/tests/btrfs/285
-> @@ -10,8 +10,7 @@
->  _begin_fstest auto quick
->
->  sysfs_size_classes() {
-> -       local uuid=3D"$(findmnt -n -o UUID "$SCRATCH_MNT")"
-> -       cat "/sys/fs/btrfs/$uuid/allocation/data/size_classes"
-> +       _get_fs_sysfs_dev_attr $SCRATCH_DEV allocation/data/size_classes
+> -       return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, &btrfs_dio_=
+ops,
+> +       if (need_read_bounce(BTRFS_I(file_inode(iocb->ki_filp))))
+> +               dops =3D &btrfs_dio_read_bounce_ops;
+> +
+> +       return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, dops,
+>                             IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED=
+, &data, done_before);
 >  }
 >
->  _require_scratch
-> diff --git a/tests/btrfs/296 b/tests/btrfs/296
-> index 19e3fdea7912..df2a50e33d5e 100755
-> --- a/tests/btrfs/296
-> +++ b/tests/btrfs/296
-> @@ -23,7 +23,7 @@ _scratch_dev_pool_get 3
->  _scratch_pool_mkfs -m dup -d single >> $seqres.full 2>&1
->
->  _scratch_mount
-> -uuid=3D"$(findmnt -n -o UUID "$SCRATCH_MNT")"
-> +uuid=3D"$(_btrfs_get_fsid "$SCRATCH_MNT")"
->  per_fs_features=3D"/sys/fs/btrfs/${uuid}/features"
->
->  # First we need per-fs features directory
 > --
-> 2.54.0
+> 2.56.1
 >
 >

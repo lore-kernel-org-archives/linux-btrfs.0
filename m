@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387180;
-	b=Gi6PxfwL5wSb815ESJH6/Ee/7mFGoc6Tx8OY5BEMd00zpknQ0dAwvOwC2cGBVvSSzkrp
-	 udu5+LqhGjG3iay9/1rGIyRdjWjVTaShv8ON/Y/Ac24L2unnXBWhFJnv095KqsrZsQI0J
-	 OuP87r3jBhRkf0BD5yEaff3F6RalKW4PyvAbr5CO5o6CidrKI27WYdhg5/QW3ZvXTrsK2
-	 sGj+Gy8Q23UcCIf9syhfVNzh44niCh+Nue6nq8asiMbL8fJqLkz2w3onulI7n5UfLulvz
-	 TOmLETEn/E3tctxJ5K2c7jsgZK6DLzMzcYXs6fo20+Dy0PpDuP6tug2Uc586Kbak3Ew==
+	t=1797387674;
+	b=XPisxZY6IEf+e29MsBA45hVhMLoAKEnXPkS7/nZaQYLtAXjm6/mZv75mnLHp2A7YjvBs
+	 70lkTc9gfheA3CT3gdjDlobRCiJI6uKFkbzQzxEDjDpjrnYSqi45ryXNGVv0ZmL1Zy0VL
+	 ON3NiHrg3aCrwWGwPvV3lDqzgbjdlURpYVC9+ImRxa6wRkzG8RoGAS2zRiK9D0N/jycgz
+	 BygRnPjm5MqWI8KlLwG0Ln+e4ArYxKuN1OiYQNa69Z/2WnZ+J3WrUBkEnMr/vhGZOD+2v
+	 GVyHD4mTh8hRmgFfw5ozm1ySkdKM9FNs0UrdEHPqkV5tZgvdIWpsQ+89qV+dHq770+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+uZHkuynjQ2A0LwROqeKeMO/5Lu36C/c6qwF0OSyM9Q=;
-	b=hqq/2X7mekujncYBH/CW4gOkr04Iz/aYZof0vR/GowsHb+pS9TU5b2MseVNj1ppxxNUN
-	 RHh1L5eIB83VeXPqrSkAzcpHlCUmkp7B5tMYaFYcGIjLW2MuFrOqZYmWZ2jwEsduE9Uuc
-	 yx44wTZlFV0mAtnxsgDDad67MKHqU4tFy3Dg06Z0yxekhdWyqgPX86yz+7sEonuTWcilB
-	 nYBWNfHIf954qjddz+6e2ufSj8rpnNOrdhAIPmlGIjAd+a/FXPKfViJVX/zTk88xCDbDc
-	 wvAHM1KW0Ahq3ILYf4is1iZNKGaSelIfJCcAivVwfSDc7rUZ1Ab7Ie2vW2S5I9Ay5dQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Ro/iBizD97k/6BibfDcYEvgVJJGwMk0cG9foYnuh52M=;
+	b=l3l2x7Hs/WT2SMnfu5tBWvl3RckwgALmk9Z+IVOj7sgKmhS3/EAaMjw1gBlAjLzwyBQK
+	 +4070djVdW+nwA6G5oocPFRTKUpvFbZX+kq8u9hLTzbIZXVeZ+ho69fvo3e29lt7BllTx
+	 S8R0O5Oz+GG9TfVfR4iRykkANNYJm3jwRudNaGomm+rTuq4GVpC/zMaL6uK+uPefCtGbx
+	 F5mZ6XFk0yN/mNbO23X9bzgA4nEEFCjl6ShV94DiFjVTiMOTfuLAM+5XGG+Hicz3q9y9x
+	 hlOqPzEOZE4FcCVJZ7GUL13ErlqB5b8CeoY2LbUYoRFPUg4RT7oJqdmGr8//Q1UqC1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JUaJEa6O;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4hJGdXJ;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CA0606A31D
-	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 02:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CA0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272C2606A321
+	for <linux-btrfs@vger.kernel.org>; Wed, 16 Dec 2026 02:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272C2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JUaJEa6O
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so7220385e9.1
-        for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 18:13:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4hJGdXJ
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1062669f8f.2
+        for <linux-btrfs@vger.kernel.org>; Tue, 15 Dec 2026 18:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797387179; x=1797991979; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
+        d=gmail.com; s=20260707; t=1797387672; x=1797992472; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+uZHkuynjQ2A0LwROqeKeMO/5Lu36C/c6qwF0OSyM9Q=;
-        b=JUaJEa6OIV1JSsXQgMqaHuzYIVtpx0Mh5knHgsTjQeUFM1RfYekIVRBPKrIeGCXlBr
-         6FNoVbVGZyU7ZshiqyV2+K3BePhydbyaw6bHNz7DAJTZZ8hwUtMXtTZgKs1yrQhBsUqL
-         wa3KqbJY2qYN1VPc8w3ayVaceLIZ9JRY/scqEHyPufmLsEaUp/fIjFPhoAkTOXOzzfaM
-         TqtaNxXk6GnQgvM2Hp+idbHtSI9VaQgaPeWz6LcXjxUKBFtWABG9UJ8nxoYB7rMYKqIP
-         +wuc1rC9TmFAMhdX7DE5of8zJ2jxd/nd8RCXDciuIJPgDLT9T17Ck0VwHYhcBmgU7K3W
-         oA1A==
+        bh=Ro/iBizD97k/6BibfDcYEvgVJJGwMk0cG9foYnuh52M=;
+        b=b4hJGdXJ5F5IaGMkmU4H9jtDAPNCrinWtNeFpUYj94D2vkSxjguDKRLFubZZdj36rs
+         6IoRf8YEVgnSPzzGwGVwU+0mP4teeOtzRE6Gssf86poqYSlaJS5Keq7EdIHow3GbPpcl
+         HM8IUgPJF7w7viCt0hrZFH3/i0dU+lAzArqZcyZHciu6pwyaa6gt6CfBZlke8f40p4Ri
+         FU2yNoT/cV6k5CMUgtpH9cayL9i7Mt80WviHHkj2WKuogpBi7LT97xJVpnaK/c0HGZs4
+         JvXpRNo4Z4vE68pWT7sR+iBGBKx4cM7IWLaKgDxk5YS2vnH/QmGq3EfpJCS3EKJ/hCXZ
+         Wdnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797387179; x=1797991979;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
+        d=1e100.net; s=20260707; t=1797387672; x=1797992472;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+uZHkuynjQ2A0LwROqeKeMO/5Lu36C/c6qwF0OSyM9Q=;
-        b=bfgUyQKAhPpiLl3BJMaDm/A5kk2puq+0UiAUxVZte8QPkOYo4zoqXHjhULfliuuJRg
-         YyebI4ggFKwYKRySW09CYz/sKIn66NEXebKnhBGArL7ynuMUiLFgAdUgY0kIQCXjcqTr
-         d2aDHZHNTQZeu9CDUniSjn45K6R09Bukh87/km5ZGKR+ARgMvq+I0mnkDQYQU9xxmDj+
-         klM3WF27jF6WwpAzjqjDX/Qr2O1uEv2QjOid9+0D10PeljxQDaIghTXZsItWsamoWl20
-         cSUfh8oG85XjHtONgKVJkHVct6cz3O6sqTRs0guUCDv0CqdcrCIJ7aX9cxs6j4uZc0qa
-         N+Rg==
-X-Forwarded-Encrypted: i=1; AL+hErGLYkdc+BKKCS9xofaioWs+wZmLBpQVhjdQe0PcNwvmiUBKMuWkXusWLMUTe+ic8EXTkr3FWTJOl7qMTg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0qvApiYn08IF+VH/6+uqqNS7djBfYiN+rKNjxyOo6LfU4aIwF
-	1fFThsjJ+USRMOgFXpENv7H22baZUFX7unTe6aPA5evEc8r4mMCnn2I97XgfQwE/Rcc=
-X-Gm-Gg: AZFdTZd5oQzXHwd06WRYSy3T/Z+zZ187XYhI9fPMoLARDOZEwj0EsIIStOTiPY3j+0l
-	giPF1THPsXf0dXlCACbJvQFJDzKJRfB2gKK/XGyFtOyYwjixONcCkh9dkKE824QE8toqetsRqNm
-	Gjf5SN0vagE9EygPtDHWR3leKa+kKJ/3rBLIuhHuLIgBTBomxFo0uSlVb40TpMQvCLTr8SHRkcD
-	zQRYtldxYdU3YADcWJD7kFz+BDcqs8xtxHOso60e/IlYwd7eRcsxj9lgOmkZBN46lUfwvuy8vUO
-	6sshRFHZ1bF/wOof9GEnDAuu8Qj4Nadel0WI8mKy/WqyZglOUQff025uum0bKGoz4siBCJfzBDx
-	IaD0S2A33540zwTIFG+6BPoY7KYAqaUWuzafxj9uWXXVHgXLxOJrsh+ysSzdOo7xfR/LYkzkGjc
-	AZvPaCoTluYoyMGJiG4G+fc0Qsmjoh6K6BjsTVQIaFDGX+djjpEcHAowbBUBqLfv1wZtf/sLASk
-	UbItddqRF3IL9F3yz+GWIrnLvDRWi0MqOAOxjuB1nIm3sriTHJrNvvCa3JpdcRxh7M2eaTVEcdM
-	Yqr3p7mOGPjJAl9Qz2QjN9ZyPGkjgoBv4Qdv+pkP2cI=
-X-Received: by 2002:a05:600c:5254:b0:4bc:3a6a:9578 with SMTP id 5b1f17b1804b1-4bd92f62cccmr19826525e9.33.1797387178711;
-        Tue, 15 Dec 2026 18:12:58 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c03asm3513284b3a.6.2026.12.15.18.12.56
+        bh=Ro/iBizD97k/6BibfDcYEvgVJJGwMk0cG9foYnuh52M=;
+        b=jFXOaetRHAmd2nN566SK350wvXnxIcXsq6KeBFgi6HBewgyi4HrWXUkSVfGxFveHDy
+         HHa3HZqpDsVu/wp2VIKXO/rxDKaR06/QeNfe+y2Qcqurg6zVLg9fZEbEALu+Q4xFdJqV
+         B0Psd6zgsb2+qz14b2+dxuiA575prEfauBHVoLWGTxKfNEg7+KKyz6ZG1s6t0n/ZJP6n
+         hlxi4OhPL4c17yWeGbNRKwXu/jpRPjYDkfoLuHzPHm4NGkuETBFOUlenUqw+YYbGPtSl
+         XN3OGam/ai1br8HlFjUUqeCG5exAEnCLIqo3dRMjvY4oe07nKWW05OPpruK0kmQg9qoF
+         t1QQ==
+X-Gm-Message-State: AB4q+uEjMn4if1wwnu19r5oY3A9BoOtCzIQbUNvPlkyyRBh/vGGewqWS
+	8QbLifFGFOamuFtgzpY6bHfJ3T3RX4YoLeAJSFFKh2+DkY6Q5x/sUcHA
+X-Gm-Gg: AZFdTZegnCyphXWJGkuDhnmIzB8rvuhpc7DsXHwx9ARlQS+nO7cR5bwE8quBqdhlmlE
+	ha3rerRT0npoxaPHahWNxBYp1T1iDO3od95f5ZFDoKxeoyHRLT9n/q9kN/HwLCaMD8at+KEmAUp
+	kZCe3/Chv0CS1R2k5fkejoeCXyBo7o+ctyVgKYvL1uYQAPSF1I7aqUK0BYUktemaukDdMrf/EtD
+	08Dxk5LgeDIECELy3RnnlTDd25aMzuKQ/91ny2YzvEhvy4M/EYLk3wCPVC3GKLq483s0BcrL9f5
+	QU2/eHlbytIhJtsucm8hzu8IRFjbkxc2OilyYsrt8G2p36TW8XguhKqPwyeqDB7APuYVQh9z8Aw
+	hr5bLPfbwYVRX1C19nIr7Tc1Whs7c2KBrAicjCTy15j2Wftx1tn98p80WXAxLxcrZAuSKWBkHAQ
+	dF5yfl9M3GcDiF50ETHPGSXd16HXLeAX43H3rHuxEVkDBxs9KXRlIZW/mTfYY/uHWNkBgPdIFZ2
+	8n0Uu9vs4l0YBYBLI+nJAKzeEJBsnayoCI+m8kb77nwGFNAhLvySeZdZXj97BP1hxVDJHtTqS1p
+	0kyrsV2R7142nFxa4PLZT/4OuPt6cmFf41mpdUJEMKxwtL2oCbFRAt+VueYkAB55QFlnSZ2gzSP
+	x7unFZnvwUCm5YOM+zc7pAtO39nuO/D3ALLo1xK8yLigWuNJVvqXVhXFBYhuanfOtPbQQVB3CpJ
+	WgDZkRF9IdVlw=
+X-Received: by 2002:a05:6000:26c9:b0:4bc:5a78:9d9 with SMTP id ffacd0b85a97d-4ea7f856b96mr1092150f8f.55.1797387672294;
+        Tue, 15 Dec 2026 18:21:12 -0800 (PST)
+Received: from ?IPV6:2003:104:8f02:9100:90c7:d3cd:99f0:854f? (p200301048f02910090c7d3cd99f0854f.dip0.t-ipconnect.de. [2003:104:8f02:9100:90c7:d3cd:99f0:854f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm2267474f8f.0.2026.12.15.18.21.11
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 18:12:57 -0800 (PST)
-Message-ID: <f96525c6-e3f9-4f88-8728-30a3154262a7@suse.com>
-Date: Wed, 16 Dec 2026 12:42:53 +1030
+        Tue, 15 Dec 2026 18:21:11 -0800 (PST)
+Message-ID: <30e14803-02d1-4426-b620-6ecf3451387d@gmail.com>
+Date: Wed, 16 Dec 2026 03:21:11 +0100
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,65 +92,38 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] Reproducible corruption bug in Btrfs RAID1 direct-read
- repair
-To: "Saverio M." <saverio.pub2@gmail.com>, linux-btrfs@vger.kernel.org
-References: <e8c6bb47-b218-4f8e-a7c3-ab0df4df5e99@gmail.com>
+From: "Saverio M." <saverio.pub2@gmail.com>
+Subject: Re: [PATCH v4 2/2] btrfs: always bounce direct reads for inodes with
+ data checksum
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+References: <cover.1796980162.git.wqu@suse.com>
+ <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
 Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <e8c6bb47-b218-4f8e-a7c3-ab0df4df5e99@gmail.com>
+In-Reply-To: <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
+On Fri, 11 Dec 2026 19:45:08 +1030, Qu Wenruo wrote:
+> A false csum mismatch does not only output warnings, but also increases
+> the device read error counter, which is persistent thus should be avoided.
 
+Hi, thanks for pointing me to this patch :)
 
-在 2026/12/16 11:04, Saverio M. 写道:
-> Hi!
-> 
-> I reproduced a Btrfs RAID1 issue on a Linux 7.3.9 build. Concurrent 
-> direct reads sharing a destination page can return EIO. Afterward, reads 
-> with separate buffers detect and repair bad copies that were absent 
-> before the test.
-> 
-> The test used two RAM-backed loop devices in a disposable guest. Every 
-> block retained at least one good copy. The same QEMU workload passed 
-> with buffered I/O.
-> 
-> The direct-read repair path appears to verify data in the caller’s 
-> buffer and then use that buffer for the repair write. A concurrent read 
-> can change the buffer before the write.
+On Btrfs RAID1, I found that the same race can cause read repair to
+write bad data back to a previously good mirror.
 
-https://lore.kernel.org/linux-btrfs/cover.1796980162.git.wqu@suse.com/
+On a 7.3.9 build, I ran 20,000 pairs of O_DIRECT reads into separate
+buffers without a single checksum failure. I then ran concurrent reads
+that shared a destination page. When I repeated the original test with
+separate buffers, Btrfs detected and repaired bad copies. Every block
+still had at least one good copy.
 
-> 
-> The attached standalone test and guest script show the workload. The 
-> console log includes the clean control, the overlapping reads and the 
-> follow-up verification.
-> 
-> Regards,
-> Saverio M.
+I included the reproducer and console log in my report [1].
 
+Regards,
+Saverio M.
+
+[1] 
+https://lore.kernel.org/linux-btrfs/e8c6bb47-b218-4f8e-a7c3-ab0df4df5e99@gmail.com/

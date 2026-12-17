@@ -1,48 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518978;
-	b=kiKnV+tIE+vhPoJmDXqOORKLEbOXQpFPuomNMzblAWh7z/HHvsRLUqphwKSwlpkHRXGw
-	 hAfeUJbB9yWibmbOWxIXgGs8V05HAyppIv55UGyJKkFqrEvNbiWIV3juhyOEOKvkRSIp/
-	 pBjI/aQ+PS/tf141YosmTCiFjU+OtFOpov8WI/tz3wPakou4LM84ZXcIMrCF9AyxAJyv/
-	 QLYEHsMTMWC/KolxWFxaBjzl/y3o13OnSEKcFpQ8SRkWvccTeGyftHmoQHR6xNMW+YhD3
-	 C1mJkyC1lgOtlWmsmeWm3F2mTebgbFIk/igG/FjkQ00MVKm1BueFdzjlwr1kVDjPLjg==
+	t=1797527333;
+	b=JrOpOdAGDLmaIjN+1KmIR8uTXCJSz9V9I9cqp/PH5TQF8q9Xo0JLimKLZe8N7MVg97gn
+	 PNO9qdveOVoI8moq824TEksReONwW7dhFRjJDxf1IMvoRDCUv4NN5WmAvj8JbY1EaQ70I
+	 KIXJesRHuzSleQOgR/7w+HysA5VTQjpDBtgmJr0e3eOp74xhif2ztc3QyyOb9qnWd5y7I
+	 sZsiVpcv9ehW/MnwiwH68iWuloQ8HJy1NmTWf7PPaqzxhYuzQaNfCdEl5XIAVN+Z+RVee
+	 GEfDdI0QPzXgwobEjdmHr2ikZrK+SnxyOIeyc6lspLucfDMvtDfsK/rI/daRXV3WoMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518978;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=AduXB+FQ8cKlnMaLvFV/o+XDasq2CknFuYA7tPrTE04=;
-	b=m+crv5WdCPuxU+jsPPHy40c6Y77H0NLrvctXD7pTF7QVGt6CWMFCvTpk5jNMD1+yXyuO
-	 /Xz8kYb9Ri/dfwnxV+SKBTln2gT9xzwHu6hoxRc+7g9XeTRFXONuoFk/9GuIbDqFMh/3H
-	 1yAnyj4HSOUgxWPOGrvq+mFTjzB8JyfuClJyoseQKsw1stoLe56RoHxNmNWceefYf+fn3
-	 A1s40B4aBU3bxjGcbVtWghflQdbqQMmEcIDSynZxrHfAkFHYDIjqvyULCdimidOf2rCO8
-	 ec73dA2wC0qgK6nZqwgQXO3mBWOkUtwyjSlugmAV7+WnmEDhiUmvy9RXxTBk8ETKNGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+	b=aNDOT7yDOuVDxcz9hGJXTm1ZMxNUmA61Vq3ap6K88gnH8FgkoLjOkdO43dnVNsuou3NA
+	 bXjrYhW3xCIZMesJm8uYL0V2QAnsVkhTOtEoAXkDFXGQUkJE9jlmwST5gH3WAlEB1nA1o
+	 LOWA4f53E4JGdSl4qnmeHj5++su5SBJz3SmWsPimP6ag8DFkg/RqbbmdHbVr25JS+ERhy
+	 vra2OaJ8YwgO/oUl7+48MD3VtmoDgHH7491prUWbCy2ZVeZywlNpgshQOFJC8bm8pl8T5
+	 ga+HxC1ry/P1ugKFHfkbF9Tt1JXYhzaJCtngQD1PS+4LZdrkg/4hJ5PDSo35mnftmiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0D6B606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 14:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D6B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMB2Pcd49iNrxeoFAA--.14070S2;
-	Thu, 17 Dec 2026 22:49:28 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wAXAVd39iNrKPQGAA--.19050S2;
-	Thu, 17 Dec 2026 22:49:27 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: linux-btrfs@vger.kernel.org,
-	dsterba@suse.com,
-	mason@kernel.org
-Cc: Quan Sun <m202672221@hust.edu.cn>,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH] btrfs: drop sprout chunk maps before releasing the failed device
-Date: Thu, 17 Dec 2026 22:49:25 +0800
-Message-ID: <20261217144925.3239031-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FcVjSK+8;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC60606A32C
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 17:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDC60606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FcVjSK+8
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c734afb8deso1168286b6e.1
+        for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 09:08:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797527332; x=1798132132; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+        b=FcVjSK+8psyy1PgmU686+dn8wGThD/eF5Few4hrOBA9VMhKKrxY2UlrIMVUReRy0sf
+         AiU83h6oG1I8wICdt2Fy53+my7H37nFezkkac3pDqiMstP2yHgQTTgTJdIgo7yfFT99v
+         a9D+ceP56oRHrxVN9TVe2ZZmwkXSZiLrmoM5x2qjVFyJaXzEPXdR4lrkR+S6zwGtgUHY
+         dkpkWqAFxIpN0kSPrK01F6iptbbko4wsdWWb7T6NLa2n0+aot2UdZDzT9Sn24KXjkVDc
+         k0NBMcb0TOkZ8AwZhAnT+XZIPfpXuUW3klqpXF0RjMCYkj6qpbTWeiOKQuPHbf39/OE6
+         M9ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527332; x=1798132132;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+        b=ShlJv++cU0/rvTilBXK4q+DUZ6gZt3bV5Pz6jjTCpMYpuJTiARYqVJvZhEYCnVnV17
+         txBOHbb/PzdhPlU6aN9Sn6dS/7SF3IQva9+OxYd8OrgpO2Twq1TBsvUrXlLase+lS8ma
+         kIGRTvnMBnVAH+Y3bYX6DKgd1L5ewGjCUMsMhJtiU/bgtwdCYTuryEqydCvoB3viJ0HR
+         enxqD5+6YuIoSUiWXUrKGUgkLDez8o/Q5oOB1crgA0NTQrQ8fZ5WW0Kj+4Cxzn10RcIg
+         CXKffA7MxWFPDssPChl2OnAK/p+yg5LVS/ISrCW/ZHS+7MPSLq5kQ87ec/q58a0+IIFG
+         wkNw==
+X-Forwarded-Encrypted: i=1; AL+hErGs77rn/+pQgR2p6RKPAciwgR2eAd8tG5vtj7nXkAOe0EL83VmM52kHzbckO2vcOx/RYsc54YbxhuN7/w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEidcWLf09yovNnPqq3vicd2HcymfMFA4AxzvSoD6CqNWszHXqt
+	8NBP9E3T0i1GbgWCiX91QfpNHhE7gjlTuqLo6GTKliNC5dbPo5IHP1sMc7/UgAAA6ha4pBTS8Qs
+	8uyj1He+91RFFcIAgtg==
+X-Received: from iocrb22-n2.prod.google.com ([2002:a05:6602:a596:20b0:9c4:2037:88e2])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1481:b0:576:4595:982e with SMTP id 5614622812f47-58272b9cb7dmr1846280b6e.34.1797527331310;
+ Thu, 17 Dec 2026 09:08:51 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:08:39 -0800
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -51,157 +75,176 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMB2Pcd49iNrxeoFAA--.14070S2
-Authentication-Results: app2; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxKrWDAry7urW3XFyruFWktFb_yoW7GF43pF
-	s8WFn8KrWDGrnrWrs3Cw40qr4Fkw4vkay5Jr9xAFWFka43JryaqrZ2ka45Z34qyrZ5JF4j
-	qFy5t34UuF4DAF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHjb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r
-	4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1DMx
-	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
-	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
-	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUv6pPUUUUU
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217170850.3003141-1-penghuang@google.com>
+Subject: [RFC PATCH v3 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-init_first_rw_device() sets up the first metadata and system chunks of a
-sprout filesystem in memory only, so that the allocation cannot fail with
--ENOSPC against the read-only seed block groups.  Nothing is written to
-the btrees at that point.
+Hi,
 
-If a later step of the device add fails, error_sysfs() releases the new
-device without removing the chunk maps that point back at it, since no
-other structure records them.  fs_info->mapping_tree is then left with
-stripes referencing freed memory, and at unmount btrfs_mapping_tree_free()
-takes device->alloc_state.lock through a dangling stripe->dev pointer:
+High-priority threads (e.g. UI/render) can stall for tens to hundreds
+of milliseconds on shared rw_semaphores like mmap_lock or i_rwsem when
+preempted low-priority or SCHED_IDLE readers block a writer.  Outside
+PREEMPT_RT, rwsems have no PI, Proxy Execution covers only mutexes,
+and read-owners are anonymous.  This hits both servers (/proc/pid/
+cmdline, background MADV_COLD) and phones (nice -10 UI vs. background
+MADV_PAGEOUT on small cores, where we found it).
 
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x2c/0x40
-   btrfs_clear_extent_bit_changeset+0x10a
-   btrfs_mapping_tree_free+0x1d7
-   close_ctree+0x798
+This RFC raises the fair load weight of contended rwsem holders:
+- Patches 1-2: per-task tracking of up to 4 held rwsems (no atomics)
+  plus rwsem_disown_read()/rwsem_own_read() for cross-task read
+  handoff, used by btrfs io_uring encoded reads.
+- Patch 3: pack top waiter priority into sem->count bits 3..8 (no
+  struct rw_semaphore growth).
+- Patches 4-5: apply boost in set_load_weight() (p->prio and PI
+  untouched); re-check queued holders on enqueue, preemption, and
+  tick; drop on unlock.
+- Patch 6: KUnit suite (16 cases, 20 tests).
 
-Reproduced by adding a device too small to hold the first writable chunk
-to a filesystem mounted from a seeding device (btrfstune -S 1), which
-makes BTRFS_IOC_ADD_DEV fail with -ENOSPC after btrfs_setup_sprout(), and
-unmounting afterwards.
+Opt-in via CONFIG_RWSEM_SCHED_BOOST; disable at boot with
+rwsem_sched_boost=0 (sticky static key keeps CFS hotpaths untouched).
 
-The block groups created along with the maps are left alone: they hold no
-pointer to the device and are released by btrfs_free_block_groups() as
-usual.  On a zoned filesystem a block group keeps a reference to its map
-in ->physical_map, so release that one first, the same way
-btrfs_load_block_group_zone_info() does on its own error path.
+Questions for this RFC
+----------------------
+- Is per-task tracking + weight boost acceptable for readers, or
+  should this wait for Proxy Execution to cover rwsems?
+- Track readers and writers, or readers only (leaving writers to PE)?
+- Raw pointer slots (+64 B/task cacheline-aligned, disown/own) or a
+  hash table?
+- Reweight via set_load_weight() (stays in cgroup share, moves PELT)
+  or a floor on flattened EEVDF weight (crosses cgroups, skips PELT)?
 
-This is the third reference to a failed sprout device that the error path
-has to detach: "btrfs: detach failed sprout device from transaction update
-list" and "btrfs: restore active device pointers after failed sprout"
-already took care of post_commit_list and latest_dev.  Only the seeding
-path is affected because init_first_rw_device() is only called there.
+Known limits
+------------
+- Weight is not PI; only runnable holders benefit (not I/O-blocked).
+  Queued holders wait up to one tick; at most 4 rwsems/task tracked.
+- Waiter priority is sampled on queue (so rwsem-to-rwsem propagates
+  when a boosted holder queues, but not across mutexes or futexes);
+  concurrent readers share the boost.
+- Under FAIR_GROUP_SCHED, boost stays within the holder's cgroup
+  share; a boosted SCHED_IDLE holder still yields to non-idle wakeups.
+- Under Proxy Execution, a fair task running for a non-fair donor is
+  linked only on its next enqueue or preemption.
 
-Fixes: 2b82032c34ec ("Btrfs: Seed device support")
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- fs/btrfs/volumes.c | 66 +++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 65 insertions(+), 1 deletion(-)
+Results (mean high-priority waiter latency, measured on v2)
+-----------------------------------------------------------
+- KUnit (UML, nice +19 reader + 4 nice 0 hogs, nice -10 writer):
+  1813 -> 50 ms (-97.2%, median of 3; control 1.77-1.81 s).
+- QEMU x86_64 -smp 4 (TCG), mmap_lock, same setup (10 runs):
+  445.8 -> 8.7 ms within one image (-98.1%, max 14.9 ms, 0/200 > 16 ms;
+  BASE 394.4 ms, TCG shifts up to 20% across images).
+- ARM64 phone (older 6.18 backport), mmap_lock, nice -10 vs. 7 hogs:
+  46.95 -> 8.89 ms (-81.1%) unpinned, 229.5 -> 19.4 ms (-91.5%) mid.
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 88a337e3d..fcaabf7bf 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -2856,6 +2856,68 @@ static void btrfs_rollback_sprout(struct btrfs_fs_info *fs_info,
- 	free_fs_devices(seed_devices);
- }
- 
-+/*
-+ * Drop the chunk maps that init_first_rw_device() set up for a sprout device
-+ * that is about to be released.
-+ *
-+ * Those chunks are only created in memory: init_first_rw_device() deliberately
-+ * avoids touching the btrees so that the allocation cannot fail with -ENOSPC
-+ * against the read-only seed block groups.  If a later step of the device add
-+ * fails, nothing else records them, so the maps are the last references to
-+ * @device and btrfs_free_device() would leave fs_info->mapping_tree pointing
-+ * at freed memory.  btrfs_mapping_tree_free() dereferences those stripes at
-+ * unmount.
-+ *
-+ * The block groups created along with the maps are left in place: they hold no
-+ * pointer to @device and are freed by btrfs_free_block_groups() as usual.  On a
-+ * zoned filesystem a block group keeps a reference to its map in ->physical_map,
-+ * so release that one first, the same way btrfs_load_block_group_zone_info()
-+ * does on its own error path.
-+ */
-+static void btrfs_remove_sprout_chunk_maps(struct btrfs_fs_info *fs_info,
-+					   struct btrfs_device *device)
-+{
-+	lockdep_assert_held(&fs_info->chunk_mutex);
-+
-+	for (;;) {
-+		struct btrfs_chunk_map *map = NULL;
-+		struct btrfs_block_group *bg;
-+		struct rb_node *node;
-+		bool found = false;
-+
-+		read_lock(&fs_info->mapping_tree_lock);
-+		node = rb_first_cached(&fs_info->mapping_tree);
-+		while (node) {
-+			map = rb_entry(node, struct btrfs_chunk_map, rb_node);
-+			for (int i = 0; i < map->num_stripes; i++) {
-+				if (map->stripes[i].dev == device) {
-+					found = true;
-+					break;
-+				}
-+			}
-+			if (found)
-+				break;
-+			node = rb_next(node);
-+		}
-+		read_unlock(&fs_info->mapping_tree_lock);
-+
-+		if (!found)
-+			break;
-+
-+		bg = btrfs_lookup_block_group(fs_info, map->start);
-+		if (bg) {
-+			if (bg->physical_map == map) {
-+				btrfs_free_chunk_map(bg->physical_map);
-+				bg->physical_map = NULL;
-+			}
-+			btrfs_put_block_group(bg);
-+		}
-+
-+		/* Takes mapping_tree_lock itself, so restart the walk. */
-+		btrfs_remove_chunk_map(fs_info, map);
-+	}
-+}
-+
- /*
-  * Store the expected generation for seed devices in device items.
-  */
-@@ -3223,8 +3285,10 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
- 				    orig_super_total_bytes);
- 	btrfs_set_super_num_devices(fs_info->super_copy,
- 				    orig_super_num_devices);
--	if (seeding_dev)
-+	if (seeding_dev) {
-+		btrfs_remove_sprout_chunk_maps(fs_info, device);
- 		btrfs_rollback_sprout(fs_info, seed_devices);
-+	}
- 	btrfs_update_per_profile_avail(fs_info);
- 	mutex_unlock(&fs_info->chunk_mutex);
- 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
+Costs and non-results
+---------------------
+- UML uncontended fastpath (v2, boost=0 -> 1, median of 3): read
+  16.9 -> 20.2, write 17.1 -> 19.8, nested read 16.9 -> 21.8 ns/op;
+  boosted holder cycling an unrelated rwsem: 28.5 ns/op (v3 skips
+  recomputation on unrelated inner unlocks via cached boost_slot).
+- Tick scan: walks up to 16 queued holders per tick under rq->lock
+  (round-robin, up to 4 sem->count reads each); not measured alone.
+- Waiter prio rescan: O(1) when waiters share priority; losing a sole
+  top waiter rescans at most 64 remaining waiters under wait_lock.
+- QEMU (v2, boost=0 -> 1, 10 runs): madvise +2.4%, mprotect +1.4%
+  (+0.4% median); equal-priority contention -4.3% mean, -5.6% median
+  (196-240 ms on vs. 195-268 ms off).
+- ARM64 (same backport): madvise -2.2%, mprotect +0.2%; boot-time
+  hackbench +6.6% and pipe +0.2% (settled -8.7% and -0.7%);
+  equal-priority contention -10.6% mid-pinned, -2.8% mean / +12.1%
+  median unpinned.
+- Browser warm launch from zRAM (same backport, 22 vs. 23 runs):
+  +2.4% (p=0.45); holders spent 91-96% of inversion in D state (I/O).
+- Reader count loses 1 bit (22 bits on 32-bit, > PID_MAX_LIMIT).
+  Memory: +64 B/task_struct (cacheline-aligned), +0 B/rq
+  (rwsem_holders fits in existing alignment padding in struct cfs_rq).
 
-base-commit: d175eb4783a29f9582e17f1a3031f1ac1dd3ccd7
+Changes in v3
+-------------
+- Add rwsem_disown_read()/rwsem_own_read() combining lockdep and boost
+  slot handoff per Christoph Hellwig's review; convert btrfs io_uring
+  encoded reads and drop btrfs_lockdep_inode_{release,acquire}().
+- Cacheline-align struct rwsem_sched_boost (+64 B/task_struct); add a
+  sticky rwsem_boost_used_key (serialized by rwsem_boost_lock) so
+  rwsem_sched_boost=0 keeps CFS hotpaths untouched; move rwsem_holders
+  into existing cfs_rq alignment padding (+0 B/rq, hot cacheline).
+- Cap rwsem_waiter_prio_recalc_delta() at 64 waiters (lowering to
+  prefix max on cap and O(1)-checking first_waiter when top_bits==0);
+  coalesce waiter prio publishing in rwsem_down_write_slowpath() and
+  rwsem_mark_wake(); set owner before __rwsem_del_waiter() in
+  rwsem_try_write_lock().
+- Cache boost_slot to skip unrelated inner unlocks; share
+  calc_load_weight() for a single cgroup hierarchy walk and single
+  reweight_eevdf() call; rescale load_avg when last_update_time==0 in
+  rwsem_boost_clear_fair(); handle sched_delayed sleepers in
+  rwsem_boost_should_resched_fair(); unlink on pick and reweight
+  before __enqueue_entity() in put_prev_task_fair(); compare h_load
+  weight in rwsem_boost_should_preempt_fair().
+- Harden KUnit tests (disown/own coverage, tear-free 32-bit reads,
+  KCSAN-clean helpers, Proxy Execution blocked-donor test, HZ=100
+  margin, clean rwsem_sched_boost=0 skip) and document
+  rwsem_sched_boost_test.benchmark= in kernel-parameters.txt.
+
+Changes in v2
+-------------
+- Boost fair load weight only (leave p->prio, static_prio, PI alone).
+- Pack waiter prio into sem->count (32 B rwsem); lockless drop check.
+- Move all hooks into fair.c; drop idle-balance pull; handle Proxy
+  Execution donors and delayed dequeue.
+- Split into 6 patches, opt-in Kconfig, fixed 4 slots, 16 KUnit cases.
+
+Based on tip/sched/core (74ce3843347b).
+v2: https://lore.kernel.org/all/20261201062738.1047159-1-penghuang@google.com/
+v1: https://lore.kernel.org/all/20261119224954.196990-1-penghuang@google.com/
+
+Tool disclosure (Documentation/process/generated-content.rst): an
+LLM-based coding assistant (Gemini, via Google-internal tooling) helped
+draft parts of the code, changelogs, KUnit tests, and this letter, and
+ran review, refactoring, and test passes.  I reviewed and edited all of
+it and take full responsibility for the series.
+
+
+Peng Huang (6):
+  locking/rwsem: Track held rwsems per task
+  btrfs: Use rwsem_disown_read()/rwsem_own_read() for io_uring reads
+  locking/rwsem: Publish the top waiter priority
+  sched: Apply rwsem holder boost to the fair load weight
+  sched/fair: Boost rwsem holders with contended high-priority waiters
+  locking/rwsem: Add KUnit tests for scheduler priority boost
+
+ .../admin-guide/kernel-parameters.txt         |   11 +
+ fs/btrfs/ioctl.c                              |   21 +-
+ fs/btrfs/locking.h                            |   10 -
+ include/linux/rwsem.h                         |   84 +
+ include/linux/sched.h                         |   36 +
+ init/init_task.c                              |    7 +
+ kernel/Kconfig.locks                          |   15 +
+ kernel/locking/Makefile                       |    1 +
+ kernel/locking/rwsem.c                        |  546 +++++-
+ kernel/locking/rwsem_sched_boost_test.c       | 1619 +++++++++++++++++
+ kernel/sched/core.c                           |  114 +-
+ kernel/sched/fair.c                           |  405 +++++
+ kernel/sched/sched.h                          |   65 +
+ lib/Kconfig.debug                             |   17 +
+ 14 files changed, 2890 insertions(+), 61 deletions(-)
+ create mode 100644 kernel/locking/rwsem_sched_boost_test.c
+
+
+base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
 -- 
-2.43.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 

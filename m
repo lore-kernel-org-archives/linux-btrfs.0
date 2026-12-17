@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502425;
-	b=QM/ASRcdGY3b1Lf1/CgbQmbAtbtsrPz0SEA8M6Zo50FyMnKN6/0mNb8Mebag9JiDIYfi
-	 0fH6AMcamy8of1e7hx7QkVymoEtgnt8SYEBalnS4YlGq7bHeKfYmMFNkuNeCl++fqnkJS
-	 bIRindRvL+uF7rgEFhMWPQ19c3g2IGIJp+vtuxIJ6ctrdNxKl1NZ4aBD6qYZiUw6L++b9
-	 67FfXlCNgQzCVzSa0YsBOkEYtAo76o8DbvoCHSSXWYvbZuOLdxwOo89YGBoqiZ2UsGtYk
-	 fUqOXLnrHWFnrRLqLKJRK/s8yKWXDQ2pOdHuYCMoM/fPLoni1L2MrRvZzNbXHfnSyow==
+	t=1797502430;
+	b=RkmHpxtOcwDd8oetTxmML79qRcDABwIvGffQPSX4R6wZPhOPaP/qKo23DTXCbHSaWA1R
+	 ZO1Oi3OUkJU1YH4b1fH2b76R923aPQycHeA0HWTtPh7hn2mSF3g/OpMj2XvdGd9uss7co
+	 HtkeAifFG4kBSAt/kxpLhgmk5zHgKMNPaLIvb5vWzp0D0hsTz/pdKI7TxX61LPHpQ3J82
+	 MFc3lkywMPxil5+tn1kdK/wc5hmnoaS/jZgRNANe7c0jUyGK6uFqvKldAGFGOu1AZvtAt
+	 WIsDdL2jUCOWiibG3IZRU++aM4c/0K57AL2tzIV2PUTwBx6/OCKCpB2PEr4jLksUpYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502430;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KVFXjsrIHNdYY/BFN3j9CnVKwaDBvDAb2/1+o8HYiYM=;
-	b=24P/gki0js5klDugozx87+yVZHzXFJ0dUufmxMmVnuaF5VhF7fsySULt5QPecbx0CcfF
-	 p2ynvSFcE9KfHPCV1WEP5nw1KwosEZnzglryB/JbtcVAbnyTiEDD1uZ+/TIeps1EhWoHu
-	 IQHxE5O8JxIWoBCY600OtPwkKefpcQ3mLVFLKjAJ69/XPAAuBFv3vGJrkBAw3MZ+qZhFB
-	 nPOJtJC5TLGqqJaobnCzS+eCe9+bss0mFQ4kt+sl5XK8rSA56FlJtymyp4NKO5CW/7Fi+
-	 PbBtUK09W3UOpZVE3ihmqtCgwxSzaARNNGHNCE+T1RF1mpfhUTQPcCbGK9tai8+U+eA==
+	bh=a8HnH1CTMHKFc1qOPQdUYuEy2Autntol5/jwXgUId2o=;
+	b=FAh3Nej8ddMdLyqMn103hBRTjzO4PmIKQcSvOVHrZ4RXZQvqRdPKvYrmlh2i5Bmiqoy3
+	 iybbYy18LNZdkK2+sf0YYkbd+Us9OP6vRXXiYmBc9wp+pUTNjY6KPzkDKpcMEJWFVb8hn
+	 a5ggaSF2+30WzVcWzsk2MVw8etNlGRQ+MngxivEsnt0ofEuh2A06nXsLEWKnOTSBCJQsQ
+	 fkBxscOCA9ZnhQjcoavFeLksxglBwqU4yMl/exI40EayJRWC8xZx+Zgs9myxj87v24F7F
+	 ZVcDbz7o55jHmOkwyTedBUBjz3AW0FtI5+0oepciartJ8PH41Myced0NHAcctGcVqjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cP8dRkB3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePGtKqf7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1524D606A31D;
-	Thu, 17 Dec 2026 10:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A652E606A32F;
+	Thu, 17 Dec 2026 10:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cP8dRkB3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F551F01565;
-	Thu, 17 Dec 2026 10:13:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePGtKqf7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49C1F01564;
+	Thu, 17 Dec 2026 10:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502424;
-	bh=KVFXjsrIHNdYY/BFN3j9CnVKwaDBvDAb2/1+o8HYiYM=;
+	s=k20260515; t=1797502430;
+	bh=a8HnH1CTMHKFc1qOPQdUYuEy2Autntol5/jwXgUId2o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cP8dRkB3M0bq5mhzAtxrGEQ+8pg8D274ExafVa8z0bewLL3jwtfE4Nssqj6AXx1bE
-	 US6shD6JGabDTNU3jJ4ArIUiJnrjnU84Ig2q8U1BSBgfqqwq8Zs0DTcbbejJPHlaA5
-	 1wO0SKj3sxs1AwHBT41EUiM4dUP0Fq7PBCd8SWtdPeGOP8CnnqVyXuN1LcqhQTRJPg
-	 wfwjC1lyw/12r51/4LRgvol8skX/dFkVNeWEYW+gVEygkSNp++d8fvBQy27fwV0oe9
-	 cqaQXVmya2tjgJm+OSpmUoby68hvAFaepauYaNqofP3TT6LN7OrH38IFH74GQKay7A
-	 3OcT7lcH4twSg==
+	b=ePGtKqf7trAluaJuv8DjqNHSWsnuWDBT67nKae9wLl6INrvhYPe3UHj+Y+MAiC4cb
+	 jG4RGkQVgz2JgsnIE6PpAiSNWJYgVos3gOXszNULQ7XR0PNigrIROnJUNgQumIOWsF
+	 c8MwqKUxOvuzCoDznjviqComE8gbOgkcD1TaXcgC1PcKuHoQUQGa5zp1Ekbnhtm4FX
+	 NsMmOWaHIp6gCOsoJ0Srtlk41uRCpVxx10ai0gEQ9LqtbouS7rdjMngVlbFEPD1hTV
+	 m75pHBIivBTd64MP6RddPfgMCydsYHJTHeY4YJxtorMt5R3gEcGxM5xvJEEE9vJYZ0
+	 yDKs8vNIms1zw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:43 +0100
-Subject: [PATCH v2 09/12] fs: let ->fiemap() keep state across calls
+Date: Thu, 17 Dec 2026 11:12:45 +0100
+Subject: [PATCH v2 11/12] gfs2: don't handle page faults in gfs2_fiemap()
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-9-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-11-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -63,135 +63,83 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
  Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
  ocfs2-devel@lists.linux.dev, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4395; i=brauner@kernel.org;
- h=from:subject:message-id; bh=ZoC13RmTF41VO/SCi8hZrFBaQo+RZk9ztQPrwVihf4U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7W1Nh9KNPB5whcy8pABXOLgqCrJsGfQAFUVc
- RnBcAPaWFeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1tQAKCRCOsFbVPuyx
- LQ6gEACg45sH2g02pBpKbJBYAWmY+YQzDV/GVJ2Sj3spo0eHusdeZbaUexEPkxmOYB1yz4UuWQf
- gDvan2yx7s36xlaTHGxYzdZv1O49qZCB7YUJ0jsvrwtYZW93AuS45B6kLY1Bg9Z0I5WUs+1S8oP
- jKMhxQ+OHAd8CNHap3Bn8h3XKTPhtwCUpTtAIV+ujI2uWoFpW33FtXHQ96MVkdcoeWfyGExlbUz
- rlUmh6jEFskb+LJY9UGtNxDr+n4GT/USGYHMYh6C3+Y05bjAgAokQZTx8k+gQx12lJ7h/MtV49n
- XNZEN+b8WIZJGACiR2mO4aRkkYAFAnqDeXEweTKxsFtVRLyU5LfkJm4z3nntz1JtdsshiX1NO6W
- ooRC56ymByiFIdf3jZr4ZxQGLV5JjijB/1LKEWBvek83NMVo4/yr5SAjjWUiRanX7o7CrjwRKT+
- 8IvlsfxhLimCyGpglLKRPyEklYt+3/0SIGwbvi4QT+aAW7sBCJHD4hQQuyApFbKUoLlABUWaTF3
- A1Ab1p8kaKFxhGkS/RtEnEdQ0kkBPTqqowh9mSmrL+6PpYL6mwGmdZ9+3lCL7Y676OAFCcS85uj
- 0WX+2h1uKK3dkfyUdWYYt+p15ctaVL9qrfe6CE5aIC2A+wrL6I62FzgfNKpAM2mB8VZ950D0IdU
- YmD81aCQ6FRMDSA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1768; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=bKE3v80p186eWM4egQQ9nPZLj9XvmWApMTRvuEhk+/s=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7W4G6jzX6n00wv7+JPRUm/6Vs2Vqyo30SzWB
+ wmLjt7ZyjuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1uAAKCRCOsFbVPuyx
+ Le2UD/9ca0Fxe/n2gpfZGy6177ZkNHs3itAd8e0dBhw2Fo5P3MGFoPi4oz+dkX/+8KrOmcdRsOr
+ gFRWOumbu5OasRdP+QPhrmfGD9yBvqnqhusTMor1m4+C9zrxj1VBwBBn8iHgm/DPgwoDDuf2Fu/
+ S/CMZz4lQNZIwcXNuyl5TNIIIN1H9yVckq8mUZspoVBcEuOGfXqELzaHgCbR17fGFFk/Nlxy8Ac
+ Gb7rKE9FOtSkJxNl41KznLH5F9y2BOpB0tOPRovfgL8vX3RHEWdyIcejR+O9Dc9qs09ec7k23MN
+ J3ZjnXeqqvtTarqLQIw4TEBuL8WWL/w2un2AQYhkOhz56pT9jT+2SdyBbruRJJ2hMgxyHG/P5KA
+ 41NXNjxck7828vIK+pOioVmDjk2e3x9MeQmvSl63K7YY5PbbhU+cKOp6XSKfwo5D7cJuy7ZEiCK
+ EHZ5hfoDPXAdhSEh9YiQ2zTCTboMqsCFO6WKQMcAyRzrJwUmtlW+YwXiKg96dJw5/gWiNwwNLQN
+ /aiAVdqKiVP5jRwsZJbCfUF+JHRBY+K0Se4cGYjvILnFMIvKIFdQIycO1Bxqfc+AyUUcDiF7NVN
+ 4Bln4vPXJmHqvxkoqiavNH0F5bQjsb6SzwVJH5Wt8e909zxwlbjeEsi6zkxaElAx5vHkRqclzGf
+ mTZHi+XfDKsJEdA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A request with a large extent array now calls ->fiemap() once for
-every 73 extents. So whatever a filesystem sets up in ->fiemap() is set
-up again for each call. For btrfs that's the cache it uses to figure out
-whether an extent is shared and that's expensive for a file that shares
-its extents with a snapshot.
+Commit e411d74cc5ba ("gfs2: fiemap page fault fix") disabled page faults
+around iomap_fiemap(), faulted in the extent array by hand and retried
+on -EFAULT because a page fault on the extent array could take the inode
+glock recursively.
 
-Add fi_private and fi_release to struct fiemap_extent_info. A filesystem
-can stash state for all calls of a request in fi_private and set
-fi_release to free it. fiemap_ioctl() calls fi_release after the last
-call. The filesystem's locks are dropped between two calls so the state
-must not rely on them.
+Now that the extents are copied to userspace after ->fiemap() returned
+there can't be a page fault under the glock anymore. So remove that
+again.
 
-overlayfs calls into ->fiemap() of the underlying inode and after a copy
-up that can be a different inode in the next call. So release the state
-after each call there.
-
+Reviewed-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/fiemap.rst |  6 ++++++
- fs/ioctl.c                           |  2 ++
- fs/overlayfs/inode.c                 |  7 ++++++-
- include/linux/fiemap.h               | 15 +++++++++++++++
- 4 files changed, 29 insertions(+), 1 deletion(-)
+ fs/gfs2/inode.c | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
-diff --git a/Documentation/filesystems/fiemap.rst b/Documentation/filesystems/fiemap.rst
-index 77ee03ca5693..f06c9804e42d 100644
---- a/Documentation/filesystems/fiemap.rst
-+++ b/Documentation/filesystems/fiemap.rst
-@@ -228,3 +228,9 @@ error or reported an extent with FIEMAP_EXTENT_LAST, or the end of the
- last extent is outside of the requested range or at or past the maximum
- file size. FIEMAP_FLAG_SYNC and FIEMAP_FLAG_CACHE are only passed to
- the first call.
-+
-+A file system that wants to keep state across all calls of a request can
-+store it in fieinfo->fi_private and set fieinfo->fi_release.
-+fiemap_ioctl() calls fi_release with fi_private after the last call. The
-+file system's locks are dropped between two calls so the state must not
-+rely on them.
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index a374fd54326b..b4c3abd31d3f 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -314,6 +314,8 @@ int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
- 		flags &= ~(FIEMAP_FLAG_SYNC | FIEMAP_FLAG_CACHE);
- 	}
- 
-+	fiemap_release(&fieinfo);
-+
- 	if (copy_to_user(ufiemap, &fiemap, sizeof(fiemap)))
- 		error = -EFAULT;
- 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index f1c6df39d0ae..bd7ba0e25ff7 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -596,6 +596,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		      u64 start, u64 len)
- {
- 	struct inode *realinode = ovl_inode_realdata(inode);
-+	int ret;
- 
- 	if (!realinode)
- 		return -EIO;
-@@ -604,7 +605,11 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		return -EOPNOTSUPP;
- 
- 	with_ovl_creds(inode->i_sb)
--		return realinode->i_op->fiemap(realinode, fieinfo, start, len);
-+		ret = realinode->i_op->fiemap(realinode, fieinfo, start, len);
-+
-+	/* A copy up can change the real inode before the next call. */
-+	fiemap_release(fieinfo);
-+	return ret;
+diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
+index 75fb1a0c9142..ee7fb568a217 100644
+--- a/fs/gfs2/inode.c
++++ b/fs/gfs2/inode.c
+@@ -2206,14 +2206,6 @@ static int gfs2_getattr(const struct mnt_idmap *idmap,
+ 	return 0;
  }
  
- /*
-diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
-index b9044bd47a39..6f0004a7325c 100644
---- a/include/linux/fiemap.h
-+++ b/include/linux/fiemap.h
-@@ -11,14 +11,29 @@
-  * @fi_extents_mapped:	Number of mapped extents
-  * @fi_extents_max:	Size of fiemap_extent array
-  * @fi_extents_start:	Start of fiemap_extent array, a kernel buffer
-+ * @fi_private:		Filesystem state for all ->fiemap calls of one request,
-+ *			NULL in the first call
-+ * @fi_release:		Releases @fi_private after the last ->fiemap call of
-+ *			the request
-  */
- struct fiemap_extent_info {
- 	unsigned int fi_flags;
- 	unsigned int fi_extents_mapped;
- 	unsigned int fi_extents_max;
- 	struct fiemap_extent *fi_extents_start;
-+	void *fi_private;
-+	void (*fi_release)(void *private);
- };
+-static bool fault_in_fiemap(struct fiemap_extent_info *fi)
+-{
+-	struct fiemap_extent __user *dest = fi->fi_extents_start;
+-	size_t size = sizeof(*dest) * fi->fi_extents_max;
+-
+-	return fault_in_safe_writeable((char __user *)dest, size) == 0;
+-}
+-
+ static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 		       u64 start, u64 len)
+ {
+@@ -2223,22 +2215,14 @@ static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
  
-+/* Release the state the filesystem stashed in @fi_private. */
-+static inline void fiemap_release(struct fiemap_extent_info *fieinfo)
-+{
-+	if (fieinfo->fi_release)
-+		fieinfo->fi_release(fieinfo->fi_private);
-+	fieinfo->fi_private = NULL;
-+	fieinfo->fi_release = NULL;
-+}
-+
- int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		u64 start, u64 *len, u32 supported_flags);
- int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
+ 	inode_lock_shared(inode);
+ 
+-retry:
+ 	ret = gfs2_glock_nq_init(gl, LM_ST_SHARED, 0, &gh);
+ 	if (ret)
+ 		goto out;
+ 
+-	pagefault_disable();
+ 	ret = iomap_fiemap(inode, fieinfo, start, len, gfs2_iomap_next);
+-	pagefault_enable();
+ 
+ 	gfs2_glock_dq_uninit(&gh);
+ 
+-	if (ret == -EFAULT && fault_in_fiemap(fieinfo)) {
+-		fieinfo->fi_extents_mapped = 0;
+-		goto retry;
+-	}
+-
+ out:
+ 	inode_unlock_shared(inode);
+ 	return ret;
 
 -- 
 2.53.0

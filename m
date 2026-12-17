@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537554;
-	b=sOmWNOUIt9QklVK2GhcTBQZlHE2CkslnpachpdWVmuI/vN/aITRI9WBHVXTa9oAnDM1b
-	 FWRu1Jz21OX8pxLd1L8yN5SPC/dVUNdZTTnOXwc6z0CeoFEUA5fcBqm687sSqptFwmg3t
-	 e4SnZnygKPoBladQ2bj3Mag5e39O0tBYHBEWUvTC9gaAGwdk4jbglCzrAeyCTTX+BiiqW
-	 Zu07VBIW0vbhGFQJ3WV1odQEBQf0MAdyvgTpDmI4uKdooORExln/GCbm5j0m+GMrDo1aA
-	 MbJIKuHa9/JVMP1lVoDhQqYjxmyGHTUROnLMOOPwFmzIcQzNx7/lQWA/Lp6bIw6V/3g==
+	t=1797538285;
+	b=MZNQjnY3WL2u9/5lj/UbPYbGCgR+UB39gZkGPKmYcgdSQYtyQOxUmdW6FmjCzxH8TY+l
+	 WpC12guu2QMoLGJYAzzIEdSSYtcAVNVobJeXs3TQP7bacLP0HxpK01NRPmkHYrVx0em/b
+	 vk9N8J+1KbS0zMmczyC1N8C2B2OXiiFESHrzBw7jEsFgeIe51Tqsd6bbtPab55bVZkTrg
+	 QnqovrHofSXoXvNsR+Xvk+H1IOLnZLGfDE7rjtK4TdxyP2I6Z01j2Gr2sAbeituRT4KO5
+	 sxKnktpEsK1xscchOM8hkTvx8fqdDYNL0Rb1Zvf6obYHMtGoIn39/yVFwf9yXBJ/CPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537554;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yqwczCwYzCo/7b/iOcyHp/NW4XDKxYR/7zupHD0dDik=;
-	b=r3KCBPMQn1f/k9xvTs/2yOR8vZFKeBk5TYYS3BT/lDynWTR4IGsnT+/R+PnV6PgmR9XI
-	 C5u5zdAsVRuF40M0WI+qn8GXk8Dqwse0c1AWvFVio8QtiPKN1ZlvhyCnQ8KyicLg8sQNX
-	 mCnc9zeIvQFGUqlGIfycrI57Qmxsc+m+qNwsjFLBYal6/mV2mRrA/fC3E4WIyo3DXYdU7
-	 Wzgqd36nBD7j4r9YTpJJF1lZQ57vgUMiZTspkiii/wW8vj7bak9ZIbMl2usl1hMSAnGSf
-	 U177bPuRl7WPjxt17DFhditTvEcXJQMKRilFBQct8/8o7cYxaUX8v9MTOq8wSj1m04A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538285;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YZg5C4o9ViBiLf9Vssh5MZv3V8psQvs/Nfwve+R4IGM=;
+	b=zv8K1Up52cfcsBjeMu7VPbjQA3KEAZybGpodrOwVVSYtrq0L7bvZ5/kjwmoT+Ym7BWHF
+	 3ObycdMsZQUUZCa+JSM/BhdLHUkL4eXXbzM1q4Z2tIOBfUa7C8xFpeGFTVJZ1t4RFGjT4
+	 /7yt0HPdKhJ/sMSZZSzyjsuJCmGTn0uDE4QYi2m0lj+6a1akScSuCpifNO/y+/xgvtxl/
+	 Q1wTEs4plSXyNvOUx+3Yyf6L9lLH6QIWSOtJZBHZYDWOteu8aSsKFgckqEVMnSv9o59c4
+	 Gh26vb4pkLXnzpcFJOKinoIcs84DvrK1whKl0p2BYMeEx+rCbsTBZozsAc0zBKWC22g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcZWiLCV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjGqpZy2;
+	arc=none smtp.remote-ip=35.155.198.111
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B68B606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 19:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D676606A31D
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 20:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D676606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcZWiLCV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC691F000E7
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 19:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537553;
-	bh=yqwczCwYzCo/7b/iOcyHp/NW4XDKxYR/7zupHD0dDik=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jcZWiLCV7oGfaE4dsWyzUqKzzhkW2+1NWrbPaeBKrQKEzR3zmjxvpEEtazn0FCoAH
-	 dOiAOZ3F19MK2x5lK9yYy7s+tUzZeMgmk+xmDmDxlOaoGTngWdXiBWrNXK1n+lsQJ4
-	 2pqyf8hoojAUSvPId2hblxxs1ZGx6OP2d7H98M2hFbXNHhw22954m++HA9L7X+yYqH
-	 /vRT/jMiw2m6xEEL7evlanyeOIP2xOiznAf3nXVpj2aDl+mGlCdfNKsuVtAtQccueK
-	 K9RIijSH4PVSEuw7bHnWS8GU2QG4ZLEZH8adDPNCnm4MiAuPkTVrLws5/VmIcYf6G9
-	 Wpqr8h9otm9nQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b0967fbe4eso11942951fa.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 11:59:13 -0800 (PST)
-X-Gm-Message-State: AB4q+uFqrd6a9UWgkBg9NOtS1o16rRrcCNkbfcmhia2Q0PsBhwedmyes
-	HmkyX8m3y2h7RkOIfXVqZ0X8Vzp5GO6qtfP4RaWS4IHLJPSXFfbDVM0QTRJFNIB+PNdun2lNOuc
-	Bqzd1uyJjo7W9/Qn0XGImm/DHw9dEHmY=
-X-Received: by 2002:ac2:4bce:0:b0:5c5:1e96:807d with SMTP id
- 2adb3069b0e04-5c55aec622amr1000117e87.61.1797537551986; Thu, 17 Dec 2026
- 11:59:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjGqpZy2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797538284; x=1829074284;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=YZg5C4o9ViBiLf9Vssh5MZv3V8psQvs/Nfwve+R4IGM=;
+  b=rjGqpZy2gFYi9XchFYDxp1JyyFl8WorP6o/tcFU949EE97vCLVKPUHEK
+   wTcJ2xe1MZfWopWqVPv1X8vTVWDCPv4Z6AuttxLIarEzzI1jtfb2ogMgP
+   VCzYPPvZQSFebS2oH/CJDEXPsbLMpsRojdiTUHNoJHTwx5QxdAlar7k27
+   ogGWR7zjKunk241AZe21/X+oXY6OmeBz+E+gCFtS3BoIsgV+rv2SPV0v6
+   4/LLmyOVXiEf+KL9J3lMLB+tyXaQaRRyCuL0R7aToz1C/UpMn21MEUA1/
+   uRrD13LfWWud4rAC1SWPqtlXslQbtoQliHeDPN6UaIjc5o/d5Fg7JLOe9
+   w==;
+X-CSE-ConnectionGUID: uhickDApRni0+24ff/uERQ==
+X-CSE-MsgGUID: HMRQm312TJyofTVyLp0ljQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37229531"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 20:11:22 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:3608]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 3c54eb99-bd19-4c6d-8f99-aab2743ce65a; Thu, 17 Dec 2026 20:11:21 +0000 (UTC)
+X-Farcaster-Flow-ID: 3c54eb99-bd19-4c6d-8f99-aab2743ce65a
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 20:11:21 +0000
+Received: from dev-dsk-uaydin-1c-f236e99d.eu-west-1.amazon.com (10.15.22.141)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 20:11:20 +0000
+From: Umut Ulas Aydin <uaydin@amazon.de>
+To: <linux-btrfs@vger.kernel.org>
+CC: Umut Ulas Aydin <uaydin@amazon.de>, Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Qu Wenruo
+	<wqu@suse.com>, Qu Wenruo <quwenruo.btrfs@gmx.com>
+Subject: [PATCH v4] btrfs: don't let metadata overcommit use uncommitted freed dev extents
+Date: Thu, 17 Dec 2026 20:11:10 +0000
+Message-ID: <20261217201111.4005072-1-uaydin@amazon.de>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217132256.3333620-1-uaydin@amazon.de>
+References: <20261217132256.3333620-1-uaydin@amazon.de>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,536 +85,640 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAL3q7H6BQZ_qm9jabKuvzam3MgR1VBzfVQ3ahZT5vOyNBR+opw@mail.gmail.com>
- <20261217132256.3333620-1-uaydin@amazon.de>
-In-Reply-To: <20261217132256.3333620-1-uaydin@amazon.de>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Thu, 17 Dec 2026 19:58:35 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4zF-AVTaXvj3e-khLvGvWNCQeGWX8iTLshJCQK_UbT_A@mail.gmail.com>
-X-Gm-Features: Aa3M54rhak8G68mN0GKgDPsySLgPjhjVxWtR6K9t4GVhNMyKZ2D5mbcgjtvSZ2U
-Message-ID: <CAL3q7H4zF-AVTaXvj3e-khLvGvWNCQeGWX8iTLshJCQK_UbT_A@mail.gmail.com>
-Subject: Re: [PATCH v3] btrfs: don't let metadata overcommit use uncommitted
- freed dev extents
-To: Umut Ulas Aydin <uaydin@amazon.de>
-Cc: linux-btrfs@vger.kernel.org, Filipe Manana <fdmanana@suse.com>, 
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Qu Wenruo <wqu@suse.com>, 
-	Qu Wenruo <quwenruo.btrfs@gmx.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, Dec 17, 2026 at 1:23=E2=80=AFPM Umut Ulas Aydin <uaydin@amazon.de> =
-wrote:
->
-> When a chunk is removed, btrfs_remove_dev_extents() deletes its device
-> extent items and subtracts their length from device->bytes_used right
-> away. The per-profile available space, which calc_available_free_space()
-> uses to decide how much metadata can be overcommitted, is computed from
-> device->bytes_used, so the space counts as unallocated at once.
->
-> The chunk allocator can't use that space yet. find_free_dev_extent()
-> searches the commit root of the device tree, where the deleted device
-> extents stay until the transaction commits.
->
-> So if the metadata space_info is close to full when chunks are removed,
-> reservations are granted by overcommitting against space that no chunk
-> allocation can get in this transaction. Their allocations use up the
-> remaining free metadata space, the next metadata chunk allocation fails
-> with -ENOSPC, and the delayed refs run by the commit of that transaction
-> can't COW the extent tree, so the transaction is aborted.
->
-> We hit this on a 4 GiB filesystem made with "mkfs.btrfs -m single
-> --rootdir", which leaves 64 MiB of metadata block groups with about 40
-> MiB used. In one case we traced on a 7.2 kernel, the device was filled
-> with data, the data was deleted, and the cleaner removed 23 empty data
-> block groups (3.2 GiB) in one transaction while fio did 4 KiB writes
-> with fsync. Before the removal, log tree reservations
-> (BTRFS_RESERVE_NO_FLUSH) failed, every fsync fell back to a transaction
-> commit, and pinned metadata stayed below 15 MiB. After the removal the
-> per-profile available space was 3467640832 bytes while all the device
-> extents were still in the commit root. The log tree reservations then
-> overcommitted, pinned metadata grew to 21 MiB in 1.4 seconds, used +
-> pinned + reserved reached the 64 MiB total, find_free_dev_extent() found
-> no hole for a new metadata chunk, and the commit started by fsync
-> aborted. The same happens on a 7.3 kernel:
->
->   WARNING: extent-tree.c:3429 at __btrfs_free_extent.isra.0+0x1c8/0xe50 [=
-btrfs], CPU#0: fio/147390
->   BTRFS error (device loop0 state A): Transaction 38 aborted (-ENOSPC)
->   BTRFS info (device loop0 state A): space_info METADATA (sub-group id 0)=
- has -8519680 free, is full
->   BTRFS info (device loop0 state A): space_info total=3D67108864, used=3D=
-41795584, pinned=3D25214976, reserved=3D98304, may_use=3D8519680, readonly=
-=3D0 zone_unusable=3D0
->
-> The call trace is __btrfs_free_extent() <- run_delayed_tree_ref() <-
-> btrfs_run_delayed_refs() <- btrfs_commit_transaction() <-
-> btrfs_sync_file().
->
-> Fix this by tracking, per device, the bytes of device extents deleted in
-> the running transaction, and not counting them as available when
-> computing the per-profile available space. btrfs_commit_device_sizes()
-> hands them over to a second counter, and they are counted as available
-> again only at the end of the commit, once btrfs_finish_extent_commit()
-> has unfrozen the deleted block groups (with -o discard=3Dsync they stay
-> frozen until they are discarded) and space_info->full has been cleared.
-> Device extents of a chunk allocated in the same transaction are not
-> counted, since they are not in the commit root and can be allocated
-> again right away, unless discard=3Dsync or zoned mode keeps the block
-> group frozen. The counters are reset when a transaction aborts and when
-> the device item is read at mount.
->
-> The per-profile available space then only changes on chunk removal for a
-> chunk allocated in the same transaction, so btrfs_remove_chunk() only
-> recomputes it in that case.
->
-> fs_info->free_chunk_space still counts the space right away. Metadata
-> overcommit only uses it when the per-profile values are not available
-> (zoned mode), and the reclaim heuristics use it as the space that will
-> be free.
->
-> Reproducer:
->
->   $ cat test.sh
->   #!/bin/bash
->
->   DEV=3D/dev/sdi
->   MNT=3D/mnt/sdi
->   SEED=3D/tmp/seed
->
->   # Seed tree for mkfs --rootdir: 20000 files, 70% of them smaller than
->   # 3000 bytes, so mkfs makes 64 MiB of metadata block groups, about
->   # 60% used.
->   if [ ! -d $SEED ]; then
->       cat > /tmp/gen_seed.py <<'EOF'
->   import os, random, sys
->   root =3D sys.argv[1]
->   rnd =3D random.Random(1)
->   text =3D b"".join(b"line %d of some compressible text\n" % i
->                   for i in range(4096))
->   for d in range(400):
->       path =3D os.path.join(root, "d%03d" % (d // 20), "d%04d" % d)
->       os.makedirs(path)
->       for f in range(50):
->           if rnd.random() < 0.7:
->               size =3D rnd.randrange(0, 3000)
->           else:
->               size =3D rnd.randrange(4096, 160 * 1024)
->           data =3D text[: size // 2] + os.urandom(size - size // 2)
->           with open(os.path.join(path, "f%02d" % f), "wb") as fp:
->               fp.write(data)
->   EOF
->       python3 /tmp/gen_seed.py $SEED
->       rm -f /tmp/gen_seed.py
->   fi
->
->   mkfs.btrfs -f -b 4G -m single --rootdir $SEED $DEV > /dev/null
->   mount -o noatime $DEV $MNT
->   btrfs filesystem df $MNT | grep Metadata
->   # Only look at kernel messages from this run.
->   start=3D$(dmesg | wc -l)
->
->   for ((i =3D 1; i <=3D 5; i++)); do
->       echo "*** Round $i: filling and emptying the filesystem ***"
->       avail=3D$(df -B1 --output=3Davail $MNT | tail -1)
->       fallocate -l $((avail - 128 * 1024 * 1024)) $MNT/fill
->       # This one stops with ENOSPC once the device is full.
->       dd if=3D/dev/urandom of=3D$MNT/fill2 bs=3D1M count=3D512 2> /dev/nu=
-ll
->       rm -f $MNT/fill $MNT/fill2
->       sync
->       # Let the cleaner remove the empty data block groups.
->       sleep 15
->
->       echo "*** Round $i: 4K random writes with fsync ***"
->       fio --name=3Df --directory=3D$MNT --rw=3Drandwrite --bs=3D4k --size=
-=3D128M \
->           --fsync=3D1 --runtime=3D15 --time_based --output=3D/dev/null
->       rm -f $MNT/f.*
->
->       msgs=3D$(dmesg | tail -n +$((start + 1)))
->       if echo "$msgs" | grep -q 'Transaction .* aborted'; then
->           echo "*** Transaction aborted ***"
->           echo "$msgs" | grep -m1 'WARNING: .*__btrfs_free_extent'
->           echo "$msgs" | grep -m1 'Transaction .* aborted'
->           echo "$msgs" | grep -m1 -A1 'space_info METADATA'
->           break
->       fi
->   done
->
->   umount $MNT
->
-> DEV must be a device of at least 4 GiB, and python3 and fio are needed.
-> Without this patch the transaction aborts in the first round:
->
->   $ ./test.sh
->   Metadata, single: total=3D64.00MiB, used=3D38.62MiB
->   *** Round 1: filling and emptying the filesystem ***
->   *** Round 1: 4K random writes with fsync ***
->   fio: io_u error on file /mnt/sdi/f.0.0: No space left on device: (...)
->   rm: cannot remove '/mnt/sdi/f.0.0': Read-only file system
->   *** Transaction aborted ***
->   WARNING: extent-tree.c:3429 at __btrfs_free_extent.isra.0+0x1fb/0xd50 [=
-btrfs], CPU#1: fio/25659
->   BTRFS error (device sdi state A): Transaction 20 aborted (-ENOSPC)
->   BTRFS info (device sdi state A): space_info METADATA (sub-group id 0) h=
-as -16908288 free, is full
->   BTRFS info (device sdi state A): space_info total=3D67108864, used=3D40=
-812544, pinned=3D26001408, reserved=3D294912, may_use=3D16908288, readonly=
-=3D0 zone_unusable=3D0
->
-> With this patch all 5 rounds complete, and the metadata space_info gets
-> a new block group instead.
->
-> On 7.3.5 with 8 GiB gp3 EBS volumes, on x86_64 and arm64, the
-> transaction aborted on all 12 filesystems tried without this patch, and
-> on none of 11 with it.
->
-> Signed-off-by: Umut Ulas Aydin <uaydin@amazon.de>
+When a chunk is removed, btrfs_remove_dev_extents() deletes its device
+extent items and subtracts their length from device->bytes_used right
+away. The per-profile available space, which calc_available_free_space()
+uses to decide how much metadata can be overcommitted, is computed from
+device->bytes_used, so the space counts as unallocated at once.
 
-Looking much better.
+The chunk allocator can't use that space yet. find_free_dev_extent()
+searches the commit root of the device tree, where the deleted device
+extents stay until the transaction commits.
 
-However Sashiko has several review comments for v3 too:
+So if the metadata space_info is close to full when chunks are removed,
+reservations are granted by overcommitting against space that no chunk
+allocation can get in this transaction. Their allocations use up the
+remaining free metadata space, the next metadata chunk allocation fails
+with -ENOSPC, and the delayed refs run by the commit of that transaction
+can't COW the extent tree, so the transaction is aborted.
 
-https://sashiko.dev/#/patchset/20261217132256.3333620-1-uaydin%40amazon.de
+We hit this on a 4 GiB filesystem made with "mkfs.btrfs -m single
+--rootdir", which leaves 64 MiB of metadata block groups with about 40
+MiB used. In one case we traced on a 7.2 kernel, the device was filled
+with data, the data was deleted, and the cleaner removed 23 empty data
+block groups (3.2 GiB) in one transaction while fio did 4 KiB writes
+with fsync. Before the removal, log tree reservations
+(BTRFS_RESERVE_NO_FLUSH) failed, every fsync fell back to a transaction
+commit, and pinned metadata stayed below 15 MiB. After the removal the
+per-profile available space was 3467640832 bytes while all the device
+extents were still in the commit root. The log tree reservations then
+overcommitted, pinned metadata grew to 21 MiB in 1.4 seconds, used +
+pinned + reserved reached the 64 MiB total, find_free_dev_extent() found
+no hole for a new metadata chunk, and the commit started by fsync
+aborted. The same happens on a 7.3 kernel:
 
-The races are valid, and so is the device replace issue.
+  WARNING: extent-tree.c:3429 at __btrfs_free_extent.isra.0+0x1c8/0xe50 [btrfs], CPU#0: fio/147390
+  BTRFS error (device loop0 state A): Transaction 38 aborted (-ENOSPC)
+  BTRFS info (device loop0 state A): space_info METADATA (sub-group id 0) has -8519680 free, is full
+  BTRFS info (device loop0 state A): space_info total=67108864, used=41795584, pinned=25214976, reserved=98304, may_use=8519680, readonly=0 zone_unusable=0
 
-Thanks.
+The call trace is __btrfs_free_extent() <- run_delayed_tree_ref() <-
+btrfs_run_delayed_refs() <- btrfs_commit_transaction() <-
+btrfs_sync_file().
 
-> ---
-> Changes in v3, for the review by Sashiko:
-> - Count the freed space as available only at the end of the commit, once
->   btrfs_finish_extent_commit() has unfrozen the deleted block groups and
->   space_info->full has been cleared, not in btrfs_commit_device_sizes().
->   This also keeps the allocations of btrfs_update_per_profile_avail() out
->   of the critical section of the commit.
-> - Don't count device extents of a chunk allocated in the same
->   transaction.
-> - Reset the counters when a transaction aborts and when the device item
->   is read at mount.
-> - Only recompute the per-profile available space in btrfs_remove_chunk()
->   when it can have changed.
-> - Release the counted space on all devices, not only those on the
->   alloc_list, so a failed device removal doesn't leave the space freed
->   on that device uncounted until the next mount.
->
-> Tested on 7.3.5 on x86_64 and arm64 with the script above, with default
-> mount options and with -o discard=3Dsync: without the patch every run
-> aborted in the first round (12 runs), with it none did (16 runs). I could
-> not make v2 fail with discard=3Dsync either (6 runs), so that case is fro=
-m
-> reading the code. After a "btrfs device remove" that failed with ENOSPC,
-> bpftrace showed no space left counted on the device.
->
-> The quick, enospc, volume, replace and balance groups of fstests on
-> x86_64 show no new failures compared to the kernel without the patch.
->
-> v2: https://lore.kernel.org/linux-btrfs/20261216143519.2744134-1-uaydin@a=
-mazon.de/
-> v1: https://lore.kernel.org/linux-btrfs/20261216130322.1542973-1-uaydin@a=
-mazon.de/
->
->  fs/btrfs/disk-io.c     |  2 +
->  fs/btrfs/transaction.c |  8 +++-
->  fs/btrfs/volumes.c     | 90 +++++++++++++++++++++++++++++++++++++++---
->  fs/btrfs/volumes.h     | 21 ++++++++++
->  4 files changed, 115 insertions(+), 6 deletions(-)
->
-> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-> index 20302219fa4e9..02f39d9629ba6 100644
-> --- a/fs/btrfs/disk-io.c
-> +++ b/fs/btrfs/disk-io.c
-> @@ -4985,6 +4985,8 @@ void btrfs_cleanup_one_transaction(struct btrfs_tra=
-nsaction *cur_trans)
->         list_for_each_entry_safe(dev, tmp, &cur_trans->dev_update_list,
->                                  post_commit_list) {
->                 list_del_init(&dev->post_commit_list);
-> +               /* The aborted transaction will not free its device exten=
-ts. */
-> +               dev->pending_free_bytes =3D 0;
->         }
->
->         while (!list_empty(&cur_trans->switch_commits)) {
-> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-> index df3a3c78e6810..4410753feabba 100644
-> --- a/fs/btrfs/transaction.c
-> +++ b/fs/btrfs/transaction.c
-> @@ -2635,8 +2635,14 @@ int btrfs_commit_transaction(struct btrfs_trans_ha=
-ndle *trans)
->         if (unlikely(ret))
->                 goto scrub_continue;
->
-> -       if (test_bit(BTRFS_TRANS_HAVE_FREE_BGS, &cur_trans->flags))
-> +       if (test_bit(BTRFS_TRANS_HAVE_FREE_BGS, &cur_trans->flags)) {
->                 btrfs_clear_space_info_full(fs_info);
-> +               /*
-> +                * Only now, with space_info->full cleared, let metadata
-> +                * overcommit count the space of the deleted device exten=
-ts.
-> +                */
-> +               btrfs_release_committed_dev_extents(fs_info, cur_trans->t=
-ransid);
-> +       }
->
->         btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
->
-> diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-> index e7d3f7dd18a67..8d74f419751ad 100644
-> --- a/fs/btrfs/volumes.c
-> +++ b/fs/btrfs/volumes.c
-> @@ -3544,10 +3544,26 @@ static int remove_chunk_item(struct btrfs_trans_h=
-andle *trans,
->         return btrfs_free_chunk(trans, chunk_offset);
->  }
->
-> +/*
-> + * The device extents of a chunk allocated in the running transaction ar=
-e not
-> + * in the commit root of the device tree, so the chunk allocator can use=
- their
-> + * space again as soon as the chunk map is removed, unless the block gro=
-up is
-> + * kept frozen to be discarded at commit time (see btrfs_delete_unused_b=
-gs()).
-> + */
-> +static bool dev_extents_reusable_now(const struct btrfs_trans_handle *tr=
-ans,
-> +                                    const struct btrfs_chunk_map *map)
-> +{
-> +       struct btrfs_fs_info *fs_info =3D trans->fs_info;
-> +
-> +       return map->alloc_transid =3D=3D trans->transid &&
-> +              !btrfs_test_opt(fs_info, DISCARD_SYNC) && !btrfs_is_zoned(=
-fs_info);
-> +}
-> +
->  int btrfs_remove_dev_extents(struct btrfs_trans_handle *trans, struct bt=
-rfs_chunk_map *map)
->  {
->         struct btrfs_fs_info *fs_info =3D trans->fs_info;
->         struct btrfs_fs_devices *fs_devices =3D fs_info->fs_devices;
-> +       const bool reusable =3D dev_extents_reusable_now(trans, map);
->         u64 dev_extent_len =3D 0;
->         int i, ret =3D 0;
->
-> @@ -3577,6 +3593,8 @@ int btrfs_remove_dev_extents(struct btrfs_trans_han=
-dle *trans, struct btrfs_chun
->                         mutex_lock(&fs_info->chunk_mutex);
->                         btrfs_device_set_bytes_used(device,
->                                         device->bytes_used - dev_extent_l=
-en);
-> +                       if (!reusable)
-> +                               device->pending_free_bytes +=3D dev_exten=
-t_len;
->                         atomic64_add(dev_extent_len, &fs_info->free_chunk=
-_space);
->                         btrfs_clear_space_info_full(fs_info);
->
-> @@ -3696,7 +3714,12 @@ int btrfs_remove_chunk(struct btrfs_trans_handle *=
-trans, u64 chunk_offset)
->                 }
->         }
->
-> -       btrfs_update_per_profile_avail(fs_info);
-> +       /*
-> +        * Otherwise the space of the device extents is still unavailable=
- and
-> +        * the per-profile available space did not change.
-> +        */
-> +       if (dev_extents_reusable_now(trans, map))
-> +               btrfs_update_per_profile_avail(fs_info);
->         mutex_unlock(&fs_info->chunk_mutex);
->         trans->removing_chunk =3D false;
->
-> @@ -5650,16 +5673,23 @@ static int alloc_virtual_chunk(struct btrfs_fs_in=
-fo *fs_info,
->         /* Go through devices to collect their unallocated space. */
->         list_for_each_entry(device, &fs_devices->alloc_list, dev_alloc_li=
-st) {
->                 u64 avail;
-> +               u64 used;
->
->                 if (!test_bit(BTRFS_DEV_STATE_IN_FS_METADATA,
->                                         &device->dev_state) ||
->                     test_bit(BTRFS_DEV_STATE_REPLACE_TGT, &device->dev_st=
-ate))
->                         continue;
->
-> -               if (device->total_bytes > device->bytes_used +
-> -                               device->per_profile_allocated)
-> -                       avail =3D device->total_bytes - device->bytes_use=
-d -
-> -                               device->per_profile_allocated;
-> +               /*
-> +                * Device extents deleted in the running transaction, or =
-in the
-> +                * one being committed, can't be allocated yet, so don't =
-count
-> +                * them as available.
-> +                */
-> +               used =3D device->bytes_used + device->pending_free_bytes =
+Fix this by keeping the space of the deleted device extents out of the
+per-profile available space until find_free_dev_extent() can allocate
+it, which needs both:
+
+- The transaction that deleted the device extents has committed, so
+  they are no longer in the commit root. This is not needed for a chunk
+  allocated in the same transaction.
+- CHUNK_ALLOCATED is cleared for them. That happens when the block
+  group is removed, unless it is frozen for discard (-o discard=sync,
+  zoned mode), FITRIM or scrub, then it happens when it is unfrozen,
+  which can be after the commit.
+
+btrfs_remove_dev_extents() puts the chunk map on a new list,
+fs_info->freed_chunk_maps, and adds the size of its device extents to a
+new per-device counter, pending_free_bytes, that alloc_virtual_chunk()
+counts as used. The map is released, and the per-profile available
+space recomputed, when the second of the two events above happens: at
+the end of the commit of that transaction or of a later one (an fsync
+commit only waits for the previous transaction's super block, so it can
+finish first), or when CHUNK_ALLOCATED is cleared. space_info->full is
+cleared again under the chunk mutex at that point, as a chunk allocation
+that failed meanwhile may have set it. A device replace moves the
+counter and the maps' stripes to the target device, and the list is
+emptied when the mapping tree is freed.
+
+btrfs_remove_chunk() no longer recomputes the per-profile available
+space, as it doesn't change there anymore.
+
+fs_info->free_chunk_space still counts the space right away. Metadata
+overcommit only uses it when the per-profile values are not available
+(zoned mode), and the reclaim heuristics use it as the space that will
+be free.
+
+Reproducer:
+
+  $ cat test.sh
+  #!/bin/bash
+
+  DEV=/dev/sdi
+  MNT=/mnt/sdi
+  SEED=/tmp/seed
+
+  # Seed tree for mkfs --rootdir: 20000 files, 70% of them smaller than
+  # 3000 bytes, so mkfs makes 64 MiB of metadata block groups, about
+  # 60% used.
+  if [ ! -d $SEED ]; then
+      cat > /tmp/gen_seed.py <<'EOF'
+  import os, random, sys
+  root = sys.argv[1]
+  rnd = random.Random(1)
+  text = b"".join(b"line %d of some compressible text\n" % i
+                  for i in range(4096))
+  for d in range(400):
+      path = os.path.join(root, "d%03d" % (d // 20), "d%04d" % d)
+      os.makedirs(path)
+      for f in range(50):
+          if rnd.random() < 0.7:
+              size = rnd.randrange(0, 3000)
+          else:
+              size = rnd.randrange(4096, 160 * 1024)
+          data = text[: size // 2] + os.urandom(size - size // 2)
+          with open(os.path.join(path, "f%02d" % f), "wb") as fp:
+              fp.write(data)
+  EOF
+      python3 /tmp/gen_seed.py $SEED
+      rm -f /tmp/gen_seed.py
+  fi
+
+  mkfs.btrfs -f -b 4G -m single --rootdir $SEED $DEV > /dev/null
+  mount -o noatime $DEV $MNT
+  btrfs filesystem df $MNT | grep Metadata
+  # Only look at kernel messages from this run.
+  start=$(dmesg | wc -l)
+
+  for ((i = 1; i <= 5; i++)); do
+      echo "*** Round $i: filling and emptying the filesystem ***"
+      avail=$(df -B1 --output=avail $MNT | tail -1)
+      fallocate -l $((avail - 128 * 1024 * 1024)) $MNT/fill
+      # This one stops with ENOSPC once the device is full.
+      dd if=/dev/urandom of=$MNT/fill2 bs=1M count=512 2> /dev/null
+      rm -f $MNT/fill $MNT/fill2
+      sync
+      # Let the cleaner remove the empty data block groups.
+      sleep 15
+
+      echo "*** Round $i: 4K random writes with fsync ***"
+      fio --name=f --directory=$MNT --rw=randwrite --bs=4k --size=128M \
+          --fsync=1 --runtime=15 --time_based --output=/dev/null
+      rm -f $MNT/f.*
+
+      msgs=$(dmesg | tail -n +$((start + 1)))
+      if echo "$msgs" | grep -q 'Transaction .* aborted'; then
+          echo "*** Transaction aborted ***"
+          echo "$msgs" | grep -m1 'WARNING: .*__btrfs_free_extent'
+          echo "$msgs" | grep -m1 'Transaction .* aborted'
+          echo "$msgs" | grep -m1 -A1 'space_info METADATA'
+          break
+      fi
+  done
+
+  umount $MNT
+
+DEV must be a device of at least 4 GiB, and python3 and fio are needed.
+Without this patch the transaction aborts in the first round:
+
+  $ ./test.sh
+  Metadata, single: total=64.00MiB, used=38.62MiB
+  *** Round 1: filling and emptying the filesystem ***
+  *** Round 1: 4K random writes with fsync ***
+  fio: io_u error on file /mnt/sdi/f.0.0: No space left on device: (...)
+  rm: cannot remove '/mnt/sdi/f.0.0': Read-only file system
+  *** Transaction aborted ***
+  WARNING: extent-tree.c:3429 at __btrfs_free_extent.isra.0+0x1fb/0xd50 [btrfs], CPU#1: fio/25659
+  BTRFS error (device sdi state A): Transaction 20 aborted (-ENOSPC)
+  BTRFS info (device sdi state A): space_info METADATA (sub-group id 0) has -16908288 free, is full
+  BTRFS info (device sdi state A): space_info total=67108864, used=40812544, pinned=26001408, reserved=294912, may_use=16908288, readonly=0 zone_unusable=0
+
+With this patch all 5 rounds complete, and the metadata space_info gets
+a new block group instead.
+
+On 7.3.5 with 8 GiB gp3 EBS volumes, on x86_64 and arm64, with default
+mount options and with -o discard=sync, the script aborted the
+transaction in the first round in all 16 runs without this patch, and
+in none of 16 runs with it.
+
+Signed-off-by: Umut Ulas Aydin <uaydin@amazon.de>
+---
+Changes in v4, for the review of v3 by Sashiko:
+- Track the space per removed chunk instead of per device, and count it
+  as available only once find_free_dev_extent() can allocate it: after
+  the commit of the transaction that deleted the device extents, and
+  after CHUNK_ALLOCATED is cleared, which for a block group frozen by
+  discard, FITRIM or scrub only happens when it is unfrozen. This
+  replaces the checks for discard=sync and zoned mode, so a remount
+  can't make them disagree, and an fsync commit that finishes before the
+  previous transaction's discards can no longer count the space of its
+  still frozen block groups.
+- For a chunk allocated in the same transaction, count the space only
+  once CHUNK_ALLOCATED is cleared, not before btrfs_remove_block_group().
+- Clear space_info->full again under the chunk mutex when the space
+  becomes available, so a chunk allocation that failed meanwhile can't
+  leave it set.
+- Take the chunk mutex in the abort path.
+- Move the counted space to the target device when a device replace
+  finishes.
+
+Tested on 7.3.5 on x86_64 and arm64 with the script above, with default
+mount options and with -o discard=sync: without the patch every run
+aborted in the first round (4 runs), with it none did (16 runs).
+
+To check the accounting, bpftrace read pending_free_bytes of every
+device and the list of chunk maps when unmounting, after removing about
+40 chunks while running fio with fsync, in five cases: default mount
+options, -o discard=sync, fstrim in a loop, scrub in a loop, and a
+device replace (3 runs). Every counter was back to 0 and the list was
+empty. After a "btrfs device remove" that failed with ENOSPC, nothing
+was left counted on the device either.
+
+The quick, enospc, volume, replace and balance groups of fstests on
+x86_64 show no new failures compared to the kernel without the patch.
+
+v3: https://lore.kernel.org/linux-btrfs/20261217132256.3333620-1-uaydin@amazon.de/
+v2: https://lore.kernel.org/linux-btrfs/20261216143519.2744134-1-uaydin@amazon.de/
+v1: https://lore.kernel.org/linux-btrfs/20261216130322.1542973-1-uaydin@amazon.de/
+
+ fs/btrfs/block-group.c |   5 +-
+ fs/btrfs/dev-replace.c |   1 +
+ fs/btrfs/disk-io.c     |   7 ++
+ fs/btrfs/fs.h          |   2 +
+ fs/btrfs/relocation.c  |   1 +
+ fs/btrfs/transaction.c |   9 ++-
+ fs/btrfs/volumes.c     | 159 ++++++++++++++++++++++++++++++++++++++---
+ fs/btrfs/volumes.h     |  38 ++++++++++
+ 8 files changed, 212 insertions(+), 10 deletions(-)
+
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 3c8230e629f08..4eea8adbc4418 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1337,8 +1337,10 @@ int btrfs_remove_block_group(struct btrfs_trans_handle *trans,
+ 	remove_map = (atomic_read(&block_group->frozen) == 0);
+ 	spin_unlock(&block_group->lock);
+ 
+-	if (remove_map)
++	if (remove_map) {
+ 		btrfs_remove_chunk_map(fs_info, map);
++		btrfs_release_unallocated_dev_extents(fs_info, map);
++	}
+ 
+ out:
+ 	/* Once for the lookup reference */
+@@ -4482,6 +4484,7 @@ void btrfs_unfreeze_block_group(struct btrfs_block_group *block_group)
+ 		ASSERT(map);
+ 
+ 		btrfs_remove_chunk_map(fs_info, map);
++		btrfs_release_unallocated_dev_extents(fs_info, map);
+ 
+ 		/* Once for our lookup reference. */
+ 		btrfs_free_chunk_map(map);
+diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
+index 8516227c01fe6..bf9fbb3621c3b 100644
+--- a/fs/btrfs/dev-replace.c
++++ b/fs/btrfs/dev-replace.c
+@@ -959,6 +959,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 		btrfs_dev_replace_update_device_in_mapping_tree(fs_info,
+ 								src_device,
+ 								tgt_device);
++		btrfs_move_freed_dev_extents(fs_info, src_device, tgt_device);
+ 	} else {
+ 		if (scrub_ret != -ECANCELED)
+ 			btrfs_err(fs_info,
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 20302219fa4e9..8486478b814db 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -2887,6 +2887,7 @@ void btrfs_init_fs_info(struct btrfs_fs_info *fs_info)
+ 	INIT_LIST_HEAD(&fs_info->space_info);
+ 	INIT_LIST_HEAD(&fs_info->tree_mod_seq_list);
+ 	INIT_LIST_HEAD(&fs_info->unused_bgs);
++	INIT_LIST_HEAD(&fs_info->freed_chunk_maps);
+ 	INIT_LIST_HEAD(&fs_info->reclaim_bgs);
+ 	INIT_LIST_HEAD(&fs_info->fully_remapped_bgs);
+ 	INIT_LIST_HEAD(&fs_info->zone_active_bgs);
+@@ -4986,6 +4987,12 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
+ 				 post_commit_list) {
+ 		list_del_init(&dev->post_commit_list);
+ 	}
++	/*
++	 * The transaction will not commit, and nothing allocates chunks after
++	 * an abort. Release the device extents it deleted, the chunk maps of
++	 * block groups that are still frozen are released when unfrozen.
++	 */
++	btrfs_release_committed_dev_extents(fs_info, cur_trans->transid);
+ 
+ 	while (!list_empty(&cur_trans->switch_commits)) {
+ 		struct btrfs_root *root;
+diff --git a/fs/btrfs/fs.h b/fs/btrfs/fs.h
+index de6ddb4745846..58a613937a42d 100644
+--- a/fs/btrfs/fs.h
++++ b/fs/btrfs/fs.h
+@@ -616,6 +616,8 @@ struct btrfs_fs_info {
+ 	struct mutex transaction_kthread_mutex;
+ 	struct mutex cleaner_mutex;
+ 	struct mutex chunk_mutex;
++	/* See struct btrfs_chunk_map::freed_list, protected by chunk_mutex. */
++	struct list_head freed_chunk_maps;
+ 	struct mutex remap_mutex;
+ 
+ 	/*
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index 4f8deaeab321b..591472011d16f 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -4877,6 +4877,7 @@ int btrfs_last_identity_remap_gone(struct btrfs_chunk_map *chunk_map,
+ 	write_lock(&trans->fs_info->mapping_tree_lock);
+ 	btrfs_chunk_map_device_clear_bits(chunk_map, CHUNK_ALLOCATED);
+ 	write_unlock(&trans->fs_info->mapping_tree_lock);
++	btrfs_release_unallocated_dev_extents(trans->fs_info, chunk_map);
+ 
+ 	btrfs_remove_bg_from_sinfo(bg);
+ 
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index df3a3c78e6810..d5543250ed90f 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -2635,8 +2635,15 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 	if (unlikely(ret))
+ 		goto scrub_continue;
+ 
+-	if (test_bit(BTRFS_TRANS_HAVE_FREE_BGS, &cur_trans->flags))
++	if (test_bit(BTRFS_TRANS_HAVE_FREE_BGS, &cur_trans->flags)) {
+ 		btrfs_clear_space_info_full(fs_info);
++		/*
++		 * The device extents deleted in this transaction are no longer
++		 * in the commit root, let metadata overcommit count their space
++		 * unless their block group is still frozen.
++		 */
++		btrfs_release_committed_dev_extents(fs_info, cur_trans->transid);
++	}
+ 
+ 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
+ 
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index e7d3f7dd18a67..41a02b7af8c29 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -3551,6 +3551,20 @@ int btrfs_remove_dev_extents(struct btrfs_trans_handle *trans, struct btrfs_chun
+ 	u64 dev_extent_len = 0;
+ 	int i, ret = 0;
+ 
++	/* Keep the space counted as used until it can be allocated again. */
++	if (map->num_stripes > 0) {
++		mutex_lock(&fs_info->chunk_mutex);
++		ASSERT(list_empty(&map->freed_list));
++		/* Device extents of this transaction aren't in the commit root. */
++		map->freed_transid = (map->alloc_transid == trans->transid) ?
++				     0 : trans->transid;
++		map->freed_stripes = 0;
++		map->freed_alloc = true;
++		refcount_inc(&map->refs);
++		list_add_tail(&map->freed_list, &fs_info->freed_chunk_maps);
++		mutex_unlock(&fs_info->chunk_mutex);
++	}
 +
-> +                      device->committing_free_bytes +
-> +                      device->per_profile_allocated;
-> +               if (device->total_bytes > used)
-> +                       avail =3D device->total_bytes - used;
->                 else
->                         avail =3D 0;
->
-> @@ -6192,6 +6222,7 @@ struct btrfs_chunk_map *btrfs_alloc_chunk_map(int n=
-um_stripes, gfp_t gfp)
->
->         refcount_set(&map->refs, 1);
->         RB_CLEAR_NODE(&map->rb_node);
-> +       map->alloc_transid =3D 0;
->
->         /*
->          * Initialize the default stripe len, selftests and some other ca=
-ll
-> @@ -6233,6 +6264,7 @@ static struct btrfs_block_group *create_chunk(struc=
-t btrfs_trans_handle *trans,
->         map->start =3D start;
->         map->chunk_len =3D ctl->chunk_size;
->         map->dev_extent_size =3D ctl->dev_extent_size;
-> +       map->alloc_transid =3D trans->transid;
->         map->on_disk_type =3D type;
->         map->sub_stripes =3D ctl->sub_stripes;
->         map->num_stripes =3D ctl->num_stripes;
-> @@ -7931,6 +7963,9 @@ static void fill_device_from_item(struct extent_buf=
-fer *leaf,
->         device->commit_total_bytes =3D device->disk_total_bytes;
->         device->bytes_used =3D btrfs_device_bytes_used(leaf, dev_item);
->         device->commit_bytes_used =3D device->bytes_used;
-> +       /* The device may be cached from an earlier mount. */
-> +       device->pending_free_bytes =3D 0;
-> +       device->committing_free_bytes =3D 0;
->         device->type =3D btrfs_device_type(leaf, dev_item);
->         device->io_align =3D btrfs_device_io_align(leaf, dev_item);
->         device->io_width =3D btrfs_device_io_width(leaf, dev_item);
-> @@ -8790,10 +8825,55 @@ void btrfs_commit_device_sizes(struct btrfs_trans=
-action *trans)
->                 list_del_init(&curr->post_commit_list);
->                 curr->commit_total_bytes =3D curr->disk_total_bytes;
->                 curr->commit_bytes_used =3D curr->bytes_used;
-> +               /*
-> +                * The device extents deleted in this transaction stay
-> +                * unavailable until btrfs_release_committed_dev_extents(=
-) at the
-> +                * end of the commit.
-> +                */
-> +               if (curr->pending_free_bytes) {
-> +                       curr->committing_free_bytes +=3D curr->pending_fr=
-ee_bytes;
-> +                       curr->committing_free_transid =3D trans->transid;
-> +                       curr->pending_free_bytes =3D 0;
-> +               }
->         }
->         mutex_unlock(&trans->fs_info->chunk_mutex);
->  }
->
-> +/*
-> + * Called at the end of the commit of transaction @transid, after
-> + * btrfs_finish_extent_commit() has unfrozen the deleted block groups an=
-d
-> + * space_info->full has been cleared: the space of the device extents de=
-leted
-> + * in that transaction can now be allocated, so count it as available ag=
-ain.
-> + *
-> + * If a later transaction already handed over its own deleted device ext=
-ents
-> + * (an fsync commit only waits for the previous transaction's super bloc=
-k),
-> + * committing_free_transid is that transaction's, and all of the device'=
-s
-> + * bytes are released at the end of its commit.
-> + */
-> +void btrfs_release_committed_dev_extents(struct btrfs_fs_info *fs_info, =
-u64 transid)
-> +{
-> +       struct btrfs_device *device;
-> +       bool released =3D false;
-> +
-> +       mutex_lock(&fs_info->chunk_mutex);
-> +       /*
-> +        * Not only the alloc_list: a device that is being removed is off=
- it,
-> +        * and goes back on it if the removal fails.
-> +        */
-> +       rcu_read_lock();
-> +       list_for_each_entry_rcu(device, &fs_info->fs_devices->devices, de=
-v_list) {
-> +               if (device->committing_free_bytes &&
-> +                   device->committing_free_transid =3D=3D transid) {
-> +                       device->committing_free_bytes =3D 0;
-> +                       released =3D true;
-> +               }
-> +       }
-> +       rcu_read_unlock();
-> +       if (released)
-> +               btrfs_update_per_profile_avail(fs_info);
-> +       mutex_unlock(&fs_info->chunk_mutex);
-> +}
-> +
->  /*
->   * Multiplicity factor for simple profiles: DUP, RAID1-like and RAID10.
->   */
-> diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
-> index 3ccb0e0a271e8..e0f98f4d89ea2 100644
-> --- a/fs/btrfs/volumes.h
-> +++ b/fs/btrfs/volumes.h
-> @@ -182,6 +182,24 @@ struct btrfs_device {
->         /* bytes used on the current transaction */
->         u64 commit_bytes_used;
->
-> +       /*
-> +        * Bytes of device extents deleted in the running transaction. Th=
-ey are
-> +        * still in the commit root of the device tree, which is what the=
- chunk
-> +        * allocator searches, so they can't be allocated again until the
-> +        * transaction commits. Protected by the chunk mutex.
-> +        */
-> +       u64 pending_free_bytes;
-> +       /*
-> +        * Bytes of device extents deleted in the transaction that is bei=
-ng
-> +        * committed (committing_free_transid). They stay unavailable unt=
-il
-> +        * that commit has finished: after the commit roots are switched,
-> +        * deleted block groups may still be frozen for discard, and
-> +        * space_info->full is only cleared at the end. Protected by the =
-chunk
-> +        * mutex.
-> +        */
-> +       u64 committing_free_bytes;
-> +       u64 committing_free_transid;
-> +
->         /* Bio used for flushing device barriers */
->         struct bio flush_bio;
->         struct completion flush_wait;
-> @@ -643,6 +661,8 @@ struct btrfs_chunk_map {
->         u16 verified_stripes;
->         u8 stripe_shift;
->         u32 stripe_len;
-> +       /* Transaction that allocated the chunk, 0 if read from disk. */
-> +       u64 alloc_transid;
->         struct btrfs_io_stripe stripes[];
->  };
->
-> @@ -904,6 +924,7 @@ static inline void btrfs_fs_devices_dec_holding(struc=
-t btrfs_fs_devices *fs_devi
->  }
->
->  void btrfs_commit_device_sizes(struct btrfs_transaction *trans);
-> +void btrfs_release_committed_dev_extents(struct btrfs_fs_info *fs_info, =
-u64 transid);
->
->  struct list_head * __attribute_const__ btrfs_get_fs_uuids(void);
->  bool btrfs_check_rw_degradable(struct btrfs_fs_info *fs_info,
->
-> base-commit: e662aa1b78fdb0fe0e664dd1692c75f1525565e8
-> --
-> 2.50.1
->
->
+ 	/*
+ 	 * First delete the device extent items from the devices btree.
+ 	 * We take the device_list_mutex to avoid racing with the finishing phase
+@@ -3573,8 +3587,8 @@ int btrfs_remove_dev_extents(struct btrfs_trans_handle *trans, struct btrfs_chun
+ 			return ret;
+ 		}
+ 
++		mutex_lock(&fs_info->chunk_mutex);
+ 		if (device->bytes_used > 0) {
+-			mutex_lock(&fs_info->chunk_mutex);
+ 			btrfs_device_set_bytes_used(device,
+ 					device->bytes_used - dev_extent_len);
+ 			atomic64_add(dev_extent_len, &fs_info->free_chunk_space);
+@@ -3584,9 +3598,10 @@ int btrfs_remove_dev_extents(struct btrfs_trans_handle *trans, struct btrfs_chun
+ 				list_add_tail(&device->post_commit_list,
+ 					      &trans->transaction->dev_update_list);
+ 			}
+-
+-			mutex_unlock(&fs_info->chunk_mutex);
+ 		}
++		device->pending_free_bytes += map->dev_extent_size;
++		map->freed_stripes++;
++		mutex_unlock(&fs_info->chunk_mutex);
+ 	}
+ 	mutex_unlock(&fs_devices->device_list_mutex);
+ 
+@@ -3696,7 +3711,10 @@ int btrfs_remove_chunk(struct btrfs_trans_handle *trans, u64 chunk_offset)
+ 		}
+ 	}
+ 
+-	btrfs_update_per_profile_avail(fs_info);
++	/*
++	 * No need to update the per-profile available space: the space of the
++	 * device extents is still counted in pending_free_bytes.
++	 */
+ 	mutex_unlock(&fs_info->chunk_mutex);
+ 	trans->removing_chunk = false;
+ 
+@@ -5650,16 +5668,21 @@ static int alloc_virtual_chunk(struct btrfs_fs_info *fs_info,
+ 	/* Go through devices to collect their unallocated space. */
+ 	list_for_each_entry(device, &fs_devices->alloc_list, dev_alloc_list) {
+ 		u64 avail;
++		u64 used;
+ 
+ 		if (!test_bit(BTRFS_DEV_STATE_IN_FS_METADATA,
+ 					&device->dev_state) ||
+ 		    test_bit(BTRFS_DEV_STATE_REPLACE_TGT, &device->dev_state))
+ 			continue;
+ 
+-		if (device->total_bytes > device->bytes_used +
+-				device->per_profile_allocated)
+-			avail = device->total_bytes - device->bytes_used -
+-				device->per_profile_allocated;
++		/*
++		 * Deleted device extents that can't be allocated yet are not
++		 * available either.
++		 */
++		used = device->bytes_used + device->pending_free_bytes +
++		       device->per_profile_allocated;
++		if (device->total_bytes > used)
++			avail = device->total_bytes - used;
+ 		else
+ 			avail = 0;
+ 
+@@ -6192,6 +6215,8 @@ struct btrfs_chunk_map *btrfs_alloc_chunk_map(int num_stripes, gfp_t gfp)
+ 
+ 	refcount_set(&map->refs, 1);
+ 	RB_CLEAR_NODE(&map->rb_node);
++	map->alloc_transid = 0;
++	INIT_LIST_HEAD(&map->freed_list);
+ 
+ 	/*
+ 	 * Initialize the default stripe len, selftests and some other call
+@@ -6233,6 +6258,7 @@ static struct btrfs_block_group *create_chunk(struct btrfs_trans_handle *trans,
+ 	map->start = start;
+ 	map->chunk_len = ctl->chunk_size;
+ 	map->dev_extent_size = ctl->dev_extent_size;
++	map->alloc_transid = trans->transid;
+ 	map->on_disk_type = type;
+ 	map->sub_stripes = ctl->sub_stripes;
+ 	map->num_stripes = ctl->num_stripes;
+@@ -6556,6 +6582,22 @@ void btrfs_mapping_tree_free(struct btrfs_fs_info *fs_info)
+ 		cond_resched_rwlock_write(&fs_info->mapping_tree_lock);
+ 	}
+ 	write_unlock(&fs_info->mapping_tree_lock);
++
++	/*
++	 * Chunk maps of removed chunks can still be on the list after an error,
++	 * for example if their block group could not be removed. The devices'
++	 * pending_free_bytes are reset when the device items are read at mount.
++	 */
++	mutex_lock(&fs_info->chunk_mutex);
++	while (!list_empty(&fs_info->freed_chunk_maps)) {
++		struct btrfs_chunk_map *map;
++
++		map = list_first_entry(&fs_info->freed_chunk_maps,
++				       struct btrfs_chunk_map, freed_list);
++		list_del_init(&map->freed_list);
++		btrfs_free_chunk_map(map);
++	}
++	mutex_unlock(&fs_info->chunk_mutex);
+ }
+ 
+ static int btrfs_chunk_map_num_copies(const struct btrfs_chunk_map *map)
+@@ -7931,6 +7973,8 @@ static void fill_device_from_item(struct extent_buffer *leaf,
+ 	device->commit_total_bytes = device->disk_total_bytes;
+ 	device->bytes_used = btrfs_device_bytes_used(leaf, dev_item);
+ 	device->commit_bytes_used = device->bytes_used;
++	/* The device may be cached from an earlier mount. */
++	device->pending_free_bytes = 0;
+ 	device->type = btrfs_device_type(leaf, dev_item);
+ 	device->io_align = btrfs_device_io_align(leaf, dev_item);
+ 	device->io_width = btrfs_device_io_width(leaf, dev_item);
+@@ -8794,6 +8838,105 @@ void btrfs_commit_device_sizes(struct btrfs_transaction *trans)
+ 	mutex_unlock(&trans->fs_info->chunk_mutex);
+ }
+ 
++/*
++ * Count the space of the deleted device extents of @map as available again and
++ * drop the map from fs_info->freed_chunk_maps. The caller must then call
++ * update_freed_space_avail().
++ */
++static void release_freed_chunk_map(struct btrfs_chunk_map *map)
++{
++	for (int i = 0; i < map->freed_stripes; i++)
++		map->stripes[i].dev->pending_free_bytes -= map->dev_extent_size;
++	list_del_init(&map->freed_list);
++	btrfs_free_chunk_map(map);
++}
++
++static void update_freed_space_avail(struct btrfs_fs_info *fs_info)
++{
++	lockdep_assert_held(&fs_info->chunk_mutex);
++
++	/*
++	 * A chunk allocation that failed before the space became allocatable
++	 * may have set space_info->full after it was last cleared. Clear it
++	 * under the chunk mutex, as btrfs_chunk_alloc() sets it, so that a
++	 * metadata chunk can be allocated from the space counted as available
++	 * now.
++	 */
++	btrfs_clear_space_info_full(fs_info);
++	btrfs_update_per_profile_avail(fs_info);
++}
++
++/*
++ * Called at the end of the commit of transaction @transid, and when it aborts:
++ * the device extents deleted in it are no longer in the commit root of the
++ * device tree. Neither are those deleted in earlier transactions, even if their
++ * commit hasn't finished yet (an fsync commit only waits for the previous
++ * transaction's super block), because a transaction can only start once the
++ * previous one has switched its commit roots.
++ */
++void btrfs_release_committed_dev_extents(struct btrfs_fs_info *fs_info, u64 transid)
++{
++	struct btrfs_chunk_map *map;
++	struct btrfs_chunk_map *tmp;
++	bool released = false;
++
++	mutex_lock(&fs_info->chunk_mutex);
++	list_for_each_entry_safe(map, tmp, &fs_info->freed_chunk_maps, freed_list) {
++		if (map->freed_transid > transid)
++			continue;
++		map->freed_transid = 0;
++		if (!map->freed_alloc) {
++			release_freed_chunk_map(map);
++			released = true;
++		}
++	}
++	if (released)
++		update_freed_space_avail(fs_info);
++	mutex_unlock(&fs_info->chunk_mutex);
++}
++
++/*
++ * Called after CHUNK_ALLOCATED was cleared for the device extents of @map,
++ * which happens when its chunk map is removed from the mapping tree.
++ */
++void btrfs_release_unallocated_dev_extents(struct btrfs_fs_info *fs_info,
++					   struct btrfs_chunk_map *map)
++{
++	mutex_lock(&fs_info->chunk_mutex);
++	if (!list_empty(&map->freed_list)) {
++		map->freed_alloc = false;
++		if (map->freed_transid == 0) {
++			release_freed_chunk_map(map);
++			update_freed_space_avail(fs_info);
++		}
++	}
++	mutex_unlock(&fs_info->chunk_mutex);
++}
++
++/*
++ * Called when a device replace finishes: the target device takes over the
++ * deleted device extents of the source device that can't be allocated yet.
++ * Chunk maps that are still in the mapping tree were already updated.
++ */
++void btrfs_move_freed_dev_extents(struct btrfs_fs_info *fs_info,
++				  struct btrfs_device *srcdev,
++				  struct btrfs_device *tgtdev)
++{
++	struct btrfs_chunk_map *map;
++
++	lockdep_assert_held(&fs_info->chunk_mutex);
++
++	write_lock(&fs_info->mapping_tree_lock);
++	list_for_each_entry(map, &fs_info->freed_chunk_maps, freed_list) {
++		for (int i = 0; i < map->freed_stripes; i++)
++			if (map->stripes[i].dev == srcdev)
++				map->stripes[i].dev = tgtdev;
++	}
++	write_unlock(&fs_info->mapping_tree_lock);
++	tgtdev->pending_free_bytes += srcdev->pending_free_bytes;
++	srcdev->pending_free_bytes = 0;
++}
++
+ /*
+  * Multiplicity factor for simple profiles: DUP, RAID1-like and RAID10.
+  */
+diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
+index 3ccb0e0a271e8..a95ad2fc596e9 100644
+--- a/fs/btrfs/volumes.h
++++ b/fs/btrfs/volumes.h
+@@ -182,6 +182,13 @@ struct btrfs_device {
+ 	/* bytes used on the current transaction */
+ 	u64 commit_bytes_used;
+ 
++	/*
++	 * Bytes of deleted device extents that the chunk allocator can't use
++	 * yet, see struct btrfs_chunk_map::freed_list. Protected by the chunk
++	 * mutex.
++	 */
++	u64 pending_free_bytes;
++
+ 	/* Bio used for flushing device barriers */
+ 	struct bio flush_bio;
+ 	struct completion flush_wait;
+@@ -643,6 +650,31 @@ struct btrfs_chunk_map {
+ 	u16 verified_stripes;
+ 	u8 stripe_shift;
+ 	u32 stripe_len;
++	/* Transaction that allocated the chunk, 0 if read from disk. */
++	u64 alloc_transid;
++	/*
++	 * Once btrfs_remove_dev_extents() deleted the device extents of the
++	 * chunk, the map is on fs_info->freed_chunk_maps until the chunk
++	 * allocator can use their space again, and until then the space is
++	 * counted in pending_free_bytes of the stripes' devices. That needs
++	 * both:
++	 *
++	 * - The transaction that deleted the device extents (freed_transid)
++	 *   has committed, because find_free_dev_extent() searches the commit
++	 *   root of the device tree. Not needed if the chunk was allocated in
++	 *   the same transaction, then freed_transid is 0.
++	 * - CHUNK_ALLOCATED is cleared for the device extents (freed_alloc is
++	 *   false). Usually that happens when the block group is removed, but
++	 *   a block group frozen for discard, trim or scrub keeps its chunk map
++	 *   until it is unfrozen.
++	 *
++	 * Protected by the chunk mutex.
++	 */
++	struct list_head freed_list;
++	u64 freed_transid;
++	/* Number of stripes counted in pending_free_bytes. */
++	u16 freed_stripes;
++	bool freed_alloc;
+ 	struct btrfs_io_stripe stripes[];
+ };
+ 
+@@ -904,6 +936,12 @@ static inline void btrfs_fs_devices_dec_holding(struct btrfs_fs_devices *fs_devi
+ }
+ 
+ void btrfs_commit_device_sizes(struct btrfs_transaction *trans);
++void btrfs_release_committed_dev_extents(struct btrfs_fs_info *fs_info, u64 transid);
++void btrfs_release_unallocated_dev_extents(struct btrfs_fs_info *fs_info,
++					   struct btrfs_chunk_map *map);
++void btrfs_move_freed_dev_extents(struct btrfs_fs_info *fs_info,
++				  struct btrfs_device *srcdev,
++				  struct btrfs_device *tgtdev);
+ 
+ struct list_head * __attribute_const__ btrfs_get_fs_uuids(void);
+ bool btrfs_check_rw_degradable(struct btrfs_fs_info *fs_info,
+
+base-commit: e662aa1b78fdb0fe0e664dd1692c75f1525565e8
+-- 
+2.50.1
+

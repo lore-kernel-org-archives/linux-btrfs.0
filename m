@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480807;
-	b=5f7COlyyU0rNsJph6KmHZYQm5L9XzBW8RNJsbmpk1LPCoAc7eUsQV46ncGVPJsSFgZeR
-	 U1ZilecTvZx78T8XSrSZmj4sW7mxxW+CPgOAtCfWZghowOTQYjX3V9SUxs9IfNfrGR39A
-	 Bz9l9B4lAV69SXAXMcetoj4zwuZzzhbbPI2BoueYXtTdT3bydk8cxrhbxUp+IncFsiEJV
-	 C4OR2Sqk9FSEX0ilaCCFNYW9GwmRU9x42TZViqR70qzLVIFuEho4xZyOhkPL4iprNK17t
-	 TiZw/iwZe20nQMzzA/ZsHRHBPwYsnJQhDeSkxZoinnnIStGWNZNQ2fUcvhmcBh8Jj0Q==
+	t=1797497432;
+	b=eNUuEesqUvzcTWDovM1i9MSQJDxst3vIt2LUbF606Y+/A+04S+AM+YyRYzLW5xOrzmr4
+	 1yGQxdVrBz66gwwQY7BIfnD4HY3zUmge52LaWMc/W6Al31dgTPwULnfyiYSq3ZslWFM4z
+	 Fs3eCbOphdGaXwYVWjpgPdBKFXnuDUiTbPqJ9qJsNuZqcsboIHWxg5CathXa8UIvEhh57
+	 /21p/4I4/KJtfDGZV0NF5YiZF9ZPvTYxTizpvUbytnOKYMcqmWMI11gptpJIBaCOnfXNh
+	 GAkiGnScPWOrR2nuColbju1+uIOuRDHhX80XZTCh/iD6UxHwpSHthCyoE9zJeZl8N0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480807;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
-	b=HSqQ+E11DOauFuk95Il/XEPv9EGejeKzCFAGQt8gPHey81XldCVxsyhJsLmrpPSyED3O
-	 lXBQC3Fdb/3R8gkFqHV+kfD3Iw9iSHgT6+TDSiBRV1MGuECaHAsQBsYDGv0QHLcSL3PLn
-	 LOkcbNcXPj1LracUYfZ8E4HpMC9XO3cpwdu3mcfovqp0WnJn+LnwK322Cy26rVpC7hAly
-	 PXQuwsi/N5GIAxIjRULjABv3xC+k4uhDV6K5sqWKt3WuES8Vua8n9a8GcGqAEJiVJa/BR
-	 VPOEifMTa1ZtRduLZNfb+XwyZkkip2ToOxu9Pe8KU1/NlydXh36/4Bm3LWhIijlqj8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497432;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oqPIJdNfAuD4ncCwBcLHhJX5WbOz4g4Z41+8+rGjSKk=;
+	b=qli4Q7BQAiJ97AuM+DiXELDroUNq+Pb79emu65oWYIFzY3Um6+TcYBiKXQivT5CUyunQ
+	 0sOV/FbQ1+CNd22kIVq8hdrULfy6oOqFSGxc4R9sh3qZqsYN38Jo7zePVZ/fLCULOfp4r
+	 T6Oku0Gj97vGyU0CoQS1e+xUpPuseYeH/QGP4TvOaie5SH06LQoq1mE8Uef5x1IT/IpyL
+	 ByTinTmOjQuYJmzZ4sSRa+6PAZsqiPIs1K0Rc6forIxAMgX45ZTvtaIovfaoUXoRtHSTc
+	 WmRqohQ4I3OVOPaDWOdYIh1Ge9zlGrImq8y3WCRzdcDH/X9C0mp4gLB9dlJ3kIU6Ltw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ;
-	arc=none smtp.remote-ip=91.218.175.195
-Received: from mta0.migadu.com (out-195.mta0.migadu.com [91.218.175.195])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCO35AjH;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C2D606A320
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 04:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C2D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F93D606A681
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 08:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F93D606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ
-X-Envelope-To: linux-btrfs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797480804; v=1; x=1798085604;
- b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
- 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
- u9ScctVvsW2D0EuXuF2GBvqk=
-X-Envelope-To: linux-btrfs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
-	Thu, 17 Dec 2026 04:13:23 +0000
-X-Mizu-Trace-ID: 931437447141a998
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCO35AjH
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so798741c88.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 00:50:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797497431; x=1798102231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oqPIJdNfAuD4ncCwBcLHhJX5WbOz4g4Z41+8+rGjSKk=;
+        b=FCO35AjHeWf52yJSG1o0FtrjzxCjPVZwhiV4BvqZ56BJby08YV/1cTaYae9rGuq0pS
+         EEs3qJTuAmwkEk0Mgq/R57umFdZTJPz+LgdH4I8jRoUyjCvKvYjqcQkdXd2IJkxcHhQo
+         RYq5b5pUYwdoogUNI34zMT1DrntyeIDCL9P9Eg3mR/mhba82cb0v2Gg1pGXFpQ9WcRJ4
+         /mG5b7NechBGkvcOnFZ2Zu5qh/datghRd1ybVK+GPwMxAgJoEheS8fqZRiaSkQ0UGCuh
+         yKva22vgQbWFPpqan4tb8KZ6yJhP2W1bomiyAPiKQZk5gQGSe7o6NihLj46qhZCW4CLN
+         4vfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797497431; x=1798102231;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oqPIJdNfAuD4ncCwBcLHhJX5WbOz4g4Z41+8+rGjSKk=;
+        b=fGA5bSHWYlnKjZzVxOajjveVbwNxpV7jE5E0fCeTSe02f44kpGdSiGRGYLiYeEg1bf
+         qKjSETx3Cx3RR3iYDctxHsGJ95nknBi6rj6ofOqyO7/ezPUKDVCvFPlNSGFCraAA+Fmv
+         bbHAqTbHxnZKQWno6Q5zLUXOF385ahGiF9n3LV+/LAWhNA3PGjG6S1MBddhNkmPeq7oT
+         aL95yl0VAJGLQHFgrwN6fMF1b18ZAECCkR9oIk437SnxpS2wegXwJXthWzhMMZyEl0Jn
+         LM+omzDx+dMb1fDJTT/9hC1Cj2gBqUWP+nx2RSxaAmPr9SkOmZb0/SY4FhIsr/1rnKUg
+         pzpA==
+X-Forwarded-Encrypted: i=1; AL+hErGnBOexXUTebOJNLVTYO3FgGLZzMeAWclAiBTc1vE7uA2TeNr5+wEtA561Rtmk7/6+UjbQU02b3TT93NA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNl6Zq8OvNdqdji1EfAOvGq04fPYpQGGJqFC48/c2Lt9sxVTdH
+	aaC8nrQjBMcRXewIutu5Uj+po4vEzQliNIxpiAp07OnEf+iQncVBOSVX
+X-Gm-Gg: AZFdTZfcMMi1n39de6LttSqF+X3t5A6UWALlaJUzZJViyegm3TkQCg+j8/b7R56rLNO
+	lBbIr8fL80DeScaw8DOuLYQ0BhiVtF5tbSae3NBPhax1z2sihkzaw7omiYMIyOsQZqiolLupdGM
+	I0bO954HoUtbCWZVdRUp6W5EakW/Lwnh/yGrcxrPGbkJR/GqEp0pSOpYxtI1y3qu3hzr3Vyl8uU
+	fHe7/XUoFX+rNmqJUamVnQcbBKjcgrWFByOzqy2f5IKwRmGTuCeFNenfE6Um7ozlFELnNM+YKa+
+	ntZ/DlQPNTumkCM/dXEPdeLh5iMPMY7We6Ex0rWw+y6U4UkawYeahEm4JhMxH99lRRhudYt0W9V
+	RyJYa61eAUTNd/uSAbGfXNUo7ttI6m427zHXyh8O72eKaiJ1RgLKQxtR4f9grZWTtgc4xAxlQsd
+	snK0hDKnQpfNJJt2wNtjRtxaa7F6u8zU+EkzBB9/rfeRsN3W7IixUeb5jIUF4uk+V9NukB1u6zp
+	80MGyE6hfYp0qgc8SkJ3g+2Fy4YVd9zNZc+8jAyqzVsUWBFP2z6ihUAIKTE+DX/kOpSeJEWk87f
+	xzV0qpXRqhSA5v/NcLQConNu5Ljv12KzeOHADeKbrTpr9Q1sMxkYGll1KasmoE37y/3FTcMHjjV
+	v2jlZrlj8bHRE9LJRceVnSKy7OTOWEyCXPQ4GgFNk5cRmqC1+
+X-Received: by 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1bc0acc866amr1056563c88.12.1797497431340;
+        Thu, 17 Dec 2026 00:50:31 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm16785457c88.14.2026.12.17.00.50.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 00:50:30 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>,
+	linux-btrfs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] btrfs: tree-checker: reject non-dir inode sizes above S64_MAX
+Date: Thu, 17 Dec 2026 16:50:20 +0800
+Message-Id: <20261217085020.68640-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -57,218 +96,90 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-Date: Thu, 17 Dec 2026 12:12:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>,
- Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>,
- Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev,
- linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>,
- Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>,
- Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+check_inode_item() currently skips all validation of the on-disk
+btrfs_inode_item::size field.  Because VFS represents inode->i_size
+as a signed 64-bit loff_t, any non-directory inode item whose unsigned
+64-bit on-disk size exceeds S64_MAX becomes negative when loaded by
+btrfs_read_locked_inode().
 
+For a regular file, this directly breaks the buffered write path:
+during a buffered write, btrfs_dirty_folio() compares the unsigned
+u64 end position with the signed loff_t i_size, converting the negative
+i_size to a large unsigned value so i_size is not updated.  A subsequent
+call to pagecache_isize_extended() then triggers its signed
+WARN_ON(to > inode->i_size):
 
-> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> On 16 Dec 2026, at 22:20, Muchun Song wrote:
->=20
->>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->>>=20
->>> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
->>=20
->> Hi Zi Yan,
->>=20
->> I'd like to understand the semantics of the PG_folio page flag, both
->> currently and in the future.
->>=20
->> Judging by its name, my impression is that it marks whether a page =
-(or
->> a contiguous memory block) is part of a folio. I understand that's =
-not
->> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
->> it will become a general "this page belongs to a folio" marker in the
->> future, or will it remain a specialized flag for a specific subset of
->> folios?
->=20
-> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
-folio was added by
-> willy to represent a chunk of memory managed as a whole (order-0 or
-> compound pages), but as willy converted more and more struct page,
-> we discovered that the initial definition of folio is too broad and
-> wanted to limit it to only rmappable memory, i.e., anonymous memory
-> and pagecache memory and give other kinds of folio different names.
-> More details can be found at: =
-https://kernelnewbies.org/MatthewWilcox/Memdescs.
->=20
-> To answer your question, PG_folio is going to identify rmappable =
-memory
-> only. For other types of pages, we are planning to have different
-> structs for them. For example, we already have struct slab and
-> struct ptdesc, where the former can be a compound page. There will be
-> more struct page types coming.
+  WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x248/0x3b0
+  Call Trace:
+   btrfs_buffered_write+0xf82/0x15f0
+   btrfs_do_write_iter+0x6c2/0x8d0
+   btrfs_file_write_iter+0x28/0x30
+   vfs_write+0x610/0xee0
 
-Thank you very much for sharing.
+More generally, no non-directory inode should carry an on-disk size
+that cannot be represented in a nonnegative loff_t.  Reject such inode
+items in check_inode_item() with -EUCLEAN while continuing to exempt
+directories so legacy filesystems with historical directory i_size
+accounting errors remain mountable.
 
->=20
->>=20
->>> "mm/page-flags: remove PG_private") to identify pages belonging to
->>> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
->>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
->>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->>>=20
->>> It is on top of mm-next-2026-12-16.
->>>=20
->>> It is almost the end of the year, but I would like to push this out, =
-so
->>> that people are aware of the fundamental changes in MM.
->>>=20
->>> Happy New Year! :)
->>>=20
->>> Background and design
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>=20
->>> User-mapped driver/kernel pages have no anon_vma or page-cache =
-mapping for
->>> reverse-mapping walks; calling into rmap only maintains mapcount,
->>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
->>> rmappable-folio invariants in rmap (see the TODO in
->>> __folio_rmap_sanity_checks() in the base tree).
->>>=20
->>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
->>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
-folio
->>=20
->> This is really frustrating. HugeTLB is getting singled out for =
-special
->> treatment again. I haven't looked deeply into the code =
-implementation, so
->> I just wanted to ask: can't we really unify this?
->=20
-> It is the other way around. HugeTLB has its own code path in rmap =
-code,
-> that is why it does not get PG_folio. HugeTLB even does not have
-> PG_large_rmappable set in current code base, so a lot more effort will
-> be required to bring PG_folio, which can be seen as PG_rmappable for
-> any order, to hugetlb.
->=20
-> There were discussions on removing hugetlb special code and merging =
-hugetlb
-> into core-mm, but none got into real code changes. Adding PG_folio
+Tested on v7.4-rc7+ by flipping bit 63 of a regular file's inode size
+in a freshly created mkfs.btrfs image and recalculating the leaf
+CRC32C checksum so metadata csum validation passes: unpatched kernels
+reproduce the pagecache_isize_extended() WARNING (3/3), while the
+patched kernel rejects the corrupt leaf at read time:
 
-This is a wonderful vision.
+  BTRFS critical (device vda): corrupt leaf: root=5 block=5242880
+    slot=4 ino=257, invalid inode size: has 9223372036854775820
+    expect [0, 9223372036854775807]
 
-> to hugetlb in current code base would add more !folio_test_hugetlb()
-> checks in core-mm.
+A matching legacy directory underflow image (0xfffffffffffffff0)
+continues to mount cleanly, and all CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y
+selftests pass.
 
-Again, this is really frustrating.
+Fixes: 496245cac57e ("btrfs: tree-checker: Verify inode item")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+ fs/btrfs/tree-checker.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
->=20
-> Why do you want hugetlb to get PG_folio?
-
-Just curious. Because as you said PG_folio is meant to rmappable memory, =
-but
-hugetlb is also rmappable.
-
-Thanks.
-
->=20
->=20
-> Best Regards,
-> Yan, Zi
-
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index a2aa4013e..70b3fe31d 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -1287,11 +1287,6 @@ static int check_inode_item(struct extent_buffer *leaf,
+ 		return -EUCLEAN;
+ 	}
+ 
+-	/*
+-	 * For size and nbytes it's better not to be too strict, as for dir
+-	 * item its size/nbytes can easily get wrong, but doesn't affect
+-	 * anything in the fs. So here we skip the check.
+-	 */
+ 	mode = btrfs_inode_mode(leaf, iitem);
+ 	if (unlikely(mode & ~valid_mask)) {
+ 		inode_item_err(leaf, slot,
+@@ -1319,6 +1314,17 @@ static int check_inode_item(struct extent_buffer *leaf,
+ 			btrfs_inode_nlink(leaf, iitem));
+ 		return -EUCLEAN;
+ 	}
++	/*
++	 * The on-disk size must fit in a signed loff_t.  Skip directories
++	 * as their size accounting may be incorrect on older filesystems.
++	 * Leave nbytes unchecked for the same compatibility reasons.
++	 */
++	if (unlikely(!S_ISDIR(mode) && btrfs_inode_size(leaf, iitem) > S64_MAX)) {
++		inode_item_err(leaf, slot,
++			       "invalid inode size: has %llu expect [0, %lld]",
++			       btrfs_inode_size(leaf, iitem), S64_MAX);
++		return -EUCLEAN;
++	}
+ 	btrfs_inode_split_flags(btrfs_inode_flags(leaf, iitem), &flags, &ro_flags);
+ 	if (unlikely(flags & ~BTRFS_INODE_FLAG_MASK)) {
+ 		inode_item_err(leaf, slot,
+-- 
+2.53.0
 

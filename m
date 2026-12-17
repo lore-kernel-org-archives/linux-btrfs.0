@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545126;
-	b=Y/S1jy9a9gF6OvczTYWC6YbR/rLzzjrk8N2jnYL7xTu5KSpT1su22VIKVwHp4YQE6GdM
-	 TJlSN8NJq635/u+b9/1++RZB3D2zEZ/MRosG+D1QZjjC1hZaYLvNxTiPVC+oJirTldymt
-	 B2lkrpf1TxRUJcM40VORyKg75kWblrhk9GoSb8NNQYfTAxhpRRs/NIAWeyRSa/F0P7e/r
-	 VjQS3fscnzqXHw5GCgn0+GNu8px4eILkAI8ASVWTBr8ZV3dlz9tmbLKCfsJxTfjfJg3iy
-	 soQAGBHSmsYeMlzyaw/UYRk6B1F2y79vEGGyVNVKQtffYwiZ7xSyxt1dbuvgfSOfXIQ==
+	t=1797546549;
+	b=UGLXkqS/SchY+yJHEAHHkXdmqmsyrVu5y2+ZinMSF7CA7TtNJb0TH3KwuyhkTMO8V6v7
+	 2y/ZWGQI+BsQCXNNPTzPfa8uuuhlGttA3K3fqT4YndefLx7lCBh9tkqAseeA7nHS5ec/t
+	 w1th0vMrHsJM7HKZl2daSuhxS7NdjNnQSU1Qv4onohpCzUPTvOZUWL2FllgOypFr1TOvc
+	 TSJli2EvnnzzmkeF3lIwQNHmF06NFEYLRnYg9XA3L7EVbl2xE3zs8L42dfDhSS29kWcJm
+	 l2IeIUHMDOYstUMmyLQtRYiNpIp7SDgWzYe2DPpnHdW1G1kdXkmjxlMgU4J2dQlK+Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546549;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=3B2YmhZFVbV+ViS5pZxPE3+PvBYoVx02U9bcY+ZipS4=;
-	b=Jz9y3r2zZSQvtHvqQJDREnJJyD9qiyamDaL4JnkJjEl8NjlKWTlS+2yoBkfg5769yLWC
-	 3ufQ/1emJd88jsNHMybyqEoNaKpt40P1VluW1N0SPD2k0eNlI4g5cPmpXXP9Escz2oYIt
-	 yWyj0qBPuygmoZZva2o/qRKOo1dkVNNoA/vm/gV7uTamta2mUwHDIA0lkOg+vnBFC7Zbv
-	 ywXF7n2nLi2AQjIS6PCWulfhB2zILJXy0KNZx/aUcZQT7Zju5aE0lUMFx1d49rR/UCgbw
-	 cpID/VQYAznm3AdUPUtOoR/ebGGu1tThCb6k6O255un0h+n8tcTvLJj685s9/t65V1g==
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=P8ej6kyVKrTdrluKHUS1w5Qynm9n0TYoBVVmnVHYuMk=;
+	b=hV29934wFKQPIJa013liBGauEbU0UYDdx/oNJdlC2cZeUy6cvMBgFiG6R6aCNql9/k0r
+	 d0KX8/c/ePar97oNLo2xhmr91yb9pNgGg662ZikaUUPJSknAIVdyLgi4FHjcndK4umzEH
+	 Ivps09lDAQmfsD5qVSzn6Jb2ZIzbwCYQtOb/5hjDeuPESvBJfzh1qoIifQJVPoE0KjBrp
+	 Tvy1MBuWnSo71aIbITrAZcfYEUj0tWRVbMrfihRMxAVPd1ey6yrw5TKxHufB5m4xSDc/D
+	 X9MnZ8mqaicNOPM49Ygti7gaN1EANjqDHjer5FqDin+/VJwYF+voVp9NYTMKj9WS6MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=skZ9ToVb;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=skZ9ToVb;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jYIQVa0a;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jYIQVa0a;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B582E606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B582E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22DA606A68A
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22DA606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=skZ9ToVb;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=skZ9ToVb
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jYIQVa0a;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jYIQVa0a
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A6A3C1F863
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:05:23 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id C56971FAC9
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:29:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797545123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797546544; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=3B2YmhZFVbV+ViS5pZxPE3+PvBYoVx02U9bcY+ZipS4=;
-	b=skZ9ToVbG+FJxFfaIefiS89SF8259xkEDKBax129+rJkiHgf4wJP9S+5kNJhxkXFPlqO4I
-	bEzdHiLn6VXRfTT1XqkbbRFuIGbG0SjWcE9aOh7AUdRJnd7idl+2XEHXCU3SEwYvjTaowX
-	Q9DUjcb5J5P2gpwEuXJLAlagVuW2cv0=
+	bh=P8ej6kyVKrTdrluKHUS1w5Qynm9n0TYoBVVmnVHYuMk=;
+	b=jYIQVa0agXRMkKPYRCFD0zHxC10tYIX3i635hvGaOoTYmaCTToV0r5uRnux88l4nGi4iJ+
+	0h4JVv0wMfCqJtaKz8cFIYL2c7J2xb7a4DbfJOJJO2Ixv6kQuEPsFiT/5T7fA45JOLNnuJ
+	zyLCq3b4bKq7zWDb2NyYKj9wQcFhe4c=
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=skZ9ToVb
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797545123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797546544; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=3B2YmhZFVbV+ViS5pZxPE3+PvBYoVx02U9bcY+ZipS4=;
-	b=skZ9ToVbG+FJxFfaIefiS89SF8259xkEDKBax129+rJkiHgf4wJP9S+5kNJhxkXFPlqO4I
-	bEzdHiLn6VXRfTT1XqkbbRFuIGbG0SjWcE9aOh7AUdRJnd7idl+2XEHXCU3SEwYvjTaowX
-	Q9DUjcb5J5P2gpwEuXJLAlagVuW2cv0=
+	bh=P8ej6kyVKrTdrluKHUS1w5Qynm9n0TYoBVVmnVHYuMk=;
+	b=jYIQVa0agXRMkKPYRCFD0zHxC10tYIX3i635hvGaOoTYmaCTToV0r5uRnux88l4nGi4iJ+
+	0h4JVv0wMfCqJtaKz8cFIYL2c7J2xb7a4DbfJOJJO2Ixv6kQuEPsFiT/5T7fA45JOLNnuJ
+	zyLCq3b4bKq7zWDb2NyYKj9wQcFhe4c=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 98B5B13408
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:05:22 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BA12913408
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:29:03 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id mYiIOaFcJGumWAAAD6G6ig
+	id qndQBi9iJGs7bwAAD6G6ig
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:05:22 +0000
+	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:29:03 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: tree-checker: validate char/blk/fifo/sock files' size
-Date: Fri, 18 Dec 2026 08:35:03 +1030
-Message-ID: <73144e398669557d0dcc21c415c8d20615ed1db1.1797545101.git.wqu@suse.com>
+Subject: [PATCH v2] btrfs: tree-checker: validate char/blk/fifo/sock files' size
+Date: Fri, 18 Dec 2026 08:58:37 +1030
+Message-ID: <f4d967ed3b8bb33e30cc6bae17e53ab3a42a3294.1797546501.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -85,63 +85,64 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: A6A3C1F863
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RCPT_COUNT_ONE(0.00)[1];
-	ARC_NA(0.00)[];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.com:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	ARC_NA(0.00)[];
 	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	RCVD_COUNT_TWO(0.00)[2];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+]
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
 X-Spam-Level: 
-X-Spam-Score: -12.01
 
-For char/blk/fifo/sock files, they should not have any on-disk file
-extents, thus their size and nbytes should all be zero.
+For char/blk/fifo/sock files, they should not have any data on-disk,
+thus their size should all be zero.
+
+In theory their nbytes should also be zero, but log tree is an
+exception, where nbytes is left untouched.
+So skip the nbytes check for tree-checker.
 
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/tree-checker.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Changelog:
+v2:
+- Drop the nbytes check
+  For log tree the inode's nbytes is not filled intentionally, only size
+  is properly set.
+  Drop the nbytes check to avoid false alerts for log tree blocks.
+---
+ fs/btrfs/tree-checker.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
-index 6ad9fbe7bfdd..bc7dd624f4d3 100644
+index 6ad9fbe7bfdd..ed29444147d4 100644
 --- a/fs/btrfs/tree-checker.c
 +++ b/fs/btrfs/tree-checker.c
-@@ -1373,6 +1373,17 @@ static int check_inode_item(struct extent_buffer *leaf,
+@@ -1373,6 +1373,15 @@ static int check_inode_item(struct extent_buffer *leaf,
  			return -EUCLEAN;
  		}
  	}
 +
 +	if (unlikely((S_ISCHR(mode) || S_ISBLK(mode) || S_ISFIFO(mode) || S_ISSOCK(mode)) &&
-+		     (btrfs_inode_size(leaf, iitem) != 0 ||
-+		      btrfs_inode_nbytes(leaf, iitem) != 0))) {
++		     btrfs_inode_size(leaf, iitem) != 0)) {
 +		inode_item_err(leaf, slot,
-+"invalid inode size and nbytes: size %llu nbytes %llu expect 0 for char/blk/fifo/sock files",
-+			       btrfs_inode_size(leaf, iitem),
-+			       btrfs_inode_nbytes(leaf, iitem));
++	"invalid inode size: size %llu expect 0 for char/blk/fifo/sock files",
++			       btrfs_inode_size(leaf, iitem));
 +		return -EUCLEAN;
 +	}
 +

@@ -1,54 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617613;
-	b=GLRVA87Mt6DbcMlSCVeypVULzTN0ViqCtUcCXQwQiWW/nhZ5/1Zz1W1PJcJ/iu+KpwL5
-	 7mBmlOzbo0n28+xJ+7XQooqa3aE7c+6rc+JqCTJ3eDccM3FRwuDfhLot3h5f+WWLH8YHY
-	 fUlTD3SXwRdt6c2oCIpOaDODxPnha7PiZbMTBO8pYp+/AWDvp4WDt+2fRadD6g2jHj0om
-	 jBC3CS68jRgUsVEuJtE1bfOrsY2eorV8eUb4ed0um7JUoJqGQxBNOEmC5pYTf1QOQgQ3V
-	 8di1GUFPupEoaaEwpu1lOwe2jEGhbh9wrcShEmxtfkjTtABTKbEwyAmylIHpagM25Rg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617613;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=Iue9zA8yzzHdNhVUA2cbZXzItpYpObVK/Yajy3WuhqA=;
-	b=NJQ00+waGd7omCcgFcmRLTEZFWnSBtlJCZXwi60iBiE7ZY4JiF3YuDr7697z5H5JsP8R
-	 uouj+TwIwkV3vRAPww5/sUXRVi3uS3FaKsqOkQz7mhucIHbyMhHYnaP8qNBuW9/7b88sx
-	 NPq9NilyPN2lOL8QzBoKFIZi8UYIJWuRTk8pmjvmeulNlMNK0nbNaOLTpPY6/gzqVgoXF
-	 xpTGv5fEvNCqhudlzpFtysj+tBFsjoS7AxjdmMJW3YdirlCNkn6T3rCiYJgn/zRoK0j6A
-	 nCFqEx+WtYAcM4BGR4RlO4ERotJyuFW8bpfM48KHhlTRqso0f//Hb5g063w5I5TGmrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797618473;
+	b=CdhFCjeCCPrKA7zXya6AvUhqa79phQdH24ELDrJbsvXLNM/5FuHjWtbsiVksR6TURjHs
+	 CUVhWJfzhw2Sprzez7gF57wPM9r/SCsSTASk/No9h8ndsjRoHeqPhC95dL0gld0Q4Pymo
+	 ECRnN6bh/0GyuO0tuJGeLGOgcEaGmxAof4l94w823jDEwg1HNjOF6CfibjFG2VJs8uOm3
+	 ixS42o4ryikki0Iem+68PmpekFjr+pGOBdV4BquK1XE2W6RbMLpleusepn7Scl9vjp0tk
+	 xaelEECfcv+1EwqAZ+DqOqVdmTMdCqD3mi09yLyRnswf8Km5aKCUFliZnjemSWiGkxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
+	b=bhlORfL9NjOfvUCXyw9wsRjgTFDEUnK4g278ChldCTLKKH/UbJaNTmpcrtBBTJcdLuqv
+	 eehH23YOabHTBKVNLqxCzB0pMUYbgMEvprFVO1L3y3ZPIdR6wsyU0UCxvaOoLbv4Mit/V
+	 ocUt251qYdU/0ed2dSF6i2D+HoBNb+KOViXtb0Ng/eTVWHWjGFeQcSjHiIrZ+5bDLbhWG
+	 4/HfYRfB12ohfSghPtJz/hmkPa7NU/XLYpPxFcjyFevb9jSn4BeirkKXVNX9pb8KBcT4j
+	 lGN9cOKmYqC+V/nbcAJQ8xanY8+OI5Afnkr1R9vBUuz4w7EFIwJG7izWS9dO4oU6OOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=er0IiO2b;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=AU8yZi+y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
+Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B798606A336
-	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 18:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B798606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-4c3bb46aaf0so682083b6e.1
-        for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 10:13:32 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617612; x=1798222412;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Iue9zA8yzzHdNhVUA2cbZXzItpYpObVK/Yajy3WuhqA=;
-        b=Pq4wJSSt4YNBV31NLRFZfH71rOCigZHGHMZB5BQjuXqJNm/pAtK3tPAQwoKDlosEL6
-         u2pz8ZefdSma1LPQPoBBNAekYQe8N9AcdvQQonALqXPjHLr1X/BgYVOFkbNvFCOA0KtA
-         f3cSXqDQ3EW0KV0rT2CrdNLCFIkACsyKVAZERFINilz8MylDLVuiqPaiUG8WfaCwmU1B
-         INk4Wej4+3KjwadwAfxtBe3yP2UuU3gxl1wVElA3ZhOgYR5jc6sjgZKWoQEdKgNfgfAC
-         eyg6sYt8i2VqYcJvk6s5jeYAZqoeyW2PsySUnrUuzZwubbL1zLDQxTkIy5R3DFfP6gG4
-         ymkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfQqCUGQTQKKOEkmkOCoMLaE7mNpaqM3yhebgY0z9YUVSQ7RY3MS5R7iIHnznKMjJAY2WVHj1U7N7Rcw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGw4G/hiXEljFZlvWtYwaL10jyuaAYeC0c/tW9l6Es8H1/t5fM6
-	AOR+NNceXGoCJ1+TD1qP3pyhQByvnF42kacz5dykS6bXoYAp5FPFn2VwDiurMtL89ktxXkQCy0u
-	D0MpFNTx42sXrTU7iyCHXyH5f2UDasuCvPU6VaKeP3Ilwora4cRz6A96ypjw=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9A1606A6B1
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 18:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9A1606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=er0IiO2b;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=AU8yZi+y
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1797618474; x=1829154474;
+  h=from:to:cc:subject:date:message-id:
+   content-transfer-encoding:mime-version;
+  bh=H4OgU7PuyeOSmlV5vjeBAFUwSgoXNPun03n/EA6dNIg=;
+  b=er0IiO2badrjxDu8O289aJ+Y44vS15kTwH8Iiz2m96SQylclAe3/oRD3
+   g0NcKz6OKEYc0QVXDmWd45HcEruNhj3AiX3Kbm9RzM5zt9TIBUgVBypTc
+   Vmnj8fHZishTv3qfJzYjiJPEAiwn15Uag0v7gK9/W+G4qBeCuUNw7/Abg
+   X6b8zxpa112OTGAn+n9RcUb8qIzCiEts14wcl8DKWTchQaStNGL9vaa7P
+   DT3Uwck9wXK0IAhcDS6t81EqcY6oB2CqTpVnZIB/9URtV21Ad+5DM8b1q
+   ksnWw0cJDTpYJvl8+R2OwG6baSnwhgIrPV2hhZ6bW3ucnbYWLu7SlNd9W
+   w==;
+X-CSE-ConnectionGUID: echKPyqpQaaU9rOVEftBPQ==
+X-CSE-MsgGUID: cGMYIbB9SvqppqMsVN94fg==
+X-IronPort-AV: E=Sophos;i="6.29,113,1794844800"; 
+   d="scan'208";a="163699484"
+Received: from mail-southcentralusazon11011053.outbound.protection.outlook.com (HELO SN4PR0501CU005.outbound.protection.outlook.com) ([40.93.194.53])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 19 Dec 2026 02:27:47 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vnqN8xV87+HaUWvNdoTl9ilJ0DWVppbtIYXl4HLrOEj7AfH7GB+1kSnq/H9v6luv0ySt6ekjcrzuBH2xWWFgpdoLyi5my1FkGFjXshHooKzIoWLuFMZ0fLlov7yJ2OpCbfySsoHF7+h1qNoxcILTbwMAbDk//afs6rX69TB/xE5eRhBKFhz9UjkF/CmaJxh/NWuWbpaTvO5WmcUgLD6FHRV8Az7PhJz1R8WpTuBFsRzhe6fNxww7f+Zwt6DDbrvq8rGwcCLfN2LbOdcCvPNMwugLpCBA/pJp8edjv5dq+S1Y1veJvTjmrqzyvNpm3XZ3agCP2X6+mJzJEyYiStxkqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
+ b=H6OC/R1BLwWic9dsW8FO8fdz4hPffw3zcWLQuMPNZH6Y06b7lQ++8LTJ1KlowCryjo9PMqw8fsTv2puGWNWR75cQnMVTvfc3staDXYtN977hhqHxwL9urQUDpzmf3fOovpwJNDUoe6OA696FnML5VG7aKBGk0SJWYNCPP9VIMDIDpuYVTvdQVb+pzHs2ECPvnthTkZLuljje5Nu8BEuqMfhjUw8kOoDHqUTre4z6lrbBG5SDlYmtefDXgt+TSHt3RDQ9Ywr7ppPPlOPXrz/7GE/X+TQ5lbCrT7k4GI20EM9/Wyl/2jydeG0cvkKEs9iLs5bAzTckwKNEVTo9ubpuyg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
+ b=AU8yZi+yroGS9TWCE2ciZtL+8CyE5bHZTlHwVRs8yeGibzgQqbODbvLYEfqKkgFYwiinqzKbU0DWYYd7TRlS3zxyLBunb7FPQAP5gl5cvC7FGjddxJgLzXN6VcmnRtHpN1VrNrQc0qZwQzlIukwGaAk7BwJFbPtf4kZfMdbbs7g=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
+ by LV8PR04MB9293.namprd04.prod.outlook.com (2603:10b6:408:25a::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 18:27:43 +0000
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 18:27:43 +0000
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Boris Burkov <boris@bur.io>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Subject: [PATCH v5] btrfs: fix circular dependency between cleaner and delayed iputs
+Date: Fri, 18 Dec 2026 19:27:27 +0100
+Message-ID: <20261218182727.656258-1-johannes.thumshirn@wdc.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0093.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cb::12) To SA6PR04MB9447.namprd04.prod.outlook.com
+ (2603:10b6:806:436::21)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,112 +124,195 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:cc:20b0:572:c276:47c1 with SMTP id
- 5614622812f47-58362d42e5fmr2396058b6e.62.1797617612137; Fri, 18 Dec 2026
- 10:13:32 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:13:32 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2577cc.23d8e575.22940f.00cf.GAE@google.com>
-Subject: [syzbot] [btrfs?] WARNING in btrfs_orphan_add
-From: syzbot <syzbot+02a87571e523788e90fc@syzkaller.appspotmail.com>
-To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mason@kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|LV8PR04MB9293:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1df3069e-fe5b-4cfe-c8fe-08df5d349b33
+X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|1800799024|19092799006|10070799003|366016|23010399003|376014|18002099003|10067099003|261009223027099003|261102123227099003|261021135927099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261028144727099003|261026140227099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+ FYJ08SsT1Id/Fyfd3rc8lHTRAU57UfHU4feO9fDseIOc67kCjObgxeUNnvK7Dacb0n7acUDo7gof+5izFjYU9i4+qG33uyXCX0dS0MGqneIVnQVm/N55WP4lLtdKYnd5C9ZqUw4vlKjA1wTdb1vYHYBzvLvSwSWyCNsmFWaXKetOLTI84+53+KU3UAOkOISvo5D6TruY2Q5iHm4YaZ7bJG9E08yzfkJi35guSkdpdBSXnt2JoMLuTO3d0UbG0AioLjYnooBl7RR04Qkrr8RQbc7ncNcVaKArokp4hbACII+NcB5D2m/BtAml2rWrV2Z4+wNdFx+TfEcDaWoy5ouzoF1/5qLdxz92dUjd6XYNzyy5WKHnJ6XVTyhNiSWYbWZl/SJs+AbSOnjDW3BnH+KV0/OGKf0H4vGSaGt+igVtDviP2rARdqzyumLEGSr5iVN+ANNKxt2GYF6XQQ/gHgsa1MpC3izTvLUxyfgDB/G1H/l5AEhwuTLM95waty7XIg1jP6KFxZQG9PYMzTBeCcVPMhW0rv1uhaOy3mW7c4DrBmYghJx6RTh0M+UoDyviD++sA0GRX/JloWL6DkITKnXAj0ZQBn6k5HSv5itUUgBovQU=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(10070799003)(366016)(23010399003)(376014)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261021135927099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261028144727099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?us-ascii?Q?2FIyYZWoLWE/irijPSqZtk+mSkL6KPbfRsQ2FTh4cfwJuKnGA7yAAqSYtZ5i?=
+ =?us-ascii?Q?YBjHl2SKWYerTxBm5yFSTd9qdoQu2SSLeS7XrMtKIucWlBWAPO1TsI/C12Q0?=
+ =?us-ascii?Q?Qle0slVNw3kzE+DJN+mbCw8ksKWYnOOFOsk64bhSAIjE2G4txy566o3FqY//?=
+ =?us-ascii?Q?P43JjkxprOQdN4YHSS0QLnGGJH1y3HZ5FuWOe41Ne8aKagK9aMcG+OylbsHZ?=
+ =?us-ascii?Q?poLvhobf1C83RuqHWQpt7FvdeWGzngSAfw1jAAN3b13QuZUVUkkgCUzgZZx8?=
+ =?us-ascii?Q?07X6lvtZ9idHanefuuU9O3lMEo8MTcgasvUdrCOCPJCAYkk+/phZdh5S9PP7?=
+ =?us-ascii?Q?So4Kf6aGXt6Ckd+Hsc9mw442BIoy6Ky5DyhMQTMI6ptVrqYD5tUYLRecBy+c?=
+ =?us-ascii?Q?S+P78K+09mPkwLFZ3ra8oolkR/P1OQyJd5DNKvmmiG8AERPQY3m+8NFx8MsO?=
+ =?us-ascii?Q?pgErezUDcJryHs/6/ndOdZ8bZu8Fbi3KM+ykSNepjuearfcyYoMdDdrQI+HD?=
+ =?us-ascii?Q?M7H9eMDNqwtZOvFipXX615CLwjsKy3FJ7EFVkwUgsg5r4LaUeE4DY9YBaeqp?=
+ =?us-ascii?Q?lGwkw5IimxG0YgIZ0AfVdtymoOw5lwiBFFQFu7xLxYNglHKTxoLAjLwBNIyy?=
+ =?us-ascii?Q?IU2qKH+/NeG3R+KM2YYuMNSSLnYY12a/d05PHZtSZFHeLv8xm6nMYJl0on9Q?=
+ =?us-ascii?Q?Gwcrqy3Sjrux0CIgxFzzeoWG83z/q6DqGL9wwvo7W9jOEWMiR9jJEfjcYprL?=
+ =?us-ascii?Q?8WlpOo/XvWmRInHWcPK2a8aR+QEGscw9H98lQjVoXu89j/BYfs1TX6SxQoQF?=
+ =?us-ascii?Q?OspOb3wj1b9wndsNUsx0vXR/3FTeiWNP8ceyEgXax1wuYZeUJtkIctskxHcq?=
+ =?us-ascii?Q?aC0qVA1fKkjEdb4Gr+L0vxtDyB/1X2SLvO+1ZPn6mi706Hn0bZMsKluAEAKr?=
+ =?us-ascii?Q?Y6V9NtWwUl+ozaXpHNK8sx8HGTdffNpepuqwfh4+3diedY+RvaxY+1fCu42H?=
+ =?us-ascii?Q?FrBSZ4LAy+ZxC3B1Iexp2bIuzZA/fS+o27516Et7MtAlpqHMCtY0EK29sbs1?=
+ =?us-ascii?Q?hW3AviJ4aymPzatn4bgvLw3XGyorxNnAamsGowB3Q/LF/+g+sgdK8+TBN0ev?=
+ =?us-ascii?Q?2Q25o8bvnnGfYGQcZCYSGH49rTRA0sdftXgFMLOKDZI/YtPXUhUY/oaiLKhy?=
+ =?us-ascii?Q?dpinmXLL2h51ZCiyruBujYoVQ300SQbVsU+nTDERvEl9SRpheCCZ9u28Mbit?=
+ =?us-ascii?Q?FrRPYvvqLYHttBko+Tv9TgyyVjpFZ1fnANJ3py4P2AlHvnP1UtNQI+1Q+Ymy?=
+ =?us-ascii?Q?Nd8ukXt9cGE5ounv4p7nfzZyeOjMdonLGAOVgFMyzubWqzJWN3wwyoR/244r?=
+ =?us-ascii?Q?C1SDM/6xxtpnKAwDTWb6G3+QIeYWFiJlj2VUEq+DoiKZiw5pNF4/kco7o6O7?=
+ =?us-ascii?Q?q+LyRCy4Uu8xQVglrgp8GYe9lRxetWxOFsrqF+uvgmd4Hl22TMsrU0WECIyZ?=
+ =?us-ascii?Q?qqL93fYsnmQpKSCYjKTTxLqy/emWpJQk0fT1A0wsGL4TtGAIU+FBJNqqlHhU?=
+ =?us-ascii?Q?ly4Vp13jE4EuWbFJx4AsF7PtbWrjIk+XoBKfuptPbHGQdXhDMFb69rFZaikV?=
+ =?us-ascii?Q?EvxaCp8t6C2iIrR4yzFPOWhWTG0+pp8v9KJDfmsGXnL2axey8rod6ehW1tSe?=
+ =?us-ascii?Q?0cvgKJsLjSREpZlml+vHYW3vkp8IXTmt9U+Cfe+1a1hxh6lVU7K3dJ4FD1L2?=
+ =?us-ascii?Q?11QgQqfSVQavrfKksw8Ov9N767gBvuDdxtIQD6ToWu6ihRSWKBVh8rxfSpF7?=
+X-MS-Exchange-AntiSpam-MessageData-1: 4WeyaNZJsWXyNK6NzmtzvO8lxAys3vVMu4k=
+X-Exchange-RoutingPolicyChecked:
+	li3ORfvJ+HnZTyck0Ef0V4hUX9UV+6YYWadrKYvGf3t+rtQgRiS8bHjtqOhE1ZTFOGR0lWzK3Yihn/gFJ0yetKc5vlD8eCaB1s0lkb1MCGYoT0KOsaM0qGSYHYXlhFJAxtXPTX5tAKYCGet5S+gE8FJUCWctUicxhlJgWQap+P9bmtojVi4R2frL1jeA5t+34LjGqb0qD2daqag9hNNNP9NQf7L4e/7RV82M2o0n2dAF/nT2fr2StHSEuH2m6lsOo+VRQO5m3TXfGEIn+fzmqvVECdjrQdGe2mJt/5t5eyjulus8OPcIyvT+6pCxRaD9VEZhlCyH5DIgj40yNBtOLQ==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	9HSCGTMAgjvEpATH6bK1bSwV7c2xAHGJMEev8A6sbthEevU9iROPzePgIOTZLao+kxskhnbtyqEBZnYiEIhQDuOctTQLjFuPXvqidhrHZx4s75AmB7MQ7gpaKT8iP+OS18bctCCvzLThF/jcPL9SVh51VXr89lgj1rWg27lHK0IO+ru+sj1rnxDD72mXb0KlRtUxbbs3n3s5bgxPhx4zCzIXj+4OOSHKtDDJPJSVErugidsCYG1XjSt6TyGjcZ1Myn2TxbEAGhF9EJjKe0aAuOsjrFgLSXxo5Grkp3xpEaoEMjHIOhIZiXd6mncXpakfLm6ytZB41JlHUo4d/WzlJhHCkNZ6O2WMnTE5h/mPA1l6d5Nd+z710V5BAvH5EJ6frlgf+Ke814uNXJGIEVCNLqKuj5A/P00iqsrih0OONwKTbPA7yZox7k9iWoAWbmlZaRVQRSWWv48Et6XZpe68dDFGED7JzKbxqcGmkHCdA4mcCkEywk6EXOoDHfq7QVLjev2tI3X+Dp2oEb/i6jQrHkT8xn5HlIh3VLjnmBRSgL8Yy7umBO7gv8IqRbZMqMVwNp5Z8/RoSrrZGaW/xj1gTSTMbChl8s85kQv0ZBtJfDVZCKTomy+GXoWPLJMToU4M
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1df3069e-fe5b-4cfe-c8fe-08df5d349b33
+X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:27:43.5516
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MSGqLZtF0gBVUbz0KtX1RmrNajEBvnKIF9WK+67DloZatA/T609oiO7UzdP4rUM3CCWAUJnmKajvLW5LSvfVFoQtOVYTyQKVNXKjBckc+vQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR04MB9293
 
-Hello,
+btrfs_wait_on_delayed_iputs() waits until nr_delayed_iputs drops to zero.
+That includes delayed iputs queued after the caller ran
+btrfs_run_delayed_iputs(), which are normally run by the cleaner.
 
-syzbot found the following issue on:
+When the async metadata reclaim worker waits there in the
+RUN_DELAYED_IPUTS flush state while the cleaner waits for a metadata
+ticket in btrfs_delete_unused_bgs(), neither can make progress: the ticket
+can only be satisfied by the reclaim worker, and the newly queued iputs
+can only be run by the cleaner. Unmount then hangs parking the cleaner.
+Only umount is reported as hung, the reclaim worker and the cleaner sleep
+in TASK_KILLABLE. Seen with fstests generic/751 on zoned:
 
-HEAD commit:    0c2bc7e77f8a Linux 7.4-rc7
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=16859573580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
-dashboard link: https://syzkaller.appspot.com/bug?extid=02a87571e523788e90fc
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13264c83580000
+  kworker/u80:10  btrfs_async_reclaim_metadata_space
+    btrfs_wait_on_delayed_iputs+0x1b2/0x2c0
+    flush_space+0x3e8/0x570
+    do_async_reclaim_metadata_space+0x11b/0x310
+  btrfs-cleaner
+    handle_reserve_ticket+0x26b/0x710
+    reserve_bytes+0x4ae/0xf70
+    btrfs_reserve_metadata_bytes+0x22/0x370
+    start_transaction+0x4f8/0x1580
+    btrfs_delete_unused_bgs+0xa4e/0x2110
+    cleaner_kthread+0x2f9/0x4a0
+  umount
+    kthread_park+0x105/0x180
+    close_ctree+0x10c/0xaa0
 
-AI-generated root cause summary:
-During sys_unlink(), btrfs_unlink() starts a transaction via
-__unlink_start_trans() using btrfs_start_transaction_fallback_global_rsv()
-(BTRFS_RESERVE_FLUSH_ALL_STEAL), which can succeed through metadata overcommit
-or stealing from global_block_rsv even when physical metadata extent/chunk
-allocation cannot be satisfied. After btrfs_unlink_inode() has already modified
-the btree and dropped i_nlink to 0, btrfs_orphan_add() attempts to insert an
-orphan item via btrfs_insert_orphan_item() and fails with -ENOSPC (-28) in
-btrfs_alloc_tree_block(). Because the tree has already been mutated in the
-transaction, btrfs_orphan_add() must abort the transaction via
-btrfs_abort_transaction(trans, -ENOSPC), triggering the
-WARN_ON(btrfs_abort_should_print_stack(__error)) warning at
-fs/btrfs/inode.c:3628.
+Don't wait for delayed iputs in flush_space(). Running the ones queued at
+that moment is enough. Iputs already being run by other tasks are no
+longer waited for, their space becomes available later and the reclaim
+loop goes on with the next flush states. Waiting can also loop forever if
+new delayed iputs keep coming in.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=02a87571e523788e90fc
-
-AI patch candidate, your feedback is welcome:
-btrfs: validate block group accounting and global reserve stealing
-https://lore.kernel.org/all/3962c050-68a2-4d46-b638-c72d867dc639@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+02a87571e523788e90fc@syzkaller.appspotmail.com
-
-BTRFS info (device loop0): enabling ssd optimizations
-BTRFS info (device loop0): turning on async discard
-------------[ cut here ]------------
-btrfs_abort_should_print_stack(__error)
-WARNING: fs/btrfs/inode.c:3628 at btrfs_orphan_add+0x147/0x150 fs/btrfs/inode.c:3628, CPU#1: syz-executor260/6105
-Modules linked in:
-CPU: 1 UID: 0 PID: 6105 Comm: syz-executor260 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-RIP: 0010:btrfs_orphan_add+0x147/0x150 fs/btrfs/inode.c:3628
-Code: 83 fd e2 74 18 83 fd fb 74 0c 83 fd f4 75 15 e8 5f 95 9d fd eb 17 e8 58 95 9d fd eb 10 e8 51 95 9d fd eb 09 e8 4a 95 9d fd 90 <0f> 0b 90 89 e9 f7 d9 eb a6 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ffffc900031ffc10 EFLAGS: 00010293
-RAX: ffffffff842bc086 RBX: ffff888077bba8d0 RCX: ffff88807f628000
-RDX: 0000000000000000 RSI: ffffffff907f1670 RDI: 00000000ffffffe4
-RBP: 00000000ffffffe4 R08: ffff88807f628000 R09: 0000000000000003
-R10: 00000000fffffffb R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff888077bba8d0 R14: 00000000ffffffe4 R15: ffff88805bd5c001
-FS:  0000555568f72400(0000) GS:ffff8881234eb000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fff5124c0bc CR3: 000000002330b000 CR4: 0000000000350ef0
-Call Trace:
- <TASK>
- btrfs_unlink+0x294/0x370 fs/btrfs/inode.c:4502
- vfs_unlink+0x279/0x710 fs/namei.c:5667
- filename_unlinkat+0x297/0x5c0 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2e/0x140 fs/namei.c:5769
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f013ae01b57
-Code: 00 00 90 48 83 ec 10 48 63 ff 45 31 c9 45 31 c0 6a 00 31 c9 e8 4a 04 02 00 48 83 c4 18 c3 0f 1f 44 00 00 b8 57 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
-RSP: 002b:00007ffd5a114bd8 EFLAGS: 00000206 ORIG_RAX: 0000000000000057
-RAX: ffffffffffffffda RBX: 00007f013ae5ef44 RCX: 00007f013ae01b57
-RDX: 0000000000000000 RSI: 00007ffd5a114a30 RDI: 00007ffd5a114ed0
-RBP: 00007ffd5a114ed0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000206 R12: 0000000000000000
-R13: fffffffffffffff8 R14: 00007f013ae8cae0 R15: fffffffffffffff8
- </TASK>
-
-
+Suggested-by: Filipe Manana <fdmanana@suse.com>
+Fixes: 034f784d7cab ("btrfs: replace cleaner_delayed_iput_mutex with a waitqueue")
+Reported-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Changes in v5:
+- Updated the comment in close_ctree() and removed the 1st
+  btrfs_run_delayed_iputs() run in close_ctree() per:
+  https://sashiko.dev/#/patchset/20261218112953.613372-1-johannes.thumshirn%40wdc.com
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+Not waiting for evictions already in flight in other tasks can make data
+reclaim on a full space-info fail tickets earlier. Waiting only for those
+would need a snapshot of the in-flight iputs, as a plain counter never
+drops to zero while the cleaner keeps running newly queued ones.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+The delayed iput run before cancelling the reclaim workers in
+close_ctree() (a362bb864b8d) is no longer needed after this. The
+endio_write_workers flush there stays, as setting
+BTRFS_FS_STATE_NO_DELAYED_IPUT relies on it, but its comment needs to be
+rewritten. Both will be done in a separate patch to keep this fix small
+for stable.
+---
+ fs/btrfs/disk-io.c    | 20 ++++----------------
+ fs/btrfs/space-info.c | 11 +++++------
+ 2 files changed, 9 insertions(+), 22 deletions(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 20302219fa4e..365b45de429b 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4519,17 +4519,10 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
+ 
+ 	/*
+ 	 * After we parked the cleaner kthread, ordered extents may have
+-	 * completed and created new delayed iputs. If one of the async reclaim
+-	 * tasks is running and in the RUN_DELAYED_IPUTS flush state, then we
+-	 * can hang forever trying to stop it, because if a delayed iput is
+-	 * added after it ran btrfs_run_delayed_iputs() and before it called
+-	 * btrfs_wait_on_delayed_iputs(), it will hang forever since there is
+-	 * no one else to run iputs.
+-	 *
+-	 * So wait for all ongoing ordered extents to complete and then run
+-	 * delayed iputs. This works because once we reach this point no one
+-	 * can create new ordered extents, but delayed iputs can still be added
+-	 * by a reclaim worker (see comments further below).
++	 * completed and created new delayed iputs.So wait for all ongoing
++	 * ordered extents to complete and then run delayed iputs. This works
++	 * because once we reach this point no one can create new ordered
++	 * extents.
+ 	 *
+ 	 * Also note that btrfs_wait_ordered_roots() is not safe here, because
+ 	 * it waits for BTRFS_ORDERED_COMPLETE to be set on an ordered extent,
+@@ -4538,11 +4531,6 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
+ 	 * btrfs_finish_ordered_io() when we are unmounting).
+ 	 */
+ 	btrfs_flush_workqueue(fs_info->endio_write_workers);
+-	/*
+-	 * Run delayed iputs in case an async reclaim worker is waiting for them
+-	 * to be run as mentioned above.
+-	 */
+-	btrfs_run_delayed_iputs(fs_info);
+ 
+ 	cancel_work_sync(&fs_info->async_reclaim_work);
+ 	cancel_work_sync(&fs_info->async_data_reclaim_work);
+diff --git a/fs/btrfs/space-info.c b/fs/btrfs/space-info.c
+index 325908da0c65..23f6cb561bee 100644
+--- a/fs/btrfs/space-info.c
++++ b/fs/btrfs/space-info.c
+@@ -930,7 +930,6 @@ static void flush_space(struct btrfs_space_info *space_info, u64 num_bytes,
+ 		 * we do our pinned bytes check below.
+ 		 */
+ 		btrfs_run_delayed_iputs(fs_info);
+-		btrfs_wait_on_delayed_iputs(fs_info);
+ 		break;
+ 	case COMMIT_TRANS:
+ 		ASSERT(current->journal_info == NULL);
+@@ -1398,11 +1397,11 @@ static void btrfs_preempt_reclaim_metadata_space(struct work_struct *work)
+  *   commits, thus the next stages.
+  *
+  * RUN_DELAYED_IPUTS
+- *   If we are freeing inodes, we want to make sure all delayed iputs have
+- *   completed, because they could have been on an inode with i_nlink == 0, and
+- *   thus have been truncated and freed up space.  But again this space is not
+- *   immediately reusable, it comes in the form of a delayed ref, which must be
+- *   run and then the transaction must be committed.
++ *   If we are freeing inodes, we want to run the queued delayed iputs, because
++ *   they could have been on an inode with i_nlink == 0, and thus truncate it
++ *   and free up space.  But again this space is not immediately reusable, it
++ *   comes in the form of a delayed ref, which must be run and then the
++ *   transaction must be committed.
+  *
+  * COMMIT_TRANS
+  *   This is where we reclaim all of the pinned space generated by running the
+-- 
+2.56.1
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup

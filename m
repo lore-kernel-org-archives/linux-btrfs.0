@@ -1,120 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797618473;
-	b=CdhFCjeCCPrKA7zXya6AvUhqa79phQdH24ELDrJbsvXLNM/5FuHjWtbsiVksR6TURjHs
-	 CUVhWJfzhw2Sprzez7gF57wPM9r/SCsSTASk/No9h8ndsjRoHeqPhC95dL0gld0Q4Pymo
-	 ECRnN6bh/0GyuO0tuJGeLGOgcEaGmxAof4l94w823jDEwg1HNjOF6CfibjFG2VJs8uOm3
-	 ixS42o4ryikki0Iem+68PmpekFjr+pGOBdV4BquK1XE2W6RbMLpleusepn7Scl9vjp0tk
-	 xaelEECfcv+1EwqAZ+DqOqVdmTMdCqD3mi09yLyRnswf8Km5aKCUFliZnjemSWiGkxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618473;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797629731;
+	b=iQ9Y/7GQcjhVkIoGHA4T/ovOh8uQZam/LvmyzJe2zbClFkowEy93ZfLv1lJ61njc000y
+	 kOR1NKdZVWedILeqSYzU0PKM+WOrA/K3ZWJ5m4RuhBdCHg94xEPgHNhGRb8cZDpOK+u3G
+	 esIR79ncBVnl2+zA9sQ4nI+USk1iRzHSnk0lgxyd3KmQslFUODSsfIHwLW8EPX1Ktc/c8
+	 vAMkV6VgB25PXItCJzoY2/hGN8MiIDhTe+M3/xnz1+tDVBnmMGNtiuVtPdMzWnGj4xTuN
+	 pvszOjV+fCqbSUk2bKC33077oO3og3rb/gL9p++OyCP7gIWimT00BPtVo22Hpmp6KJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629731;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
-	b=bhlORfL9NjOfvUCXyw9wsRjgTFDEUnK4g278ChldCTLKKH/UbJaNTmpcrtBBTJcdLuqv
-	 eehH23YOabHTBKVNLqxCzB0pMUYbgMEvprFVO1L3y3ZPIdR6wsyU0UCxvaOoLbv4Mit/V
-	 ocUt251qYdU/0ed2dSF6i2D+HoBNb+KOViXtb0Ng/eTVWHWjGFeQcSjHiIrZ+5bDLbhWG
-	 4/HfYRfB12ohfSghPtJz/hmkPa7NU/XLYpPxFcjyFevb9jSn4BeirkKXVNX9pb8KBcT4j
-	 lGN9cOKmYqC+V/nbcAJQ8xanY8+OI5Afnkr1R9vBUuz4w7EFIwJG7izWS9dO4oU6OOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=er0IiO2b;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=AU8yZi+y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=LIJeXoxYrwPY4GetXMuedq0l7/KSiCuCbifD+0zPhY8=;
+	b=3kHYQJsWXBKx9QSbRqZlkxRfJBKwNYhiY5o0AO1ta3TEgI9jiLIIwjYfG8mZgoOiT09I
+	 Xs5858vma49nLEyWmcWZH265qyVgYNo7MkHEx8l5fAhYMC3ezmaA7Ntseum6VGsr/lKMb
+	 9J9yJMm8BESqknll8lLXjvZLUYywFYN38gjRGHFgAxw8spvbdAP1BuIsMugtUvqvCMugG
+	 RbHkXKsMZMEbcZdJIfv3CNHUShKvSty8Dbw0ttkvKShS0AKpTRQ5QUWwJ85L/3BxesWCZ
+	 +5DgXdHR9zK5NMwbnm9+dLqcec1YZIUesRtBzbWfE6KsbYPBRPXrGrLl9wQefcHtyRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Imot72x2;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9A1606A6B1
-	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 18:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9A1606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF64A606A32D
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 21:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF64A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=er0IiO2b;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=AU8yZi+y
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797618474; x=1829154474;
-  h=from:to:cc:subject:date:message-id:
-   content-transfer-encoding:mime-version;
-  bh=H4OgU7PuyeOSmlV5vjeBAFUwSgoXNPun03n/EA6dNIg=;
-  b=er0IiO2badrjxDu8O289aJ+Y44vS15kTwH8Iiz2m96SQylclAe3/oRD3
-   g0NcKz6OKEYc0QVXDmWd45HcEruNhj3AiX3Kbm9RzM5zt9TIBUgVBypTc
-   Vmnj8fHZishTv3qfJzYjiJPEAiwn15Uag0v7gK9/W+G4qBeCuUNw7/Abg
-   X6b8zxpa112OTGAn+n9RcUb8qIzCiEts14wcl8DKWTchQaStNGL9vaa7P
-   DT3Uwck9wXK0IAhcDS6t81EqcY6oB2CqTpVnZIB/9URtV21Ad+5DM8b1q
-   ksnWw0cJDTpYJvl8+R2OwG6baSnwhgIrPV2hhZ6bW3ucnbYWLu7SlNd9W
-   w==;
-X-CSE-ConnectionGUID: echKPyqpQaaU9rOVEftBPQ==
-X-CSE-MsgGUID: cGMYIbB9SvqppqMsVN94fg==
-X-IronPort-AV: E=Sophos;i="6.29,113,1794844800"; 
-   d="scan'208";a="163699484"
-Received: from mail-southcentralusazon11011053.outbound.protection.outlook.com (HELO SN4PR0501CU005.outbound.protection.outlook.com) ([40.93.194.53])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 19 Dec 2026 02:27:47 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vnqN8xV87+HaUWvNdoTl9ilJ0DWVppbtIYXl4HLrOEj7AfH7GB+1kSnq/H9v6luv0ySt6ekjcrzuBH2xWWFgpdoLyi5my1FkGFjXshHooKzIoWLuFMZ0fLlov7yJ2OpCbfySsoHF7+h1qNoxcILTbwMAbDk//afs6rX69TB/xE5eRhBKFhz9UjkF/CmaJxh/NWuWbpaTvO5WmcUgLD6FHRV8Az7PhJz1R8WpTuBFsRzhe6fNxww7f+Zwt6DDbrvq8rGwcCLfN2LbOdcCvPNMwugLpCBA/pJp8edjv5dq+S1Y1veJvTjmrqzyvNpm3XZ3agCP2X6+mJzJEyYiStxkqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
- b=H6OC/R1BLwWic9dsW8FO8fdz4hPffw3zcWLQuMPNZH6Y06b7lQ++8LTJ1KlowCryjo9PMqw8fsTv2puGWNWR75cQnMVTvfc3staDXYtN977hhqHxwL9urQUDpzmf3fOovpwJNDUoe6OA696FnML5VG7aKBGk0SJWYNCPP9VIMDIDpuYVTvdQVb+pzHs2ECPvnthTkZLuljje5Nu8BEuqMfhjUw8kOoDHqUTre4z6lrbBG5SDlYmtefDXgt+TSHt3RDQ9Ywr7ppPPlOPXrz/7GE/X+TQ5lbCrT7k4GI20EM9/Wyl/2jydeG0cvkKEs9iLs5bAzTckwKNEVTo9ubpuyg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Imot72x2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xp4lDjvABU0T6YqQ8HYmvcYdj/HsXPHoccY0NsgY3LA=;
- b=AU8yZi+yroGS9TWCE2ciZtL+8CyE5bHZTlHwVRs8yeGibzgQqbODbvLYEfqKkgFYwiinqzKbU0DWYYd7TRlS3zxyLBunb7FPQAP5gl5cvC7FGjddxJgLzXN6VcmnRtHpN1VrNrQc0qZwQzlIukwGaAk7BwJFbPtf4kZfMdbbs7g=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
- by LV8PR04MB9293.namprd04.prod.outlook.com (2603:10b6:408:25a::11) with
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797629730; x=1829165730;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=LIJeXoxYrwPY4GetXMuedq0l7/KSiCuCbifD+0zPhY8=;
+  b=Imot72x2pKTcWqU1XkNQjMEXyP+s9zpi1VrBk8dI/vG72dUWbVyoxsya
+   zslgmRbNOiEc7PxLuw0ebjprpms9CJ4aPa8pG+5HBBSQHC000gBI6ghoi
+   ER5yRoSmNwK6gYiCFwx5tshPpoK9lw4khGijgk6/mtC+Cn6JazkDaEo07
+   wyE+fv2zxeJAmzjtGnsvDXlFZBAqQRmTAKlQpHrCGNZhcfvhnXgWg2IsV
+   BPauwqT6OCxKR7fxaiywb4boTkIubsHLVv5rjI9CMiQ0YclQX4bdmf1AG
+   SRDkppCSMAeWTILvX0qRt6uad4ouYS+KYgwlDeaxfnIC2Ol1UQPpaJkRw
+   A==;
+X-CSE-ConnectionGUID: PPXBvpH5SNOeqbS23KMkLw==
+X-CSE-MsgGUID: m8hOxgw7RhedjVRtk58rsg==
+X-IronPort-AV: E=Sophos;i="6.29,114,1794873600"; 
+   d="scan'208";a="37316108"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 21:35:28 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:12601]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id cbe17d45-8649-4d88-b1be-afbca4dfcca6; Fri, 18 Dec 2026 21:35:27 +0000 (UTC)
+X-Farcaster-Flow-ID: cbe17d45-8649-4d88-b1be-afbca4dfcca6
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 21:35:27 +0000
+Received: from dev-dsk-mpohlack-1b-9a8e21ca.us-west-2.amazon.com
+ (10.153.208.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
- 2026 18:27:43 +0000
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 18:27:43 +0000
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	Boris Burkov <boris@bur.io>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: [PATCH v5] btrfs: fix circular dependency between cleaner and delayed iputs
-Date: Fri, 18 Dec 2026 19:27:27 +0100
-Message-ID: <20261218182727.656258-1-johannes.thumshirn@wdc.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0093.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cb::12) To SA6PR04MB9447.namprd04.prod.outlook.com
- (2603:10b6:806:436::21)
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 18 Dec 2026
+ 21:35:27 +0000
+From: Martin Pohlack <mpohlack@amazon.de>
+To: <linux-btrfs@vger.kernel.org>
+CC: <dsterba@suse.com>, <mason@kernel.org>, Martin Pohlack
+	<mpohlack@amazon.de>
+Subject: [PATCH] btrfs: account freed device extents in free_chunk_space at commit
+Date: Fri, 18 Dec 2026 21:34:52 +0000
+Message-ID: <20261218213452.3398141-1-mpohlack@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -124,195 +83,302 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|LV8PR04MB9293:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1df3069e-fe5b-4cfe-c8fe-08df5d349b33
-X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|1800799024|19092799006|10070799003|366016|23010399003|376014|18002099003|10067099003|261009223027099003|261102123227099003|261021135927099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261028144727099003|261026140227099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
- FYJ08SsT1Id/Fyfd3rc8lHTRAU57UfHU4feO9fDseIOc67kCjObgxeUNnvK7Dacb0n7acUDo7gof+5izFjYU9i4+qG33uyXCX0dS0MGqneIVnQVm/N55WP4lLtdKYnd5C9ZqUw4vlKjA1wTdb1vYHYBzvLvSwSWyCNsmFWaXKetOLTI84+53+KU3UAOkOISvo5D6TruY2Q5iHm4YaZ7bJG9E08yzfkJi35guSkdpdBSXnt2JoMLuTO3d0UbG0AioLjYnooBl7RR04Qkrr8RQbc7ncNcVaKArokp4hbACII+NcB5D2m/BtAml2rWrV2Z4+wNdFx+TfEcDaWoy5ouzoF1/5qLdxz92dUjd6XYNzyy5WKHnJ6XVTyhNiSWYbWZl/SJs+AbSOnjDW3BnH+KV0/OGKf0H4vGSaGt+igVtDviP2rARdqzyumLEGSr5iVN+ANNKxt2GYF6XQQ/gHgsa1MpC3izTvLUxyfgDB/G1H/l5AEhwuTLM95waty7XIg1jP6KFxZQG9PYMzTBeCcVPMhW0rv1uhaOy3mW7c4DrBmYghJx6RTh0M+UoDyviD++sA0GRX/JloWL6DkITKnXAj0ZQBn6k5HSv5itUUgBovQU=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(10070799003)(366016)(23010399003)(376014)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261021135927099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261028144727099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?us-ascii?Q?2FIyYZWoLWE/irijPSqZtk+mSkL6KPbfRsQ2FTh4cfwJuKnGA7yAAqSYtZ5i?=
- =?us-ascii?Q?YBjHl2SKWYerTxBm5yFSTd9qdoQu2SSLeS7XrMtKIucWlBWAPO1TsI/C12Q0?=
- =?us-ascii?Q?Qle0slVNw3kzE+DJN+mbCw8ksKWYnOOFOsk64bhSAIjE2G4txy566o3FqY//?=
- =?us-ascii?Q?P43JjkxprOQdN4YHSS0QLnGGJH1y3HZ5FuWOe41Ne8aKagK9aMcG+OylbsHZ?=
- =?us-ascii?Q?poLvhobf1C83RuqHWQpt7FvdeWGzngSAfw1jAAN3b13QuZUVUkkgCUzgZZx8?=
- =?us-ascii?Q?07X6lvtZ9idHanefuuU9O3lMEo8MTcgasvUdrCOCPJCAYkk+/phZdh5S9PP7?=
- =?us-ascii?Q?So4Kf6aGXt6Ckd+Hsc9mw442BIoy6Ky5DyhMQTMI6ptVrqYD5tUYLRecBy+c?=
- =?us-ascii?Q?S+P78K+09mPkwLFZ3ra8oolkR/P1OQyJd5DNKvmmiG8AERPQY3m+8NFx8MsO?=
- =?us-ascii?Q?pgErezUDcJryHs/6/ndOdZ8bZu8Fbi3KM+ykSNepjuearfcyYoMdDdrQI+HD?=
- =?us-ascii?Q?M7H9eMDNqwtZOvFipXX615CLwjsKy3FJ7EFVkwUgsg5r4LaUeE4DY9YBaeqp?=
- =?us-ascii?Q?lGwkw5IimxG0YgIZ0AfVdtymoOw5lwiBFFQFu7xLxYNglHKTxoLAjLwBNIyy?=
- =?us-ascii?Q?IU2qKH+/NeG3R+KM2YYuMNSSLnYY12a/d05PHZtSZFHeLv8xm6nMYJl0on9Q?=
- =?us-ascii?Q?Gwcrqy3Sjrux0CIgxFzzeoWG83z/q6DqGL9wwvo7W9jOEWMiR9jJEfjcYprL?=
- =?us-ascii?Q?8WlpOo/XvWmRInHWcPK2a8aR+QEGscw9H98lQjVoXu89j/BYfs1TX6SxQoQF?=
- =?us-ascii?Q?OspOb3wj1b9wndsNUsx0vXR/3FTeiWNP8ceyEgXax1wuYZeUJtkIctskxHcq?=
- =?us-ascii?Q?aC0qVA1fKkjEdb4Gr+L0vxtDyB/1X2SLvO+1ZPn6mi706Hn0bZMsKluAEAKr?=
- =?us-ascii?Q?Y6V9NtWwUl+ozaXpHNK8sx8HGTdffNpepuqwfh4+3diedY+RvaxY+1fCu42H?=
- =?us-ascii?Q?FrBSZ4LAy+ZxC3B1Iexp2bIuzZA/fS+o27516Et7MtAlpqHMCtY0EK29sbs1?=
- =?us-ascii?Q?hW3AviJ4aymPzatn4bgvLw3XGyorxNnAamsGowB3Q/LF/+g+sgdK8+TBN0ev?=
- =?us-ascii?Q?2Q25o8bvnnGfYGQcZCYSGH49rTRA0sdftXgFMLOKDZI/YtPXUhUY/oaiLKhy?=
- =?us-ascii?Q?dpinmXLL2h51ZCiyruBujYoVQ300SQbVsU+nTDERvEl9SRpheCCZ9u28Mbit?=
- =?us-ascii?Q?FrRPYvvqLYHttBko+Tv9TgyyVjpFZ1fnANJ3py4P2AlHvnP1UtNQI+1Q+Ymy?=
- =?us-ascii?Q?Nd8ukXt9cGE5ounv4p7nfzZyeOjMdonLGAOVgFMyzubWqzJWN3wwyoR/244r?=
- =?us-ascii?Q?C1SDM/6xxtpnKAwDTWb6G3+QIeYWFiJlj2VUEq+DoiKZiw5pNF4/kco7o6O7?=
- =?us-ascii?Q?q+LyRCy4Uu8xQVglrgp8GYe9lRxetWxOFsrqF+uvgmd4Hl22TMsrU0WECIyZ?=
- =?us-ascii?Q?qqL93fYsnmQpKSCYjKTTxLqy/emWpJQk0fT1A0wsGL4TtGAIU+FBJNqqlHhU?=
- =?us-ascii?Q?ly4Vp13jE4EuWbFJx4AsF7PtbWrjIk+XoBKfuptPbHGQdXhDMFb69rFZaikV?=
- =?us-ascii?Q?EvxaCp8t6C2iIrR4yzFPOWhWTG0+pp8v9KJDfmsGXnL2axey8rod6ehW1tSe?=
- =?us-ascii?Q?0cvgKJsLjSREpZlml+vHYW3vkp8IXTmt9U+Cfe+1a1hxh6lVU7K3dJ4FD1L2?=
- =?us-ascii?Q?11QgQqfSVQavrfKksw8Ov9N767gBvuDdxtIQD6ToWu6ihRSWKBVh8rxfSpF7?=
-X-MS-Exchange-AntiSpam-MessageData-1: 4WeyaNZJsWXyNK6NzmtzvO8lxAys3vVMu4k=
-X-Exchange-RoutingPolicyChecked:
-	li3ORfvJ+HnZTyck0Ef0V4hUX9UV+6YYWadrKYvGf3t+rtQgRiS8bHjtqOhE1ZTFOGR0lWzK3Yihn/gFJ0yetKc5vlD8eCaB1s0lkb1MCGYoT0KOsaM0qGSYHYXlhFJAxtXPTX5tAKYCGet5S+gE8FJUCWctUicxhlJgWQap+P9bmtojVi4R2frL1jeA5t+34LjGqb0qD2daqag9hNNNP9NQf7L4e/7RV82M2o0n2dAF/nT2fr2StHSEuH2m6lsOo+VRQO5m3TXfGEIn+fzmqvVECdjrQdGe2mJt/5t5eyjulus8OPcIyvT+6pCxRaD9VEZhlCyH5DIgj40yNBtOLQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	9HSCGTMAgjvEpATH6bK1bSwV7c2xAHGJMEev8A6sbthEevU9iROPzePgIOTZLao+kxskhnbtyqEBZnYiEIhQDuOctTQLjFuPXvqidhrHZx4s75AmB7MQ7gpaKT8iP+OS18bctCCvzLThF/jcPL9SVh51VXr89lgj1rWg27lHK0IO+ru+sj1rnxDD72mXb0KlRtUxbbs3n3s5bgxPhx4zCzIXj+4OOSHKtDDJPJSVErugidsCYG1XjSt6TyGjcZ1Myn2TxbEAGhF9EJjKe0aAuOsjrFgLSXxo5Grkp3xpEaoEMjHIOhIZiXd6mncXpakfLm6ytZB41JlHUo4d/WzlJhHCkNZ6O2WMnTE5h/mPA1l6d5Nd+z710V5BAvH5EJ6frlgf+Ke814uNXJGIEVCNLqKuj5A/P00iqsrih0OONwKTbPA7yZox7k9iWoAWbmlZaRVQRSWWv48Et6XZpe68dDFGED7JzKbxqcGmkHCdA4mcCkEywk6EXOoDHfq7QVLjev2tI3X+Dp2oEb/i6jQrHkT8xn5HlIh3VLjnmBRSgL8Yy7umBO7gv8IqRbZMqMVwNp5Z8/RoSrrZGaW/xj1gTSTMbChl8s85kQv0ZBtJfDVZCKTomy+GXoWPLJMToU4M
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1df3069e-fe5b-4cfe-c8fe-08df5d349b33
-X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:27:43.5516
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MSGqLZtF0gBVUbz0KtX1RmrNajEBvnKIF9WK+67DloZatA/T609oiO7UzdP4rUM3CCWAUJnmKajvLW5LSvfVFoQtOVYTyQKVNXKjBckc+vQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR04MB9293
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-btrfs_wait_on_delayed_iputs() waits until nr_delayed_iputs drops to zero.
-That includes delayed iputs queued after the caller ran
-btrfs_run_delayed_iputs(), which are normally run by the cleaner.
+btrfs_remove_dev_extents() added the freed length to free_chunk_space
+immediately, but chunk allocation searches the commit root of the device
+tree, which still holds the extent until the transaction commits. The
+counter therefore overstated allocatable space and fed
+btrfs_can_overcommit(). Accumulate the freed bytes in the transaction and
+add them in btrfs_commit_device_sizes(), after the commit roots switch.
 
-When the async metadata reclaim worker waits there in the
-RUN_DELAYED_IPUTS flush state while the cleaner waits for a metadata
-ticket in btrfs_delete_unused_bgs(), neither can make progress: the ticket
-can only be satisfied by the reclaim worker, and the newly queued iputs
-can only be run by the cleaner. Unmount then hangs parking the cleaner.
-Only umount is reported as hung, the reclaim worker and the cleaner sleep
-in TASK_KILLABLE. Seen with fstests generic/751 on zoned:
+Add a sanity test for the invariant.
 
-  kworker/u80:10  btrfs_async_reclaim_metadata_space
-    btrfs_wait_on_delayed_iputs+0x1b2/0x2c0
-    flush_space+0x3e8/0x570
-    do_async_reclaim_metadata_space+0x11b/0x310
-  btrfs-cleaner
-    handle_reserve_ticket+0x26b/0x710
-    reserve_bytes+0x4ae/0xf70
-    btrfs_reserve_metadata_bytes+0x22/0x370
-    start_transaction+0x4f8/0x1580
-    btrfs_delete_unused_bgs+0xa4e/0x2110
-    cleaner_kthread+0x2f9/0x4a0
-  umount
-    kthread_park+0x105/0x180
-    close_ctree+0x10c/0xaa0
-
-Don't wait for delayed iputs in flush_space(). Running the ones queued at
-that moment is enough. Iputs already being run by other tasks are no
-longer waited for, their space becomes available later and the reclaim
-loop goes on with the next flush states. Waiting can also loop forever if
-new delayed iputs keep coming in.
-
-Suggested-by: Filipe Manana <fdmanana@suse.com>
-Fixes: 034f784d7cab ("btrfs: replace cleaner_delayed_iput_mutex with a waitqueue")
-Reported-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: Martin Pohlack <mpohlack@amazon.de>
 ---
-Changes in v5:
-- Updated the comment in close_ctree() and removed the 1st
-  btrfs_run_delayed_iputs() run in close_ctree() per:
-  https://sashiko.dev/#/patchset/20261218112953.613372-1-johannes.thumshirn%40wdc.com
+ fs/btrfs/Makefile                      |   2 +-
+ fs/btrfs/tests/btrfs-tests.c           |   3 +
+ fs/btrfs/tests/btrfs-tests.h           |   1 +
+ fs/btrfs/tests/freed-devextent-tests.c | 186 +++++++++++++++++++++++++
+ fs/btrfs/transaction.h                 |   2 +
+ fs/btrfs/volumes.c                     |   9 +-
+ 6 files changed, 201 insertions(+), 2 deletions(-)
+ create mode 100644 fs/btrfs/tests/freed-devextent-tests.c
 
-Not waiting for evictions already in flight in other tasks can make data
-reclaim on a full space-info fail tickets earlier. Waiting only for those
-would need a snapshot of the in-flight iputs, as a plain counter never
-drops to zero while the cleaner keeps running newly queued ones.
-
-The delayed iput run before cancelling the reclaim workers in
-close_ctree() (a362bb864b8d) is no longer needed after this. The
-endio_write_workers flush there stays, as setting
-BTRFS_FS_STATE_NO_DELAYED_IPUT relies on it, but its comment needs to be
-rewritten. Both will be done in a separate patch to keep this fix small
-for stable.
----
- fs/btrfs/disk-io.c    | 20 ++++----------------
- fs/btrfs/space-info.c | 11 +++++------
- 2 files changed, 9 insertions(+), 22 deletions(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 20302219fa4e..365b45de429b 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4519,17 +4519,10 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
+diff --git a/fs/btrfs/Makefile b/fs/btrfs/Makefile
+index b15122aa26f95..0cdb9c1018107 100644
+--- a/fs/btrfs/Makefile
++++ b/fs/btrfs/Makefile
+@@ -44,7 +44,7 @@ btrfs-$(CONFIG_BTRFS_FS_RUN_SANITY_TESTS) += tests/free-space-tests.o \
+ 	tests/extent-io-tests.o tests/inode-tests.o tests/qgroup-tests.o \
+ 	tests/free-space-tree-tests.o tests/extent-map-tests.o \
+ 	tests/raid-stripe-tree-tests.o tests/delayed-refs-tests.o \
+-	tests/chunk-allocation-tests.o
++	tests/chunk-allocation-tests.o tests/freed-devextent-tests.o
  
- 	/*
- 	 * After we parked the cleaner kthread, ordered extents may have
--	 * completed and created new delayed iputs. If one of the async reclaim
--	 * tasks is running and in the RUN_DELAYED_IPUTS flush state, then we
--	 * can hang forever trying to stop it, because if a delayed iput is
--	 * added after it ran btrfs_run_delayed_iputs() and before it called
--	 * btrfs_wait_on_delayed_iputs(), it will hang forever since there is
--	 * no one else to run iputs.
--	 *
--	 * So wait for all ongoing ordered extents to complete and then run
--	 * delayed iputs. This works because once we reach this point no one
--	 * can create new ordered extents, but delayed iputs can still be added
--	 * by a reclaim worker (see comments further below).
-+	 * completed and created new delayed iputs.So wait for all ongoing
-+	 * ordered extents to complete and then run delayed iputs. This works
-+	 * because once we reach this point no one can create new ordered
-+	 * extents.
- 	 *
- 	 * Also note that btrfs_wait_ordered_roots() is not safe here, because
- 	 * it waits for BTRFS_ORDERED_COMPLETE to be set on an ordered extent,
-@@ -4538,11 +4531,6 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
- 	 * btrfs_finish_ordered_io() when we are unmounting).
+ ifeq ($(CONFIG_BLK_DEV_ZONED),y)
+ btrfs-$(CONFIG_BTRFS_FS_RUN_SANITY_TESTS) += tests/zoned-tests.o
+diff --git a/fs/btrfs/tests/btrfs-tests.c b/fs/btrfs/tests/btrfs-tests.c
+index cebc9a17b94db..b7df5c03d94ab 100644
+--- a/fs/btrfs/tests/btrfs-tests.c
++++ b/fs/btrfs/tests/btrfs-tests.c
+@@ -292,6 +292,9 @@ int btrfs_run_sanity_tests(void)
+ 			ret = btrfs_test_chunk_allocation(sectorsize, nodesize);
+ 			if (ret)
+ 				goto out;
++			ret = btrfs_test_freed_devextent(sectorsize, nodesize);
++			if (ret)
++				goto out;
+ 		}
+ 	}
+ 	ret = btrfs_test_extent_map();
+diff --git a/fs/btrfs/tests/btrfs-tests.h b/fs/btrfs/tests/btrfs-tests.h
+index a168551381059..76a6e7405f004 100644
+--- a/fs/btrfs/tests/btrfs-tests.h
++++ b/fs/btrfs/tests/btrfs-tests.h
+@@ -48,6 +48,7 @@ int btrfs_test_raid_stripe_tree(u32 sectorsize, u32 nodesize);
+ int btrfs_test_extent_map(void);
+ int btrfs_test_delayed_refs(u32 sectorsize, u32 nodesize);
+ int btrfs_test_chunk_allocation(u32 sectorsize, u32 nodesize);
++int btrfs_test_freed_devextent(u32 sectorsize, u32 nodesize);
+ struct inode *btrfs_new_test_inode(void);
+ struct btrfs_fs_info *btrfs_alloc_dummy_fs_info(u32 nodesize, u32 sectorsize);
+ void btrfs_free_dummy_fs_info(struct btrfs_fs_info *fs_info);
+diff --git a/fs/btrfs/tests/freed-devextent-tests.c b/fs/btrfs/tests/freed-devextent-tests.c
+new file mode 100644
+index 0000000000000..e75d374df4ec9
+--- /dev/null
++++ b/fs/btrfs/tests/freed-devextent-tests.c
+@@ -0,0 +1,186 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <linux/sizes.h>
++#include <linux/fs.h>
++#include "btrfs-tests.h"
++#include "../ctree.h"
++#include "../fs.h"
++#include "../disk-io.h"
++#include "../transaction.h"
++#include "../accessors.h"
++#include "../extent_io.h"
++#include "../space-info.h"
++#include "../volumes.h"
++
++/*
++ * Repro for g1_freed_devextent_before_commit. The real
++ * btrfs_remove_dev_extents() deletes the device extent item from the dev tree
++ * of the running transaction and at once adds its length to
++ * fs_info->free_chunk_space (volumes.c:3556-3559). Chunk allocation searches
++ * the commit root of the dev tree (find_free_dev_extent(), volumes.c:1872,
++ * path->search_commit_root), which still holds the extent until the commit.
++ * btrfs_can_overcommit() grants metadata reservations against free_chunk_space.
++ * The test builds a dev root with one device extent, a commit root that is a
++ * copy of it, runs the real removal, and asserts the intended invariant: the
++ * bytes counted as unallocated are allocatable (not covered by a device extent
++ * in the commit root).
++ */
++int btrfs_test_freed_devextent(u32 sectorsize, u32 nodesize)
++{
++	struct btrfs_fs_info *fs_info;
++	struct btrfs_root *root = NULL;
++	struct btrfs_device *dev;
++	struct btrfs_chunk_map *map = NULL;
++	struct btrfs_space_info *meta = NULL, *data = NULL;
++	struct super_block *sb = NULL;
++	struct btrfs_transaction transaction;
++	struct btrfs_trans_handle trans;
++	struct btrfs_path *path = NULL;
++	struct btrfs_key key;
++	struct btrfs_dev_extent *de;
++	struct extent_buffer *commit;
++	const u64 phys = SZ_1M, len = SZ_1G;
++	u64 granted = SZ_256M, i, allocatable = 0;
++	int ret = 0;
++
++	test_msg("running freed device extent vs commit root tests");
++
++	fs_info = btrfs_alloc_dummy_fs_info(nodesize, sectorsize);
++	if (!fs_info) {
++		test_std_err(TEST_ALLOC_FS_INFO);
++		return -ENOMEM;
++	}
++	root = btrfs_alloc_dummy_root(fs_info);
++	if (IS_ERR(root)) {
++		test_std_err(TEST_ALLOC_ROOT);
++		ret = PTR_ERR(root);
++		root = NULL;
++		goto out;
++	}
++	root->root_key.objectid = BTRFS_DEV_TREE_OBJECTID;
++	root->root_key.type = BTRFS_ROOT_ITEM_KEY;
++	root->root_key.offset = 0;
++	fs_info->dev_root = root;
++	root->node = alloc_test_extent_buffer(fs_info, nodesize);
++	commit = alloc_test_extent_buffer(fs_info, 2 * nodesize);
++	if (IS_ERR(root->node) || IS_ERR(commit)) {
++		test_std_err(TEST_ALLOC_EXTENT_BUFFER);
++		ret = -ENOMEM;
++		goto out;
++	}
++	btrfs_set_header_level(root->node, 0);
++	btrfs_set_header_nritems(root->node, 0);
++
++	mutex_init(&fs_info->fs_devices->device_list_mutex);
++	spin_lock_init(&fs_info->fs_devices->per_profile_lock);
++	for (i = 0; i < BTRFS_NR_RAID_TYPES; i++)
++		fs_info->fs_devices->per_profile_avail[i] = U64_MAX;
++	fs_info->fs_devices->total_rw_bytes = 100ULL * SZ_1G;
++
++	dev = btrfs_alloc_dummy_device(fs_info);
++	if (IS_ERR(dev)) {
++		ret = PTR_ERR(dev);
++		goto out;
++	}
++	dev->devid = 1;
++	dev->fs_info = fs_info;
++	dev->bytes_used = len;
++	INIT_LIST_HEAD(&dev->post_commit_list);
++
++	path = btrfs_alloc_path();
++	sb = kzalloc_obj(*sb);
++	meta = kzalloc_obj(*meta);
++	data = kzalloc_obj(*data);
++	if (!path || !sb || !meta || !data) {
++		ret = -ENOMEM;
++		goto out;
++	}
++	fs_info->sb = sb;
++	spin_lock_init(&meta->lock);
++	INIT_LIST_HEAD(&meta->tickets);
++	INIT_LIST_HEAD(&meta->priority_tickets);
++	meta->fs_info = fs_info;
++	meta->flags = BTRFS_BLOCK_GROUP_METADATA;
++	spin_lock_init(&data->lock);
++	INIT_LIST_HEAD(&data->tickets);
++	INIT_LIST_HEAD(&data->priority_tickets);
++	data->fs_info = fs_info;
++	data->flags = BTRFS_BLOCK_GROUP_DATA;
++	data->chunk_size = SZ_1G;
++	list_add(&data->list, &fs_info->space_info);
++	list_add(&meta->list, &fs_info->space_info);
++	/* The one metadata chunk is full; no unallocated space at all. */
++	meta->total_bytes = SZ_256M;
++	meta->bytes_used = SZ_256M;
++	atomic64_set(&fs_info->free_chunk_space, 0);
++
++	btrfs_init_dummy_transaction(&transaction, fs_info);
++	INIT_LIST_HEAD(&transaction.dev_update_list);
++	btrfs_init_dummy_trans(&trans, fs_info);
++	trans.transaction = &transaction;
++
++	/* The device extent exists in the committed dev tree. */
++	key.objectid = dev->devid;
++	key.type = BTRFS_DEV_EXTENT_KEY;
++	key.offset = phys;
++	ret = btrfs_insert_empty_item(&trans, root, path, &key, sizeof(*de));
++	if (ret) {
++		test_err("setup: insert dev extent failed: %d", ret);
++		goto out;
++	}
++	de = btrfs_item_ptr(path->nodes[0], path->slots[0], struct btrfs_dev_extent);
++	btrfs_set_dev_extent_length(path->nodes[0], de, len);
++	btrfs_release_path(path);
++	copy_extent_buffer_full(commit, root->node);
++	root->commit_root = commit;
++
++	map = btrfs_alloc_chunk_map(1, GFP_KERNEL);
++	if (!map) {
++		test_std_err(TEST_ALLOC_CHUNK_MAP);
++		ret = -ENOMEM;
++		goto out;
++	}
++	map->num_stripes = 1;
++	map->stripes[0].dev = dev;
++	map->stripes[0].physical = phys;
++
++	/* Real code under test: free the chunk's device extents. */
++	ret = btrfs_remove_dev_extents(&trans, map);
++	if (ret) {
++		test_err("btrfs_remove_dev_extents failed: %d", ret);
++		goto out;
++	}
++
++	/* Is the freed range still covered by a dev extent in the commit root? */
++	path->search_commit_root = true;
++	path->skip_locking = true;
++	ret = btrfs_search_slot(NULL, root, &key, path, 0, 0);
++	if (ret == 0)
++		allocatable = 0;
++	else
++		allocatable = len;
++	btrfs_release_path(path);
++	ret = 0;
++
++	if (atomic64_read(&fs_info->free_chunk_space) > (s64)allocatable) {
++		bool granted_ok = btrfs_can_overcommit(meta, granted, BTRFS_RESERVE_NO_FLUSH);
++
++		test_err("free_chunk_space=%lld counts freed device extent but only %llu bytes are allocatable from the commit root; btrfs_can_overcommit(%llu)=%d",
++			 (long long)atomic64_read(&fs_info->free_chunk_space),
++			 allocatable, granted, granted_ok);
++		ret = -EINVAL;
++	}
++out:
++	if (map)
++		btrfs_free_chunk_map(map);
++	btrfs_free_path(path);
++	if (root && root->commit_root) {
++		free_extent_buffer(root->commit_root);
++		root->commit_root = NULL;
++	}
++	kfree(data);
++	kfree(meta);
++	kfree(sb);
++	btrfs_free_dummy_root(root);
++	btrfs_free_dummy_fs_info(fs_info);
++	return ret;
++}
+diff --git a/fs/btrfs/transaction.h b/fs/btrfs/transaction.h
+index 684b46e5f2e9a..987b1fbef77e6 100644
+--- a/fs/btrfs/transaction.h
++++ b/fs/btrfs/transaction.h
+@@ -75,6 +75,8 @@ struct btrfs_transaction {
+ 	wait_queue_head_t commit_wait;
+ 	struct list_head pending_snapshots;
+ 	struct list_head dev_update_list;
++	/* Device extent bytes freed in this transaction, protected by chunk_mutex. */
++	u64 freed_dev_bytes;
+ 	struct list_head switch_commits;
+ 	struct list_head dirty_bgs;
+ 	struct list_head dropped_roots;
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 88a337e3d38e7..f793cfb8dd589 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -3577,7 +3577,12 @@ int btrfs_remove_dev_extents(struct btrfs_trans_handle *trans, struct btrfs_chun
+ 			mutex_lock(&fs_info->chunk_mutex);
+ 			btrfs_device_set_bytes_used(device,
+ 					device->bytes_used - dev_extent_len);
+-			atomic64_add(dev_extent_len, &fs_info->free_chunk_space);
++			/*
++			 * The freed range is allocatable only once the commit
++			 * root of the device tree no longer has the extent, so
++			 * account it in btrfs_commit_device_sizes().
++			 */
++			trans->transaction->freed_dev_bytes += dev_extent_len;
+ 			btrfs_clear_space_info_full(fs_info);
+ 
+ 			if (list_empty(&device->post_commit_list)) {
+@@ -8783,6 +8788,8 @@ void btrfs_commit_device_sizes(struct btrfs_transaction *trans)
+ 	 * released.
  	 */
- 	btrfs_flush_workqueue(fs_info->endio_write_workers);
--	/*
--	 * Run delayed iputs in case an async reclaim worker is waiting for them
--	 * to be run as mentioned above.
--	 */
--	btrfs_run_delayed_iputs(fs_info);
- 
- 	cancel_work_sync(&fs_info->async_reclaim_work);
- 	cancel_work_sync(&fs_info->async_data_reclaim_work);
-diff --git a/fs/btrfs/space-info.c b/fs/btrfs/space-info.c
-index 325908da0c65..23f6cb561bee 100644
---- a/fs/btrfs/space-info.c
-+++ b/fs/btrfs/space-info.c
-@@ -930,7 +930,6 @@ static void flush_space(struct btrfs_space_info *space_info, u64 num_bytes,
- 		 * we do our pinned bytes check below.
- 		 */
- 		btrfs_run_delayed_iputs(fs_info);
--		btrfs_wait_on_delayed_iputs(fs_info);
- 		break;
- 	case COMMIT_TRANS:
- 		ASSERT(current->journal_info == NULL);
-@@ -1398,11 +1397,11 @@ static void btrfs_preempt_reclaim_metadata_space(struct work_struct *work)
-  *   commits, thus the next stages.
-  *
-  * RUN_DELAYED_IPUTS
-- *   If we are freeing inodes, we want to make sure all delayed iputs have
-- *   completed, because they could have been on an inode with i_nlink == 0, and
-- *   thus have been truncated and freed up space.  But again this space is not
-- *   immediately reusable, it comes in the form of a delayed ref, which must be
-- *   run and then the transaction must be committed.
-+ *   If we are freeing inodes, we want to run the queued delayed iputs, because
-+ *   they could have been on an inode with i_nlink == 0, and thus truncate it
-+ *   and free up space.  But again this space is not immediately reusable, it
-+ *   comes in the form of a delayed ref, which must be run and then the
-+ *   transaction must be committed.
-  *
-  * COMMIT_TRANS
-  *   This is where we reclaim all of the pinned space generated by running the
+ 	mutex_lock(&trans->fs_info->chunk_mutex);
++	atomic64_add(trans->freed_dev_bytes, &trans->fs_info->free_chunk_space);
++	trans->freed_dev_bytes = 0;
+ 	list_for_each_entry_safe(curr, next, &trans->dev_update_list,
+ 				 post_commit_list) {
+ 		list_del_init(&curr->post_commit_list);
 -- 
-2.56.1
+2.50.1
 

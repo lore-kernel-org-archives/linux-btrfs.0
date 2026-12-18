@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590339;
-	b=tuA5eBjMiYT4tm9a+g+acSv/mXbYrSf/W+ipBdhnkHuGQn4YRVFQxg8UBPCeV1XXKHgX
-	 w0U0SKKP882oTkyaluk/KL859bbCTwcK+6W25T5dFxC8vFJr4SYM2mEGckuSMly9MMxNw
-	 bRiTJXcEeOvziUP5iYYun2ks/QtMRNFXeXMAY5/HbarY6ybSGW/aTmDFHIZY6Qur++9eI
-	 n/F42BLvtW/kl7px2Gm+1nUyOHqDkuDmZ1YcV0FmiDNBKCmz4BZ6mPcu3FyCZ+m/cJP7e
-	 eBz6CHLei7p5mXD1TMeldYlnvrSxzoOGqO91jCfQBgmoeN27q9lsU1IB49stCDBSuXw==
+	t=1797593246;
+	b=3+edDsUieLO0syjcupDhazPkadRpuSr5+3KQ2FQc/hMmO6UYgqrQIdnshK8njHm2JY1G
+	 1AXkG1RaTdajJczlxMWHcOaCAmyOTFbX3S5FK8NFCFw8slhBiEQkEwSRFfroANqEwSeaa
+	 gBygE2hqf5ZWJlO7NJKisMgT2UHRzhoAzlDvK/PExK77IIV0gVVsSIkR/NZ5IegKhE5aP
+	 fmLi4U8DiBjThCMeSIRBOKWvCJalgqHj+rQkIb19NkMQqYJyGHiv4vWWzLS2SlP/fnQn6
+	 t3mkIdHK0GF0lvlnKXlEfb7loXBGfIefRf6iv1/76oNTwFUM0keFAdtncSWI9MqFQ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IQQjm2D1AEZo3GxOX1eVEU4xdb7LIPYjJG2yuLHmOAw=;
-	b=bcuSGLDe71Fa1ZPc5hK8P1X1Eu2CTfZJ4fDk1yVGheeem6SGFp0D7x0UH6t17rh5J9Ky
-	 1XfVvg/+Fh5Qw1MDRYJ5S7R2z37Eay4oWeSs0vNTCbAnZz0+iAtcozASnFJr2QU/wWvFB
-	 Iyt3KQAqBsxCzA9Riurp1SWZAYNpQTMhfIvS0AHmGMbigEfCxmo8z3w33+i5TAy31Apz1
-	 Jh0OMp5ojQ9qjv1O3WC/snZscwnpE3EbcWVc20jc2CSJbArx9O9NmlHBDWlxeJHuoZCKV
-	 7Org1fSktO09SYYXEvSNhxSqckKg6OPe4YDBf5oscPYanZOcjrBIBzv3+Q2KzZiKT6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593246;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1XBnimEmB3n+oJNTLj9U9uRkzWwgfMv9hi4KfsUnwzI=;
+	b=0LUwkSpif9VFt4qe0V491n/2deI1UFkEF7u1WhkdRRT9dL/qB9nfZfTFy/AqcCKlvZpg
+	 BWtd6dsaG6MHOooFA7qAfLp/DYfDYtxUnDtqtT4fGYREm+bQZcnM+0P8IZpCaU7LD6FRg
+	 VamjZM7+yd+DSxjeV9tSN8IIP6fR/0TKpoy9yBSZBbWqMub0BJRzmP0cdft0s1mx7mOsQ
+	 RC52FfXVNN/D/90h5bazCzo17NNljAzumW85TzWBxfDIn4NL5wljuEEWwH5pUfbDZl2UL
+	 2iQuCCNcvvIembwNh+gygcXpE5teDGTR5Nc4vcpwbtj7KMCMdNfamWOBdQo4STIn/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eybw6pes;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhhguruG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CD7606A32D
-	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 10:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3CD7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429F0606A69A
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 11:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eybw6pes
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so10930445e9.1
-        for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 02:38:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797590337; x=1798195137; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IQQjm2D1AEZo3GxOX1eVEU4xdb7LIPYjJG2yuLHmOAw=;
-        b=eybw6pesnAmtAwLwI1PHiou0793giERjnyb8ZP1fXNHnJDRN14HFNkX5aadmL6m9KC
-         ETEIfc9/CyPwnwnY4Wz1kmXcRWjo4EBo3NsztYj0V6wSUUih+0Ep3UjtgvkrggXlc6Yr
-         1pJfTIvAcklUZ6TjMhOJCUIjcGc9zJkglNXhblE+m/HQUD758CebJTARLynD1wgd6eUs
-         JqDeDu4YIIM8hHNzE8oTuvVh3acfJvVbmCdmm/J1qz8LsIPVScRF6EPWoUq7exyyXlmy
-         6bv1zBB/5tvlGl3PwY4kE1TTx66Em9kMcIaPxOTFwhWuxZKzyTmBwNXeojURuQS+slzA
-         zAzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590337; x=1798195137;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IQQjm2D1AEZo3GxOX1eVEU4xdb7LIPYjJG2yuLHmOAw=;
-        b=SpKTf2Vo8ZLKIIC89umO6Eg74pt8c/QUb7v7DgMTPcfuPhrBoFcSqDmqQ3kaLr3Wjh
-         CSknB7tpCxaliyjfQQ2w5xkyBG4dPfQDMd5JiayPeEruHM4jzIst413pUEmTOCHkDaxB
-         DmFhv3l9jdzfrhHWxAJS0wszlLceKbG9taD5pYG9oI49qB/fsJ24d+TdJXCUbzcTMapE
-         w7j2nDPNRLYBTrrAoZwT3Y4HV26b9LkIawTRKCvbSyXS97tSW3m7mgoXSscLYMzKwDRX
-         4jf/1PjN23HWbWLFhhKXKuvSQIfJpC2zuWKV6IyAJbEY2sFur4Jr3yfJEzsVSFpUfICq
-         RANw==
-X-Forwarded-Encrypted: i=1; AL+hErHdZRNdHzDSY826Zgt+C9JCTI/Snutyu+TqDumjNtfXt5XI9AFlsY3scoW6zBJFugUkiWa4xieoKXW65A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6/rFgmDSOMJeKlpEJjYRYzRVZAD4BC2qQ6y6XFLTNI0GAwtcA
-	q51G4XzTuwhTKP8gJ6O5VlsttBFVGiFOwYkiJTtweafPZouYtPEh1cq6J4/RNCKk4c0=
-X-Gm-Gg: AZFdTZdjODQbKvFqrPAZEdBVsXY70HFBsEOKS5pG/nwEDLdxSHOHpuVeJy9tx4/xQfh
-	F3Fut96+lbjnRJ6RpzJy91NkVV5wm1GXYlUVQFyYgWiOgOEd/6eKVzWc8Aa3cTAyfY3LC4rl8qe
-	BC50ei/XSHARoneYxIfLMFOboBUFQ50ozFrYRSoMmRq9gmAR+i1IqmK8B1pXTTvvQuHjBmdTsNF
-	Y3IA6z4Xvfd9fAA6j7r7o1/o6bW4U0cvhvcHgpLL2q1Af0B8Sfoe33uWYAbgcbiJheODnOXeUms
-	4w6khM6mfV9JitDymN1u6pXOYbMmniD/RdZMDHa2//LY2uBU//v7OcKBjTe4o5rQ2JyPKvEZQQM
-	ZneAqRA3xb9joBRrqhyb3qb6T6fFx8glPkPP0EIjrGhG4zO9cK199uT6PH3MHaMWWkjs/SOEM/P
-	l9EE+UHFNuTUF7ix9gKndloqZ72mSZCEFPfso/jWCkBqn4iVstUG89EQshkTBp414ZmmZ6kU3Oh
-	bjhQxGp5Z53OKNYbgHb44deR6f8IAAdY42jKfBvdpcxLzrcgeD6tUu/ccJ/EZQs1JfFdqPFYVgU
-	5k2EEj/xky0Mugq3/dQ7os5uaZwgqbZ7v7zuK39mo0w=
-X-Received: by 2002:a05:600c:8b58:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bd9e0faa82mr91904805e9.35.1797590336888;
-        Fri, 18 Dec 2026 02:38:56 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm18587863eec.16.2026.12.18.02.38.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:38:55 -0800 (PST)
-Message-ID: <c6d1b296-b047-4511-8daf-4804f932e790@suse.com>
-Date: Fri, 18 Dec 2026 21:08:52 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhhguruG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFC21F00ACA
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 11:27:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593245;
+	bh=1XBnimEmB3n+oJNTLj9U9uRkzWwgfMv9hi4KfsUnwzI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bhhguruGOHyQSr8TW2gtTRR0xYSe2NiBn0gXjoQoxoCbWyS92W5ZInf73BYorgDp+
+	 ubFKEDhi2bYHaSucSo3zSqBlfUkwUaDU0iLbAILyadFL8Fc0KECVSM6BvaXxtaz93E
+	 wR2X9CTAosLTd2Zah5Wsf0soX4BX/eePrs1+/HrWir97wi0KelOa3w/N+1vKtycR+M
+	 OMJjdBQgnjEbflV1gpfqz3ds3q7yoWrENZDL2RDO/3tSvJIYenXjBUuG9Oqs69j5qK
+	 24/NfkVfB7BjpQf5MPrQoxpOpdVcEBXwcmzABmfuxFOcvskNnrjASnR+l111LXyTMU
+	 S+cqB8zJfcMjA==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso801904e87.3
+        for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 03:27:25 -0800 (PST)
+X-Gm-Message-State: AB4q+uHG84uCoW5SmNBK40+wjhUzK/u4m33Dw+3fXBnbyAW9p3+8qMo3
+	YCeDkJnzzgQbPxw411ZmEmKIY3XYdhzmE5egQMz2vAVDDYO5BQ3mltrRVTLyB4wmock1il68z0m
+	uNbaNjJXvMQCImU+HnQTcJCtBprJ+st8=
+X-Received: by 2002:a05:6512:ba4:b0:5bf:d60a:9802 with SMTP id
+ 2adb3069b0e04-5c55aee7dadmr1222639e87.18.1797593244300; Fri, 18 Dec 2026
+ 03:27:24 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,86 +58,105 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: fix iput imbalance on failure to allocate path in
- log_new_dir_dentries()
-To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <9536d5783a23f394a0515ca945ea27b33113d5ee.1797585929.git.fdmanana@suse.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <9536d5783a23f394a0515ca945ea27b33113d5ee.1797585929.git.fdmanana@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261216191822.1765189-1-johannes.thumshirn@wdc.com> <496520a2-be81-4b49-b5ad-0273007250ef@wdc.com>
+In-Reply-To: <496520a2-be81-4b49-b5ad-0273007250ef@wdc.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Fri, 18 Dec 2026 11:26:48 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H7QkxyPN+XQpFEYbM6-uZ-Ou8Z3X3ZX-nqBeimXc_CH6w@mail.gmail.com>
+X-Gm-Features: Aa3M54pSotc19hqbFTp_yiWes-1q-8whkwEyXLtHp2b6xeH8ykFxJeGnFWNACkc
+Message-ID: <CAL3q7H7QkxyPN+XQpFEYbM6-uZ-Ou8Z3X3ZX-nqBeimXc_CH6w@mail.gmail.com>
+Subject: Re: [PATCH v3] btrfs: fix circular dependency between cleaner and
+ delayed iputs
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-btrfs@vger.kernel.org, Filipe Manana <fdmanana@suse.com>, 
+	David Sterba <dsterba@suse.com>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Josef Bacik <josef@toxicpanda.com>, Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
+	Qu Wenruo <wqu@suse.com>, Boris Burkov <boris@bur.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 18, 2026 at 10:03=E2=80=AFAM Johannes Thumshirn
+<johannes.thumshirn@wdc.com> wrote:
+>
+> On 12/16/26 8:18 PM, Johannes Thumshirn wrote:
+> > btrfs_wait_on_delayed_iputs() waits until nr_delayed_iputs drops to zer=
+o.
+> > That includes delayed iputs queued after the caller ran
+> > btrfs_run_delayed_iputs(), which are normally run by the cleaner.
+> >
+> > When the async metadata reclaim worker waits there in the
+> > RUN_DELAYED_IPUTS flush state while the cleaner waits for a metadata
+> > ticket in btrfs_delete_unused_bgs(), neither can make progress: the tic=
+ket
+> > can only be satisfied by the reclaim worker, and the newly queued iputs
+> > can only be run by the cleaner. Unmount then hangs parking the cleaner.
+> > Only umount is reported as hung, the reclaim worker and the cleaner sle=
+ep
+> > in TASK_KILLABLE. Seen with fstests generic/751 on zoned:
+> >
+> >    kworker/u80:10  btrfs_async_reclaim_metadata_space
+> >      btrfs_wait_on_delayed_iputs+0x1b2/0x2c0
+> >      flush_space+0x3e8/0x570
+> >      do_async_reclaim_metadata_space+0x11b/0x310
+> >    btrfs-cleaner
+> >      handle_reserve_ticket+0x26b/0x710
+> >      reserve_bytes+0x4ae/0xf70
+> >      btrfs_reserve_metadata_bytes+0x22/0x370
+> >      start_transaction+0x4f8/0x1580
+> >      btrfs_delete_unused_bgs+0xa4e/0x2110
+> >      cleaner_kthread+0x2f9/0x4a0
+> >    umount
+> >      kthread_park+0x105/0x180
+> >      close_ctree+0x10c/0xaa0
+> >
+> > Don't wait for delayed iputs in flush_space(). Running the ones queued =
+at
+> > that moment is enough; iputs run by other tasks free their space later =
+and
+> > the reclaim loop goes on with the next flush states. Waiting can also l=
+oop
+> > forever if new delayed iputs keep coming in.
+> >
+> > Suggested-by: Filipe Manana <fdmanana@suse.com>
+> > Fixes: 034f784d7cab ("btrfs: replace cleaner_delayed_iput_mutex with a =
+waitqueue")
+> > Reported-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+> > Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+> >
+> There's feedback from Sashiko [1]. The race Sashiko describes is real,
+> but (at least to me) it is not as trivial as it sounds in the Sashiko
+> report and can be done as a later fix in my opinion.
 
+Yes, it's real.
+But as I said before, I don't think it's sane for the flusher to run
+delayed iputs and then wait for any subsequent queued delayed iputs to
+finish until there are none left.
+In theory, a workload that keeps adding delayed iputs is possible, so
+fs_info->nr_delayed_iputs never reaches 0 for a long period.
 
-在 2026/12/18 19:55, fdmanana@kernel.org 写道:
-> From: Filipe Manana <fdmanana@suse.com>
-> 
-> If we fail to allocate the path, we jump into the out label where we add
-> a delayed iput for the inode, however we did not get a reference for it,
-> leaving it unbalanced. Fix this by doing the ihold() before allocating
-> the path.
-> 
-> Fixes: bb10bfba7526 ("btrfs: tracepoints: add trace event for log_new_dir_dentries()")
-> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Link: https://lore.kernel.org/linux-btrfs/20261218074924.3364401-1-cucdylandeng@gmail.com/
-> Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Furthermore, many of the delayed iputs are not for deleted files
+(nlink =3D=3D 0), so they don't release space, making the wait wasted
+time.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+So having the flusher just run all the delayed iputs is ok. The
+flusher also typically goes through the flushing states more than
+once, so it runs delayed iputs more than once already.
 
-Thanks,
-Qu
+>
+> Regarding the commit message update, that can be done when applying the
+> commit.
 
-> ---
->   fs/btrfs/tree-log.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-> index a27fbee6c910..5841ed538022 100644
-> --- a/fs/btrfs/tree-log.c
-> +++ b/fs/btrfs/tree-log.c
-> @@ -5950,15 +5950,15 @@ static int log_new_dir_dentries(struct btrfs_trans_handle *trans,
->   
->   	trace_btrfs_log_new_dir_dentries_enter(trans, start_inode);
->   
-> +	/* Pairs with btrfs_add_delayed_iput() below. */
-> +	ihold(&curr_inode->vfs_inode);
-> +
->   	path = btrfs_alloc_path();
->   	if (!path) {
->   		ret = -ENOMEM;
->   		goto out;
->   	}
->   
-> -	/* Pairs with btrfs_add_delayed_iput below. */
-> -	ihold(&curr_inode->vfs_inode);
-> -
->   	while (true) {
->   		struct btrfs_key key;
->   		struct btrfs_key found_key;
+Sounds good to me.
 
+With the message update:
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+
+Thanks.
+
+>
+> [1]
+> https://sashiko.dev/#/patchset/20261216191822.1765189-1-johannes.thumshir=
+n%40wdc.com
+>
+>

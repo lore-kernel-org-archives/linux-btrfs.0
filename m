@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548782;
-	b=C87HWiWQdJTdeRaQPCsoM7ev2VyrCjWOhmdEV2W1Q/8j6iwTJuNdbS7vklZyCwHTIKqN
-	 PEuEYoTl0QN6xIBRm1q6I5oXyfowHFxGO+t8WfjjtVU3xj+7ZNMK3DtXnRVKtXxsU8xT4
-	 VqZ4rFv+6scIaikIzZCkILCXDTs6B94WuVIwoHqDIfjOLYutweZtB1Byko0HqNh1HM8Qh
-	 AYz0x8OnrcDaihaG/giGxIwpWcGh0jfxGF3X/h8p0CnaoJ9KMKssmBtSA2zXKi+K/KsIS
-	 b7rgPcI8SHNcWWQo+6Lt/h0W8Rvr8rxSKvjnlPdkN8xQhCW8oXOkJObzxbJrsVtrJ4Q==
+	t=1797576793;
+	b=P5JcrNLuR19No5HGcHV2YgrDSJO2iKpxsy+tzsF2X8WF828em4s9gxY9pM3QPQHByhID
+	 ZQURNds14PQVkggWFNFEiTlNAceBDBdiuqkLSwms9wGLY/w2TQLZTgHaGgt3s2ceDg2UW
+	 SQXMJQuTE//i8dnrLSxCh61wqMX+3r871zadj09x9xTkJtHxUBxaYKTCyYQKu0eGf6AXD
+	 qXeH/JjdHoe7Rqct6iX17R649IZfgRGpFCNDPRsLRAvj2muJn2iKz0G3BorlJCseWODso
+	 6CC+K7junkmks0Ac5iQaOmq1k5HWwG9dh8Ld7gshGGimTEiff3WhF/jwzhuUnEOHlQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548782;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=ewwIvBgmceyDdSAo53mKxDGQ4HFt8Bw7Sr9hms0zmxk=;
-	b=2GP0UUXYnmG5uaD6DxS+MMRCbJuAxy/FGdJ3nER9wGP4yDHWeCfWWK/M/GeccrB6Y0pp
-	 Wqeme9LzQwxNbpfsEPl9W9OLRPFAVZB6Hfz+ehwCyPA6cXJnHK9MLfPy2wuCzZWjJ7ZZC
-	 85y9appOvT6oOpZ1RsK8MgicAu3K4gI2KjMqZuTscfLfpWBAyTeCKn5seBlX13IbUqbG5
-	 4jimFqRIFrpnsWNsIOdWHslXAUoOD100RnfmDRUbmESR6wdGff0GAbhVUs8TP0eSbsF65
-	 DcYtJLgIOkGoP9BXQ45w50ebod9xH0q7U1NleuSkQ5RQv85QFhdDJVYP/GloCAgWFPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576793;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bkNbM9IlykkB7CZTEbYsBLYy7GtwZ7EONISBAs6imuo=;
+	b=avaKTXw3Im0vrnKvD3CldAac5Ps4aCIergpLgKhtDgaVKepAntXcjiChtWXdLzJ4gjJt
+	 Rsy00xNXK5bC0L4VQ6ldvhT9Q2YyBIbpKRqmezA60qSaESyLn54OaRFBwYzKIxxzMjzoY
+	 j4WCN04/eW3QzGMBb+Mt2O63IigE2jxod7ht5PfRFW8BBqbz6gZOVXvTQ5AB3keSsUErf
+	 293XO5IYftivED5ZWDOYfTNAlZByxGdyk2VMzN3EuNOFz8Unbk9leUteImh40Z2Y8Kk07
+	 xyx87PU0n0S4tYlBydtl6lU8QeWh86V8+C9pjh7VLNxGg/r0iepgYi2OAr1LdUdXmSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=J0pgEvsQ;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=O26OWSMi;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLwqFVxF;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF71606A31D
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 23:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF71606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92476606A32D
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 06:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92476606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=J0pgEvsQ;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=O26OWSMi
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B4D5021F6C
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 23:06:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797548780; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ewwIvBgmceyDdSAo53mKxDGQ4HFt8Bw7Sr9hms0zmxk=;
-	b=J0pgEvsQjXYVx3O2afRLZzPkkqVaMIBJ1PMUj29hpcA/y1/VGxqZUbN8v6T4ju318+72jy
-	804X9DRM/2vfKTlC96E3PzZXl9yErtrFKCU5AmZYCazKYrXa0oxfleIb4+LZW1abF+iBy2
-	A18bCtjn9Qk95aCHafkTr7lyhvijI+Q=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797548778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ewwIvBgmceyDdSAo53mKxDGQ4HFt8Bw7Sr9hms0zmxk=;
-	b=O26OWSMiXm38sbTr6T9gRG9JN+xTIDy8nTaMvBTv9q/WJxP60f6O2xZxmJR8/5Ym177FLM
-	TCTHoT9e87LEvJ7WBwLUmuTGeQYyR00X9bpsWh+5+8gqWdpfD2mcKrw8YuMQkdo2uC86O7
-	KUCBd49jMZXXXIW6S8vEWS1uvEve6RM=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7773B1348F
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 23:06:17 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Ow2iIOVqJGtHEwAAD6G6ig:T3
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 23:06:17 +0000
-From: Qu Wenruo <wqu@suse.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLwqFVxF
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1b586179dso222451a12.1
+        for <linux-btrfs@vger.kernel.org>; Thu, 17 Dec 2026 22:53:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797576793; x=1798181593; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bkNbM9IlykkB7CZTEbYsBLYy7GtwZ7EONISBAs6imuo=;
+        b=eLwqFVxFnSywg6MuV+nRTiF3glJfKerUqcqis/3qum7SYlTEzcTEVndlSgXaGa4yoV
+         dhRMDF8Wo6HQdirfxvwVjisK0iT6WRLjZetjI+PvlBMKnOhRSGHhPj6eUqzWsOdfrzWs
+         hOEUcTQCwkyw6BShzpIZ8G5wdrFaFHqCjm0aBMCKpPp2tiFyRQ6665yeXm4uk+1IIbv4
+         nbzHCXXqY4MyD1BwT5wr+4O7N8Q2v3Fjh7VnKQXq9syNDi/1jQs9CCAAL5+GBXMKHkAB
+         0RsTRvvp5jnQyUXaTECY8hQ9vM3ogY9BLtydQ/LkJsnDW1vBkho+1JNCEyYkOcdfJ1RT
+         Y1+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797576793; x=1798181593;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bkNbM9IlykkB7CZTEbYsBLYy7GtwZ7EONISBAs6imuo=;
+        b=SKkqCqZqlxeYp+bEIt6MeK5eTcFqroIr+3I7FolCaE1wOnKYdOJCDIgw2zSv4RNZgE
+         50GqBtFPWSbsGW2nzLbxJ3tDFvp3HTQGpCIB2I1Dhs8yiQ7RTshI+l+UD3XK8m1GqAAM
+         XHyGNIuDEpXkUfRTwQxKg2X8kLxWa0GrbqEOt7gBhxne6dsJE04c7i01VAcy608/qr8K
+         f5Wv3DxPjXled3i41J/+7UpCRpFrKYwuSGia9ZnTz4a9YnhTJXWiO/8/Rvw/ImTxOJQn
+         PwLBUptxygWlGHKwm1d10mbyU/Pg+PCnN30lje5uddU5i9SouT4SYW28BbUc6ku2vxgb
+         X1Gw==
+X-Gm-Message-State: AB4q+uHZCJiVSCJYpBV7xTbR8bpWqw6KhyhT90kPfyspccTQpgkSyQG3
+	Myu9ztUrQMnQTecs7woy8nPL1uscQoEZy44y9pyG/qjP9v9OPEK472Uune3MONLc
+X-Gm-Gg: AZFdTZdNfpAMm7irgdwwiCKQl9Erl6d29N8Cl/zYmdlqAL4G4LOw5KDx82ThFa5LgHo
+	xKX15OQtcTKXWbh3E/byEmJTLFVyXf89zD3xxP8fRsjleQiiCmAjfN8CJRnXt5sgV20q0zWDa8c
+	W1w1Tu+bIqnRdQTkjMZte5Z/G6wgdnZhtzaJM5I611BNMC3/jg8SLp22QEZnPoYlMlFoVfqZ95Y
+	+Bdi8b3cax/I4ZjyaNaVJurBgLESzbPaFIwYFpq28v5tAv0H7meS9t529eVRlYGBw9K6NB0QnDi
+	JyXvUJnaZJUfPgaH23gE8XZBNvobvFOMX2tIcRr2q3sFyIxp1+/FOk85WHT7S0rDLh0MhYb14Cd
+	xj2qsIbqLm6d1OYEfPH8BGpGRmwkOrp8hdnNBpcNS4npEgEfYpkGesJfFrysg0rIAZn2PhsW4lE
+	JVd474MKWsisXWYHSciGMDRPBrl8g5z1OF6jKy3ojLdfLP2MOLCVAPAOITYhSgg3vmQHa2azOBd
+	PGgJHUvAnrSunga6NDNa28UtzYBc8fdG4UkFpHKyJDhqN6D0rXaJbAD/kdAiU86T6nEcLn1F2jI
+	04yig51qEzXqKiwAAxdBUQJVZ7qUa5yJioSGskfYY4EXhXMg6YmtrUqqKCc=
+X-Received: by 2002:a17:90b:4a87:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3b970179edbmr2419543a91.28.1797576792657;
+        Thu, 17 Dec 2026 22:53:12 -0800 (PST)
+Received: from localhost ([154.192.224.17])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b934ba4acesm19878762a91.7.2026.12.17.22.53.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:53:12 -0800 (PST)
+From: Umer Saleem <umer.saleem.lke@gmail.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 2/2] btrfs-progs: tests: add check case for special files with non-zero size/nbytes
-Date: Fri, 18 Dec 2026 09:35:55 +1030
-Message-ID: <1022cd6c2d71c7e7da8ff264696f34d81b91ea29.1797548657.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797548657.git.wqu@suse.com>
-References: <cover.1797548657.git.wqu@suse.com>
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH 0/5] btrfs: fix async discard queueing failures
+Date: Fri, 18 Dec 2026 11:53:01 +0500
+Message-ID: <20261218065306.947057-1-umer.saleem.lke@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,104 +93,58 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[vozlz:email,imap1.dmz-prg2.suse.org:helo,yilq:email,suse.com:email,0qsq:email,q4jrjma_4:email,x3k3_f:email,pxo:email,m:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
 
-The image is created by mkfs.btrfs with ^no-holes and --rootdir, containing
-a block device, a char device and a fifo, then corrupted by
-btrfs-corrupt-block:
+btrfs_discard_queue_work() returns false when async discard is
+disabled, when discard cannot run (the filesystem is read-only or the
+running bit is clear), or when a non-empty block group is not data-only.
+Callers that drop the unused_bgs reference after queueing can then lose
+the group from unused_bgs and the discard lists; callers that have not
+queued an empty group yet can miss its initial discard. The group stays
+untracked until it is reused or another path queues it again.
+btrfs_discard_check_filter() has a similar window: it removes a block
+group from a discard list before adding it to another, so discard
+stopping in between drops its discard-list reference.
 
-- block (ino 257): size 8192 nbytes 4096
-- char  (ino 258): size 0    nbytes 4096
-- fifo  (ino 259): size 4096 nbytes 0
+Patch 1 makes btrfs_discard_queue_work() report success, keeps groups
+on unused_bgs or the retry list when queueing fails, skips
+btrfs_discard_resume() while read-only, and fixes the flip_async tail.
+Patch 2 uses the return value in read_one_block_group() when mount-time
+queueing fails, and patch 3 does the same in scrub_enumerate_chunks()
+when a read-only remount races with scrub. Patch 4 makes
+btrfs_finish_discard_pass() fall back to btrfs_mark_bg_unused() when an
+empty untrimmed group cannot be queued after discard is stopped during
+the pass. Patch 5 retags and moves the group in place in
+btrfs_discard_check_filter() so its discard-list membership and
+reference are kept.
 
-All of them should have zero size and nbytes.
+The series applies on top of a separately sent patch:
 
-The case is lowmem repairable, so both modes are tested for detection
-and repair.
+  btrfs: set discard running before punting unused block groups
+  Message-ID: <20261216062520.217861-1-umer.saleem.lke@gmail.com>
 
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- .../.lowmem_repairable                           |   0
- .../078-special-file-size-nbytes/default.img.xz  | Bin 0 -> 1948 bytes
- 2 files changed, 0 insertions(+), 0 deletions(-)
- create mode 100644 tests/fsck-tests/078-special-file-size-nbytes/.lowmem_repairable
- create mode 100644 tests/fsck-tests/078-special-file-size-nbytes/default.img.xz
+The discard-list bail path already holds a reference, and the
+free-space-cache callers are left unchanged.
+btrfs_mark_bg_fully_remapped() needs separate handling for its
+fully_remapped_bgs state.
 
-diff --git a/tests/fsck-tests/078-special-file-size-nbytes/.lowmem_repairable b/tests/fsck-tests/078-special-file-size-nbytes/.lowmem_repairable
-new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/tests/fsck-tests/078-special-file-size-nbytes/default.img.xz b/tests/fsck-tests/078-special-file-size-nbytes/default.img.xz
-new file mode 100644
-index 0000000000000000000000000000000000000000..7e1790a52856294a1f65f52f0953e1552b390d36
-GIT binary patch
-literal 1948
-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
+I reproduced the remount, mount-time, and scrub failures on
+btrfs/for-next (d175eb4783a2) and tested the fixed paths in a VM guest
+with kprobes and btrfs tracepoints; W=1 builds and checkpatch --strict
+--codespell are clean.
 
-literal 0
-HcmV?d00001
+Umer Saleem (5):
+  btrfs: keep unused block groups when async discard cannot run
+  btrfs: mark empty block groups unused when mount-time queueing fails
+  btrfs: mark empty block groups unused when scrub queueing fails
+  btrfs: keep empty block groups when discard pass queueing fails
+  btrfs: retag block groups in place in btrfs_discard_check_filter()
+
+ fs/btrfs/block-group.c |  26 +++++++---
+ fs/btrfs/discard.c     | 111 +++++++++++++++++++++++++++++++----------
+ fs/btrfs/discard.h     |   2 +-
+ fs/btrfs/scrub.c       |  12 +++--
+ 4 files changed, 115 insertions(+), 36 deletions(-)
 
 -- 
-2.56.1
+2.47.3
 

@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598828;
-	b=bbwtzuXRIBzic8+ufaAmqHC4Yr5W4ClnLELjmPhVT4tFMzU3c1mRZRQkj57DhKgzfAOh
-	 EiVhuZPwniFmf9eno7rQkXFu8anvDm6TMUIVPOQibTa8u7xLQKJBeeyltfJey53Fh0tOk
-	 m4Fq1gM9do1IpFvbcfxueV9/wfO1+wNOUaBHiSxxW4iNaiLCDsNppxoAqyMqv5Go0fJ0x
-	 ydxko+cGxPZSrlmC2ijQb6oBhFZvKnP/Og3Vgu9iSQx4gYC+nJMnNOb3WzcuoDhv2qR7e
-	 SMa9Ke2zGrhGjA/RDuQ1tzcRWD6JpWO+o9W2Xdnh3ZNYaZQqlWiMOPfiS6FgAi2zT6A==
+	t=1797598826;
+	b=35HLlc8cphUgiIO55XE6Pf9GcH8kpo6aYlA/0gdXCxUju6x9NeDBjFM4ICIewd853ukF
+	 jfBwAcppyncwylOrFdpf0/zwrt1lQpTvzW5E69NosXiFga4fr6zlIrc+1zZ5kbajHRjh+
+	 OGvfyXOgTWpgpGq+ahPxtlsywGAgHxLLOabr7SkJMNDu5bOJddlQB5QioPQqtve2AN9WD
+	 Xh7QTenLyxM3ec8HBpdUFn8Gy4RytLneFYjAr/jsSCQ2XNTQFhl7x8tTNIjk/C7M2aC+v
+	 CZIgmMw4MwfmhXmmUSy/XcPfnsZo9g7WAwQzm1ISGJ+jcoQgF7mDQ/AXH8JW7n648lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598826;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QHlhkWszrJJA8ER/K0jLeHAbR98GncVhijyHrOc/Rnc=;
-	b=PcVcCGss+GjUP8yIgKcCarbpqsTOPwf/5lHMrXmjdYJ/OxFunucaLbiEohsdn4opl88g
-	 Bfnf8OlPutS5i0l03679aNENYT74fOc6tgDMuaa5b8RX/ygU3fMtLMF5fbStIoyNTtRWh
-	 ameTWt8/w1LN21I6TtMfT/lHTwNlrdkHkTn+Zv+JTvB1l/dFXu/WjR0HcF4Mo0I7IJKWv
-	 vvd0VLCCW41BmjmRuw9oFbdztkdOSfKSOtVHvLYxmbWQ4zrKKYyQbx27bzfPQ62jMP6i0
-	 Ja/4uJZrs6H2WySu/dDr8i+um+/SMgET1ndrALjzMYH6kca5u0/534Tbx/9Mm4p8Ipw==
+	bh=GZh4ZOWUXuPtCuXZczsBGm8H6q1SLWlpuLpIjLTleIQ=;
+	b=QkbGB0C6baTHFtl+FNZJIxQh90OjqcuyFjh/KJjmEpqVeo84NjMp6PAG7exbKikjpSt1
+	 o7t7diOWVKZY70gcBDK3jYgNS3ABvjjdYmjIV9wlpBK2ohJYZ/Dz1bgQRnJKWE1YYNhTr
+	 MK47dPy6hsVRFmMwpmyUxJZLviOqOGQe5fG+ZEGEnwRob7VGuiJJUCaH+1Zb0njkS0yIr
+	 N0VMHxgMCWfyTbYsxp+UgkQW4yiM7tttiPRN76ejBxVznR+GYSg4oHidRPqYTxpU6uEeS
+	 Ng66+4DVVzrsvd3jsEiKpPqipQCvxOrhJtmS51vSuKVuRAacvB7giueCOMmlaPuEntQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXNUzqAW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak4eBeOJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F145F606A6AE;
-	Fri, 18 Dec 2026 13:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E8B606A697;
+	Fri, 18 Dec 2026 13:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXNUzqAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5386E1F000D9;
-	Fri, 18 Dec 2026 13:00:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak4eBeOJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45DA91F000DD;
+	Fri, 18 Dec 2026 13:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598827;
-	bh=QHlhkWszrJJA8ER/K0jLeHAbR98GncVhijyHrOc/Rnc=;
+	s=k20260515; t=1797598825;
+	bh=GZh4ZOWUXuPtCuXZczsBGm8H6q1SLWlpuLpIjLTleIQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=XXNUzqAWJvmNg/5TvdusG734gJwIhj+PqFmlTHufNAk0gSf0QSmA83W7fno+JM/Su
-	 hiuG/G0+yzYb8HgPc6AXcDD1MK3jmwqL83et23k6oXp3ULE9odPYzDQXdm1IGtRHRs
-	 3pb1tL+uP4aZivv0+EHYjkycqbXStNwRzvawawy/KpvqDko/7KXTBYXAahmIL/su40
-	 t0DHwNs7PRnXamvQU8/aS/qJ3WwVuxPbH4ym392znXIjbyI5KJMQa6YOvHBlHZwGwx
-	 GtGf6456h4Zq2hKCETvvups46LbPdCoFFUeKptYSAoA0XPfHVYIZY7d5PLWwJa84FB
-	 Hg88cKimxtsCw==
+	b=Ak4eBeOJa7+TqXHKausm//18nRT5gkVTdJD24eeuGpaswBDszBOK+E8P/NrT8o33v
+	 5B/ITIiPgqrvL1ywmqx0DWswTgiDJ5L7RhbVMGbzinC17m70yWgenRyxiuarKJlP7d
+	 4QOh5smLKCTSRQ5BAjIgCodlsUeMG6Xy8xg6z+2691d9bQ6zt5CFKNuwWZv9Dw69F7
+	 BGAlmIKxFyMDVKY2qasjy+Ks46OvoKEYpHTSGVJxo9QnvR8u5ZKI9DvfivjyPToD9M
+	 /BX+AXQMR2aYsH1xo9rdWq55oq2IQKVQl1n46fUzBLET/l+s0VNMDV5or6pw6ylbkh
+	 WRp/P+K1SMqKg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 13:59:56 +0100
-Subject: [PATCH v2 5/5] selftests/filesystems: test mounts on names that a
- filesystem removes
+Date: Fri, 18 Dec 2026 13:59:55 +0100
+Subject: [PATCH v2 4/5] selftests/filesystems: test walks racing
+ d_invalidate()
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-mount-trap-invalidate-v2-5-39cc891d60eb@kernel.org>
+Message-Id: <20261218-work-mount-trap-invalidate-v2-4-39cc891d60eb@kernel.org>
 References: <20261218-work-mount-trap-invalidate-v2-0-39cc891d60eb@kernel.org>
 In-Reply-To: <20261218-work-mount-trap-invalidate-v2-0-39cc891d60eb@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -63,581 +63,910 @@ Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev,
  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18568; i=brauner@kernel.org;
- h=from:subject:message-id; bh=qkznTM++XSkLZfWOTXEgqiv6FThmG+Zm0Z/6hlV0K2k=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJS5byrB5Ok7atQGomPF02GXtbykBm27YN0eyA
- FMz2mFRK1yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayUuWwAKCRCOsFbVPuyx
- LTPsEACW7siGgumJaSrKzIYuD2bLtIYen1aGJBeBpt89JJijiV4L/c2HKGt3Df7deZnBHiewS2M
- PQ/bVt3k1o1jHatpZd1EDVEK4ZTQ8iIBOr7nyuzhc457w7inKXmImGut2FesWOaCX6FTcjIx7y7
- IXRCXSFXcryxK0DiDRjYaCPpXGtR+/f0M3un5VbG9I9p4L0CdgX+MHZrGjfQV55ZyTDLY/spq+O
- IRyVljFswNeAKoWw+RHL3DORgQZWMYMdoWLctDCcMQdi1x8HvAZ9esMs9xBrYgQh7sABnYjbX/d
- JZVTsuWxT9KIjjHBTkX8Dy4Qt58ew3zCcmPV06i2ta30jAqmJ5+TK2gmuEntgiyVuZ7c5fgMxls
- 5gmiRdw5G7KsMqkltazQ1/EsFjUEm59bm4b0tDLh2DshHXG1onp3+v6q2csSTy48QwxInA4HFap
- temW/6+6IBRdtltlFrHC6ZvgASgqU9LWap/o0n2Xu2RrycnZ+Lf0Nwl9OoEMeOgu1quSKyyT4UG
- VVexL6cEzVQOjBSUraKvfALfowEyy/DcJIxIXNeZQ1HndLim1+qqNFO4v+uUEpIpZPBQ5GkKCUR
- GBNIsCFNG31v1LfPvcZQx2EhvvEnPRNgXozDxRU4xFhUfzholeJCBm6vU6NmM3D3XjS6XXDfSMB
- RI3dGYgXWJwJdbg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=27129; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=HWLOdGC6E42NNhGxt/BHmCKdGNka1ZdZ7pAmCeZadcg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJS5aderiocRwKh7oplM6SICal5lGX6bM0SKnI
+ AR6+MjsyViJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayUuWgAKCRCOsFbVPuyx
+ LVuuD/90yxZCHXppFAhS46G6tkRFCPU3o/dTjMNzmj2SbUXm0UJfo/j7yV7Gx+If4vnVThRM6fH
+ VdY/uG+3WGzeEiPLhPPYq+5oQIkPjDEtV+AfYC6YqSWrjWAjbny5ukZIujW/abMzLbbIOwNQpy6
+ BAZ66eGY48Td8H5TbN1Vq2nJZrnYYL7tZNy0cnm6cOIn6jdf/pHy4WlBeVoAzutGUO48ks0WW1L
+ lMGZG5IVRCvuvpF8kkxmvYVpCBfZlA4/pWG42WMqxJ2qW6X+jXznABdH03EZdqVkbfrK8qTC4iS
+ uEbNI53ykDDlq+OdgNMZKdcJX7meWZjdjT0BCpm129/PEhDnK6pkpMURRdx3RP2XQw999q4415u
+ pv7Ll9/LoDz5z7yNGDPbIiX/OFWjA3990bSS3grTPZdwAWd8v3QS6mvjimT3K3MbDNZdom6YOCZ
+ 2ISLC3fK4tzTvlexO7ZVme2MLoTUrDjTtN42UCd23AazvtZR/+sPHdyDis8B3XcBR5cw5bA4bmi
+ bpa4j8lIoznviJw/zISDgpen5sH+4e7o006hVV5XlSRcNP41qYKf/6dv+eu4HCo56TTw5Z3joIw
+ ewMkra1Q+hmMbxEtVNuqMr9zFLySNR7qAXSUXFkqpEyau9eTHFQXbWCtPpO2LB3nrgbmYMB2yMU
+ 4ktcHNsAN4cIf8w==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Check that a mount on the root of a bind-mount stays when the filesystem
-removes the name itself:
+Add a raw fuse server that holds a walk in the revalidation of a name
+until the mount on top of it is gone and check that the walk doesn't
+open what the mount covered when the name is:
 
-- a binfmt_misc entry removed in an unprivileged instance
-- a btrfs subvolume removed with rmdir()
-- a btrfs subvolume removed with BTRFS_IOC_SNAP_DESTROY
+- deleted with FUSE_NOTIFY_DELETE
+- removed on the server and invalidated with FUSE_NOTIFY_INVAL_ENTRY
+- removed on the server and caught by a failed revalidation
+- caught by a failed revalidation while unlink() runs
+- replaced on the server and invalidated with FUSE_NOTIFY_INVAL_ENTRY
 
-Also check that a task with its current working directory in a deleted
-subvolume can't look up, create, link or rename the names below it.
-The btrfs tests need a loop device and mkfs.btrfs and are skipped
-otherwise.
+Also check that a mount on the root of a bind-mount of the name stays,
+that a mount on a directory that went stale and came back goes away once
+the directory goes stale again and that nothing can be mounted through
+an fd below a directory that went stale.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
- .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
- .../selftests/filesystems/mount_cycle/config       |   1 +
- .../filesystems/mount_cycle/fs_removal_test.c      | 501 +++++++++++++++++++++
- 4 files changed, 504 insertions(+), 1 deletion(-)
+ .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
+ tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
+ .../filesystems/fuse/invalidate_reval_test.c       | 833 +++++++++++++++++++++
+ 3 files changed, 836 insertions(+)
 
-diff --git a/tools/testing/selftests/filesystems/mount_cycle/.gitignore b/tools/testing/selftests/filesystems/mount_cycle/.gitignore
-index 447236307d08..3d5301ef81f2 100644
---- a/tools/testing/selftests/filesystems/mount_cycle/.gitignore
-+++ b/tools/testing/selftests/filesystems/mount_cycle/.gitignore
-@@ -8,3 +8,4 @@ nsfs_rbind_loop_test
- overmount_ns_file_test
- unheld_umount_test
- detach_mounts_test
-+fs_removal_test
-diff --git a/tools/testing/selftests/filesystems/mount_cycle/Makefile b/tools/testing/selftests/filesystems/mount_cycle/Makefile
-index e541ebecadfb..7743a52bd00a 100644
---- a/tools/testing/selftests/filesystems/mount_cycle/Makefile
-+++ b/tools/testing/selftests/filesystems/mount_cycle/Makefile
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- TEST_GEN_PROGS := loop_cycle_test unmounted_tree_test overmount_reparent_test mount_cover_test locked_handle_test
- TEST_GEN_PROGS += nsfs_rbind_loop_test overmount_ns_file_test unheld_umount_test
--TEST_GEN_PROGS += detach_mounts_test
-+TEST_GEN_PROGS += detach_mounts_test fs_removal_test
+diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
+index 557330e3ec5c..5c7c9611f430 100644
+--- a/tools/testing/selftests/filesystems/fuse/.gitignore
++++ b/tools/testing/selftests/filesystems/fuse/.gitignore
+@@ -8,3 +8,4 @@ fuse_symlink_cache_test
+ fuse_readdir_cache_test
+ unlink_reval_test
+ revive_removed_dir_test
++invalidate_reval_test
+diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
+index dc224fb0a0f5..82f3cfb04b37 100644
+--- a/tools/testing/selftests/filesystems/fuse/Makefile
++++ b/tools/testing/selftests/filesystems/fuse/Makefile
+@@ -6,6 +6,7 @@ TEST_GEN_PROGS := fusectl_test test_syncfs
+ TEST_GEN_PROGS += write_extend_eof_test
+ TEST_GEN_PROGS += unlink_reval_test
+ TEST_GEN_PROGS += revive_removed_dir_test
++TEST_GEN_PROGS += invalidate_reval_test
+ TEST_GEN_PROGS += fuse_acl_cache_test
+ TEST_GEN_PROGS += fuse_symlink_cache_test
+ TEST_GEN_PROGS += fuse_readdir_cache_test
+@@ -16,6 +17,7 @@ include ../../lib.mk
+ $(OUTPUT)/write_extend_eof_test: LDLIBS += -lpthread
+ $(OUTPUT)/unlink_reval_test: LDLIBS += -lpthread
+ $(OUTPUT)/revive_removed_dir_test: LDLIBS += -lpthread
++$(OUTPUT)/invalidate_reval_test: LDLIBS += -lpthread
  
- CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
- 
-diff --git a/tools/testing/selftests/filesystems/mount_cycle/config b/tools/testing/selftests/filesystems/mount_cycle/config
-index 3bd5ce46af74..2865a8ea8a6f 100644
---- a/tools/testing/selftests/filesystems/mount_cycle/config
-+++ b/tools/testing/selftests/filesystems/mount_cycle/config
-@@ -12,6 +12,7 @@ CONFIG_ZRAM_WRITEBACK=y
- CONFIG_KEYS=y
- CONFIG_ECRYPT_FS=y
- CONFIG_BINFMT_MISC=y
-+CONFIG_BTRFS_FS=y
- CONFIG_FUSE_FS=y
- CONFIG_FUSE_PASSTHROUGH=y
- CONFIG_BLK_DEV_ZONED=y
-diff --git a/tools/testing/selftests/filesystems/mount_cycle/fs_removal_test.c b/tools/testing/selftests/filesystems/mount_cycle/fs_removal_test.c
+ VAR_CFLAGS := $(shell pkg-config fuse3 --cflags 2>/dev/null)
+ ifeq ($(VAR_CFLAGS),)
+diff --git a/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
 new file mode 100644
-index 000000000000..459712d4ad76
+index 000000000000..43f5abd36c76
 --- /dev/null
-+++ b/tools/testing/selftests/filesystems/mount_cycle/fs_removal_test.c
-@@ -0,0 +1,501 @@
++++ b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
+@@ -0,0 +1,833 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Some filesystems remove a name with d_invalidate() before anybody calls
-+ * dont_mount() on it: binfmt_misc when an entry is unregistered, btrfs
-+ * when a subvolume is deleted. A mount on the root of a bind of such a
-+ * name stays with the bind, as it does for unlink(), and a task whose cwd
-+ * is inside a deleted subvolume doesn't get the names below it back
-+ * without the mounts that covered them.
++ * A name can lose its mounts in d_invalidate() before anybody called
++ * dont_mount() on it: in a revalidation that fails because the server has
++ * the name gone already, or for FUSE_NOTIFY_DELETE and
++ * FUSE_NOTIFY_INVAL_ENTRY. A walk that found the name before must not step
++ * onto what the mounts covered but look the name up again, which finds it
++ * gone or what it is now, and a mount on the root of a bind of the name
++ * stays with the bind, as it does for unlink(). A name that went stale
++ * and came back loses what was mounted on it by name since when it goes
++ * stale again. Nothing gets mounted below a directory that went stale, not
++ * even through an fd on a name below it that kept such a mount.
 + *
-+ * The btrfs cases require root, a loop device and mkfs.btrfs.
++ * A raw fuse server provides the timing. It holds the revalidation of f1
++ * by a walker until the mounts on f1 are gone and then tells the walker
++ * that f1 is still there, an answer it formed before. The mark is mounted
++ * in the walker's own mount namespace.
++ *
++ * Requires root to mount fuse.
 + */
 +#define _GNU_SOURCE
-+#include <dirent.h>
 +#include <errno.h>
 +#include <fcntl.h>
++#include <poll.h>
++#include <pthread.h>
 +#include <sched.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <stdbool.h>
++#include <stdint.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <unistd.h>
-+#include <sys/ioctl.h>
 +#include <sys/mount.h>
-+#include <sys/prctl.h>
 +#include <sys/stat.h>
++#include <sys/uio.h>
 +#include <sys/wait.h>
-+#include <linux/btrfs.h>
-+#include <linux/loop.h>
++#include <time.h>
++#include <unistd.h>
++#include <linux/fuse.h>
 +
 +#include "../../kselftest_harness.h"
 +
-+#define PATH_LEN	192
-+#define IMAGE_SIZE	(256 << 20)
++#define NR_SERVERS	4
++#define WAIT_SECS	5
 +
-+/* what nobody may read: what the mark covered */
-+#define SECRET	"SECRET"
-+#define MARK	"MARK"
-+
-+static int write_file(const char *path, const char *s)
-+{
-+	ssize_t n = -1;
-+	int fd;
-+
-+	fd = open(path, O_WRONLY | O_CLOEXEC);
-+	if (fd >= 0) {
-+		n = write(fd, s, strlen(s));
-+		close(fd);
-+	}
-+	return n == (ssize_t)strlen(s) ? 0 : -1;
-+}
-+
-+static int create_file(const char *path, const char *s)
-+{
-+	ssize_t n = -1;
-+	int fd;
-+
-+	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
-+	if (fd >= 0) {
-+		n = write(fd, s, strlen(s));
-+		close(fd);
-+	}
-+	return n == (ssize_t)strlen(s) ? 0 : -1;
-+}
-+
-+/* What @path reads, "" and -1 if it can't be read. */
-+static int read_word(const char *path, char *buf, size_t len)
-+{
-+	ssize_t n = 0;
-+	int fd;
-+
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd >= 0) {
-+		n = read(fd, buf, len - 1);
-+		close(fd);
-+	}
-+	buf[n > 0 ? n : 0] = 0;
-+	return fd < 0 ? -1 : 0;
-+}
-+
-+/* Root in a new user namespace with a copy of the mount namespace. */
-+static int enter_userns(void)
-+{
-+	uid_t uid = getuid();
-+	gid_t gid = getgid();
-+	char map[32];
-+
-+	prctl(PR_SET_DUMPABLE, 1);
-+	if (unshare(CLONE_NEWUSER | CLONE_NEWNS))
-+		return -1;
-+	if (write_file("/proc/self/setgroups", "deny") && errno != ENOENT)
-+		return -1;
-+	snprintf(map, sizeof(map), "0 %d 1", uid);
-+	if (write_file("/proc/self/uid_map", map))
-+		return -1;
-+	snprintf(map, sizeof(map), "0 %d 1", gid);
-+	if (write_file("/proc/self/gid_map", map))
-+		return -1;
-+	return 0;
-+}
-+
-+/*
-+ * A child with a mount namespace of its own: @what bound on @p and the mark
-+ * @mark on the root of that bind. Nothing is mounted on @what's name in
-+ * the parent's namespace, so the parent may remove it.
-+ */
-+struct bind_child {
-+	pid_t pid;
-+	int go;
-+	int res;
++enum {
++	ROOT_ID = FUSE_ROOT_ID,
++	F1_ID,		/* /f1 */
++	D1_ID,		/* /d1, a directory */
++	C1_ID,		/* /d1/c1, a directory */
++	F2_ID,		/* /f1 once the server replaced the first one */
 +};
 +
-+static int bind_child_start(struct bind_child *c, const char *what,
-+			    const char *p, const char *mark, const char *rd)
++/* what nobody may read: the file the mark covered */
++#define UNDER	"UNDER"
++#define MARK	"MARK"
++/* what the file that replaced f1 holds */
++#define NEW	"NEW"
++
++static int ffd = -1;
++static char fmnt[128], f1path[160], markpath[128], ppath[128];
++static char d1path[160], markdir[128], pdir[128];
++
++static atomic_int f1_present;
++static atomic_int f1_node;		/* the file /f1 is */
++static atomic_int walker;		/* the first lookup of f1 by this pid waits */
++static uint64_t held_unique;		/* the lookup that waits, once held is set */
++static atomic_int held;
++static atomic_int unlink_hook;		/* invalidate f1 while the unlink runs */
++static atomic_int unlink_early;		/* the mark went before the unlink returned */
++static atomic_int mark_pid;		/* the child with the mark */
++
++/* ---- the fuse server ---- */
++
++static void reply(uint64_t unique, int error, const void *data, size_t len)
++{
++	struct fuse_out_header oh = {
++		.len = sizeof(oh) + (error ? 0 : len),
++		.error = error,
++		.unique = unique,
++	};
++	struct iovec iov[2] = { { &oh, sizeof(oh) }, { (void *)data, len } };
++
++	/* errors here are teardown races, the device is gone */
++	if (writev(ffd, iov, (error || !len) ? 1 : 2) < 0)
++		return;
++}
++
++static void fill_attr(struct fuse_attr *a, uint64_t id)
++{
++	memset(a, 0, sizeof(*a));
++	a->ino = id;
++	a->nlink = 1;
++	a->blksize = 4096;
++	if (id == ROOT_ID || id == D1_ID || id == C1_ID) {
++		a->mode = S_IFDIR | 0755;
++		a->nlink = 2;
++	} else {
++		a->mode = S_IFREG | 0644;
++		a->size = strlen(id == F2_ID ? NEW : UNDER);
++	}
++}
++
++static void reply_entry(uint64_t unique, uint64_t id)
++{
++	/* an entry timeout of 0: every ref-walk revalidates f1 */
++	struct fuse_entry_out e = {
++		.nodeid = id,
++		.generation = 1,
++		.attr_valid = 3600,
++	};
++
++	fill_attr(&e.attr, id);
++	reply(unique, 0, &e, sizeof(e));
++}
++
++/* the lines of pid's mountinfo that contain s, -1 if pid is gone */
++static int mounts_with(pid_t pid, const char *s)
++{
++	char path[64], line[512];
++	int n = 0;
++	FILE *f;
++
++	snprintf(path, sizeof(path), "/proc/%d/mountinfo", pid);
++	f = fopen(path, "re");
++	if (!f)
++		return -1;
++	while (fgets(line, sizeof(line), f))
++		if (strstr(line, s))
++			n++;
++	fclose(f);
++	return n;
++}
++
++/* mounts of the mark in the child's mount namespace, -1 if it is gone */
++static int marks_left(void)
++{
++	/* the root of a bind of the mark is the file's path in the tmpfs */
++	return mounts_with(atomic_load(&mark_pid), " /mark ");
++}
++
++static void *stat_f1(void *arg)
++{
++	struct stat st;
++
++	stat(f1path, &st);
++	return NULL;
++}
++
++static void lookup(struct fuse_in_header *ih, const char *name)
++{
++	int w = atomic_load(&walker);
++
++	if (ih->nodeid == ROOT_ID && !strcmp(name, "d1")) {
++		reply_entry(ih->unique, D1_ID);
++		return;
++	}
++	if (ih->nodeid == D1_ID && !strcmp(name, "c1")) {
++		reply_entry(ih->unique, C1_ID);
++		return;
++	}
++	if (ih->nodeid != ROOT_ID || strcmp(name, "f1")) {
++		reply(ih->unique, -ENOENT, NULL, 0);
++		return;
++	}
++	if (w && (int)ih->pid == w &&
++	    atomic_compare_exchange_strong(&walker, &w, 0)) {
++		held_unique = ih->unique;
++		atomic_store(&held, 1);
++		return;
++	}
++	if (atomic_load(&f1_present))
++		reply_entry(ih->unique, atomic_load(&f1_node));
++	else
++		reply(ih->unique, -ENOENT, NULL, 0);
++}
++
++static void do_unlink(struct fuse_in_header *ih, const char *name)
++{
++	pthread_t t;
++
++	if (ih->nodeid == ROOT_ID && !strcmp(name, "f1")) {
++		atomic_store(&f1_present, 0);
++		/*
++		 * f1 is gone here, the unlink isn't done yet: a lookup
++		 * that comes in now fails the revalidation of f1 and
++		 * d_invalidate() takes the mark before the remover gets
++		 * to dont_mount(). The stat() itself then waits for the
++		 * unlink on the parent's lock.
++		 */
++		if (atomic_exchange(&unlink_hook, 0) &&
++		    !pthread_create(&t, NULL, stat_f1, NULL)) {
++			pthread_detach(t);
++			for (int i = 0; i < 400 && marks_left() > 0; i++)
++				usleep(5000);
++			atomic_store(&unlink_early, marks_left() == 0);
++		}
++	}
++	reply(ih->unique, 0, NULL, 0);
++}
++
++static void *server(void *arg)
++{
++	size_t size = FUSE_MIN_READ_BUFFER + 65536;
++	char *buf = malloc(size);
++	struct fuse_in_header *ih = (void *)buf;
++	void *in = buf + sizeof(*ih);
++
++	if (!buf)
++		return NULL;
++	for (;;) {
++		ssize_t n = read(ffd, buf, size);
++
++		if (n < 0 && (errno == EINTR || errno == EAGAIN || errno == ENOENT))
++			continue;
++		if (n < (ssize_t)sizeof(*ih))
++			return NULL;	/* the mount is gone */
++
++		switch (ih->opcode) {
++		case FUSE_INIT: {
++			struct fuse_init_out o = {
++				.major = FUSE_KERNEL_VERSION,
++				.minor = FUSE_KERNEL_MINOR_VERSION,
++				.max_readahead = 65536,
++				.max_write = 65536,
++				.time_gran = 1,
++			};
++
++			reply(ih->unique, 0, &o, sizeof(o));
++			break;
++		}
++		case FUSE_LOOKUP:
++			lookup(ih, in);
++			break;
++		case FUSE_GETATTR: {
++			struct fuse_attr_out o = { .attr_valid = 3600 };
++
++			fill_attr(&o.attr, ih->nodeid);
++			reply(ih->unique, 0, &o, sizeof(o));
++			break;
++		}
++		case FUSE_OPEN:
++		case FUSE_OPENDIR: {
++			struct fuse_open_out o = {
++				.fh = ih->nodeid,
++				.open_flags = FOPEN_DIRECT_IO,
++			};
++
++			reply(ih->unique, 0, &o, sizeof(o));
++			break;
++		}
++		case FUSE_READ: {
++			struct fuse_read_in *ri = in;
++			const char *data = ih->nodeid == F2_ID ? NEW : UNDER;
++			size_t len = strlen(data);
++
++			if (ri->offset >= len)
++				reply(ih->unique, 0, NULL, 0);
++			else
++				reply(ih->unique, 0, data + ri->offset, len - ri->offset);
++			break;
++		}
++		case FUSE_UNLINK:
++			do_unlink(ih, in);
++			break;
++		case FUSE_FLUSH:
++		case FUSE_RELEASE:
++		case FUSE_RELEASEDIR:
++		case FUSE_ACCESS:
++			reply(ih->unique, 0, NULL, 0);
++			break;
++		case FUSE_FORGET:
++		case FUSE_BATCH_FORGET:
++		case FUSE_INTERRUPT:
++			break;
++		case FUSE_DESTROY:
++			reply(ih->unique, 0, NULL, 0);
++			return NULL;
++		default:
++			reply(ih->unique, -ENOSYS, NULL, 0);
++			break;
++		}
++	}
++}
++
++static int notify_in(uint64_t parent, int code, uint64_t child, const char *name)
++{
++	struct {
++		struct fuse_out_header oh;
++		union {
++			struct fuse_notify_inval_entry_out inval;
++			struct fuse_notify_delete_out del;
++		};
++		char name[3];
++	} __attribute__((packed)) msg = {};
++	size_t arg;
++
++	if (code == FUSE_NOTIFY_DELETE) {
++		msg.del = (struct fuse_notify_delete_out){
++			.parent = parent, .child = child, .namelen = 2,
++		};
++		arg = sizeof(msg.del);
++	} else {
++		msg.inval = (struct fuse_notify_inval_entry_out){
++			.parent = parent, .namelen = 2,
++		};
++		arg = sizeof(msg.inval);
++	}
++	/* the name follows the argument, with its NUL; all names are two long */
++	memcpy((char *)&msg + sizeof(msg.oh) + arg, name, 3);
++	msg.oh.len = sizeof(msg.oh) + arg + 3;
++	msg.oh.error = code;
++	return write(ffd, &msg, msg.oh.len) == (ssize_t)msg.oh.len ? 0 : -errno;
++}
++
++static int notify(int code, uint64_t child, const char *name)
++{
++	return notify_in(ROOT_ID, code, child, name);
++}
++
++/* tell the held walker that f1 is valid */
++static void release_walker(void)
++{
++	if (atomic_exchange(&held, 0))
++		reply_entry(held_unique, F1_ID);
++}
++
++/* ---- the child: the mark in a mount namespace of its own ---- */
++
++struct child {
++	pid_t pid;
++	int go;		/* parent -> child */
++	int res;	/* child -> parent: ready byte, then the result */
++	int err;
++	char buf[16];
++};
++
++/*
++ * by_name: the mark on F/f1. Otherwise F/f1 bound on P and the mark on
++ * the root of that bind. Once told to go the child opens F/f1 or P and
++ * reports what it read.
++ */
++static void child_main(int go, int res, bool by_name)
++{
++	struct { int err; char buf[16]; } r = {};
++	const char *path = by_name ? f1path : ppath;
++	char c = 0;
++	int fd;
++
++	if (unshare(CLONE_NEWNS))
++		_exit(1);
++	if (by_name) {
++		if (mount(markpath, f1path, NULL, MS_BIND, NULL))
++			_exit(2);
++	} else if (mount(f1path, ppath, NULL, MS_BIND, NULL) ||
++		   mount(markpath, ppath, NULL, MS_BIND, NULL)) {
++		_exit(2);
++	}
++	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
++		_exit(3);
++	fd = open(path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		r.err = errno;
++	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
++		r.err = errno;
++	if (write(res, &r, sizeof(r)) != sizeof(r))
++		_exit(4);
++	_exit(0);
++}
++
++static int child_start(struct child *c, bool by_name)
 +{
 +	int go[2], res[2];
-+	char ch = 0;
++	char ch;
 +
 +	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
-+		return -1;
++		return -errno;
 +	c->pid = fork();
 +	if (c->pid < 0)
-+		return -1;
++		return -errno;
 +	if (!c->pid) {
-+		char buf[32] = {};
-+
-+		/* see the parent go away */
++		/* the connection must die with the parent */
++		close(ffd);
 +		close(go[1]);
 +		close(res[0]);
-+		if (unshare(CLONE_NEWNS) ||
-+		    mount(what, p, NULL, MS_BIND, NULL) ||
-+		    mount(mark, p, NULL, MS_BIND, NULL))
-+			_exit(1);
-+		if (read_word(rd, buf, sizeof(buf)) || strcmp(buf, MARK))
-+			_exit(2);
-+		if (write(res[1], &ch, 1) != 1 || read(go[0], &ch, 1) != 1)
-+			_exit(3);
-+		read_word(rd, buf, sizeof(buf));
-+		if (write(res[1], buf, sizeof(buf)) != sizeof(buf))
-+			_exit(4);
-+		_exit(0);
++		child_main(go[0], res[1], by_name);
 +	}
 +	close(go[0]);
 +	close(res[1]);
 +	c->go = go[1];
 +	c->res = res[0];
-+	return read(c->res, &ch, 1) == 1 ? 0 : -1;
++	atomic_store(&mark_pid, c->pid);
++	/* the child's own lookups of f1 are done before it says so */
++	if (read(c->res, &ch, 1) != 1)
++		return -EIO;
++	return 0;
 +}
 +
-+/* What the child reads through the bind now. */
-+static int bind_child_read(struct bind_child *c, char *buf, size_t len)
++static int child_go(struct child *c)
 +{
-+	char ch = 0, r[32];
-+	int ret = -1;
++	return write(c->go, "g", 1) == 1 ? 0 : -errno;
++}
 +
-+	if (write(c->go, &ch, 1) == 1 && read(c->res, r, sizeof(r)) == sizeof(r)) {
-+		snprintf(buf, len, "%s", r);
++/* 0 once the child reported, -ETIMEDOUT if it is still in open() */
++static int child_wait(struct child *c, int secs)
++{
++	struct pollfd pfd = { .fd = c->res, .events = POLLIN };
++	struct { int err; char buf[16]; } r;
++	int ret = -ETIMEDOUT;
++
++	if (poll(&pfd, 1, secs * 1000) == 1 && read(c->res, &r, sizeof(r)) == sizeof(r)) {
++		c->err = r.err;
++		memcpy(c->buf, r.buf, sizeof(c->buf));
 +		ret = 0;
++	} else {
++		kill(c->pid, SIGKILL);
 +	}
++	waitpid(c->pid, NULL, 0);
 +	close(c->go);
 +	close(c->res);
-+	waitpid(c->pid, NULL, 0);
 +	return ret;
 +}
 +
-+/*
-+ * Bind the loop device that LOOP_CTL_GET_FREE names to @ifd, its number in
-+ * @n; an fd for it. The device gives the file up when its last user is gone,
-+ * so nothing stays bound if the test dies before its teardown.
-+ */
-+static int loop_bind_free(int ifd, int *n)
++static int wait_held(int secs)
 +{
-+	struct loop_config config = {
-+		.fd = ifd,
-+		.info.lo_flags = LO_FLAGS_AUTOCLEAR,
-+	};
-+	int cfd, lfd, err;
-+	char dev[32];
-+
-+	cfd = open("/dev/loop-control", O_RDWR | O_CLOEXEC);
-+	if (cfd < 0)
-+		return -1;
-+	*n = ioctl(cfd, LOOP_CTL_GET_FREE);
-+	close(cfd);
-+	if (*n < 0)
-+		return -1;
-+	snprintf(dev, sizeof(dev), "/dev/loop%d", *n);
-+	lfd = open(dev, O_RDWR | O_CLOEXEC);
-+	if (lfd < 0)
-+		return -1;
-+	if (ioctl(lfd, LOOP_CONFIGURE, &config)) {
-+		err = errno;
-+		close(lfd);
-+		errno = err;
-+		return -1;
++	for (int i = 0; i < secs * 100; i++) {
++		if (atomic_load(&held))
++			return 0;
++		usleep(10000);
 +	}
-+	return lfd;
++	return -ETIMEDOUT;
 +}
 +
-+/* The device LOOP_CTL_GET_FREE names may be somebody else's a moment later. */
-+static int loop_bind(int ifd, int *n)
++FIXTURE(invalidate_reval)
 +{
-+	int lfd = -1;
-+
-+	for (int i = 0; i < 64 && lfd < 0; i++) {
-+		lfd = loop_bind_free(ifd, n);
-+		if (lfd < 0 && errno != EBUSY)
-+			return -1;
-+	}
-+	return lfd;
-+}
-+
-+FIXTURE(fs_removal)
-+{
-+	char base[64];		/* a tmpfs with the mark, P and the btrfs image */
-+	char btrfs[96];		/* the btrfs mount, if a test made one */
++	char dir[64];
 +};
 +
-+FIXTURE_SETUP(fs_removal)
++FIXTURE_SETUP(invalidate_reval)
 +{
-+	char path[PATH_LEN];
++	char opts[128], xpath[160];
++	pthread_t t;
++	int fd;
 +
 +	if (geteuid() != 0)
-+		SKIP(return, "test requires root");
++		SKIP(return, "need root to mount fuse");
++	if (access("/dev/fuse", R_OK | W_OK))
++		SKIP(return, "no /dev/fuse");
++
 +	ASSERT_EQ(0, unshare(CLONE_NEWNS));
 +	ASSERT_EQ(0, mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL));
++
 +	/* nothing is left behind in the real /tmp, whatever fails below */
 +	ASSERT_EQ(0, mount("tmpfs", "/tmp", "tmpfs", 0, "size=1M"));
-+	strcpy(self->base, "/tmp/fs_removal_XXXXXX");
-+	ASSERT_NE(NULL, mkdtemp(self->base));
-+	ASSERT_EQ(0, mount("tmpfs", self->base, "tmpfs", 0, "size=512M"));
-+	snprintf(path, sizeof(path), "%s/mark", self->base);
-+	ASSERT_EQ(0, create_file(path, MARK));
-+	snprintf(path, sizeof(path), "%s/markdir", self->base);
-+	ASSERT_EQ(0, mkdir(path, 0755));
-+	snprintf(path, sizeof(path), "%s/markdir/MARK", self->base);
-+	ASSERT_EQ(0, create_file(path, MARK));
-+	snprintf(path, sizeof(path), "%s/P", self->base);
-+	ASSERT_EQ(0, create_file(path, ""));
-+	snprintf(path, sizeof(path), "%s/Pdir", self->base);
-+	ASSERT_EQ(0, mkdir(path, 0755));
-+}
-+
-+FIXTURE_TEARDOWN(fs_removal)
-+{
-+	if (!self->base[0])
-+		return;
-+	/* the loop device goes with the last user of the btrfs */
-+	if (self->btrfs[0])
-+		umount2(self->btrfs, MNT_DETACH);
-+	umount2(self->base, MNT_DETACH);
-+	rmdir(self->base);
-+}
-+
-+/*
-+ * P is a bind of a binfmt_misc entry with the mark on its root, in a mount
-+ * namespace of its own. The entry is unregistered, binfmt_misc removes its
-+ * file with d_invalidate(), and the mark stays with P. Unprivileged users
-+ * get their own binfmt_misc instance, so this runs in a user namespace.
-+ */
-+TEST_F(fs_removal, binfmt_misc_entry_keeps_root_mount)
-+{
-+	char bm[96], path[PATH_LEN], p[PATH_LEN], mark[PATH_LEN], buf[32];
-+	struct bind_child c;
-+
-+	if (enter_userns())
-+		SKIP(return, "test requires user namespaces");
-+	snprintf(bm, sizeof(bm), "%s/bm", self->base);
-+	ASSERT_EQ(0, mkdir(bm, 0755));
-+	if (mount("binfmt_misc", bm, "binfmt_misc", 0, NULL))
-+		SKIP(return, "no binfmt_misc instance in a user namespace: %s",
-+		     strerror(errno));
-+	snprintf(path, sizeof(path), "%s/register", bm);
-+	ASSERT_EQ(0, write_file(path, ":entry:E::fsremoval::/bin/true:"));
-+
-+	snprintf(path, sizeof(path), "%s/entry", bm);
-+	snprintf(p, sizeof(p), "%s/P", self->base);
-+	snprintf(mark, sizeof(mark), "%s/mark", self->base);
-+	ASSERT_EQ(0, bind_child_start(&c, path, p, mark, p));
-+	ASSERT_EQ(0, write_file(path, "-1"));
-+	ASSERT_NE(0, access(path, F_OK));
-+	ASSERT_EQ(0, bind_child_read(&c, buf, sizeof(buf)));
-+	EXPECT_STREQ(MARK, buf) {
-+		TH_LOG("P reads \"%s\" under the mark after the entry went", buf);
-+	}
-+}
-+
-+/* A btrfs on a loop device at base/B, false and the test skipped if not. */
-+static bool btrfs_up(struct __test_metadata *_metadata, FIXTURE_DATA(fs_removal) *self)
-+{
-+	char path[PATH_LEN], cmd[PATH_LEN * 2];
-+	int ifd, lfd, n, status, err, ret;
-+
-+	if (access("/dev/loop-control", R_OK | W_OK))
-+		SKIP(return false, "test requires loop devices");
-+	snprintf(path, sizeof(path), "%s/image", self->base);
-+	ifd = open(path, O_CREAT | O_RDWR | O_CLOEXEC, 0600);
-+	EXPECT_GE(ifd, 0);
-+	if (ifd < 0)
-+		return false;
-+	EXPECT_EQ(0, ftruncate(ifd, IMAGE_SIZE)) {
-+		close(ifd);
-+		return false;
-+	}
-+	snprintf(cmd, sizeof(cmd), "mkfs.btrfs -q -f %s >/dev/null 2>&1", path);
-+	status = system(cmd);
-+	if (status) {
-+		close(ifd);
-+		/* the shell didn't find it */
-+		if (WIFEXITED(status) && WEXITSTATUS(status) == 127)
-+			SKIP(return false, "test requires mkfs.btrfs");
-+		EXPECT_EQ(0, status) {
-+			TH_LOG("mkfs.btrfs failed");
-+		}
-+		return false;
-+	}
-+	lfd = loop_bind(ifd, &n);
-+	err = errno;
-+	close(ifd);
-+	/* LOOP_CTL_GET_FREE named a device that has no node here */
-+	if (lfd < 0 && (err == ENOENT || err == ENXIO))
-+		SKIP(return false, "test requires the loop device nodes: %s",
-+		     strerror(err));
-+	EXPECT_GE(lfd, 0);
-+	if (lfd < 0)
-+		return false;
-+
-+	snprintf(self->btrfs, sizeof(self->btrfs), "%s/B", self->base);
-+	EXPECT_EQ(0, mkdir(self->btrfs, 0755));
-+	snprintf(cmd, sizeof(cmd), "/dev/loop%d", n);
-+	ret = mount(cmd, self->btrfs, "btrfs", 0, NULL);
-+	err = errno;
-+	/* the btrfs holds the device now, if it got mounted */
-+	close(lfd);
-+	if (ret) {
-+		self->btrfs[0] = 0;
-+		if (err == ENODEV)
-+			SKIP(return false, "kernel has no btrfs");
-+		EXPECT_EQ(0, -1) {
-+			TH_LOG("mounting the image: %s", strerror(err));
-+		}
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static int subvol_ioctl(const char *btrfs, unsigned long cmd, const char *name)
-+{
-+	struct btrfs_ioctl_vol_args args = {};
-+	int fd, ret;
-+
-+	strncpy(args.name, name, sizeof(args.name) - 1);
-+	fd = open(btrfs, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	ret = ioctl(fd, cmd, &args);
++	strcpy(self->dir, "/tmp/invalidate_reval_XXXXXX");
++	ASSERT_NE(NULL, mkdtemp(self->dir));
++	ASSERT_EQ(0, mount("tmpfs", self->dir, "tmpfs", 0, "size=1M"));
++	snprintf(fmnt, sizeof(fmnt), "%s/F", self->dir);
++	snprintf(f1path, sizeof(f1path), "%s/f1", fmnt);
++	snprintf(markpath, sizeof(markpath), "%s/mark", self->dir);
++	snprintf(ppath, sizeof(ppath), "%s/P", self->dir);
++	snprintf(d1path, sizeof(d1path), "%s/d1", fmnt);
++	snprintf(markdir, sizeof(markdir), "%s/markdir", self->dir);
++	snprintf(pdir, sizeof(pdir), "%s/Pdir", self->dir);
++	ASSERT_EQ(0, mkdir(fmnt, 0755));
++	ASSERT_EQ(0, mkdir(markdir, 0755));
++	ASSERT_EQ(0, mkdir(pdir, 0755));
++	snprintf(xpath, sizeof(xpath), "%s/x", markdir);
++	fd = open(xpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
 +	close(fd);
-+	return ret;
++	fd = open(markpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
++	close(fd);
++	fd = open(ppath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_GE(fd, 0);
++	close(fd);
++
++	atomic_store(&f1_present, 1);
++	atomic_store(&f1_node, F1_ID);
++	ffd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
++	ASSERT_GE(ffd, 0);
++	snprintf(opts, sizeof(opts), "fd=%d,rootmode=40000,user_id=0,group_id=0", ffd);
++	ASSERT_EQ(0, mount("fuse", fmnt, "fuse", MS_NOSUID | MS_NODEV, opts));
++	for (int i = 0; i < NR_SERVERS; i++)
++		ASSERT_EQ(0, pthread_create(&t, NULL, server, NULL));
++}
++
++FIXTURE_TEARDOWN(invalidate_reval)
++{
++	if (fmnt[0])
++		umount2(fmnt, MNT_DETACH);
++	if (self->dir[0]) {
++		umount2(self->dir, MNT_DETACH);
++		rmdir(self->dir);
++	}
++}
++
++enum how {
++	NOTIFY_DELETE,		/* the server deletes f1 */
++	NOTIFY_INVAL_GONE,	/* the server removed f1 and invalidates it */
++	REVAL_GONE,		/* the server removed f1, a lookup notices */
++	REVAL_UNLINK,		/* a lookup notices while unlink() runs */
++	NOTIFY_INVAL_STALE,	/* the server invalidates f1, which stays */
++};
++
++static int lose_mounts(enum how how)
++{
++	struct stat st;
++
++	switch (how) {
++	case NOTIFY_DELETE:
++		atomic_store(&f1_present, 0);
++		return notify(FUSE_NOTIFY_DELETE, F1_ID, "f1");
++	case NOTIFY_INVAL_GONE:
++		atomic_store(&f1_present, 0);
++		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
++	case REVAL_GONE:
++		atomic_store(&f1_present, 0);
++		return stat(f1path, &st) && errno == ENOENT ? 0 : -EIO;
++	case REVAL_UNLINK:
++		atomic_store(&unlink_early, 0);
++		atomic_store(&unlink_hook, 1);
++		return unlink(f1path) ? -errno : 0;
++	case NOTIFY_INVAL_STALE:
++		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
++	}
++	return -EINVAL;
 +}
 +
 +/*
-+ * Pdir is a bind of an empty subvolume with the mark directory on its root,
-+ * in a mount namespace of its own. rmdir() of the subvolume deletes it with
-+ * d_invalidate() from inside ->rmdir() and the mark stays with Pdir.
++ * The walker found f1 with the mark on it and waits in its revalidation.
++ * Meanwhile the mark goes with f1, without dont_mount() before it. The
++ * walk must not read what the mark covered: the mount step fails, the walk
++ * is redone with LOOKUP_REVAL and finds f1 gone.
 + */
-+TEST_F(fs_removal, subvolume_rmdir_keeps_root_mount)
++static void walk_loses_mounts(struct __test_metadata *_metadata, enum how how)
 +{
-+	char sv[PATH_LEN], p[PATH_LEN], mark[PATH_LEN], rd[PATH_LEN], buf[32];
-+	struct bind_child c;
++	struct child c = {};
 +
-+	if (!btrfs_up(_metadata, self))
-+		return;
-+	ASSERT_EQ(0, subvol_ioctl(self->btrfs, BTRFS_IOC_SUBVOL_CREATE, "sv"));
-+	snprintf(sv, sizeof(sv), "%s/sv", self->btrfs);
-+	snprintf(p, sizeof(p), "%s/Pdir", self->base);
-+	snprintf(mark, sizeof(mark), "%s/markdir", self->base);
-+	snprintf(rd, sizeof(rd), "%s/Pdir/MARK", self->base);
-+	ASSERT_EQ(0, bind_child_start(&c, sv, p, mark, rd));
-+	ASSERT_EQ(0, rmdir(sv));
-+	ASSERT_EQ(0, bind_child_read(&c, buf, sizeof(buf)));
-+	EXPECT_STREQ(MARK, buf) {
-+		TH_LOG("the mark on Pdir is gone");
++	ASSERT_EQ(0, child_start(&c, true));
++	atomic_store(&walker, c.pid);
++	ASSERT_EQ(0, child_go(&c));
++	ASSERT_EQ(0, wait_held(WAIT_SECS)) {
++		TH_LOG("the walker never revalidated f1");
++	}
++	EXPECT_EQ(0, lose_mounts(how));
++	/* or the unlink's own detach_mounts() took the mark */
++	if (how == REVAL_UNLINK)
++		EXPECT_TRUE(atomic_load(&unlink_early)) {
++			TH_LOG("the revalidation didn't take the mark before the unlink returned");
++		}
++	EXPECT_EQ(0, marks_left()) {
++		TH_LOG("the mark is still mounted on f1");
++	}
++	release_walker();
++	ASSERT_EQ(0, child_wait(&c, WAIT_SECS)) {
++		TH_LOG("open() of F/f1 did not return");
++	}
++	ASSERT_NE(0, c.err) {
++		TH_LOG("read \"%s\" under the detached mark", c.buf);
++	}
++	EXPECT_EQ(ENOENT, c.err);
++}
++
++TEST_F(invalidate_reval, notify_delete_walk)
++{
++	walk_loses_mounts(_metadata, NOTIFY_DELETE);
++}
++
++TEST_F(invalidate_reval, notify_inval_entry_walk)
++{
++	walk_loses_mounts(_metadata, NOTIFY_INVAL_GONE);
++}
++
++TEST_F(invalidate_reval, failed_revalidation_walk)
++{
++	walk_loses_mounts(_metadata, REVAL_GONE);
++}
++
++TEST_F(invalidate_reval, failed_revalidation_under_unlink)
++{
++	walk_loses_mounts(_metadata, REVAL_UNLINK);
++}
++
++/*
++ * The server replaces f1 with another file while the walker waits in its
++ * revalidation and invalidates f1. The walker's old answer says f1 is the
++ * first file still. Its mount step fails on the name that lost the mark,
++ * and the walk redone with LOOKUP_REVAL must find the new file: neither
++ * ENOENT nor what the mark covered.
++ */
++TEST_F(invalidate_reval, notify_inval_stale_walk)
++{
++	struct child c = {};
++
++	ASSERT_EQ(0, child_start(&c, true));
++	atomic_store(&walker, c.pid);
++	ASSERT_EQ(0, child_go(&c));
++	ASSERT_EQ(0, wait_held(WAIT_SECS)) {
++		TH_LOG("the walker never revalidated f1");
++	}
++	atomic_store(&f1_node, F2_ID);
++	EXPECT_EQ(0, lose_mounts(NOTIFY_INVAL_STALE));
++	EXPECT_EQ(0, marks_left()) {
++		TH_LOG("the mark is still mounted on f1");
++	}
++	release_walker();
++	ASSERT_EQ(0, child_wait(&c, WAIT_SECS)) {
++		TH_LOG("open() of F/f1 did not return");
++	}
++	ASSERT_EQ(0, c.err) {
++		TH_LOG("open() of F/f1: %s", strerror(c.err));
++	}
++	EXPECT_STREQ(NEW, c.buf) {
++		TH_LOG("read \"%s\" instead of the new f1", c.buf);
 +	}
 +}
 +
 +/*
-+ * P is a bind of a file in a subvolume with the mark on its root, in a
-+ * mount namespace of its own. BTRFS_IOC_SNAP_DESTROY of the subvolume
-+ * d_invalidate()s it and the mark stays with P.
++ * P is a bind of F/f1 with the mark on its root. The mark is reached by
++ * crossing onto P, not by the name f1, so it stays when f1 goes or turns
++ * stale, like it does for unlink().
 + */
-+TEST_F(fs_removal, snap_destroy_keeps_root_mount)
++static void root_mount_stays(struct __test_metadata *_metadata, enum how how)
 +{
-+	char f[PATH_LEN], p[PATH_LEN], mark[PATH_LEN], buf[32];
-+	struct bind_child c;
++	struct child c = {};
 +
-+	if (!btrfs_up(_metadata, self))
-+		return;
-+	ASSERT_EQ(0, subvol_ioctl(self->btrfs, BTRFS_IOC_SUBVOL_CREATE, "sv"));
-+	snprintf(f, sizeof(f), "%s/sv/f", self->btrfs);
-+	ASSERT_EQ(0, create_file(f, SECRET));
-+	snprintf(p, sizeof(p), "%s/P", self->base);
-+	snprintf(mark, sizeof(mark), "%s/mark", self->base);
-+	ASSERT_EQ(0, bind_child_start(&c, f, p, mark, p));
-+	ASSERT_EQ(0, subvol_ioctl(self->btrfs, BTRFS_IOC_SNAP_DESTROY, "sv"));
-+	ASSERT_EQ(0, bind_child_read(&c, buf, sizeof(buf)));
-+	EXPECT_STREQ(MARK, buf) {
-+		TH_LOG("P reads \"%s\" under the mark after the subvolume went", buf);
++	ASSERT_EQ(0, child_start(&c, false));
++	EXPECT_EQ(0, lose_mounts(how));
++	EXPECT_EQ(1, marks_left());
++	ASSERT_EQ(0, child_go(&c));
++	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
++	ASSERT_EQ(0, c.err) {
++		TH_LOG("P: %s", strerror(c.err));
++	}
++	EXPECT_STREQ(MARK, c.buf) {
++		TH_LOG("P reads \"%s\" under the mark", c.buf);
 +	}
 +}
 +
-+/*
-+ * A child in its own mount namespace has the mark on sv/e/secret, its cwd on
-+ * sv/e and the file held open. After BTRFS_IOC_SNAP_DESTROY the mark is gone
-+ * with the name, and a new lookup of secret from the cwd must not hand out
-+ * what it covered: btrfs refuses lookups in a deleted subvolume. Nor may a
-+ * name that is still on disk look free: rename and link onto plain and a
-+ * create fail the same way, and plain stays listed once.
-+ */
-+TEST_F(fs_removal, snap_destroy_cwd_finds_nothing)
++TEST_F(invalidate_reval, notify_delete_keeps_root_mount)
 +{
-+	char e[PATH_LEN], path[PATH_LEN], mark[PATH_LEN];
-+	struct { int err[6]; char buf[3][16]; int plain; } r = {};
-+	int ready[2], go[2], res[2];
-+	char c = 0;
-+	pid_t pid;
++	root_mount_stays(_metadata, NOTIFY_DELETE);
++}
 +
-+	if (!btrfs_up(_metadata, self))
-+		return;
-+	ASSERT_EQ(0, subvol_ioctl(self->btrfs, BTRFS_IOC_SUBVOL_CREATE, "sv"));
-+	snprintf(e, sizeof(e), "%s/sv/e", self->btrfs);
-+	ASSERT_EQ(0, mkdir(e, 0755));
-+	snprintf(path, sizeof(path), "%s/sv/e/secret", self->btrfs);
-+	ASSERT_EQ(0, create_file(path, SECRET));
-+	snprintf(path, sizeof(path), "%s/sv/e/plain", self->btrfs);
-+	ASSERT_EQ(0, create_file(path, SECRET));
-+	snprintf(path, sizeof(path), "%s/sv/e/held", self->btrfs);
-+	ASSERT_EQ(0, create_file(path, SECRET));
-+	snprintf(path, sizeof(path), "%s/sv/e/secret", self->btrfs);
-+	snprintf(mark, sizeof(mark), "%s/mark", self->base);
++TEST_F(invalidate_reval, notify_inval_entry_keeps_root_mount)
++{
++	root_mount_stays(_metadata, NOTIFY_INVAL_STALE);
++}
 +
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(go, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(res, O_CLOEXEC));
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid) {
-+		struct dirent *de;
-+		DIR *dir;
-+		int held, fd;
++TEST_F(invalidate_reval, failed_revalidation_keeps_root_mount)
++{
++	root_mount_stays(_metadata, REVAL_GONE);
++}
 +
-+		/* see the parent go away */
-+		close(ready[0]);
++/*
++ * The child binds the directory F/d1 on Pdir and the mark directory on the
++ * root of that bind. Once told to go it reads Pdir/x.
++ */
++static void dir_child_main(int go, int res)
++{
++	struct { int err; char buf[16]; } r = {};
++	char path[160], c = 0;
++	int fd;
++
++	if (unshare(CLONE_NEWNS) || mount(d1path, pdir, NULL, MS_BIND, NULL) ||
++	    mount(markdir, pdir, NULL, MS_BIND, NULL))
++		_exit(2);
++	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
++		_exit(3);
++	snprintf(path, sizeof(path), "%s/x", pdir);
++	fd = open(path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		r.err = errno;
++	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
++		r.err = errno;
++	if (write(res, &r, sizeof(r)) != sizeof(r))
++		_exit(4);
++	_exit(0);
++}
++
++static int dir_child_start(struct child *c)
++{
++	int go[2], res[2];
++	char ch;
++
++	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
++		return -errno;
++	c->pid = fork();
++	if (c->pid < 0)
++		return -errno;
++	if (!c->pid) {
++		/* the connection must die with the parent */
++		close(ffd);
 +		close(go[1]);
 +		close(res[0]);
-+		if (unshare(CLONE_NEWNS) || mount(mark, path, NULL, MS_BIND, NULL) ||
-+		    chdir(e))
-+			_exit(1);
-+		held = open("held", O_RDONLY | O_CLOEXEC);
-+		if (held < 0)
-+			_exit(1);
-+		r.err[0] = read_word("secret", r.buf[0], sizeof(r.buf[0])) ? errno : 0;
-+		if (write(ready[1], &c, 1) != 1 || read(go[0], &c, 1) != 1)
-+			_exit(1);
-+		r.err[1] = read_word("secret", r.buf[1], sizeof(r.buf[1])) ? errno : 0;
-+		r.err[2] = read_word("plain", r.buf[2], sizeof(r.buf[2])) ? errno : 0;
-+		r.err[3] = rename("held", "plain") ? errno : 0;
-+		r.err[4] = link("held", "plain") ? errno : 0;
-+		fd = open("new", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
-+		r.err[5] = fd < 0 ? errno : 0;
-+		dir = opendir(".");
-+		while (dir && (de = readdir(dir)))
-+			r.plain += !strcmp(de->d_name, "plain");
-+		if (write(res[1], &r, sizeof(r)) != sizeof(r))
-+			_exit(1);
-+		_exit(0);
++		dir_child_main(go[0], res[1]);
 +	}
-+	close(ready[1]);
 +	close(go[0]);
 +	close(res[1]);
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+	EXPECT_EQ(0, subvol_ioctl(self->btrfs, BTRFS_IOC_SNAP_DESTROY, "sv")) {
-+		TH_LOG("deleting the subvolume: %s", strerror(errno));
-+	}
-+	ASSERT_EQ(1, write(go[1], &c, 1));
-+	ASSERT_EQ((ssize_t)sizeof(r), read(res[0], &r, sizeof(r)));
-+	waitpid(pid, NULL, 0);
++	c->go = go[1];
++	c->res = res[0];
++	return read(c->res, &ch, 1) == 1 ? 0 : -EIO;
++}
 +
-+	EXPECT_EQ(0, r.err[0]);
-+	EXPECT_STREQ(MARK, r.buf[0]);
-+	EXPECT_EQ(ENOENT, r.err[1]) {
-+		TH_LOG("secret below the deleted subvolume: %s \"%s\"",
-+		       r.err[1] ? strerror(r.err[1]) : "opened", r.buf[1]);
++/*
++ * Pdir is a bind of the directory F/d1 with the mark on its root. The
++ * server invalidates d1, which stays: the mark stays and d1 is marked as a
++ * name that lost its mounts. A lookup brings the same dentry back through
++ * d_splice_alias() and a tmpfs is mounted on it by name, which clears that.
++ * When d1 is invalidated again the tmpfs goes like any mount on a stale
++ * name, and the mark on Pdir stays.
++ */
++TEST_F(invalidate_reval, revived_name_loses_new_mount)
++{
++	char path[200];
++	struct child c = {};
++	struct stat st;
++	int fd;
++
++	ASSERT_EQ(0, dir_child_start(&c));
++	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
++	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
++
++	/* back through d_splice_alias(), then mounted on by name */
++	ASSERT_EQ(0, stat(d1path, &st));
++	ASSERT_EQ(0, mount("revived", d1path, "tmpfs", 0, "size=1M"));
++	snprintf(path, sizeof(path), "%s/new", d1path);
++	fd = open(path, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_GE(fd, 0);
++	close(fd);
++	EXPECT_EQ(1, mounts_with(getpid(), " revived "));
++
++	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
++	EXPECT_EQ(0, mounts_with(getpid(), " revived ")) {
++		TH_LOG("the tmpfs mounted on the revived d1 stayed");
 +	}
-+	/* nothing covered it, but it is gone just as well */
-+	EXPECT_EQ(ENOENT, r.err[2]);
-+	/* and still on disk: not free to rename, link or create over */
-+	EXPECT_EQ(ENOENT, r.err[3]);
-+	EXPECT_EQ(ENOENT, r.err[4]);
-+	EXPECT_EQ(ENOENT, r.err[5]);
-+	EXPECT_EQ(1, r.plain);
++	EXPECT_NE(0, stat(path, &st)) {
++		TH_LOG("a new walk still crosses onto the tmpfs");
++	}
++	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
++
++	ASSERT_EQ(0, child_go(&c));
++	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
++	ASSERT_EQ(0, c.err) {
++		TH_LOG("Pdir/x: %s", strerror(c.err));
++	}
++	EXPECT_STREQ(MARK, c.buf);
++}
++
++/*
++ * The directory F/d1/c1 is bound on Cdir with the mark directory on the
++ * root of that bind. The server invalidates c1, which stays: the mark stays
++ * and keeps c1 a mountpoint.
++ */
++static void stale_c1_keeps_mark(struct __test_metadata *_metadata, const char *dir)
++{
++	char cdir[96], c1path[200];
++
++	snprintf(cdir, sizeof(cdir), "%s/Cdir", dir);
++	snprintf(c1path, sizeof(c1path), "%s/c1", d1path);
++	ASSERT_EQ(0, mkdir(cdir, 0755));
++	ASSERT_EQ(0, mount(c1path, cdir, NULL, MS_BIND, NULL));
++	ASSERT_EQ(0, mount(markdir, cdir, NULL, MS_BIND, NULL));
++	ASSERT_EQ(0, notify_in(D1_ID, FUSE_NOTIFY_INVAL_ENTRY, 0, "c1"));
++	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
++}
++
++/* a tmpfs on what fd refers to */
++static int mount_on_fd(int fd, const char *source)
++{
++	char target[64];
++
++	snprintf(target, sizeof(target), "/proc/self/fd/%d", fd);
++	return mount(source, target, "tmpfs", 0, "size=1M") ? -errno : 0;
++}
++
++/*
++ * A lookup brings c1 back and an fd is opened on it. Then the server
++ * invalidates d1. That doesn't take the mark either, so c1 is still a
++ * mountpoint below the unhashed d1. A mount on c1 through the fd must fail:
++ * no walk would reach it and no d_invalidate() would take it.
++ */
++TEST_F(invalidate_reval, no_mount_below_stale_dir)
++{
++	char c1path[200];
++	int cfd;
++
++	stale_c1_keeps_mark(_metadata, self->dir);
++	snprintf(c1path, sizeof(c1path), "%s/c1", d1path);
++	/* back through d_splice_alias() */
++	cfd = open(c1path, O_PATH | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_GE(cfd, 0);
++	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
++
++	EXPECT_EQ(-ENOENT, mount_on_fd(cfd, "stranded")) {
++		TH_LOG("mounted on c1 below the stale d1");
++	}
++	EXPECT_EQ(0, mounts_with(getpid(), " stranded "));
++	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
++	close(cfd);
++}
++
++/*
++ * Same, but the server invalidates d1 first and a lookup through an fd on
++ * d1 brings c1 back below the unhashed d1.
++ */
++TEST_F(invalidate_reval, no_mount_on_name_revived_in_stale_dir)
++{
++	int dfd, cfd;
++
++	stale_c1_keeps_mark(_metadata, self->dir);
++	dfd = open(d1path, O_PATH | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_GE(dfd, 0);
++	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
++	/* back through d_splice_alias(), below the unhashed d1 */
++	cfd = openat(dfd, "c1", O_PATH | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_GE(cfd, 0);
++
++	EXPECT_EQ(-ENOENT, mount_on_fd(cfd, "stranded")) {
++		TH_LOG("mounted on c1 below the stale d1");
++	}
++	EXPECT_EQ(0, mounts_with(getpid(), " stranded "));
++	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
++	close(cfd);
++	close(dfd);
 +}
 +
 +TEST_HARNESS_MAIN

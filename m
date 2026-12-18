@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594852;
-	b=5NGZ/ENsueyYSeMuswtSrQ4GoUw3lLpa558ITSXUQAP2QydxHH0g+XwDEfjonqftBbeN
-	 Rp3kl53TROQJd6LoI/GBWwdO9VTkylyKMYU8CroNsu2SotPnW2StbXLiqoJ0CF+tlowne
-	 BkTQ4f6qByl3Xxkk0LLefHftFHA4r+WirwS78lO4gGaauWrZveEnLVIs9WfgYscEZWrDr
-	 Fe/apZIQCSUx0sw9JzS01fBeavv7ubbvN1dGpp3xSSJVkANeCWWYv9fBW7rdX9vJxpaqS
-	 jBdvLqQ6Se7qUBb4m/GxsCNLYpIG+1Qb8zsjxhwjlXWxE/htV4UJnx5ZUEDOx9lIJdg==
+	t=1797598116;
+	b=DiJiiOR4ZMIDuSI3EQPgnE1+ESotN2UC67153YA+D6onEcHCOIJWXPlG8ZWHvceka5Zl
+	 TPGPwII1hkvWJ2uNDUfgXpEbowWmqMxFKyigFdVguodXQoEEtqHhveENNmEL6tCNjdFx7
+	 84pzUJFjKrNSjmipwn/p509qncfslSJjGMLaU8+cEd+QRhnlwsrWrlVt312aiYDXaF0Ww
+	 vQxfcYALn+cxdnjmz9s5Wlh9uTQiGOZOO6dx5qNfjSx5IbKbTLlKtnNKNZ1vrPaeNHVUg
+	 EjFBSQokqB/qaIU4QkUhn+4waDJRjvsXOE9b4MSLMotxB8CUCA/czjU9JzVbSEJsWYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594852;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EOt2IwHTlW8lepsoUIu0vmffK+TfIo7cpGq+O4rAIbg=;
-	b=3QdUCIfNinkUH1hG1WvhiO1C99alUKgCcrg2qMak0/pja9bvt2YKjIMa371Chz7XzhsX
-	 eqJPH+unFDDZHXIt8QZRX3hb3aGWUA4mlgNZiwoENmKD84776eFFU5NJ80Eo5NYmDSA3Q
-	 Tzf7JpSlxdoefZNSUqwgxwqlnuMfUTLnw+8NYsomIQ8sG0KehU7earQQJLfyvrEubFTZw
-	 d0Y+G/wYhxNeeFhKNegVyPFcS3qEo6piE4juzOXbDf1fMBZQzdC+R/aJdtp4nWpS/Qb6d
-	 SZeHYpfb3X0H6dHVwDKDtFXIcaLDTNbtJ+57YvH/WoPPk69Hk8t/KD4CXMZR1KTI8Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598116;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=xkyjFCb41Q1WaybC8Ab0SyPVSD2Fu5pplR7IOX2wqWQ=;
+	b=MdwUm4018C2OCGEKQzkdRsiRGItKiDO+CBax8nHELtKZkQgUG+ifhI8AcdyUQeLejIZR
+	 EtFIqH9m19rwIyjAaQdjuxaGop0O6Xchrt+poiZPXI5aqpimobHhc+6xxGzvQ211uUjz1
+	 /LPmIUKw8ZEsjOWvsTsHdtXwSXgtfvtoek9UkPfqxK/QwRujy5FFJk6T+Jq0Lf2g7FzVe
+	 sVIT0s9iNcaNiKmORKf+RBV/A6zjroxSAGBJUuPqpiA1yhvH87oFLqTAV/wtz1KrcJ/XW
+	 i6L9+jk1bFbFkM0dv85H1NQLXnh2U8KlhYP6J121L5eWzka0mO4bijvsYRZ1k6J1H3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bg5KTW/T";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8658A606A32D
-	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 11:54:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg5KTW/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4071F000E8
-	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 11:54:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797594852;
-	bh=EOt2IwHTlW8lepsoUIu0vmffK+TfIo7cpGq+O4rAIbg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bg5KTW/T7YQ8FEDvhHP/Hxep3BjR5Sf0f+x7B2CnpXzt6UbItcyw8emaIbJpnbQwX
-	 7HMIlKIWtr1kF9ASHNIerPLIR9jUPpkz6ESvvqWQ1STc3a9SfA7BLWTsIUtYZ4PLgY
-	 W0COBw09sofCIsc7n0F6nb9LlJq8X5vRCXlDo6Ug1J3X1jmpnp3sH8ltmhmqVYnGzk
-	 j0yqnbNSo+SMHOru4J1BF8AavgULeQEyHDwdvumWIIa3Ni8we6FZILaHHpRT3vhc6Y
-	 lHU9bqhUBEe+NBffWyoc622XCa+XyCsRdpFgAiVYvHe4/KPpaTw7sKOzoQfdo8hChH
-	 KT2IMx+PtY4nw==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c56afafe3aso678795e87.0
-        for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 03:54:12 -0800 (PST)
-X-Gm-Message-State: AB4q+uHp50kH51EpGHfZ96U1tolS++z+YGJQuInRdb5jS77njiOw5tJ2
-	u7+glSbmIxXkGuYyQ1uNIPdlX2R+nLsUg5ICHOT2mucT+XK8e7grXwLYRbWb+g8XkhjQBpFiT2I
-	gPRKGu7xlN5e6HjG/LhGVcujkccLK8S8=
-X-Received: by 2002:a05:6512:3f10:b0:5c5:6ccf:2824 with SMTP id
- 2adb3069b0e04-5c56ccf2c92mr475618e87.23.1797594850438; Fri, 18 Dec 2026
- 03:54:10 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07E1606A6A6
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 12:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07E1606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5804db92640so2850522b6e.2
+        for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 04:48:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598115; x=1798202915;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xkyjFCb41Q1WaybC8Ab0SyPVSD2Fu5pplR7IOX2wqWQ=;
+        b=jnk2FEFywCZZmkayz5nlgLOxScC06b8hK9x6sCySKASdaTloHxMI9HkRy5FmrSPV7J
+         R/0nxJEQPbKw+MDZGgVmcmJtC3uQRy5hX42Tno79/C+ysa/ieng0EwyDf9kh9ap7gsFR
+         RafGE+WqpTo3ZjCsIi7Ulh5iAv5bHDKitTDu1/UZVosI5c9OXlF7acKqqaFHNt3zwi1+
+         RFRfgG1XEnW/sh1PXFMmISKQ1c7MaJv17mjjm1h1z++Xy58oQpFcJDynNIhzv4nUViXB
+         RQB0UsOr/Ei2LGubJqpYpC2AKGFImC4EGxb8DNLY7jPn1bBWS3J+aK5/w3vn2IhOhdJv
+         cxrA==
+X-Forwarded-Encrypted: i=1; AL+hErHzCbSO3oDKt08J+a7VZI9osr6qicEcB8ZnDjtMXMEfSv6aQEQSVVhw18bGhHySPmZS/FpQELkz+ShsDw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFblY55nS0KHrheVarq9uiw3qM6vkHN67vO/Pxk356r2WdpBCq2
+	+/T8Dp/g7GovpTOqkaa/HPTJgJ/Ya5Vf6+ksbFBTP2JVNQfgjdI2Rws49/Gxnm3iAnI1FecCeVZ
+	ImiY2levH0AjnOKdBQ3nnLN7K8+et/BVqoLSct7zVmvs44ViAPJa4KpRqvDc=
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -58,135 +58,107 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218112953.613372-1-johannes.thumshirn@wdc.com>
-In-Reply-To: <20261218112953.613372-1-johannes.thumshirn@wdc.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Fri, 18 Dec 2026 11:53:34 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5sto4GiYV67nSskQa61GJPsD7vHXNiQJoqsXffGfcHKQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rWazC99fb8jqKNFbESOX289Cp2rIBwmADlIzPARUHMx-I2Nw8QE_gOGho
-Message-ID: <CAL3q7H5sto4GiYV67nSskQa61GJPsD7vHXNiQJoqsXffGfcHKQ@mail.gmail.com>
-Subject: Re: [PATCH v4] btrfs: fix circular dependency between cleaner and
- delayed iputs
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, 
-	Naohiro Aota <naohiro.aota@wdc.com>, Josef Bacik <josef@toxicpanda.com>, 
-	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, Filipe Manana <fdmanana@suse.com>, 
-	Qu Wenruo <wqu@suse.com>, Boris Burkov <boris@bur.io>
+X-Received: by 2002:a05:6808:179b:b0:573:b76a:32c8 with SMTP id
+ 5614622812f47-583c07be36amr1538252b6e.42.1797598114904; Fri, 18 Dec 2026
+ 04:48:34 -0800 (PST)
+Date: Fri, 18 Dec 2026 04:48:34 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b252ba2.aecb4db3.1d7cd8.0003.GAE@google.com>
+Subject: [syzbot] [btrfs?] WARNING in btrfs_symlink
+From: syzbot <syzbot+595c12acaed63f756832@syzkaller.appspotmail.com>
+To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 11:30=E2=80=AFAM Johannes Thumshirn
-<johannes.thumshirn@wdc.com> wrote:
->
-> btrfs_wait_on_delayed_iputs() waits until nr_delayed_iputs drops to zero.
-> That includes delayed iputs queued after the caller ran
-> btrfs_run_delayed_iputs(), which are normally run by the cleaner.
->
-> When the async metadata reclaim worker waits there in the
-> RUN_DELAYED_IPUTS flush state while the cleaner waits for a metadata
-> ticket in btrfs_delete_unused_bgs(), neither can make progress: the ticke=
-t
-> can only be satisfied by the reclaim worker, and the newly queued iputs
-> can only be run by the cleaner. Unmount then hangs parking the cleaner.
-> Only umount is reported as hung, the reclaim worker and the cleaner sleep
-> in TASK_KILLABLE. Seen with fstests generic/751 on zoned:
->
->   kworker/u80:10  btrfs_async_reclaim_metadata_space
->     btrfs_wait_on_delayed_iputs+0x1b2/0x2c0
->     flush_space+0x3e8/0x570
->     do_async_reclaim_metadata_space+0x11b/0x310
->   btrfs-cleaner
->     handle_reserve_ticket+0x26b/0x710
->     reserve_bytes+0x4ae/0xf70
->     btrfs_reserve_metadata_bytes+0x22/0x370
->     start_transaction+0x4f8/0x1580
->     btrfs_delete_unused_bgs+0xa4e/0x2110
->     cleaner_kthread+0x2f9/0x4a0
->   umount
->     kthread_park+0x105/0x180
->     close_ctree+0x10c/0xaa0
->
-> Don't wait for delayed iputs in flush_space(). Running the ones queued at
-> that moment is enough. Iputs already being run by other tasks are no
-> longer waited for, their space becomes available later and the reclaim
-> loop goes on with the next flush states. Waiting can also loop forever if
-> new delayed iputs keep coming in.
->
-> Suggested-by: Filipe Manana <fdmanana@suse.com>
-> Fixes: 034f784d7cab ("btrfs: replace cleaner_delayed_iput_mutex with a wa=
-itqueue")
-> Reported-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-> Reviewed-by: Filipe Manana <fdmanana@suse.com>
-> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Hello,
 
-So Sashiko has a valid comment about close_ctree() now having stale
-comments after this.
-It would be great to update those comments too.
+syzbot found the following issue on:
 
-Thanks.
+HEAD commit:    14f0bcf3021b Merge tag 'hardening-v7.4-rc8' of git://git.k..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=13db6b9b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=595c12acaed63f756832
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17db6b9b580000
 
-> ---
-> Changes in v4:
-> - Changed the commit message according to Sashiko's review in
->   https://sashiko.dev/#/patchset/20261216191822.1765189-1-johannes.thumsh=
-irn%40wdc.com
-> - Updated the RUN_DELAYED_IPUTS description above data_flush_states[]
->
-> Not waiting for evictions already in flight in other tasks can make data
-> reclaim on a full space-info fail tickets earlier. Waiting only for those
-> would need a snapshot of the in-flight iputs, as a plain counter never
-> drops to zero while the cleaner keeps running newly queued ones.
->
-> The delayed iput run before cancelling the reclaim workers in
-> close_ctree() (a362bb864b8d) is no longer needed after this. The
-> endio_write_workers flush there stays, as setting
-> BTRFS_FS_STATE_NO_DELAYED_IPUT relies on it, but its comment needs to be
-> rewritten. Both will be done in a separate patch to keep this fix small
-> for stable.
-> ---
->  fs/btrfs/space-info.c | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
->
-> diff --git a/fs/btrfs/space-info.c b/fs/btrfs/space-info.c
-> index 325908da0c65..23f6cb561bee 100644
-> --- a/fs/btrfs/space-info.c
-> +++ b/fs/btrfs/space-info.c
-> @@ -930,7 +930,6 @@ static void flush_space(struct btrfs_space_info *spac=
-e_info, u64 num_bytes,
->                  * we do our pinned bytes check below.
->                  */
->                 btrfs_run_delayed_iputs(fs_info);
-> -               btrfs_wait_on_delayed_iputs(fs_info);
->                 break;
->         case COMMIT_TRANS:
->                 ASSERT(current->journal_info =3D=3D NULL);
-> @@ -1398,11 +1397,11 @@ static void btrfs_preempt_reclaim_metadata_space(=
-struct work_struct *work)
->   *   commits, thus the next stages.
->   *
->   * RUN_DELAYED_IPUTS
-> - *   If we are freeing inodes, we want to make sure all delayed iputs ha=
-ve
-> - *   completed, because they could have been on an inode with i_nlink =
-=3D=3D 0, and
-> - *   thus have been truncated and freed up space.  But again this space =
-is not
-> - *   immediately reusable, it comes in the form of a delayed ref, which =
-must be
-> - *   run and then the transaction must be committed.
-> + *   If we are freeing inodes, we want to run the queued delayed iputs, =
-because
-> + *   they could have been on an inode with i_nlink =3D=3D 0, and thus tr=
-uncate it
-> + *   and free up space.  But again this space is not immediately reusabl=
-e, it
-> + *   comes in the form of a delayed ref, which must be run and then the
-> + *   transaction must be committed.
->   *
->   * COMMIT_TRANS
->   *   This is where we reclaim all of the pinned space generated by runni=
-ng the
-> --
-> 2.56.1
->
->
+AI-generated root cause summary:
+During btrfs_symlink(), btrfs_start_transaction() only reserves virtual metadata
+bytes in btrfs_space_info (which can succeed via existing space accounting or
+calc_available_free_space() overcommit while ignoring non-forced chunk
+allocation failures) without guaranteeing a physical nodesize extent is
+available on disk. After btrfs_create_new_inode() succeeds and dirties the
+subvolume B-tree, the subsequent btrfs_insert_empty_item() call to insert the
+symlink's inline BTRFS_EXTENT_DATA_KEY item triggers a B-tree COW or split in
+btrfs_alloc_tree_block(), where btrfs_reserve_extent() / find_free_extent() (and
+forced chunk allocation) or btrfs_use_block_rsv() fails with -ENOSPC
+(0xffffffe4). Because the transaction has already modified the B-tree,
+btrfs_symlink() cannot roll back and calls btrfs_abort_transaction(trans,
+-ENOSPC) at fs/btrfs/inode.c:9084, hitting
+WARN_ON(btrfs_abort_should_print_stack(__error)).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=595c12acaed63f756832
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+595c12acaed63f756832@syzkaller.appspotmail.com
+
+BTRFS info (device loop0): turning on async discard
+------------[ cut here ]------------
+btrfs_abort_should_print_stack(__error)
+WARNING: fs/btrfs/inode.c:9084 at btrfs_symlink+0x908/0x920 fs/btrfs/inode.c:9084, CPU#0: syz-executor231/5672
+Modules linked in:
+CPU: 0 UID: 0 PID: 5672 Comm: syz-executor231 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:btrfs_symlink+0x908/0x920 fs/btrfs/inode.c:9084
+Code: 1c 83 7c 24 10 fb 74 0e 83 7c 24 10 f4 75 15 e8 5e 1e 99 fd eb 17 e8 57 1e 99 fd eb 10 e8 50 1e 99 fd eb 09 e8 49 1e 99 fd 90 <0f> 0b 90 48 8b 44 24 10 89 c1 f7 d9 e9 0d ff ff ff 0f 1f 80 00 00
+RSP: 0018:ffffc90001cc7ba0 EFLAGS: 00010293
+RAX: ffffffff84304a07 RBX: 00000000ffffffe4 RCX: ffff888037cf0000
+RDX: 0000000000000000 RSI: ffffffff907f4990 RDI: 00000000ffffffe4
+RBP: ffffc90001cc7d88 R08: ffff888037cf0000 R09: 0000000000000003
+R10: 00000000fffffffb R11: 0000000000000000 R12: 1ffff92000398f80
+R13: 00000000ffffffe4 R14: ffff888041bdd370 R15: ffff8880443c4e60
+FS:  0000555560dab400(0000) GS:ffff88808a9d9000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fd8da5ff000 CR3: 000000004592f000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ vfs_symlink+0x18e/0x370 fs/namei.c:5812
+ filename_symlinkat+0x1a5/0x430 fs/namei.c:5837
+ __do_sys_symlink fs/namei.c:5864 [inline]
+ __se_sys_symlink+0x4d/0x2b0 fs/namei.c:5860
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7efd67c2c987
+Code: 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 b8 58 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffdc8550958 EFLAGS: 00000202 ORIG_RAX: 0000000000000058
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007efd67c2c987
+RDX: 0000000000000000 RSI: 00007efd67c89fe2 RDI: 00007ffdc8550a70
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007efd67cb7ae0
+R13: 00007ffdc8553950 R14: 0000000000000001 R15: 000000000050f000
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup

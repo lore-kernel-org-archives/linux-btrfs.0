@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588554;
-	b=oiioqJsxCkeCxZfQenK4/MmRMZwlT+2NrSpNLFF9wJYp1hO1CDljZlUU27i7UIHcPlWf
-	 Oxl/iAE6eO58IJnGG8L7112whtGZ36RGjwDyXemQqNCqvYQ68YRaRbbtP3ZcQxoDtxlD6
-	 5wETwzXi7IlCpZEuJY4W0cOx3B57LKuQppSx7R2LvNp4Ae9XI97M4nGSf3fbbZAZ6PBOK
-	 CE4nzS53RdwkW7nBuMvKC4Z2EL0T7neo2L65SrIcks38D0t9csHnJBUgO5Z/AOdV3WhBb
-	 ENXYJG2h/5ykh4gPRqR3CVYsWEDL+khYnJrLDo3dwxsEEztnUPUGNI1YDTSHxUCF/WQ==
+	t=1797589595;
+	b=uMhUHuy00LW4tEdjbhOvmPGPMbtBrmN9R2F+la4VudUOlD0ftd2zGsFUwVSBnO0/6iCq
+	 JNd24ghNRiSxLNYE3xDSEVo0xzG7V7EpOvOgWMIFYxY/HWKGzGBMwLEPKU7p95DxHIUrq
+	 Xc4jnMbEZHsqcsUb7yktEHQaDgkn7uB+JujgyXSe2XLsH9Qw4QkFLdZvguLqAaEaFJzK4
+	 +EMvTLjhAsowOHbWGvfQsIPgO5lj0BBjJJonpJ2doTqjR/EQAjAtQaBJh4SMwgPo1RNSd
+	 Q1EqWLwSfX9WrpbPFhcAguwHkcY8vZK+tK/jbFDAI6j5FJuPJx4urI2TB17aOX+itaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588554;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=sy87U5mq2IJtNl91GQoU8D+PFKyAscrK1f4KZuf6Ib1ds+2zzoD43br0HpEpNMyukTwJ
-	 haT5Jdbon0CqKNe3kyMpq3/Okd08B2S7QnsVqzldcis5aFzp1tDye5nH/MsWW5g1iP0pX
-	 4vqDC+llgyeDB2YiIPpf6+JSK+wJ24ehrf7vVSYlXfsfzVy7yqVCSfKm/CICRMOA9cD4Q
-	 yXAYn2wUvHQoT96kL5NIqBlbpiJC+ghFPRy8HS5GcrSHDWDcV8c4n3LqJg5J1q+pXAkMj
-	 5QTRcgzZP/EnwJy/emh6kRY1Z6xXiqyu5+1tHJipEJAjOp6AKs/6dw4kyvu3xId7LAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z2MB5v+6lx1DFqP9lz0Tq9hwcOdi9MoXYRJPNRRQOgE=;
+	b=VINOjhFO0Wohtph8jBGABu7wB4RSXGws6sycKZO3J/rDhesIiFF/de1MeVUCdKATxbu8
+	 vnDjE7KKpveq+pTQ4RucUUpCVhyX3W9rBloixDFlNhdsPvxHQ3vxM7NqdNR0Ii6gqZLPY
+	 CeRaFJc04XfyKYJ7jxizM6VYv8uE0I6So6OeH6PmdmqG6L7haKctOTbUeJ19fjZxzibI4
+	 zPXilIt+0TOPefGzfOhdx53Ty92niWlrp/1N4swGbYOs1wW8TZ82mBgimWoO9wTfqvEHo
+	 EgbUzVrC93CeClegREBcGH3OHTIeNzepb78hiUGcJzSj930+347pwIFsY8JFYBmwy4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZkQ20G0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A34606A32E;
-	Fri, 18 Dec 2026 10:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A34606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE79606A32D;
+	Fri, 18 Dec 2026 10:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 602101F86A;
-	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
-	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
-	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
-	uB3JOwjPDUR/kYCw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
-	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
-	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
-	uB3JOwjPDUR/kYCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 24F271348F;
-	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id O16LBEgGJWsveAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:09:12 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C8A33192208; Fri, 18 Dec 2026 11:09:11 +0100 (CET)
-Date: Fri, 18 Dec 2026 11:09:11 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH v2 06/12] fs: add fiemap_ioctl()
-Message-ID: <sgo455zemucnads4wzbjta5zhmztogaehovm53jkhmdtkvptaa@loozxl7glxzq>
-References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
- <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZkQ20G0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0405F1F000D9;
+	Fri, 18 Dec 2026 10:26:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589594;
+	bh=Z2MB5v+6lx1DFqP9lz0Tq9hwcOdi9MoXYRJPNRRQOgE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WZkQ20G01KkKQZxaImPVFI2FHShInQMJQ2QWK+WbBQgvSWXMK2x4EcCwaGLr0cwZH
+	 pFsQwsTMT9haPX+g3vrjeIMJZiUNHMb4ZqTsPInVlgLybvq/Dwky0noeIUJ1O0q3f3
+	 iLK+LBUOOgk9TP2Wee+8aPLdW8J+ql84uBv4q/VPBjbaAWgbPWXe902PDPzjaZAl7e
+	 kNvUqwowGJTN10KvwNTkdDAJSoFFt7T8is4CuuvsXs8vikRoRs8x9syPBQpTd+7kmw
+	 ovzLS8hS1DiiV0yIocraNAmRkWwdLlNDGXrETU5Vxm0VA0QQ+v5gSfBQ4zEGLCzRIw
+	 YHQ6OoXQjQ+wA==
+Date: Fri, 18 Dec 2026 11:26:30 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Boris Burkov <boris@bur.io>
+Cc: David Sterba <dsterba@suse.com>, Qu Wenruo <wqu@suse.com>, 
+	Filipe Manana <fdmanana@suse.com>, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: btrfs: random 4k overwrites stall on tickets with order-0 folios
+Message-ID: <20261218-flechten-teekanne-dreitausend-1f0155bb51af@brauner>
+References: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
+ <20261208170915.GA4119804@zen.localdomain>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -112,136 +58,138 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email]
-X-Spam-Score: -12.80
-X-Spam-Flag: NO
-X-Spam-Level: 
+In-Reply-To: <20261208170915.GA4119804@zen.localdomain>
 
-On Thu 17-12-26 11:12:40, Christian Brauner wrote:
-> Split fiemap_ioctl() out of ioctl_fiemap() and let the caller pass the
-> function that maps the extents. ext4 has a copy of ioctl_fiemap() for
-> EXT4_IOC_GET_ES_CACHE and can use the helper instead. We only export it
-> for ext4.
+On Tue, Dec 08, 2026 at 09:09:15AM -0800, Boris Burkov wrote:
+> On Tue, Dec 08, 2026 at 11:11:24AM +0100, Christian Brauner wrote:
+> > Hey everyone,
+> > 
+> > I've been chasing a slowdown I encountered while getting libuapi16 ready
+> > for 0.2.0 release. Essentially, it is a tool to generate uapi16
+> > filesystem or image manifests:
+> > 
+> > https://uapi-group.org/specifications/specs/file_manifest/
+> > 
+> > It's a Rust library with a C shared library and a tool called fsmanifest
+> > that can be used to write, sign, and verify uapi16 manifests. See
+> > 
+> > https://asciinema.org/a/1275864
+> > 
+> > which illustrates how I'm currently integrating this into mkfs.erofs so
+> > that mkfs.erofs can generate erofs images from uapi16 manifests.
+> > 
+> > Or a quick demo using the command line tool appended below.
+> > 
+> > Basically the library was written so these manifests can be as large as
+> > they want and perform linearly. So I have a external merge sort
+> > algorithm, a hardlink table, all in an O_TMPFILE scratchfile.
+> > 
+> > /* End of Preface */
+> > 
+> > Part of that pattern is random 4k buffered overwrites of a large NOCOW
+> > file that has been written back once. This is v7.4-rc6 with HZ=100 on a
+> > fresh 16G btrfs.
+> > 
+> > What makes the difference is the folio size in the page cache. Same
+> > file, same extents, same writes: if the overwrites land in the 256k
+> > folios left behind by the 1M writes that wrote the file, a million of
+> > them take 7.6s. If the page cache is dropped first, so that the
+> > overwrites create order-0 folios, they take 51s to 78s. Nearly all of
+> > that is spent waiting on reservations (77.8s of 81s in a traced run).
+> > Reproducer below.
+> > 
+> > As far as I can tell every overwrite becomes a delalloc range of its
 > 
-> No functional changes.
+> nit for the sake of thoroughness: every disjoint overwrite
 > 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> > own and holds btrfs_calc_insert_metadata_size(fs_info, 1) (so 256k with
+> > 16k nodes) until its ordered extent completes. On a 16G filesystem a
+> > couple thousand of those use up what we may overcommit and the writer
+> > starts waiting on reservations. That's the same for both folio sizes.
+> > What differs is how much the ticket reclaim writes back per round.
+> > 
+> > shrink_delalloc() asks btrfs_start_delalloc_roots() for
+> > (delalloc_bytes >> 3) >> PAGE_SHIFT pages per loop. extent_writepage()
+> > charges nr_to_write one per folio:
+> > 
+> > 	bio_ctrl->wbc->nr_to_write--;
+> > 
+> > whereas writeback_iter() charges folio_nr_pages(). And
+> > writepage_delalloc() raises nr_to_write to the number of pages from the
+> > start of the folio to the end of the last delalloc range in it:
+> > 
+> > 	delalloc_to_write +=
+> > 		DIV_ROUND_UP(delalloc_end + 1 - page_start, PAGE_SIZE);
+> > 	[...]
+> > 	if (wbc->nr_to_write < delalloc_to_write) {
+> > 		[...]
+> > 		wbc->nr_to_write = min_t(u64, delalloc_to_write, thresh);
+> > 	}
+> > 
+> > So with 256k folios a single dirty block near the end of a folio lifts
+> > nr_to_write back up to almost 64 and the flush keeps going: about 8200
+> > ordered extents per flush round in my traces. With order-0 folios the
+> > flush writes back what it asked for, an eighth of the outstanding
+> > ranges, and sleeps a jiffy before the next loop: about 740 ordered
+> > extents per round.
+> > 
+> > IOW, the large folio case only does better because the accounting
+> > overshoots. And the order-0 case is slow because the budget is computed
+> > from data bytes while each of those 4k ranges holds 256k of metadata.
+> > 
+> > On a fresh 1T btrfs both take about 3s (2.6s vs 3.0s) because the
+> > writer practically never waits on a ticket there.
+> 
+> This is unfortunately the big pain, at least in my opinion, with our
+> existing reservation logic. The performance characteristics are very
+> unstable: it's free until suddenly it stalls the system.
+> 
+> > 
+> > I'm not sure what the right fix is. Boris reworked the pacing of
+> > shrink_delalloc() in [2] and reverted it again after generic/027 and
+> > generic/224 broke, so I'm hesitant to suggest anything there.
+> 
+> Interestingly enough, the failure mode of that patch set was that it was
+> making the reservation numbers more faithful to fix the problem I cared
+> about, but resulted in more small fs workloads hitting the ultimate perf
+> wall of going into space reservation tickets, and that was how it broke
+> those tests. You have found a different way without my help to make
+> small filesystems hit the ticket wall :)
+> 
+> This is something I would love to work on more and get to the bottom of,
+> so I am very grateful for another motivating workload to think about and
+> test on. My colleague Leo Martins is investing a lot of effort into
+> flushing in general, so hopefully we can get this figured out sooner
+> rather than later!
+> 
+> My hunch is that if we can make the ticket wall smoother and less painful
+> for writeback workloads, then we can fix your situation and resurrect my
+> old patchset.
+> 
+> > 
+> > For now I can work around this in userspace by writing zeroes over a
+> > block in one go before the random overwrites start, so btrfs keeps it
+> > in 256k folios. But that relies on two implementation details I'd
+> > rather not depend on.
+> > 
+> > Is this known? Am I misreading something?
+> 
+> Your observation on the folio accounting discrepancy (haven't studied
+> it closely enough yet to be sure which behavior is buggy or not) feels
+> very par for the course in this area of btrfs. We have a mix of
+> approximations (metadata rsv ratio, delalloc flush size, overcommit
+> allowed, etc etc) that all interact and can interfere with or amplify
+> each other quite unpredictably. It gives me a headache I haven't had
+> since differential equations problem sets in college..
+> 
+> It seems to me, on the surface, that the obvious "next step" here is to
+> correct the nr_to_write, which will actually further regress your large
+> folio case to the same baseline as the order 0, and then we want to fix
+> the performance overall by attacking the delalloc stalling dynamics. But
+> of course we don't want to do that and actually regress your workload..
+> 
+> Anyway, thanks a lot for the report and I will keep thinking about it!
 
-Looks good. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
-> ---
->  fs/ioctl.c             | 34 +++++++++++++++++++++++++++-------
->  include/linux/fiemap.h |  4 ++++
->  2 files changed, 31 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/ioctl.c b/fs/ioctl.c
-> index ecc2a4cfe610..036801b57e49 100644
-> --- a/fs/ioctl.c
-> +++ b/fs/ioctl.c
-> @@ -197,16 +197,26 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  }
->  EXPORT_SYMBOL(fiemap_prep);
->  
-> -static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
-> +/**
-> + * fiemap_ioctl - handle a fiemap request from userspace
-> + * @inode:	Inode to operate on
-> + * @ufiemap:	Fiemap request of the caller
-> + * @fiemap_fn:	Function that maps the extents of @inode
-> + *
-> + * Read the request from @ufiemap, have @fiemap_fn map the extents and
-> + * write the result back to @ufiemap. @fiemap_fn is called like ->fiemap().
-> + *
-> + * Return: 0 on success, or a negative error on failure.
-> + */
-> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
-> +		 int (*fiemap_fn)(struct inode *inode,
-> +				  struct fiemap_extent_info *fieinfo,
-> +				  u64 start, u64 len))
->  {
->  	struct fiemap fiemap;
->  	struct fiemap_extent_info fieinfo = { 0, };
-> -	struct inode *inode = file_inode(filp);
->  	int error;
->  
-> -	if (!inode->i_op->fiemap)
-> -		return -EOPNOTSUPP;
-> -
->  	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
->  		return -EFAULT;
->  
-> @@ -217,8 +227,7 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
->  	fieinfo.fi_extents_max = fiemap.fm_extent_count;
->  	fieinfo.fi_extents_start = ufiemap->fm_extents;
->  
-> -	error = inode->i_op->fiemap(inode, &fieinfo, fiemap.fm_start,
-> -			fiemap.fm_length);
-> +	error = fiemap_fn(inode, &fieinfo, fiemap.fm_start, fiemap.fm_length);
->  
->  	fiemap.fm_flags = fieinfo.fi_flags;
->  	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
-> @@ -227,6 +236,17 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
->  
->  	return error;
->  }
-> +EXPORT_SYMBOL_FOR_MODULES(fiemap_ioctl, "ext4");
-> +
-> +static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
-> +{
-> +	struct inode *inode = file_inode(filp);
-> +
-> +	if (!inode->i_op->fiemap)
-> +		return -EOPNOTSUPP;
-> +
-> +	return fiemap_ioctl(inode, ufiemap, inode->i_op->fiemap);
-> +}
->  
->  static int ioctl_file_clone(struct file *dst_file, unsigned long srcfd,
->  			    u64 off, u64 olen, u64 destoff)
-> diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
-> index 966092ffa89a..7c19d09e953b 100644
-> --- a/include/linux/fiemap.h
-> +++ b/include/linux/fiemap.h
-> @@ -23,5 +23,9 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  		u64 start, u64 *len, u32 supported_flags);
->  int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
->  			    u64 phys, u64 len, u32 flags);
-> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
-> +		 int (*fiemap_fn)(struct inode *inode,
-> +				  struct fiemap_extent_info *fieinfo,
-> +				  u64 start, u64 len));
->  
->  #endif /* _LINUX_FIEMAP_H 1 */
-> 
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Great, looking forward to patches at some point! :)

@@ -1,49 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598826;
-	b=35HLlc8cphUgiIO55XE6Pf9GcH8kpo6aYlA/0gdXCxUju6x9NeDBjFM4ICIewd853ukF
-	 jfBwAcppyncwylOrFdpf0/zwrt1lQpTvzW5E69NosXiFga4fr6zlIrc+1zZ5kbajHRjh+
-	 OGvfyXOgTWpgpGq+ahPxtlsywGAgHxLLOabr7SkJMNDu5bOJddlQB5QioPQqtve2AN9WD
-	 Xh7QTenLyxM3ec8HBpdUFn8Gy4RytLneFYjAr/jsSCQ2XNTQFhl7x8tTNIjk/C7M2aC+v
-	 CZIgmMw4MwfmhXmmUSy/XcPfnsZo9g7WAwQzm1ISGJ+jcoQgF7mDQ/AXH8JW7n648lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598826;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GZh4ZOWUXuPtCuXZczsBGm8H6q1SLWlpuLpIjLTleIQ=;
-	b=QkbGB0C6baTHFtl+FNZJIxQh90OjqcuyFjh/KJjmEpqVeo84NjMp6PAG7exbKikjpSt1
-	 o7t7diOWVKZY70gcBDK3jYgNS3ABvjjdYmjIV9wlpBK2ohJYZ/Dz1bgQRnJKWE1YYNhTr
-	 MK47dPy6hsVRFmMwpmyUxJZLviOqOGQe5fG+ZEGEnwRob7VGuiJJUCaH+1Zb0njkS0yIr
-	 N0VMHxgMCWfyTbYsxp+UgkQW4yiM7tttiPRN76ejBxVznR+GYSg4oHidRPqYTxpU6uEeS
-	 Ng66+4DVVzrsvd3jsEiKpPqipQCvxOrhJtmS51vSuKVuRAacvB7giueCOMmlaPuEntQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak4eBeOJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797600248;
+	b=fnZVlyUCy82SBdBXCez+KFKcI7QikRaKJtez16ooSJlgB0j9oBOeGu02xwSLPIJOHPG0
+	 5mxEXY2szA3UnAh+EpLgmur2aARoIn7FDEAVthjUtxeGZLpaT/XL47z62235d3iK1SJB4
+	 +4PA2328aNNfdj/aVmReCdq3pCVkZAM61xoGiGzk1eaiNA8toZsXohTbp7z14BKgsNDes
+	 7u7Y80dl+kr5owqp3SCvYbr6AceYyTLwuHGWepU8jhd8SumjWFuYAkAFK7hMmPWtK+KQy
+	 JxREy2XKwWYXXBD4ipRIPDfCMQCSEy+DkqcZTEEaKPTbZrabwTvfNEjuuLlDNv3wjkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600248;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:WDCIPOUTBOUND:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nDUlf+pOuXGYHvC1P8dcChilXWX0qvfQfstSfUnvprU=;
+	b=CbujQnymHIsBb6qPMXI0VuLG3f0TPBVXfoWUKcpxJuhhVicnVN80ZvVLZh757k2fCeR5
+	 cTk5jsAmxN66s0G26EZeI9IsMHKqjF3QgRPqR83tP1QX/YxoKIOuRYJBlK5XHb5yRsTiB
+	 2WrnvFgEivtlT83yZE1LzL6TR/AlbOOfu35HlOpgkAXBwQGhb5rx2ns8uF8/spvpAsjvN
+	 R8Yy86CZOs35uqGs5HeUrbBuj4URDdvhXvon7ocjqf4jOJiQ3Zwcwmm8UZL9xTvECEgjy
+	 HHjHMm1GFxt3l+1vCg5VcmQvcf9VcDZEvV461PJhlVsGHvKG6A63PBGcblib/Q+Iq6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=kFfXscs7;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=aLT5BkYS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
+Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E8B606A697;
-	Fri, 18 Dec 2026 13:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A97606A32D
+	for <linux-btrfs@vger.kernel.org>; Fri, 18 Dec 2026 13:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A97606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak4eBeOJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45DA91F000DD;
-	Fri, 18 Dec 2026 13:00:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598825;
-	bh=GZh4ZOWUXuPtCuXZczsBGm8H6q1SLWlpuLpIjLTleIQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ak4eBeOJa7+TqXHKausm//18nRT5gkVTdJD24eeuGpaswBDszBOK+E8P/NrT8o33v
-	 5B/ITIiPgqrvL1ywmqx0DWswTgiDJ5L7RhbVMGbzinC17m70yWgenRyxiuarKJlP7d
-	 4QOh5smLKCTSRQ5BAjIgCodlsUeMG6Xy8xg6z+2691d9bQ6zt5CFKNuwWZv9Dw69F7
-	 BGAlmIKxFyMDVKY2qasjy+Ks46OvoKEYpHTSGVJxo9QnvR8u5ZKI9DvfivjyPToD9M
-	 /BX+AXQMR2aYsH1xo9rdWq55oq2IQKVQl1n46fUzBLET/l+s0VNMDV5or6pw6ylbkh
-	 WRp/P+K1SMqKg==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 13:59:55 +0100
-Subject: [PATCH v2 4/5] selftests/filesystems: test walks racing
- d_invalidate()
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=kFfXscs7;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=aLT5BkYS
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1797600247; x=1829136247;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=jUXFq3XijeMA3OgZ0yagO62PoL5A5QFhlPvvHcGje1Y=;
+  b=kFfXscs7tQCU5CTnJJYTA/9uNQRcfizstwHt9+ynGDQLdU4Z7CNG1QYG
+   RL/HkHbIZ1mUtQECS0T/5bQG3P+L+TSEt5Q4qpRFfvEwrYoDYWlOOODz1
+   pWKmtyGaB+cVtotILDa2ik+atPW3ZJUvlhWMbevOdSWhQJS+IPsaeje7e
+   CVMIykCuY/L8ff1fhQWry37nFWejDrOPE/x3eM3/aoX66qXf6F87ucCiR
+   VvtxV/W/ohIef75itfbOGzxJIAefQabLyKrn+LZX2lOGwuZPS2bOnSrZZ
+   3Mbpuhke2ZkWuUX0RLItDnHEXTHaFOWIngfyOOmAKFtX1N7o8cUnEIqbB
+   A==;
+X-CSE-ConnectionGUID: JxoH43KHRj+4x60Zaw/P6A==
+X-CSE-MsgGUID: bEj5yFcGTMCKJy8ONs/Leg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794844800"; 
+   d="scan'208";a="162700166"
+Received: from mail-westcentralusazon11013009.outbound.protection.outlook.com (HELO CY3PR05CU001.outbound.protection.outlook.com) ([40.93.201.9])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 18 Dec 2026 21:24:00 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b6uL8Y9sR0iZV7ofqohnzEeB9FqZ7zG6DAtL4prVhDVgc0H2vMEsJebnidGeB7/cCjvbHEpAqri+VDLVKsDKLgG6LetBIeg8zTpYm2DFikTMk6akhwl9SGIkBbF5AM1aUcBaiSSjAGz2aT1qeeuMVcy9Z+/jnAf7e5c29KSkVBChT870R/WmQc/yhn0GeqJeuoHE4hpo82RPmVSMIGdVsc6YZ3O8YSTH1rzSy8pgBoyuybxUgdU1aUDimUmgLZu472NYHs+gpKq2qQ/AmsE3uC6fZjrZf6Hm0pTV6urwdCKgIMnw4Ne+howjHUNnvho9Evz9HzrQB6F9fso9KGhorg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nDUlf+pOuXGYHvC1P8dcChilXWX0qvfQfstSfUnvprU=;
+ b=DHcdF4x9gnZkt6+tjpkW3mVnkMxjq/feYmKxel0rwrXoepJhXoaCxHcimTgQadWtlsnqdtld1k9m2yh6BT7KeianMnxlINa3FYYzDBzY9mZpD5JDmeIxM6YtxZehFUU59HCOE6shNX2nPMZLP8Hq1atRoHv3bAqeSbncSif1GmWsj7m3nzP4+2tijEWNbu2dH9xl5rcVaZVntFRove1+Bj6wMAZq0FE4JYLODM8ND387Vi98tjWIG0uiiYXm0vXg7JIcojUCK83PTzgy3iMAjAA+qTgGwz7hqy725z0i/7Jm6OV6TO5RQf4FWY6R8o0dk+RpvNyBqqVClFyGprzMeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nDUlf+pOuXGYHvC1P8dcChilXWX0qvfQfstSfUnvprU=;
+ b=aLT5BkYSH9H3jyVrlZ9Eu9OuYiUn7kaSC70ylVP1TgJWlFOWpl28PeBUf+GrcLLBBuUjmGsgb1hqsmntCAgHUqoD0m5jBD1DOBhCL5DrKXXe7kqNN5Nz5MsGGQHACuBiv8eHPwKqckhMVKSJyT27zGGd4MpNa2wkijqPL30Mzvo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
+ by SJ0PR04MB7469.namprd04.prod.outlook.com (2603:10b6:a03:296::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 13:23:56 +0000
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 13:23:56 +0000
+Message-ID: <21afe361-739d-4813-832c-a77687f40143@wdc.com>
+Date: Fri, 18 Dec 2026 14:23:50 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] btrfs: fix circular dependency between cleaner and
+ delayed iputs
+To: Filipe Manana <fdmanana@kernel.org>
+Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>,
+ Naohiro Aota <naohiro.aota@wdc.com>, Josef Bacik <josef@toxicpanda.com>,
+ Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+ Filipe Manana <fdmanana@suse.com>, Qu Wenruo <wqu@suse.com>,
+ Boris Burkov <boris@bur.io>
+References: <20261218112953.613372-1-johannes.thumshirn@wdc.com>
+ <CAL3q7H5sto4GiYV67nSskQa61GJPsD7vHXNiQJoqsXffGfcHKQ@mail.gmail.com>
+Content-Language: en-US
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+In-Reply-To: <CAL3q7H5sto4GiYV67nSskQa61GJPsD7vHXNiQJoqsXffGfcHKQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4P189CA0034.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::12) To SA6PR04MB9447.namprd04.prod.outlook.com
+ (2603:10b6:806:436::21)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -53,924 +127,121 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-mount-trap-invalidate-v2-4-39cc891d60eb@kernel.org>
-References: <20261218-work-mount-trap-invalidate-v2-0-39cc891d60eb@kernel.org>
-In-Reply-To: <20261218-work-mount-trap-invalidate-v2-0-39cc891d60eb@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=27129; i=brauner@kernel.org;
- h=from:subject:message-id; bh=HWLOdGC6E42NNhGxt/BHmCKdGNka1ZdZ7pAmCeZadcg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJS5aderiocRwKh7oplM6SICal5lGX6bM0SKnI
- AR6+MjsyViJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayUuWgAKCRCOsFbVPuyx
- LVuuD/90yxZCHXppFAhS46G6tkRFCPU3o/dTjMNzmj2SbUXm0UJfo/j7yV7Gx+If4vnVThRM6fH
- VdY/uG+3WGzeEiPLhPPYq+5oQIkPjDEtV+AfYC6YqSWrjWAjbny5ukZIujW/abMzLbbIOwNQpy6
- BAZ66eGY48Td8H5TbN1Vq2nJZrnYYL7tZNy0cnm6cOIn6jdf/pHy4WlBeVoAzutGUO48ks0WW1L
- lMGZG5IVRCvuvpF8kkxmvYVpCBfZlA4/pWG42WMqxJ2qW6X+jXznABdH03EZdqVkbfrK8qTC4iS
- uEbNI53ykDDlq+OdgNMZKdcJX7meWZjdjT0BCpm129/PEhDnK6pkpMURRdx3RP2XQw999q4415u
- pv7Ll9/LoDz5z7yNGDPbIiX/OFWjA3990bSS3grTPZdwAWd8v3QS6mvjimT3K3MbDNZdom6YOCZ
- 2ISLC3fK4tzTvlexO7ZVme2MLoTUrDjTtN42UCd23AazvtZR/+sPHdyDis8B3XcBR5cw5bA4bmi
- bpa4j8lIoznviJw/zISDgpen5sH+4e7o006hVV5XlSRcNP41qYKf/6dv+eu4HCo56TTw5Z3joIw
- ewMkra1Q+hmMbxEtVNuqMr9zFLySNR7qAXSUXFkqpEyau9eTHFQXbWCtPpO2LB3nrgbmYMB2yMU
- 4ktcHNsAN4cIf8w==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|SJ0PR04MB7469:EE_
+X-MS-Office365-Filtering-Correlation-Id: 003ff5dd-9dfb-45eb-cee0-08df5d0a2aed
+X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|10070799003|22082099003|18002099003|261009223027099003|56012099006|11063799006|4143699003|10067099003|261028144727099003|261021135927099003|261021123027099003|261026121527099003|261022105027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+ p+WfKDU8RsAkj3I8FKkVx+mpdsM9eYgrX0C2tR4g2Z1dNJNS0GBz3g/gn5AsjDdyazVceVXPD0U9HTppL90RAU6uZXpLBQdtLvu4QQAAYLcg2u3djr0Mty6mArl0qEsHnivUtxhTxBuTWO0TNWfKT39zxeNyNT6PpWOlhO+4iDawM0NzI52p5hYYrQF9b9f7zJZi+Ow5GBUUKCvItz8w73ZsQH/derPSyEIu/Ktb939jO6jxtVsMo3eF/ZVgugm4tcZtIhK+OScXPFU0L0D8zcvV451TBGra8kSyC9JDxnMbiurQbOipO9sBW54VzPgvfQ8dx2hcGAPsATTbt6wTmFaQ8JdGccyDuxl1DG5hEZX6GD8k5PFPd+ySIW714PzqSZ3PEdcdwrY8g8f3oZ13tmV3W/v9uccqnmirUsr+4bD9JYC8xlqVaM429UcP2TaxuWViIuIafsgGValfDwpkxYxO4JDAu2wY+bI5fc3euuF/2lCzyqneiwdskcNEN+yU86kw17GmltKsr0GGBEli0+wqSa4dxuaUCB6l7biGBlfKni8YWzwd8WuJHPcWT+/Qi6FkjXwFEbHCWUHxoeNh8n7JNvqxZrbv9xGfeK9+dAtGJc3zLB6M576ksUSo0IHyWCDBbutM0pDblVj0wJww8s8U5lzy2yco0snKBCuqjRA=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(10070799003)(22082099003)(18002099003)(261009223027099003)(56012099006)(11063799006)(4143699003)(10067099003)(261028144727099003)(261021135927099003)(261021123027099003)(261026121527099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?YVQ2NjZlbTYvdTd2ZGZRNFlxbWhvTkZUQ0ZEU3ZkTG9RVC9OZHhDYmhjdXox?=
+ =?utf-8?B?VVQyTHVnZXZvcUtRRENiNnhQc1k0dCtsc0wzS3JFdkY0UWQwM2xINnZBK0pK?=
+ =?utf-8?B?UjZ2U2lOL3F5S3M4bXNwWmlRQnJXemdDUGxKL2xlcWQveEc2NnVxTk1iYnZh?=
+ =?utf-8?B?NldURXlXNnBIUmh3aWQ3UUJBOWtqOHpUL04wUUVKTlNLUjJLVE5TOGVNZWlH?=
+ =?utf-8?B?VnhjVk1BbFZ3c2QrdWxZRFpvVUpwUkw2RzYzS21KclRhbGtrVjlhaXdSekFj?=
+ =?utf-8?B?YU1zeTRteXdLUGU5RUlUdXBzUm5XSUt1RnFzNWV4aFRkZ1hYaHR2OXprNmVO?=
+ =?utf-8?B?OUx3SXBDTitSbmdhOVZFc3lkZWpnc0VjU1BNV3BuWjNCQkNiTXFrUG13SlFk?=
+ =?utf-8?B?WjdQYXB0WCs5dFNkeGp2Skg0aXh6N2duUTVVR1pxMkZBUVJrM1Rlb0hYTEVn?=
+ =?utf-8?B?WUxKQVVLc2hyZWRpR2VTaDB5RVJiZWNiaExLaWVNOUZ3b1JWUjAwTnJuZkRt?=
+ =?utf-8?B?Z2c4Yi9RWVg3NkJtZzhuZmM5WVRKUk1YMjJ4V3JDNjI4MWlnRFN6R2xTY2dy?=
+ =?utf-8?B?L2g0aUs1SlRNdk1BVHR5U1AyMmJaRnkySGZqVTNkaWs2VHYvd0xGTzFFWmYw?=
+ =?utf-8?B?cUYrV3lOcHNwaUxYZkt2N3IzTitpQkxPeEJTV0hpZHdhZlZzMGhuNVVpT293?=
+ =?utf-8?B?VG9yYUs2aEVtS0JSMGJMUGxoeStIZzB1amswVXp4dEtXYmQxWFdxamdsaWI1?=
+ =?utf-8?B?ekVmUk5VSVVRU0tMMjM1eEZ6QVFFN2M3Mk1qMFRLK2duMjJHVzFYYlRNY2hp?=
+ =?utf-8?B?eEFZWnNQSjlhdEhkSmwvVll5SGdsYzVuaGRWWU44WVZwWFpDUkZjNkVNckV3?=
+ =?utf-8?B?N0ZrY3VmQU1HRVNzcThmM2tIYjlIYzZHV0tCQnB5V1Q2R01UUEdrQ2o0ejdL?=
+ =?utf-8?B?VWV6cVNlOVcrL0hVbG5BeUMwSGpscFZSWWVaMUlBTGZDVm10L2V2TDhXc0F3?=
+ =?utf-8?B?NWxpTGJFZWU3emtxTElpU0wxMStGM3RpbEVXdWZqYTJRNy9XUXF6QzNvaUFG?=
+ =?utf-8?B?K1JqZ0hrQzJGdVZ3OUZiVGNRUzRBRjNDbkE2YStOSFVJTDBINjZ5VitDR1RV?=
+ =?utf-8?B?WHladGVka204VkxmSklMcGo5NldWQmdmOVg0eTMvWmo5b2VXcmlDRFJUMy9Q?=
+ =?utf-8?B?bkxXS1BkZFlHdUQwMXFGWjRHNDFnVGVlZjExSkppSWdCd0xwNmpYaFAwN3hm?=
+ =?utf-8?B?WTJlVUxTVHNFMW93TTlIVVo0ZmRDZHo4NGVEckVORlVDMTJEaXVBemw0Rkow?=
+ =?utf-8?B?aTNhbDRkc2NYK3N6MUxtUHR5RWs5Q1NKOEFnMVFLQkpkY1VEVmc1KzB5ZVRK?=
+ =?utf-8?B?d1RKRmNGWVRranFaengydkMveldzSVhObnJZMWJHUUxOeFFDREtTNGFoL1JC?=
+ =?utf-8?B?cnJPeVVSSTVlTlNibUpRcGZrcXoxY3kwVEFpL3puKzd4TUQwaWNGL1IwNXFT?=
+ =?utf-8?B?ODU1SDVxd2VBV0ZtTEMvckNhcTVxY3Z2NmNra2JudE43NElxY0RhZGhnUGlM?=
+ =?utf-8?B?bGRnWThlMXpUdTNIdWMwc2l6c0pOekRYellDSXZvRmNZUFlMbVpPVXJRREhC?=
+ =?utf-8?B?OFg3TUNKVTRVTzYzOGI4ZHNXcGd6V2FkRXdvaDlRKzcwUFF0ek5QZm16Z2Zu?=
+ =?utf-8?B?RjluYjl1Qm5XdWVGRlkzYXhFWE9WcktRdHkwdWw1bjZ5WjMwRE9hbSs5NlJZ?=
+ =?utf-8?B?c2ZoS1ZxeWlRTnJiWDlydm14WG1CWXJyS0FEemxRVG1UMGJURkMzN0V3R0E3?=
+ =?utf-8?B?WVRzTUlySExiK05wN3c5YVFmRHdaMUlkbEd3QXAzcVA2VEtiQVNzMEROMnZ5?=
+ =?utf-8?B?d2QyQll3MkROdHVEQm5OU1dFb21YbE1iblNQaCtIdmNaRnVPZE9wbFVyem0z?=
+ =?utf-8?B?SVVFNjhIa0dJSEo5OHk2TWN3TzIxd0dWSjk0czk0TUV6UG1RODJwbmN1VnBG?=
+ =?utf-8?B?Y0hTSDJYemlIM2NuT2NNUm1FT05UWEdkNzZEZENVRGZVbWw5bnRoOTg1THBp?=
+ =?utf-8?B?c0MxVXQ4UkNVNDhsdlhXVUd5RGJWbVd3a291M0paUnNESVR1OFdtb2dwOWtY?=
+ =?utf-8?B?YWFKSkE0RDU4YWdQcTJCRTFIa3VJd21OUExnNUdkU0ZXdlBQcklycldOM3VS?=
+ =?utf-8?B?ZTNmZ2d5d3RuYm5PNXlqRTBxZTQ4cHBDdkRnTVd1aTdva0dlQmhaeDI3SUhK?=
+ =?utf-8?B?c3hLQ3o1V2l3L2kvMVczM2IyaC9OcVpSLzlrLzZKWkh0djh5cHUvRThxVTc4?=
+ =?utf-8?B?NHVBNWpTajRQTlhJUlpoTlljYXU4NTlZd0c0a2thSUlsRlVvbHVQNnZCUTBz?=
+ =?utf-8?Q?hZlVvmCKbmZtp78sJ3uDKTl4f5zbTzAuWy8lNKCDNbggp?=
+X-MS-Exchange-AntiSpam-MessageData-1: K8CgMI6lWlztPP8hd7DICXrgNhNaeHTrZsk=
+X-Exchange-RoutingPolicyChecked:
+	YbVKg/grWmPkqlPvQQRAL+ycNcX4pSpZcK+kgTpH78sBZPm9PHt48H+FlnBwSj4ly8193yHt+DcbQNm3YLlEF11jnVbBldsHi+pS7rBmXeyYQtUil8pHzOgixLao4/6RUGCEupHmOPGYzP5ZfZK+UPBhGcJlflwrI3YncyGP9YJzEa8zmrNhYgtLDNJWmbiGv0Q6+XPu8gBIOrc8QOYy1RRpTI2KbFOT/a3ZGjz1WLH127xfS9haLD0Xca6woEJAV7NpaZd1P0Zq0T8AO+UH0XabtfxmmHFLK/G3EGoO4HT14jqgF3aeV3hPt+WGNdtjsIOdThW4+oHibsXM91weGw==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	MjFTjHZGptf83hrxtI/4f6MtwEnatadohVbcAtdhxJT7sVRMcr2c9yzR0ddwVEv9mgjl+Tpk1ZQh5wdz2pUVgatzPYvusZ7RCcjQE3zye1eOzHM1loy74znYHYzmLw1UoDTEKU4bxuWSDOEr5BgPf5sTWIznW/7vfQDJHd57iED067zCUQWy5c9W2Cw+r4tCNl+Fm0Ic81eBc0xHxh6G4EgfjoHgKV7FY4EN+AfWcUEavuEuehvDyp2jfApTKLozr9FLJbu/PnQeSeWMhqzvYXPnAg8Acj9okJQRm6oWlLt0BP0CsEz3a/fO9kfdWcXi5tCOzCPudhCUYUObCKqjyuRESnSh+51YDn45PqEjxNDpSYrlCM4+eZy6YIiHpcjWNz3DHiUm2PVAjVY0rxjzWGqDJ4Na1cmdoVfacm8Hr+0Xyxd17e+ueG+DnL9se//pOzwt1IbRNBe7WhK9AMpwxapvGhpfU53IWBSJGuVnxtjT00/TyYyjjk2W4bdawKTZXV5L5R420QE1PQXJpvkWb0QyCKACftxcwdicWwoiZysVOfKXnptcPg3wD1C7TyCOweTiSlUiUcrr/DGe4iC+U2LHBjVmsnFTrnvIMY+MRkyIVfEYCM3mjHSwm8LrPDAF
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 003ff5dd-9dfb-45eb-cee0-08df5d0a2aed
+X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:23:56.3352
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OwE0KdFkJfukHIAxl8iU/UugVFRxVh1XA784hIZ9M+EhEe85CF92/JMBHp/DfjBC/b9m7y9HkTR98s3gDEQBwg79eszDMKfgCksMMuhE/rM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR04MB7469
 
-Add a raw fuse server that holds a walk in the revalidation of a name
-until the mount on top of it is gone and check that the walk doesn't
-open what the mount covered when the name is:
-
-- deleted with FUSE_NOTIFY_DELETE
-- removed on the server and invalidated with FUSE_NOTIFY_INVAL_ENTRY
-- removed on the server and caught by a failed revalidation
-- caught by a failed revalidation while unlink() runs
-- replaced on the server and invalidated with FUSE_NOTIFY_INVAL_ENTRY
-
-Also check that a mount on the root of a bind-mount of the name stays,
-that a mount on a directory that went stale and came back goes away once
-the directory goes stale again and that nothing can be mounted through
-an fd below a directory that went stale.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
- .../filesystems/fuse/invalidate_reval_test.c       | 833 +++++++++++++++++++++
- 3 files changed, 836 insertions(+)
-
-diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
-index 557330e3ec5c..5c7c9611f430 100644
---- a/tools/testing/selftests/filesystems/fuse/.gitignore
-+++ b/tools/testing/selftests/filesystems/fuse/.gitignore
-@@ -8,3 +8,4 @@ fuse_symlink_cache_test
- fuse_readdir_cache_test
- unlink_reval_test
- revive_removed_dir_test
-+invalidate_reval_test
-diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
-index dc224fb0a0f5..82f3cfb04b37 100644
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@ -6,6 +6,7 @@ TEST_GEN_PROGS := fusectl_test test_syncfs
- TEST_GEN_PROGS += write_extend_eof_test
- TEST_GEN_PROGS += unlink_reval_test
- TEST_GEN_PROGS += revive_removed_dir_test
-+TEST_GEN_PROGS += invalidate_reval_test
- TEST_GEN_PROGS += fuse_acl_cache_test
- TEST_GEN_PROGS += fuse_symlink_cache_test
- TEST_GEN_PROGS += fuse_readdir_cache_test
-@@ -16,6 +17,7 @@ include ../../lib.mk
- $(OUTPUT)/write_extend_eof_test: LDLIBS += -lpthread
- $(OUTPUT)/unlink_reval_test: LDLIBS += -lpthread
- $(OUTPUT)/revive_removed_dir_test: LDLIBS += -lpthread
-+$(OUTPUT)/invalidate_reval_test: LDLIBS += -lpthread
- 
- VAR_CFLAGS := $(shell pkg-config fuse3 --cflags 2>/dev/null)
- ifeq ($(VAR_CFLAGS),)
-diff --git a/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
-new file mode 100644
-index 000000000000..43f5abd36c76
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
-@@ -0,0 +1,833 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A name can lose its mounts in d_invalidate() before anybody called
-+ * dont_mount() on it: in a revalidation that fails because the server has
-+ * the name gone already, or for FUSE_NOTIFY_DELETE and
-+ * FUSE_NOTIFY_INVAL_ENTRY. A walk that found the name before must not step
-+ * onto what the mounts covered but look the name up again, which finds it
-+ * gone or what it is now, and a mount on the root of a bind of the name
-+ * stays with the bind, as it does for unlink(). A name that went stale
-+ * and came back loses what was mounted on it by name since when it goes
-+ * stale again. Nothing gets mounted below a directory that went stale, not
-+ * even through an fd on a name below it that kept such a mount.
-+ *
-+ * A raw fuse server provides the timing. It holds the revalidation of f1
-+ * by a walker until the mounts on f1 are gone and then tells the walker
-+ * that f1 is still there, an answer it formed before. The mark is mounted
-+ * in the walker's own mount namespace.
-+ *
-+ * Requires root to mount fuse.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <poll.h>
-+#include <pthread.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdatomic.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mount.h>
-+#include <sys/stat.h>
-+#include <sys/uio.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <linux/fuse.h>
-+
-+#include "../../kselftest_harness.h"
-+
-+#define NR_SERVERS	4
-+#define WAIT_SECS	5
-+
-+enum {
-+	ROOT_ID = FUSE_ROOT_ID,
-+	F1_ID,		/* /f1 */
-+	D1_ID,		/* /d1, a directory */
-+	C1_ID,		/* /d1/c1, a directory */
-+	F2_ID,		/* /f1 once the server replaced the first one */
-+};
-+
-+/* what nobody may read: the file the mark covered */
-+#define UNDER	"UNDER"
-+#define MARK	"MARK"
-+/* what the file that replaced f1 holds */
-+#define NEW	"NEW"
-+
-+static int ffd = -1;
-+static char fmnt[128], f1path[160], markpath[128], ppath[128];
-+static char d1path[160], markdir[128], pdir[128];
-+
-+static atomic_int f1_present;
-+static atomic_int f1_node;		/* the file /f1 is */
-+static atomic_int walker;		/* the first lookup of f1 by this pid waits */
-+static uint64_t held_unique;		/* the lookup that waits, once held is set */
-+static atomic_int held;
-+static atomic_int unlink_hook;		/* invalidate f1 while the unlink runs */
-+static atomic_int unlink_early;		/* the mark went before the unlink returned */
-+static atomic_int mark_pid;		/* the child with the mark */
-+
-+/* ---- the fuse server ---- */
-+
-+static void reply(uint64_t unique, int error, const void *data, size_t len)
-+{
-+	struct fuse_out_header oh = {
-+		.len = sizeof(oh) + (error ? 0 : len),
-+		.error = error,
-+		.unique = unique,
-+	};
-+	struct iovec iov[2] = { { &oh, sizeof(oh) }, { (void *)data, len } };
-+
-+	/* errors here are teardown races, the device is gone */
-+	if (writev(ffd, iov, (error || !len) ? 1 : 2) < 0)
-+		return;
-+}
-+
-+static void fill_attr(struct fuse_attr *a, uint64_t id)
-+{
-+	memset(a, 0, sizeof(*a));
-+	a->ino = id;
-+	a->nlink = 1;
-+	a->blksize = 4096;
-+	if (id == ROOT_ID || id == D1_ID || id == C1_ID) {
-+		a->mode = S_IFDIR | 0755;
-+		a->nlink = 2;
-+	} else {
-+		a->mode = S_IFREG | 0644;
-+		a->size = strlen(id == F2_ID ? NEW : UNDER);
-+	}
-+}
-+
-+static void reply_entry(uint64_t unique, uint64_t id)
-+{
-+	/* an entry timeout of 0: every ref-walk revalidates f1 */
-+	struct fuse_entry_out e = {
-+		.nodeid = id,
-+		.generation = 1,
-+		.attr_valid = 3600,
-+	};
-+
-+	fill_attr(&e.attr, id);
-+	reply(unique, 0, &e, sizeof(e));
-+}
-+
-+/* the lines of pid's mountinfo that contain s, -1 if pid is gone */
-+static int mounts_with(pid_t pid, const char *s)
-+{
-+	char path[64], line[512];
-+	int n = 0;
-+	FILE *f;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/mountinfo", pid);
-+	f = fopen(path, "re");
-+	if (!f)
-+		return -1;
-+	while (fgets(line, sizeof(line), f))
-+		if (strstr(line, s))
-+			n++;
-+	fclose(f);
-+	return n;
-+}
-+
-+/* mounts of the mark in the child's mount namespace, -1 if it is gone */
-+static int marks_left(void)
-+{
-+	/* the root of a bind of the mark is the file's path in the tmpfs */
-+	return mounts_with(atomic_load(&mark_pid), " /mark ");
-+}
-+
-+static void *stat_f1(void *arg)
-+{
-+	struct stat st;
-+
-+	stat(f1path, &st);
-+	return NULL;
-+}
-+
-+static void lookup(struct fuse_in_header *ih, const char *name)
-+{
-+	int w = atomic_load(&walker);
-+
-+	if (ih->nodeid == ROOT_ID && !strcmp(name, "d1")) {
-+		reply_entry(ih->unique, D1_ID);
-+		return;
-+	}
-+	if (ih->nodeid == D1_ID && !strcmp(name, "c1")) {
-+		reply_entry(ih->unique, C1_ID);
-+		return;
-+	}
-+	if (ih->nodeid != ROOT_ID || strcmp(name, "f1")) {
-+		reply(ih->unique, -ENOENT, NULL, 0);
-+		return;
-+	}
-+	if (w && (int)ih->pid == w &&
-+	    atomic_compare_exchange_strong(&walker, &w, 0)) {
-+		held_unique = ih->unique;
-+		atomic_store(&held, 1);
-+		return;
-+	}
-+	if (atomic_load(&f1_present))
-+		reply_entry(ih->unique, atomic_load(&f1_node));
-+	else
-+		reply(ih->unique, -ENOENT, NULL, 0);
-+}
-+
-+static void do_unlink(struct fuse_in_header *ih, const char *name)
-+{
-+	pthread_t t;
-+
-+	if (ih->nodeid == ROOT_ID && !strcmp(name, "f1")) {
-+		atomic_store(&f1_present, 0);
-+		/*
-+		 * f1 is gone here, the unlink isn't done yet: a lookup
-+		 * that comes in now fails the revalidation of f1 and
-+		 * d_invalidate() takes the mark before the remover gets
-+		 * to dont_mount(). The stat() itself then waits for the
-+		 * unlink on the parent's lock.
-+		 */
-+		if (atomic_exchange(&unlink_hook, 0) &&
-+		    !pthread_create(&t, NULL, stat_f1, NULL)) {
-+			pthread_detach(t);
-+			for (int i = 0; i < 400 && marks_left() > 0; i++)
-+				usleep(5000);
-+			atomic_store(&unlink_early, marks_left() == 0);
-+		}
-+	}
-+	reply(ih->unique, 0, NULL, 0);
-+}
-+
-+static void *server(void *arg)
-+{
-+	size_t size = FUSE_MIN_READ_BUFFER + 65536;
-+	char *buf = malloc(size);
-+	struct fuse_in_header *ih = (void *)buf;
-+	void *in = buf + sizeof(*ih);
-+
-+	if (!buf)
-+		return NULL;
-+	for (;;) {
-+		ssize_t n = read(ffd, buf, size);
-+
-+		if (n < 0 && (errno == EINTR || errno == EAGAIN || errno == ENOENT))
-+			continue;
-+		if (n < (ssize_t)sizeof(*ih))
-+			return NULL;	/* the mount is gone */
-+
-+		switch (ih->opcode) {
-+		case FUSE_INIT: {
-+			struct fuse_init_out o = {
-+				.major = FUSE_KERNEL_VERSION,
-+				.minor = FUSE_KERNEL_MINOR_VERSION,
-+				.max_readahead = 65536,
-+				.max_write = 65536,
-+				.time_gran = 1,
-+			};
-+
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_LOOKUP:
-+			lookup(ih, in);
-+			break;
-+		case FUSE_GETATTR: {
-+			struct fuse_attr_out o = { .attr_valid = 3600 };
-+
-+			fill_attr(&o.attr, ih->nodeid);
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_OPEN:
-+		case FUSE_OPENDIR: {
-+			struct fuse_open_out o = {
-+				.fh = ih->nodeid,
-+				.open_flags = FOPEN_DIRECT_IO,
-+			};
-+
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_READ: {
-+			struct fuse_read_in *ri = in;
-+			const char *data = ih->nodeid == F2_ID ? NEW : UNDER;
-+			size_t len = strlen(data);
-+
-+			if (ri->offset >= len)
-+				reply(ih->unique, 0, NULL, 0);
-+			else
-+				reply(ih->unique, 0, data + ri->offset, len - ri->offset);
-+			break;
-+		}
-+		case FUSE_UNLINK:
-+			do_unlink(ih, in);
-+			break;
-+		case FUSE_FLUSH:
-+		case FUSE_RELEASE:
-+		case FUSE_RELEASEDIR:
-+		case FUSE_ACCESS:
-+			reply(ih->unique, 0, NULL, 0);
-+			break;
-+		case FUSE_FORGET:
-+		case FUSE_BATCH_FORGET:
-+		case FUSE_INTERRUPT:
-+			break;
-+		case FUSE_DESTROY:
-+			reply(ih->unique, 0, NULL, 0);
-+			return NULL;
-+		default:
-+			reply(ih->unique, -ENOSYS, NULL, 0);
-+			break;
-+		}
-+	}
-+}
-+
-+static int notify_in(uint64_t parent, int code, uint64_t child, const char *name)
-+{
-+	struct {
-+		struct fuse_out_header oh;
-+		union {
-+			struct fuse_notify_inval_entry_out inval;
-+			struct fuse_notify_delete_out del;
-+		};
-+		char name[3];
-+	} __attribute__((packed)) msg = {};
-+	size_t arg;
-+
-+	if (code == FUSE_NOTIFY_DELETE) {
-+		msg.del = (struct fuse_notify_delete_out){
-+			.parent = parent, .child = child, .namelen = 2,
-+		};
-+		arg = sizeof(msg.del);
-+	} else {
-+		msg.inval = (struct fuse_notify_inval_entry_out){
-+			.parent = parent, .namelen = 2,
-+		};
-+		arg = sizeof(msg.inval);
-+	}
-+	/* the name follows the argument, with its NUL; all names are two long */
-+	memcpy((char *)&msg + sizeof(msg.oh) + arg, name, 3);
-+	msg.oh.len = sizeof(msg.oh) + arg + 3;
-+	msg.oh.error = code;
-+	return write(ffd, &msg, msg.oh.len) == (ssize_t)msg.oh.len ? 0 : -errno;
-+}
-+
-+static int notify(int code, uint64_t child, const char *name)
-+{
-+	return notify_in(ROOT_ID, code, child, name);
-+}
-+
-+/* tell the held walker that f1 is valid */
-+static void release_walker(void)
-+{
-+	if (atomic_exchange(&held, 0))
-+		reply_entry(held_unique, F1_ID);
-+}
-+
-+/* ---- the child: the mark in a mount namespace of its own ---- */
-+
-+struct child {
-+	pid_t pid;
-+	int go;		/* parent -> child */
-+	int res;	/* child -> parent: ready byte, then the result */
-+	int err;
-+	char buf[16];
-+};
-+
-+/*
-+ * by_name: the mark on F/f1. Otherwise F/f1 bound on P and the mark on
-+ * the root of that bind. Once told to go the child opens F/f1 or P and
-+ * reports what it read.
-+ */
-+static void child_main(int go, int res, bool by_name)
-+{
-+	struct { int err; char buf[16]; } r = {};
-+	const char *path = by_name ? f1path : ppath;
-+	char c = 0;
-+	int fd;
-+
-+	if (unshare(CLONE_NEWNS))
-+		_exit(1);
-+	if (by_name) {
-+		if (mount(markpath, f1path, NULL, MS_BIND, NULL))
-+			_exit(2);
-+	} else if (mount(f1path, ppath, NULL, MS_BIND, NULL) ||
-+		   mount(markpath, ppath, NULL, MS_BIND, NULL)) {
-+		_exit(2);
-+	}
-+	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
-+		_exit(3);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		r.err = errno;
-+	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
-+		r.err = errno;
-+	if (write(res, &r, sizeof(r)) != sizeof(r))
-+		_exit(4);
-+	_exit(0);
-+}
-+
-+static int child_start(struct child *c, bool by_name)
-+{
-+	int go[2], res[2];
-+	char ch;
-+
-+	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
-+		return -errno;
-+	c->pid = fork();
-+	if (c->pid < 0)
-+		return -errno;
-+	if (!c->pid) {
-+		/* the connection must die with the parent */
-+		close(ffd);
-+		close(go[1]);
-+		close(res[0]);
-+		child_main(go[0], res[1], by_name);
-+	}
-+	close(go[0]);
-+	close(res[1]);
-+	c->go = go[1];
-+	c->res = res[0];
-+	atomic_store(&mark_pid, c->pid);
-+	/* the child's own lookups of f1 are done before it says so */
-+	if (read(c->res, &ch, 1) != 1)
-+		return -EIO;
-+	return 0;
-+}
-+
-+static int child_go(struct child *c)
-+{
-+	return write(c->go, "g", 1) == 1 ? 0 : -errno;
-+}
-+
-+/* 0 once the child reported, -ETIMEDOUT if it is still in open() */
-+static int child_wait(struct child *c, int secs)
-+{
-+	struct pollfd pfd = { .fd = c->res, .events = POLLIN };
-+	struct { int err; char buf[16]; } r;
-+	int ret = -ETIMEDOUT;
-+
-+	if (poll(&pfd, 1, secs * 1000) == 1 && read(c->res, &r, sizeof(r)) == sizeof(r)) {
-+		c->err = r.err;
-+		memcpy(c->buf, r.buf, sizeof(c->buf));
-+		ret = 0;
-+	} else {
-+		kill(c->pid, SIGKILL);
-+	}
-+	waitpid(c->pid, NULL, 0);
-+	close(c->go);
-+	close(c->res);
-+	return ret;
-+}
-+
-+static int wait_held(int secs)
-+{
-+	for (int i = 0; i < secs * 100; i++) {
-+		if (atomic_load(&held))
-+			return 0;
-+		usleep(10000);
-+	}
-+	return -ETIMEDOUT;
-+}
-+
-+FIXTURE(invalidate_reval)
-+{
-+	char dir[64];
-+};
-+
-+FIXTURE_SETUP(invalidate_reval)
-+{
-+	char opts[128], xpath[160];
-+	pthread_t t;
-+	int fd;
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "need root to mount fuse");
-+	if (access("/dev/fuse", R_OK | W_OK))
-+		SKIP(return, "no /dev/fuse");
-+
-+	ASSERT_EQ(0, unshare(CLONE_NEWNS));
-+	ASSERT_EQ(0, mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL));
-+
-+	/* nothing is left behind in the real /tmp, whatever fails below */
-+	ASSERT_EQ(0, mount("tmpfs", "/tmp", "tmpfs", 0, "size=1M"));
-+	strcpy(self->dir, "/tmp/invalidate_reval_XXXXXX");
-+	ASSERT_NE(NULL, mkdtemp(self->dir));
-+	ASSERT_EQ(0, mount("tmpfs", self->dir, "tmpfs", 0, "size=1M"));
-+	snprintf(fmnt, sizeof(fmnt), "%s/F", self->dir);
-+	snprintf(f1path, sizeof(f1path), "%s/f1", fmnt);
-+	snprintf(markpath, sizeof(markpath), "%s/mark", self->dir);
-+	snprintf(ppath, sizeof(ppath), "%s/P", self->dir);
-+	snprintf(d1path, sizeof(d1path), "%s/d1", fmnt);
-+	snprintf(markdir, sizeof(markdir), "%s/markdir", self->dir);
-+	snprintf(pdir, sizeof(pdir), "%s/Pdir", self->dir);
-+	ASSERT_EQ(0, mkdir(fmnt, 0755));
-+	ASSERT_EQ(0, mkdir(markdir, 0755));
-+	ASSERT_EQ(0, mkdir(pdir, 0755));
-+	snprintf(xpath, sizeof(xpath), "%s/x", markdir);
-+	fd = open(xpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
-+	close(fd);
-+	fd = open(markpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
-+	close(fd);
-+	fd = open(ppath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	close(fd);
-+
-+	atomic_store(&f1_present, 1);
-+	atomic_store(&f1_node, F1_ID);
-+	ffd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(ffd, 0);
-+	snprintf(opts, sizeof(opts), "fd=%d,rootmode=40000,user_id=0,group_id=0", ffd);
-+	ASSERT_EQ(0, mount("fuse", fmnt, "fuse", MS_NOSUID | MS_NODEV, opts));
-+	for (int i = 0; i < NR_SERVERS; i++)
-+		ASSERT_EQ(0, pthread_create(&t, NULL, server, NULL));
-+}
-+
-+FIXTURE_TEARDOWN(invalidate_reval)
-+{
-+	if (fmnt[0])
-+		umount2(fmnt, MNT_DETACH);
-+	if (self->dir[0]) {
-+		umount2(self->dir, MNT_DETACH);
-+		rmdir(self->dir);
-+	}
-+}
-+
-+enum how {
-+	NOTIFY_DELETE,		/* the server deletes f1 */
-+	NOTIFY_INVAL_GONE,	/* the server removed f1 and invalidates it */
-+	REVAL_GONE,		/* the server removed f1, a lookup notices */
-+	REVAL_UNLINK,		/* a lookup notices while unlink() runs */
-+	NOTIFY_INVAL_STALE,	/* the server invalidates f1, which stays */
-+};
-+
-+static int lose_mounts(enum how how)
-+{
-+	struct stat st;
-+
-+	switch (how) {
-+	case NOTIFY_DELETE:
-+		atomic_store(&f1_present, 0);
-+		return notify(FUSE_NOTIFY_DELETE, F1_ID, "f1");
-+	case NOTIFY_INVAL_GONE:
-+		atomic_store(&f1_present, 0);
-+		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
-+	case REVAL_GONE:
-+		atomic_store(&f1_present, 0);
-+		return stat(f1path, &st) && errno == ENOENT ? 0 : -EIO;
-+	case REVAL_UNLINK:
-+		atomic_store(&unlink_early, 0);
-+		atomic_store(&unlink_hook, 1);
-+		return unlink(f1path) ? -errno : 0;
-+	case NOTIFY_INVAL_STALE:
-+		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
-+	}
-+	return -EINVAL;
-+}
-+
-+/*
-+ * The walker found f1 with the mark on it and waits in its revalidation.
-+ * Meanwhile the mark goes with f1, without dont_mount() before it. The
-+ * walk must not read what the mark covered: the mount step fails, the walk
-+ * is redone with LOOKUP_REVAL and finds f1 gone.
-+ */
-+static void walk_loses_mounts(struct __test_metadata *_metadata, enum how how)
-+{
-+	struct child c = {};
-+
-+	ASSERT_EQ(0, child_start(&c, true));
-+	atomic_store(&walker, c.pid);
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, wait_held(WAIT_SECS)) {
-+		TH_LOG("the walker never revalidated f1");
-+	}
-+	EXPECT_EQ(0, lose_mounts(how));
-+	/* or the unlink's own detach_mounts() took the mark */
-+	if (how == REVAL_UNLINK)
-+		EXPECT_TRUE(atomic_load(&unlink_early)) {
-+			TH_LOG("the revalidation didn't take the mark before the unlink returned");
-+		}
-+	EXPECT_EQ(0, marks_left()) {
-+		TH_LOG("the mark is still mounted on f1");
-+	}
-+	release_walker();
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS)) {
-+		TH_LOG("open() of F/f1 did not return");
-+	}
-+	ASSERT_NE(0, c.err) {
-+		TH_LOG("read \"%s\" under the detached mark", c.buf);
-+	}
-+	EXPECT_EQ(ENOENT, c.err);
-+}
-+
-+TEST_F(invalidate_reval, notify_delete_walk)
-+{
-+	walk_loses_mounts(_metadata, NOTIFY_DELETE);
-+}
-+
-+TEST_F(invalidate_reval, notify_inval_entry_walk)
-+{
-+	walk_loses_mounts(_metadata, NOTIFY_INVAL_GONE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_walk)
-+{
-+	walk_loses_mounts(_metadata, REVAL_GONE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_under_unlink)
-+{
-+	walk_loses_mounts(_metadata, REVAL_UNLINK);
-+}
-+
-+/*
-+ * The server replaces f1 with another file while the walker waits in its
-+ * revalidation and invalidates f1. The walker's old answer says f1 is the
-+ * first file still. Its mount step fails on the name that lost the mark,
-+ * and the walk redone with LOOKUP_REVAL must find the new file: neither
-+ * ENOENT nor what the mark covered.
-+ */
-+TEST_F(invalidate_reval, notify_inval_stale_walk)
-+{
-+	struct child c = {};
-+
-+	ASSERT_EQ(0, child_start(&c, true));
-+	atomic_store(&walker, c.pid);
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, wait_held(WAIT_SECS)) {
-+		TH_LOG("the walker never revalidated f1");
-+	}
-+	atomic_store(&f1_node, F2_ID);
-+	EXPECT_EQ(0, lose_mounts(NOTIFY_INVAL_STALE));
-+	EXPECT_EQ(0, marks_left()) {
-+		TH_LOG("the mark is still mounted on f1");
-+	}
-+	release_walker();
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS)) {
-+		TH_LOG("open() of F/f1 did not return");
-+	}
-+	ASSERT_EQ(0, c.err) {
-+		TH_LOG("open() of F/f1: %s", strerror(c.err));
-+	}
-+	EXPECT_STREQ(NEW, c.buf) {
-+		TH_LOG("read \"%s\" instead of the new f1", c.buf);
-+	}
-+}
-+
-+/*
-+ * P is a bind of F/f1 with the mark on its root. The mark is reached by
-+ * crossing onto P, not by the name f1, so it stays when f1 goes or turns
-+ * stale, like it does for unlink().
-+ */
-+static void root_mount_stays(struct __test_metadata *_metadata, enum how how)
-+{
-+	struct child c = {};
-+
-+	ASSERT_EQ(0, child_start(&c, false));
-+	EXPECT_EQ(0, lose_mounts(how));
-+	EXPECT_EQ(1, marks_left());
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
-+	ASSERT_EQ(0, c.err) {
-+		TH_LOG("P: %s", strerror(c.err));
-+	}
-+	EXPECT_STREQ(MARK, c.buf) {
-+		TH_LOG("P reads \"%s\" under the mark", c.buf);
-+	}
-+}
-+
-+TEST_F(invalidate_reval, notify_delete_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, NOTIFY_DELETE);
-+}
-+
-+TEST_F(invalidate_reval, notify_inval_entry_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, NOTIFY_INVAL_STALE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, REVAL_GONE);
-+}
-+
-+/*
-+ * The child binds the directory F/d1 on Pdir and the mark directory on the
-+ * root of that bind. Once told to go it reads Pdir/x.
-+ */
-+static void dir_child_main(int go, int res)
-+{
-+	struct { int err; char buf[16]; } r = {};
-+	char path[160], c = 0;
-+	int fd;
-+
-+	if (unshare(CLONE_NEWNS) || mount(d1path, pdir, NULL, MS_BIND, NULL) ||
-+	    mount(markdir, pdir, NULL, MS_BIND, NULL))
-+		_exit(2);
-+	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
-+		_exit(3);
-+	snprintf(path, sizeof(path), "%s/x", pdir);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		r.err = errno;
-+	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
-+		r.err = errno;
-+	if (write(res, &r, sizeof(r)) != sizeof(r))
-+		_exit(4);
-+	_exit(0);
-+}
-+
-+static int dir_child_start(struct child *c)
-+{
-+	int go[2], res[2];
-+	char ch;
-+
-+	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
-+		return -errno;
-+	c->pid = fork();
-+	if (c->pid < 0)
-+		return -errno;
-+	if (!c->pid) {
-+		/* the connection must die with the parent */
-+		close(ffd);
-+		close(go[1]);
-+		close(res[0]);
-+		dir_child_main(go[0], res[1]);
-+	}
-+	close(go[0]);
-+	close(res[1]);
-+	c->go = go[1];
-+	c->res = res[0];
-+	return read(c->res, &ch, 1) == 1 ? 0 : -EIO;
-+}
-+
-+/*
-+ * Pdir is a bind of the directory F/d1 with the mark on its root. The
-+ * server invalidates d1, which stays: the mark stays and d1 is marked as a
-+ * name that lost its mounts. A lookup brings the same dentry back through
-+ * d_splice_alias() and a tmpfs is mounted on it by name, which clears that.
-+ * When d1 is invalidated again the tmpfs goes like any mount on a stale
-+ * name, and the mark on Pdir stays.
-+ */
-+TEST_F(invalidate_reval, revived_name_loses_new_mount)
-+{
-+	char path[200];
-+	struct child c = {};
-+	struct stat st;
-+	int fd;
-+
-+	ASSERT_EQ(0, dir_child_start(&c));
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
-+
-+	/* back through d_splice_alias(), then mounted on by name */
-+	ASSERT_EQ(0, stat(d1path, &st));
-+	ASSERT_EQ(0, mount("revived", d1path, "tmpfs", 0, "size=1M"));
-+	snprintf(path, sizeof(path), "%s/new", d1path);
-+	fd = open(path, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	close(fd);
-+	EXPECT_EQ(1, mounts_with(getpid(), " revived "));
-+
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+	EXPECT_EQ(0, mounts_with(getpid(), " revived ")) {
-+		TH_LOG("the tmpfs mounted on the revived d1 stayed");
-+	}
-+	EXPECT_NE(0, stat(path, &st)) {
-+		TH_LOG("a new walk still crosses onto the tmpfs");
-+	}
-+	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
-+
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
-+	ASSERT_EQ(0, c.err) {
-+		TH_LOG("Pdir/x: %s", strerror(c.err));
-+	}
-+	EXPECT_STREQ(MARK, c.buf);
-+}
-+
-+/*
-+ * The directory F/d1/c1 is bound on Cdir with the mark directory on the
-+ * root of that bind. The server invalidates c1, which stays: the mark stays
-+ * and keeps c1 a mountpoint.
-+ */
-+static void stale_c1_keeps_mark(struct __test_metadata *_metadata, const char *dir)
-+{
-+	char cdir[96], c1path[200];
-+
-+	snprintf(cdir, sizeof(cdir), "%s/Cdir", dir);
-+	snprintf(c1path, sizeof(c1path), "%s/c1", d1path);
-+	ASSERT_EQ(0, mkdir(cdir, 0755));
-+	ASSERT_EQ(0, mount(c1path, cdir, NULL, MS_BIND, NULL));
-+	ASSERT_EQ(0, mount(markdir, cdir, NULL, MS_BIND, NULL));
-+	ASSERT_EQ(0, notify_in(D1_ID, FUSE_NOTIFY_INVAL_ENTRY, 0, "c1"));
-+	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
-+}
-+
-+/* a tmpfs on what fd refers to */
-+static int mount_on_fd(int fd, const char *source)
-+{
-+	char target[64];
-+
-+	snprintf(target, sizeof(target), "/proc/self/fd/%d", fd);
-+	return mount(source, target, "tmpfs", 0, "size=1M") ? -errno : 0;
-+}
-+
-+/*
-+ * A lookup brings c1 back and an fd is opened on it. Then the server
-+ * invalidates d1. That doesn't take the mark either, so c1 is still a
-+ * mountpoint below the unhashed d1. A mount on c1 through the fd must fail:
-+ * no walk would reach it and no d_invalidate() would take it.
-+ */
-+TEST_F(invalidate_reval, no_mount_below_stale_dir)
-+{
-+	char c1path[200];
-+	int cfd;
-+
-+	stale_c1_keeps_mark(_metadata, self->dir);
-+	snprintf(c1path, sizeof(c1path), "%s/c1", d1path);
-+	/* back through d_splice_alias() */
-+	cfd = open(c1path, O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_GE(cfd, 0);
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+
-+	EXPECT_EQ(-ENOENT, mount_on_fd(cfd, "stranded")) {
-+		TH_LOG("mounted on c1 below the stale d1");
-+	}
-+	EXPECT_EQ(0, mounts_with(getpid(), " stranded "));
-+	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
-+	close(cfd);
-+}
-+
-+/*
-+ * Same, but the server invalidates d1 first and a lookup through an fd on
-+ * d1 brings c1 back below the unhashed d1.
-+ */
-+TEST_F(invalidate_reval, no_mount_on_name_revived_in_stale_dir)
-+{
-+	int dfd, cfd;
-+
-+	stale_c1_keeps_mark(_metadata, self->dir);
-+	dfd = open(d1path, O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_GE(dfd, 0);
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+	/* back through d_splice_alias(), below the unhashed d1 */
-+	cfd = openat(dfd, "c1", O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_GE(cfd, 0);
-+
-+	EXPECT_EQ(-ENOENT, mount_on_fd(cfd, "stranded")) {
-+		TH_LOG("mounted on c1 below the stale d1");
-+	}
-+	EXPECT_EQ(0, mounts_with(getpid(), " stranded "));
-+	EXPECT_EQ(1, mounts_with(getpid(), " /markdir "));
-+	close(cfd);
-+	close(dfd);
-+}
-+
-+TEST_HARNESS_MAIN
-
--- 
-2.53.0
-
+On 12/18/26 12:53 PM, Filipe Manana wrote:
+> On Fri, Dec 18, 2026 at 11:30 AM Johannes Thumshirn
+> <johannes.thumshirn@wdc.com> wrote:
+>> btrfs_wait_on_delayed_iputs() waits until nr_delayed_iputs drops to zero.
+>> That includes delayed iputs queued after the caller ran
+>> btrfs_run_delayed_iputs(), which are normally run by the cleaner.
+>>
+>> When the async metadata reclaim worker waits there in the
+>> RUN_DELAYED_IPUTS flush state while the cleaner waits for a metadata
+>> ticket in btrfs_delete_unused_bgs(), neither can make progress: the ticket
+>> can only be satisfied by the reclaim worker, and the newly queued iputs
+>> can only be run by the cleaner. Unmount then hangs parking the cleaner.
+>> Only umount is reported as hung, the reclaim worker and the cleaner sleep
+>> in TASK_KILLABLE. Seen with fstests generic/751 on zoned:
+>>
+>>    kworker/u80:10  btrfs_async_reclaim_metadata_space
+>>      btrfs_wait_on_delayed_iputs+0x1b2/0x2c0
+>>      flush_space+0x3e8/0x570
+>>      do_async_reclaim_metadata_space+0x11b/0x310
+>>    btrfs-cleaner
+>>      handle_reserve_ticket+0x26b/0x710
+>>      reserve_bytes+0x4ae/0xf70
+>>      btrfs_reserve_metadata_bytes+0x22/0x370
+>>      start_transaction+0x4f8/0x1580
+>>      btrfs_delete_unused_bgs+0xa4e/0x2110
+>>      cleaner_kthread+0x2f9/0x4a0
+>>    umount
+>>      kthread_park+0x105/0x180
+>>      close_ctree+0x10c/0xaa0
+>>
+>> Don't wait for delayed iputs in flush_space(). Running the ones queued at
+>> that moment is enough. Iputs already being run by other tasks are no
+>> longer waited for, their space becomes available later and the reclaim
+>> loop goes on with the next flush states. Waiting can also loop forever if
+>> new delayed iputs keep coming in.
+>>
+>> Suggested-by: Filipe Manana <fdmanana@suse.com>
+>> Fixes: 034f784d7cab ("btrfs: replace cleaner_delayed_iput_mutex with a waitqueue")
+>> Reported-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+>> Reviewed-by: Filipe Manana <fdmanana@suse.com>
+>> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+> So Sashiko has a valid comment about close_ctree() now having stale
+> comments after this.
+> It would be great to update those comments too.
+Missed that one, sorry. I'll send a v5.

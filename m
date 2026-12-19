@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797699700;
-	b=FW6LJlXhAIP+6hpUC2Ts9oHfy4/TmeqI8Zw2cesp/rJAiXajojmcN45W9UBuKOOpjl8O
-	 507QRcASv95H8V1fo4ou00rveMnXlZ39ukuxm4JyIh3vH3Shc25h5XfP624kmIdtSRIUA
-	 MhXzprTOBVbQmOpJUmrUXDYYQO/I1nTAvlHPwGVfug510ujsMLWKaRpMmhrz4OFFACADP
-	 bsPaz/Pw2O+OTr1dGL0dwrNQCH4nfVX9aqUrc7X7kbRPL6V1rX9VmGcWEUkvw6i7bFgUX
-	 54Rf2WGUkY9GSFeqNDzLUkLNmrwMmTCsFxY06I/VdAs1MY6Q46b/x6k5stvDo8UTw5w==
+	t=1797703854;
+	b=YJ+GQxmAGmr4O7II+VqACwFXcC/6z6WYQK8UbSRqyjnsE/qgXmVEPNcPRuYNOUNL4KDQ
+	 nvPMVjbwDAbYRdhq6u3G9XoSqm7aE+OItnasTny/SkOQG6rrJWgm5M0V+vUr2U45r6Xdt
+	 MnAIj7uE2TFvyeEWqm3n/NmRkKsa+tiCwb7Nq0Fxn+qoFPpxQYY2V7sU6wdDsPLzWmtG5
+	 I/gfoNKOj+BGUuJACCBhhF4x15benaCMPUFvUq6RutZ/TuTu6ZQNrwciflXDAqlV0WkmS
+	 tyftCMTyhyLaCPFxXvm6ApQAO+eFhQyIMO0izbB4PBeWiX9mwqSjQGh/k2lEZ9+DAcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797699700;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xozadYOVhgvpMqVfiZPRYlusWr/bBtl+UkEYCt2/vOg=;
-	b=mJvQlNAQAfuZIT9TrJZ8a1407QtoP40unzZU9+QSVg7OAs0zZHvizKjk4foS+c+kAuXx
-	 wf6Zdml1MvPZQxZxWIUFHgQxW8xOz2Rshdd/5RrMos19GbeAXXtKE1oZMV7/Lz/wOT7cc
-	 WSYwOsyn6ka1hDfMrpH6BBJ1LMGS9fZY4YhAFfuYUzDMhXEMWcjlgfCvgnaoK5tq6znOP
-	 PNFQjGVGbLKGN3Ft1h1hFSPx+A0+JXHLC39RVXD3gNhQRNNOKtDDDjUnZj10Nth8R7xRJ
-	 AnMEWPaohbkVjOlq0VQuF7IVlSpV0sdl0Nb1ITiXVXHWkh+NLbtMimlM+BaE3nwhckQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797703854;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=rI59By/5Pvj25O+D9UcN/XWs7vEZb5SyHJmQizDGz8E=;
+	b=r+CstzmXhLRsOuYkqbS38ohqhJzRWu/yP9oP8GOW1cgZTv9moLH+S2LhUN4CC1egbu2I
+	 yoc4njM9b6g9bMqlUGaNBYx4rxdJpYgXKh7q0Aj7bAkLPbM/A6hvnE2ICHF3JcECVu1SQ
+	 6je2V6PHjR/uS9g1p9mXIqPm49Y/kARzh9seKQ8TUIeLFWtXguilOHaBKqKKkZVOYqdS3
+	 WluYGRosP5E/+EZieVk/OnGltlWrKs7r1/dW0z3sNdcMm0cD+O6J/yG1/5kd2oaVnIgtA
+	 vvc/EimaSTgFr/OS2/gEyP9S/p+lLDfGR85CaCddJa0EKlO4eeQuwgSWOly2aWmJEAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDbGhrn5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6742606A32F
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 17:01:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDbGhrn5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEAB1F000DA
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 17:01:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797699700;
-	bh=xozadYOVhgvpMqVfiZPRYlusWr/bBtl+UkEYCt2/vOg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JDbGhrn5kIWOwtJUSwJ7BdlVk0eGIUJb4Jag5ltVUFZOVQ+3+6n8qm8O0W0IgutoJ
-	 1P9ui2TJ872xgQBen0mZzWpBe0ZnZT/ZhZgIRijkC78pkI3DLI8b05Fy5hiXAV96cS
-	 TsiMpfSYS3rMmbKOzYnLu2LlinQH35FayrcvfPknoRlN7NF/B1h3xFyDyh/50DVOhL
-	 BlZS4JjRjl3rf30h6unimtNTRc+wK5+ZV4/9QJKd6NAuN5+j8xrwy8xuDwFfYAnygS
-	 XvbUOb4lORmhq4i8JTahRFURwlf6XlufPWebhA0RyaTG9nqFb63RjAfhoxUZKWEOZZ
-	 SSZPCsbAjzRDw==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b035644debso28022011fa.3
-        for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 09:01:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFilLH0ZAMwl1fcuPKaN//gYfvNgC/nmpnM2TujlcDdrJEFpHAO1qIse6BmPddEe8bHsWi+eSRZWsjwrw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGia1LkiGp8sf5O2Hojw79QOiCFGgPcPRwtJCoJxHFXjPjGO4rO
-	Ngy6aHXhIFR9Fkaw8BDl7lhlND379m8nUxVZMfixeFMz/VF6mvityzjZy6s2cv2L2Kjs1SM/CIA
-	gvAt/UvDRYwYdTpogcWZetb3dKe0LiSM=
-X-Received: by 2002:a05:6512:3e29:b0:5c3:a7a5:883f with SMTP id
- 2adb3069b0e04-5c580a50c2emr379088e87.39.1797699698615; Sat, 19 Dec 2026
- 09:01:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF88606A332
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 18:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF88606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4e937c5bd4fso2473746b6e.2
+        for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 10:10:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797703853; x=1798308653;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rI59By/5Pvj25O+D9UcN/XWs7vEZb5SyHJmQizDGz8E=;
+        b=p2NH0GzJfi7JznCDTwHjdVRPwXYYj7j8r//jNPF9WNNy1tbxAdWwPUvSL/6gpAHWRK
+         g/xAJC5U9BeG0AqEpNGtiFeZpQKNQ5a5m4gpYByhWwljb6BnlPUUL6wWoCTaX2dnO50E
+         xnNegciMzH6+mlaPwFLOzUDW/hWlzpO90QnmVTeYGbmpcZEVEa/vNSp6egZvujHHEYmG
+         kqq2XGNKORzAxy0ptZV3AUSkRooEFAjygNXsUEdyWQYsfAl4AU+9y9oLbrCZ9muw+Lwz
+         5tjA8pTBMP4i3Idy3dRkEncMcLsb3UCxeSDi9sl3n5tSy4cSbaDADeEf737c+D2HqdSH
+         tyPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqXiQsLluFfnwX7Ve97fgbHcVqJ50/veghPAgmqnhIfzK7kZg9nren7nrnVEjURxhpVWY0+1y2AaW4Iw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/Z39jfKdFJfZ1pTYAI0MRt/zNFFjGAsWW9f2FxImitL2dbZua
+	z8HubGreKvdE1M2+rBwjfHqbrh52Mr2hJIMie4vp1Zviz1q22RTpr6ReaMY6uZwJXX1thU2A9MS
+	Bfo9bcntKWmW+GTx9XJcu353WREHRJsgT/LlZsN4UDE+lD56PM+/oW13IcH8=
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,149 +58,100 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219061416.3847724-1-cucdylandeng@gmail.com>
-In-Reply-To: <20261219061416.3847724-1-cucdylandeng@gmail.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Sat, 19 Dec 2026 17:01:02 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5WE3Hw04zsmpr3MgHqCohrFiL_=vygrHLC+touM3t1fg@mail.gmail.com>
-X-Gm-Features: Aa3M54p0czRDrdpfUHG8tVGLZJhVLY7Vhu27uElZp7b-rbD7af02kX6nFvVt0Mw
-Message-ID: <CAL3q7H5WE3Hw04zsmpr3MgHqCohrFiL_=vygrHLC+touM3t1fg@mail.gmail.com>
-Subject: Re: [BUG] btrfs: KASAN slab-use-after-free read of info->trim_state
- in btrfs_remove_free_space()
-To: Yifan Deng <cucdylandeng@gmail.com>
-Cc: Filipe Manana <fdmanana@suse.com>, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
-	Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org, aisec@cuc.edu.cn
+X-Received: by 2002:a05:6808:4f5f:b0:573:2541:180e with SMTP id
+ 5614622812f47-5856b11f109mr1650950b6e.10.1797703853394; Sat, 19 Dec 2026
+ 10:10:53 -0800 (PST)
+Date: Sat, 19 Dec 2026 10:10:53 -0800
+In-Reply-To: <6abed2d2.eb639fcc.2b981.0006.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b26c8ad.32eedea3.a494a.0001.GAE@google.com>
+Subject: Re: [syzbot] [btrfs?] kernel BUG in btrfs_backref_release_cache (4)
+From: syzbot <syzbot+918038c3f9425b05dcd3@syzkaller.appspotmail.com>
+To: clm@fb.com, dsterba@suse.com, jbacik@fb.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 6:14=E2=80=AFAM Yifan Deng <cucdylandeng@gmail.com>=
- wrote:
->
-> Hi Filipe, David, Chris, Qu, and linux-btrfs developers,
->
-> We found a reproducible slab-use-after-free read in
-> btrfs_remove_free_space() (fs/btrfs/free-space-cache.c:1615-1641 on
-> mainline 7.4.0-rc6-g07aa4b02beee, also present in btrfs-devel/for-next).
+syzbot has found a reproducer for the following issue on:
 
-Fix here:
+HEAD commit:    015013480955 Merge tag 'riscv-for-linus-7.4-rc8' of git://..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=112b6f7d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=918038c3f9425b05dcd3
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146f1f6d580000
 
-https://lore.kernel.org/linux-btrfs/7785a08ef649ed5266dfa45d85895b976ab2178=
-f.1797698884.git.fdmanana@suse.com/
+The issue was bisected by AI to:
 
-Thanks.
+commit 75bfb9aff45e44625260f52a5fd581b92ace3e62
+Author: Josef Bacik <jbacik@fb.com>
+Date:   Fri Sep 19 14:40:00 2014 +0000
 
->
-> When removing a middle range from a non-bitmap free space entry
-> (info->offset < offset and offset + bytes < old_end), btrfs_remove_free_s=
-pace()
-> shrinks `info` to the prefix, re-inserts it into `ctl` via
-> link_free_space(ctl, info) (line 1619), and unlocks `ctl->tree_lock`
-> (line 1633) before passing `info->trim_state` (line 1638) to
-> __btrfs_add_free_space():
->
->     info->bytes =3D offset - info->offset;
->     ret =3D link_free_space(ctl, info);
->     ...
->     spin_unlock(&ctl->tree_lock);
->
->     ret =3D __btrfs_add_free_space(block_group,
->                                  offset + bytes,
->                                  old_end - (offset + bytes),
->                                  info->trim_state);
->
-> Once `ctl->tree_lock` is dropped, a concurrent btrfs_find_space_for_alloc=
-()
-> (fs/btrfs/free-space-cache.c:1873) can allocate that exact `info` extent
-> and free it with kmem_cache_free() before `info->trim_state` is read.
-> Saving `enum btrfs_trim_state trim_state =3D info->trim_state;` before
-> link_free_space() / spin_unlock(&ctl->tree_lock) prevents the UAF.
->
-> We reproduced this cleanly on unmodified mainline 7.4.0-rc6-g07aa4b02beee
-> (Not tainted) on a clean mkfs.btrfs image with -o nossd,fragment=3Ddata
-> while running concurrent writes/fallocate (caching_thread() sets
-> block_group->cached =3D BTRFS_CACHE_FINISHED before calling
-> fragment_free_space()). Note that btrfs_remove_free_space() is also
-> used in non-debug kernels via log replay (btrfs_pin_extent_for_log_replay=
-()
-> and __exclude_logged_extent()).
->
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> BUG: KASAN: slab-use-after-free in btrfs_remove_free_space (fs/btrfs/free=
--space-cache.c:1635)
-> Read of size 4 at addr ff11000004a35e28 by task kworker/u16:5/361
->
-> CPU: 3 UID: 0 PID: 361 Comm: kworker/u16:5 Not tainted 7.4.0-rc6-g07aa4b0=
-2beee #12 PREEMPT(full)
-> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/0=
-1/2014
-> Workqueue: btrfs-cache btrfs_work_helper
-> Call Trace:
->  <TASK>
->  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
->  ? btrfs_remove_free_space (fs/btrfs/free-space-cache.c:1635)
->  kasan_report (mm/kasan/report.c:595)
->  ? btrfs_remove_free_space (fs/btrfs/free-space-cache.c:1635)
->  btrfs_remove_free_space (fs/btrfs/free-space-cache.c:1635)
->  fragment_free_space (fs/btrfs/block-group.c:535)
->  caching_thread (fs/btrfs/block-group.c:936)
->  btrfs_work_helper (fs/btrfs/async-thread.c:312)
->  process_one_work (kernel/workqueue.c:3512)
->  worker_thread (kernel/workqueue.c:3595 kernel/workqueue.c:3676)
->  kthread (kernel/kthread.c:436)
->  ret_from_fork (arch/x86/kernel/process.c:158)
->  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
->  </TASK>
->
-> Allocated by task 361:
->  kasan_save_stack (mm/kasan/common.c:57)
->  kasan_save_track (mm/kasan/common.c:79)
->  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
->  kmem_cache_alloc_noprof (include/linux/kasan.h:257 mm/slub.c:4720 mm/slu=
-b.c:5033 mm/slub.c:5047)
->  __btrfs_add_free_space (fs/btrfs/free-space-cache.c:1375)
->  btrfs_add_new_free_space (fs/btrfs/block-group.c:592)
->  btrfs_load_free_space_tree (fs/btrfs/free-space-tree.c:1625 fs/btrfs/fre=
-e-space-tree.c:1752)
->  caching_thread (fs/btrfs/block-group.c:917)
->
-> Freed by task 554:
->  kasan_save_stack (mm/kasan/common.c:57)
->  kasan_save_track (mm/kasan/common.c:79)
->  kasan_save_free_info (mm/kasan/generic.c:599)
->  __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
->  kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637=
- mm/slub.c:6764)
->  btrfs_find_space_for_alloc (fs/btrfs/free-space-cache.c:1873)
->  find_free_extent (fs/btrfs/extent-tree.c:3979 fs/btrfs/extent-tree.c:400=
-2 fs/btrfs/extent-tree.c:4200 fs/btrfs/extent-tree.c:4745)
->  btrfs_reserve_extent (fs/btrfs/extent-tree.c:4900 (discriminator 3))
->  cow_file_range (fs/btrfs/inode.c:1204 fs/btrfs/inode.c:1391)
->  btrfs_run_delalloc_range (fs/btrfs/inode.c:2432)
->  writepage_delalloc (fs/btrfs/extent_io.c:1685)
->  extent_write_cache_pages (fs/btrfs/extent_io.c:2081 fs/btrfs/extent_io.c=
-:2834)
->  btrfs_writepages (fs/btrfs/extent_io.c:2965)
->  do_writepages (mm/page-writeback.c:2562)
->  filemap_writeback (mm/filemap.c:386)
->  start_delalloc_inodes (fs/btrfs/inode.c:8917)
->  btrfs_start_delalloc_roots (fs/btrfs/inode.c:8977)
->  flush_space (fs/btrfs/space-info.c:773 fs/btrfs/space-info.c:883)
->  do_async_reclaim_metadata_space (fs/btrfs/space-info.c:1211)
->  btrfs_async_reclaim_metadata_space (fs/btrfs/space-info.c:1278)
->
-> The buggy address belongs to the object at ff11000004a35dc8
-> which belongs to the cache btrfs_free_space of size 104
-> The buggy address is located 96 bytes inside of
-> freed 104-byte region [ff11000004a35dc8, ff11000004a35e30)
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Best regards,
-> Yifan Deng <cucdylandeng@gmail.com>
-> Research Center for AISecurity, CUC (CyberUniCorn Team)
-> School of Computer and Cyber Sciences, Communication University of China
->
+    Btrfs: cleanup error handling in build_backref_tree
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1b6d6f8e-0fda-4d0e-9c43-2c0cea9c1d49
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+918038c3f9425b05dcd3@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 75bfb9aff45e ("Btrfs: cleanup error handling in build_backref_tree")
+
+BTRFS info (device loop0): relocating block group 2097152 flags metadata
+assertion failed: !cache->nr_nodes, in fs/btrfs/backref.c:3163 (cache->nr_nodes=2)
+------------[ cut here ]------------
+kernel BUG at fs/btrfs/backref.c:3163!
+Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 5652 Comm: syz-executor130 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:btrfs_backref_release_cache+0x1fe/0x230 fs/btrfs/backref.c:3163
+Code: 0f 0b e8 f5 e5 80 fd 48 c7 c7 c0 9e 7c 8c 48 c7 c6 20 9f 7c 8c 48 c7 c2 20 96 7c 8c b9 5b 0c 00 00 41 89 e8 e8 e3 3f df fc 90 <0f> 0b e8 cb e5 80 fd 48 c7 c7 60 9f 7c 8c 48 c7 c6 c0 9f 7c 8c 48
+RSP: 0018:ffffc900021cf7e8 EFLAGS: 00010246
+RAX: 0000000000000052 RBX: ffff88801463e020 RCX: 47336f48c68cf700
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: 0000000000000002 R08: ffffc900021cf567 R09: 1ffff92000439eac
+R10: dffffc0000000000 R11: fffff52000439ead R12: dffffc0000000000
+R13: 1ffff110028c7c04 R14: ffff88801463e0f0 R15: ffff888049ee13a8
+FS:  00005555863e6400(0000) GS:ffff88808abd8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055733b93707c CR3: 000000004d00f000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ relocate_block_group+0xb6a/0xea0 fs/btrfs/relocation.c:3753
+ do_nonremap_reloc+0xa7/0x560 fs/btrfs/relocation.c:5390
+ btrfs_relocate_block_group+0x6dd/0xaf0 fs/btrfs/relocation.c:5557
+ btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
+ __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
+ btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
+ btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f6b54990d7b
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007ffcef21d6c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f6b549ede08 RCX: 00007f6b54990d7b
+RDX: 00007ffcef21dd30 RSI: 00000000c4009420 RDI: 0000000000000004
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffcef21dd30
+R13: 00007f6b549ede17 R14: 00000f9b00000000 R15: 00007f6b4ca08008
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:btrfs_backref_release_cache+0x1fe/0x230 fs/btrfs/backref.c:3163
+Code: 0f 0b e8 f5 e5 80 fd 48 c7 c7 c0 9e 7c 8c 48 c7 c6 20 9f 7c 8c 48 c7 c2 20 96 7c 8c b9 5b 0c 00 00 41 89 e8 e8 e3 3f df fc 90 <0f> 0b e8 cb e5 80 fd 48 c7 c7 60 9f 7c 8c 48 c7 c6 c0 9f 7c 8c 48
+RSP: 0018:ffffc900021cf7e8 EFLAGS: 00010246
+RAX: 0000000000000052 RBX: ffff88801463e020 RCX: 47336f48c68cf700
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: 0000000000000002 R08: ffffc900021cf567 R09: 1ffff92000439eac
+R10: dffffc0000000000 R11: fffff52000439ead R12: dffffc0000000000
+R13: 1ffff110028c7c04 R14: ffff88801463e0f0 R15: ffff888049ee13a8
+FS:  00005555863e6400(0000) GS:ffff88808abd8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000557355e5f5f8 CR3: 000000004d00f000 CR4: 0000000000352ef0

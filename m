@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797714885;
-	b=Qk145rftzNjIORD8A8eaMjTnpfhyZr8mlB9368kjgtxlaRNgpEErKU7Mhyhf6zwsGhUo
-	 2FqIhIraac5Sqa2NR222hCy8QBPduaMmRzKfkdaTzWZ2+xaf37njCPKJaTZegpV+eLq5p
-	 MH3nnyO2x/5wwuzA5WoJQMkQX0HtOzzOVuoVmtCW9TLJcnTmS45fngKH7UfCR2bZH7y12
-	 MGWKfIJPlWJ3mPNZOS61/TuAlX2CEvO0/mtzHJ1qEeZtsyu584A4dPImBlGqEKz5VLRr9
-	 Q4wgbSYTWqM8OAq2vH4nDAZc+/xY+ZVugeqmy2DPUUpj/tF5CWf64PxC0PS1pDzBi+A==
+	t=1797714886;
+	b=d/cx9lfAzy92F3HbPjIBiw2x975a0C9g4oX5/vgLgjQVrQpVSgayGS/HTqzo/Ao3gBEg
+	 iNRake1trOzjOesjMgJsmR8E8w/RrkjERrwI3g3UyBvPYQIpueJRcUzuOwqfFj1SIZXyr
+	 4mfzMaGznl48GJUkZecSegn3taqfbcASkz8x9WrWx7z+a8JewEbQYV5n5XWRZmp0xWAv1
+	 KKFGM6KUdwzVHdaJ4qv9Ayl9IbFDA08hvOej/6SCBV7Oz2xpOc76GdEl3qOVsMP6M/Qm+
+	 Ixu9feyY6q3ZZIbSMPvV8b3oJNgZGnV3jU5migtAX1O3PmIEHLR6SIZeD8j01IZ2Wlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797714885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797714886;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=DGQ1rsFlKrML3QaaSakBlN3BF9WTNaMr3hUODN587hQ=;
-	b=WbCVmszic2wKBL9KbxC5VpK1jP5UeEoM3P41zkRBOHGpmCsh1qEmL5LZHUvMF1rl4LMI
-	 J5y4/c78mkKyI6JsNrr/uyo4mEvcwGqKaKdqxSf4uSogc+lYGXOPXF1vjNayJEYDAPFe8
-	 fhRqEtqZns2oGiFJQA+XJL7rPiQGGiHGYggblQ2K3kXM3wswe2l5jZ+mJR0CDTD5UdQP+
-	 uUZG5/OtvYdeFk+6bdSOp6uJpcpybcNJYnet+AKdLiP+erdNO/LmHUpmCmnPbyOlqddid
-	 gYx4YEMY6VkquH1+bR6C0yuax6LDkKa0tYCufxIAcmljBRLRgPqnCLfx1OCua8ofEKQ==
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=BRTvsIifnwyYWRv+Tu5gvCbbyGuPJZ1h0KA4M+1GXp0=;
+	b=gXs58XdtZcZ0MhoBzTxjQAGMeUiB1llPSJCOAeVwVJBFuidjT77cQ/WtOWMDtbaxz4zf
+	 XRBU63Bth2mxg6x6QcKGMpzgeXHi0oYLDurCxtkSysPS0ub4diSAXVYr24cgytmahQR24
+	 uKdkETqkXZ9owUMfmXPBrmwVLStY9Q2oYkHuS90rfp69C8dUKof5nA6D/QOH4sdQz4Sak
+	 aQu9M24zmv1m277NWlTeujDlpcsbxwDBmjtWUtfPtro+DxdtvOO9alowjsJquBYFlRU58
+	 hbTnF3VGgoDuVIc7kQ6vI9rSGxfWf7erzdkkogbD/gRUC8F24BYTB+EJpZDYZ8tejow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jLp6IXTo;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jLp6IXTo;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=E2qm2YyQ;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=E2qm2YyQ;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791CF606A33B
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791CF606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB594606A336
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB594606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jLp6IXTo;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jLp6IXTo
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=E2qm2YyQ;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=E2qm2YyQ
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 67AA122361
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:42 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 146F222360
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797714882; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797714884; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DGQ1rsFlKrML3QaaSakBlN3BF9WTNaMr3hUODN587hQ=;
-	b=jLp6IXToibzGzjLlRostKwd7tTu0qtSKh85caul8ZeMB1U+TeXz0jjJPFe1Hdkh+80mNf/
-	IFfyvZeTd1Gu2XwNHCNEABI2Afnoid9TbL7nB7BOGXktxQogmTVfpkpjOc5kuXXJxAogdv
-	r4iQkVG5YssI4nOZSYz38ZQjvW8TTUo=
+	bh=BRTvsIifnwyYWRv+Tu5gvCbbyGuPJZ1h0KA4M+1GXp0=;
+	b=E2qm2YyQ/PqWGN2JuIhlL2Y0aXMkJ232geTRqXShpD+KemlOPBde9YUpQtslmvLwmvBNXZ
+	r1WyXwKy7+HAuRaqSIjRo+TxfJhkZDQNUdIdHLcfuJ6zjuJ6dah6Ngps6gM1O7MEk4UJtn
+	F2YP7x175mm19IC9cvgI7DUqvS8lxfw=
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797714882; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797714884; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DGQ1rsFlKrML3QaaSakBlN3BF9WTNaMr3hUODN587hQ=;
-	b=jLp6IXToibzGzjLlRostKwd7tTu0qtSKh85caul8ZeMB1U+TeXz0jjJPFe1Hdkh+80mNf/
-	IFfyvZeTd1Gu2XwNHCNEABI2Afnoid9TbL7nB7BOGXktxQogmTVfpkpjOc5kuXXJxAogdv
-	r4iQkVG5YssI4nOZSYz38ZQjvW8TTUo=
+	bh=BRTvsIifnwyYWRv+Tu5gvCbbyGuPJZ1h0KA4M+1GXp0=;
+	b=E2qm2YyQ/PqWGN2JuIhlL2Y0aXMkJ232geTRqXShpD+KemlOPBde9YUpQtslmvLwmvBNXZ
+	r1WyXwKy7+HAuRaqSIjRo+TxfJhkZDQNUdIdHLcfuJ6zjuJ6dah6Ngps6gM1O7MEk4UJtn
+	F2YP7x175mm19IC9cvgI7DUqvS8lxfw=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3AE8E1363A
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:40 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D64F51363A
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:42 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id lu9fEr3zJmuSKwAAD6G6ig:T3
+	id lu9fEr3zJmuSKwAAD6G6ig:T4
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:40 +0000
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 21:14:42 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v6 2/3] btrfs: dev-replace: fix the error handling in btrfs_dev_replace_finishing()
-Date: Sun, 20 Dec 2026 07:44:14 +1030
-Message-ID: <967f1ee7c3382e32d1329d6181c68125ee41d26c.1797714618.git.wqu@suse.com>
+Subject: [PATCH v6 3/3] btrfs: dev-replace: shorten the lifespan of replace_task
+Date: Sun, 20 Dec 2026 07:44:15 +1030
+Message-ID: <d5aa45a1204725a0fef1bb4ecf5c45c9b97b1b23.1797714618.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797714618.git.wqu@suse.com>
 References: <cover.1797714618.git.wqu@suse.com>
@@ -91,8 +91,6 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
 X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -114,113 +112,123 @@ X-Spamd-Result: default: False [-11.80 / 50.00];
 	TO_DN_NONE(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
 	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Flag: NO
 X-Spam-Level: 
 
-In btrfs_dev_replace_finishing(), we have the following error paths that
-do not do any cleanup:
+There are several involved error paths, that we can error out without
+resetting replace_task back to NULL:
 
-- btrfs_start_delalloc_roots() error
-- btrfs_start_transaction() error
+- A running dev-replace in btrfs_dev_replace_start()
+  This is impossible to hit, as dev-replace is an exclusive operation,
+  meaning new dev-replace request will fail immediately without reaching
+  btrfs_dev_replace_by_ioctl().
 
-Both will error out directly, leaving the existing dev_replace
-untouched, meaning the dev-replace will still be treated as running,
-blocking future dev_replace.
+- The btrfs_start_transaction() call failed in btrfs_dev_replace_start()
+  Possible but not common
 
-Fix the problem by letting the above errors go through the existing
-scrub failure path, which marks the dev-replace as cancelled, cleans up
-the target device and outputs an error message showing that dev-replace
-has failed.
+- The dev-replace is suspended in btrfs_dev_replace_finishing()
+  This happens when remounting a btrfs read-only with a running replace,
+  or during unmount.
 
-Furthermore, try to commit the transaction and only if the transaction
-is committed, we can wipe out the target device.
-This is to avoid situations where the replace item still shows a running
-replace but no more target device.
+  btrfs_dev_replace_suspend_for_unmount() is the only call site changing
+  replace_state for a running replace, other than
+  btrfs_dev_replace_finishing().
 
-Fixes: e93c89c1aaaa ("Btrfs: add new sources for device replace code")
-Fixes: 3edb2a68cb23 ("Btrfs: check the return value of btrfs_start_delalloc_inodes()")
+  btrfs_dev_replace_suspend_for_unmount() only changed replace_state to
+  SUSPENDED, but the running replace is still running.
+  It's the later btrfs_scrub_cancel() that really waits for the running
+  replace to finish and handle the suspended case.
+
+  But for this suspended case, we do not reset replace_task.
+
+- A new error hit inside btrfs_dev_replace_finishing()
+  We can hit errors inside btrfs_dev_replace_finishing() itself, like
+  failed to run delalloc roots or start a new transaction.
+
+  In that case, replace_task is only cleared when the replace finished
+  without any error.
+
+- Resume dev-replace never set replace_task
+  Thus a resumed dev-replace on a RST filesystem can still hit the
+  recursive dev_replace->rwsem locking.
+
+This can result in the replace_task check inside btrfs_map_block() to be
+incorrectly triggered, not taking dev_replace->rwsem, thus not properly
+protected against the running dev-replace state changes.
+
+Fix all those problems by only setting replace_task just before
+btrfs_scrub_dev() and resetting it just after, so that no extra cleanup
+is needed for any error path.
+
+Please note that, even with this fix, the RST deadlock skip introduced
+in commit 8cca35cb29f8 ("btrfs: don't take dev_replace rwsem on task
+already holding it") still has a lot of other problems:
+
+- Possible deadlock with RST metadata read and a running scrub
+- Possible races with replace suspending and canceling
+
+Those are pre-existing bugs, and all will require complex fixes, so it's
+not the target of the series.
+
+This is reported by Sashiko, which found the existing bug during review
+of another patch, and since the bug is an existing one, it's not shown in
+the summary, but only in the detail page.
+
+Link: https://sashiko.dev/#/patchset/tencent_853134544C3CE88A219EEB21346E2510D308%40qq.com
+Fixes: 8cca35cb29f8 ("btrfs: don't take dev_replace rwsem on task already holding it")
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/dev-replace.c | 37 ++++++++++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 7 deletions(-)
+ fs/btrfs/dev-replace.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 5d20a98f2446..ed6aba8390c2 100644
+index ed6aba8390c2..4d8b49111c3e 100644
 --- a/fs/btrfs/dev-replace.c
 +++ b/fs/btrfs/dev-replace.c
-@@ -905,9 +905,11 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 	 */
- 	ret = btrfs_start_delalloc_roots(fs_info, LONG_MAX, false);
- 	if (ret) {
--		/* Stays started/resumable; keep both denied. */
--		mutex_unlock(&dev_replace->lock_finishing_cancel_unmount);
--		return ret;
-+		if (!scrub_ret)
-+			scrub_ret = ret;
-+		mutex_lock(&fs_devices->device_list_mutex);
-+		mutex_lock(&fs_info->chunk_mutex);
-+		goto update_state;
- 	}
- 	btrfs_wait_ordered_roots(fs_info, U64_MAX, NULL);
+@@ -643,7 +643,6 @@ static int btrfs_dev_replace_start(struct btrfs_fs_info *fs_info,
+ 		goto leave;
  
-@@ -919,9 +921,11 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 	while (1) {
- 		trans = btrfs_start_transaction(root, 0);
- 		if (IS_ERR(trans)) {
--			/* Stays started/resumable; keep both denied. */
--			mutex_unlock(&dev_replace->lock_finishing_cancel_unmount);
--			return PTR_ERR(trans);
-+			if (!scrub_ret)
-+				scrub_ret = PTR_ERR(trans);
-+			mutex_lock(&fs_devices->device_list_mutex);
-+			mutex_lock(&fs_info->chunk_mutex);
-+			goto update_state;
- 		}
- 		ret = btrfs_commit_transaction(trans);
- 		WARN_ON(ret);
-@@ -939,6 +943,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 		}
- 	}
- 
-+update_state:
  	down_write(&dev_replace->rwsem);
- 	dev_replace->replace_state =
- 		scrub_ret ? BTRFS_IOCTL_DEV_REPLACE_STATE_CANCELED
-@@ -960,6 +965,8 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 								src_device,
- 								tgt_device);
- 	} else {
-+		bool committed = false;
+-	dev_replace->replace_task = current;
+ 	switch (dev_replace->replace_state) {
+ 	case BTRFS_IOCTL_DEV_REPLACE_STATE_NEVER_STARTED:
+ 	case BTRFS_IOCTL_DEV_REPLACE_STATE_FINISHED:
+@@ -710,10 +709,12 @@ static int btrfs_dev_replace_start(struct btrfs_fs_info *fs_info,
+ 	ret = btrfs_commit_transaction(trans);
+ 	WARN_ON(ret);
+ 
++	WRITE_ONCE(dev_replace->replace_task, current);
+ 	/* the disk copy procedure reuses the scrub code */
+ 	ret = btrfs_scrub_dev(fs_info, src_device->devid, 0,
+ 			      btrfs_device_get_total_bytes(src_device),
+ 			      &dev_replace->scrub_progress, false, true);
++	WRITE_ONCE(dev_replace->replace_task, NULL);
+ 
+ 	ret = btrfs_dev_replace_finishing(fs_info, ret);
+ 	if (ret == -EINPROGRESS)
+@@ -1027,7 +1028,6 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 	list_add(&tgt_device->dev_alloc_list, &fs_devices->alloc_list);
+ 	fs_devices->rw_devices++;
+ 
+-	dev_replace->replace_task = NULL;
+ 	up_write(&dev_replace->rwsem);
+ 	btrfs_rm_dev_replace_blocked(fs_info);
+ 
+@@ -1346,10 +1346,13 @@ static int btrfs_dev_replace_kthread(void *data)
+ 		btrfs_dev_name(dev_replace->tgtdev),
+ 		(unsigned int)progress);
+ 
++	WRITE_ONCE(dev_replace->replace_task, current);
+ 	ret = btrfs_scrub_dev(fs_info, dev_replace->srcdev->devid,
+ 			      dev_replace->committed_cursor_left,
+ 			      btrfs_device_get_total_bytes(dev_replace->srcdev),
+ 			      &dev_replace->scrub_progress, false, true);
++	WRITE_ONCE(dev_replace->replace_task, NULL);
 +
- 		if (scrub_ret != -ECANCELED)
- 			btrfs_err(fs_info,
- 				 "dev_replace from %s (devid %llu) to %s failed %d",
-@@ -970,9 +977,25 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 		up_write(&dev_replace->rwsem);
- 		mutex_unlock(&fs_info->chunk_mutex);
- 		mutex_unlock(&fs_devices->device_list_mutex);
-+
-+		trans = btrfs_start_transaction(root, 0);
-+		if (!IS_ERR(trans)) {
-+			ret = btrfs_commit_transaction(trans);
-+			if (!ret)
-+				committed = true;
-+		}
-+
- 		btrfs_rm_dev_replace_blocked(fs_info);
--		if (tgt_device)
-+
-+		/*
-+		 * Only wipe the target device if we have successfully committed
-+		 * the canceled state to disk.
-+		 * Otherwise the next mount will still see a running replace
-+		 * but can not find the target.
-+		 */
-+		if (tgt_device && committed)
- 			btrfs_destroy_dev_replace_tgtdev(tgt_device, true);
-+
- 		/* The source stays a member; re-allow freezing it. */
- 		if (src_device->bdev)
- 			bdev_allow_freeze(src_device->bdev);
+ 	ret = btrfs_dev_replace_finishing(fs_info, ret);
+ 	WARN_ON(ret && ret != -ECANCELED);
+ 
 -- 
 2.56.1
 

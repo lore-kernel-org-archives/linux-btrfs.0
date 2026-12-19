@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669469;
-	b=Kf9u6H/6qnpc6pGPu87hk9ukDL4LgGkHOTD6getINoqVNvIfcbRGjZIigQ1Xt6wTRRrq
-	 rexAYWKHX/ccKXIYSpl9TRVF5UrIpPELJgvamtZeF6pXG8ML6heKu5slygZbmySIcKs3A
-	 CbD7dFyB9zFA20heURAU6aEbsCQO7/LxOtg44CAwnOJZAWGJCaww2dAoJXMnR9n4zpME8
-	 swj8kn2Io8MY90RVfVqdgug9RJWiiSNOBJef5Va80YnsITRFxdCsFl3naXQInzu+dwY2n
-	 ueKJPz/8a9Je841i44p36Ul8zBQLysoWenfmXEuTLXzbOv3v4QKCMzTMr6ClvL/TN1A==
+	t=1797669471;
+	b=zjzgp52j0Al/pDqDXJeorvXslzGrF+GUe39uZa4DPi8Smu7d09WSyQvjADR/TUkx9cCr
+	 w9nJriSkb/Bti2qnmMWUwwq3lv3YhCjv1AGtAlTzm9c57FTqrz7Q+35Kc/lB/O7XfPc/L
+	 x/FZolKB2rC5ZEtiX1lkGD2xHJV//r0M79V3yOBDut3u4aP33itFmgxd/poKfnXgXXkg+
+	 kaXZESVkGKy4R4z+Spu8oujITwLKVF694YNGTpzHCXHoa1qz+z7EsJdb7DUQmzyr87b5u
+	 wXOTmGwFTwmsER7FLmVax1c2PRgbFjGSUCjyeCpUFl9FLpTTFzgmpmKqz31dsUh6XhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669471;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
 	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
 	 X-Spam-Level:X-Spam-Score;
-	bh=fJTpcXAjSXYGgi1oX8HnZYLTNhj4GgH2ak6CgYTKwOA=;
-	b=OoGwk3cAXNf7cO2+YxvpibBXaP+3a6InAWDu4S4KGbHH441+EKP0Wy3tXkSZwjKK79NQ
-	 7nXjAqAY6nTEVob8i/z/KjZMOhuH6uNvbY3Nb4Wh5zVrgjiTgGXWsLEt8Nqo/otUJFVF+
-	 FLyCA//vIuZ+MnC4X7TsqCkN7ByiGIIdnKe2jZrg6nG+mpE1ELtGvUKJhPhxo+AtX18Dd
-	 gcP2luw/XBVpgUV2oyaT1xPsFFlYpooZwEltswOSAKksnyyeQyE1+sZZ2chVvnUT6VQpi
-	 ju7A6U+cqkIGpIS4d8aeJ34hGndgiujhBlXdnaF2G3Nnd2V4HFpwRJ2WL1gDBkDA+6w==
+	bh=0zdTnG/4pJVKwt14pvagUvkMc1dgM/FQSKuKsozM768=;
+	b=aWAWK07nBOV2ztDFEjK+H8Xi7LvEtmx6Qb4lyyCfMLP/eeBfryJe+RLT06C1wbrZnBGI
+	 Ab2gF8aaYJFDtpXXQq2fjqhUdiRD9H0oKKg8YLuWnXN71W0ObN4EQ9i/5UTVNGuSqQMs+
+	 dERq4Djz3yLg0XlhxFwviM21BJeh5TWQZ+lzfswcVHjWAtS5Qe/5PyVlCtGKvEJGtIape
+	 S9I9wypDPORDkoOjNcl+9hQ2IBxdkxImEniDcdugNA3sBzBJvIDx/1vaufTEiiLoPck2g
+	 AxnFoa2+k84qJ8nMoif+AwQrb+DBl6+Lww03ybCzE8g3yLF2h0EvMWS3w3V2KmwJu7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=I50Btb0B;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=I50Btb0B;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="B/sd8o2o";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="B/sd8o2o";
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC37606A333
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC37606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4D5606A334
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4D5606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=I50Btb0B;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=I50Btb0B
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=B/sd8o2o;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=B/sd8o2o
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 737202233E
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:47 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0FC6A2232C
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797669467; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797669469; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fJTpcXAjSXYGgi1oX8HnZYLTNhj4GgH2ak6CgYTKwOA=;
-	b=I50Btb0BUlOz8NhMV5lxarksPG4gEmJBL6fQsnaAT10QTtPfoT9S5ez//vQhmzobmay9BA
-	yUmYeSlYCuud2MjeSFogLJfXy2pJNUncqN72NsQIlb1yZWtTgu2XkrAiwdd+PuPKtdHlXB
-	Fyp5BupFM+2Xbl2S8JHtr/tw9PSp7qQ=
+	bh=0zdTnG/4pJVKwt14pvagUvkMc1dgM/FQSKuKsozM768=;
+	b=B/sd8o2oiQLVGKudG/pxxIRU12l/Ag9zKRxLcskdaAEXWWvGm3+bEv3Ap94boc/Nz/Qi/Z
+	6gWnU/eMTMEw+DbZ7pi3Ynm9r5Z2PxoWwFZpdqisjMkmLoCrr8W1M5J2E4IwBeQbm+M13u
+	0vfsEgAwYB6Cg7bZpAWD2cnAH4zOlhE=
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=I50Btb0B
+	dkim=pass header.d=suse.com header.s=susede1 header.b="B/sd8o2o"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797669467; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797669469; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fJTpcXAjSXYGgi1oX8HnZYLTNhj4GgH2ak6CgYTKwOA=;
-	b=I50Btb0BUlOz8NhMV5lxarksPG4gEmJBL6fQsnaAT10QTtPfoT9S5ez//vQhmzobmay9BA
-	yUmYeSlYCuud2MjeSFogLJfXy2pJNUncqN72NsQIlb1yZWtTgu2XkrAiwdd+PuPKtdHlXB
-	Fyp5BupFM+2Xbl2S8JHtr/tw9PSp7qQ=
+	bh=0zdTnG/4pJVKwt14pvagUvkMc1dgM/FQSKuKsozM768=;
+	b=B/sd8o2oiQLVGKudG/pxxIRU12l/Ag9zKRxLcskdaAEXWWvGm3+bEv3Ap94boc/Nz/Qi/Z
+	6gWnU/eMTMEw+DbZ7pi3Ynm9r5Z2PxoWwFZpdqisjMkmLoCrr8W1M5J2E4IwBeQbm+M13u
+	0vfsEgAwYB6Cg7bZpAWD2cnAH4zOlhE=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4507C1363A
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:45 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DE2DE1363A
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:47 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id qII6O1dCJmusdAAAD6G6ig:T2
+	id qII6O1dCJmusdAAAD6G6ig:T3
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:45 +0000
+	for <linux-btrfs@vger.kernel.org>; Sat, 19 Dec 2026 08:37:47 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v4 1/3] btrfs: dev-replace: fix the incorrect error message
-Date: Sat, 19 Dec 2026 19:07:09 +1030
-Message-ID: <de11a9bb87ed721f2832b7d6bc73cb9a1dae24d5.1797668939.git.wqu@suse.com>
+Subject: [PATCH v4 2/3] btrfs: dev-replace: fix the error handling in btrfs_dev_replace_finishing()
+Date: Sat, 19 Dec 2026 19:07:10 +1030
+Message-ID: <b8eaa05599d28a3e698cc2e24a70af87cda33e25.1797668939.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797668939.git.wqu@suse.com>
 References: <cover.1797668939.git.wqu@suse.com>
@@ -92,7 +92,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 737202233E
+X-Rspamd-Queue-Id: 0FC6A2232C
 X-Rspamd-Action: no action
 X-Spam-Flag: NO
 X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
@@ -126,37 +126,68 @@ X-Spamd-Result: default: False [-12.01 / 50.00];
 X-Spam-Level: 
 X-Spam-Score: -12.01
 
-The error message for a failed dev-replace is:
+In btrfs_dev_replace_finishing(), we have the following error paths that
+do not do any cleanup:
 
- "btrfs_scrub_dev(%s, %llu, %s) failed %d"
+- btrfs_start_delalloc_roots() error
+- btrfs_start_transaction() error
 
-Which is not showing if this is dev-replace or a regular scrub, and not
-consistent with the finished or canceled dev-replace messages:
+Both will error out directly, leaving the existing dev_replace
+untouched, meaning the dev-replace will still be treated as running,
+blocking future dev_replace.
 
- "dev_replace from %s (devid %llu) to %s finished"
- "dev_replace from %s (devid %llu) to %s canceled"
-
-To reduce confusion, change the error message to be more consistent with
-the remaining two.
+Fix the problem by letting the above errors go through the existing
+scrub failure path, which marks the dev-replace as cancelled, cleans up
+the target device and outputs an error message showing that dev-replace
+has failed.
 
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/dev-replace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/dev-replace.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 8516227c01fe..5d20a98f2446 100644
+index 5d20a98f2446..fee6d7c9f8cd 100644
 --- a/fs/btrfs/dev-replace.c
 +++ b/fs/btrfs/dev-replace.c
-@@ -962,7 +962,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 	} else {
- 		if (scrub_ret != -ECANCELED)
- 			btrfs_err(fs_info,
--				 "btrfs_scrub_dev(%s, %llu, %s) failed %d",
-+				 "dev_replace from %s (devid %llu) to %s failed %d",
- 				 btrfs_dev_name(src_device),
- 				 src_device->devid,
- 				 btrfs_dev_name(tgt_device), scrub_ret);
+@@ -905,9 +905,11 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 	 */
+ 	ret = btrfs_start_delalloc_roots(fs_info, LONG_MAX, false);
+ 	if (ret) {
+-		/* Stays started/resumable; keep both denied. */
+-		mutex_unlock(&dev_replace->lock_finishing_cancel_unmount);
+-		return ret;
++		if (!scrub_ret)
++			scrub_ret = ret;
++		mutex_lock(&fs_devices->device_list_mutex);
++		mutex_lock(&fs_info->chunk_mutex);
++		goto update_state;
+ 	}
+ 	btrfs_wait_ordered_roots(fs_info, U64_MAX, NULL);
+ 
+@@ -919,9 +921,11 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 	while (1) {
+ 		trans = btrfs_start_transaction(root, 0);
+ 		if (IS_ERR(trans)) {
+-			/* Stays started/resumable; keep both denied. */
+-			mutex_unlock(&dev_replace->lock_finishing_cancel_unmount);
+-			return PTR_ERR(trans);
++			if (!scrub_ret)
++				scrub_ret = PTR_ERR(trans);
++			mutex_lock(&fs_devices->device_list_mutex);
++			mutex_lock(&fs_info->chunk_mutex);
++			goto update_state;
+ 		}
+ 		ret = btrfs_commit_transaction(trans);
+ 		WARN_ON(ret);
+@@ -939,6 +943,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 		}
+ 	}
+ 
++update_state:
+ 	down_write(&dev_replace->rwsem);
+ 	dev_replace->replace_state =
+ 		scrub_ret ? BTRFS_IOCTL_DEV_REPLACE_STATE_CANCELED
 -- 
 2.56.1
 

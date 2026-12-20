@@ -1,111 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797799177;
-	b=BbxBGlc00+Q/Fue9PCUJ3EGnBWLJrDlggxjddNk5Xiwuint8omUbFnMlpSnNJKpJ2QXh
-	 MWB0PueuUPcxkOfjKfpzmllrvf390c3/YEu3AjhVNosHppZFWf1QC3zTtSIl77YvhitCg
-	 rH1QKBsbs6r1knF9ZrnW5RXm+3p6xF3ZSxjDfbiZSuzgHU+Fk3Xd/WW/UsA1S8HFGnYe7
-	 mdvygpLbUPYS5u/Sxd+chO70c93JiS9PFOSUJkOS/LqKsylJ2opTiZUwGlurgrSBU0WdA
-	 koyCkm+G+lL/+OSePIfErCTXLarnCwrgCyyYXjRyzMAA9JXxly4n4FYlqSaHfIrxAAQ==
+	t=1797811083;
+	b=rYKmc6kumGcvBzYmHOpEE6i16FpPBSPZozAzJZ2enqWvQsRlSMexornbcxFJQbdz98Ko
+	 XnHOal8snyH9smbN/Mhq/9iDgW2ZOb9oTjNw4HBBcTlHS7Ymj0+yi5qQeuZWitRdeO4ed
+	 ZPJzazSnswvY6AhERX3YePPdMb21fSO80ctsPzxoQBfABSs0oMK6R9Yj7Du3SAAKUzrKI
+	 jiSz9zqR1MlrnfgWebEzmN7hmjkGDh7P/73qO/+7KMSRxUwNeENwvmMx2Bk/FXQaHG5lJ
+	 8vpkmA28QNuauum080yMnmJJWc9pXE1687SGXFFuctfYDAIHaNkN5MV/vm72RJGjjVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797799177;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Knv74EfQEy5vLV9w0V7lp40o2u+nEYJW1PFhwM36H0g=;
-	b=LCu7cp/xaJQLQH2QGntkip89pB5adFKNcfvuQwnF43KjTalc8l5zse27XIqbHm0YNx1N
-	 ndetrHrHpO8JDPwS9kVNlAqkTdcxfoeu2Nvb+ETe3yrWcNxYYLcrfAoR70oS4thpR8RP6
-	 QliadXQ7Ywuzsvbadsz24LbKZHUeo3lVin4cJ5rkekfomgXuj4hwl9aQziAutWbh6wpHb
-	 YuzrJspUM9xOuiJGfb489tHvy5NkUGV/sLc96kz5T4itGtu6SBa5QlEPXf2Fc1B6TcRT+
-	 dHeAdCLs2kd6fP155yKGeqP1WbbE7TOyBuhC3svE8z8GZIMpPadDml0GhGa60m4lNkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811083;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=weEVlXOnb/Lw/zA1qZAAPhKHaDMqBVNnaUMvPXuIRhc=;
+	b=3xSstA44OWQtCES5VRTAv0oi3OS2QccMc/TJGHD+gbVGqgjoDhewWalsk/OV8j5OfS7z
+	 tTvONsdhA0sm8V/3/1RH2dLXQvzXED2dHOAXJdwf5cxybBRv8nfiiJxG0FDHv3pMMieLk
+	 PhxuEvk2WryychPkvEpVpQ13BXgka1iNSfEgedNPuj3SpuQ8gE+uzDj2IGn5xrQ3eoc0x
+	 uMZ0UJummkvtqQoEo32dYZOZOlU+iO6uNDZcBg5MuMXbPYRgQH/IwiWDSF76JBcsNoVqX
+	 k4wWSWYBiEmXeaDyptGXXAjQ4wKFv+XAa1gGElqJFlSWlkWHASL+l98sBVXWXHQLmcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ampx.net;
-	spf=pass smtp.mailfrom=ampx.net;
-	dkim=pass header.d=ampx.net header.i=@ampx.net header.a=rsa-sha256 header.s=fm3 header.b=XMGiF4j4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ow4spYhI;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="f8F/0B/N";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530F5606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 20:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530F5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ampx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ampx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F22606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 23:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ampx.net header.i=@ampx.net header.a=rsa-sha256 header.s=fm3 header.b=XMGiF4j4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ow4spYhI
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 849F37A02B9
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 15:39:36 -0500 (EST)
-Received: from phl-imap-03 ([10.202.2.93])
-  by phl-compute-03.internal (MEProxy); Sun, 20 Dec 2026 15:39:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ampx.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797799175;
-	 x=1797885575; bh=Knv74EfQEy5vLV9w0V7lp40o2u+nEYJW1PFhwM36H0g=; b=
-	XMGiF4j4aSAKj1GT2wzplsoOp6X822ks2TzH8QHb+asf2VcuvmOrgL6dOSxjuqD6
-	MCnoQPNpVrUZqBTWP5r4Uc98PA9792u46SJyzoKH+ObrkpeeIksBPTdUgrrgo/+T
-	V30hwZtHxtfR2lupEWFnroz8hNyyACO9+fAsibHgS93eJcHvTk/+3WoOjMjCHmuh
-	VJ8kVDUu3YURmZ2C1dg1fvcXfnbykNYEjsJJ3oR0BywC73rb1u627yoTRtFDxYI4
-	gSKZXPSeUjnMg3lfdBIYrdagzOxTbI48T0VJ8G5quhPl5+okMMDfOEADuREpUbQE
-	+hfKn5AlFxzEFiqnApB8aA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797799175; x=
-	1797885575; bh=Knv74EfQEy5vLV9w0V7lp40o2u+nEYJW1PFhwM36H0g=; b=o
-	w4spYhIdg8l++SeuL/NVjeeZYzxtxsxl+ur7g75YtP4TOwMfw7EmbO5ObQ4z2Zus
-	AXETZdg97nIKc+iYMgjIsMBXQkomu64AhcFQKAd/s17LlMq9KzuqagIU0Uu4cz36
-	uV5mMK/WIVBaYYew5dV4uAqKhAUTCp3sAhAgkZeRpHf88mtMee8mgXAVR27ON8lq
-	p1//Y3uprwgVOsVwT5GaBz0I3vjm9+/LIHHnIUw6efDz7kplKlxFySmqWzVoVdX4
-	obrImf7/HL3Wjjj78CKwBzOrywtNDH8tIG+mrvn74I/SiPAhO6wpaGr/A6l2D2Py
-	wkk0l/b5LxjhO2bwxp7LQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ampx.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797799175; d=ampx.net;
-	mf=PHN0ZXJsaW5nQGFtcHgubmV0Pg==;
-	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:ZcK0JqPgvcqT6oScZrnB339GQ/S+40wGa51yplnwSbQFIfF
-	V/yN5NKnoKB26d3y+SdmEC3qCnGmsPuhjixIvhuMnueeeHTrhdk3/PxLbU1ShJp0
-	Q1SWxXNbbxBgqbWdUKG3Vx0MyynExgbrfHe2sfoY+jcmAfar5YQYOOHxWIIdWLQz
-	deRv8Zsuc9P1JEF2BXqEcA95Ty+p76N6ei8CBSXwrSWUvKJY0jXtBXa66jx725Ie
-	yea/kM52AHD4+MQrWKqjJcjifyyQQ4L6gDisigr5wBV92l1NTKziEOKTWD1zdJmQ
-	gfm7S6Ctse48PbrErUtpvMMiqUcA2nFSa6QSAGQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:pX/hWRJhEHHTVptsOtnWbBzADUkQ3UP4O8wLf979Klk=:6Og+k5X9uQFKumX0R2LshIPMB4h54+f0qdsEd7ahj3c=;
-X-ME-Sender: <xms:Bz0oa63bw4LK1Xkr5qNFXIwUE7PYcdjWq0-UAee3f0cjGvTXV043eQ>
-    <xme:Bz0oa37KzAmUl7WIgvu_4VoZtWUHBV7GPHVuspGhDHObK0XrLoUQvM4rA2sixuVxD
-    PdZqif9DKc6y8XUdlDbdNmnpcxrLRg3Tlj6kOlh01cL_vDdnoDuX4xH>
-X-ME-Proxy-Cause: dmFkZTE1DgjTf9sXn15CGqV1vYDfz9okHVaBrRoDR3BREvgnypJi5K+MGz8Ej1/ftdL6j9
-    VUI+enWJM0V+bgNOMQO9poBhVBboaHAIV2YGT9M2heOrQhXsC87HvH1h2zN39Zn4boANSv
-    Eiu0D05RuDC4yS0QfHjsMIBQ/9fHELc29CJcdM0kJ8dZIqN39tLnWDZ957WxjZfwN8Zxrm
-    /em+5e85B4oBPt7SfLdWYH3DUR6CrRyf6Ndt8N+Pq82FAwLc0UMMXRr8X9BAN6ZfbazEKL
-    rBYBWspcwBxFKtNGaRnwOfRHMQT3Me81GY0K+WeHv/+cMR3UvBgSHzMpMun8sQeQ9Pkiq3
-    ARa5czkxwb1hcOT6B6HSIYWtUg2YK9kG7BeaJhmF7KWtHqMAa6aC5cz9y3qExmqG0fsAuE
-    el7HxZFkUvb3i4R5yOKqvQ0t+rkvf4kAdu/fE5+MHay/uY5xat/j6xuzA/FzxxqQmEIRB5
-    HeXnssNwIKtwdDns/Zp/ZUttCyAAQenh1+e7U/KLbuUIpAAsZGgs4RojJfxHd2QgdE1ikQ
-    s/f5Sk5T3sci7MSFQd9iMV5TGxBc3ubfaq24+McDkRhN52VHIdQtGxECAx/YGddfBY/Zzj
-    aU0HeDXnAedXNm2b41tLfoQJLtovecw8Fdea+xVxpkuEWfHi2zMlw4ax0Htw
-X-ME-Proxy: <xmx:Bz0oawezmDls7I5BDSeg_uH_uXGDB1_xS6wpqKGASlBs9Df1l3jtvg>
-    <xmx:Bz0oawCScKzMuOVepPyaE-LsBDCDmYoeZZUMhKK4JRnGjI-d4ztpCQ>
-    <xmx:Bz0oa79fW9TQ-8lddHqXcKJ7Sxhmuh38s8Art30aHKAjmIvWcWPxfQ>
-    <xmx:Bz0oazKsl7d378sDbNTHmrZFJWDoBueP4McZXXUC0EaztUrx7Xe2xw>
-    <xmx:Bz0oa3szcH_QM3ingpo5rWeURvZXt6RCC0V20prZpOLGI1iTAdNEVJ04>
-Feedback-ID: iebe147d5:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 9276C18E006C; Sun, 20 Dec 2026 15:39:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f8F/0B/N
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso2093503f8f.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 15:58:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797811081; x=1798415881; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=weEVlXOnb/Lw/zA1qZAAPhKHaDMqBVNnaUMvPXuIRhc=;
+        b=f8F/0B/NugP4XQbch4ZxAS3c92up3Z9M+p1BYnCsLG9CiO3+QAr+9KFZqhhJegL1xK
+         fBpFaa8BewnWdBVOQB//MP/4I2PwofEk2SmcHPQ30k3bnxALW6C+B/tbZ5lJC9Yi34ZF
+         GMzC/vTjKO0BQnxDL7xs8xbO4H7usAd2nIZmJHGK2JQCKTN/8P1Vp7TpuNpWWsK/OWjC
+         CxnV2q0yVP0bD0VdEdoaULT77+QfK31XGE4PaKJRBBDv9oTu81lP6vhpw8Uiw9pM4LrC
+         a+dxCsmOu2waZHlOXi/DIVKmKLTiAZ79c+4wutVHN9h7/CV8T2EM0B3aBtJsaVLNUFcI
+         0AqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797811081; x=1798415881;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=weEVlXOnb/Lw/zA1qZAAPhKHaDMqBVNnaUMvPXuIRhc=;
+        b=0XNnPFgjxIEufJ8zavgMJgi63nn/W1XOTG7/TPlur/Rce3MhS1cJ17ppQrKTF/kRyP
+         5u/Wd1cS3S9RsqpgyBugZzubLFAe1hVWbmcC6gS8ImsCRkVfSkqf0fm4Yhdl58SV5TVk
+         wrls1qFBz+sjHVXld7Xxe9GfnrrMrM8zI5cmoRtmI4BNN73PgS7paEe6BrjsT2l55a8o
+         Q9iMn+cbJ8uyZ7gsvGLi3vNt7QRBCvBfxoeVPA2DFOXBACPCNCDF/+ceoTlX6rUJqdqC
+         /qPpxLNT3Vvy6SHWiWfSxfwn68ULK8BHWx5re7WVtsOIrdBBgBqAjicLeki9dUpZdc2Y
+         zQEw==
+X-Gm-Message-State: AB4q+uHJvN1z3w+zs9XE5KKimIBP/3YvM0UYRJp1AWcSXt9Fomse+gn8
+	TKGPnhlAIp+KHtus/Xor9wrkOrzi7I/6EvDWMDTPI1stmQfAVo0OaZphNU9Yq23vbv+yE04JIKl
+	Csh/LB0k=
+X-Gm-Gg: AZFdTZdeYhaN/vsw1pJgl8o1m80uKSkqQvTpMoYYFQvNBXPTB1HBYklor4FA5Jg/0z+
+	s/ENrtSIh0Eznx76UDKVZ0xd2zQ5VCz070jfbEkCFqOwzxYFThPMagoZs5cNGgK+tSKv42USqXf
+	2OhQq7fMyIdvypb9pGn51V2FXcSzOYf2/6nc3Df4dgV/CfLbYxiEWh1gXTrhsDsu5y1vcrnA2SG
+	CuandK2imwwalDdPlRM/TYrChkz1E7/Bl5ZBcgEFwbSWwCv/mBU5zynQUGqK1MB+A4E6Vm5jnIV
+	cApYwmRqdNTiSzA9KvD4NBPtF3cx8mtei3EGtJp+O3NzUgke1caHRFkJ+3eHfPZtfEtU6dZ5Dkf
+	ccRkiJ6UnX5VW36gNkxNIZ+GrHZjL5y2hP4T8WZHR1bqypTXVwywDjKdi6n99KDNJCiFpsZ1O9l
+	wWdwY7PGM0GPKRv8JOtMvRjnRsA4rvTF33qvycBok5bMVjmxEbJJSUy2qxN1trOmydIpXT0D4yC
+	hAPLFTc3CnZdE8JaDKWs1AhchqmZ5NJ6QK6nnGOSkWyYjlCnZ/kGOcgXvYwFw5755WGmhmnhYfJ
+	muBoMe1cXloCDfIkiSHtXngx/qPPdpfHgNI8aZpr/70=
+X-Received: by 2002:a05:600c:6291:b0:4bc:aa2:3079 with SMTP id 5b1f17b1804b1-4bdb26a5052mr93264295e9.0.1797811080994;
+        Sun, 20 Dec 2026 15:58:00 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm116940a91.1.2026.12.20.15.57.58
+        for <linux-btrfs@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 15:57:59 -0800 (PST)
+Message-ID: <5d8ca172-7d03-4a5c-be06-6c6af1c16b42@suse.com>
+Date: Mon, 21 Dec 2026 10:27:55 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -115,88 +91,195 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:39:14 -0500
-From: "Sterling Windmill" <sterling@ampx.net>
-To: "Zygo Blaxell" <zblaxell@furryterror.org>
-Cc: koraynilay <koray.fra@gmail.com>, "David Sterba" <dsterba@suse.com>,
- linux-btrfs@vger.kernel.org
-Message-Id: <c3fb4062-be7a-4fe5-96e3-fa6c6acc7d00@app.fastmail.com>
-In-Reply-To: <avVZZ-u8kmaDyaSb@hungrycats.org>
-References: <557fae4a-3c08-43cc-924c-89d1f0f3896d@app.fastmail.com>
- <DMQQG1D324U7.2945KG0ANDDJZ@gmail.com>
- <5225511a-c66f-40e5-b9d6-31ff572496da@app.fastmail.com>
- <DMQYN0GE281B.1PW8AIHGLUNDF@gmail.com>
- <bebe248b-8eb5-48f3-8dc7-ddaf8e4a09c4@app.fastmail.com>
- <DMRFBAXJM4OA.CV6LZNBPYR7J@gmail.com> <avVZZ-u8kmaDyaSb@hungrycats.org>
-Subject: Re: [RFC] btrfs: forcing compression per inode via the compression property?
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] btrfs: defrag: check ordered extents once for ready
+ folios
+To: linux-btrfs@vger.kernel.org
+References: <20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com>
+ <20261220-perf-btrfs-defrag-series-v1-4-bfb7b5e7c95e@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261220-perf-btrfs-defrag-series-v1-4-bfb7b5e7c95e@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 12, 2026, Zygo Blaxell wrote:
-> There is a symmetric gap to be filled here:  currently, there is no way
-> for individual files to opt out of a compress-force mount.
 
-Sorry for the slow reply.
 
-This would cover my case from the other side: keep compress-force on
-the filesystem for the backups, and opt the video files out so they
-get large uncompressed extents. Whatever form this takes, I'd like
-both directions to be possible.
+在 2026/12/20 18:55, Peder Bergan via B4 Relay 写道:
+> From: Peder Bergan <peder.bergan@gmail.com>
+> 
+> When preparing a range for defrag, we lock and unlock the extent
+> for each folio to check for ordered extents. We then take the
+> extent lock again for the entire range to recheck the targets.
+> 
+> Try to lock the existing folios without waiting. If they are all
+> mapped, uptodate and not under writeback, use the range lock for
+> both the ordered extent check and target revalidation. Cover the
+> full span of the folios even for a partial target.
+> 
+> If any folio is missing or busy, or the ordered range cannot be
+> locked, drop all folio locks and references before trying the
+> original path. Waiting for an ordered extent may require writeback
+> of those folios. Mark folios accessed only after the batch succeeds.
+> 
+> On a cached 4 MiB file with 4 KiB folios, this reduces calls to
+> btrfs_lookup_ordered_range() from 1024 to 16 during defrag.
 
-> That said, I think compatibility is more important.
-[...]
-> Those constraints together prefer "zstd:3:force" and "zstd:3:noforce"
-> over "force:zstd:3" and "noforce:zstd:3".
+Another thing is, we already have large folios. So just use a larger 
+folio size should achieve a similar result, and it's already in the TODO 
+part of defrag_prepare_one_folio().
 
-I agree, and that was my lean too. An old kernel that drops the force
-still has a working compression setting, which seems like the right
-way to fail.
+Have you tried with larger folios, e.g. 4MiB file with 2Mib huge folio?
 
-> If the all-in-one-attribute-string path is taken, now is the time to
-> lock down whether these strings have a fixed order, or if it's a set of
-> strings that can be present or absent.
+IIRC that should only require 2 btrfs_lookup_ordered_range() calls.
 
-My preference would be a fixed order:
+> 
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+> ---
+>   fs/btrfs/defrag.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++------
+>   1 file changed, 61 insertions(+), 7 deletions(-)
+> 
+> diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+> index cf59dd23344b33..15c95efca7df46 100644
+> --- a/fs/btrfs/defrag.c
+> +++ b/fs/btrfs/defrag.c
+> @@ -4,6 +4,7 @@
+>    */
+>   
+>   #include <linux/sched.h>
+> +#include <linux/swap.h>
 
-  algo[:level][:force|:noforce]
+Why you need this new header?
 
-with the level optional, so "zstd:force" is valid but "force:zstd"
-and "3:zstd" are not, and with unknown fields rejected by kernels
-that understand the format. That keeps old kernels reading the
-algorithm correctly and leaves room to add fields after force later.
+>   #include "ctree.h"
+>   #include "disk-io.h"
+>   #include "transaction.h"
+> @@ -1130,6 +1131,58 @@ static void defrag_one_locked_target(struct btrfs_inode *inode,
+>   	}
+>   }
+>   
+> +static void defrag_release_folios(struct folio **folios, unsigned int nr)
+> +{
+> +	for (unsigned int i = 0; i < nr && folios[i]; i++) {
+> +		folio_unlock(folios[i]);
+> +		folio_put(folios[i]);
+> +		folios[i] = NULL;
+> +	}
+> +}
+> +
+> +/*
+> + * If all folios are ready, check for ordered extents once under the
+> + * range lock that we need for the final target scan anyway. Return the
+> + * exclusive end of the locked folios, or zero to retry one folio at a time.
+> + */
+> +static u64 defrag_try_lock_folios(struct btrfs_inode *inode, u64 start, u32 len,
+> +				  struct folio **folios, unsigned int nr_pages,
+> +				  struct extent_state **cached_state)
+> +{
+> +	struct address_space *mapping = inode->vfs_inode.i_mapping;
+> +	unsigned int nr = 0;
+> +	u64 cur = start;
+> +
+> +	while (cur < start + len) {
+> +		struct folio *folio;
+> +
+> +		if (nr == nr_pages)
+> +			goto fallback;
+> +		folio = __filemap_get_folio(mapping, cur >> PAGE_SHIFT,
+> +					    FGP_LOCK | FGP_NOWAIT, 0);
+> +		if (IS_ERR(folio))
+> +			goto fallback;
+> +		folios[nr++] = folio;
+> +		if (!folio_test_private(folio) || !folio_test_uptodate(folio) ||
+> +		    folio_test_writeback(folio))
+> +			goto fallback;
+> +		cur = folio_next_pos(folio);
+> +	}
+> +
+> +	if (!btrfs_try_lock_ordered_range(inode, folio_pos(folios[0]), cur - 1,
+> +					  cached_state))
+> +		goto fallback;
+> +
+> +	for (unsigned int i = 0; i < nr; i++)
+> +		folio_mark_accessed(folios[i]);
+> +	return cur;
+> +
+> +fallback:
+> +	/* Waiting for an ordered extent may require writeback of these folios. */
+> +	defrag_release_folios(folios, nr);
+> +	return 0;
+> +}
+> +
+>   static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+>   			    u32 extent_thresh, u64 newer_than, bool do_compress,
+>   			    u64 *last_scanned_ret)
+> @@ -1140,7 +1193,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+>   	LIST_HEAD(target_list);
+>   	struct folio AUTO_KFREE(*folios);
+>   	const u32 sectorsize = inode->root->fs_info->sectorsize;
+> -	u64 cur = start;
+> +	u64 cur;
+>   	const unsigned int nr_pages = ((start + len - 1) >> PAGE_SHIFT) -
+>   				      (start >> PAGE_SHIFT) + 1;
+>   	struct extent_changeset *data_reserved = NULL;
+> @@ -1168,7 +1221,12 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+>   	if (ret < 0)
+>   		return ret;
+>   
+> +	cur = defrag_try_lock_folios(inode, start, len, folios, nr_pages, &cached_state);
+> +	if (cur)
+> +		goto locked;
+> +
+>   	/* Prepare all pages */
+> +	cur = start;
+>   	for (int i = 0; cur < start + len && i < nr_pages; i++) {
+>   		folios[i] = defrag_prepare_one_folio(inode, cur >> PAGE_SHIFT);
+>   		if (IS_ERR(folios[i])) {
+> @@ -1188,6 +1246,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+>   	ASSERT(folios[0]);
+>   	/* Lock the pages range */
+>   	btrfs_lock_extent(&inode->io_tree, folio_pos(folios[0]), cur - 1, &cached_state);
+> +locked:
+>   	/*
+>   	 * Now we have a consistent view about the extent map, re-check
+>   	 * which range really needs to be defragged.
+> @@ -1212,12 +1271,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+>   unlock_extent:
+>   	btrfs_unlock_extent(&inode->io_tree, folio_pos(folios[0]), cur - 1, &cached_state);
+>   free_folios:
+> -	for (int i = 0; i < nr_pages; i++) {
+> -		if (!folios[i])
+> -			break;
+> -		folio_unlock(folios[i]);
+> -		folio_put(folios[i]);
+> -	}
+> +	defrag_release_folios(folios, nr_pages);
+>   	btrfs_delalloc_release_extents(inode, len);
+>   	if (last_defrag_end < start + len)
+>   		btrfs_delalloc_release_space(inode, data_reserved, last_defrag_end,
+> 
 
-> "none" rears its head here:  it uses an exact match, so "none:extension"
-> is not currently accepted by kernels, and "none:noforce" would mean
-> "use mount option compression" on an old kernel.  So that's a point in
-> favor of a separate attribute.
-
-That does look like the weak spot of the single string. From reading
-props.c, a separate attribute has two costs worth weighing: every
-file that uses it carries a second xattr item, which adds up on a
-backup subvolume with a very large number of files, and
-btrfs_inode_inherit_props() has only ever handled one property, so
-its reservation path for a second one has never been exercised in
-practice.
-
-> The better option is to document that "force" combined with "none"
-> just means the same thing as "noforce" combined with "none", so all
-> combinations are valid.
-
-Agreed, whichever form wins.
-
-> It might be nice to refactor all of those, so one parser gives you
-> a struct with compress type, level, and force, or gives a complete
-> string with all of those written out.
-
-That makes sense to me. koraynilay, that would touch your series too,
-so it's probably your call, and David's, whether it goes into a v7 or
-a follow-up.
-
-On writing the patch: I'd rather wait until the format is settled,
-since the parsing and the round trip through extract() and
-btrfs_fileattr_set() are most of it. David, a preference between a
-single string and a separate attribute would help before anyone
-writes code.
-
-Thanks,
-Sterling

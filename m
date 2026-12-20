@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755330;
-	b=jTg8IrHN2RAkWXsGEoMPwh2pHCBcWWCTeOTf/c/GRGSao4tHxWwfj98KVdOiQZD172Y+
-	 NO/lBcbqFW/G1Mjd2WsRpoWrEPhYBiHeppehcQNGrtl25k62dwCa3P6Tt2yodSMRZUJEK
-	 SXKJcJAzHummA2hk1jmHakAP36lo5Z+lBbWx7fKRMB/fuwuAOjgp4S1LsKnM5dvs6WSU4
-	 Q9q4lHCCKsai4Rymh/ziGkYaBjR4s3vRwt9nqbEUUfBXZjiyrWD5aG8SvpHheYK6LBugN
-	 tpgCsikLWtaNkgxtlqdJP4B6XHIEpu7HBT01moSB1xtrD9FnSWd3TC6A5ckbs1sRg3g==
+	t=1797755331;
+	b=x7Am0qsT7GeDL27q0oFSDV2PRFOEjYk1m16xNi1w0JQjYnw9dNHWEQ+l5M3/dfwR3b2a
+	 Xq6dnaVb32IJnH8WloliLyt2EzWLT1rBmUsjEWgPuCi4GYBm9LLxhQV8r7ALTUayUcT0y
+	 Is5MllGeQ0GESoLTczkFa676rwzE648GVVyr3kgWGzCU8u2tGkxYNRo2sDeOilkNr+k8R
+	 eDLdSrWDfF4yTVJvu2eBUQlIYxemH36YeDvnMC4ivm2ap0kNlXYOxpCkwRSgGvOuw7x5N
+	 RsW91iS8zXjj07S3mqj8IAH71e/cbtS2BzFOIaJqhXGuoOxjxM5E3wed//Lv3BlC3pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755331;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8fBEQk5+QjguETcSP+susF2A6o1ufSU208Be9ZS50bs=;
-	b=AMh+xYEWADMw+KJOf8pEiDlPJYdWbkMoNTM0YrbMSpgOcD0iK/p0OOyF8i0HhX2X6Zbv
-	 zO7XRwQAzp/HCn23xHr5tXgkMUMZ0cG6wjEDXKM+mkpI2Bzh9jUBbPXQUeaU+ClPTR5ks
-	 RztrHSYEnL/dbNklqhfNuXxsPBDPeqWdnkBqq6+zUklwrnkOhFSN0L1d5l32Aq75tvAlW
-	 2xul/9VDtThGC49vGzYVETf6vSKHi7GlLGjkbxwX9f6X6QUXtToyb/ggBJVEIKR5N749b
-	 GnLM3gCdWE+jHQlwM5oK5ZFXvRk7WKO7gZSqD67UjV8Dom0zQQzHA9ZFeeN5NwikWZw==
+	bh=OfESV03eF70TeDqVLWvcqwYBKjJXGbb759iaiL3RLes=;
+	b=Esd1kOmkzlWeMgtB4KUgDSJe6ftvo4HOMUIVMafSjTU+20WcOWQDH4Je6qiJe8d4a/Yn
+	 kzfFdxx58zgqufFSceC7lvE5DYmAad0pa81Dl+8otOQUYrqPz8Wppk0dznfxBY7MM2BkT
+	 cBEMbpVijvwKtgwRwoxNDy1Zq+eSUPdfDinfk5JMFChxr8AlEhow4BIfB9zDOgO6zSiwN
+	 zIO1MYNI2Aii7WFdOSVQRng+yKQXDDnhgGKz/6yiw19m47tRm6VyEOiAfjkvr0nyMVVqI
+	 KffLCq/sX+J72P8GaTLF2w9s9xAu6BUhBwul7IDnshDRHgWX83d0BxgO0wK9yAl9siQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8aUyflF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1rh0xpC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F534606A325
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 08:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573D0606A685
+	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 08:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8aUyflF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1rh0xpC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755330;
-	b=0Lm7VmAv+/k7iWQWPfE1Bff0FVKLP2CLDKF3MoxVgU8pojKe0pDNolzjKn5o+GXacOrf
-	 B2Gwk0zyE9OfJLczQ7igCKqejynF32bEmCUfXhewumwH7dlZ6QhMy0U2Ugv1/ndlKdJaj
-	 l3vq3Qs4VgEfI0LDqEcmrKAgtL3Efhl3Vc1eZ9VfwrN8Nv1CuYGd1NYJKifh261+RS9Uo
-	 MpPngI4BhQzgqhb924wP38XlGBQs09wgymYJAMpoSTNdx37WAUtCq15+9AA3BzN42SEm4
-	 l6ENGrvG9XFYDXlOD59FHtQTVqzvLLPhAx4BWG1vWMGQNaC8viFb9x5+lXbRki7QqTw==
+	t=1797755331;
+	b=yK4H1G/hkY+PJNpvt9bclb1ObJ2/Qq4mSJCgohx7ivIlbx9r9wO9iodWQ24szDF5FayI
+	 ++Ebfo9PYc10TKpglDPKZNjndfnY2H/uMlHaSUyCXk6P4M0nZ3HDDxgeR7nA/l78iLbCX
+	 P9U4UufrnHb9FiP4LAkglcYI8BTf1/QP8xlzYRbAxtqVBhuXai0De3mZ1FYzc10HgjZhb
+	 lpNWZzdsBLODUW8kr2lh13MdlX5Q0yfAFYieUIAE4V+XRTq37f41+Rpbg+dOlF2i0e4rY
+	 P7W2V0uAX1Tmmv5hC9y4JT+aK+3ALsS6sU0i/p0R7+ZVBCWYcWzKc8IMKiMCq4alHmg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755330;
+	c=relaxed/relaxed; t=1797755331;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8fBEQk5+QjguETcSP+susF2A6o1ufSU208Be9ZS50bs=;
-	b=DGeEqiTqBNoW43fOKea+uhpmgGqvfoCuAO32U7QWGd6mw+9pzvBq8IUflbmQdO9JbrKw
-	 QSjYH3l7tL8IXw62vEBKUaKQtSp++SJkonmdrgiBEEj1K5lOFEwXFRyle2DAnlYWJUTA+
-	 RHEhJjFyqsh9oL3G2SzwbcJIlil9UTdj/66RxEYVZDV8RA9Wq1JMRcVziO8F6guZ94RkL
-	 p6ryMYIvBZ2TmgRRd7uaejFJwLLE78YR9rnGN1fk0SmQOHL5ZGiu3Nf4x2Y/OQ9gn+/yn
-	 daFfo6jsU3/CJuAgNriTRfrbu2H+0cYxMsUY6jx9L6rr8BUnO9xXy/uLp4kS2vfqAGg==
+	bh=OfESV03eF70TeDqVLWvcqwYBKjJXGbb759iaiL3RLes=;
+	b=gKGElK0Zgfs1FiGete3iSsPQujj5qTAkgRTsHrujywRKNmW2R34DsUhTOBuCgU0kQHef
+	 D8SX+a/6o3Z65dVfWGEMPa6S31hbKV1begz6Czm89c4d2SYD0TlLJP2T82kC698FXw+cN
+	 rowNpjyukOIyebT7of/9jcSeajx4g6dwneqwAZkJQ4VvMoL3qA1Q/t/tto1ddx9Jul1sj
+	 b5Q+ioIF9TvRGtHV25duZXF6UfUJV3KsQLrEUUl7bcPRFG1Et9CBo8jtFj6oGhxiJ/fer
+	 DZk82pYS3LOwS99I0+WdSDh1s4hcdXVouORWBNwASaUTlUuxkWju+7LMenC5e9QUXeA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A99B01F000DA;
-	Sun, 20 Dec 2026 08:28:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D49E1F000DD;
+	Sun, 20 Dec 2026 08:28:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797755330;
-	bh=8fBEQk5+QjguETcSP+susF2A6o1ufSU208Be9ZS50bs=;
+	bh=OfESV03eF70TeDqVLWvcqwYBKjJXGbb759iaiL3RLes=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e8aUyflFc3kZFfL6wdjDxF15beykRUHZPslWXkO4PYJnoT2gqYmaTp9TUR5IyUX0u
-	 e6Oofz2P4vwWj7Uxp4iHI/b13VwjNoGX4/bjQizmYj6Kz2e8Di5uJ2pXZYbobwv02I
-	 POThGw2yqpwNS21FUSphT6LTHJ++s3n+i19omasfRNO1drNd1v2tars6UuP6uWS8Cm
-	 tH80yh7RVDXdZ/YSW+uFFhyFJ7CklSnudCahsGpEpzIGVmjkNHjnyOZXv1ZE8rmbjb
-	 mU/4ZIjaYeiOEQ2A6jHD/YSyTrUG579l2aIfDRvu+9+YPYSPJKxMVzqKXqKfSTPx6W
-	 AuGH9R9lzRAQQ==
+	b=n1rh0xpCcIxAGr4xeRdGLA879R5xqqmAn/zg/br7t3j0TppbbNZf13PMNCUcbD5uN
+	 5GXZU9N/Holoe1HkwIX4a6AsJR8zHRPLnpikIMWUWQ7LXfqaykQfn1xd35rUlY7Scs
+	 BwHzodntdv5qM5iddVyZgNIrEiBX5TjgPdtJevP88WvrLbiziFa4ftEBM5ADJogC2S
+	 wLresyZEq/ELCfF6pL2yMzWr0fJNDAfxT7jGfqTXuTJ5FjMdcu0xyIiVSw88Qi4+hz
+	 fSL0LCSZPjslJwnaDuJ77ykeVRkmdMtskmRNivOtykm8W95m9wBnbqhB1hibYkl3RS
+	 HtZ5abdteIHVg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2FDD955B92;
+	by lkml.kernel.org (Postfix) with ESMTP id DC84155BB0;
 	Sun, 20 Dec 2026 08:28:49 +0000 (UTC)
 From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 09:25:49 +0100
-Subject: [PATCH 1/4] btrfs: defrag: skip the next extent lookup when
- extending a target
+Date: Sun, 20 Dec 2026 09:25:52 +0100
+Subject: [PATCH 4/4] btrfs: defrag: check ordered extents once for ready
+ folios
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-perf-btrfs-defrag-series-v1-1-bfb7b5e7c95e@gmail.com>
+Message-Id: <20261220-perf-btrfs-defrag-series-v1-4-bfb7b5e7c95e@gmail.com>
 References: <20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com>
 In-Reply-To: <20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com>
 To: David Sterba <dsterba@suse.com>
 Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755328; l=4563;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755328; l=4956;
  i=peder.bergan@gmail.com; s=kernel-contributions;
  h=from:subject:message-id;
- bh=z1yXc6gFCt3wd6Hx3YgLLJr3MfgQqKb+oirR6d7/8UI=;
- b=S1DHNcOrvsHlA8Mw+oL9IV17kT4+3C6a0+W2rt+X3x2aLS4axi/wxueLfv1hYubRucCkQLUuc
- mJwnbDpb8n5CQTKee50Fx/KOdBt+g8GePxp1l3ZawasGBglp9QDjBV1
+ bh=AtFuiBciboL7YkU/M8Jq3wB+G/r+21aRyt41D7W4P0Y=;
+ b=74TWj41molqaQoGZ0+TN13NfwdX+bjrp7Uk2El7a/hpgFnsVBnod7NyTmSPL8umRWb8haTX12
+ NT3ZdI00rKcBKDcl3SVy25mfRwYn5C0XIcTs5i59a4oo5aqLpIITsaV
 X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
  pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
 X-Endpoint-Received: by B4 Relay for
@@ -106,129 +106,143 @@ Content-Transfer-Encoding: 7bit
 
 From: Peder Bergan <peder.bergan@gmail.com>
 
-When collecting defrag targets we look up the next extent to check
-whether it can be merged with the current extent. If it cannot, we
-still accept the current extent when it extends the previous target.
-On an extent map cache miss the lookahead can require a tree search.
+When preparing a range for defrag, we lock and unlock the extent
+for each folio to check for ordered extents. We then take the
+extent lock again for the entire range to recheck the targets.
 
-After the size and eligibility checks, extend the last target first
-if it ends at the current offset. Only check the next extent when
-starting a new target for a regular extent without forced compression.
-Keep the locked recheck and update last_is_target on both paths.
+Try to lock the existing folios without waiting. If they are all
+mapped, uptodate and not under writeback, use the range lock for
+both the ordered extent check and target revalidation. Cover the
+full span of the folios even for a partial target.
 
-On a 4 MiB file with 1024 adjacent 4 KiB file extents, tracing a
-defrag shows 2080 calls to defrag_lookup_extent() instead of 4094
-across both passes. With alternating 4 KiB extents and holes the
-count stays at 1536.
+If any folio is missing or busy, or the ordered range cannot be
+locked, drop all folio locks and references before trying the
+original path. Waiting for an ordered extent may require writeback
+of those folios. Mark folios accessed only after the batch succeeds.
+
+On a cached 4 MiB file with 4 KiB folios, this reduces calls to
+btrfs_lookup_ordered_range() from 1024 to 16 during defrag.
 
 Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 ---
- fs/btrfs/defrag.c | 77 +++++++++++++++----------------------------------------
- 1 file changed, 20 insertions(+), 57 deletions(-)
+ fs/btrfs/defrag.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 61 insertions(+), 7 deletions(-)
 
 diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-index 32d4975874f2dd..435d547250d4a3 100644
+index cf59dd23344b33..15c95efca7df46 100644
 --- a/fs/btrfs/defrag.c
 +++ b/fs/btrfs/defrag.c
-@@ -959,7 +959,7 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
- 	while (cur < start + len) {
- 		struct extent_map *em;
- 		struct defrag_target_range *new;
--		bool next_mergeable = true;
-+		struct defrag_target_range *last;
- 		u64 range_len;
+@@ -4,6 +4,7 @@
+  */
  
- 		last_is_target = false;
-@@ -1020,70 +1020,33 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
- 			goto next;
+ #include <linux/sched.h>
++#include <linux/swap.h>
+ #include "ctree.h"
+ #include "disk-io.h"
+ #include "transaction.h"
+@@ -1130,6 +1131,58 @@ static void defrag_one_locked_target(struct btrfs_inode *inode,
+ 	}
+ }
  
- 		/*
--		 * For do_compress case, we want to compress all valid file
--		 * extents, thus no @extent_thresh or mergeable check.
-+		 * For compression we want all valid extents. Otherwise skip
-+		 * large extents and those already at their maximum capacity.
- 		 */
--		if (do_compress)
--			goto add;
--
--		/* Skip too large extent */
--		if (em->len >= extent_thresh)
-+		if (!do_compress && (em->len >= extent_thresh ||
-+				     em->len >= get_extent_max_capacity(fs_info, em)))
- 			goto next;
- 
- 		/*
--		 * Skip extents already at its max capacity, this is mostly for
--		 * compressed extents, which max cap is only 128K.
-+		 * If we can extend the last target, there's no need to look up
-+		 * the next extent. On a cache miss that requires a tree search.
- 		 */
--		if (em->len >= get_extent_max_capacity(fs_info, em))
--			goto next;
--
--		/*
--		 * Normally there are no more extents after an inline one, thus
--		 * @next_mergeable will normally be false and not defragged.
--		 * So if an inline extent passed all above checks, just add it
--		 * for defrag, and be converted to regular extents.
--		 */
--		if (em->disk_bytenr == EXTENT_MAP_INLINE)
--			goto add;
--
--		next_mergeable = defrag_check_next_extent(&inode->vfs_inode, em,
--						extent_thresh, newer_than, locked);
--		if (!next_mergeable) {
--			struct defrag_target_range *last;
--
--			/* Empty target list, no way to merge with last entry */
--			if (list_empty(target_list))
--				goto next;
--			last = list_last_entry(target_list,
--					       struct defrag_target_range, list);
--			/* Not mergeable with last entry */
--			if (last->start + last->len != cur)
--				goto next;
--
--			/* Mergeable, fall through to add it to @target_list. */
--		}
--
--add:
--		last_is_target = true;
- 		range_len = min(btrfs_extent_map_end(em), start + len) - cur;
--		/*
--		 * This one is a good target, check if it can be merged into
--		 * last range of the target list.
--		 */
--		if (!list_empty(target_list)) {
--			struct defrag_target_range *last;
--
--			last = list_last_entry(target_list,
--					       struct defrag_target_range, list);
--			ASSERT(last->start + last->len <= cur);
--			if (last->start + last->len == cur) {
--				/* Mergeable, enlarge the last entry */
--				last->len += range_len;
--				goto next;
--			}
--			/* Fall through to allocate a new entry */
-+		last = list_last_entry_or_null(target_list, struct defrag_target_range, list);
-+		ASSERT(!last || last->start + last->len <= cur);
-+		if (last && last->start + last->len == cur) {
-+			last->len += range_len;
-+			last_is_target = true;
-+			goto next;
- 		}
- 
-+		/* Inline extents can be converted without a mergeable neighbour. */
-+		if (!do_compress && em->disk_bytenr != EXTENT_MAP_INLINE &&
-+		    !defrag_check_next_extent(&inode->vfs_inode, em, extent_thresh,
-+					      newer_than, locked))
-+			goto next;
++static void defrag_release_folios(struct folio **folios, unsigned int nr)
++{
++	for (unsigned int i = 0; i < nr && folios[i]; i++) {
++		folio_unlock(folios[i]);
++		folio_put(folios[i]);
++		folios[i] = NULL;
++	}
++}
 +
-+		last_is_target = true;
- 		/* Allocate new defrag_target_range */
- 		new = kmalloc_obj(*new, GFP_NOFS);
- 		if (!new) {
++/*
++ * If all folios are ready, check for ordered extents once under the
++ * range lock that we need for the final target scan anyway. Return the
++ * exclusive end of the locked folios, or zero to retry one folio at a time.
++ */
++static u64 defrag_try_lock_folios(struct btrfs_inode *inode, u64 start, u32 len,
++				  struct folio **folios, unsigned int nr_pages,
++				  struct extent_state **cached_state)
++{
++	struct address_space *mapping = inode->vfs_inode.i_mapping;
++	unsigned int nr = 0;
++	u64 cur = start;
++
++	while (cur < start + len) {
++		struct folio *folio;
++
++		if (nr == nr_pages)
++			goto fallback;
++		folio = __filemap_get_folio(mapping, cur >> PAGE_SHIFT,
++					    FGP_LOCK | FGP_NOWAIT, 0);
++		if (IS_ERR(folio))
++			goto fallback;
++		folios[nr++] = folio;
++		if (!folio_test_private(folio) || !folio_test_uptodate(folio) ||
++		    folio_test_writeback(folio))
++			goto fallback;
++		cur = folio_next_pos(folio);
++	}
++
++	if (!btrfs_try_lock_ordered_range(inode, folio_pos(folios[0]), cur - 1,
++					  cached_state))
++		goto fallback;
++
++	for (unsigned int i = 0; i < nr; i++)
++		folio_mark_accessed(folios[i]);
++	return cur;
++
++fallback:
++	/* Waiting for an ordered extent may require writeback of these folios. */
++	defrag_release_folios(folios, nr);
++	return 0;
++}
++
+ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+ 			    u32 extent_thresh, u64 newer_than, bool do_compress,
+ 			    u64 *last_scanned_ret)
+@@ -1140,7 +1193,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+ 	LIST_HEAD(target_list);
+ 	struct folio AUTO_KFREE(*folios);
+ 	const u32 sectorsize = inode->root->fs_info->sectorsize;
+-	u64 cur = start;
++	u64 cur;
+ 	const unsigned int nr_pages = ((start + len - 1) >> PAGE_SHIFT) -
+ 				      (start >> PAGE_SHIFT) + 1;
+ 	struct extent_changeset *data_reserved = NULL;
+@@ -1168,7 +1221,12 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	cur = defrag_try_lock_folios(inode, start, len, folios, nr_pages, &cached_state);
++	if (cur)
++		goto locked;
++
+ 	/* Prepare all pages */
++	cur = start;
+ 	for (int i = 0; cur < start + len && i < nr_pages; i++) {
+ 		folios[i] = defrag_prepare_one_folio(inode, cur >> PAGE_SHIFT);
+ 		if (IS_ERR(folios[i])) {
+@@ -1188,6 +1246,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+ 	ASSERT(folios[0]);
+ 	/* Lock the pages range */
+ 	btrfs_lock_extent(&inode->io_tree, folio_pos(folios[0]), cur - 1, &cached_state);
++locked:
+ 	/*
+ 	 * Now we have a consistent view about the extent map, re-check
+ 	 * which range really needs to be defragged.
+@@ -1212,12 +1271,7 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
+ unlock_extent:
+ 	btrfs_unlock_extent(&inode->io_tree, folio_pos(folios[0]), cur - 1, &cached_state);
+ free_folios:
+-	for (int i = 0; i < nr_pages; i++) {
+-		if (!folios[i])
+-			break;
+-		folio_unlock(folios[i]);
+-		folio_put(folios[i]);
+-	}
++	defrag_release_folios(folios, nr_pages);
+ 	btrfs_delalloc_release_extents(inode, len);
+ 	if (last_defrag_end < start + len)
+ 		btrfs_delalloc_release_space(inode, data_reserved, last_defrag_end,
 
 -- 
 2.56.1

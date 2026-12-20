@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797766262;
-	b=dafM/CIyItSE8XdWjYmrAUtAymp2X6xixeh+azzF29OwjgPnEuZGVn5M0IWtj11nAzVq
-	 sQGALpHWwJDHO7KvdhOvF+xEPrfosj5r+n1Y1mgSzv7rmJUBP3suYslZoMwZXFxN7cDIv
-	 bKIWc8/nFgNFi3sQSrP8GMPdbUO10UM9FI0FNADXuFsdNi3Rix0/CgTFVTn6/ghk5JAjy
-	 klB/uvY4p+Y8KMDgSqY/QV/hfrpHO4xjOkLqd9Oqa+pMiyzHo3wjFspwkaZs8K20n6ZDK
-	 07SkUowGcYwqnYBWolub6UKIf4p7GYHnXDBfagfjIdrhGG6EvILTTgD85o8DfTmSQzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797766262;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eK+kfLpxxGBmC2C8I3XsoMPASvmbz0BVzNvz5KyEOq8=;
-	b=WTWkIe2gxn27xHlqx+uaJPenVCgQvgl8Pzbpsz2yTJ0Qgo5ZuViCg9Ay+CLXAncCiE2A
-	 uOh2TBI2UmDIAnYR2yBlGgdFhGrWyOjcnj5u4vzYxmdzG1ImmwwANO5lbDX/sgDVYxF9O
-	 jfWq6WEawaV/Kbjvms/pwSlYmmq0NOCvfPiBdPCLqBfNIWN/LMFuck6RdqyxOk/M2yO32
-	 lrfltWy2+3qZiEA0AaEdNhuMWVJdUgpIQ04yCkWJhEFUPVSapQGTqBJAk+TTk3un74PxP
-	 qQOHSfoOli+Uozdb3tb0XSabmVhfFH9sU578pWL/iSGXjhgGVMfND0PAmbwhORD59OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnZwwZlu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41CC606A32F
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 11:31:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnZwwZlu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797766261;
-	b=FhEXiMyCbdYUpFbGZVlFG/+zdnuhd346JNGTtu7xfSBC60AxSbsfFYIqepsIwMbXccmv
-	 jMEg3hv22tdv5nKpgDLq48DVKg983o0LJk7uapuAjmpw3ZzGBlGke0RowjPfVxonAsQvo
-	 yZZ+SXffDFyZZlDMp6MDRyWhkNzLexkveb9VC9TTzml8mubcY02fSHXVy//QV3aeB2JKG
-	 s6DVmi63x67LzZNxoPJQrxWjaQZRsfZDQULBFiDYGVKTqxlab6/My5CF0trHMIQxdXdaH
-	 v4ECdMcYYBWi3jmOFGE/qDjgGeh16TrnfLhcA1froLS7uzpDbzwvWZtsxY3XLYyRdhA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797766261;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eK+kfLpxxGBmC2C8I3XsoMPASvmbz0BVzNvz5KyEOq8=;
-	b=X3k7cfZgM7ePE3XvkkAqNSApNgfeXfojrgNMHdY8aBS64i/SoFr+dPIW89G6G/tQ7+9+
-	 uJax1r3jaR9Yim/hhuoYMqg3qOgwpHVP3P+5YjCdY4KU1N8JsLK/8EmlWzkTSvs+LnCw6
-	 FFwK+WtlW3EhHvDdQeaoKDvmRdT3mawH7bcaitH3JKkGds2sh9bHwysGEGVUXLOQdtAFZ
-	 2R1wyTvz58seT58b7MHelyKw4iV+4ZGQFmBuxtOvMnNDiGGhJ9NEyBvDg+R60AYiBC03U
-	 zQvSda4ehRfqK68sWW0Uz0vaUDLjfbnrCsyhzSdJZ61sX4GCzktJqYV+HYOfX+3PC6w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797777576;
+	b=3y2JmGvRMp3MXdg/2y3csSX9NpgYvSSfLBQKE+jlUuuJ9pHjJcnG0qC7DeeUjqs9JRwF
+	 See40JQd+vCjvvi4U2hMzPECJFBTs02gN3A5Q5WDTIl2nP6OlZDTnB5/usI2jcd2NqyVX
+	 IYJXGzDhrd3/8wIYOJA7G43gXALR0UqeSqJQ451xulCOTVqp418w6CoMw1d8qxuV+7m0x
+	 XS8LBcIFe3OigT19Or+/JSrXEwI1ht18IbkJ4KNoj4NJr2bBlr2A0IseOVVJFi1R7IqCg
+	 M/TLxlD8wyhqOaAMKRYiQqYATlMYbdW9QouWZI1px65H3T2qqhXCcy+ATTpHq6l8TAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
+	b=LdmJIQ92LJecjZjQDheNoViFy4hv0uF0fqXtinvsats6m79j8OjLCyToubhn4qL2PqoE
+	 WWu3Xjg/nC5EsSyWCLLRBGGT06LyZVh40ODI89vIwwq5lBZEbWyZ1/w5zMgEuJWWQi7OT
+	 Pi3VnXLN78GdwWuUi4NTn8v/v1a0dS3bSkm1ifsemnENLzecFBLMVB5yTLV4dLfZgU8ZB
+	 kTDQDERUlV2J9BY2u8G1k2XzGJkFe99fiZjpY2D2BLJI2SbqriF3nbYC7VDR6Vl6LT1vv
+	 ZULRdWcgj5tY40IC32K3onJME3eCbZnZeGY2ypNW79MGRXurP/DKPoWTnLtsjoK1BMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQaogpRv;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1CB771F000D9;
-	Sun, 20 Dec 2026 11:31:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797766261;
-	bh=eK+kfLpxxGBmC2C8I3XsoMPASvmbz0BVzNvz5KyEOq8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FnZwwZluK4gxZsCE/si3iZbZQMReGlLYqulRN6XVE0j+ObVxza2X5Kwj3uzxDffTr
-	 Di2x9J5Sk8SM09gu9DbVNaWXQ1vPTe2ZCriNuHtRdXaor+Xin/7MzN5SyqlzaKG4KF
-	 hb0NFEqy2oaHFwkcEZ1XyGC5Er9DAcOTHYeUCMimynzrYINyohfNOaVW/BDfdbwuzG
-	 eVOAirWb5q7f/hSNDBUO5hUaqwzLX3qkiCHDrwS8Umu/CEjO3BwBxHa0hKzM454dv0
-	 AWYoesx0pPsMp0ELQGVTwwhFTIKFegFaxl4ovu9ccZUmh1E5uw2ndN9TVAtvjJ6ozv
-	 Cjj2OpvxA5OOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9D7CA55C82;
-	Sun, 20 Dec 2026 11:31:00 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 12:30:55 +0100
-Subject: [PATCH 1/3] btrfs: send: select the clone source during backref
- walking
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD682606A32F
+	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 14:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD682606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQaogpRv
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso123349f8f.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:39:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797777574; x=1798382374; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
+        b=GQaogpRvNP5HvtRsWVpUK9BYRF8SIeAFyftQlOaTaWwsiKygiuMKNL5PVQ+cO5qQpf
+         4fEE6fJ5QHhIlUiqzH/mBzsjXxMKX2rCq10fjgFw6wHO8L90p172qg267P9eDclAt4i9
+         RD04jsq9WxeDjbj1wQg2lvQwf6dIQOt8z6NHy5iN65TmbgYFRTR4Z32hRgZ6PLSm3Yvr
+         qUkx9ugCOYt5YOLMjrQDQAaOO9Eh8n6WG4eP35gPw/rUsvgwll6TJXV01GjTdcZ7RQGo
+         8o8YIQ2BcjA88sAdZ715N4dZJRkq/ut9EKseVV6y8p+hyPPtEF5LGpZT0w7s4SWzsPQ5
+         Becw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797777574; x=1798382374;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
+        b=peETz0pqUSBgP8T8J//D5Vm07wN312E0BTD3kxYZwNWqjRNvMuBkBNugBX+8xAQXid
+         LOgh8jngDXNPdz74VxL72WskzsI0uWyLXSsFW3RLoORiAHvTqAs035Z1ZsAMqIUj27+p
+         GvDd7r4dHoJG6UkDe/kGFPenbyHVPMpq7f5f2/o2xPjqS0KoPf6hlqqZDlSJqkdXDR8i
+         FGmKXNHOG3m+wWLARtdfg79OhcFB0S65SRZKHVjTepPsrQoeFvhADyoomqC2xSCQL2wM
+         t49EMNKcNy/1zooA8UjOLcqNRDC5b4Z6dnx9GjJdaP/wrdyLmDBlp6YIV7MArWu0gfKz
+         GkVQ==
+X-Gm-Message-State: AB4q+uEk8LrwS5TLNcyb4ufai9cdcsjJQ/KODjt0x42CjqIzG8NtzkYj
+	P1MMJ9+1wnoyDzSg4/Wyciec98MBRLmE8fr2Qh4L1s8Y0UJC7mdVps/4
+X-Gm-Gg: AZFdTZchGqgohwaLWh5doCSu9kQK1ZABNblCdGCZyEEKo+UFh28R42bWF0lDQERbtzd
+	d4qT+8okFlEcvE0VRdldCLZ8zigKcfaSJBgt9Ip/Fd32w8NFYyzn1PChdln5uqjQ29nn4GwkGfP
+	K3dALIUv0HbJsNUgrYFhIlCyNNSrOdtrvSp4AbXPfJ099ZEufj/EgzmDbuJFV5i5rNP3mdX6cHA
+	puNtH/yAba4hQqBbs2IhX9V6DbL1q435iKxYjj2yZESf30o6m2Bwws+sfM1hSppfp39IYGqYz4F
+	EYmREzgOkzgqscUCP4N6V6j7+ZXO6Z8cTVLyz9OLviBMtEZKT7O3xlxLos8+jwKHUtU0chtRsUv
+	IJ0yomvGZRZ/sR53uV5N5LF7NbtHP4/uBHKb4z3eCugzleCUNlJXnml60Mdk8xie9FptQIcnUne
+	Rpe5suztZB/wTk28KnTIsghcAgYeM/lgAMUKY5LN8A0GwZutTqq1NFiVkmen9wXZ5vVP9o2+VsH
+	/FrtVJL7+WnAus0SKDk684sXswx0TwJGZZ6/7tM0gXaRzR2DCFjmUJg3PANAgGqImrKK1wP1Fqv
+	UMZtn1hhlWiSSI4ZHGNqlZ284hNhlHuIeK4g8dsJLPu+FjYI6ChrOg6ysQX60n+YsQjZuBBOHCX
+	/WHSczPZqBcTVpIJ3hd0WkkXLrI6S0YD3pr68yEfMASM=
+X-Received: by 2002:a05:600c:4e52:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdb28ccf43mr72732095e9.30.1797777574028;
+        Sun, 20 Dec 2026 06:39:34 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db20:1100:ea35:878b:3ab4:9833])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm141336405e9.14.2026.12.20.06.39.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:39:33 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <quwenruo.btrfs@gmx.com>
+Subject: Re: [RFC 00/15] btrfs: RAID5 with RAID stripe-tree (zoned + non-zoned)
+Date: Sun, 20 Dec 2026 15:39:32 +0100
+Message-ID: <20261220143932.243156-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260619090211.497100-1-johannes.thumshirn@wdc.com>
+References: <20260619090211.497100-1-johannes.thumshirn@wdc.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,265 +98,130 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7944767558308866269=="
+Content-Transfer-Encoding: 8bit
+
+--===============7944767558308866269==
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-perf-btrfs-send-clone-source-v1-1-471cfc8a64a4@gmail.com>
-References: <20261220-perf-btrfs-send-clone-source-v1-0-471cfc8a64a4@gmail.com>
-In-Reply-To: <20261220-perf-btrfs-send-clone-source-v1-0-471cfc8a64a4@gmail.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797766259; l=8422;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=pQwvN609NutfkSW5RjqWFjKm/M+Jntwd8FELtfMek3Q=;
- b=FXqh6yW70N84TJrcXIjNH1TEDEJ7yGOvndlYb2vIELt6jMhgpm1OFtwuv1FK4Wri/TpeCkfe9
- eA3aa1Wf9TxBO7LTBpUHDm4vw1vhFtfeQrWupmx8ichkm8B8m71RRNw
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+Hi Johannes,
 
-For every data extent, find_extent_clone() resets the candidate in
-every clone root. If we find a usable backref we then scan the roots
-to choose the longest match. Both loops can touch thousands of entries
-even when only one root shares the extent.
+I tested your 15 patches on top of 9e37d187e1 (btrfs tree, 30 June
+2026) in a VM with KASAN, using three and four non-zoned loop devices,
+data raid5 and metadata raid1c3. I did not test zoned.
 
-Keep the best match in the backref walk context instead. Prefer the
-earlier entry in the sorted root array for equal partial matches and
-keep the first match within a root. As before, stop the walk on the
-first complete match. Only return the selected source after checking
-for relocation.
+With all devices healthy I already lose data. map_blocks_raid56_write()
+sets stripe_offset to 0, and btrfs_submit_raid56_write() then uses the
+column start as the physical address. A write that begins in the middle
+of a 64K column lands at the start of the column and overwrites what is
+there. A 4K file followed by a 64K file get stripe tree items with the
+same physical address, and the 4K file is lost. I assume zone append
+hides this on zoned devices, but that is a guess. The small diff below
+fixes it in my tests.
 
-Reuse the per-root flag to record whether this is the send root,
-including when supplied by userspace. This keeps the entry size and
-the limit on the number of sources unchanged.
+The second problem looks like a design question, and the diff does not
+address it. On non-zoned devices the parity still goes to the fixed
+geometric location. When a later transaction writes into free space of
+a full stripe that already holds committed data, the new stripe set
+starts from a zeroed parity buffer and overwrites the old parity, which
+then covers only the new data. Two 64K files with a sync after each are
+enough: with the device holding one of them missing, that file returns
+EIO. No crash is needed, and classic raid5 passes the same test.
 
-In a two-vCPU KVM guest, sending a file with 4096 separate 8 KiB runs
-to a memory-backed file with 2048 extra roots, one sharing the data,
-took 13.9 ms in the ioctl instead of 21.6 ms. With one source it took
-12.4 ms in both cases.
+With the diff and two later fixes from for-next applied (890e2e8ea110
+and 7b735b3f53), a random write load still lost 2 to 5 of 28 files with
+one device missing. When only full stripes were written, nothing was
+lost, which fits Qu's suggestion in this thread to avoid partial
+stripes.
 
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
- fs/btrfs/send.c | 103 +++++++++++++++-----------------------------------------
- 1 file changed, 28 insertions(+), 75 deletions(-)
+Is the plan for non-zoned to only ever write full stripes, or to
+allocate a new location for the parity? And is there a newer version of
+the series I should test instead?
 
-diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
-index 3cc7749f04522a..d991bf4ea02264 100644
---- a/fs/btrfs/send.c
-+++ b/fs/btrfs/send.c
-@@ -82,7 +82,7 @@ struct clone_root {
- 	u64 ino;
- 	u64 offset;
- 	u64 num_bytes;
--	bool found_ref;
-+	bool is_send_root;
- };
- 
- #define SEND_MAX_NAME_CACHE_SIZE			256
-@@ -1249,8 +1249,8 @@ static int get_inode_path(struct btrfs_root *root,
- struct backref_ctx {
- 	struct send_ctx *sctx;
- 
--	/* number of total found references */
--	u64 found;
-+	/* Best usable source for this extent, if any. */
-+	struct clone_root *best;
- 
- 	/*
- 	 * used for clones found in send_root. clones found behind cur_objectid
-@@ -1296,12 +1296,13 @@ static int __clone_root_cmp_sort(const void *e1, const void *e2)
- 
- /*
-  * Called for every backref that is found for the current extent.
-- * Results are collected in sctx->clone_roots->ino/offset.
-+ * Keep the best source as we go, avoiding a scan of all clone roots.
-  */
- static int iterate_backrefs(u64 ino, u64 offset, u64 num_bytes, u64 root_id,
- 			    void *ctx_)
- {
- 	struct backref_ctx *bctx = ctx_;
-+	const struct clone_root *best = bctx->best;
- 	struct clone_root *clone_root;
- 
- 	/* First check if the root is in the list of accepted clone sources */
-@@ -1313,7 +1314,7 @@ static int iterate_backrefs(u64 ino, u64 offset, u64 num_bytes, u64 root_id,
- 		return 0;
- 
- 	/* This is our own reference, bail out as we can't clone from it. */
--	if (clone_root->root == bctx->sctx->send_root &&
-+	if (clone_root->is_send_root &&
- 	    ino == bctx->cur_objectid &&
- 	    offset == bctx->cur_offset)
- 		return 0;
-@@ -1322,7 +1323,7 @@ static int iterate_backrefs(u64 ino, u64 offset, u64 num_bytes, u64 root_id,
- 	 * Make sure we don't consider clones from send_root that are
- 	 * behind the current inode/offset.
- 	 */
--	if (clone_root->root == bctx->sctx->send_root) {
-+	if (clone_root->is_send_root) {
- 		/*
- 		 * If the source inode was not yet processed we can't issue a
- 		 * clone operation, as the source extent does not exist yet at
-@@ -1342,27 +1343,22 @@ static int iterate_backrefs(u64 ino, u64 offset, u64 num_bytes, u64 root_id,
- 			return 0;
- 	}
- 
--	bctx->found++;
--	clone_root->found_ref = true;
--
- 	/*
--	 * If the given backref refers to a file extent item with a larger
--	 * number of bytes than what we found before, use the new one so that
--	 * we clone more optimally and end up doing less writes and getting
--	 * less exclusive, non-shared extents at the destination.
-+	 * Prefer the longest match. For equal lengths keep the first root
-+	 * in the sorted clone_roots array and the first match in that root.
- 	 */
--	if (num_bytes > clone_root->num_bytes) {
--		clone_root->ino = ino;
--		clone_root->offset = offset;
--		clone_root->num_bytes = num_bytes;
-+	if (best && (num_bytes < best->num_bytes ||
-+		     (num_bytes == best->num_bytes && clone_root >= best)))
-+		return 0;
- 
--		/*
--		 * Found a perfect candidate, so there's no need to continue
--		 * backref walking.
--		 */
--		if (num_bytes >= bctx->extent_len)
--			return BTRFS_ITERATE_EXTENT_INODES_STOP;
--	}
-+	bctx->best = clone_root;
-+	clone_root->ino = num_bytes ? ino : (u64)-1;
-+	clone_root->offset = num_bytes ? offset : 0;
-+	clone_root->num_bytes = num_bytes;
-+
-+	/* Stop walking as soon as we have a complete match. */
-+	if (num_bytes && num_bytes >= bctx->extent_len)
-+		return BTRFS_ITERATE_EXTENT_INODES_STOP;
- 
- 	return 0;
- }
-@@ -1552,9 +1548,7 @@ static int find_extent_clone(struct send_ctx *sctx,
- 	struct extent_buffer *eb = path->nodes[0];
- 	struct backref_ctx backref_ctx = { 0 };
- 	struct btrfs_backref_walk_ctx backref_walk_ctx = { 0 };
--	struct clone_root *cur_clone_root;
- 	int compressed;
--	u32 i;
- 
- 	/*
- 	 * With fallocate we can get prealloc extents beyond the inode's i_size,
-@@ -1577,17 +1571,6 @@ static int find_extent_clone(struct send_ctx *sctx,
- 	compressed = btrfs_file_extent_compression(eb, fi);
- 	num_bytes = btrfs_file_extent_num_bytes(eb, fi);
- 
--	/*
--	 * Setup the clone roots.
--	 */
--	for (i = 0; i < sctx->clone_roots_cnt; i++) {
--		cur_clone_root = sctx->clone_roots + i;
--		cur_clone_root->ino = (u64)-1;
--		cur_clone_root->offset = 0;
--		cur_clone_root->num_bytes = 0;
--		cur_clone_root->found_ref = false;
--	}
--
- 	backref_ctx.sctx = sctx;
- 	backref_ctx.cur_objectid = ino;
- 	backref_ctx.cur_offset = data_offset;
-@@ -1657,42 +1640,11 @@ static int find_extent_clone(struct send_ctx *sctx,
- 	}
- 	up_read(&fs_info->commit_root_sem);
- 
--	if (!backref_ctx.found)
-+	if (!backref_ctx.best)
- 		return -ENOENT;
- 
--	cur_clone_root = NULL;
--	for (i = 0; i < sctx->clone_roots_cnt; i++) {
--		struct clone_root *clone_root = &sctx->clone_roots[i];
--
--		if (!clone_root->found_ref)
--			continue;
--
--		/*
--		 * Choose the root from which we can clone more bytes, to
--		 * minimize write operations and therefore have more extent
--		 * sharing at the destination (the same as in the source).
--		 */
--		if (!cur_clone_root ||
--		    clone_root->num_bytes > cur_clone_root->num_bytes) {
--			cur_clone_root = clone_root;
--
--			/*
--			 * We found an optimal clone candidate (any inode from
--			 * any root is fine), so we're done.
--			 */
--			if (clone_root->num_bytes >= backref_ctx.extent_len)
--				break;
--		}
--	}
--
--	if (cur_clone_root) {
--		*found = cur_clone_root;
--		ret = 0;
--	} else {
--		ret = -ENOENT;
--	}
--
--	return ret;
-+	*found = backref_ctx.best;
-+	return 0;
- }
- 
- static int read_symlink(struct btrfs_root *root,
-@@ -5294,7 +5246,7 @@ static int send_clone(struct send_ctx *sctx,
- 	TLV_PUT_U64(sctx, BTRFS_SEND_A_CLONE_LEN, len);
- 	TLV_PUT_PATH(sctx, BTRFS_SEND_A_PATH, cur_inode_path);
- 
--	if (clone_root->root == sctx->send_root) {
-+	if (clone_root->is_send_root) {
- 		ret = get_inode_gen(sctx->send_root, clone_root->ino, &gen);
- 		if (ret < 0)
- 			goto out;
-@@ -6010,7 +5962,7 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
- 		 * receiver to fail. So if we reach the current eof, bail out
- 		 * and fallback to a regular write.
+A reproducer is attached (repro.sh). The analysis, the diff and the
+script were made with the help of an AI assistant (Claude).
+
+Thanks,
+Christoph
+
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 3211f00538..2b4f6e919b 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -7315,9 +7315,23 @@ int btrfs_map_block(struct btrfs_fs_info *fs_info, enum btrfs_map_op op,
+ 		 * RAID56 write with RAID stripe-tree needs to split the write
+ 		 * on the stripe boundary.
  		 */
--		if (clone_root->root == sctx->send_root &&
-+		if (clone_root->is_send_root &&
- 		    clone_root->ino == sctx->cur_ino &&
- 		    clone_root->offset >= sctx->cur_inode_next_write_offset)
- 			break;
-@@ -8208,6 +8160,7 @@ long btrfs_ioctl_send(struct btrfs_root *send_root, const struct btrfs_ioctl_sen
- 			spin_unlock(&clone_root->root_item_lock);
- 
- 			sctx->clone_roots[i].root = clone_root;
-+			sctx->clone_roots[i].is_send_root = (clone_root == sctx->send_root);
- 			clone_sources_to_rollback = i + 1;
- 		}
- 		kvfree(clone_sources_tmp);
-@@ -8244,8 +8197,8 @@ long btrfs_ioctl_send(struct btrfs_root *send_root, const struct btrfs_ioctl_sen
- 	 * is behind the current send position. This is checked while searching
- 	 * for possible clone sources.
- 	 */
--	sctx->clone_roots[sctx->clone_roots_cnt++].root =
--		btrfs_grab_root(sctx->send_root);
-+	sctx->clone_roots[sctx->clone_roots_cnt].root = btrfs_grab_root(sctx->send_root);
-+	sctx->clone_roots[sctx->clone_roots_cnt++].is_send_root = true;
- 
- 	/* We do a bsearch later */
- 	sort(sctx->clone_roots, sctx->clone_roots_cnt,
+-		if (io_geom.use_rst)
+-			*length = min_t(u64, *length,
+-					BTRFS_STRIPE_LEN - io_geom.stripe_offset);
++		if (io_geom.use_rst && op == BTRFS_MAP_WRITE) {
++			const u32 offset = (logical - bioc->full_stripe_logical) &
++					   BTRFS_STRIPE_LEN_MASK;
++
++			/*
++			 * map_blocks_raid56_write() maps the full stripe and
++			 * clears stripe_offset. The data column is submitted
++			 * on its own here, so it has to start at the offset
++			 * inside the column, otherwise it overwrites whatever
++			 * is already stored at the start of the column. The
++			 * parity is always written for the whole column.
++			 */
++			for (int i = 0; i < nr_data_stripes(map); i++)
++				bioc->stripes[i].physical += offset;
++
++			*length = min_t(u64, *length, BTRFS_STRIPE_LEN - offset);
++		}
+ 	} else {
+ 		/*
+ 		 * For all other non-RAID56 profiles, just copy the target
 
--- 
-2.56.1
+--===============7944767558308866269==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="repro.sh"
+MIME-Version: 1.0
 
+#!/bin/bash
+# RST RAID5 on non-zoned devices: two reproducers. Run as root in a throwaway
+# VM: it detaches all loop devices. Needs btrfs-progs with --enable-experimental.
+D=${D:-/tmp/rst}; M=${M:-/mnt}; mkdir -p $D
 
+setup() {
+	umount $M 2>/dev/null; losetup -D; devs=()
+	for i in 1 2 3; do
+		rm -f $D/d$i; truncate -s 1G $D/d$i
+		devs+=($(losetup -f --show $D/d$i))
+	done
+	mkfs.btrfs -q -f -O raid-stripe-tree -d raid5 -m raid1c3 "${devs[@]}" >/dev/null 2>&1
+	btrfs device scan >/dev/null
+	mount ${devs[0]} $M
+}
+fill() { head -c $2 /dev/zero | tr '\0' $3 > $1; }
+check() { cmp $1 $2 && echo "$3: OK" || echo "$3: LOST"; }
+
+echo "== 1: write at an offset inside a data column, all devices present"
+setup
+fill $D/a 4096 A; fill $D/b 65536 B
+cp $D/a $M/a; cp $D/b $M/b; sync
+umount $M; mount ${devs[0]} $M
+check $M/a $D/a "case 1, file a"; check $M/b $D/b "case 1, file b"
+btrfs inspect-internal dump-tree -t 12 ${devs[0]} | grep -A1 'RAID_STRIPE '
+
+echo "== 2: second commit into the same full stripe, then lose one device"
+for lost in 0 1; do
+	setup
+	fill $D/a 65536 A; fill $D/b 65536 B
+	cp $D/a $M/a; sync
+	cp $D/b $M/b; sync
+	umount $M; losetup -d ${devs[$lost]}; sleep 1
+	btrfs device scan --forget
+	for i in 0 1 2; do [ $i = $lost ] || btrfs device scan ${devs[$i]} >/dev/null; done
+	mount -o degraded,ro ${devs[2]} $M
+	check $M/a $D/a "case 2, without devid $((lost + 1)), file a"
+	check $M/b $D/b "case 2, without devid $((lost + 1)), file b"
+done
+umount $M; losetup -D
+
+--===============7944767558308866269==--

@@ -1,80 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797749451;
-	b=t7OrKyqEGbBiDTV8HBCkLv8DvRgNRBIvpL8o7dQj9Yk9dbLsM7jzzDrIii4y+u3xXWfY
-	 ffNKM6Z2JJsJRg6dWQCfNEglc5YKOS8hFuiHL0YLHbN5ojF3g1sqiD82ZM01iPlZKwdfz
-	 OPyk46/zMw6zwaXhx0m4R5uwggO0GlbjAJgB3D6YyKgGGi//rCqjz1fEbe9vhmIR/wWti
-	 G9THDF3oJnhXyYc5N3KmGo1DUhvdScjEO92DYpdmDeqVTkDqtNOLlhyv0GP0ZOIA3JuSQ
-	 lVKw5G1pb+1JLrFYJOZUF/TrsRHn4nHzLL4wwjiPJ5PFIP/F3nd6HnWOrBszw+kpX5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797749451;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
-	 X-Spam-Level;
-	bh=l4/3Ehd2o8pVECD1pSU32Kuq7YM4cU99MhE3kEC9kTM=;
-	b=OEJgHrbK5APMMwtfkb6OjMh/Waj4xn23n7X/QFeUe00PjC+VD592/xgx5tG/FEnT93kz
-	 hBbmibSJOEdJtskEndnEO1SdqxtYIpYq+IWBUm9SUDHSnpIdsgHX1gHZFpVXW2mZOmdvV
-	 q9e47on1UTnrYHdDXCryBqKguoyS5XAUsQ86Y/wZTKRotka14M6cTKKPAinAmRKN+go5r
-	 CDI43GuhrQO7dP6TghDmhNJlwp7TE6e/P8ANEy9cnXlEIkBk98zQUuCz0hhpBcgvWfRIl
-	 6pyoxMFAON/GvvSQ5rZMpCpGsWOYQw42KpJEqjxzAcHgRVhjLehnJrkD/4UhZWxvGjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AchMH4go;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AchMH4go;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797755330;
+	b=wmPGg/Whe9xTXlXUHkr1k8+EgWBIJldhXqA2JKfAbH68lA729Hb51zlsGavp4CLMfCVC
+	 X//pzdgF2eqrXTzKDp8zeuqZsGpm5Px+5C3mGbJK4U4rlvKmptOhafHYdC12gMrT3QMZu
+	 +C9+n/XHErcc9SyhOF55m7iBwE1pTYKvJPPafDlZxWz9idPaK54jhSBt3e7IpAF3c57rT
+	 J8vRdN8tm0t779xlcOnoA3AiDpbh+nTJOfsZcv+5WEy6MFKwlZ6RGsoSORm0dTRUhnWrg
+	 l2EaL3OR0EEy75FYf5Q9ctFzfg0ekYfjyUwlXHEcghTjmmgw3QvaphwwgwO1bp/Lo0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755330;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pjubJmEj20HIo7QFkKSKIP3JPhx0kuv3nxCgqef3ABQ=;
+	b=ow0mJ2T07VB2H80826BP5HUnLxbnie/T+DIgpVQGyPcUmxKCLV+D3pSOFSJd2mHhgdpi
+	 c43V8On4EKRbD9IySI/s4V/vFK43P9+XMgf3AJmLiEwqSJ2mLXTsHznLuCRBUxMTognZ4
+	 +Uut/29sEW3lrvaY+v0hYH/1yqcHNTrWKQ92eCKIwkbbrZpj351UsILyAmSdCZL7Fg8/F
+	 0KsqkQ8CKJ11SPLBdFiS5iQD88roVh48oejbVD8KC2fSPqkayOEvzNcUm8mTQFAfrCgI7
+	 eSP3TSfHeUxNz4zSbUPAn7MTbPxsAfYUnHYZtYmJu/QTFHIwDEmhu0ePqdEHaqHqyjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFGpNH5p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5363606A334
+	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 08:28:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFGpNH5p
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797755330;
+	b=TOkw6GRw9QPi9EJpr6fZz0HtGijymwdXn4jZjRpPelWK94sWY5uRCqqAth8IKVdMVyPW
+	 L0yf251Ndw/SWeUwDoq2QSgMcJe9o5aMVS5L+czkid6gRE2mrRz5X39ej4rbazUZajwo5
+	 Wzk5NE2qtXqptkXufPnkFIt91gUQfunURJxrgqxoo73ZN/IaSuEKPrvcIJpL9ebw5egwT
+	 FPGIbAdaIHIjBnkVMxIZL4WRMPgew+lxfGe+FlJhWdoI2uol/shJzbk+1s+jvkYbWIZ2F
+	 cllxMueiy56PTOntGexAbFsrsBlaYxv3Yph7oNaklqysQN+qZ9v+gN14iSomYinyp+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797755330;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pjubJmEj20HIo7QFkKSKIP3JPhx0kuv3nxCgqef3ABQ=;
+	b=psOk6ZHPL/rJqm0M0Yq0nzVZ2dOD1kcDXtV86lcqdVx45Q9xfCLdvbGA/z4WWCIAiPr3
+	 ozn0rUconstHFygdkynaOjFQtQ4U5wlQ7F1Lqu3anYGWFt0MdY4Tz2H8P3FZXLIiongVw
+	 VBSRqGqGuqQMDau3cKlqyVz6oGMriMxqDafQn7K/5pkKNGHfiknQ9RyOFpT0mWNVZzozn
+	 2vOLJJNOEwvgXcwbJ2d9VHwXN+eGAlaGIj0CdSzzOqsUzGRsOU2XK5A57kjvp1fYBitqc
+	 ztIhpDNyzZsnBXGolzBXEWPVGKOs65jSaA2t/CZCduE777AQfhxllLOMsmubhQGD3cQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F9A606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AchMH4go;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=AchMH4go
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 498631FAB6
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:50:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797749449; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=l4/3Ehd2o8pVECD1pSU32Kuq7YM4cU99MhE3kEC9kTM=;
-	b=AchMH4goqXJTenvA/SKv4VXfBTQ5JbYOabR7D3Fw3Utd0GFyFKJzFaORIRa2L3anc0jvZA
-	trP2CwJQoXYLtBuIEWKPokGXasIcQPBQJ4Et715PWD3HGiwLXMdO59E8fBLW/4zItpssAY
-	mPcAu2gmCJzSIotzbN5j99WYQ+bsA6I=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797749449; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=l4/3Ehd2o8pVECD1pSU32Kuq7YM4cU99MhE3kEC9kTM=;
-	b=AchMH4goqXJTenvA/SKv4VXfBTQ5JbYOabR7D3Fw3Utd0GFyFKJzFaORIRa2L3anc0jvZA
-	trP2CwJQoXYLtBuIEWKPokGXasIcQPBQJ4Et715PWD3HGiwLXMdO59E8fBLW/4zItpssAY
-	mPcAu2gmCJzSIotzbN5j99WYQ+bsA6I=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2D1AE13533
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:50:47 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UgdQHcd6J2vMOgAAD6G6ig
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:50:47 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: dev-replace: fix the incorrect error message
-Date: Sun, 20 Dec 2026 17:20:25 +1030
-Message-ID: <de11a9bb87ed721f2832b7d6bc73cb9a1dae24d5.1797749184.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id E66991F000DB;
+	Sun, 20 Dec 2026 08:28:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797755330;
+	bh=pjubJmEj20HIo7QFkKSKIP3JPhx0kuv3nxCgqef3ABQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nFGpNH5pRtZ8tAO01LM4A4aoloritE68WHiW7S9lEAO4nYLpVvKTixzA3oFVXEAXQ
+	 uMfvrsOH7jssqBIulRjwpYrVUdTEuiESL7e5ACy5HHJueMNZE5omg6KrwKfOI1AJj6
+	 D8O1HZ6YokzkwtMe1ryhtjt6tCPMCb8/6Y+3OFt7KrlYT7Fsr/DcfyzUdlFJKDMyDF
+	 oeul2JvKQSUEYSbJ57SGPdOxWuXO8RsGThcjxoYl7Qc4aIPWSInmiiPEb0ak6O88OV
+	 lg+dRbZkA5dFyVsjdwG2OLt8NLeD+U47xxJLsB1taFzacjzK0PPS6OvAxHUYsQeriF
+	 j6pB9kCEg/iQg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D40255BA8;
+	Sun, 20 Dec 2026 08:28:49 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 09:25:50 +0100
+Subject: [PATCH 2/4] btrfs: defrag: reuse the extent map from the lookahead
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,70 +82,163 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
-X-Spam-Flag: NO
-X-Spam-Level: 
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-perf-btrfs-defrag-series-v1-2-bfb7b5e7c95e@gmail.com>
+References: <20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com>
+In-Reply-To: <20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com>
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755328; l=4660;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=ES8Ghlb6+GMatC9S+QE8uoO8GT/+xGbagf3GdY0klgU=;
+ b=V6omhoQRxbnLShL+CIP1uvLnn2reY0I49xwZ9BLGl6+2YuyOfIzZwth8723GAm9cVDsXmw0pO
+ FHliaCKo6ROC79gTUbn0CGdx3+iwXkDbFFcDimgqdFZ8sHgOYJCbR0A
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The error message for a failed dev-replace is:
+From: Peder Bergan <peder.bergan@gmail.com>
 
- "btrfs_scrub_dev(%s, %llu, %s) failed %d"
+When deciding whether to start a target, we look up the extent at
+the end of the current extent. The next iteration starts at that
+same offset. Dropping the map immediately can force a second tree
+search since defrag_get_extent() does not populate the map cache.
 
-Which is not showing if this is dev-replace or a regular scrub, and not
-consistent with the finished or canceled dev-replace messages:
+Pass the referenced map to the next iteration, including when it
+describes a hole. Run the usual eligibility checks on it and drop
+any unused reference when the scan ends. Keep the two passes
+independent so the locked scan still revalidates the targets.
 
- "dev_replace from %s (devid %llu) to %s finished"
- "dev_replace from %s (devid %llu) to %s canceled"
+For a 4 MiB file with alternating 4 KiB extents and holes this
+reduces defrag_lookup_extent() calls from 1536 to 1025.
 
-To reduce confusion, change the error message to be more consistent with
-the remaining two.
-
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 ---
-v1:
-- Split out from a previous patchset
-  It was the first patch in "v6: btrfs: dev-replace: replace_task related cleanup"
+ fs/btrfs/defrag.c | 63 +++++++++++++++++++++++++------------------------------
+ 1 file changed, 29 insertions(+), 34 deletions(-)
 
-  This patch is pretty simple and small, passed Sashiko review,
-  shouldn't be delayed by other patches in that series.
----
- fs/btrfs/dev-replace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 435d547250d4a3..87aa7b1d36b907 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -798,47 +798,26 @@ static u32 get_extent_max_capacity(const struct btrfs_fs_info *fs_info,
+ 	return fs_info->max_extent_size;
+ }
+ 
+-static bool defrag_check_next_extent(struct inode *inode, struct extent_map *em,
+-				     u32 extent_thresh, u64 newer_than, bool locked)
++static bool defrag_check_next_extent(struct btrfs_fs_info *fs_info,
++				     const struct extent_map *next,
++				     u32 extent_thresh, u64 newer_than)
+ {
+-	struct btrfs_fs_info *fs_info = inode_to_fs_info(inode);
+-	struct extent_map *next;
+-	const u64 em_end = btrfs_extent_map_end(em);
+-	bool ret = false;
+-
+-	/* This is the last extent */
+-	if (em_end >= i_size_read(inode))
+-		return false;
+-
+-	/*
+-	 * Here we need to pass @newer_then when checking the next extent, or
+-	 * we will hit a case we mark current extent for defrag, but the next
+-	 * one will not be a target.
+-	 * This will just cause extra IO without really reducing the fragments.
+-	 */
+-	next = defrag_lookup_extent(inode, em_end, newer_than, locked);
+ 	/* No more em or hole */
+ 	if (!next || next->disk_bytenr >= EXTENT_MAP_LAST_BYTE)
+-		goto out;
++		return false;
+ 	if (next->flags & EXTENT_FLAG_PREALLOC)
+-		goto out;
++		return false;
+ 	/*
+ 	 * If the next extent is at its max capacity, defragging current extent
+ 	 * makes no sense, as the total number of extents won't change.
+ 	 */
+ 	if (next->len >= get_extent_max_capacity(fs_info, next))
+-		goto out;
++		return false;
+ 	/* Skip older extent */
+ 	if (next->generation < newer_than)
+-		goto out;
+-	/* Also check extent size */
+-	if (next->len >= extent_thresh)
+-		goto out;
++		return false;
+ 
+-	ret = true;
+-out:
+-	btrfs_free_extent_map(next);
+-	return ret;
++	return next->len < extent_thresh;
+ }
+ 
+ /*
+@@ -952,6 +931,7 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 				  u64 *last_scanned_ret)
+ {
+ 	struct btrfs_fs_info *fs_info = inode->root->fs_info;
++	struct extent_map *next_em = NULL;
+ 	bool last_is_target = false;
+ 	u64 cur = start;
+ 	int ret = 0;
+@@ -963,7 +943,10 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 		u64 range_len;
+ 
+ 		last_is_target = false;
+-		em = defrag_lookup_extent(&inode->vfs_inode, cur, newer_than, locked);
++		em = next_em;
++		next_em = NULL;
++		if (!em)
++			em = defrag_lookup_extent(&inode->vfs_inode, cur, newer_than, locked);
+ 		if (!em)
+ 			break;
+ 
+@@ -1041,10 +1024,21 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 		}
+ 
+ 		/* Inline extents can be converted without a mergeable neighbour. */
+-		if (!do_compress && em->disk_bytenr != EXTENT_MAP_INLINE &&
+-		    !defrag_check_next_extent(&inode->vfs_inode, em, extent_thresh,
+-					      newer_than, locked))
+-			goto next;
++		if (!do_compress && em->disk_bytenr != EXTENT_MAP_INLINE) {
++			const u64 end = btrfs_extent_map_end(em);
++
++			if (end >= i_size_read(&inode->vfs_inode))
++				goto next;
++			/*
++			 * The next iteration starts at @end. Keep the reference
++			 * even for a hole so we don't search the tree twice.
++			 */
++			next_em = defrag_lookup_extent(&inode->vfs_inode, end,
++						       newer_than, locked);
++			if (!defrag_check_next_extent(fs_info, next_em, extent_thresh,
++						      newer_than))
++				goto next;
++		}
+ 
+ 		last_is_target = true;
+ 		/* Allocate new defrag_target_range */
+@@ -1062,6 +1056,7 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 		cur = btrfs_extent_map_end(em);
+ 		btrfs_free_extent_map(em);
+ 	}
++	btrfs_free_extent_map(next_em);
+ 	if (ret < 0) {
+ 		struct defrag_target_range *entry;
+ 		struct defrag_target_range *tmp;
 
-diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 8516227c01fe..5d20a98f2446 100644
---- a/fs/btrfs/dev-replace.c
-+++ b/fs/btrfs/dev-replace.c
-@@ -962,7 +962,7 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 	} else {
- 		if (scrub_ret != -ECANCELED)
- 			btrfs_err(fs_info,
--				 "btrfs_scrub_dev(%s, %llu, %s) failed %d",
-+				 "dev_replace from %s (devid %llu) to %s failed %d",
- 				 btrfs_dev_name(src_device),
- 				 src_device->devid,
- 				 btrfs_dev_name(tgt_device), scrub_ret);
 -- 
 2.56.1
+
 

@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777576;
-	b=3y2JmGvRMp3MXdg/2y3csSX9NpgYvSSfLBQKE+jlUuuJ9pHjJcnG0qC7DeeUjqs9JRwF
-	 See40JQd+vCjvvi4U2hMzPECJFBTs02gN3A5Q5WDTIl2nP6OlZDTnB5/usI2jcd2NqyVX
-	 IYJXGzDhrd3/8wIYOJA7G43gXALR0UqeSqJQ451xulCOTVqp418w6CoMw1d8qxuV+7m0x
-	 XS8LBcIFe3OigT19Or+/JSrXEwI1ht18IbkJ4KNoj4NJr2bBlr2A0IseOVVJFi1R7IqCg
-	 M/TLxlD8wyhqOaAMKRYiQqYATlMYbdW9QouWZI1px65H3T2qqhXCcy+ATTpHq6l8TAw==
+	t=1797780103;
+	b=HB9z0WxMkbw5+uMsRpKMmh/fe2BEWfpUxbo1pay3zsw9fN27KLbfEZ6QK+pRKPyawDdF
+	 J2f/VGcdfxrHSUJfRPiN+p1itGzBMF2XaKp/38YTtr3FDjAy1w+ZGWnt/MM3SDj8KID2v
+	 DtnVzKRC3/hPV4blhMpwknMfBT/fknFGXq7SEb8FVvzFZlgaqRwql/qWdPzsK0CLsOCqp
+	 gU/z3unkEJd9cs5leS4wjlW7VM9oroOKlo6pZhi4PYHnwKPXO1pQA3vLztjNL+K5IANza
+	 kzO7KOwBjR/B9tdHvtx6m4COIt7lOVbkW9Lw1pnWxsw5nSKh0EZZbDOV8rDfvqnrLYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
-	b=LdmJIQ92LJecjZjQDheNoViFy4hv0uF0fqXtinvsats6m79j8OjLCyToubhn4qL2PqoE
-	 WWu3Xjg/nC5EsSyWCLLRBGGT06LyZVh40ODI89vIwwq5lBZEbWyZ1/w5zMgEuJWWQi7OT
-	 Pi3VnXLN78GdwWuUi4NTn8v/v1a0dS3bSkm1ifsemnENLzecFBLMVB5yTLV4dLfZgU8ZB
-	 kTDQDERUlV2J9BY2u8G1k2XzGJkFe99fiZjpY2D2BLJI2SbqriF3nbYC7VDR6Vl6LT1vv
-	 ZULRdWcgj5tY40IC32K3onJME3eCbZnZeGY2ypNW79MGRXurP/DKPoWTnLtsjoK1BMA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+oPPCyU/EK75l2SdS7ATsoz3NX/98wMQis6XGIBdUfk=;
+	b=Bt4Zvk3UIz5D10EXy0mIKkgdNqmlawHH2fkjH1ipV2VzkUgFJsWFTGhtIwsPNOJUs7gA
+	 5wPEJ566MUYxFGWaI+AEP6XuMykfbboAm9oWma2ATy12lgJFqQ0ZUs4yftEIR3uVL94Vr
+	 MSj063gAPYYW9LdVqlOO64W081H7F+ZO80adaUfcZqDBiY6TamzX6ouMmFtV6Olkm92QV
+	 +fGXOvdIU6RkVHC+tTbOT5bO5rWX5xneAn91HtZOBNUoPWD666PbNF3AMBnDVdHQ/kcLz
+	 94zAOyM6/1NOCVZ/V/KJ+uLsRgeeaPu9E2LZF52sBcBbsJ82i+BH+iqBalGRqsiR2gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQaogpRv;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ycfmdDkM;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD682606A32F
-	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 14:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD682606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510D6606A33B
+	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 15:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510D6606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQaogpRv
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso123349f8f.3
-        for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 06:39:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ycfmdDkM
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ccca948203aso1476576a12.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 07:21:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797777574; x=1798382374; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
-        b=GQaogpRvNP5HvtRsWVpUK9BYRF8SIeAFyftQlOaTaWwsiKygiuMKNL5PVQ+cO5qQpf
-         4fEE6fJ5QHhIlUiqzH/mBzsjXxMKX2rCq10fjgFw6wHO8L90p172qg267P9eDclAt4i9
-         RD04jsq9WxeDjbj1wQg2lvQwf6dIQOt8z6NHy5iN65TmbgYFRTR4Z32hRgZ6PLSm3Yvr
-         qUkx9ugCOYt5YOLMjrQDQAaOO9Eh8n6WG4eP35gPw/rUsvgwll6TJXV01GjTdcZ7RQGo
-         8o8YIQ2BcjA88sAdZ715N4dZJRkq/ut9EKseVV6y8p+hyPPtEF5LGpZT0w7s4SWzsPQ5
-         Becw==
+        d=gmail.com; s=20260707; t=1797780102; x=1798384902; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+oPPCyU/EK75l2SdS7ATsoz3NX/98wMQis6XGIBdUfk=;
+        b=ycfmdDkMsb8uR26KhLm3GerAQNCNI8jbJ5hAtc5HRy6vu7StLtRgPujd5piQNqgpue
+         8EPvd4kCukOUkr+PhFo/xC0g0m0yDbpbi5jZ7Ql+NZLaMPwOHEPBKFft0TzAV+TB93nB
+         RfePMwR6gppbKPKiK3GmaEaSP1w+WY4+YyE0AEvegn/sCnB7vGcLU0luluLdJeFLXO5P
+         JzZ5n7Pkhul/3PJDwTCMebMd9uwtb7RXGaWf6MqAoDUg7EWp8AhYfwEZiL/uzIR0tcN2
+         s1n/Umx5FI/EpoYj6bHWMAeqi7NSlcAc83s7prDQXfcODazkcqHwHvzUDibbeUWIt+nJ
+         3UrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777574; x=1798382374;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZAbDj6xs+/WfFjokubln7uKN5Ly7sZLpC1L9ErZGG7s=;
-        b=peETz0pqUSBgP8T8J//D5Vm07wN312E0BTD3kxYZwNWqjRNvMuBkBNugBX+8xAQXid
-         LOgh8jngDXNPdz74VxL72WskzsI0uWyLXSsFW3RLoORiAHvTqAs035Z1ZsAMqIUj27+p
-         GvDd7r4dHoJG6UkDe/kGFPenbyHVPMpq7f5f2/o2xPjqS0KoPf6hlqqZDlSJqkdXDR8i
-         FGmKXNHOG3m+wWLARtdfg79OhcFB0S65SRZKHVjTepPsrQoeFvhADyoomqC2xSCQL2wM
-         t49EMNKcNy/1zooA8UjOLcqNRDC5b4Z6dnx9GjJdaP/wrdyLmDBlp6YIV7MArWu0gfKz
-         GkVQ==
-X-Gm-Message-State: AB4q+uEk8LrwS5TLNcyb4ufai9cdcsjJQ/KODjt0x42CjqIzG8NtzkYj
-	P1MMJ9+1wnoyDzSg4/Wyciec98MBRLmE8fr2Qh4L1s8Y0UJC7mdVps/4
-X-Gm-Gg: AZFdTZchGqgohwaLWh5doCSu9kQK1ZABNblCdGCZyEEKo+UFh28R42bWF0lDQERbtzd
-	d4qT+8okFlEcvE0VRdldCLZ8zigKcfaSJBgt9Ip/Fd32w8NFYyzn1PChdln5uqjQ29nn4GwkGfP
-	K3dALIUv0HbJsNUgrYFhIlCyNNSrOdtrvSp4AbXPfJ099ZEufj/EgzmDbuJFV5i5rNP3mdX6cHA
-	puNtH/yAba4hQqBbs2IhX9V6DbL1q435iKxYjj2yZESf30o6m2Bwws+sfM1hSppfp39IYGqYz4F
-	EYmREzgOkzgqscUCP4N6V6j7+ZXO6Z8cTVLyz9OLviBMtEZKT7O3xlxLos8+jwKHUtU0chtRsUv
-	IJ0yomvGZRZ/sR53uV5N5LF7NbtHP4/uBHKb4z3eCugzleCUNlJXnml60Mdk8xie9FptQIcnUne
-	Rpe5suztZB/wTk28KnTIsghcAgYeM/lgAMUKY5LN8A0GwZutTqq1NFiVkmen9wXZ5vVP9o2+VsH
-	/FrtVJL7+WnAus0SKDk684sXswx0TwJGZZ6/7tM0gXaRzR2DCFjmUJg3PANAgGqImrKK1wP1Fqv
-	UMZtn1hhlWiSSI4ZHGNqlZ284hNhlHuIeK4g8dsJLPu+FjYI6ChrOg6ysQX60n+YsQjZuBBOHCX
-	/WHSczPZqBcTVpIJ3hd0WkkXLrI6S0YD3pr68yEfMASM=
-X-Received: by 2002:a05:600c:4e52:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdb28ccf43mr72732095e9.30.1797777574028;
-        Sun, 20 Dec 2026 06:39:34 -0800 (PST)
-Received: from Arbeitszimmer ([2001:9e8:db20:1100:ea35:878b:3ab4:9833])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm141336405e9.14.2026.12.20.06.39.33
+        d=1e100.net; s=20260707; t=1797780102; x=1798384902;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+oPPCyU/EK75l2SdS7ATsoz3NX/98wMQis6XGIBdUfk=;
+        b=jDmMYlJpqIiNhXnp+i2lav7kCnbQXCvQBiGzU9erw1opFKHMWkB1vizkYnW+IaUN03
+         xhFcvqXhl50rdbGoZ6mqj7RwajgHYeqmhDGh8VsOGFTJPZszrVW9F2oqqeMyJuAhmsDI
+         3AXDFCa45rhO378bOIBKkAcXBsske0n4yg5rPFGwnk3OXJRrY4rkRr3S7yO63zwR/vir
+         ApQmQJzmsd9anZajZ/RT1s3oihhrVxS4XOWi1o1N8CnZzFWjHEzsjJXWWhW5Bcg5JSkk
+         u1G7rY0oJMlF2scat7oFe24v6MYprncMD3YSd/hoZIpz1XSIPKuRv/69ASF5ihEK2M5Q
+         z9bg==
+X-Forwarded-Encrypted: i=1; AL+hErG7ntZbPY84xzyXs4Vpfn8E8qGK5Vb6xmqXIz88LEt21yVPweHrnZsoUzP0Wv91BlicabBehl8ApuT87Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF09obOwh+QQlUMIOmlfD/WI2clMWzBcp2u68ArWci7ZP+h6IPl
+	zPh+Gm/lKxPQJ731hlqg+77l4CzBBk/I7ipvQVBorApH26GI4CrdR3UBx2x9ng==
+X-Gm-Gg: AZFdTZcuxKI6B+AQQNAldz/h5OtjnhBc/cSweo0sakDqiFKE5em2/RY6+md2pGrBD3P
+	ENIQ8q0Dpn7LcrEQd0KKFq69oxkFqkbc7GKnxk8exbZNXcVcQkk1Eyk3jOl/d0Ek1QEPZlrU7rZ
+	1gEbFhf1yP/K48IGyREfvXEylhA8SIcmKm4fneO06xxi3IEBxdeSfB1M0myKJl7oAf4q9SOqyGY
+	habaBiK4CwmoMSNfE0+olMuvcZis9d9G7TLY2sAQmnzIPbMBf2JsAlgc1kiH4rJc07RhOivy3VP
+	ArcuxCzjBmL5TtJ+maWSGbBcmjMMyWzBXj1ynarBlXgIL3R5PTlA1aUV7VVBuo4GHggpxxdLtjo
+	ONwY+QP1Rm5Qmp7Qr64SdcXXFf/Wc46dfodD3hdvIkqCf+CIsn1DXCzQZJ5wb6a7gNU0WAcoGWz
+	w2ZlrOiZoqGUTZqBOivSIqHPcJPfu2Snkvd8z9nd/nQ7n4pQ3IfpEtG/QLN845BUNSZrHoZNRvu
+	0L1ALIDeEKRaB+iyn6M2nk5qW1VY3n22O/ljKgFQPseJHQizEKiuhVcdcDGe1UAlaldzC6oZ32/
+	fC/X6WqrsXxOZesQMLy5rWA8PK+GIp2kwo1+JTUqqM/DeUfnZTo=
+X-Received: by 2002:a05:6a20:10e1:b0:426:56f3:90a with SMTP id adf61e73a8af0-42cb399a957mr3810809637.2.1797780102451;
+        Sun, 20 Dec 2026 07:21:42 -0800 (PST)
+Received: from thangnn-ASUS.. ([2a09:bac5:d435:e6::17:33e])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d363218sm3635262a12.29.2026.12.20.07.21.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:39:33 -0800 (PST)
-From: Christoph Berliner <caberliner@gmail.com>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Cc: linux-btrfs@vger.kernel.org,
-	Qu Wenruo <quwenruo.btrfs@gmx.com>
-Subject: Re: [RFC 00/15] btrfs: RAID5 with RAID stripe-tree (zoned + non-zoned)
-Date: Sun, 20 Dec 2026 15:39:32 +0100
-Message-ID: <20261220143932.243156-1-caberliner@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260619090211.497100-1-johannes.thumshirn@wdc.com>
-References: <20260619090211.497100-1-johannes.thumshirn@wdc.com>
+        Sun, 20 Dec 2026 07:21:42 -0800 (PST)
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+To: syzbot+6931616d57696102d8aa@syzkaller.appspotmail.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [syzbot] [btrfs?] WARNING in __add_block_group_free_space
+Date: Sun, 20 Dec 2026 22:21:39 +0700
+Message-ID: <20261220152139.129510-1-ngocthang2710.1999@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6a791c94.01d0871a.3a0d52.009a.GAE@google.com>
+References: <6a791c94.01d0871a.3a0d52.009a.GAE@google.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -98,130 +97,83 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============7944767558308866269=="
 Content-Transfer-Encoding: 8bit
 
---===============7944767558308866269==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+The -ENOSPC comes from find_free_extent() skipping block groups of the
+old profile while a SINGLE -> RAID0 conversion is stuck on a full
+device, although they still have free space. Testing a last-resort
+fallback to block groups of the same type with at least the same
+redundancy.
 
-Hi Johannes,
+#syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 
-I tested your 15 patches on top of 9e37d187e1 (btrfs tree, 30 June
-2026) in a VM with KASAN, using three and four non-zoned loop devices,
-data raid5 and metadata raid1c3. I did not test zoned.
-
-With all devices healthy I already lose data. map_blocks_raid56_write()
-sets stripe_offset to 0, and btrfs_submit_raid56_write() then uses the
-column start as the physical address. A write that begins in the middle
-of a 64K column lands at the start of the column and overwrites what is
-there. A 4K file followed by a 64K file get stripe tree items with the
-same physical address, and the 4K file is lost. I assume zone append
-hides this on zoned devices, but that is a guess. The small diff below
-fixes it in my tests.
-
-The second problem looks like a design question, and the diff does not
-address it. On non-zoned devices the parity still goes to the fixed
-geometric location. When a later transaction writes into free space of
-a full stripe that already holds committed data, the new stripe set
-starts from a zeroed parity buffer and overwrites the old parity, which
-then covers only the new data. Two 64K files with a sync after each are
-enough: with the device holding one of them missing, that file returns
-EIO. No crash is needed, and classic raid5 passes the same test.
-
-With the diff and two later fixes from for-next applied (890e2e8ea110
-and 7b735b3f53), a random write load still lost 2 to 5 of 28 files with
-one device missing. When only full stripes were written, nothing was
-lost, which fits Qu's suggestion in this thread to avoid partial
-stripes.
-
-Is the plan for non-zoned to only ever write full stripes, or to
-allocate a new location for the parity? And is there a newer version of
-the series I should test instead?
-
-A reproducer is attached (repro.sh). The analysis, the diff and the
-script were made with the help of an AI assistant (Claude).
-
-Thanks,
-Christoph
-
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 3211f00538..2b4f6e919b 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -7315,9 +7315,23 @@ int btrfs_map_block(struct btrfs_fs_info *fs_info, enum btrfs_map_op op,
- 		 * RAID56 write with RAID stripe-tree needs to split the write
- 		 * on the stripe boundary.
- 		 */
--		if (io_geom.use_rst)
--			*length = min_t(u64, *length,
--					BTRFS_STRIPE_LEN - io_geom.stripe_offset);
-+		if (io_geom.use_rst && op == BTRFS_MAP_WRITE) {
-+			const u32 offset = (logical - bioc->full_stripe_logical) &
-+					   BTRFS_STRIPE_LEN_MASK;
+diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
+index 9b0a5c6b96f3c..834b7a4977172 100644
+--- a/fs/btrfs/extent-tree.c
++++ b/fs/btrfs/extent-tree.c
+@@ -3766,6 +3766,30 @@ enum btrfs_loop_type {
+ 	LOOP_NO_EMPTY_SIZE,
+ };
+ 
++/*
++ * Allocations normally only use block groups of the wanted profile. Once that
++ * profile is out of space and no new chunk could be allocated for it (e.g. a
++ * profile conversion stopped on a full device), fall back to block groups of
++ * the same type that are at least as redundant. Otherwise we fail with -ENOSPC
++ * while the space_info still reports free space, and abort the transaction.
++ */
++static bool can_use_other_profile(const struct btrfs_block_group *bg,
++				  const struct find_free_extent_ctl *ffe_ctl)
++{
++	const u64 type = ffe_ctl->flags & BTRFS_BLOCK_GROUP_TYPE_MASK;
++	const struct btrfs_raid_attr *want, *have;
 +
-+			/*
-+			 * map_blocks_raid56_write() maps the full stripe and
-+			 * clears stripe_offset. The data column is submitted
-+			 * on its own here, so it has to start at the offset
-+			 * inside the column, otherwise it overwrites whatever
-+			 * is already stored at the start of the column. The
-+			 * parity is always written for the whole column.
-+			 */
-+			for (int i = 0; i < nr_data_stripes(map); i++)
-+				bioc->stripes[i].physical += offset;
++	if (ffe_ctl->loop <= LOOP_ALLOC_CHUNK)
++		return false;
++	if ((bg->flags & type) != type)
++		return false;
 +
-+			*length = min_t(u64, *length, BTRFS_STRIPE_LEN - offset);
-+		}
- 	} else {
++	want = &btrfs_raid_array[btrfs_bg_flags_to_raid_index(ffe_ctl->flags)];
++	have = &btrfs_raid_array[btrfs_bg_flags_to_raid_index(bg->flags)];
++	return have->ncopies >= want->ncopies &&
++	       have->tolerated_failures >= want->tolerated_failures;
++}
++
+ static inline void
+ btrfs_lock_block_group(struct btrfs_block_group *cache, bool delalloc)
+ {
+@@ -4682,29 +4706,12 @@ static noinline int find_free_extent(struct btrfs_root *root,
+ 		ffe_ctl->search_start = block_group->start;
+ 
  		/*
- 		 * For all other non-RAID56 profiles, just copy the target
-
---===============7944767558308866269==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="repro.sh"
-MIME-Version: 1.0
-
-#!/bin/bash
-# RST RAID5 on non-zoned devices: two reproducers. Run as root in a throwaway
-# VM: it detaches all loop devices. Needs btrfs-progs with --enable-experimental.
-D=${D:-/tmp/rst}; M=${M:-/mnt}; mkdir -p $D
-
-setup() {
-	umount $M 2>/dev/null; losetup -D; devs=()
-	for i in 1 2 3; do
-		rm -f $D/d$i; truncate -s 1G $D/d$i
-		devs+=($(losetup -f --show $D/d$i))
-	done
-	mkfs.btrfs -q -f -O raid-stripe-tree -d raid5 -m raid1c3 "${devs[@]}" >/dev/null 2>&1
-	btrfs device scan >/dev/null
-	mount ${devs[0]} $M
-}
-fill() { head -c $2 /dev/zero | tr '\0' $3 > $1; }
-check() { cmp $1 $2 && echo "$3: OK" || echo "$3: LOST"; }
-
-echo "== 1: write at an offset inside a data column, all devices present"
-setup
-fill $D/a 4096 A; fill $D/b 65536 B
-cp $D/a $M/a; cp $D/b $M/b; sync
-umount $M; mount ${devs[0]} $M
-check $M/a $D/a "case 1, file a"; check $M/b $D/b "case 1, file b"
-btrfs inspect-internal dump-tree -t 12 ${devs[0]} | grep -A1 'RAID_STRIPE '
-
-echo "== 2: second commit into the same full stripe, then lose one device"
-for lost in 0 1; do
-	setup
-	fill $D/a 65536 A; fill $D/b 65536 B
-	cp $D/a $M/a; sync
-	cp $D/b $M/b; sync
-	umount $M; losetup -d ${devs[$lost]}; sleep 1
-	btrfs device scan --forget
-	for i in 0 1 2; do [ $i = $lost ] || btrfs device scan ${devs[$i]} >/dev/null; done
-	mount -o degraded,ro ${devs[2]} $M
-	check $M/a $D/a "case 2, without devid $((lost + 1)), file a"
-	check $M/b $D/b "case 2, without devid $((lost + 1)), file b"
-done
-umount $M; losetup -D
-
---===============7944767558308866269==--
+-		 * this can happen if we end up cycling through all the
+-		 * raid types, but we want to make sure we only allocate
+-		 * for the proper type.
++		 * This can happen if we end up cycling through all the raid
++		 * types, but we want to make sure we only allocate for the
++		 * proper type and with enough redundancy.
+ 		 */
+-		if (!block_group_bits(block_group, ffe_ctl->flags)) {
+-			u64 extra = BTRFS_BLOCK_GROUP_DUP |
+-				BTRFS_BLOCK_GROUP_RAID1_MASK |
+-				BTRFS_BLOCK_GROUP_RAID56_MASK |
+-				BTRFS_BLOCK_GROUP_RAID10;
+-
+-			/*
+-			 * if they asked for extra copies and this block group
+-			 * doesn't provide them, bail.  This does allow us to
+-			 * fill raid0 from raid1.
+-			 */
+-			if ((ffe_ctl->flags & extra) && !(block_group->flags & extra))
+-				goto loop;
+-
+-			/*
+-			 * This block group has different flags than we want.
+-			 * It's possible that we have MIXED_GROUP flag but no
+-			 * block group is mixed.  Just skip such block group.
+-			 */
++		if (!block_group_bits(block_group, ffe_ctl->flags) &&
++		    !can_use_other_profile(block_group, ffe_ctl)) {
+ 			btrfs_release_block_group(block_group, ffe_ctl->delalloc);
+ 			continue;
+ 		}

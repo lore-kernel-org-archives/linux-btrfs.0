@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797766262;
-	b=q3skkCeRA7Olkx4DSrosmC3UwzSGTfT5U3yP9fFFmuWCQQF7AcDciFDE8Sqffuf5/0Er
-	 6J8dy3h4xO1Ao6ASOzAC0yCPs7m1MmMa0qsbqTI7kE6gL1mHqFAV1nJ/gCV5di/EzT873
-	 bK7X8K/ZfCsjsJvb1THIEpKvynDzfM4pLc44v56HIlRlj5tt/0B1MKp47bd1VNR8KJ7ZK
-	 7FuwHD7DDJC4MlWz25YrxhEIIOrA9OBGQGDz2gx9EY4oc0fCa4m5PQD3NRUVUgygUhsve
-	 Hvd1juXSLuZkjyCDp63ExOi1MNKvBfnc1+dtj2rCy4nGj1a4Ngw4sBWDsBTQ5Ic01tA==
+	b=G7I142wKDyfIJ9hKf7czpRQlYshPS1VTV+pzPSofFI5nOB/gOToLNN/CZamoHwWPyNcv
+	 bdfM4AZye565X+1V8fQE0ZmgViPk85oeWtDJj/0yoc5S39+7Rbx/M6JT8nnxvsxW0SBfl
+	 i6FvCgfXS3Ott5Cm/v4u7p8Z9rBCYUnAmL3cURBL5LWjvnOv77bR1+sO8od2Exl6YQqkv
+	 UQdf6G5WbwL7xDBfn1KjIBjma7HVDMPvcYU4LiArnP5NS0BgARBMi0JLRmsotYGyRyhkv
+	 zu9Vs3UKR7xIeG/ecFE4rM8VRDb2ajpqyLzs9oYlTK6sW1VwQmRwMzul37w3BMv9soA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797766262;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZJ+rtBk6Lfc9aOCI+nPmmN2U8XWRRMLaqkNg/Kc59Qs=;
-	b=G2Rr3LvAaC8CvJw1yHAbujxvYDXjEvak9sFe+1XC+Sh41m3FNpGuNlkpyAwB60v1eGmL
-	 xc2c9M3jB0gl7HaQIavd+UxobEor/IMy4FH2TpunQbOk0ROy9jgbO0kJbyvL2vTwB7nLf
-	 WKlZdlI8gcbyVXYObbYeJ9T8IpQJXTGMYTr1g9PSB47lbOnk5wg6ZWyutvIAdhE9REHmX
-	 Dh+cj2g3vpHx5yJkUH0SzxkzaxPEAly8kHvJXLIeWO6173OBRlRjTY6M7tWrkUKBBrGKT
-	 jghuHNuJYKRWwu5Te3g9cU4u9qLLOxAT4dN5o7OrLcsxgHI7L45g+UwjRZJoSZVlL0g==
+	bh=XnHLCMm4/PNEOQ/qRfMSF5Lr0xaeXIWgjRtpvMUWyB4=;
+	b=C/Q8/BrFZLiZrGPSSLNLS8XWkxMGCOCmXIjm7JswniCRly5jXRtUpODDx5Mj2qAC3pa1
+	 fyx31x5OM9UIPihSbKKnpevf2gXiDDp+pGE7as4qKcE2arouXU/SkohFlsA0frJG3gsI/
+	 CBBShCq6hEkQN5+QSC1YeJ+NxfaIgIjfvwXdCdGUlO/dkuEYvWvq1+zBUY8qfUOxDSvlg
+	 NtBTrO+4rYs50sNVf9z6t0/fNAi6zzt8sUE0Pl+cuU6QopODT6wZna5gO48dSMs6lrRIO
+	 70P+M/TLa5SbxeCn0wxCdqUrEZx/Y28PdBIkXHvkKOi+xRVn3mg+DsWisMMb7aB+evA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh8myNS+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyDdXZW6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69603606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75340606A336
 	for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 11:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh8myNS+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyDdXZW6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797766262;
-	b=CI9a10U3P7F8w8eksZjPPYQ8WvBLoSkz6hK76A4XomED3B4tDn9WY3htiOeDexm98il0
-	 E5kVFHLzcArbSKPpEdsFpuFKq6Sef6otakW4r00cjT2XbP4403erBMlVX8cIRHnMWcwOV
-	 j8vEXAR+ZzhB5W9yJ8D5kyUjlKZP5AwFeCXROKEnqJABotb3NExAsfBrwDGB4pKjEq5TS
-	 jIbqYEyDgB0ebVeWVaNJ5gGF4dQ0wWuGRGN8ZWr/qzBHRB4z1mxLhl+FrbTBKvoKTTkP3
-	 kspyX0sxFAYZJoBTngD7tIBQNSYmIaiw/xOx8L9QHiAvdO+Nb5ZlLrzx/pJKW4cfGLw==
+	b=vExB4Ue+cqiCZJ13z7HR3dELdwTx1kUiZwYx8QknwARqP8p/jMPsipoJEAggLoYcQgoe
+	 uEHMjp6EeRb3pQeFijF0CQPFXRKMK3Tkdg76PROHoYPc6TDtRCoBLVAJFLf7z1m9fxpbx
+	 UZ/SlZdguTLGs5J03BYB8+JDkzXTxtLKmcy5DPSTaUkpwjAPFo6/EX9E7p1mMxZ6ZsYFh
+	 Froz1ZfG+HiToWwfuYe+6X6pXwOPTEC8pK+jN/ZnpgboKFkIrI+pUzGmPJXMa/IXpQkuF
+	 g5RgJN1coqonr9l/6ePtROveH9JG/VSNkB79XmajZ4fwenTdG/1V6CzIoWdvnw8X5kw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797766262;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZJ+rtBk6Lfc9aOCI+nPmmN2U8XWRRMLaqkNg/Kc59Qs=;
-	b=EWu5smIW0vyo/bdyl8P/fWpifSHrbSUeoBHCbtOyofJneRCzCyfwWJ3siuQhFzFpinPN
-	 xWy5pXG32sjcJqGikftH98lU2shdHOS48svXRjOW1nOtst6h9c2j2iFsbTp3wARZo5KMf
-	 m0cNUAHZp6pdn5CuKU3ejrPfzE8avcu9qou1FJu/ZrfXy2Je9AMUtwYQLEVzXg6LMsXQy
-	 tImrXcsBiJSM/Rou50D6QczfBcOih3C2VCHcQAUsZcnwUOy+aQasDgpaPkVzRZVWnbXvE
-	 sBIBXu/8SeFseeyxmlSj9TKJ8cRZnPx9lKfzdroow/Xkr7RqyDwH66Ske6tBe/VRF/A==
+	bh=XnHLCMm4/PNEOQ/qRfMSF5Lr0xaeXIWgjRtpvMUWyB4=;
+	b=Z1sKkdzR61YqFjDK0r9+RrUZ65s3c6A/BTig2uHG3dIsfKUlBq0u03mqHicWDtyCnLWR
+	 v5mBZ2uJnA8qTIrJyIv6F0Mbjz7RlNd3ms4FxT4xI4YrHNFTgqfaaPCxP/pD0dbQr2jDq
+	 ctxuqPYS83+5Kro91VJSNnIS6sV12m48cqSXQWJkLK4gRWtCqjjVFq6KNGO4XBKqDykvU
+	 Izr4oduQ3r3JUfpX2RrwOdow0P0T9TKmJlcrQRXMwLob7vKmrU5F4gPBAWf4EvRpEMT62
+	 JjHj3507mpLXL5k2r2xNSIz2/gyYEgNU5b1KF04v96nmFb7wV+UfbCdTLn3//GzYBMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A7B931F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 655E11F000DB;
 	Sun, 20 Dec 2026 11:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797766262;
-	bh=ZJ+rtBk6Lfc9aOCI+nPmmN2U8XWRRMLaqkNg/Kc59Qs=;
+	bh=XnHLCMm4/PNEOQ/qRfMSF5Lr0xaeXIWgjRtpvMUWyB4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kh8myNS+Ia5/JiagSqDk/Ke0NA3mF5cIT78VZLVs+A4kcn3pksN1QN1U+B0V/5gtq
-	 RXy8/XKuotiv7G8hb+NgUpP34WjvW+Q10vF0Ft0w0qHY+ZlWBG8npCh8hC4veZnCmD
-	 MUlNnwqYYNQgyMeirfwrqwvV6DguBvHlpKOKfWKtHysez7foDg4SNseF3Z+Slc0wrV
-	 ZUujpCdwu+CYuhFDajDmjjsxAKgCdrm3g7yX5gGrUlXQJ8EViBK/ds5FEBqdMY7CGL
-	 Kx1HH7oe7nqAKiK8+pd3beGH50EIItpdOaLLRJu8OzXIeYu6i9iO9t+m8o0pyB+g4J
-	 /Pq413mFumjkA==
+	b=DyDdXZW6UMith9S1/Xd7+DQs9gMQa/5mpNIfsKk2Z9GrkeiRuxTSOKWP1YASNgsyn
+	 p9RQZQfZoqV6Jss4ld9ND1jB/FvvGIhee2fUVJF3bKdLIWSItE3LxP5Peug/KW7lyT
+	 s6ejVQfVJNw6vqp04rRcWmFVUH1DRMuw4Vaxo5dw1NSR2g4+SGIemIiaKmxAEV+dLk
+	 5BSo7Oj/qIIzgaO3x58wfm66sa9/dM/n5JQumtXuTlf5NMmGEqahVuk5R6YoRXD6pY
+	 wPkiqcwwflT0pGokQBO1xvwIVqV07iFadc56TPN7v7OlrNnv4FGdjP8lX4CF1J8khi
+	 3mu5dngA0ZDxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BDF255C90;
-	Sun, 20 Dec 2026 11:31:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E27DC55C8C;
+	Sun, 20 Dec 2026 11:31:00 +0000 (UTC)
 From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 12:30:57 +0100
-Subject: [PATCH 3/3] btrfs: send: reuse the clone source leaf for
- consecutive extents
+Date: Sun, 20 Dec 2026 12:30:56 +0100
+Subject: [PATCH 2/3] btrfs: send: reuse the last clone source inode and
+ path
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-perf-btrfs-send-clone-source-v1-3-471cfc8a64a4@gmail.com>
+Message-Id: <20261220-perf-btrfs-send-clone-source-v1-2-471cfc8a64a4@gmail.com>
 References: <20261220-perf-btrfs-send-clone-source-v1-0-471cfc8a64a4@gmail.com>
 In-Reply-To: <20261220-perf-btrfs-send-clone-source-v1-0-471cfc8a64a4@gmail.com>
 To: David Sterba <dsterba@suse.com>
 Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797766259; l=4058;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797766259; l=7145;
  i=peder.bergan@gmail.com; s=kernel-contributions;
  h=from:subject:message-id;
- bh=Ay48BveLcb8iRxemqFGx7BBWQZKHlzmdcdsc6U20nDk=;
- b=gyDMTiFaQHthIRbGzR0MiJDu720Kaz+/5zh2mEOKvt6lsGjhV1osPoifKinpkwrO9LdWNb48P
- tRh/meGjaQfA9WzOr5x4UreYxnVTy6LurPHGydI2R1goczlQh4xs8Lc
+ bh=cJPLluHW+Z4xUnb12j380cVjHm1EomxW9ZO9ok2m0ok=;
+ b=zxQIsICVhk51F7xu0vRkoIkBEC52XyhWwVXdI+220Bq0Ne+kUaQk1XOr7mn1beJ62/CUZyZQn
+ nszd7SZCqKvCM4PUAJN4ptaGbSLCK8CskN9sn8dU79eWmtcz8Vi0RAZ
 X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
  pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
 X-Endpoint-Received: by B4 Relay for
@@ -106,115 +106,223 @@ Content-Transfer-Encoding: 7bit
 
 From: Peder Bergan <peder.bergan@gmail.com>
 
-When successive clones read consecutive file extent items from the
-same source inode, clone_range() searches the tree and copies the
-same leaf for each item.
+Each clone of a fragmented file looks up the source inode item to
+check its size. For clones within the send root we look up the same
+item again for its generation. For external roots we also resolve
+the source pathname from scratch for each clone.
 
-Keep the path from the previous lookup. A search with need_commit_sem
-leaves a private copy of the leaf with no tree locks held. Release it
-when the cached inode or commit root changes.
+Keep the size and generation returned by the first lookup. Match
+the root and inode number and check the commit root address and
+generation before reuse. Limit reuse to committed generations, since
+a new commit root can be published before writeback completes.
 
-Use the next slot only when its key exactly matches the source inode,
-type and offset. Otherwise fall back to the full search, including the
-previous slot check for an extent covering the requested offset. Keep
-the existing checks on extent contents, source size and how far the
-receiver has progressed when cloning within the send root.
+Resolve the source path on demand and reuse it for the same external
+read-only source. Keep resolving paths within the send root on every
+clone because the receiver may have processed renames in the meantime.
 
 Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 ---
- fs/btrfs/send.c | 43 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 5 deletions(-)
+ fs/btrfs/send.c | 102 +++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 79 insertions(+), 23 deletions(-)
 
 diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
-index 6daf6a2f3d1c9f..d1e38bf0f41a47 100644
+index d991bf4ea02264..6daf6a2f3d1c9f 100644
 --- a/fs/btrfs/send.c
 +++ b/fs/btrfs/send.c
-@@ -94,6 +94,7 @@ struct clone_source {
- 	u64 root_gen;
- 	u64 size;
- 	struct fs_path *path;
-+	struct btrfs_path *extent_path;
+@@ -85,6 +85,17 @@ struct clone_root {
+ 	bool is_send_root;
  };
  
++/* The last inode used as a clone source, shared by successive extents. */
++struct clone_source {
++	struct btrfs_root *root;
++	u64 ino;
++	u64 inode_gen;
++	u64 root_bytenr;
++	u64 root_gen;
++	u64 size;
++	struct fs_path *path;
++};
++
  #define SEND_MAX_NAME_CACHE_SIZE			256
-@@ -5758,6 +5759,8 @@ static int prepare_clone_source(struct send_ctx *sctx, const struct clone_root *
  
- 	if (src->path)
- 		fs_path_reset(src->path);
-+	if (src->extent_path)
-+		btrfs_release_path(src->extent_path);
- 	src->root = root;
- 	src->ino = clone->ino;
- 	src->root_bytenr = start;
-@@ -5767,11 +5770,37 @@ static int prepare_clone_source(struct send_ctx *sctx, const struct clone_root *
- 	return 0;
+ /*
+@@ -311,6 +322,7 @@ struct send_ctx {
+ 	struct btrfs_lru_cache dir_utimes_cache;
+ 
+ 	struct fs_path cur_inode_path;
++	struct clone_source clone_src;
+ };
+ 
+ struct pending_dir_move {
+@@ -5226,36 +5238,39 @@ static int send_clone(struct send_ctx *sctx,
+ 		      struct clone_root *clone_root)
+ {
+ 	int ret = 0;
+-	struct fs_path *p;
++	struct fs_path *p = sctx->clone_src.path;
+ 	struct fs_path *cur_inode_path;
+-	u64 gen;
++
++	ASSERT(sctx->clone_src.root == clone_root->root);
++	ASSERT(sctx->clone_src.ino == clone_root->ino);
+ 
+ 	cur_inode_path = get_cur_inode_path(sctx);
+ 	if (IS_ERR(cur_inode_path))
+ 		return PTR_ERR(cur_inode_path);
+ 
+-	p = fs_path_alloc();
+-	if (!p)
+-		return -ENOMEM;
++	if (!p) {
++		p = fs_path_alloc();
++		if (!p)
++			return -ENOMEM;
++		sctx->clone_src.path = p;
++	}
+ 
+ 	ret = begin_cmd(sctx, BTRFS_SEND_C_CLONE);
+ 	if (ret < 0)
+-		goto out;
++		return ret;
+ 
+ 	TLV_PUT_U64(sctx, BTRFS_SEND_A_FILE_OFFSET, offset);
+ 	TLV_PUT_U64(sctx, BTRFS_SEND_A_CLONE_LEN, len);
+ 	TLV_PUT_PATH(sctx, BTRFS_SEND_A_PATH, cur_inode_path);
+ 
+ 	if (clone_root->is_send_root) {
+-		ret = get_inode_gen(sctx->send_root, clone_root->ino, &gen);
+-		if (ret < 0)
+-			goto out;
+-		ret = get_cur_path(sctx, clone_root->ino, gen, p);
+-	} else {
++		/* Paths in the send root depend on the receiver's progress. */
++		ret = get_cur_path(sctx, clone_root->ino, sctx->clone_src.inode_gen, p);
++	} else if (!fs_path_len(p)) {
+ 		ret = get_inode_path(clone_root->root, clone_root->ino, p);
+ 	}
+ 	if (ret < 0)
+-		goto out;
++		return ret;
+ 
+ 	/*
+ 	 * If the parent we're using has a received_uuid set then use that as
+@@ -5278,11 +5293,9 @@ static int send_clone(struct send_ctx *sctx,
+ 	TLV_PUT_U64(sctx, BTRFS_SEND_A_CLONE_OFFSET,
+ 			clone_root->offset);
+ 
+-	ret = send_cmd(sctx);
++	return send_cmd(sctx);
+ 
+ tlv_put_failure:
+-out:
+-	fs_path_free(p);
+ 	return ret;
+ }
+ 
+@@ -5709,6 +5722,51 @@ static int send_capabilities(struct send_ctx *sctx)
+ 	return ret;
  }
  
 +/*
-+ * Searches with need_commit_sem leave a private copy of the leaf and no
-+ * tree locks. When cloning consecutive extents, the exact source key is
-+ * often in the next slot. Otherwise do the normal search, including the
-+ * check for a covering extent in the previous slot in clone_range().
++ * A run of clones often uses the same inode. The source roots are pinned
++ * read-only throughout send. Check the commit root too, so that a change
++ * between lookups invalidates the cached information. Sample its identity
++ * before the search to avoid attributing old results to a newer root.
 + */
-+static int find_clone_extent(const struct clone_root *clone, const struct btrfs_key *key,
-+			     struct btrfs_path *path)
++static int prepare_clone_source(struct send_ctx *sctx, const struct clone_root *clone)
 +{
-+	struct extent_buffer *leaf = path->nodes[0];
-+	int slot = path->slots[0] + 1;
++	struct clone_source *src = &sctx->clone_src;
++	struct btrfs_root *root = clone->root;
++	struct btrfs_inode_info info;
++	u64 start;
++	u64 gen;
++	int ret;
 +
-+	if (leaf && slot < btrfs_header_nritems(leaf)) {
-+		struct btrfs_key next;
-+
-+		btrfs_item_key_to_cpu(leaf, &next, slot);
-+		if (btrfs_comp_cpu_keys(&next, key) == 0) {
-+			path->slots[0] = slot;
-+			return 0;
-+		}
++	down_read(&root->fs_info->commit_root_sem);
++	if (unlikely(!extent_buffer_uptodate(root->commit_root))) {
++		up_read(&root->fs_info->commit_root_sem);
++		return -EIO;
 +	}
++	start = root->commit_root->start;
++	gen = btrfs_header_generation(root->commit_root);
++	up_read(&root->fs_info->commit_root_sem);
 +
-+	btrfs_release_path(path);
-+	return btrfs_search_slot(NULL, clone->root, key, path, 0, 0);
++	/* A newly published commit root can still be waiting for writeback. */
++	if (root == src->root && clone->ino == src->ino &&
++	    start == src->root_bytenr && gen == src->root_gen &&
++	    gen <= btrfs_get_last_trans_committed(root->fs_info))
++		return 0;
++
++	ret = get_inode_info(root, clone->ino, &info);
++	if (ret < 0)
++		return ret;
++
++	if (src->path)
++		fs_path_reset(src->path);
++	src->root = root;
++	src->ino = clone->ino;
++	src->root_bytenr = start;
++	src->root_gen = gen;
++	src->size = info.size;
++	src->inode_gen = info.gen;
++	return 0;
 +}
 +
  static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
  		       struct clone_root *clone_root, const u64 disk_byte,
  		       u64 data_offset, u64 offset, u64 len)
- {
--	BTRFS_PATH_AUTO_FREE(path);
-+	struct btrfs_path *path = sctx->clone_src.extent_path;
+@@ -5716,8 +5774,7 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
+ 	BTRFS_PATH_AUTO_FREE(path);
  	struct btrfs_key key;
  	int ret;
- 	u64 clone_src_i_size;
-@@ -5795,9 +5824,12 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
- 	    len == sctx->send_root->fs_info->sectorsize)
- 		return send_extent_data(sctx, dst_path, offset, len);
- 
--	path = alloc_path_for_send();
--	if (!path)
--		return -ENOMEM;
-+	if (!path) {
-+		path = alloc_path_for_send();
-+		if (!path)
-+			return -ENOMEM;
-+		sctx->clone_src.extent_path = path;
-+	}
+-	struct btrfs_inode_info info;
+-	u64 clone_src_i_size = 0;
++	u64 clone_src_i_size;
  
  	/*
+ 	 * Prevent cloning from a zero offset with a length matching the sector
+@@ -5746,11 +5803,10 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
  	 * There are inodes that have extents that lie behind its i_size. Don't
-@@ -5833,7 +5865,7 @@ static int clone_range(struct send_ctx *sctx, struct btrfs_path *dst_path,
- 	key.objectid = clone_root->ino;
- 	key.type = BTRFS_EXTENT_DATA_KEY;
- 	key.offset = clone_root->offset;
--	ret = btrfs_search_slot(NULL, clone_root->root, &key, path, 0, 0);
-+	ret = find_clone_extent(clone_root, &key, path);
+ 	 * accept clones from these extents.
+ 	 */
+-	ret = get_inode_info(clone_root->root, clone_root->ino, &info);
+-	btrfs_release_path(path);
++	ret = prepare_clone_source(sctx, clone_root);
  	if (ret < 0)
  		return ret;
- 	if (ret > 0 && path->slots[0] > 0) {
-@@ -8356,6 +8388,7 @@ long btrfs_ioctl_send(struct btrfs_root *send_root, const struct btrfs_ioctl_sen
+-	clone_src_i_size = info.size;
++	clone_src_i_size = sctx->clone_src.size;
+ 
+ 	/*
+ 	 * We can't send a clone operation for the entire range if we find
+@@ -5992,7 +6048,6 @@ static int send_write_or_clone(struct send_ctx *sctx,
+ 	u64 disk_byte;
+ 	u64 data_offset;
+ 	u64 num_bytes;
+-	struct btrfs_inode_info info = { 0 };
+ 
+ 	end = min_t(u64, btrfs_file_extent_end(path), sctx->cur_inode_size);
+ 	if (offset >= end)
+@@ -6014,11 +6069,11 @@ static int send_write_or_clone(struct send_ctx *sctx,
+ 	if (end != sctx->cur_inode_size)
+ 		goto write_data;
+ 
+-	ret = get_inode_info(clone_root->root, clone_root->ino, &info);
++	ret = prepare_clone_source(sctx, clone_root);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (clone_root->offset + num_bytes == info.size) {
++	if (clone_root->offset + num_bytes == sctx->clone_src.size) {
+ 		/*
+ 		 * The final size of our file matches the end offset, but it may
+ 		 * be that its current size is larger, so we have to truncate it
+@@ -8300,6 +8355,7 @@ long btrfs_ioctl_send(struct btrfs_root *send_root, const struct btrfs_ioctl_sen
+ 			fput(sctx->send_filp);
  
  		kvfree(sctx->clone_roots);
- 		fs_path_free(sctx->clone_src.path);
-+		btrfs_free_path(sctx->clone_src.extent_path);
++		fs_path_free(sctx->clone_src.path);
  		kfree(sctx->send_buf_pages);
  		kvfree(sctx->send_buf);
  		kvfree(sctx->verity_descriptor);

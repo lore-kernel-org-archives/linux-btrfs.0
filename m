@@ -1,64 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875418;
-	b=arnpj1WwdJn70m0AfXvjLVfYy4ELQzz9mp1kzbDK5eqgUqjYNsQlO9wQ9tX8Y6Xd1KTJ
-	 8+QA9eSWYv9J8oiQl8UJsCEArIDlncWsS8VRGRpJloZbT756YmUo00g1L/lRoHIj9WxTx
-	 SrQhCYlg/C3oZCbUVaful9c7A93JmDX3sEzkvC5nh8eq4ht5UcOlRT8bv7fmsh/QXyqxB
-	 MwNb9zIx9Yo1IqFeSleWTMRDECEQ9SBkEY7n9cCzZMnOOI/sJhEp09E61p60z66AW4l+L
-	 n9TNYKVtXa6HIPLRIUpG2423Zyw9hXADeFvZXEWogliYMakEJce3wzpxZtAcwBSktqw==
+	t=1797875429;
+	b=4tBnxEyPl4SBa98Fp2KnZVQt08LxxqfS9e1kva+aJF3tpSvjpkLutd7qyab9G9a24s1F
+	 l7jJC8n8T/PT1qEm4x8LeFeyvnf+Zu8oXTghhW03fAJHcEjz7eCRmOELq3GKOLPFhu+tL
+	 2LxN8m/sq5Uxm8nYdcLhwvNe1Hvlia+whKtvDCNIPExtdQy8lPbejbfulpd9PnKr2zcKq
+	 XjDN76lOw/DgUpnnVRO7V1O57YT4ClNRP+LfkidaDCY1UXh0pasHIP/U3AtWLpZXHFM6G
+	 5nlIUR0Mp8K4cpZTWwpQE9+qPJTHZvlKVbQ1o64OqBeLjvGRjhdWBuSdS9IHn/qcdVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875418;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=XuLGr7Hl682UKGitohQzV2PUj8bcVfdyNctGBkMhX00=;
-	b=RVnMwx6mIB7V7ENUV6a8gLjfA4r6ggcw0yxnNc/cmbc7FFEeHbcplKdIE/vdt9LSXvNj
-	 GGzxdTQV9DEZkq1ABf5yj6R5Z5ACURFLVu4ueLEiANmiWVFpGjBBH8jJpdvcqmRh0lb4l
-	 lSp46zKfDAaQeAjNqBpXdKP0jU06xu2vyVkAn1nvTx9969/fq51eURxjOEBb3R9dL/hh3
-	 2pGgSq/iSLCItHsCZJUyWA0Rl8O9HA50S7sWHO45g9F6i43SdLx5CbRITKoD18N8YiDia
-	 vvS11fw2rPttCvOGbvHUiBSN7Ri7Vx7W+ObEBSjRQjzXPd8p3hAx9JGtdaZge4zZu0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875429;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=C4VzTbXow5c5SKQQi7JAE/vxF4FcuXZFbiKaPnA1FEE=;
+	b=EXVDf/29Uy2Zg0Y8vZ0NIv/ZPX517zoyYW1sOWXvvVWvtJC2PdkAlopFVB1yGSHzNYMt
+	 PxlRYAsoITAqnm3izfG1rRvnKwU5kbiQ8nu1eCa3Bvr4kdV01ig84eoo6tidKit5nLXhl
+	 lFACdQkz+d69Yh3Jqj2bHvKCIGUU5+XTtfvuXSgAq3ZHCpJolHZrmka7wBCiQdF9sDEIP
+	 Y7tjQyHQqe4+QP310brrH6uAm57m1Vm8XIk5PDk/933We2gKLN5zbTBExfR/UrR26Vw3t
+	 u4IX4IEL9nRP4mPIhQv5evoHEpetd1idX8iCibSw49SRkNhkT8zj9LefhO4kV7bkfig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gv6MSaM5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=MgKjAeWl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Fe4M4CZt;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2381A608ECA7;
-	Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D14460DAA2D
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 17:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D14460DAA2D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gv6MSaM5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1441F000D9;
-	Mon, 21 Dec 2026 17:50:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875418;
-	bh=XuLGr7Hl682UKGitohQzV2PUj8bcVfdyNctGBkMhX00=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gv6MSaM5oKRx9aWRm3s5c9DsDdcQFzbuz6/OyOqYTc+b5dr5aZ0J+9hT9mtyh3AZe
-	 Gf09nb8tBGaKwF6h0xzY59tCodHGHb2UeZ7/8u+BvF4xr4pVewnPhX1+yjqpPPJc4N
-	 Ow3sFox7cPMc/zywffF1+0nFuiuJkusBHQOyeTxk+xNjKB8bhZSBaCra5ZBQYMTkJL
-	 3GgIr+ZS8XABNncutR9MVuS8O7mLYP1UoQdHgUBcyHQ7JXid7ruj4mbh1UoI13Vg41
-	 4HChq/23CP1EsagzItYR3duLVrLtTU+OHhFm41Njrs2S51BiGp+DXtaGRnRXjnrUu7
-	 i6qh2/a8GA4Ew==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	xavierbachmeyer182 <xavierbachmeyer182@protonmail.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Daniel Vacek <neelx@suse.com>,
-	David Sterba <dsterba@suse.com>,
-	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: use kvmalloc() for b-tree split_item()
-Date: Mon, 21 Dec 2026 12:08:44 -0500
-Message-ID: <20261221171316.1184659-1209-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=MgKjAeWl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Fe4M4CZt
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 7CBE5EC0974
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 12:50:28 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Mon, 21 Dec 2026 12:50:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1797875428; x=1797961828; bh=C4VzTbXow5
+	c5SKQQi7JAE/vxF4FcuXZFbiKaPnA1FEE=; b=MgKjAeWldgGoFjosI+6MQAO4ih
+	udgLeXuLC9Byhp8WralmvtJFcqmLo22YvvKgulKDUjew+CGXOUB8A6cAj8o3OGoj
+	7jr5QUbVlqXFNmppX3wTQGfAsT60Rw8JJ6QglZ3jY4YHNj7Nlg4ZVc6YiDZTnxz0
+	ug1LlQhtmZ+99UIJhDxtol/vx5mtgVbjqWu8abA1JyXIxJhzCgF01Ly9g2EVm5Vq
+	qqaSb3JhKGOBWfVvNLjDZxjvC3dM06SgITimWh9kkiyP+AHJqo2Q2ilPBDx/+Ix0
+	W3Qvb7oOGfW8TvuAd2MtLwfqaqw6sUHMioBhR24UzPEiP1X87VHJB5NIEfvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797875428; x=1797961828; bh=C4VzTbXow5c5SKQQi7JAE/vxF4FcuXZFbiK
+	aPnA1FEE=; b=Fe4M4CZtZLSguuy25/PUKVwdXvb2ZqP3g03xkWonsA5cV4a+pnm
+	XNXqFQN/EmisfQHx+2sa97j5ccYACLazvXWnHuLAmKTPlHcW/ljXi45zrUv5NtSL
+	E6gBbtf2wx0wZ5vXCNGT/5o5ltpjQ2kqL7ibtBRe3UT10/OeNIQ3zUkgWQIebDi3
+	PqE4ZTNrlp0nhfu4SJHtMM99dPyhBkKUHtF6yFMvrx964YnL7mQ83HQyQCqRIZWM
+	q3uLowgrFp6n1cskEH2HaOqabBz5bn19wafYN9PON2egfENXW4Yl4eZLITVurFcz
+	HQLU96Fwdw7zEwaK5y+S7cnzNMobC41q06A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797875428; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:XgDeE1XKpSKKRqZJJj5ub4Msm3Ews8jA/sOGBBoz8OMXlq6
+	kaNFrsCtfARB3MsqpCtrSh5SiGftbyRa2LWDoCbv4htNgGLREN3Wwqb7aa/YX9DW
+	xgGNLuYn84EPJNHPwPr3bW9/g6UOLl0LhBKlJPfcO/+usXj539BOtfF7fpLr8jhF
+	SoMoGHNJK0y74yvbh0DX42rCfBmKnin+92MYKyEr/CJ2VygDkxnPIs7OP2cuYuc1
+	BGDx5FkvZsMNf6FIYyBHwugKpX/SCkTtgxoE9hIO1EayF5cuOiZrb8sYB3UBNuJy
+	/khk1G0GHj30yTJPf0gjyQFvRZp7F8/n1a/O63w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vt60T7Jn0ZmzFt4D/SNoreM7AVS1VYNM5/DfbVfFyOM=:X1UC7VnPnYd2llkRS9uKQFh60X6W+WRROObiAUrSRXI=;
+X-ME-Sender: <xms:5GYpa_XHTHMGIQN3vPmjo-dNTok5MlO_89S4qGGnHqgbcYkrTe-8Eg>
+    <xme:5GYpa9ngxremldXxjmbPRpQZhLa6rBSQoqglRkgwXewQTxq9dtEIJfF52hSTEzGXY
+    2d2CsJ0G1v0EQ0Y4z1CdVkj8wVCrhNUzmfrpbVNYHAYbq46_G3S>
+X-ME-Received: <xmr:5GYpa5CoBZgW1KUbbJ8VvMwcgdG_pMOWAvg9l6TzwhQSgD7WqYvmeg3g>
+X-ME-Proxy-Cause: dmFkZTF/fCleaUU2RwPyRA3XW+FYhupzYLNbI1YQVSe8MJgyMbqgIPBPb4nfxUd//7OnDp
+    AicAYslRi7dV5trZxvhDm5BIn5AkiEXrufoAT3d6yIPpxwPQU0yupEHipm92l5PEfr3OSf
+    mEz5U4EapBkNcdm/sJV14CX9HsZTFTsUj53DF0oJtx303+gI5v5Wwkjbc3lqqd6+GFKRG3
+    ZhWfikFstAjSD0nEDy5cI9orfnrlgkoe24AfAm8ER24IXRYBxvX6l6yLHbigmj/4fFRn5n
+    BFCCdfVnnEQtHtsexc8YUKNuVexfG/QwLx7/B08r1WFm1usLgqie6ulN8zhmLalmwFTgJs
+    pGduQ/Rl1eMtfRV5z8hi/utQyDe94JWjKliHFBGYGuayLWKBGGgAVs6OxE3Xy4vME/gJQC
+    o7BQc+sqxoSW0p+p13KpYF7Ei0rdaTqju2hp9AKlSbhD6W7sWDxpGlULsjKFZ33Akgjvyn
+    pwCB2+ox1wPwF62L3+7+EZ3aZ8ktPp5WBxRK6pzg7Esn+tMek/dYfXkGkh01TMo9Jd2cfc
+    sT9uoPHdKwPRN0Vr36uDge9iP5PXDULD7W5wnYZua4R/zcNW9tPawcf43LujbmQ80ndOaZ
+    LVWx3nr9oRBWvXAhdB1FL8a0TxwCID8q+h+q0Z7QVElz5CcZ9uxy5RhtgW3A
+X-ME-Proxy: <xmx:5GYpa1dudDyi4ehG9D98T3s5kAhGJd2TV8Z-RsDQDYSWFyieWge3zA>
+    <xmx:5GYpa8Kir2xlXckOyVjyXQNYu8vKCpNNK14OJYT9ukUiqjh-WMvTlg>
+    <xmx:5GYpaweEcvf1k4u3v4dzZEGiB7ekac2dqynICSPdl40Vy8MrLdLTzw>
+    <xmx:5GYpa70zaeKSdPePc3QlCaLGdCCbdRfDNA7tBPVo1rc1Aa0CpmzTxA>
+    <xmx:5GYpawAZliGTpo4AaF7D2fofASy-Qkgmripy-aWQQixeD3z8Uro3RWm->
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 12:50:28 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
+To: Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org
+Subject: Re: [PATCH 0/2] btrfs-progs: check: detect and repair special
+ files' size and nbytes
+In-Reply-To: <cover.1797548657.git.wqu@suse.com>
+References: <cover.1797548657.git.wqu@suse.com>
+Date: Mon, 21 Dec 2026 09:50:57 -0800
+Message-ID: <87v74mwmim.fsf@bur.io>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -68,291 +121,31 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Qu Wenruo <wqu@suse.com>
+Qu Wenruo <wqu@suse.com> writes:
 
-[ Upstream commit b2ba99cf6f7ba3cd53fe6bb1b24a4c8cc5d74ba7 ]
-
-[BUG]
-There is a bug report that the kmalloc() call inside split_item() failed
-with the following call trace, and triggered a transaction abort:
-
-  kworker/u69:8: page allocation failure: order:4, mode:0x40c40(GFP_NOFS|__GFP_COMP), nodemask=(null)
-  CPU: 3 UID: 0 PID: 1154528 Comm: kworker/u69:8 Not tainted 7.0.2 #1 PREEMPTLAZY
-  Workqueue: events_unbound btrfs_async_reclaim_metadata_space
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x47/0x60
-   warn_alloc.cold+0x67/0xec
-   __alloc_pages_slowpath.constprop.0+0x9bf/0xed0
-   __alloc_frozen_pages_noprof+0x1ac/0x1c0
-   ___kmalloc_large_node+0x9d/0xc0
-   __kmalloc_noprof+0x17b/0x1f0
-   split_item+0x9e/0x2e0
-   btrfs_del_csums+0x285/0x400
-   __btrfs_free_extent.isra.0+0x6de/0x12b0
-   __btrfs_run_delayed_refs+0x522/0x10c0
-   btrfs_run_delayed_refs+0x4d/0x1d0
-   flush_space+0x34d/0x4e0
-   do_async_reclaim_metadata_space+0x89/0x1d0
-   btrfs_async_reclaim_metadata_space+0x44/0x60
-   process_one_work+0x145/0x230
-   worker_thread+0x185/0x2e0
-   kthread+0xca/0x100
-   ret_from_fork+0x14e/0x200
-   ret_from_fork_asm+0x11/0x20
-   </TASK>
-  BTRFS error (device dm-3 state A): Transaction aborted (error -12)
-  BTRFS: error (device dm-3 state A) in btrfs_del_csums:1053: errno=-12 Out of memory
-  BTRFS info (device dm-3 state EA): forced readonly
-  BTRFS: error (device dm-3 state EA) in do_free_extent_accounting:3168: errno=-12 Out of memory
-  BTRFS error (device dm-3 state EA): failed to run delayed ref for logical 1202913873920 num_bytes 274432 type 184 action 2 ref_mod 1: -12
-  BTRFS: error (device dm-3 state EA) in btrfs_run_delayed_refs:2247: errno=-12 Out of memory
-
-[CAUSE]
-The kmalloc() call is to allocate a buffer to store the full item.
-However as shown in the above call trace, the order can be high (4), and
-since we're using GFP_NOFS, it's impossible to reclaim memory by writing
-back dirty pages.
-
-When there is no physically contiguous memory left, such high order
-allocation can easily fail, and if such kmalloc() happens in a critical
-path we can trigger a transaction abort.
-
-[FIX]
-Instead of kmalloc(), which requires physically contiguous pages, use
-kvmalloc().
-
-There is no special requirement for physically contiguous pages here, we
-just want virtually contiguous memory as a buffer.
-
-Reported-by: xavierbachmeyer182 <xavierbachmeyer182@protonmail.com>
-Link: https://lore.kernel.org/linux-btrfs/250decb0-d940-4fe6-9b54-d06e1b293a1b@suse.com/
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Reviewed-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-**Recommendation: backport this to 7.3.6.** It is a two-line change that
-stops a high-order allocation failure from aborting the transaction and
-forcing the btrfs filesystem read-only.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `btrfs:`; action is "use kvmalloc()"; it fixes a
-  kmalloc failure in `split_item()` that causes a transaction abort.
-- **1.2 Tags:**
-  - Reported-by: xavierbachmeyer182 (a single user report on kernel
-    7.0.2).
-  - Link: the linux-btrfs report thread.
-  - Reviewed-by: Johannes Thumshirn, Daniel Vacek and David Sterba
-    (btrfs maintainer). Signed-off by Qu Wenruo and David Sterba.
-  - No Fixes:, no Cc: stable, no syzbot.
-- **1.3 Body:** it includes a real trace. An order-4
-  `GFP_NOFS|__GFP_COMP` allocation failed in `split_item()`, called from
-  `btrfs_del_csums()`, called from `__btrfs_free_extent()`, called from
-  delayed refs in the async metadata reclaim worker. The result was
-  "Transaction aborted (error -12)", then "forced readonly", then more
-  ENOMEM errors in `do_free_extent_accounting()` and
-  `btrfs_run_delayed_refs()`. Root cause: the buffer only needs to be
-  virtually contiguous, but kmalloc asks for physically contiguous pages
-  under NOFS.
-- **1.4 Hidden fix?** No, it is an explicit fix for a reported failure.
-
-## Phase 2: Diff
-
-- **2.1 Scope:** `fs/btrfs/ctree.c`, +2/-2, all in `split_item()`.
-  Single-file, surgical.
-- **2.2 Before/after:** `kmalloc(item_size, GFP_NOFS)` becomes
-  `kvmalloc(item_size, GFP_NOFS)`, and `kfree(buf)` becomes
-  `kvfree(buf)`.
-- **2.3 Bug type:** allocation failure under fragmentation. Any ENOMEM
-  here aborts the transaction, so the filesystem goes read-only.
-- **2.4 Quality:**
-  - The buffer is used only with `read_extent_buffer()` and
-    `write_extent_buffer()` (memcpy-style). There is no DMA and no need
-    for physically contiguous pages.
-  - There is one allocation and one free, so the pairing is complete.
-  - kmalloc with `GFP_NOFS` could already sleep, so there is no new
-    context problem.
-  - Regression risk is very low.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the `kmalloc(item_size, GFP_NOFS)` line comes from
-  459931eca5f4b8 (Chris Mason, 2008-12, v2.6.29). The bug is present in
-  every tree.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Related commits:**
-  - The mainline commit is b2ba99cf6f7ba and is part of v7.4-rc1.
-  - Sibling, independent kvmalloc conversions exist: 0d8c05fe050ab
-    (tree-log `overwrite_item`), 883a1a260cf84 (`uncompress_inline`) and
-    0f2cb9a9e95f3 (zlib/zstd workspaces). None of them is a
-    prerequisite.
-- **3.4 Author:** Qu Wenruo is a core btrfs developer.
-- **3.5 Dependencies:** none. `git apply --check` of the upstream patch
-  against v7.3.6 succeeds cleanly. `split_item()` in HEAD differs from
-  origin/master only in these two lines.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig` matched a single revision: v1 "[PATCH] btrfs: use
-  kvmalloc() for split_item()" from 2026-09-08. The thread holds the
-  patch, Daniel Vacek's R-b, Johannes Thumshirn's R-b and David Sterba's
-  reply. There are no NAKs.
-- Sterba's reply covers trade-offs, not objections:
-  - "For order 4 we don't have other options."
-  - With 16K nodesize on 4K pages, the vmalloc fallback "comes with its
-    own cost and failure modes."
-  - "What plays in favor for us is that the allocations are short
-    lived."
-  - He then added his own Reviewed-by and merged it.
-- **4.2** Recipients were linux-btrfs and the maintainers, who reviewed
-  it.
-- **4.3** The report is one real-world user on 7.0.2 with a full trace
-  (it is in the commit message).
-- **4.4** Standalone single patch.
-- **4.5** `lei` searches for stable-specific discussion came back empty.
-  That check is limited.
-
-## Phase 5: Semantic analysis
-
-- **Callers:** `split_item()` is called only by `btrfs_split_item()`,
-  which is called only by `btrfs_del_csums()` (`fs/btrfs/file-
-  item.c:1068`). That call site aborts the transaction on any error
-  other than -EAGAIN.
-- **`btrfs_del_csums()` callers:**
-  - `extent-tree.c:1983` and `:3170`: delayed-ref head cleanup and
-    `do_free_extent_accounting()`, i.e. every data-extent free.
-  - `tree-log.c:967` and `:4734`.
-- **Reachability:** any unprivileged user deleting or overwriting data
-  on a csum-enabled btrfs reaches this path. The failure needs memory
-  fragmentation plus large csum items.
-- **Callee check (this tree):** `__kvmalloc_node_noprof()` in
-  `mm/slub.c:7000` first tries kmalloc with direct reclaim stripped. For
-  sizes above `PAGE_SIZE` it then falls back to
-  `__vmalloc_node_range_noprof()` with the caller's flags. There is no
-  restriction against `GFP_NOFS`, so the fallback works here.
-
-## Phase 6: This tree
-
-- Tree is v7.3.6. The buggy line is at `fs/btrfs/ctree.c:3946` and the
-  fix is not present.
-- The patch applies cleanly.
-- No other fix for this bug is in the tree.
-
-## Phase 7: Subsystem
-
-- btrfs is an IMPORTANT filesystem and is actively developed. The
-  affected code has been unchanged since 2008.
-
-## Phase 8: Impact and risk
-
-- **Who is affected:** btrfs users whose csum items are large. Order 4
-  means items over 32K, which in practice is 64K nodesize on 4K-page
-  systems. With the common 16K nodesize this is an order-2 allocation,
-  which seldom fails.
-- **Trigger:** freeing data extents under memory fragmentation.
-- **Failure mode:** transaction abort, then the filesystem is forced
-  read-only, with the rest of the transaction lost. Severity is HIGH,
-  because the system loses availability of its filesystem.
-- **Benefit vs risk:** the benefit is moderate to high for affected
-  users. The risk is very low: a 2-line allocator swap for a short-lived
-  scratch buffer.
-
-## Phase 9: Synthesis
-
-**For:**
-- A real user report with a trace on a recent kernel.
-- The failure is severe (forced read-only).
-- Trivial fix, three reviewers including the maintainer.
-- Clean apply, no dependencies, and the bug has existed since v2.6.29.
-
-**Against:**
-- Mainly hits non-default 64K nodesize setups.
-- Sterba noted possible extra cost from the vmalloc fallback on 16K
-  nodesize, a performance concern rather than a correctness one.
-
-**Unresolved:**
-- No stable-list discussion was found, and the `lei` search was limited.
-
-**Stable rules checklist:**
-1. Obviously correct and reviewed: PASS
-2. Fixes a real bug that users hit: PASS
-3. Important (transaction abort and forced read-only): PASS
-4. Small and contained (2 lines): PASS
-5. No new features or APIs: PASS
-6. Applies to this tree: PASS (clean `git apply --check`)
-
-No exception category applies; it qualifies as a plain bug fix.
-
-## Verification
-
-- [Phase 1] Read the full upstream commit b2ba99cf6f7ba (`git show`).
-  Tags and trace match the candidate. `git describe --contains` places
-  it in the v7.4-rc1 merge window.
-- [Phase 2] The diff changes exactly the alloc/free pair. I read
-  `split_item()` in this tree and the buffer is used only through
-  extent-buffer copy helpers.
-- [Phase 3] `git blame`: the kmalloc line is from 459931eca5f4b8 (2008).
-  `git diff HEAD origin/master -- fs/btrfs/ctree.c` shows that inside
-  `split_item()` only these two lines differ.
-- [Phase 3] `git format-patch -1 b2ba99cf6f7ba | git apply --check`
-  against v7.3.6 succeeds.
-- [Phase 3] `git log --grep=kvmalloc origin/master -- fs/btrfs/` found
-  the sibling conversions; none is required.
-- [Phase 4] `b4 dig -a` found only v1. `b4 dig -m` saved the thread, and
-  I read the review replies: two R-bs plus Sterba's trade-off note, no
-  NAK.
-- [Phase 4] `lei` searches for stable discussion returned nothing
-  (UNVERIFIED whether that is complete).
-- [Phase 5] `git grep`: the only caller is `btrfs_del_csums()` (`file-
-  item.c:1068`), which aborts the transaction on error.
-  `btrfs_del_csums()` is called from `extent-tree.c` and `tree-log.c`.
-- [Phase 5] Read `__kvmalloc_node_noprof()` in this tree's `mm/slub.c`:
-  it falls back to vmalloc with the caller's gfp flags for sizes above
-  `PAGE_SIZE`, and nothing rejects `GFP_NOFS`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The buggy kmalloc is
-  present at `ctree.c:3946`.
-- UNVERIFIED: that only 64K-nodesize setups realistically reach order 4.
-  This comes from page-order arithmetic and Sterba's remark, not a test.
-
-**YES**
-
- fs/btrfs/ctree.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
-index 8fe330d81b8ff..fef0e49dd9188 100644
---- a/fs/btrfs/ctree.c
-+++ b/fs/btrfs/ctree.c
-@@ -3943,7 +3943,7 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
- 	orig_offset = btrfs_item_offset(leaf, path->slots[0]);
- 	item_size = btrfs_item_size(leaf, path->slots[0]);
- 
--	buf = kmalloc(item_size, GFP_NOFS);
-+	buf = kvmalloc(item_size, GFP_NOFS);
- 	if (!buf)
- 		return -ENOMEM;
- 
-@@ -3981,7 +3981,7 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
- 	btrfs_mark_buffer_dirty(trans, leaf);
- 
- 	BUG_ON(btrfs_leaf_free_space(leaf) < 0);
--	kfree(buf);
-+	kvfree(buf);
- 	return 0;
- }
- 
--- 
-2.53.0
-
+> Inspired by the tree-checker patch, now add detect and repair ability
+> for both btrfs-check modes, and a new test case for it.
+>
+> Unlike the kernel tree-checker, which has to add an exception for log
+> tree, in progs we can address both size and nbytes.
+>
+Reviewed-by: Boris Burkov <boris@bur.io>
+>
+> Qu Wenruo (2):
+>   btrfs-progs: check: add detect and repair for special files
+>   btrfs-progs: tests: add check case for special files with non-zero
+>     size/nbytes
+>
+>  check/common.h                                |   6 ++++
+>  check/main.c                                  |   9 +++++-
+>  check/mode-lowmem.c                           |  26 ++++++++++++++++--
+>  .../.lowmem_repairable                        |   0
+>  .../default.img.xz                            | Bin 0 -> 1948 bytes
+>  5 files changed, 38 insertions(+), 3 deletions(-)
+>  create mode 100644 tests/fsck-tests/078-special-file-size-nbytes/.lowmem_repairable
+>  create mode 100644 tests/fsck-tests/078-special-file-size-nbytes/default.img.xz
+>
+> --
+> 2.56.1

@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797888112;
-	b=uqDQnkC0iXtWd7J3Ngl9jI/lB2+NeqRwR3KZ72r/X+RhqQWJnE8rxD4dEalNWuN47guj
-	 W0/DEoCQ0AC9AIJOZmmeMaE7f+ISCWIk5GYB7RDEWvenQZ6WKkOif+6fIX+mOrEuu9UkZ
-	 jeChZ4yhvTSrCGkOSRQKlOz3rmeeyqIF61xjQ16RnBKMGvXpBl/jADx2f1uX1a902xpC5
-	 zyTuUbyTGfmdK0zCwMxwukYWHQCvoWllT2TC9JSHj4ID/DmuJLoSXZ46UnYlhVc48NupP
-	 NfeRUrUyLzACR42bXLxS+FfpZxpQSqCJv5rPeI9b4CvaqnY4hxiN5bg/l6OZy8N275g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888112;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FhHS3Du5v2himTXbFCH6aLMfpojfKeEK9xLf7RyHOgY=;
-	b=SNL9GUHWIcJCiSs5bsDLi0o1LPse7gMUb1lmoUQgwiHBn/tpJVYSSDSCT7Ye7r2RqjG2
-	 Wv4uT+ZgT8mTkY4iori2AaLs9PtkoEbb15v3vMk1jy+BzKIpgJuruSSnItX3ZouvfRFs+
-	 HZfXeyoi490WtY9tPP7VZJFBJ2F4Duej4DHlykwBznn+wiicydoY6ncrXfCkSMCyEq/t5
-	 0T3IRsReTs7Flw5VvSaOSPK24+y8vZBmggjHboaLvfgyfPOS4QuGLs89W9OfP6m5SJxJS
-	 nPAIiNgYTkbWusZ5gSw7AIsoC1p5H5qdM3yYi5Eujp9ud18eft5IcTVuuT9gARaEZjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAimQi8H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF03E606A681
-	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 21:21:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAimQi8H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797888112;
-	b=X/4vWUgkoE/9aQAUQFG7JPlhKgBYZHmYANJrBaa724B/FRblrKupm99r8Qbf02Toy8zy
-	 QihOXqv+h4gownUOk+hJ+cWZJdedJ+Yq2udjAiXeIinLxr5vc1b3kx9MfhYTw4pLgs0Hi
-	 l3Tf6jTPLUAQokFPpu8daHt/RXZihZhFGDR95ZbYgjQyiZSkAx8CLpuU7SNStXLVK+a7p
-	 +gESQkK0dPgCFbWrF1vn0dkbFhU6bG7OEu3kl4IjfjdWuH4jFskZPzgaCq7fIA0itn4CO
-	 WdPeRirzc0mgtKEsdS678cTphUzuWD8yn8EWILZKcjr/xfZ6IPiOQ8SoVGJFLW9xUXA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797888112;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FhHS3Du5v2himTXbFCH6aLMfpojfKeEK9xLf7RyHOgY=;
-	b=IiCIIJu4iFqKDKUfcLBnY3KenZ8sdYldFTGATwfWki9ENLeQlOABbuMImr6n1V34DI5p
-	 Q2Ys4iXmXg7G+4VxIsNd/oGcpF7IywfO46YRlkp6NutF6OFayQfBk/6YHglC9AF82yvid
-	 NkdduIAD8Bs8uFi2qaip9HDqoQlAK2dkhV1J5fQzinUO0DMTb63SuJ7ylVEAVsqAOU2xw
-	 tNt0Ez0WYndBKUJbNHZnJN7heM+Z0LR/p7VV9k3q3xN4HFb8fBdNn/TOba4SbQLYgmufn
-	 SaBJQ2rDokIpWeqmF2wlsb7b+GZJlx0HZNfD/oOOHNaPEiXZkZfzRgYAQn/t10tSIWg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797897418;
+	b=Pf1pIPGKUL3eF47nsC/QeD8z3k3uR2dlWabam9pj23gFLV2KYL7uywsUeqRPsEJg92+p
+	 zMY3jTZrSWIRNdmgd1YUJShFlha4YFabWaDYPz9dOIkpOOD2y/ONdYHhzBHDcIqe52Ksb
+	 xoNE9A1oGJHepvXJDKbtzvayxYehxozdKJDtuH4BIoy1jxGVurA7GArb4QlJHjRKNYZI7
+	 QhFpF4G/fuhwholbl+em4T7kJXAZ2FksBsYK/4OvE8Ommm0HREEr0aJESAqUTh5YXuvUP
+	 OltTwBSB8MqjLKzEjOPlapqr3EdFtXf319edTfgqBingZNlyooMRhAhEtlZTUxCvhUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+	b=Bk3A3vwH0YaIb4H1q7cTEFae65AJqsqLRyq57AyEBGsk5KoNIDW6QILzNHMHW9/GTAPh
+	 dMhEVCtVAEB6bT6gXziui0qAK6fXO8ATKf3mCtcHAj269tLPw0Rdy5o7N3eyxwTSdxCRy
+	 Y8GAPpIw1f/+ToIpIa61oEGxSDWkMhQBgl7+jADtG4Euy69dvScV6NRHs08DkvizpTetP
+	 BDkUBRtbeE8v883oR/VatlGZpx53GwZaxZNE9+dDRV+ra6BiwrSwdr39QLICcSN8tpn7j
+	 UNCxKVXPcwKBzerGC3HrKrLEXlDt64blL9q+l6tTUp5vmZDm3CIag7f2I9qNBDQSoWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9159B1F000DB;
-	Mon, 21 Dec 2026 21:21:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888112;
-	bh=FhHS3Du5v2himTXbFCH6aLMfpojfKeEK9xLf7RyHOgY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eAimQi8HHbfukXfFMdUFOENzSLy1GUuftqDKiFc9kSwFBYQ0Z3ux1EJsygHYzi72v
-	 7uNUAY05jXk3+jXwm6pCWoZfCS/9P0dgwjojz3OIpvNyzd0C87wMp4uDaOIKVpabub
-	 iA4BaVshBiRY+bF1UzDoLZWS2yyn9xJNvrKu8pfCznunngE0r/FJo9Bi3WmLpaBH9L
-	 EI7F9qJGRupN7N2WR/hnfYukhfIsahrbEhBpWMkHSyw+g1KyJ1opMRURAylLzZq964
-	 zsbfVk9sqBuGXTExHce4BtwXsclLcZSvToHD/Yp1Ath57W8p8qzGKsOyipa42mimJ6
-	 VLxfD0S5LW26Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 278BE5647A;
-	Mon, 21 Dec 2026 21:21:51 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 22:21:43 +0100
-Subject: [PATCH v2 3/4] btrfs: defrag: skip readahead until the first page
- cache gap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9B8606A338
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 23:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9B8606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-85a5455bd3cso137781a34.3
+        for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 15:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797897417; x=1798502217; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+        b=i4qP70kDRpWyE3tLfFyRf9eyEWAPiADcuxJrU5pe0/bR2Zt6ML9etn1ycTw6YzxCpm
+         Bp9ExYqtACf87q7vJEBbeqx8/2Pa9YMBsi2kVKy5xIr2lXC4dFJZv11oGd2mQ0/I5iYh
+         IL6miQ/9hhEUznnM9ptv9hsKPC9NX4P/ZPaYvmBWD5qlRiSzfD+H+T99UDicJzBd66+J
+         mOKKUyDdRBwpywjFirRn3VrhihzHCRqQUOmGQR/9LjbUc2TvgsnlL2/ECDygPoV0t0Zs
+         dcEvsi7xrYR8P25w03qZZqOMBSr+vwUy3qa/Y5NomrGt9V0NVVDPraZNsELz/6xkJxVz
+         x8mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897417; x=1798502217;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+        b=Yomzr90romxMeVki81N3UrZknI5dYI0rixSUE3DBUOYR3gL6xunfpPS6bsXHCtPFMl
+         MThdAvW5J5z2cfOgu81bGWcE6IfjE4R5w1DBjUGsLD7NvhDMN2B3I55DEisAIInilFjT
+         C+2QpyXYvCmGZ0Cx6hoLE7TCdkYF7ZKVi1tO1KrF6ZtGhAqzJE4k9Go4pFUXQ99HJu/L
+         ELVWZGaqw+pWowmCD2hV5s5ktC1TFd87C81v9wjzbA9l2Ax4ASOPE1UVCW0GHWgLFIuL
+         C22m3GNAwfoDKc2RHq42LZa9+SEi2idMKXxr+mMwAMW8hTYwCNmpUmqhZx2DAPVIBD+V
+         WIow==
+X-Forwarded-Encrypted: i=1; AL+hErEsD1jXEyjm07ueipATrJqV1dqbLCZCu89tL0tJ1+yGKMan8wp1CSTjclf0upLjDWIEHEBiU2CNu5RYyw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+/3uNvMjcqp/jnz1iqoUU7kXPwCGZR/grxVPEm1X+Q1IQDdDp
+	KB9JrAgaGI6K2UlbE3LJCfIR4xwYsLN6ePmTi5XvdO3qpazJ2B3BGIey
+X-Gm-Gg: AZFdTZeO3MXa9zFmk6aDzBoEGHGkTue0RwtE3X/W0teh7jBfbfqC/ymFyBGDgVd51pu
+	dVVBSXPfoYm/H+c1hr7j3xgrlbUAlPWuO29Fj0Ge4Q+y0mBaP4AOdvT9Vm1aZwU34RV3AvbdhPv
+	cCVxTmwXL/TrEDOHFAc7Tu9fvZ1dJWccpIfbbCasHXndBhbdRH/in03at0uI45YmPJ2gF3LbhsM
+	hJkdjtI0MX2mVgptsoiuOMRfTXmszUwjTw6sP1N/qs1ntupzhDDWWqHmfdKIBnBWTid3DsXGijN
+	LN3WFizrEB+YEFABNitQf5PupI97MoLoISDyKqtCqa4j4aDrbnXkwVaKv45PHhwDkqbX+C2iYvV
+	bgi3oiRmALOJ/A0kgvbQAhSZ8X8MviJeLNOUCm93zdHiQTo5v8FiiP91KSjlmzCBmS7i5nm6muz
+	vrMsNFgpA1t0SwjCSK50h/zOxhC73dmmwCqPPNtFyN1EreMzlKXB+wQM9WY/RPfH33+o33yTnQ9
+	vvULuY+xS4xzD0vRadwkaTrBBV8ClS4xdr+5Cr0IXNNudarbeKvkhbdtW9oW0Kp6qdArEiPyiZL
+	K8CLKD6kDstFUlSt+uNE+RLtDsrBt0g1gbZNaOWpz7xrXycrziHOloOzjrEMjfmZc+4GqiY3zDE
+	FojO+FJjszr1zzoLXbDP0zdrmRE34So0OUbl3SR8=
+X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr288243b6e.60.1797897417569;
+        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm5898489b6e.0.2026.12.21.15.56.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Boris Burkov <boris@bur.io>
+Cc: Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] btrfs: tests: fix return value of merge_tests() when no ref head is found
+Date: Mon, 21 Dec 2026 23:56:54 +0000
+Message-ID: <20261221235654.1021226-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,168 +98,83 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-perf-btrfs-defrag-series-v2-3-af971d47c46c@gmail.com>
-References: <20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com>
-In-Reply-To: <20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, Qu Wenruo <wqu@suse.com>, 
- linux-btrfs@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797888109; l=5304;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=DaeHjRHxVmNVIN0ccC8jYVWN7BZrZUeiyjPT/kvKjY4=;
- b=NtlMxs8kwdtaRzM/Ja61jneyoXP/cv76qSpnuIqG/0dVZeC84nHfSFRQBvQy4vzzMq1qaIqXE
- Di3T5fEVumpCbWlKkkypN44WEQj/AbjfVSkBxPtbmW9VmayyzWfYhLm
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+In the first three blocks of merge_tests() (add then drop, double add,
+double drop), the check after btrfs_select_ref_head() prints an error
+and jumps to out when the call fails or finds no delayed ref head, but
+does not set ret. At that point ret still holds 0 from the preceding
+btrfs_add_delayed_{tree,data}_ref() call, so merge_tests() returns 0
+and the sanity tests report success although the test has just printed
+a failure.
 
-Defrag requests readahead for every target. Even when the whole file
-is cached and no reads are submitted, readahead walks overlapping
-windows of cached folios. For example, on a 32 MiB file with 64 KiB
-extents, page_cache_ra_unbounded() scans 320 pages at index 128
-and then 448 at index 192, just one 256 KiB cluster further on.
+The later blocks of merge_tests() set ret = -EINVAL in the same branch,
+and the other tests in this file return -EINVAL there. Do the same in
+the three blocks that miss it.
 
-Check for a gap in the target and one page beyond it so we can start
-readahead before reaching the first missing page. Take a reference
-to each cached folio with filemap_get_folio() and advance to its end
-even if the target starts partway through it. This is only a hint.
-We still check each folio when preparing the range.
+This was found with an experimental script that looks for error
+branches that jump to the exit label while the return variable still
+holds the 0 of an earlier successful call. We wrote it for a research
+project that turns review feedback on earlier kernel patches into
+search rules. The hit was then checked by an AI code review agent, and
+I confirmed it by reading the code.
 
-After the first gap, keep issuing readahead for every target. Earlier
-readahead may have populated the current target and we want to read
-the next window while processing it. Keep this decision local to the
-defrag call. Leave autodefrag alone as it can resume a stream across
-multiple calls.
+I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c with
+CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y and a test module that puts a kprobe
+on btrfs_select_ref_head() while btrfs.ko is being loaded and makes one
+call from merge_tests() return NULL. I did that for each of the 12
+calls of the first test round in turn (6 call sites, run for metadata
+and for data refs). Without this patch, in 6 of the 12 loads the test
+prints "failed to find delayed ref head" (delayed-refs-tests.c lines
+408, 458 and 521) and the module loads anyway. With this patch all 12
+loads fail with -EINVAL.
 
-On a cached 32 MiB file with 64 KiB extents, tracing shows one
-page_cache_sync_ra event instead of 128 and no block requests in
-either case. The lookahead goes past EOF on the last target.
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-I timed btrfs filesystem defragment on 32 MiB files before fsync
-in a two-vCPU KVM guest with NVMe-backed virtio storage and a
-4 MiB readahead limit. The table shows geometric means of per-boot
-medians from three trials per layout in 12 paired rounds against
-the parent of this patch.
-
-  Cache and extents     Before     After
-  Cached,  4 KiB       2.58 ms   1.69 ms
-  Cached, 64 KiB       1.98 ms   1.06 ms
-  Cold,    4 KiB      21.65 ms  21.30 ms
-  Cold,   64 KiB       9.24 ms   9.40 ms
-
-Both cached layouts were faster in all 12 rounds. The cold runs
-showed no consistent difference.
-
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+Fixes: 2b34879d97e2 ("btrfs: selftests: add delayed ref self test cases")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- fs/btrfs/defrag.c | 61 ++++++++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 51 insertions(+), 10 deletions(-)
+ fs/btrfs/tests/delayed-refs-tests.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-index 3dc3986cd01358..40a20dea7e3394 100644
---- a/fs/btrfs/defrag.c
-+++ b/fs/btrfs/defrag.c
-@@ -1239,8 +1239,47 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
- 	return ret;
- }
- 
-+struct defrag_ra {
-+	struct file_ra_state *ra;
-+	bool check_cache;
-+};
-+
-+static void defrag_readahead(struct address_space *mapping, struct defrag_ra *state,
-+			     u64 start, u32 len)
-+{
-+	const pgoff_t index = start >> PAGE_SHIFT;
-+	const unsigned long nr_pages = ((start + len - 1) >> PAGE_SHIFT) - index + 1;
-+
-+	if (state->check_cache) {
-+		pgoff_t cur = index;
-+
-+		/*
-+		 * Check one page past the target so we can start readahead
-+		 * before reaching a gap. This is only a hint, as we still
-+		 * check each folio when preparing the range.
-+		 */
-+		while (cur - index <= nr_pages) {
-+			struct folio *folio = filemap_get_folio(mapping, cur);
-+
-+			if (IS_ERR(folio))
-+				break;
-+			cur = folio_next_index(folio);
-+			folio_put(folio);
-+		}
-+		if (cur - index > nr_pages)
-+			return;
-+
-+		/*
-+		 * Once we start reading, even a fully cached target can
-+		 * advance the readahead window for the following targets.
-+		 */
-+		state->check_cache = false;
-+	}
-+	page_cache_sync_readahead(mapping, state->ra, NULL, index, nr_pages);
-+}
-+
- static int defrag_one_cluster(struct btrfs_inode *inode,
--			      struct file_ra_state *ra,
-+			      struct defrag_ra *state,
- 			      u64 start, u32 len, u32 extent_thresh,
- 			      u64 newer_than, bool do_compress,
- 			      unsigned long *sectors_defragged,
-@@ -1281,10 +1320,7 @@ static int defrag_one_cluster(struct btrfs_inode *inode,
- 		if (entry->start + range_len <= *last_scanned_ret)
- 			continue;
- 
--		page_cache_sync_readahead(inode->vfs_inode.i_mapping,
--				ra, NULL, entry->start >> PAGE_SHIFT,
--				((entry->start + range_len - 1) >> PAGE_SHIFT) -
--				(entry->start >> PAGE_SHIFT) + 1);
-+		defrag_readahead(inode->vfs_inode.i_mapping, state, entry->start, range_len);
- 		/*
- 		 * Here we may not defrag any range if holes are punched before
- 		 * we locked the pages.
-@@ -1329,6 +1365,11 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
- {
- 	struct btrfs_fs_info *fs_info = inode->root->fs_info;
- 	unsigned long sectors_defragged = 0;
-+	struct defrag_ra state = {
-+		.ra = ra,
-+		/* Autodefrag can resume an existing stream across batches. */
-+		.check_cache = max_to_defrag == 0,
-+	};
- 	u64 isize = i_size_read(&inode->vfs_inode);
- 	u64 cur;
- 	u64 last_byte;
-@@ -1421,11 +1462,11 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
- 			inode->defrag_compress = compress_type;
- 			inode->defrag_compress_level = compress_level;
- 		}
--		ret = defrag_one_cluster(inode, ra, cur,
--				cluster_end + 1 - cur, extent_thresh,
--				newer_than, do_compress || no_compress,
--				&sectors_defragged,
--				max_to_defrag, &last_scanned);
-+		ret = defrag_one_cluster(inode, &state, cur,
-+					 cluster_end + 1 - cur, extent_thresh,
-+					 newer_than, do_compress || no_compress,
-+					 &sectors_defragged,
-+					 max_to_defrag, &last_scanned);
- 
- 		if (sectors_defragged > prev_sectors_defragged)
- 			balance_dirty_pages_ratelimited(inode->vfs_inode.i_mapping);
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
 
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/fs/btrfs/tests/delayed-refs-tests.c b/fs/btrfs/tests/delayed-refs-tests.c
+index ccab45d849bb..c3b9b8a8e40e 100644
+--- a/fs/btrfs/tests/delayed-refs-tests.c
++++ b/fs/btrfs/tests/delayed-refs-tests.c
+@@ -406,6 +406,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+@@ -456,6 +457,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+@@ -519,6 +521,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
-2.56.1
-
+2.43.0
 

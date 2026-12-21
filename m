@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797836793;
-	b=i6H577yjKc+j+zmmEcpl45e1JovlXyt6PO1CZ5KlmyBqQLsSKjagQ2DPWZC7hZMGHPPI
-	 mpIDsr1NFic92bVw2eo99Cz1kd6zDhZSEniMisGjQ/kjGsmoyWtRG93LWS6b/lDCM5LkP
-	 9PB+7gxnqHJOR8wOXAY0xvKpnN/3CnWrF8geaIYfYu9x3tz6csBlnOJNvZWO2JZeuwFQJ
-	 s83/gpX5giSKBjlyLwRgSlAfaOiDWHfrj3pmoLHPKiZBZq7pBk+JIt+NeE/OZj8G7kuJT
-	 LE/gEhYMBPZQNEuSlLfbRE8hH/L4N80o1EDSjviybxi81m7HmvnFOW24/0DiWIGw3Ag==
+	b=hE2J7bagxxtDeSrLf9nmq04dfKSultyQJrSbTwXVboqF6bR9i2UdZw49j3Hk3YmV6LB1
+	 NR0h56csACYSa2zO816Bxe9DlzkxSvb9LeF2Bhi4/OuMUiCl5tq6AjOKUg8rg2l3BBskk
+	 gkiVsC3ygIwBvOR9f7ns5QiR3V/afJdsO9zHhz2e0S+xyd9MnKwqC/T80B563B2vmpql9
+	 JISsx1s9vSNwrhwCnN937Ev4vviuX7PHuhRnpMZdtGIPqg8ch0BY5eJy9XPjmBhbkHGvZ
+	 1s4ZcJJdIrS4U62319JSxMenhB6ij8l/4KU9YUqUouRta9dmujAHy1G/gXZmnSeLZyw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797836793;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=seIdgbEIwFn8Ns9Js/mOi4bkdRYiSP/KNP5QRUMmtzk=;
-	b=jDYJ7L58lpTXj6ufYk6N5yw+rk9GHeowweVkL8o6NIGEfSygagSpP6aqHurJSFafwWmZ
-	 fZr3MG0xQ8+nHwNXviGvJZ3oob3uxC/jfwf3bZldNFsmCh8u1CSzO50ezSPS13vTG2ycW
-	 Z0Ir0nOkb2Yg+FNt/m+QYPXWvTEt/OY+X8vz8rym9ObaWBH+nYw2VkveSVBp43tz5jTKx
-	 xdQ/TezVFOggDdZF3Fa/Ah6XK53W/PZ4pYxNhQsRMKVmro1+u3O1JxYIYUYhp3t/QWkb1
-	 bbXBavbrFykso5InIRtjEYgqRQY1hj1sqCTM1A8AUo93QBL+kLhbdsaPzUm6sN/uRPg==
+	bh=JunaSaU8sGl/MHPmpJzjUG5pXHlBfwcs651uORsreFo=;
+	b=fzX7ALwxeSfS/fhjBLEom0JUG15f4xYwf4DFZjIxwuf3nhoMKUy2G1ed46MUiF9RkabU
+	 vafAMxlu5jtKECaCZD8XzxFHUWDvVVJDY6a5iW0WE/BAbrWyXfk2lQ8xV/zBQwWzdoInS
+	 4RCkjeSuSRFwsNBMIbPmU11F43b95lGw3aHH3IjhdayHjz9VE2UQ16pDPIOG6jrKvAuIV
+	 1f48wFkH+ACtHKkoWRYkdJ/kKuumh5BtBz9W4rQlTu0noWZiE/eOefUsDxzmue1G7Rhf8
+	 R2DqDuLuXEu0+wN5J3AFYXNc8EFpAF/neF+JDZwIzSlobdEvOe9P5aJuVa2AyWrBpgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0deiQRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ipfLPY/E";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2E5606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749B4606A333;
 	Mon, 21 Dec 2026 07:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0deiQRB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipfLPY/E
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797836793;
-	b=hX+CC1K0p6rHLWU0ENAXj2opa05X9CVZcG+PyFwCQecC0tOLOWI/GqtkTLvNQGFtdfEh
-	 oANME1dbHYbuKK9i9q+HwY7N67mf8KrFZjLHnhjWHna0gI2/uLZ4162iAsG9f4biALtzu
-	 vpOwIApogXZgY8XuAC6nTty6tLOqJAa5zqT4cru8YF3uxNWAm0OrT5MpFVwLF3sYbilbj
-	 sPplwsPWBEfm1P+7PQraJOKVpG0PI/1avxh5Cd5FOtKZc92anQvs8ysJ5A+khUsfmvJGo
-	 p+RF5IZ4BYenIWdKebp4b9YtN3fnZeq2Oqre7E9Jmn5MHqG1CTVy/syj6c8+OlP5Tfg==
+	b=lbPKw8mtUe08r+UJ4ttYdeVt/UUfy8ELHUT0MbUsS9VrolqZ7iDjy6WubYRf7AOG0APh
+	 QW308/GIEWtfWk8oa7gmk66LcWpJtjkI+MK5fftTxfGkedv9ZKK5c4yBRh2VsZk8uWlWG
+	 WSc05qOeJOWhYZREwginbkHJxfLG4VbREbEJapNoNkOHDIhM8slbHWgiOThHIQrIBQbXL
+	 IJszQS9joGGRKlP0vraba6GSfp8pjZHpiFe331tq/cjzVQuNdfq/vdDQ+AKOQzOLiMxbF
+	 ymPHhUeT85qaUfSXHaK5WdwuRGRK7qrI04SqjnN/a3/HmdxXP9Gd/VgDcvYwR6ONVbQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797836793;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=seIdgbEIwFn8Ns9Js/mOi4bkdRYiSP/KNP5QRUMmtzk=;
-	b=DE4ioyCK5ACVf32K0oTGNX4+ADm1EKhv2+sLpX02WIVWyMGPQTqS+VgTreQiLH0diays
-	 S9UTakApA+1i4YEEQFLOszz3wkzOsV5mxxNSXbL/QgIDnsDim7bNi+pIt7Bg/CMw6Dx02
-	 qCWn6bw6nmU3nPbXEuI6E48eC2x3T1oHrZsFs+fzaKMVuyrsmuq/ONkPGbt99OJhlapb7
-	 YYXP0tqVeEBaIoj83Q8lU8YdVgXq4WXUQsthOiSUoYmXkDak531z7cXWjodSd8BvnTgI8
-	 tu9OR5p/vQ4bHRILkhUmaZmecEzKyWffsymFXK+nBlby6celaU1QS/8rb2v2+jEkvyQ==
+	bh=JunaSaU8sGl/MHPmpJzjUG5pXHlBfwcs651uORsreFo=;
+	b=zhRh7S2EnQqSFIULy2O8Jt5LnrxeEVrWETVlHFAx3p967NHTJu4ijM294qsYVd4+jLWi
+	 HNvEar2z9YLzf/Wixm++f28uXHpIITfQ+jgepzp+W4Dozo3WyrFxoO88ghFfp0zDHu5hF
+	 xECQCqmubZ5fWEGCUMPhjk8EZtLTSe/0+cnF6GHv9j9rL5cua5pPG6/M5aF6/8sDVPPtD
+	 wL1m2Mstn3reIjCD+EIWBsmPmvvnDRV6OU1LFRVyi2/LK7AryxDmKUtM/q68Sy2hqeys+
+	 wrpOT6zSew0VK0/H/ZEX0vv58bWMad3tqaoipiqCiq9k8A0pD+uDftlJsY096oAR/PQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B5DE1F000DD;
-	Mon, 21 Dec 2026 07:06:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 854681F000DA;
+	Mon, 21 Dec 2026 07:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797836793;
-	bh=seIdgbEIwFn8Ns9Js/mOi4bkdRYiSP/KNP5QRUMmtzk=;
+	bh=JunaSaU8sGl/MHPmpJzjUG5pXHlBfwcs651uORsreFo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X0deiQRBRqguiVgkZlxR1ytjT8Y+b7nOnt2Arpfy7I+dX4GSQhqYDg7nmGNrvw1rq
-	 teLWvBZXHWaccSImmxvgfm9VPZ2smYakFhGJ4sJ9E2evRBsWZP+KLKjzOw+YE0BtzC
-	 48UfidybDbZWJNFu7AJ7xemMeYyom+biXKsbDgnO0+nwQ8/3Bqdc0vdUNlHn0NqRro
-	 zHToJGlK/psy/6KcTVNOiMHpZJ00okwTWEUS4Y8oSYgOXUdJ4T2HdyX2ALVlxi18Ck
-	 b1DtLf+eysxOKuTRaknPQ746+eCYIS3b83vtTaiZDF7wha0JGsjZ1bGFfoiduQ4ieO
-	 qsJGfgmzFV8MA==
+	b=ipfLPY/EBuMoFtLSi2m2bsAyW1h1SXWLzYiucbFbF4NCidh4p03fDG9EOY7mmq9dm
+	 c0WAdV465rWVMXDwLKII1RQlLgbgN1849g1Gi6fZK/LIB0OrSma/3m668h79cA8b94
+	 +YolsYhtGbHPylZdvNhOnfceNsT2Z7PTnMWgDLm3mqL/99fC6ANgdZOpiu7e96liZ6
+	 XjQcFu4iHcTjHWYWm6oZtwQxV9KdxWhlV7+0g7Pz6o7HGrO+lJMbge7o0nsYnKeQo+
+	 /CpZQM25O/vZFo2Vg0IsbmY1h298iaqfb/71W3o0xuaI4/qIQfVw9xbaFexF4Jl/Pn
+	 moyWV7eIMJSag==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 907BB55FDF;
+	by lkml.kernel.org (Postfix) with ESMTP id 14C1255FD9;
 	Mon, 21 Dec 2026 07:06:32 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 08:06:33 +0100
-Subject: [PATCH v6 3/3] btrfs: do not enforce qgroup limits on truncate
- transactions
+Date: Mon, 21 Dec 2026 08:06:31 +0100
+Subject: [PATCH v6 1/3] btrfs: keep the size when truncating a compressed
+ inline extent fails
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-btrfs-truncate-qgroup-v6-3-4b9d44211fbe@proton.me>
+Message-Id: <20261221-btrfs-truncate-qgroup-v6-1-4b9d44211fbe@proton.me>
 References: <20261221-btrfs-truncate-qgroup-v6-0-4b9d44211fbe@proton.me>
 In-Reply-To: <20261221-btrfs-truncate-qgroup-v6-0-4b9d44211fbe@proton.me>
 To: linux-btrfs@vger.kernel.org
@@ -92,13 +92,13 @@ Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
  Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3211;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8373;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=o+FFODFd6Fufv/syNUPcssfuUH9bJ0bouuo76V2CDi8=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN89/jmgokzvKmFM+S2O73s3K318GkN7cVnjJ0qxnE1
- 7JlPjrRUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIm4BTEyHDdoftG/OHrDwq0d
- L7I6xDwPet7m7WAIkI/wOrqTf1orDyPD5IXpaQt6xW/5vFg03e2GR9z+QOEZQt/mRwTEPHikd+Q
- 0OwA=
+ bh=tQb8N31RacycUYzoLd4FBSsLDj1GQCu0JbBgesCoHFA=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN8996T0Zz/cipNTGecJv3lt3xgxHqT1LfN+gfOecs0
+ 3VXxGp7RykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACaybT7DP5OguP7aiIwDxidn
+ BKyK/pCnkyTL2fv/VO73fqfM2vjqfIb/3tmmOduTe0tXbpIJ5/128PhM5396mXbsS/rblt/U1BR
+ kBgA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,75 +109,202 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-btrfs_setsize() calls truncate_setsize() before btrfs_truncate().
-btrfs_truncate() then writes back and waits for the ordered extents at
-and past the new EOF, whose completion calls
-btrfs_inode_safe_disk_i_size_write(inode, 0) and lowers disk_i_size to
-the new i_size. If btrfs_start_transaction() then fails with -EDQUOT
-near a qgroup limit, no extent items are dropped, yet btrfs_setsize()
-resets i_size to the lowered disk_i_size. The inode is left with extent
-items past EOF and no BTRFS_INODE_PREALLOC flag.
+A shrinking truncate cannot shrink a compressed inline extent in place,
+so btrfs_truncate_inode_items() returns BTRFS_NEED_TRUNCATE_BLOCK and
+btrfs_truncate() sets disk_i_size to control.last_size before it calls
+btrfs_truncate_block() outside the transaction. Nothing was deleted
+before bailing out, so control.last_size is the new size, while
+the inline extent holds the old data up to its end.
+If btrfs_truncate_block() then fails, for example with -EDQUOT
+or -ENOSPC when it reserves space for the block, btrfs_setsize()
+restores i_size from that disk_i_size: the truncate returns the error,
+but the file has the new size. The next inode update writes that size
+to the inode item, and the inline extent still holds the old bytes past
+it, which a read through mmap of the last page returns.
 
-btrfs_set_extent_delalloc() and btrfs_dirty_folio() assume such an
-inode has no extents past EOF and mark writes past EOF with
-EXTENT_DELALLOC_NEW without searching the tree. Since commit
-2766ff61762c ("btrfs: update the number of bytes used by an inode
-atomically"), buffered COW completion adds EXTENT_DELALLOC_NEW bytes to
-nbytes without subtracting the extents it drops, so "btrfs check"
-reports "nbytes wrong" (seen in 11 of 360 btrfs/232 runs).
+Make btrfs_truncate_inode_items() tell when it deleted nothing, and keep
+disk_i_size then, so that a failed truncate leaves the file size
+unchanged. If it did delete extents, the size is the offset of the last
+one, but no longer more than the old size: a deleted extent that
+was preallocated past the end of the file made the file larger. Once
+btrfs_truncate_block() has zeroed the rest of the block, set the new
+size before starting the next transaction, which can fail too.
 
-Like unlink, truncate frees space and should not fail on qgroup limits.
-Start the truncate transactions with
-btrfs_start_transaction_fallback_global_rsv(), which skips qgroup
-enforcement and falls back to the global reserve. Rarer failures (an
-ordered extent I/O error or an exhausted global reserve) can still
-leave extent items past EOF.
+With the old size restored, the page cache has to match it again.
+truncate_setsize() has zeroed the part of the folio past the new size,
+so reads would return zeroes in place of the data, and a later write
+to that folio would write them to disk. Drop the folio when the truncate
+fails. Hold i_mmap_lock from before the writeback, because a write
+through mmap after it would be lost with the folio. Hold the invalidate
+lock until the size is restored, because a folio read in before that
+would be zeroed past the new size again.
 
-Fixes: 2766ff61762c ("btrfs: update the number of bytes used by an inode atomically")
-Cc: stable@vger.kernel.org # 5.11+
+In a subvolume 16 KiB below its qgroup limit, with the truncate
+transactions allowed to use the global reserve, a 3000-byte file
+in a compressed inline extent truncated to 1000 bytes failed with
+-EDQUOT but kept a size of 1000. After a touch and drop_caches,
+the 2000 old bytes were readable past EOF. With this change the file
+keeps its size of 3000 and its data.
+
+Fixes: ddfae63cc8e0 ("btrfs: move btrfs_truncate_block out of trans handle")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/btrfs/inode.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ fs/btrfs/free-space-cache.c |  2 +-
+ fs/btrfs/inode-item.c       |  2 +-
+ fs/btrfs/inode-item.h       |  5 ++++-
+ fs/btrfs/inode.c            | 44 +++++++++++++++++++++++++++++++++++++-------
+ 4 files changed, 43 insertions(+), 10 deletions(-)
 
+diff --git a/fs/btrfs/free-space-cache.c b/fs/btrfs/free-space-cache.c
+index a569566f117..67e2648ea8a 100644
+--- a/fs/btrfs/free-space-cache.c
++++ b/fs/btrfs/free-space-cache.c
+@@ -239,7 +239,7 @@ int btrfs_truncate_free_space_cache(struct btrfs_trans_handle *trans,
+ 	ret = btrfs_truncate_inode_items(trans, root, &control);
+ 
+ 	inode_sub_bytes(&inode->vfs_inode, control.sub_bytes);
+-	btrfs_inode_safe_disk_i_size_write(inode, control.last_size);
++	btrfs_inode_safe_disk_i_size_write(inode, 0);
+ 
+ 	btrfs_unlock_extent(&inode->io_tree, 0, (u64)-1, &cached_state);
+ 	if (ret)
+diff --git a/fs/btrfs/inode-item.c b/fs/btrfs/inode-item.c
+index a864f8c9972..0409c07b935 100644
+--- a/fs/btrfs/inode-item.c
++++ b/fs/btrfs/inode-item.c
+@@ -464,7 +464,7 @@ int btrfs_truncate_inode_items(struct btrfs_trans_handle *trans,
+ 	ASSERT(control->inode || !control->clear_extent_range);
+ 	ASSERT(new_size == 0 || control->min_type == BTRFS_EXTENT_DATA_KEY);
+ 
+-	control->last_size = new_size;
++	control->last_size = (u64)-1;
+ 	control->sub_bytes = 0;
+ 
+ 	/*
+diff --git a/fs/btrfs/inode-item.h b/fs/btrfs/inode-item.h
+index 6d9f5ad2064..f5bebe4192f 100644
+--- a/fs/btrfs/inode-item.h
++++ b/fs/btrfs/inode-item.h
+@@ -35,7 +35,10 @@ struct btrfs_truncate_control {
+ 	/* OUT: the number of extents truncated. */
+ 	u64 extents_found;
+ 
+-	/* OUT: the last size we truncated this inode to. */
++	/*
++	 * OUT: the last size we truncated this inode to. If we did not finish,
++	 * the offset of the last extent deleted, or (u64)-1 if there is none.
++	 */
+ 	u64 last_size;
+ 
+ 	/* OUT: the number of bytes to sub from this inode. */
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 07c331b747a..9205df2e4ab 100644
+index b7bfe02b48e..36c2e404639 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -7972,8 +7972,14 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
- 	/*
- 	 * 1 for the truncate slack space
- 	 * 1 for updating the inode.
-+	 *
-+	 * Like unlink, a truncate frees space, so do not enforce qgroup limits
-+	 * and use the global reserve if needed. Failing here would leave the
-+	 * file extent items past the new size in place, while btrfs_setsize()
-+	 * resets i_size to a disk_i_size that the ordered extents we waited
-+	 * for may have lowered to the new size.
- 	 */
--	trans = btrfs_start_transaction(root, 2);
-+	trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
- 	if (IS_ERR(trans)) {
- 		ret = PTR_ERR(trans);
- 		goto out;
-@@ -8030,7 +8036,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
- 		btrfs_end_transaction(trans);
- 		btrfs_btree_balance_dirty(fs_info);
+@@ -116,7 +116,7 @@ static const struct file_operations btrfs_dir_file_operations;
+ static struct kmem_cache *btrfs_inode_cachep;
  
--		trans = btrfs_start_transaction(root, 2);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
+ static int btrfs_setsize(struct inode *inode, struct iattr *attr);
+-static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback);
++static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size);
+ 
+ static noinline int run_delalloc_cow(struct btrfs_inode *inode,
+ 				     struct folio *locked_folio, u64 start,
+@@ -5460,8 +5460,9 @@ static int btrfs_setsize(struct inode *inode, struct iattr *attr)
+ 
+ 		inode_dio_wait(inode);
+ 
+-		ret = btrfs_truncate(BTRFS_I(inode), newsize == oldsize);
++		ret = btrfs_truncate(BTRFS_I(inode), oldsize);
+ 		if (ret && inode->i_nlink) {
++			struct folio *folio;
+ 			int ret2;
+ 
+ 			/*
+@@ -5469,11 +5470,32 @@ static int btrfs_setsize(struct inode *inode, struct iattr *attr)
+ 			 * adjusted disk_i_size down as we removed extents, so
+ 			 * wait for disk_i_size to be stable and then update the
+ 			 * in-memory size to match.
++			 *
++			 * truncate_setsize() zeroed the folio past the new size,
++			 * so drop it, to have it read from disk again. Lock out
++			 * writes through mmap, they would be lost with it, and
++			 * new folios until the size is back.
+ 			 */
++			down_write(&BTRFS_I(inode)->i_mmap_lock);
+ 			ret2 = btrfs_wait_ordered_range(BTRFS_I(inode), 0, (u64)-1);
+-			if (ret2)
++			if (ret2) {
++				up_write(&BTRFS_I(inode)->i_mmap_lock);
+ 				return ret2;
++			}
++			filemap_invalidate_lock(inode->i_mapping);
++			folio = filemap_get_folio(inode->i_mapping,
++						  newsize >> PAGE_SHIFT);
++			if (!IS_ERR(folio)) {
++				loff_t start = folio_pos(folio);
++				loff_t end = folio_next_pos(folio) - 1;
++
++				folio_put(folio);
++				truncate_inode_pages_range(inode->i_mapping,
++							   start, end);
++			}
+ 			i_size_write(inode, BTRFS_I(inode)->disk_i_size);
++			filemap_invalidate_unlock(inode->i_mapping);
++			up_write(&BTRFS_I(inode)->i_mmap_lock);
+ 		}
+ 	}
+ 
+@@ -7862,7 +7884,7 @@ static void btrfs_invalidate_folio(struct folio *folio, size_t offset,
+ 	clear_folio_extent_mapped(folio);
+ }
+ 
+-static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
++static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
+ {
+ 	struct btrfs_truncate_control control = {
+ 		.inode = inode,
+@@ -7883,7 +7905,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
+ 	/* Our inode is locked and the i_size can't be changed concurrently. */
+ 	btrfs_assert_inode_locked(inode);
+ 
+-	if (!skip_writeback) {
++	if (control.new_size != old_size) {
+ 		ret = btrfs_wait_ordered_range(inode, lock_start, (u64)-1);
+ 		if (ret)
+ 			return ret;
+@@ -7960,7 +7982,14 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
+ 		ret = btrfs_truncate_inode_items(trans, root, &control);
+ 
+ 		inode_sub_bytes(&inode->vfs_inode, control.sub_bytes);
+-		btrfs_inode_safe_disk_i_size_write(inode, control.last_size);
++		/*
++		 * On an error btrfs_setsize() sets i_size to disk_i_size. Keep
++		 * it if nothing was deleted, and do not make the file larger
++		 * for deleted extents that were preallocated past its end.
++		 */
++		if (control.last_size != (u64)-1)
++			btrfs_inode_safe_disk_i_size_write(inode,
++							   min(control.last_size, old_size));
+ 
+ 		btrfs_unlock_extent(&inode->io_tree, lock_start, (u64)-1, &cached_state);
+ 
+@@ -8010,12 +8039,13 @@ static int btrfs_truncate(struct btrfs_inode *inode, bool skip_writeback)
+ 					   inode->vfs_inode.i_size, (u64)-1);
+ 		if (ret)
+ 			goto out;
++		/* The rest of the block is zeroed now, so the old size is gone. */
++		btrfs_inode_safe_disk_i_size_write(inode, 0);
+ 		trans = btrfs_start_transaction(root, 1);
  		if (IS_ERR(trans)) {
  			ret = PTR_ERR(trans);
- 			trans = NULL;
-@@ -8067,7 +8073,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
  			goto out;
- 		/* The rest of the block is zeroed now, so the old size is gone. */
- 		btrfs_inode_safe_disk_i_size_write(inode, 0);
--		trans = btrfs_start_transaction(root, 1);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 1);
- 		if (IS_ERR(trans)) {
- 			ret = PTR_ERR(trans);
- 			goto out;
+ 		}
+-		btrfs_inode_safe_disk_i_size_write(inode, 0);
+ 	}
+ 
+ 	if (trans) {
 
 -- 
 2.56.1

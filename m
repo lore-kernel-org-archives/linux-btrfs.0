@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874267;
-	b=MQeDSASaQwEZkGNtFEHSy83xAmXUGg/a1fK5OcU/dEHHY/QYRYlvPnSNm1H3sX+dUkta
-	 lF1emN0imhWzJHkgyvTxdm1n3ca/7pVf2YXB/H+rSH+D8VrmpFPF+WzdrqKZ7iW/Zbwvx
-	 oRX69T9lLl3eSLBSXdcezcW2kPu4Qbq7CA/vwxjRMzb2p4XPu3P0SI4jiIOIRG74icAo/
-	 Qx5C+mslQgzaXf3umUtsTDCxtkthJLohTfV23EcdeWD0nt2iJo4kw2dGLFSBYppKV9SxA
-	 yocoKCU2g5gp5gHqyQSfa6KZE3jZzVxAYXkmiQhgq/6wdnhF5f3YT/eWbyZBAzKdMzA==
+	t=1797874436;
+	b=mv3SEsdiU17JyILc/p/hxRIIgIy2mpxYqr134gH3eWA+U6Fg6sNbTA1xYTDJQJB7HryZ
+	 jSWnhIGp1GLCDRe73E7t3O7F6IWNZW2M6MwzlT9OLHyy5xlclloufXfD+ep6NJVEBqul3
+	 o2KfNkTIg4MZCwQqEB2cMwgHA+g0Z5cTEysJnVt/p6VQ5I7W7dr6ro4gSKXTfVSlW2Jdz
+	 Csjes2SMYTMPLxqtio2/3c7A2qpudVPBHgOBwo2FuCj6PK/16nmW9KnWUDzsYtqAxc0lw
+	 BGO1lnpxti9d+NLfferbZCxPgaEUgprVNJrn691ulq21ERJ/r5FEBbX/iBdre1xnR7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
-	b=RziuIGkb4NC2PtaySuSobtJQRqw2+OFoqjQShZzls7YKi7dToInN5IdAw99Y91gSoQrq
-	 ykyuQ7XG1+kEXN5nkNBXdWG2TNyi+fXOpkipKZEDTLlm5fE8iRPbFYPWYeTk1kwkiTpCi
-	 IPa+nMRGF6M9vdqRoxlZgezoNOPjNvpwL9mmmZdSKdo+EM9FtuOjtxJdZT0h+lk2QRGCW
-	 MPl5CcmDu4z9TBpwEuV4EIooZTKEJIBxZAJpLN212nUSzzaC2lQgDPalZgMzmRj08fT+t
-	 I/nFuL5sEXGbsz+3dGQhbji1cYXQKBAMrXtSqZBDXDMPfmCmdCx1DjsT7+aSpuu93uA==
+	bh=JSDT+mUYe62DvS9y/N4rgFdoGyd6iqhoA4PThtdeao4=;
+	b=b01haEDiS0xejq/zMpqQxGw78Mouzj0m7c/2G7bfRK6073fNVOsJh80WujTPcrZDvX84
+	 pHt7zo9kf6X8AzuN8KSTx0Wdj5fKKTmNRt9R08Ba2vComiQV/0wW04aGAfcMEMlcE6ONo
+	 8qLJe8rwBbPEvcGEycus/7/bM0M4TGQqGfbbzWpc8hBnotNmyhStxt8QftwRwdDpnceE7
+	 TNNy7bB8DVN7TwF4PXKoZoYfkbvx3faRSeO3Ehoedl/F8VlkO7Qa5eG69fP4lmEBSJr8N
+	 vNIrEU1qmQEHQrJJlf0SCwLYaFBwFvURjcWTROHSI4Jos/08/RiPSdtlwJLlXJVRzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QHC/5CMy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+rLxOJN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF94606A64D;
-	Mon, 21 Dec 2026 17:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8FA60A2BFB;
+	Mon, 21 Dec 2026 17:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHC/5CMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F231F00AC4;
-	Mon, 21 Dec 2026 17:31:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+rLxOJN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4E91F000DC;
+	Mon, 21 Dec 2026 17:33:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874267;
-	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
+	s=k20260515; t=1797874436;
+	bh=JSDT+mUYe62DvS9y/N4rgFdoGyd6iqhoA4PThtdeao4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QHC/5CMyw7IHHobPuV6dNgxn6lOEmdNOs0hNrPoIf8roq/6uHTgHuPfcGdSSRqztI
-	 /I7d8x6cwUDIcH/fb5NsygBHGcJtr7CtTAi//VHytubwOFeBkHe+xAzgykgLJH80hX
-	 7xTa/VJJp8oQCsqRCaJNCBfkZhL8U1Qk6NRBkOQ1o0Xk/cW8DR/ZUQEIzx7urIECg1
-	 xQz/TgvDyQhp3ykMtgzJ0veOGM8N/UlXo70G92EmJmixl0auqgAqROdi6wuNrCT/Zg
-	 27Toe6WwNCePo9tBYQlk+9B9XyOwAGTcIZB9elTsfPgymWY+xETACfJxx6MYcMG6y9
-	 AH0+YL3B+Vqmw==
+	b=M+rLxOJNxSBcyNpMiIp1t7bjWQ4AxjPZwvo0MNLXX7We0i5QaPC3PMuGxWlIgCeqY
+	 IH/pI+50Kis04ajx8Pn+2RPrB3e+NJH0qGYFvEV5uravroEg6tyQtbF01bEIZkYetq
+	 Ig6yYu9am7wX7Fzn/7QCszg2kltjZeLTPMEIxTCVQHIHWLh6lqSIZXppuH+DbJEFnk
+	 5EtzVegJjVMKAcU/TjOMq15o8ewvgyQHvjbnFo2J11zlUZD7aQbrwTchPOqZrGGZpq
+	 U26GZj93GbID7GFINNUDa/jOQN8gXWIN9QMlti+/CkErsWIqjRydlxdUkZA9g5dnlb
+	 3s16KBqnAbMSQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -51,9 +51,9 @@ Cc: Qu Wenruo <wqu@suse.com>,
 	josef@toxicpanda.com,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: defrag: fix missed extent when the lookup lands on the next inode
-Date: Mon, 21 Dec 2026 11:58:06 -0500
-Message-ID: <20261221171316.1184659-571-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: cleanup qgroup swapped blocks at root release
+Date: Mon, 21 Dec 2026 11:59:36 -0500
+Message-ID: <20261221171316.1184659-661-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,18 +74,25 @@ Content-Transfer-Encoding: 8bit
 
 From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 4ceb4d457f3e3516b8c5ecf959543419d6f9942e ]
+[ Upstream commit 27f3c7c53e6d87ccb327dc439a604d14f8a04aef ]
 
-In defrag_get_extent(), if @start is inside the last extent of an inode
-and the next inode's items are in the same leaf, btrfs_search_slot()
-points to the next inode's item.
+Normally btrfs_qgroup_clean_swapped_blocks() is called when switching
+the commit root of a subvolume tree.
 
-The code then checks the item at the current slot to decide whether to
-go one slot back, which is never an EXTENT_DATA of our inode in this
-case. So the extent covering @start is skipped and we return NULL.
+However if a transaction is aborted before all dirty subvolumes are
+linked to switch_commits, those left-over dirty subvolumes won't get
+their qgroup swapped blocks cleaned up.
 
-Fix it by checking the previous item instead, which is the one that can
-cover @start.
+And since a transaction is already aborted, no new transaction is
+allowed to be started, thus no way to cleanup the qgroup swapped blocks
+for those subvolume trees.
+
+Fix the problem by calling btrfs_qgroup_clean_swapped_blocks() inside
+btrfs_put_root() when the last ref is dropped, so that at unmount time
+those left-over qgroup swapped blocks are properly released.
+
+This fix is inspired by the recent Sashiko reports about similar cases
+on cowonly roots.
 
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Qu Wenruo <wqu@suse.com>
@@ -95,310 +102,269 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy slot check is in this 7.3.6 tree, and the upstream fix is not.
-Defrag silently drops the last extent of a file when the lookup offset
-falls inside that extent and the next inode shares the leaf.
+Backport `27f3c7c53e6d` to the checked-out **v7.3.6** tree. If a Btrfs
+transaction aborts before a dirty subvolume reaches `switch_commits`,
+its separately allocated qgroup records can survive unmount. The patch
+frees those records when the root loses its last reference. The one-line
+change applies cleanly, both relevant objects compiled, and focused
+tests passed.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [btrfs defrag] [fix] [do not skip the extent that
-covers the lookup offset when `btrfs_search_slot()` lands on the next
-inode in the same leaf]
+- **1.1 Record:** Subsystem `btrfs`. Action `cleanup`. The stated intent
+  is to release qgroup swapped-block records at final root release.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Filipe Manana
+  <fdmanana@suse.com>`, `Signed-off-by: Qu Wenruo <wqu@suse.com>`, and
+  `Signed-off-by: David Sterba <dsterba@suse.com>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author describes an abort that prevents some dirty
+  subvolumes from reaching commit-root cleanup. Once the filesystem
+  enters its error state, it rejects new transactions, so a later commit
+  cannot drain the records. The message gives no affected version, crash
+  trace, or measured leak size.
+- **1.4 Record:** “Cleanup” fixes a memory leak. The records have their
+  own allocations, and freeing the enclosing root loses the pointers
+  needed to release them. [Record allocation](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4761) · [Local root
+  destructor](/home/sasha/linux-cve/fs/btrfs/disk-io.c:1837)
 
-**Step 1.2:** Tags on the upstream commit
-`4ceb4d457f3e3516b8c5ecf959543419d6f9942e`:
-- Reviewed-by: Filipe Manana `<fdmanana@suse.com>`
-- Signed-off-by: Qu Wenruo `<wqu@suse.com>`
-- Signed-off-by: David Sterba `<dsterba@suse.com>`
-- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: on the
-  committed patch
-- Sasha Levin’s Signed-off-by on the local cherry-pick is pipeline
-  metadata and is ignored
+### Phase 2 — Diff and correctness
 
-**Step 1.3:** Record: `defrag_get_extent()` misses the extent that
-covers `@start` when that extent is the inode’s last `EXTENT_DATA` item
-and the next inode’s items sit in the same leaf. `btrfs_search_slot()`
-then points at the next inode. The code decides whether to step back by
-reading that slot, which is never this inode’s extent data, so it stays
-put and returns NULL. The user-visible result is that defrag skips a
-real target. No version range or stack trace is given. The root cause is
-checking the current slot instead of the previous one.
+- **2.1 Record:** One file, `fs/btrfs/disk-io.c`, with **1 insertion and
+  0 deletions**. The sole changed function is `btrfs_put_root()`.
+- **2.2 Record:** Previously, the last-reference branch released the
+  root extent buffers and eventually called `kfree(root)`. The patch
+  inserts `btrfs_qgroup_clean_swapped_blocks(root)` between those
+  operations. A non-final reference drop never enters that branch.
+- **2.3 Record:** The helper takes the root’s swapped-block lock, frees
+  every remaining record across the per-level red-black trees, resets
+  the trees, and clears `swapped`. An already-clean root exits after the
+  flag check. [Cleanup implementation](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4704)
+- **2.4 Record:** The placement is correct. Root allocation initializes
+  the lock and trees, and the helper needs neither released extent
+  buffer. The incremental cost for an empty root is one lock, flag
+  check, and unlock on final release. [Root
+  initialization](/home/sasha/linux-cve/fs/btrfs/disk-io.c:696)
 
-**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
-cover letter calls it a corner case, but the mechanism is a wrong index
-on a normal lookup path.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `370a11b8114b` introduced both the relocation-side
+  allocation and commit-root cleanup. It first appeared in **v5.1**, as
+  verified against release-tag ancestry. `8c38938c7bb0` later
+  consolidated final destruction in `btrfs_put_root()`. Both the
+  allocation and the cleanup gap exist in v7.3.6.
+- **3.2 Record:** There is no `Fixes:` target. Blame, the introducing
+  diff, and ancestry independently establish the origin.
+- **3.3 Record:** This was patch 2 of 3. Its neighbors, `7d69a15748fe`
+  and `6ad5b356020d`, change `dirty_cowonly_roots` list management. The
+  local file history also contains zoned-metadata abort cleanup, which
+  handles different objects.
+- **3.4 Record:** Qu Wenruo authored the original swapped-block
+  infrastructure and multiple subsequent qgroup changes. The local
+  `MAINTAINERS` lists David Sterba as Btrfs maintainer. Sterba signed
+  this commit, and Filipe Manana reviewed it. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:5675)
+- **3.5 Record:** The helper, declaration, initialization, and final-
+  reference branch are all present locally. This patch can be applied
+  independently of its series neighbors.
 
-**Step 2.1:** Record: `fs/btrfs/defrag.c`, one function,
-`defrag_get_extent()`. Upstream stat is 8 insertions and 2 deletions.
-Single-file surgical change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Record: Before, a non-exact hit re-read `path.slots[0]`
-and stepped back only if that item was this inode’s `EXTENT_DATA`.
-After, it reads `path.slots[0] - 1` and steps back only if that previous
-item is this inode’s `EXTENT_DATA`. The perfect-match path and the later
-scan loop are unchanged. This is the normal defrag lookup path, taken
-for both `btrfs_search_slot()` and `btrfs_search_forward()`.
+- **4.1 Record:** `b4 dig` matched the committed diff by patch ID to v2
+  patch 2/3. The v1 series had two patches. The v2 cover letter
+  identifies final-root cleanup as a newly added fix for a rare leak.
+  The matching thread contains Manana’s review without an objection or
+  request for changes to this patch. The Btrfs archive search found no
+  later revision. [Original patch](https://patch.msgid.link/cad321ec8150
+  8ed69b1739cd91ff5c5408b5f1fa.1791869895.git.wqu@suse.com) · [v2 cover
+  letter](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.2 Record:** `b4 dig -w` listed Qu Wenruo and `linux-
+  btrfs@vger.kernel.org`. Manana replied on-list with his `Reviewed-by`.
+  [Review reply](https://lore.kernel.org/linux-
+  btrfs/CAL3q7H6Lr6-aEawbkw7yesxQZ4h_otkdp9O-tU=NrBuNs-
+  yBjQ@mail.gmail.com/)
+- **4.3 Record:** The Sashiko reference concerns related cow-only roots.
+  The submission supplies no direct user report, sanitizer finding, or
+  affected-user count for this subvolume leak. [Series
+  explanation](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.4 Record:** Patch 1 makes quota-root unlinking safe for the list
+  walk introduced by patch 3. Patch 2 releases records owned by a
+  subvolume root and uses neither change. [Series cover
+  letter](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.5 Record:** The stable archive returned no match for the candidate
+  subject or abbreviated SHA. A broader subject search found the
+  separate after-COW flag fix. I found no stable-specific nomination or
+  objection for this change.
 
-**Step 2.3:** Record: Logic bug. `btrfs_bin_search()` returns 1 and sets
-the slot to the first key greater than the search key
-(`fs/btrfs/ctree.c`, slot set to `low`). If `@start` is strictly inside
-the last extent, that next key belongs to the next inode whenever the
-inodes share a leaf. `BTRFS_INODE_ITEM_KEY` is 1 and
-`BTRFS_EXTENT_DATA_KEY` is 108, so the current slot fails the old test.
-The extent that actually covers `@start` is the previous item. Callers
-treat NULL as “stop”: `defrag_collect_targets()` breaks out of its scan.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: The fix matches the comment that was already there
-(“go one slot back”). The old second `btrfs_item_key_to_cpu()` re-read
-the slot loaded a few lines above, so it could not see the previous
-item. Stepping back one slot is safe: if that extent ends at or before
-`@start`, the existing loop advances with `btrfs_next_item()` and still
-builds a hole or returns not-found. No locks, no API, no on-disk format
-change. Regression risk is low.
+- **5.1 Record:** `btrfs_put_root()` is the only modified function.
+  `btrfs_qgroup_clean_swapped_blocks()` is an existing callee.
+- **5.2 Record:** The local source has 121 direct calls to
+  `btrfs_put_root()` in 66 functions across 21 Btrfs files, including
+  tests. The relevant unmount callers are `btrfs_free_fs_roots()` and
+  `btrfs_drop_and_free_fs_root()`. The last-reference check limits which
+  calls execute the added cleanup. [Complete caller and line-number
+  inventory](/tmp/btrfs-qgroup-review.DWBKCMgy/callers.txt)
+- **5.3 Record:** The destructor checks the reference count, releases
+  root-owned resources, and frees the root. The added helper uses the
+  embedded lock, tree traversal, and `kfree()`; it performs no I/O and
+  starts no transaction. [Destructor](/home/sasha/linux-
+  cve/fs/btrfs/disk-io.c:1837) · [Helper](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4704)
+- **5.4 Record:** A balance can reach relocation-tree merging, then
+  `replace_path()`, which records the swap. During commit,
+  `commit_fs_roots()` can return on a relocation-root update error
+  before adding the current root to `switch_commits`. On unmount,
+  `btrfs_put_super()` calls `close_ctree()`, which releases filesystem
+  roots. This establishes both the allocation path and the path that
+  loses pending records. [Relocation](/home/sasha/linux-
+  cve/fs/btrfs/relocation.c:1241) · [Commit ordering](/home/sasha/linux-
+  cve/fs/btrfs/transaction.c:1538) · [Unmount
+  cleanup](/home/sasha/linux-cve/fs/btrfs/disk-io.c:4589)
+- **5.5 Record:** Copy-on-write can consume an individual record.
+  Successful commit drains outstanding records through
+  `switch_commit_roots()`. In the local tree, that is the only caller of
+  the bulk cleanup helper. [COW removal](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4885) · [Commit cleanup](/home/sasha/linux-
+  cve/fs/btrfs/transaction.c:198)
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1:** Record: `git blame -L 640,680 v7.3.6 -- fs/btrfs/defrag.c`
-attributes the buggy lines to `a6a01ca61f4949` (“btrfs: move the file
-defrag code into defrag.c”, 2022-12-05), which only moved them out of
-`fs/btrfs/ioctl.c`. The same wrong slot read was introduced by
-`d5633b0dee02d` (“btrfs: defrag: bring back the old file extent search
-behavior”, 2022-02-23), named `tags/v5.17-rc6~10^2~3`. Both commits are
-ancestors of `v7.3.6`.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. The Makefile agrees. The destructor in this checkout
+  reaches `kfree(root)` without draining the records. [Local
+  destructor](/home/sasha/linux-cve/fs/btrfs/disk-io.c:1850)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  patch without adjustment. I applied it to a temporary copy of the
+  local source and compiled `disk-io.o` and `qgroup.o`. The checkout’s
+  saved `.config` disables Btrfs, so these were targeted object builds.
+- **6.3 Record:** Local commit `fbf5826ca9cc` corrects the `swapped`
+  flag after COW removes an individual record. It leaves the final-
+  release gap intact. [Local flag update](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4887)
 
-**Step 3.2:** Record: No Fixes: tag. The introducing commit is
-`d5633b0dee02d`, and it is in this tree (`git merge-base --is-ancestor`
-exit 0).
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent `defrag.c` history on `v7.3.6` includes
-another missed-target fix, `5aafa33294ae8` (“btrfs: defrag: fix check to
-see if next extent can be defragged too”). Nothing in that history
-replaces this slot check. The submitted series was two patches; patch
-1/2 (“break the loop early in defrag_get_extent()”) only reorders the
-“past this inode” tests and was not merged. This commit does not depend
-on it. `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c` is empty,
-so no follow-up reverted or amended the fix before v7.4-rc6.
+- **7.1 Record:** **IMPORTANT**, filesystem-specific. The affected code
+  belongs to Btrfs quota accounting and subvolume teardown.
+- **7.2 Record:** The latest 20 local Btrfs history entries include
+  qgroup, inode, extent-map, defrag, and RAID changes. The subsystem is
+  active, while blame dates this ownership gap to the original swapped-
+  block implementation.
 
-**Step 3.4:** Record: Qu Wenruo is a long-standing btrfs developer with
-many `defrag.c` commits. Filipe Manana reviewed it. David Sterba, the
-btrfs maintainer, committed it.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. The patch only changes an
-existing index in `defrag_get_extent()`. It applies to the `v7.3.6`
-function as written.
+- **8.1 Record:** Affected builds enable Btrfs, and affected filesystems
+  use **full qgroup accounting**. The allocator exits before allocating
+  in disabled or simple quota mode. [Quota-mode
+  selection](/home/sasha/linux-cve/fs/btrfs/qgroup.c:33) · [Allocation
+  gate](/home/sasha/linux-cve/fs/btrfs/qgroup.c:4775)
+- **8.2 Record:** A relocation record must remain pending when a
+  transaction aborts before cleanup. The author describes this
+  combination as rare. The verified balance ioctl requires
+  `CAP_SYS_ADMIN`; I did not establish an unprivileged trigger. [Balance
+  permission check](/home/sasha/linux-cve/fs/btrfs/ioctl.c:3444)
+- **8.3 Record:** **MEDIUM severity.** Each pending record is a kernel
+  allocation that remains unreclaimed after its root is freed. The
+  evidence establishes a memory leak. Its field frequency, aggregate
+  size, and any resulting OOM, crash, or data loss are unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  recovers every outstanding record at the point its owner disappears.
+  The ordinary empty-root case is cheap, and the previously drained case
+  passed a focused test.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 dig -c 4ceb4d457f3e` found one revision,
-submitted as patch 2/2 on 2026-11-17: https://lore.kernel.org/linux-btrf
-s/099289b46c357f0b67d86ff222d828acab46c92e.1794864101.git.wqu@suse.com/.
-Cover letter: https://lore.kernel.org/linux-
-btrfs/cover.1794864101.git.wqu@suse.com/. The author describes it as
-skipping a valid target when the defrag range starts inside the last
-extent. Filipe Manana replied “Reviewed-by” / “Looks good, thanks”
-(https://lore.kernel.org/linux-btrfs/CAL3q7H4dDTjzuHkccHi0_Kqyxs31A69fPR
-4Qx9-DzFoxTEKM1w@mail.gmail.com/). No NAK, no request for a v2, no
-stable nomination in the thread.
+- **9.1 Record:** The evidence for backporting is the verified
+  allocation and missing release, the initialized and reusable cleanup
+  helper, independent review, clean application, and focused tests. The
+  limiting factors are the rare abort path and the absence of an end-to-
+  end kernel test or field measurements.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**Step 4.2:** Record: `b4 dig -w` shows the patch went to `linux-
-btrfs@vger.kernel.org`. Filipe Manana reviewed the series. David Sterba
-merged it.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and ordering verified.
+Patched objects compiled. An isolated lifetime test passed. |
+| Fixes a real bug affecting users | PASS | Outstanding kernel
+allocations become unreachable at root destruction. |
+| Important issue | PASS | A filesystem error can leave kernel memory
+allocated beyond unmount. |
+| Small and contained | PASS | One added call in one function. |
+| No new feature or API | PASS | Reuses an existing internal cleanup
+helper. |
+| Applies to this tree | PASS | The upstream diff applies to v7.3.6
+without adjustment. |
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked to
-this patch. Patch 1/2 was a Sashiko performance report and is a
-different change. This bug was found by code inspection.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** Backport the single commit to this checkout. Its
+  series neighbors are unnecessary for this fix.
 
-**Step 4.4:** Record: Patch 1/2 is an independent performance fix (keep
-walking the next inode when its item type is below `EXTENT_DATA`). It is
-not in this tree and is not required for patch 2/2. The committed hunk
-does not touch that check, and `v7.3.6` still has the combined `WARN_ON`
-test.
+### Verification
 
-**Step 4.5:** Record: A lore stable search for the subject did not find
-a discussion of this patch. No recorded rejection.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: Only `defrag_get_extent()` is modified.
-
-**Step 5.2:** Record: Call chain in this tree:
-- `defrag_get_extent()` is called only from `defrag_lookup_extent()`
-- `defrag_lookup_extent()` is called from `defrag_collect_targets()` and
-  `defrag_check_next_extent()`
-- `defrag_collect_targets()` is called from `defrag_one_cluster()` and
-  `defrag_one_range()`
-- `defrag_one_cluster()` is called from `btrfs_defrag_file()`
-- `btrfs_defrag_file()` is called from the defrag ioctl
-  (`fs/btrfs/ioctl.c`) and from autodefrag (`btrfs_run_defrag_inode()`)
-
-The ioctl allows the file’s writer or `CAP_SYS_ADMIN`. Autodefrag runs
-from the kernel when the filesystem is mounted with autodefrag. Not an
-interrupt handler and not a privilege-escalation path.
-
-**Step 5.3:** Record: The changed block calls `btrfs_item_key_to_cpu()`
-and may decrement the slot. The surrounding function searches with
-`btrfs_search_slot()` or `btrfs_search_forward()`, then walks items with
-`btrfs_next_item()` and builds an extent map with
-`btrfs_extent_item_to_extent_map()`.
-
-**Step 5.4:** Record: Reachable from the defrag ioctl and from
-autodefrag. A full-file defrag walks 256K clusters
-(`btrfs_defrag_file()`). The next cluster starts in the middle of an
-extent whenever the last extent crosses a 256K boundary, which is
-exactly “`@start` inside the last extent,” not on its key offset. A
-missed lookup makes `defrag_collect_targets()` stop, so that tail is
-never queued.
-
-**Step 5.5:** Record: The wrong-slot read exists only at this site. No
-sibling copy in `fs/btrfs`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `Makefile` is 7.3.6. `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:fs/btrfs/defrag.c` still has
-`btrfs_item_key_to_cpu(..., path.slots[0])` in the step-back check.
-Upstream `4ceb4d457f3e` is `tags/v7.4-rc6~17^2~2` and is not an ancestor
-of `v7.3.6` or of `HEAD`. The bug has been in the tree since v5.17.
-
-**Step 6.2:** Record: The `v7.3.6` text matches the pre-change side of
-the diff, including `BTRFS_PATH_AUTO_RELEASE` and the combined `WARN_ON`
-check. Expected to apply cleanly.
-
-**Step 6.3:** Record: `git log v7.3.6 -- fs/btrfs/defrag.c` has no other
-change that checks `path.slots[0] - 1` here. The bug is still present on
-the 7.3.6 base.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: btrfs file defrag, filesystem path. Criticality
-IMPORTANT: every btrfs filesystem that uses the defrag ioctl or
-autodefrag, not the whole kernel.
-
-**Step 7.2:** Record: `defrag.c` is still actively fixed on this tree
-(several defrag fixes on `v7.3.6`). The lookup helper itself has been
-stable since the v5.17 rewrite.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: btrfs users who defrag a file, or who mount with
-autodefrag. Not universal across all filesystems.
-
-**Step 8.2:** Record: Trigger is deterministic, not a race. It requires
-an offset strictly inside the inode’s last extent while the next inode’s
-items share the leaf. Shared leaves are normal. Mid-extent lookups are
-normal for a range defrag and for the 256K cluster walk. A writer of the
-file can trigger it through the ioctl. Autodefrag triggers it without a
-direct syscall.
-
-**Step 8.3:** Record: Defrag returns success but skips that extent, so
-the file stays fragmented. File data is not corrupted, and there is no
-oops, deadlock, or information leak. Severity MEDIUM: wrong result from
-a supported maintenance operation.
-
-**Step 8.4:** Record: Benefit is moderate (defrag actually covers the
-last extent). Risk is low (one index, reviewed, loop still checks
-coverage). Favorable ratio for a stable fix of this size.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real deterministic bug, present since v5.17 and still
-in this 7.3.6 tree, user-visible missed defrag, tiny and obviously the
-change the comment already described, reviewed by Filipe Manana and
-merged by David Sterba, no follow-up fix, no dependency on the unmerged
-companion patch, clean context match.
-
-Against: no crash, corruption, or CVE; the author called it a corner
-case; no user report or syzbot report for this specific bug; no Cc:
-stable (absence is not a reason to reject).
-
-Unresolved: no in-tree test was added by this commit. I did not find an
-fstests change in this repository.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. The slot math matches
-   `btrfs_bin_search()`, and the maintainer-level reviewer accepted it.
-   No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Defrag and autodefrag skip
-   a real extent.
-3. Important? PASS, as an “oh, that’s not good” functional failure of
-   defrag. Not a crash or data corruption.
-4. Small and contained? PASS. One function, about 10 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The buggy lines are in `v7.3.6` and match
-   the diff.
-
-**Step 9.3:** Record: Not a device ID, quirk, device-tree, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4:** Backport it to this 7.3 tree. The last extent of a file is
-a normal defrag target, the miss is deterministic, and the repair does
-not change behavior for lookups that already found the right item.
-
-Verification:
-- [Phase 1] Upstream commit `4ceb4d457f3e` message: missed last extent
-  when the slot lands on the next inode; Reviewed-by Filipe Manana; no
-  Fixes/Reported-by/Cc stable
-- [Phase 2] Diff is one hunk in `defrag_get_extent()`: read
-  `path.slots[0] - 1` instead of `path.slots[0]` before stepping back
-- [Phase 2] `btrfs_bin_search()` (`fs/btrfs/ctree.c`) returns 1 and sets
-  `*slot = low`, the first greater key
-- [Phase 2] `BTRFS_INODE_ITEM_KEY` is 1, `BTRFS_EXTENT_DATA_KEY` is 108
-  (`include/uapi/linux/btrfs_tree.h`)
-- [Phase 2] `defrag_collect_targets()` breaks when
-  `defrag_lookup_extent()` returns NULL
-- [Phase 3] `git blame` on `v7.3.6`: lines from the move commit
-  `a6a01ca61f4949`; original logic in `d5633b0dee02d` (v5.17-rc6),
-  ancestor of `v7.3.6`
-- [Phase 3] `git show d5633b0dee02d`: the same current-slot re-read was
-  introduced there
-- [Phase 3] `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c`: no
-  follow-up
-- [Phase 3] `git log --grep='break the loop early in defrag_get_extent'
-  -- fs/btrfs/defrag.c`: companion patch not in this tree
-- [Phase 4] `b4 dig -c 4ceb4d457f3e`: lore thread above; only v1; Filipe
-  Manana Reviewed-by; no NAK
-- [Phase 4] `b4 dig -w`: To `linux-btrfs@vger.kernel.org`
-- [Phase 4] stable lore search: no discussion of this patch
-- [Phase 5] Grep: ioctl and `btrfs_run_defrag_inode()` call
-  `btrfs_defrag_file()`; clusters are 256K
-- [Phase 6] `Makefile` VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `git
-  describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`
-- [Phase 6] `v7.3.6` still checks `path.slots[0]`; `4ceb4d457f3e` is not
-  an ancestor of `v7.3.6` (merge-base exit 1)
-- [Phase 8] Failure mode verified from callers: skipped defrag target,
-  not an oops or checksum failure
-- UNVERIFIED: No fstests or other runtime test for this case was found
-  in this repository
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the non-merge commit by exact subject in path-limited
+history. Read its full message and ran `git interpret-trailers --parse`.
+The subject, body, and three trailers match the candidate. |
+| 2 | Checked the full-index diff, blob IDs, and `--numstat`. Read the
+local allocation, initialization, destructor, and cleanup bodies.
+Confirmed one added call and separately allocated records. |
+| 3 | Blamed the destructor, transaction cleanup, and relocation call.
+Inspected `370a11b8114b` and `8c38938c7bb0`. Ancestry checks placed the
+original infrastructure after v5.0 and in v5.1-rc1, v5.1, and local
+`HEAD`. Checked file history, author history, sibling diffs, maintainer
+records, and function-name history. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
+eight-message v2 thread and the v1 submission. Direct lore HTML requests
+failed, but `b4` retrieved the mail and lore’s mailbox search returned
+results for the revision and stable-list checks. |
+| 5 | Used `git grep` and source inspection to enumerate callers and
+trace allocation, commit, abort, COW, and unmount. Verified that
+transaction start rejects a filesystem in error and that local abort
+cleanup does not drain these records. |
+| 6 | Verified the tag, SHA, Makefile version, saved configuration,
+clean patch application, and the diff of `fbf5826ca9cc`. Built the two
+objects from temporary sources and checked that `disk-io.o` references
+the helper defined by `qgroup.o`. |
+| 7 | Read Btrfs `MAINTAINERS`, Kconfig, and the latest 20 subsystem
+history entries to establish scope and activity. |
+| 8 | Checked the full-accounting and capability gates. Ran the patched
+destructor and cleanup bodies in an AddressSanitizer-enabled userspace
+harness with kernel-service stubs. Null root, empty root, non-final put,
+final put with 24 records across eight levels, and previously drained
+root all passed. |
+| 9 | Compared the results with the checkout’s stable rules.
+**Unverified:** live-kernel abort/unmount behavior, field incidence, and
+total leaked memory per incident. The decision rests on the local
+ownership path and the tested cleanup behavior. |
 
 **YES**
 
- fs/btrfs/defrag.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ fs/btrfs/disk-io.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-index 228e3456bdb81..aed05771519fa 100644
---- a/fs/btrfs/defrag.c
-+++ b/fs/btrfs/defrag.c
-@@ -661,9 +661,15 @@ static struct extent_map *defrag_get_extent(struct btrfs_inode *inode,
- 	    key.offset == start)
- 		goto iterate;
- 
--	/* We didn't find a perfect match, needs to go one slot back */
-+	/*
-+	 * We didn't find a perfect match, go one slot back if the previous item
-+	 * is an EXTENT_DATA of our inode, as it may cover @start.
-+	 *
-+	 * Note the item at the current slot can belong to the next inode, in
-+	 * which case we still need to check the previous one.
-+	 */
- 	if (path.slots[0] > 0) {
--		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0]);
-+		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0] - 1);
- 		if (key.objectid == ino && key.type == BTRFS_EXTENT_DATA_KEY)
- 			path.slots[0]--;
- 	}
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 951b07cb7d047..a7210ba6de26a 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -1861,6 +1861,7 @@ void btrfs_put_root(struct btrfs_root *root)
+ 		if (root->anon_dev)
+ 			free_anon_bdev(root->anon_dev);
+ 		free_root_extent_buffers(root);
++		btrfs_qgroup_clean_swapped_blocks(root);
+ #ifdef CONFIG_BTRFS_DEBUG
+ 		spin_lock(&root->fs_info->fs_roots_radix_lock);
+ 		list_del_init(&root->leak_list);
 -- 
 2.53.0
 

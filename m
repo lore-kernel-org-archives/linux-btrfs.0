@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874811;
-	b=Tw49C4lkjloTtAsjt0Q5jud0pjfv76xafNxJcuCu5UySKaLB5ockz4cUsjjUNg/1m4c1
-	 j0Jy/bJ+x1u4mNmxaTqOme5FFzv5EYZjFTXNK7j2RcrABBNKxXv4FiJpLCYvO6xTRTJit
-	 M61HiS+l8ZtArJ9qXfyRG+DOlPfYCDxJpCjIcsHHgoag0hA/v5rQQqXZUSSqWCPg+tHk+
-	 8PgKlMgmdRB4F54/ybsjQ8BOYkzNVujOnXNTuOaz1kTG2MRREWk7dnlM97edAGGo8FBKm
-	 DamaXb3jMNshNFnMQen6doQGqSWwQ1w/1tGyXjrHx3uYIL6gq3jC6ccyB4ZQgwgWHZg==
+	t=1797874839;
+	b=nIYchl5cWw1GDD/hI4AWHzYL8XTkTLccU23mMdQwqPuK3J42DS9GxtbIIWA4K+6DMBdn
+	 bWqZzDYanjgqQ97lQLINLBvgGiED+oLzJpioLm88e9FYTlzz9/eRaJS73MTeynlGlYbaw
+	 337lLIINab7OvaaIXUGoRtKLHRJlxL/SdQBlRwwDGcygkfAZWzIKiPo9+E8JdYiZ4juKx
+	 5GZVcN9BRdGL2P7QXyqtzgC+Ow+dX7nZFbvo6BCfNpCk5eXE28OyoIOGSM2bgDC9m54RR
+	 M18/DkDu1FSkgHtx6SN8e06gkVXHU/YwzVpgjMFvi7VafPFmpqkaquqHqawgBMTbLKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gt8t3PMXbKJXS6a4FQAYYoGiPf4bqQgZmOizhTvfnIE=;
-	b=X1tFI6TL10wcakesYs+QQZy42SmiR6h6dRc4dtEn9ELVVkOhNVRZCw2aFumh4/m6f7eM
-	 6zThJKIE6l/SfdY/agOTe9xBge/UR61HJSpStMCoVHwfwI/2/CXOhyMPePC461+O/c/G7
-	 flTxp7FKG6BQje0P8OyP0DU4LtpdTOg1p/tJiplfcEiGS4Z+/Nx+H8fetuA1POpdg3Iwj
-	 ZUiysr06pNuoc2fv5GCfazGbQjQN/Rf1OZnf50xQnha7eJqCsUDaNrVhrF5I+YO3aqLL8
-	 AkTWjMKw1sOtQtf65wmkoS7MWgLVOecqHcEPEMxsTmPhMPqXIpPwep1OBIbpQEKLuDA==
+	bh=VeKJplQ9YzdvyH0AHZgivXsW5uk37ZvjA5cXXSUXxyA=;
+	b=v53JSG0iujwLbOTTu61XFaEaTQvLn7bQe8Gu5CALFKK2MVxOHl80e566dEEfd6350XIW
+	 gPPrLQPEo+95MK9mAEq2+FeSrlSEqjc7Xm3zaYNCRDtcImIRB5hoKdOAlIE8a1u3djVHq
+	 Q5dF+a1l+hHWc8uGIqqNjSRETyAho/G7mJMVOGCwFeWIHZENNoKLXmF0d6jvZa2ubRwSL
+	 TmPeQHS0bzQ786F/ftMCpGNRkscSsS5q4PyL1SFyNwfgy2IbzuBSm10JtLWs5B0ZLrk70
+	 FguDNkWcsUbhks+GJnoxmsRCS26Ub143s8zsXO7NGYsu3/tygqP+xbgAH76Iemuw66w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URohhZ7V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhwLHD0s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC85614D4E1;
-	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764C46153106;
+	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URohhZ7V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0753C1F000DA;
-	Mon, 21 Dec 2026 17:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhwLHD0s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175AA1F008B3;
+	Mon, 21 Dec 2026 17:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874811;
-	bh=gt8t3PMXbKJXS6a4FQAYYoGiPf4bqQgZmOizhTvfnIE=;
+	s=k20260515; t=1797874839;
+	bh=VeKJplQ9YzdvyH0AHZgivXsW5uk37ZvjA5cXXSUXxyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=URohhZ7V2ijt2NKZZdqkGy74HzxzbIecGBFEsJmSnxoexKSIiuHakcR6xLF85oOA3
-	 lmBjCdZLZwa6HcrbRBSZCL/jnGdCf22mXZoNzq4HWrvHQ0HWmjH0Ka7zCwgIMss7ap
-	 zN06Fgz+LLLnVl1Ta32aTghrjPaXA+17iUbDtNJipJ5v/t75Ysqeg8VFHlETK8xBgA
-	 HCQxpNC28l7neLoCYQw4bsj5xO3QSJ/DH6f2KMq31vAeC+bTZtQkbvMvOErQe2z7Qk
-	 BbdI8M2WJfsz3w8BNSXcGpnzthZlRUT3E6qNcQr6c8Jafw84yhbLPFEynpD3ah0+Tg
-	 mWjK235tJ+r8w==
+	b=GhwLHD0s2wDY1rwatwaQSpTe86zC+p/htw9oaISGBDMlr9Wc+i4AW/3fTvAVUFKxB
+	 WCUHhsrFS0O44sKbObIxq5fbwmPjJ+sGzv35UmNHP/NCaymQ0c8XxndtFu5X5qsrGg
+	 SmlmrfPa78ypO5sWQCSuGDA2vEfuWu5tsbX+1hf1fKXMbGGizFw/jRTQa8CWUBOXzY
+	 w0F3kjRbg+P0X4OcumxGPU41NdTFgsFK4yBSqBCKef1q48qtwUaTeqynbTPiV8lzl6
+	 aiRnL8I92JGRRcOWfxCqiaX6Un0ULRyfXX14n3bRA21oNI8EH5RdursbShy75Lj5bZ
+	 jekt13IaDu2Yg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Boris Burkov <boris@bur.io>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Qu Wenruo <wqu@suse.com>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
 	clm@fb.com,
 	josef@toxicpanda.com,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: fix block group ref leak when scrub races with unused bg deletion
-Date: Mon, 21 Dec 2026 12:03:08 -0500
-Message-ID: <20261221171316.1184659-873-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: skip fast sync for inodes with encoded writes
+Date: Mon, 21 Dec 2026 12:03:25 -0500
+Message-ID: <20261221171316.1184659-890-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,354 +72,382 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Boris Burkov <boris@bur.io>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 94973b2c0914743da136fe3dd05a06e00af0ec37 ]
+[ Upstream commit aec8248642ce734dcc2991c069e8edfcf90770c8 ]
 
-btrfs_delete_unused_bgs() takes a block group off fs_info->unused_bgs
-with list_del_init() and, when discard is on, later moves it onto the
-transaction's deleted_bgs list and takes a reference for that list
-membership. Meanwhile, it is possible for scrub to add it back to the
-unused block groups list:
+[BUG REPORT]
+Sashiko reported a bug that encoded writes can have its file extents
+recorded before their data reach disks.
 
-         CLEANER                               SCRUB
-  btrfs_delete_unused_bgs()
-    list_del_init(&bg->bg_list)
-                                        scrub_enumerate_chunks()
-                                          btrfs_mark_bg_unused(bg)
-                                            if (list_empty(&bg->bg_list))
-                                              btrfs_get_block_group(bg)
-                                              list_add_tail(unused_bgs)
-    list_move(&bg->bg_list, deleted_bgs)
-    btrfs_get_block_group(bg)
+[CAUSE]
+An encoded write returns to the caller as soon as its bio is submitted,
+and its folios are not in the inode's page cache:
 
-Other users of list_move() for bg->bg_list (like btrfs_mark_bg_unused
-itself) ensure that the list was empty under the bg spin lock to decide
-whether it merits a fresh reference for being linked to the list, and
-we need to apply that pattern here as well.
+  btrfs_ioctl_encoded_write()
+   \- btrfs_do_encoded_write()
+       |- btrfs_alloc_ordered_extent()
+       \- btrfs_submit_compressed_write()   <- returns before the bio ends
 
-Note that this is not abstracted to a helper function because some of
-the callers have additional logic deciding whether to link it or not and
-I think a twice used, twice unused helper would be more confusing than it
-would be helpful.
+A fast fsync only waits for writeback of the folios in the page cache,
+so it has nothing to wait for on such an ordered extent:
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Boris Burkov <boris@bur.io>
-Reviewed-by: David Sterba <dsterba@suse.com>
+  btrfs_sync_file()
+   |- btrfs_get_ordered_extents_for_logging()
+   |- filemap_fdatawait_range()             <- no folio under writeback
+   \- btrfs_log_dentry_safe()
+       \- ...
+           \- log_extent_csums()
+               \- log_csums()               <- csum_list may be in flight
+
+This has two problems:
+
+- fsync can return before the data of the encoded write is on disk, while
+  the log tree describing it is already persisted.
+
+- With async data checksum generation, the sums are attached to
+  ordered->csum_list by btrfs_csum_one_bio() before the checksums are
+  calculated.  log_extent_csums() can then log zeroed or partially
+  calculated checksums.
+
+For buffered writes this is not a problem, as writeback of a folio ends
+after the bio endio, which in turn runs after the checksums are
+generated.
+
+[FIX]
+Fix it by requiring full sync for the inode which went through encoded
+writes.
+
+Encoded writes are mostly utilized by btrfs-receive, so it's never on
+the hot path.
+And received subvolumes are set read-only, so normally no one should
+even call fsync() on those inodes. Thus the cost of full fsync on encoded
+writes should be very acceptable.
+
+Link: https://sashiko.dev/#/patchset/8eb322321cac98013cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40suse.com
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94973b2c0914` to the checked-out Linux v7.3.6 tree.** Scrub
-can requeue an unused Btrfs block group and take a reference for its
-list membership. When the cleaner later moves that same entry to the
-transaction’s deleted list, v7.3.6 takes a second reference. Transaction
-cleanup releases one, leaving the block-group object allocated. The
-patch fixes that imbalance under the existing lock. A three-way merge
-produced the exact intended change, the patched source compiled, and a
-focused test passed for both possible list states.
+**Backport `aec8248642ce` to the checked-out `v7.3.6` tree.** A
+successful fast `fsync()` can leave a non-inline encoded write
+outstanding after its extent has been logged. A crash can then lose data
+the application was told was durable, or replay checksums that do not
+match the data. The fix adds one executable statement, applies cleanly,
+and the patched source compiles. Runtime crash-recovery testing remains
+unverified.
 
-### Phase 1 — Commit message forensics
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `btrfs`, action `fix`. The claimed defect is a
-block-group reference leak when scrub overlaps unused block-group
-deletion. |
-| 1.2 Tags | `Reported-by: Sashiko <sashiko-bot@kernel.org>` · `Link:
-https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8` ·
-`Reviewed-by: Qu Wenruo <wqu@suse.com>` · `Signed-off-by: Boris Burkov
-<boris@bur.io>` · `Reviewed-by: David Sterba <dsterba@suse.com>` ·
-`Signed-off-by: David Sterba <dsterba@suse.com>`. There is one reporter
-and no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies the point where the cleaner has
-unlinked the group and scrub can link it again. The claimed consequence
-is an extra reference. The message gives the interleaving and explains
-the ownership change. It gives no affected version, crash trace, or
-runtime test result. |
-| 1.4 Hidden fix | This is an explicit resource-leak fix. The comment
-change documents why the reference follows a list move. |
-
-### Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `fs/btrfs/block-group.c`, **5 insertions and
-2 deletions**. One hunk changes `btrfs_delete_unused_bgs()`. |
-| 2.2 Before and after | On successful chunk removal with trimming
-enabled, the old code moves the entry under `unused_bgs_lock`, unlocks,
-and always takes a reference. The patch checks `list_empty()` while
-holding that lock, takes a reference only for an unlinked group, then
-moves the entry. |
-| 2.3 Mechanism | An unlinked group needs a new reference for
-`deleted_bgs`. A group requeued by scrub already owns one for
-`unused_bgs`, and `list_move()` transfers its sole list entry. Both
-transaction completion and abort cleanup release one reference per
-entry. The old code therefore leaves one extra reference in the requeued
-case. |
-| 2.4 Quality | The membership test, conditional increment, and move use
-the same lock that protects scrub’s insertion. `btrfs_get_block_group()`
-is a refcount increment. The change introduces no lock acquisition,
-allocation, error return, or interface. Regression risk is low. |
+| 1.1 Subject | `btrfs` is the subsystem. “Skip” is the action. The
+intent is to require full inode sync after an encoded write. |
+| 1.2 Trailers | `Reviewed-by: Filipe Manana <fdmanana@suse.com>`.
+`Signed-off-by: Qu Wenruo <wqu@suse.com>`. `Signed-off-by: David Sterba
+<dsterba@suse.com>`. The body credits Sashiko. There is no formal
+`Reported-by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailer.
+The remaining trailer is the [Sashiko report link](https://sashiko.dev/#
+/patchset/8eb322321cac98013cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40
+suse.com). |
+| 1.3 Body | The author describes two failures. The log can reach disk
+ahead of the encoded data, and the logger can copy checksums while they
+are being calculated. The encoded bio uses private folios, so waiting on
+the inode’s page-cache writeback misses it. The message supplies call
+paths but gives no affected release, crash trace, or runtime test
+result. |
+| 1.4 Hidden fix | The subject describes a change in fsync mode. Its
+purpose is an explicit durability and checksum-ordering fix. |
 
-The last `btrfs_put_block_group()` frees the block-group object and its
-free-space control structure only when the count reaches zero. That
-makes the unmatched reference a concrete memory leak. [Reference
-release](/home/sasha/linux-cve/fs/btrfs/block-group.c:187) · [Commit
-cleanup](/home/sasha/linux-cve/fs/btrfs/extent-tree.c:3062) · [Abort
-cleanup](/home/sasha/linux-cve/fs/btrfs/transaction.c:153)
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `fs/btrfs/inode.c`, **+10/−0**, entirely
+inside `btrfs_do_encoded_write()`. Nine lines are a comment. |
+| 2.2 Before and after | After allocating the encoded ordered extent,
+the old code proceeds toward bio submission. The patch first calls
+`btrfs_set_inode_full_sync(inode)`. The allocation-error exit precedes
+the addition. A successful inline write exits earlier and already
+requests full sync in its own path. [Encoded write](/home/sasha/linux-
+cve/fs/btrfs/inode.c:10086) · [Inline write](/home/sasha/linux-
+cve/fs/btrfs/inode.c:666) |
+| 2.3 Mechanism | This is a synchronization bug. Fast fsync takes
+references to ordered extents, then waits on folios tagged for
+writeback. Taking a reference keeps the extent alive but does not wait
+for its I/O. The full-sync branch waits for ordered-extent completion
+before logging. [Fsync branch](/home/sasha/linux-
+cve/fs/btrfs/file.c:1611) · [Ordered-extent wait](/home/sasha/linux-
+cve/fs/btrfs/ordered-data.c:904) |
+| 2.4 Quality | The encoded-write caller holds the exclusive inode lock
+required by the existing helper. Fsync checks the flag under that lock.
+The principal regression risk is additional latency when that inode is
+synced. Full inode sync can still use the tree log without forcing a
+filesystem-wide transaction commit. [Writer locking](/home/sasha/linux-
+cve/fs/btrfs/file.c:1372) · [Helper contract](/home/sasha/linux-
+cve/fs/btrfs/btrfs_inode.h:425) · [Log sync](/home/sasha/linux-
+cve/fs/btrfs/file.c:1733) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | Blame points to `e3e0520b32bc`, the 2019 move
-into `block-group.c`. Following the code into `extent-tree.c` showed
-that `e33e17ee1098` added the unconditional get and `758f2dfcf8a2` later
-introduced scrub’s requeue-with-reference path. `348a0013d54a` then
-protected the list move while retaining the unconditional get. Both
-sides of the leak were present by **v4.4**. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. Independent
-ancestry checks place all three historical changes in local `HEAD`. The
-log for `348a0013d54a` also records an fstest reproducing the
-scrub/cleaner overlap. That is historical evidence for the overlap, not
-a runtime test of this candidate. |
-| 3.3 File history | Nearby upstream commits `3bb5ed05c1ea` and
-`5612507486cd` changed failed-pass handling and low-system-space
-transaction handling. They explain surrounding differences in v7.3.6.
-Neither supplies part of the reference fix. |
-| 3.4 Author | Boris Burkov is a recurring Btrfs contributor and
-authored both nearby cleaner changes. Local `MAINTAINERS` lists David
-Sterba, who reviewed and signed this fix, as Btrfs maintainer. |
-| 3.5 Prerequisites | The list node, lock, reference helper, scrub
-requeue, and transaction cleanup all exist locally. No prerequisite
-commit is needed. |
+| 3.1 Blame | `7c0c7269f7b5` introduced `BTRFS_IOC_ENCODED_WRITE`,
+private write pages, and return after compressed-write submission. It is
+an ancestor of `HEAD` and `v5.18-rc1`, and absent from `v5.17`. The
+fast-fsync page-cache wait also existed at `v5.18-rc1`. This dates the
+underlying durability gap to the introduction of encoded writes. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. I checked the
+introducing commit and release ancestry directly. |
+| 3.3 File history | Recent local commit `a7dbe28d630c` drops extent
+maps after an ordered extent fails. It does not make fsync wait for a
+successful write still in flight. `dd57c78aec39`, also in this checkout,
+introduced the separate async checksum worker relevant to the second
+failure. |
+| 3.4 Author | Qu Wenruo is a regular Btrfs contributor. Local history
+includes his data-checksum changes, and `e1bc83f8b157` changed the
+encoded-write submission code itself. `MAINTAINERS` names signatory
+David Sterba as Btrfs maintainer. |
+| 3.5 Prerequisites | The writer, full-sync helper, flag check, and
+ordered-extent wait are all present. The separate proposal to enable
+async checksumming more broadly is unnecessary for this fix. The patch
+stands alone. |
 
-### Phase 4 — Mailing list and bug report
-
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the submission by patch ID.
-`b4 dig -a` found one standalone v1. The downloaded thread contains
-Boris’s submission and Qu Wenruo’s review. It contains no objection,
-revision request, or stable nomination. [Original
-thread](https://lore.kernel.org/linux-btrfs/52f2ee4b5d0879b99ea8c863ee40
-403bb06c5345.1794441990.git.boris@bur.io/) |
-| 4.2 Review routing | `b4 dig -w` identified Boris, `linux-
-btrfs@vger.kernel.org`, and `kernel-team@fb.com`. Qu replied with
-`Reviewed-by`. David’s review is recorded in the commit. [Qu’s
-review](https://lore.kernel.org/linux-
-btrfs/bb7bfec5-eb4a-4f8b-9dc6-d5eabdec9bc7@suse.com/) |
-| 4.3 Report | Sashiko reports a permanent block-group reference leak,
-rates it **Medium**, lists no duplicates, and marks the report as having
-no reproducer. The number of affected users is unknown. [Sashiko report]
-(https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8) |
-| 4.4 Series | The revision lookup, original subject, thread, and Btrfs
-archive search identify a single patch. No companion patch was found. |
-| 4.5 Stable discussion | Searches of the stable archive mirror by
-subject, author/subject, and report ID returned no matching discussion.
-Direct lore web requests were inaccessible, so this finding is limited
-to the mirror and the downloaded thread. [Stable archive search](https:/
-/yhbt.net/lore/stable/?q=s%3A%22scrub+races+with+unused+bg+deletion%22)
-|
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing-list and report research
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | Only `btrfs_delete_unused_bgs()` changes. |
-| 5.2 Callers | Six direct local callers were found:
-`cleaner_kthread()`, `btrfs_reclaim_block_groups()`, `flush_space()`,
-`btrfs_relocate_block_group()`, `btrfs_remount_ro()`, and
-`close_ctree()`. The cleaner thread is the caller relevant to the
-reported race. |
-| 5.3 Callees and lifetime | The cleaner dequeues the group, releases
-`unused_bgs_lock`, removes the chunk, and on the trimming path links the
-group to `deleted_bgs`. Its `next` path drops the cleaner’s reference.
-`btrfs_finish_extent_commit()` or, on abort, `btrfs_put_transaction()`
-drops the separate list reference. |
-| 5.4 Reachability | `BTRFS_IOC_SCRUB` → `btrfs_ioctl_scrub()` →
-`btrfs_scrub_dev()` → `scrub_enumerate_chunks()` →
-`btrfs_mark_bg_unused()`. The ioctl checks `CAP_SYS_ADMIN`. Scrub checks
-that the group is still eligible and, with async discard off, can
-requeue it under `unused_bgs_lock`. The cleaner releases that lock
-between dequeue and final transfer. [Ioctl permission
-check](/home/sasha/linux-cve/fs/btrfs/ioctl.c:3096) · [Scrub
-requeue](/home/sasha/linux-cve/fs/btrfs/scrub.c:2874) · [Cleaner
-dequeue](/home/sasha/linux-cve/fs/btrfs/block-group.c:1605) |
-| 5.5 Similar patterns | `btrfs_mark_bg_unused()` and the fully-remapped
-list handling already acquire a reference for a fresh insertion and move
-an existing entry without another get. The patch follows that local
-convention. [Unused-list handling](/home/sasha/linux-cve/fs/btrfs/block-
-group.c:1866) · [Fully-remapped list handling](/home/sasha/linux-
-cve/fs/btrfs/block-group.c:5001) |
+| 4.1 Submission and revisions | The default `b4 dig` match pointed to
+the checksum proposal that prompted the report. `b4 dig -a` exposed the
+actual submission. Its changelog and the archived RFC establish **RFC →
+v1**. The RFC added a special wait inside fast fsync. V1 instead reused
+the full-sync flag. The committed code retains v1’s executable change
+and expands the comment. No later posted revision surfaced in the
+searches. [RFC](https://lore.kernel.org/linux-btrfs/c284dccd8c27a6434e56
+ed067b0ef4ea67935d8c.1793776224.git.wqu@suse.com/) · [V1
+thread](https://lore.kernel.org/linux-btrfs/14e0d19262452be0d9e08478f47b
+e08ec6fa6d6f.1793852473.git.wqu@suse.com/) |
+| 4.2 Review | `b4 dig -w` also selected the checksum proposal, so I
+verified recipients from the actual v1 headers. Qu sent it to `linux-
+btrfs@vger.kernel.org`. Filipe Manana reviewed it and asked that the
+comment explain the missing I/O wait before inode unlock. The four-
+message v1 thread contains his `Reviewed-by` and no NAK or stable
+nomination. [Review reply](https://lore.kernel.org/linux-btrfs/CAL3q7H7J
+CSuTuGvmwrf3ckBwhm-5Wnnub-6C1mXGX=ZTi0Yo8g@mail.gmail.com/) |
+| 4.3 Bug report | Sashiko rated the checksum issue critical and
+identified the specific race between publishing checksum storage and
+filling it. Qu acknowledged the fast-fsync issue in the originating
+thread. I found no affected-user count or observed crash-recovery
+result. [Sashiko report](https://sashiko.dev/#/patchset/8eb322321cac9801
+3cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40suse.com) · [Originating
+thread](https://lore.kernel.org/linux-btrfs/8eb322321cac98013cc46dfe8d89
+fa58c1ad3dee.1793766229.git.wqu@suse.com/) |
+| 4.4 Series | V1 is a standalone patch. The RFC discussion corrected
+assumptions about direct I/O. The separate checksum proposal explains
+how the bug was discovered. [RFC
+discussion](https://lore.kernel.org/linux-btrfs/c284dccd8c27a6434e56ed06
+7b0ef4ea67935d8c.1793776224.git.wqu@suse.com/) |
+| 4.5 Stable discussion | Exact-subject and broader encoded-write/fsync
+searches returned no matching stable-list discussion. I found no stable-
+specific objection or nomination in the material checked. |
 
-### Phase 6 — Applicability to the checked-out tree
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The local cleaner still performs the unconditional get
-immediately after the move and unlock. [Affected local
-code](/home/sasha/linux-cve/fs/btrfs/block-group.c:1833) |
-| 6.2 Backport difficulty | Plain `git apply --check` fails because
-upstream context after `end_trans` starts with a comment and v7.3.6
-immediately calls `btrfs_end_transaction()`. `git apply -C2 --check`
-succeeds. A three-way file merge also succeeded, and its added and
-removed lines matched the upstream change exactly. **Context adjustment
-only.** |
-| 6.3 Related fixes | The older list-locking fix is present. A separate
-reclaim-list fix, `48f091fd50b2`, addresses concurrent list insertion
-elsewhere. Neither balances the unconditional get at the local deletion
-site. |
+| 5.1 Modified function | Only `btrfs_do_encoded_write()` changes. |
+| 5.2 Callers | Its sole direct caller is `btrfs_encoded_write()`,
+through `btrfs_do_write_iter()`. Both the encoded-write ioctl and the
+io_uring encoded-write command reach it. [Write
+dispatch](/home/sasha/linux-cve/fs/btrfs/file.c:1397) ·
+[Ioctl](/home/sasha/linux-cve/fs/btrfs/ioctl.c:4570) ·
+[io_uring](/home/sasha/linux-cve/fs/btrfs/ioctl.c:5021) |
+| 5.3 Callees | The writer creates a modified extent map, allocates an
+ordered extent, and submits a compressed bio with `writeback` clear. Its
+completion callback finishes the ordered extent. When async checksumming
+is active, bio end-I/O waits for checksum work before invoking that
+callback. Waiting for ordered completion therefore covers both the data
+and its checksums. [Compressed write](/home/sasha/linux-
+cve/fs/btrfs/compression.c:290) · [Bio completion](/home/sasha/linux-
+cve/fs/btrfs/bio.c:112) |
+| 5.4 Reachability | VFS fsync dispatches to `btrfs_sync_file()`. The
+fast path can reach `btrfs_log_changed_extents()`, `log_one_extent()`,
+and `log_extent_csums()`, which copies entries from
+`ordered->csum_list`. Its pending-extent accounting makes a later
+**transaction commit** wait. A successful **log sync** can return
+earlier. [Checksum logging](/home/sasha/linux-cve/fs/btrfs/tree-
+log.c:4992) · [Pending accounting](/home/sasha/linux-cve/fs/btrfs/tree-
+log.c:5413) · [Transaction wait](/home/sasha/linux-
+cve/fs/btrfs/transaction.c:2412) |
+| 5.5 Similar paths | Successful inline extent insertion already sets
+the same full-sync flag. Buffered compressed writes clear page-cache
+writeback at completion. The non-inline encoded path explicitly uses
+private folios and has no corresponding page-cache wait. [Inline
+extent](/home/sasha/linux-cve/fs/btrfs/inode.c:666) · [Compressed
+writeback](/home/sasha/linux-cve/fs/btrfs/compression.c:250) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. Its encoded writer submits without setting the flag, and
+its fast fsync still uses `filemap_fdatawait_range()`. The source
+directly establishes applicability. |
+| 6.2 Backport difficulty | The upstream diff passed both worktree and
+index `git apply --check` with 20 lines of context. The sole hunk moved
+by 56 lines and required no edits. The patched `inode.o` compiled in a
+temporary copy using the checkout’s prepared x86-64 headers and Btrfs
+module build flags. |
+| 6.3 Equivalent fix | The path-limited history search found no
+equivalent fix. Inspection confirmed the successful non-inline write
+still reaches submission without the full-sync flag or an equivalent
+completion wait. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. This is Btrfs
-block-group lifetime management, built when `CONFIG_BTRFS_FS` is
-enabled. [Btrfs Kconfig](/home/sasha/linux-cve/fs/btrfs/Kconfig:3) |
-| 7.2 Activity | The latest 20 local Btrfs commits include fixes to
-ordered extents, qgroups, zoned block groups, and RAID56. The subsystem
-is active. The blame and older diffs independently establish the age of
-this defect. |
+| 7.1 Criticality | **IMPORTANT.** This is Btrfs file-data durability
+and log replay. The affected population is filesystem-specific. |
+| 7.2 Activity | The latest 20 local `fs/btrfs` commits include fixes
+for ordered extents, logged extent allocation, defrag, and error
+handling. The affected writer itself predates that recent activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Users of Btrfs filesystems where deletion enters
-the trimming branch. In this tree the branch condition is synchronous
-discard **or** a zoned filesystem. [Trimming
-condition](/home/sasha/linux-cve/fs/btrfs/block-group.c:1810) |
-| 8.2 Trigger | Scrub must requeue the same eligible group between the
-cleaner’s dequeue and its transfer to `deleted_bgs`. The direct scrub
-requeue takes the non-async-discard branch. This is timing-dependent.
-Direct scrub initiation requires `CAP_SYS_ADMIN`. Trigger frequency and
-independent unprivileged triggering were not verified. |
-| 8.3 Failure mode | **MEDIUM.** Each affected deletion retains a kernel
-block-group allocation. Repeated occurrences can accumulate. The
-evidence establishes the leak. It does not establish a crash, OOM, or
-data loss. |
-| 8.4 Trade-off | **Favorable.** The benefit is reclaiming memory that
-otherwise remains allocated. The change is confined to one ownership
-decision, uses existing serialization, and preserves the required
-reference in the ordinary unlinked case. |
+| 8.1 Population | Btrfs users whose workload performs non-inline
+encoded writes. Qu identifies `btrfs receive` as the usual consumer.
+Both local write interfaces require `CAP_SYS_ADMIN` and a writable file.
+|
+| 8.2 Trigger | An encoded write returns, then fsync takes the fast path
+while the ordered extent is outstanding. The local zoned path already
+waits. `CONFIG_BTRFS_EXPERIMENTAL` enables the separate checksum worker
+described in the report. The underlying omission of the data-completion
+wait also exists with that option disabled. Trigger frequency is
+unmeasured. [Fsync decision](/home/sasha/linux-cve/fs/btrfs/file.c:1628)
+· [Checksum configuration](/home/sasha/linux-cve/fs/btrfs/bio.c:572) |
+| 8.3 Severity | **CRITICAL for affected data.** After a successful
+fsync and a crash, replay can restore an extent whose data was not
+durable, or install checksums that cause subsequent reads to fail
+verification. This is a code-verified failure mechanism. No field
+incident was verified. [Replay checksum lookup](/home/sasha/linux-
+cve/fs/btrfs/tree-log.c:899) · [Replay insertion](/home/sasha/linux-
+cve/fs/btrfs/tree-log.c:978) |
+| 8.4 Trade-off | **High benefit for affected files, low regression
+risk.** The extra wait and full inode logging cost time on fsync
+following an encoded write. The flag is per-inode and can be cleared
+after it has served its purpose. The patch adds no work to the ordinary
+buffered-write path. [Flag clearing](/home/sasha/linux-
+cve/fs/btrfs/tree-log.c:7067) |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The case for backporting rests on the local reference
-imbalance, historical evidence that scrub can requeue the group, a
-maintainer-reviewed correction, and successful local applicability and
-ownership checks. The limitations are the narrow timing window, unknown
-field incidence, and lack of a live filesystem regression test. None
-changes the reference count established from the code.
+**9.1 Record:** The evidence for backporting is the missing wait in this
+checkout, the crash-replay consequence, subsystem review, and clean
+application of one executable line. The costs are additional fsync
+latency for the affected inode and uncertainty about runtime test
+coverage. Neither field incidence nor performance was measured.
 
-**9.2 Record:** Assessment against the requested stable criteria and the
-checkout’s [stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8).
+**9.2 Record:** The six requested criteria, assessed against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8), are:
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Both ownership cases passed
-a focused test using the merged transfer code. The patched translation
-unit compiled. Test coverage was limited to those checks. |
-| Fixes a real bug affecting users | **PASS** | The confirmed overlap
-leaves an unmatched reference in local code. |
-| Important issue | **PASS** | Permanent kernel memory leak on a
-reachable filesystem maintenance path, assessed **MEDIUM**. |
-| Small and contained | **PASS** | One function, one hunk, +5/−2 lines
-including comments. |
-| No new feature or API | **PASS** | Only internal reference accounting
-changes. |
-| Applies to the local tree | **PASS** | Verified three-way merge with
-identical changed lines. |
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **FAIL on demonstrated runtime
+testing.** The locking and completion ordering check out, and the
+patched object builds. I could not verify a behavioral regression test.
+|
+| Fixes a real user-visible bug | **PASS.** A successful fsync can
+acknowledge an encoded write before its data is durable. |
+| Important issue | **PASS.** Crash recovery can lose acknowledged data
+or restore incorrect checksums. |
+| Small and contained | **PASS.** One function, +10/−0, one executable
+statement. |
+| No new feature or API | **PASS.** Uses an existing runtime flag and
+fsync implementation. |
+| Applies to this tree | **PASS.** Clean worktree and index checks,
+followed by a successful patched-object build. |
 
-**9.3 Record:** No exception category applies. This qualifies as a
-resource-leak fix.
+**9.3 Record:** No exception category applies. This qualifies on
+filesystem correctness.
 
-**9.4 Record:** Backport the reference-accounting change on its own to
-v7.3.6. The neighboring transaction and space-management changes are
-unnecessary.
+**9.4 Record:** Backport the upstream hunk unchanged to `v7.3.6`. The
+source establishes both the durability failure and the ordering supplied
+by the fix.
 
 ### Verification
 
-- **Phase 1.** Read the checkout Makefile, resolved `HEAD`, and checked
-  `git describe`. The matching project directory had no memory index. A
-  path-limited upstream history search and `git show` confirmed the
-  candidate SHA, author, subject, body, and all trailers.
-- **Phase 2.** Compared the supplied Git blobs and inspected the commit
-  patch and numstat. Read both list-ownership branches, `list_move()`,
-  `btrfs_get_block_group()`, the final put, and the normal and abort
-  transaction drains.
-- **Phase 3.** Ran line-limited blame on the cleaner and scrub, followed
-  the file move, inspected the historical diffs and surrounding commits,
-  and checked ancestry against release tags and `HEAD`. Read the
-  historical fstest account, the path-limited file and author histories,
-  and the Btrfs `MAINTAINERS` entry.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read both messages. Retrieved the linked Sashiko report through
-  its public API. Direct lore web access failed for the archive queries,
-  so I cross-checked the thread and searched the Btrfs and stable
-  archive mirrors.
-- **Phase 5.** Semcode was unavailable. Used scoped `git grep`, `rg`,
-  and source inspection to enumerate callers, trace the scrub ioctl,
-  verify the capability and requeue checks, and compare sibling list
-  operations.
-- **Phase 6.** Checked local file history, ancestry, and source for an
-  equivalent fix. Ran plain and reduced-context apply checks. Repeated
-  the three-way merge with regular input files and compared every
-  changed line with upstream. The checkout’s Btrfs source matched `HEAD`
-  after verification.
-- **Phase 7.** Checked Btrfs Kconfig, Kbuild, maintainer coverage, and
-  the latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked the trimming predicate, scrub eligibility, both
-  release paths, and the zero-ref destructor. Compiled the merged
-  `block-group.c` as an isolated x86-64 kernel object and verified the
-  target symbol. The checkout’s existing `.config` has Btrfs disabled,
-  so this was a translation-unit build.
-- **Phase 9.** Ran a single-threaded ownership test with the exact
-  merged conditional and move, the checkout’s tools list implementation,
-  and a modeled reference counter. Starting unlinked and starting
-  already linked both left one list reference plus the cleaner’s
-  reference, then zero after both releases. Read the local stable rules
-  and verified upstream ancestry.
-- **Unverified.** No live scrub/cleaner test was run on the patched
-  kernel. Production frequency, affected-user count, and an
-  independently unprivileged trigger remain unknown.
+- **Phase 1.** Checked the repository root, Makefile, `HEAD`, and
+  release tag. Matched the supplied subject and blob IDs to
+  `aec8248642ce` in mainline history, then read its full message and
+  trailers. The matching project directory had no memory index.
+- **Phase 2.** Compared the before/after blobs and inspected the commit
+  diff, inline exit, allocation-error exit, helper contract, caller
+  lock, and fsync branch. Confirmed one hunk and one executable
+  addition.
+- **Phase 3.** Ran bounded `git blame`, read the introducing and
+  checksum-worker commits, checked ancestry with `git merge-base --is-
+  ancestor`, and inspected the historical fsync code. File- and author-
+  limited logs established the related changes and contributor history.
+- **Phase 4.** Ran `b4 dig`, `-a`, and `-w`. The exact patch-ID lookup
+  failed and the default fallback selected the related proposal.
+  Retrieved the actual four-message v1 thread, six-message RFC thread,
+  and two-message originating thread by Message-ID. Direct lore page
+  fetches failed, but the mboxes and Sashiko report API were readable.
+  Lore mailbox searches found the v1 discussion and no matching later
+  revision, stable discussion, or targeted fstests submission.
+- **Phase 5.** Used source searches and direct reads to trace both write
+  entry points, the VFS fsync dispatch, page-cache wait, checksum
+  worker, bio completion, ordered-extent wait, logging, transaction
+  accounting, and replay. Compared the inline and buffered paths.
+- **Phase 6.** Checked the upstream hunk against both worktree and
+  index. Applied it to a temporary copy of `HEAD`’s Btrfs sources, built
+  `inode.o`, and verified the x86-64 object contains
+  `btrfs_do_encoded_write`. The checkout’s saved configuration has Btrfs
+  disabled, so the isolated object build explicitly selected module
+  mode.
+- **Phases 7–8.** Read `MAINTAINERS`, the 20 most recent local subsystem
+  commits, Kconfig, both capability checks, and the zoned/full-sync
+  branch. Severity follows from the verified persistence and replay
+  paths. The latency assessment is qualitative.
+- **Phase 9.** Checked the local stable rules and mainline ancestry.
+  **Unverified:** runtime crash-recovery testing, affected-user count,
+  trigger frequency, and measured performance cost.
 
 **YES**
 
- fs/btrfs/block-group.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/btrfs/inode.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index d9e19fd6e70b2..ddbdbfaca1824 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -1838,12 +1838,15 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
- 			/*
- 			 * A concurrent scrub might have added us to the list
- 			 * fs_info->unused_bgs, so use a list_move operation
--			 * to add the block group to the deleted_bgs list.
-+			 * to add the block group to the deleted_bgs list. In
-+			 * that case the list reference moves along with it,
-+			 * so only take a new one if we were not on any list.
- 			 */
-+			if (list_empty(&block_group->bg_list))
-+				btrfs_get_block_group(block_group);
- 			list_move(&block_group->bg_list,
- 				  &trans->transaction->deleted_bgs);
- 			spin_unlock(&fs_info->unused_bgs_lock);
--			btrfs_get_block_group(block_group);
- 		}
- end_trans:
- 		btrfs_end_transaction(trans);
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 9cc5464d05fe8..4498cf3994fbc 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -10075,6 +10075,16 @@ ssize_t btrfs_do_encoded_write(struct kiocb *iocb, struct iov_iter *from,
+ 		ret = PTR_ERR(ordered);
+ 		goto out_free_reserved;
+ 	}
++	/*
++	 * A fast fsync can't deal with encoded writes because it neither
++	 * dirties folios nor it waits for ordered extent completion (or finish
++	 * its IO only) before unlocking the inode.
++	 * The consequence is that it results in a race that can make the fast
++	 * fsync log file extent items with the incorrect csum items,
++	 * as the data may not reach disks, or the csum is not properly
++	 * generated yet.
++	 */
++	btrfs_set_inode_full_sync(inode);
+ 	btrfs_dec_block_group_reservations(fs_info, ins.objectid);
+ 
+ 	if (start + encoded->len > inode->vfs_inode.i_size)
 -- 
 2.53.0
 

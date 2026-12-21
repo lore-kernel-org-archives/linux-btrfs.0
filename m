@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797836803;
-	b=e5hLjlWpQUa3rlsbqEDlXs2hMYrf+CWdiq2SC/gb8hnBby1rUG2PgCadE98Xsh98F5ky
-	 ZiYh3xY+3//8ICumPupE+zshb8TNW+Lru9vQKLnjOROqMYngih44rjwme+DuYmuxRH2qR
-	 /moIXm4hVvqRjAyZ4c7rbDehKVZ+R97B/WgKYP2reNHIydEbu/NYFig7Ce6ew+FEOrk+4
-	 hiiyZMIJ1KFA40XpQSj/8rgxX+op0G/QC817RduoKpBKBivWr+ag3Q2RScgajMc5ukpVJ
-	 4vxcuhekGh2/3vjB4ngxtXgmrNhVLdoEXWJQKB0IEtc9mpu4q4i94xtW4HLU9kf36lw==
+	b=1VZacRMe05YFtOQ7WjIDx/fOx0HI4rbzLqeVUpf6ErkBh+WenrBe46D7Z2TrHnKiu8YS
+	 SOEBlWnHEO8XZmu26N5Z4GCJ9KGDutd9r73HUdF+sMyzjukUr6OxTIWLspUBIQfOBSvaM
+	 c5m4ljQLbdgP1ROzsNAswkInujTB3K22qbGI7L/YclOX9B6t4y7GiFk80f67Po/8IUgHM
+	 yYl59QiZYh4uJbyHu0Fx6nS4OUaMkqVuaUBn04jF7RCorg8ppsoFD5P6dzUjY8axYrRmQ
+	 hR8yqS4ztw1WQGfIR8WWG/gLWi7q5wh0BQaXyklfqdWNFyH2vLOGwdRPWGv5A0j4ZWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797836803;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aS//acL/tnLF8RvJAEYZpHRU4r6GH/8bPMVGQm9Inw=;
-	b=4hdB/VuWVe+XSt6240fcGRZ3UVtDBeNEHkTU5Kh/EuWEMLIvfgMEWEBR3QYCiHQKn43s
-	 mqTO8FQWqVng8eq4KPz7X+yB6+a6YisbWEXRzyisWu8Hg37bfvmQl+W7FMOSoWJOCjBst
-	 WzJrEpjKVZO0+ey82I6Er0I7QducmlQJfS6vqAfQT+H0NeQQU0G3P4GMNsXUgYomQcuf6
-	 g0YMaIuhnUboxF1A+7EecwzeYYRDnBwjVeoMtP9pCpjeF/Dx9qGqxZ2VIyIhVRhSFEhLA
-	 fRa262FaJDONWlZl7zn6izAOGML/GI+ZrP++hVYf/e3Nop+ebDvqG6Qap85JxxY6PNQ==
+	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
+	b=WttyzdHF0LCnmQ003r8VgxOH8iEhv75oMxi7RwXCExJbIrDLGdE5+51BjFB1lnfFehtw
+	 hAebedx7eiLyuv9QL751tVBREzirxJ4YLYwpRjdFiyx6VWv3qe5OLT30TAsKFyT+YRQ6E
+	 yHyT761fLRrmnmM6LmWg7zZpExrFOvlyGSeUygWrU5OVQjv7qEn3QhogBce/U3VRfpuK+
+	 PDsXGUfJdSvMrjfu3fPM1NWuFRW5fejOQ95BXp9TQHB0ihRIcoNsKctuxmhN60kZMhQC/
+	 5x4NlIO5O1q/OtLVtWK0z9nDO/PgTgMW9SOsTZQ2djJ51ALSnMwoF08ClxOtifbdT/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gf//Zic1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1tQpHLK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D819606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82529606A681;
 	Mon, 21 Dec 2026 07:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf//Zic1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1tQpHLK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797836803;
-	b=aqMCKRoSg7fFAksnumoLiQH5TOIMsaytBvddHA+seHBp2LJc/H2xBTQk07n/doRadPeK
-	 Hdy6hpJgwVCHNmRSrAU1AduosGZ/xJSux3oEbEOM4QecCSA66OcL1IAAQlV7UC4SW1enP
-	 MZGFRt1jhsHkIkp6wi1BqFfxDCeAWd3Kb3hjUg38XuDe8nBlyOf2VWRMjNVi/PbP/enlA
-	 IGJuFKo3fHVTOtMj3cm38sVU1k/0dBLFLKNIn8vUd4aWBox4sb+P10GMF+1q28KD1Jfaa
-	 1UcphHXBc0dBYU85Zc51nlSHUSZnMQaHxRICcpBh/KHX1ZeU6jEsv0FTa22W0/VtB4g==
+	b=GY0JItKS7Ip6Jp10q4tVOU1dpAqJzUrIJX+8M9O5uObHia5AV0Cjtb4I1d9cD95VVOWV
+	 MOwNLvzmZiR9GYkpiJewDJR8XJJ8y/q2JYBWatqsR7tDwBleyqxQmcvlwyuxWa2lTxAh9
+	 /lC260awufrBmpOaVfhA6hDOwvRuHwrNf/QdBWMeC1amQcl3U1ScmEkqtCT7+snYbMc7a
+	 zjR6vnRDKaIWpcL61AAaUFAmXYsEVveQ88fSJNo1rdxQs9uyeP4O+nxhqIbJ6Mn9o37mB
+	 tcU4G/i4elkStDEmM88BXiDrVMf/cTEP7j3qDQt271GX1fcg85rA8OJn5Q+TopcmC2Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797836803;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aS//acL/tnLF8RvJAEYZpHRU4r6GH/8bPMVGQm9Inw=;
-	b=Bw1J1MARPdwKL/CzAGnk5IsKc/AKsRog709x6bWA8Vml37CD1l9D9WDG8wRWO6ttWRO6
-	 LujicU/HfPR69OYDHBdYppIEz9UpQq0/P1O+jJBm5EvmzP6ciKTqzj2MchdwpuI380CRs
-	 xIHZwT3wK1D3sCD2W0Zs72xoUuorfzVkkq3RH4fXBtwzhx/I0WSeGJQ0eEsWzUxsf8xP2
-	 KMkPskWnous8CLM7TjROHGZ+PrMN8Q2yTOBT+ZVPG+f3T7fuYCUaB2nemsZgRyG2gM8t6
-	 Wn5h1VyuLAWW/0JAc54lRQM3nMtuds1kgdZ7SX49voVaJ+QxEKIfTXc0AfU3XKcQWAw==
+	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
+	b=HF8KBcnADmY06uZb04ckKJExT/Xlt8KrGyEEqisatxgguJ0+m+i4GSCh/6Darqi+yXJT
+	 HVzNc3aI9Zp0SAk/dxdyvbc0BWD+tRo3pNsWVuclT5M1uN+f6/OuE1Nlh+tXNFKEJvuTW
+	 ++LKmoMZm+CodOH4fFIdyaPcvi5Qb82ThdUM9twk/hHEmSMzvz85qwSMLZpq/BuYOfQUQ
+	 m++4P/qTWW8i2FwtQO3m0BgMgMSioznzUB1Gq1LXHFFJvBXwN2z/g2FFt/i7g/PKdYGgT
+	 +RD9ga35WhnCjxI4xHnU+YRlL/4Zh5s5g+tPqQi1CTkAZer5cSRYonHWWcczD5uE60g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A8D0D1F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id E1D951F000D9;
 	Mon, 21 Dec 2026 07:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797836802;
-	bh=4aS//acL/tnLF8RvJAEYZpHRU4r6GH/8bPMVGQm9Inw=;
+	s=k20260515; t=1797836803;
+	bh=bx8//Sn7oTHiLwfH30x2wuFChYKdo0DgE05kFb4lOF0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gf//Zic1es2GyHKsP+/V+QvloewbDrLwajN+XpZg7R1vaWWSrILXI5ZdIdpLBOMWS
-	 8iQYYGtx9klBaxm5w3Ewz9T9xiAqRaGBD2YfJZUWvfsH0Eje5mUDpgec1DUZZqaIsr
-	 p6Rd2UEb5M8rpInHuX2onZMw5hUPd3wEk4WkA5/mB8HNZiky6AkQP+S1OlqGgjajku
-	 2F6i/PcnpYEqO5Y5pStEHoHDz8iWQEWdeq6j7kIb/XBDzfimq7yg47vaW4RCisH+vr
-	 AX7mEfbRWPw+1QbfK5+QVaJA5lpnzaDyKswW0VSzJtYBMwKr/QlPETO4jmR5i4/GbA
-	 RdNLoxC9APBGw==
+	b=W1tQpHLKJkpNNPiylyAl5Tqusas+EDsLvaB1JX7O0VhvgInjWaVXWWklMnUrM/hJI
+	 WJSsy2lPA6q4VjyLF35HF0Px9jxdokF/FzWHLet7/Tg+VW/g8+Ub4RuCzhBZN2j2U9
+	 IqSbMsaeY+OvtNNS9EXDMNkwKW7FgniRgfDt01DAnbSueCXMU/cCdnGdMPDr/XvOUm
+	 uP0t0o5+ebp1k2uZs+Zdop1sKuhH4UXabczwgnfYAVMNls4cgtTYUmEnXFPXWT3Z5/
+	 xarw7bwrRVqH7rzBVQDN4OQwFg+PqHWMzsi0nMXdd7NinghGugpMC2llIeypLjhuX0
+	 fVduUSGRwo+/Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A0B255FE3;
+	by lkml.kernel.org (Postfix) with ESMTP id 717EB55FEB;
 	Mon, 21 Dec 2026 07:06:41 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 08:06:41 +0100
-Subject: [PATCH v5 2/4] generic: test that a reflink starting with a hole
- keeps the block count
+Date: Mon, 21 Dec 2026 08:06:42 +0100
+Subject: [PATCH v5 3/4] btrfs: test a shrinking truncate close to the
+ qgroup limit
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-btrfs-dio-cow-rewrite-v5-2-241007f7ff21@proton.me>
+Message-Id: <20261221-btrfs-dio-cow-rewrite-v5-3-241007f7ff21@proton.me>
 References: <20261221-btrfs-dio-cow-rewrite-v5-0-241007f7ff21@proton.me>
 In-Reply-To: <20261221-btrfs-dio-cow-rewrite-v5-0-241007f7ff21@proton.me>
 To: fstests@vger.kernel.org
@@ -92,13 +92,13 @@ Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
  Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4210;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4144;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=go9H2IK+5YH7P8/PoTDn3AwJIapQIIojpwYKhOGmIgw=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN8/9/2me1z3sUVCF3RneK8N9qf4eLS6uXz/GaU1OyV
- GTOjTNrOkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjARg25Ghtk1Pfv8O2ZaKXBp
- F0w+ycRzc+KcHcGfffKEZH7Lat3StmZkWH5pR5/Y3bLSI0/OS013ntc0OVx0ojTfkueRq/ODZj/
- 4zwIA
+ bh=C+7oz8+VQPjZdlZEagXQHBPngaC3Edg/cCzNLiweDbA=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN8/9n//k4h58hctqc9ZbGAf8tHgv8PLN/44VPLMEHT
+ 0bMtSvW7ihlYRDjYpAVU2Tp+H8jxCfk26dlcVp9MHNYmUCGMHBxCsBEhFIYGZbtWLXr/GXOH//s
+ C+Nm7GG/mDvnh4h3cO82XRvhiCij7dcZ/td73rNV4ZTjlz7SdfHqzm8MYVWt2wUd1xRF2toW8f/
+ 6xQgA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,107 +109,107 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A reflink whose source range starts with a hole drops the destination's
-extents under that hole. Btrfs drops them in several transactions when
-there are many, and the bytes dropped in a transaction that inserted no
-extent stayed in the destination's byte count, so stat() reported too
-many blocks and btrfs check reported "nbytes wrong".
-
-The test punches out every other block of a preallocated range, which
-leaves 32768 extents, enough to fill about 40 leaves on btrfs even with
-64K nodes. It then reflinks a source that is a hole except for its last
-block over it, and checks the block count before and after a mount
-cycle; the fsck at the end checks it too. Nothing in it is specific to
-btrfs. On btrfs the bug needs the no-holes feature, which mkfs.btrfs
-enables by default since btrfs-progs 5.15.
+If a shrinking truncate fails with EDQUOT after the ordered extent of
+the dirty block at the new EOF has lowered disk_i_size, file extent
+items past the new EOF stay in place. A later write past EOF then makes
+btrfs check report "nbytes wrong". The test truncates one file per
+block of qgroup headroom, from 0 to 192 KiB, writes past the new EOF,
+and lets the fsck at the end check the byte counts.
 
 This exercises a bug fixed by the following kernel patch:
 
-  btrfs: update nbytes for every round of btrfs_replace_file_extents()
+  btrfs: do not enforce qgroup limits on truncate transactions
 
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- tests/generic/819     | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/819.out |  3 +++
- 2 files changed, 65 insertions(+)
+ tests/btrfs/368     | 70 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/368.out |  2 ++
+ 2 files changed, 72 insertions(+)
 
-diff --git a/tests/generic/819 b/tests/generic/819
+diff --git a/tests/btrfs/368 b/tests/btrfs/368
 new file mode 100755
-index 00000000..15eeb77a
+index 00000000..d4e0aa8b
 --- /dev/null
-+++ b/tests/generic/819
-@@ -0,0 +1,62 @@
++++ b/tests/btrfs/368
+@@ -0,0 +1,70 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
 +#
-+# FS QA Test 819
++# FS QA Test 368
 +#
-+# Test that a reflink whose source range starts with a hole keeps the number
-+# of blocks used by the destination file right when it drops many extents of
-+# the destination. Btrfs drops the extents under the hole in several
-+# transactions when the block reserve of one runs out, and the bytes dropped
-+# in a transaction that inserted no extent used to stay counted, so stat()
-+# reported too many blocks and "btrfs check" reported "nbytes wrong".
++# Test that a shrinking truncate close to the qgroup limit keeps the number
++# of bytes used by the file right. The truncate used to fail with EDQUOT
++# after the ordered extent of the dirty block at the new EOF had lowered
++# disk_i_size to the new size, which left the file extent items past the
++# new EOF in place. A later write past EOF then added its length to the
++# inode's byte count without subtracting the extents it replaced, and
++# "btrfs check" reported "nbytes wrong".
 +#
 +. ./common/preamble
-+_begin_fstest auto quick clone punch prealloc
++_begin_fstest auto quick qgroup limit
 +
-+. ./common/reflink
++_require_scratch
++_require_qgroup_rescan
++# A nodatacow write reuses the leftover extents, so the count stays right.
++_require_btrfs_no_nodatacow
 +
-+_require_scratch_reflink
-+_require_xfs_io_command "falloc"
-+_require_xfs_io_command "fpunch"
-+_require_test_program "punch-alternating"
-+
-+_fixed_by_fs_commit btrfs xxxxxxxxxxxx \
-+	"btrfs: update nbytes for every round of btrfs_replace_file_extents()"
-+
-+# Enough file extent items to fill several dozen leaves even with 64K nodes
-+# on btrfs, so that dropping them takes more than one transaction. Btrfs
-+# only hits this with the no-holes feature, the mkfs default since
-+# btrfs-progs 5.15: without it the hole at the start of the source is an
-+# extent item that every transaction inserts.
-+nr_extents=32768
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: do not enforce qgroup limits on truncate transactions"
 +
 +_scratch_mkfs >> "$seqres.full" 2>&1 || _fail "mkfs failed"
 +_scratch_mount
-+blksz=$(_get_file_block_size "$SCRATCH_MNT")
-+len=$((nr_extents * 2 * blksz))
-+_require_fs_space "$SCRATCH_MNT" $((len / 1024 + 65536))
++blksz=$(_get_block_size "$SCRATCH_MNT")
++$BTRFS_UTIL_PROG quota enable "$SCRATCH_MNT" >> "$seqres.full"
++_qgroup_rescan "$SCRATCH_MNT" >> "$seqres.full"
 +
-+{
-+	# The destination has nr_extents separate extents: every other block
-+	# of a preallocated range is punched out.
-+	$XFS_IO_PROG -f -c "falloc 0 $len" "$SCRATCH_MNT/dst"
-+	"$here/src/punch-alternating" "$SCRATCH_MNT/dst"
-+	# The source is a hole over the destination's extents, then one block.
-+	$XFS_IO_PROG -f -c "pwrite -S 0xab -b $blksz $len $blksz" \
-+		"$SCRATCH_MNT/src"
-+} >> "$seqres.full"
-+# Commit the extents, so that the reflink has to drop them from the tree
-+# rather than from a transaction that is still open.
-+_scratch_sync
-+_reflink_range "$SCRATCH_MNT/src" 0 "$SCRATCH_MNT/dst" 0 $((len + blksz)) \
-+	>> "$seqres.full"
++old_size=$((64 * blksz))
++# Inside a block, so that the truncate writes that block back first.
++new_size=$((24 * blksz + 2160))
++max_headroom=196608
++# Every file keeps its old blocks plus the 1M written past its new EOF.
++nr_files=$((max_headroom / blksz + 1))
++_require_fs_space "$SCRATCH_MNT" \
++	$((nr_files * (old_size + blksz + 1048576) / 1024 + 65536))
 +
-+# The destination now has only the cloned block.
-+echo "blocks after reflink: $(($(stat -c %b "$SCRATCH_MNT/dst") * 512 / blksz))"
-+# shellcheck disable=SC2119 # the mount options argument is optional
-+_scratch_cycle_mount
-+echo "blocks after mount cycle: $(($(stat -c %b "$SCRATCH_MNT/dst") * 512 / blksz))"
++# The truncate fails only when the qgroup headroom fits the write of the
++# block at the new EOF but not the truncate's transaction, a window that
++# depends on the node size: try every headroom up to 192 KiB in steps of a
++# block, each on its own file.
++for ((headroom = 0; headroom <= max_headroom; headroom += blksz)); do
++	f=$SCRATCH_MNT/file.$headroom
++	$XFS_IO_PROG -f -c "pwrite -S 0xcd 0 $old_size" "$f" >> "$seqres.full"
++	# Qgroup numbers are only updated when the transaction commits.
++	_scratch_sync
++	# shellcheck disable=SC2016 # $1 and $2 are awk fields
++	rfer=$($BTRFS_UTIL_PROG qgroup show --raw "$SCRATCH_MNT" |
++		$AWK_PROG '$1 == "0/5" { print $2 }')
++	$BTRFS_UTIL_PROG qgroup limit $((rfer + headroom)) 0/5 "$SCRATCH_MNT"
++	# Errors are expected here: either step can hit the limit.
++	{
++		$XFS_IO_PROG -c "pwrite -S 0xef $((new_size / blksz * blksz)) $blksz" "$f"
++		$XFS_IO_PROG -c "truncate $new_size" "$f"
++	} >> "$seqres.full" 2>&1
++	echo "headroom $headroom: size $(stat -c %s "$f")" >> "$seqres.full"
++	$BTRFS_UTIL_PROG qgroup limit none 0/5 "$SCRATCH_MNT"
++	# A write past the new EOF, over the old extents if they are still
++	# there.
++	size=$(stat -c %s "$f")
++	$XFS_IO_PROG -c "pwrite -S 0x11 $(((size + blksz - 1) / blksz * blksz)) 1M" \
++		"$f" >> "$seqres.full"
++done
 +
-+# The fsck at the end of the test checks the inode's byte count too.
++# The fsck at the end of the test checks the files' byte counts.
++echo "Silence is golden"
 +_exit 0
-diff --git a/tests/generic/819.out b/tests/generic/819.out
+diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
 new file mode 100644
-index 00000000..f93fae74
+index 00000000..57f74658
 --- /dev/null
-+++ b/tests/generic/819.out
-@@ -0,0 +1,3 @@
-+QA output created by 819
-+blocks after reflink: 1
-+blocks after mount cycle: 1
++++ b/tests/btrfs/368.out
+@@ -0,0 +1,2 @@
++QA output created by 368
++Silence is golden
 
 -- 
 2.56.1

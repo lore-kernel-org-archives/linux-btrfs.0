@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797840584;
-	b=4QoKmR29VPVZmvyrK1mQDg3mRy6hVTJkUBuI/aPVMNfVAHFySm8FHyBVfq+SGAhiZK7B
-	 A/jUcxcwMOie1TyJzNrtrNbcFLlsIhxvhLe/IuG4l5on/vrsVbSdPuqkuS9ZjnV4QXM56
-	 5DJen3FoRfdqLzQ7zzrZhzTJiVDU+U7IhnBKLk9/0ItnGfoD4hxD3FK+pjNBBvYg2EFo/
-	 BVSN2AVii+2nI9f8EqfAZNQ/Y2yqm6+FXVVOoRwbU5skH+aZ3QuRO35eQum0gJFrDQ6rJ
-	 kfAcSDAKPAd8XuliHNaOxiE7r8ntx/l8wiosYJh389eO9Lc8HvzB30bZx8tA5CKCf4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840584;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mBiAIfgzeF+xtrJ057nbT0mSDFbfw8dw3zhUXBLvfjY=;
-	b=3F1Ys5Pz4gEJ+OtHaZenzXWI8eUIMQIYMDtDtYLAkqrEuEirm6t+yX3QpWPjYefB3M9g
-	 nxxhiGNB7783INOOBvHDvfxvCE5+zUsug3gZC/tsMnRlud1rYjuxsGVF64fqztflOKRO1
-	 XQGoAKuPLNiJeP9/Qs6pUFFc8kjawcV3XGMcTYXdHCGSS24HpscEdTDHIY26Ng29Cr9pZ
-	 Q08oBICNYU/3j+Tv71nVvIGEy0xwrC1jJKbk+YqGNtALOYi8wKgKSrd3/MBMYVxABDZs3
-	 RNy2peGaUPCg31XtjbeOXUhckf5E+9G8AXH/44l19tczHqJ+rrePG0PqRWdvcOOcS4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAmjlgl9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70194606A31A
-	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:09:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAmjlgl9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840584;
-	b=xrGQRe/XO+Z8X1TWMe4hZ/nuIVxwJyuCIuE+8XJ1CymctMyR3HhOJgbeu2CNT56bshnG
-	 Ff3hgvRF/Q+71oxy/ju3jHCmKMu1ZF0HU7ZqQi+pboU5GZsmLYATGzjYorfYS0VsBxg/X
-	 oTOOs+m+CITzNdo7kbS4DmgMN4Z8+DrBF5+BtegVnB5k+kmZgppXZlQg1mLlxagcpGXcG
-	 WcoM6AQB/wpHU31vlm+ffu5oW5PqHlJD73aQgOaGnnlPxAEMG0yaJGR41g8rlPE6W7y3Z
-	 7Yh4Y1zZUVpLIjZJ2Q7fgUYCUfsvnPh4ahUSiWamGZnZMfYgLrrtHiwxmp4l5QnXJBA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840584;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mBiAIfgzeF+xtrJ057nbT0mSDFbfw8dw3zhUXBLvfjY=;
-	b=C5IYn09Yizbd6CgfI9l5qaS2P+npdjrw9QoeQLI2aFovU1OyyE2ekHfrI7DrPxnl5DGa
-	 8zsZzUdbqx831Qa/2KLdPzq2w0r56o7PN2YWjTOe62hUd4dJsVarZ5V811/hE2Xyo/S7p
-	 8MjSGzMxt+JMNEEUey5zhL6biQgQwyU5zkCyG++Xu7K9iHMrcnSzMfEE2kDhX4o8hvt6I
-	 Sf2AGD7R7aH+fibU2Nvusf9EZ7GJp5Yxiivuyz0oxu7yPXWcBci5q0OcZdQLAyOPqZRHG
-	 75EfnFyFAUEtM4NqXudCAz/Eh2htIsu3ZCkrtZ2Y8CXw0COoN4hBisw5N2Jbs4qObdg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797842588;
+	b=JK7n2aUfMdlOMLDtTvatBnr4xXfGXLfO6JsH0ZIWg8YTKgEmcEUH1Rw+7VZ7wJtdIi4N
+	 Sp+so10h4RvvNSvnbnPQuk4b4/ApGzumbHEqLpNuekFovtRFK8KvXMCKaoAZm9LgR3/Ii
+	 3AEU7PNQ647+LpClWN45FzGbPPcJvv9rTbm4TX49ZTJlOC8sn3TO5BzQrt0969p7xWige
+	 Txq/6jI89i1UAn1lnpcGsRfwkid6tSbBpExdwqbDtVbPq0GqY/tnaGKXkt4OzOZbR43Bc
+	 I3qpakEnHM7FEUcjRYDtx/VKqk7YhrCNBcV5ngZWlG/I1RePf43WNH6N7+BOxC5da7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842588;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
+	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=3yK6iRg5ynt0pAx6ansCdBSLuy1xMx+F7NfNiW53lX4=;
+	b=rOhNSdEYpujTTRQZx2rc9tSKc4p/CC0v0YEyy+Ov4UNvdBgLxqP1pSP0CssgcmKb9STo
+	 lc2MHO0uy1oaQtkbhK2wmU8wAryZtUEJNZ376fl9/AEj04CrbCGki95FTQRJCbRw7jOz0
+	 NJfSioZ28qQb4Qyh5l09wN7re3NRRDmFMQ7mn5mWFDgw3y2/uQHlmE4ZxVhPl+QgFAT6i
+	 TEUHgkmyLzQ8zXu30iz0LmvIXCtr8fuHtC/du3twRj8MlhadxJPN2ADmB1DUu5xIy+Tvb
+	 cnjeizhPckofix+ChGSqVbU4qvRKqpV8qdE2R3U881bbTIZWo0OXusuqPxwYvNX6Y4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="u/Nk0sDi";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="u/Nk0sDi";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEBCD1F000D9;
-	Mon, 21 Dec 2026 08:09:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840584;
-	bh=mBiAIfgzeF+xtrJ057nbT0mSDFbfw8dw3zhUXBLvfjY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HAmjlgl9QFzSb1WOt3y2fWGKgGoMRhhlBXyOHgxNQgSTWHO4GUGlAtnBneXnZr3Dk
-	 6QlK7ZmgvqLJFVuPJmMTEEVs56YkBSZLCUan6qyTINWeDLBavy68RxFSWp5Uqtrgo1
-	 G2qBHuAUC1lCxM38AETEg4toKufX59z+CfctoCBxssOg3ihVpT8UzkH8h1IxWcepNK
-	 pOWq9R/ABsxe33XvDCtF+1rJaHdbzql/YiSWLVeZBgbVTSzpVUgjNRyPbDkjVPabCs
-	 3+2ET5E60LuV+HeHhwXJwlUmoiG1Z2L37q7N0uXLK3kuT9L9nCzDBGgAc9lXvpzYE2
-	 JK1Q/WcT8+Gzw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 449975605A;
-	Mon, 21 Dec 2026 08:09:43 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 09:09:38 +0100
-Subject: [PATCH] btrfs: count repeated bytes a word at a time in the
- compression heuristic
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1AE606A31A
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=u/Nk0sDi;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=u/Nk0sDi
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5AD91203A7
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797842586; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=3yK6iRg5ynt0pAx6ansCdBSLuy1xMx+F7NfNiW53lX4=;
+	b=u/Nk0sDitSV912OJSDMvV2bdxI46BVN00mzmQ1ZKeInnWUAqtoS/4MCQM4bli7ZgRCKdMW
+	38iKPdrDytwKVnSbJSl/gK2kB4my8zAv+4kYh4Exl/QGWhte7zhDfPWYydqo2nWujqI9u/
+	eZqa5gPuRZGzTahLCNVwT0RY8QPWaDY=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b="u/Nk0sDi"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797842586; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=3yK6iRg5ynt0pAx6ansCdBSLuy1xMx+F7NfNiW53lX4=;
+	b=u/Nk0sDitSV912OJSDMvV2bdxI46BVN00mzmQ1ZKeInnWUAqtoS/4MCQM4bli7ZgRCKdMW
+	38iKPdrDytwKVnSbJSl/gK2kB4my8zAv+4kYh4Exl/QGWhte7zhDfPWYydqo2nWujqI9u/
+	eZqa5gPuRZGzTahLCNVwT0RY8QPWaDY=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 53092134B1
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:43:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Y9tuKJjmKGuMTQAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:43:05 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: tree-checker: add size check for btrfs_dev_replace_item
+Date: Mon, 21 Dec 2026 19:12:42 +1030
+Message-ID: <3e6998e92ff8274d8ae594d01580683001c0ed61.1797842549.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -83,156 +84,161 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-submit-btrfs-compression-heuristic-v1-1-342ea1ad4258@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMHeKGsC/2WNwQrCMBBEf6Xs2cU2hVL8FfGwSbdmxaSSTYtQ+
- u8mevT4hpk3OygnYYVLs0PiTVSWWKA7NeA8xTujTIXBtGbojGlRVxsko81pVnRLeCXWOkLPaxL
- N4tC2/TiS6WmYCIqoVGZ5f0+utx8Xy4NdrubasKSMNlF0vkYVz/8PgSQ+JTIcxwcF8+ysuAAAA
- A==
-X-Change-ID: 20261220-submit-btrfs-compression-heuristic-b0388a23a6da
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840582; l=4638;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=pmBEMIHvIPqoqbKNZstkvaJKD4k0NAUXDArgQ64jw0A=;
- b=0vmXKxnBy/Zg8nbosiI2xQvdCpRREwOhJAHF33QwMCe4jEsHZ9VILxmPuNBjhy6xq5CfzXx3Q
- hSenCzy9bTVCijoO5SJfNyhRf0Kzco53YAnxtfYJuaWYYRRABZcv1dz
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 5AD91203A7
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.com:dkim];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_COUNT_TWO(0.00)[2];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_TRACE(0.00)[suse.com:+]
+X-Spam-Level: 
+X-Spam-Score: -12.01
 
-From: Peder Bergan <peder.bergan@gmail.com>
+Since the introduction of the structure in commit a2bff64025d7 ("Btrfs:
+introduce a btrfs_dev_replace_item type"), its size has never changed,
+despite a comment mentioning it can be expanded.
 
-A varying header in each record can make the two halves of a sample
-differ even when most of the sample is padding. In that case the
-compression heuristic builds a histogram and repeatedly increments
-the same counter, with each update depending on the previous one.
+Add new checks to dev replace items:
 
-Load a machine word with memcpy() and compare it with its low byte
-replicated across the word. If all bytes match, add the word size
-to the counter once. Unroll the short loop that counts mixed words
-and count any trailing bytes individually. This gives the same
-histogram on either byte order and needs no extra workspace.
+- Key objectid/offset check
+  Both should be zero.
 
-For example, consider 128 KiB of 4 KiB records with a 64-byte header
-and zero padding. The heuristic samples 16 header bytes and 240
-padding bytes per record. On a 64-bit machine this takes at most
-1472 counter updates instead of 8192.
+- Item size check
+  The structure size has never changed. So the item size should always
+  be a fixed value.
 
-I measured buffered writes through fsync in a two-vCPU x86-64 KVM
-guest backed by NVMe with compress=zstd. For 64 MiB of records
-with pseudorandom headers, elapsed time fell from 23.97 to 21.94 ms
-with zero padding (8.5%) and from 23.11 to 21.67 ms with space
-padding (6.2%). With one random byte in every eight and zeros
-elsewhere it fell from 69.14 to 66.91 ms (3.2%).
+  This will also replace two existing runtime checks, so runtime callers
+  can just use ASSERT() to compare the size.
 
-Writing a 57.5 MiB SQLite database after clearing alternate rows
-took 56.98 ms instead of 58.53 ms (2.6%).
+  For future expansion, one should introduce a dedicated compatible bit.
 
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
-I timed 1 MiB buffered writes through file fsync. I took the median
-of three trials per boot and report the geometric mean across 16
-paired rounds for the generated records and 12 for SQLite.
+ fs/btrfs/dev-replace.c          | 13 ++++---------
+ fs/btrfs/tree-checker.c         | 24 ++++++++++++++++++++++++
+ include/uapi/linux/btrfs_tree.h |  6 ++++--
+ 3 files changed, 32 insertions(+), 11 deletions(-)
 
-The Linux source tar and JSON log results were within run-to-run
-variation. Two long stalls skewed the random write result (18.7%
-slower). In a separate 12-round control the patch was 5.1% faster
-and two runs of the same upstream kernel differed by 20.4%.
-
-All 58 tests in the Btrfs compress group of fstests passed on
-x86-64. I also booted i386, arm64 and big-endian s390x kernels,
-checked compressed extents and compared the files byte for byte
-after remounting.
-
-I cross-built fs/btrfs for i386, arm, arm64, riscv64, powerpc64
-and s390x. On each target under QEMU I compared the extracted
-heuristic with upstream on 203492 cases and checked all 256
-histogram bins on another 83968 samples. All matched.
----
- fs/btrfs/compression.c | 35 ++++++++++++++++++++++++++++-------
- 1 file changed, 28 insertions(+), 7 deletions(-)
-
-diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
-index ad90e14032dbb3..bc08f579312952 100644
---- a/fs/btrfs/compression.c
-+++ b/fs/btrfs/compression.c
-@@ -21,6 +21,8 @@
- #include <linux/sched/mm.h>
- #include <linux/log2.h>
- #include <linux/shrinker.h>
-+#include <linux/unroll.h>
-+#include <linux/wordpart.h>
- #include "misc.h"
- #include "ctree.h"
- #include "fs.h"
-@@ -1477,6 +1479,31 @@ static u32 byte_set_size(const struct heuristic_ws *ws)
- 	return byte_set_size;
- }
+diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
+index d666862f3623..002bbb2a3302 100644
+--- a/fs/btrfs/dev-replace.c
++++ b/fs/btrfs/dev-replace.c
+@@ -94,7 +94,6 @@ int btrfs_init_dev_replace(struct btrfs_fs_info *fs_info)
+ 	key.offset = 0;
+ 	ret = btrfs_search_slot(NULL, dev_root, &key, path, 0, 0);
+ 	if (ret) {
+-no_valid_dev_replace_entry_found:
+ 		/*
+ 		 * We don't have a replace item or it's corrupted.  If there is
+ 		 * a replace target, fail the mount.
+@@ -127,12 +126,7 @@ int btrfs_init_dev_replace(struct btrfs_fs_info *fs_info)
+ 	item_size = btrfs_item_size(eb, slot);
+ 	ptr = btrfs_item_ptr(eb, slot, struct btrfs_dev_replace_item);
  
-+/*
-+ * Consecutive copies of a byte, such as padding in fixed-size records,
-+ * otherwise cause a chain of dependent updates to the same counter.
-+ */
-+static void count_bytes(struct heuristic_ws *ws)
-+{
-+	const u8 *data = ws->sample;
-+	unsigned long word;
-+	size_t i;
-+
-+	memset(ws->bucket, 0, sizeof(ws->bucket));
-+	for (i = 0; i + sizeof(word) <= ws->sample_size; i += sizeof(word)) {
-+		memcpy(&word, data + i, sizeof(word));
-+		if (word == REPEAT_BYTE((u8)word)) {
-+			ws->bucket[(u8)word].count += sizeof(word);
-+			continue;
-+		}
-+		unrolled_full
-+		for (u32 j = 0; j < sizeof(word); j++)
-+			ws->bucket[data[i + j]].count++;
-+	}
-+	for (; i < ws->sample_size; i++)
-+		ws->bucket[data[i]].count++;
-+}
-+
- static bool sample_repeated_patterns(struct heuristic_ws *ws)
- {
- 	const u32 half_of_sample = ws->sample_size / 2;
-@@ -1546,7 +1573,6 @@ int btrfs_compress_heuristic(struct btrfs_inode *inode, u64 start, u64 end)
- 	struct list_head *ws_list = get_workspace(fs_info, 0, 0);
- 	struct heuristic_ws *ws;
- 	u32 i;
--	u8 byte;
- 	int ret = 0;
- 
- 	ws = list_entry(ws_list, struct heuristic_ws, list);
-@@ -1558,12 +1584,7 @@ int btrfs_compress_heuristic(struct btrfs_inode *inode, u64 start, u64 end)
- 		goto out;
+-	if (item_size != sizeof(struct btrfs_dev_replace_item)) {
+-		btrfs_warn(fs_info,
+-			"dev_replace entry found has unexpected size, ignore entry");
+-		goto no_valid_dev_replace_entry_found;
+-	}
+-
++	ASSERT(item_size == sizeof(struct btrfs_dev_replace_item));
+ 	src_devid = btrfs_dev_replace_src_devid(eb, ptr);
+ 	dev_replace->cont_reading_from_srcdev_mode =
+ 		btrfs_dev_replace_cont_reading_from_srcdev_mode(eb, ptr);
+@@ -377,8 +371,9 @@ int btrfs_run_dev_replace(struct btrfs_trans_handle *trans)
+ 		return ret;
  	}
  
--	memset(ws->bucket, 0, sizeof(*ws->bucket)*BUCKET_SIZE);
--
--	for (i = 0; i < ws->sample_size; i++) {
--		byte = ws->sample[i];
--		ws->bucket[byte].count++;
--	}
-+	count_bytes(ws);
+-	if (ret == 0 &&
+-	    btrfs_item_size(path->nodes[0], path->slots[0]) < sizeof(*ptr)) {
++	if (ret == 0) {
++		ASSERT(btrfs_item_size(path->nodes[0], path->slots[0]) ==
++		       sizeof(*ptr));
+ 		/*
+ 		 * need to delete old one and insert a new one.
+ 		 * Since no attempt is made to recover any old state, if the
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index 6ad9fbe7bfdd..07f51cd2f300 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -2524,6 +2524,27 @@ static int check_free_space_bitmap(struct extent_buffer *leaf,
+ 	return 0;
+ }
  
- 	i = byte_set_size(ws);
- 	if (i < BYTE_SET_THRESHOLD) {
-
----
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
-change-id: 20261220-submit-btrfs-compression-heuristic-b0388a23a6da
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
++static int check_replace_item(struct extent_buffer *leaf,
++			      struct btrfs_key *key, int slot)
++{
++	struct btrfs_dev_replace_item *ri;
++
++	if (unlikely(key->objectid != 0 || key->offset != 0)) {
++		generic_err(leaf, slot,
++	"invalid key objectid/offset, has objectid %llu offset %llu expect 0/0",
++			    key->objectid, key->offset);
++		return -EUCLEAN;
++	}
++
++	if (unlikely(btrfs_item_size(leaf, slot) != sizeof(*ri))) {
++		generic_err(leaf, slot,
++		"invalid item size for dev replace item, has %u expect %zu",
++			    btrfs_item_size(leaf, slot), sizeof(*ri));
++		return -EUCLEAN;
++	}
++	return 0;
++}
++
+ /*
+  * Common point to switch the item-specific validation.
+  */
+@@ -2612,6 +2633,9 @@ static enum btrfs_tree_block_status check_leaf_item(struct extent_buffer *leaf,
+ 	case BTRFS_REMAP_BACKREF_KEY:
+ 		ret = check_remap_key(leaf, key, slot);
+ 		break;
++	case BTRFS_DEV_REPLACE_KEY:
++		ret = check_replace_item(leaf, key, slot);
++		break;
+ 	}
+ 
+ 	if (unlikely(ret))
+diff --git a/include/uapi/linux/btrfs_tree.h b/include/uapi/linux/btrfs_tree.h
+index 47ee52859b45..28229a19ee24 100644
+--- a/include/uapi/linux/btrfs_tree.h
++++ b/include/uapi/linux/btrfs_tree.h
+@@ -1144,8 +1144,10 @@ struct btrfs_dev_stats_item {
+ 
+ struct btrfs_dev_replace_item {
+ 	/*
+-	 * grow this item struct at the end for future enhancements and keep
+-	 * the existing values unchanged
++	 * Grow this item struct at the end for future enhancements and keep
++	 * the existing values unchanged.
++	 * A new flag is required to expand the structure, otherwise larger
++	 * item will be rejected by tree-checker.
+ 	 */
+ 	__le64 src_devid;
+ 	__le64 cursor_left;
+-- 
+2.56.1
 

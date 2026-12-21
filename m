@@ -1,80 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797836804;
-	b=PV+gAeg/J9EoGCdzT3ea7rV/3LAe3PYXRxffEQS9H5jScK30246DGi5kYlRMZ/hS4OWb
-	 Wgup4G3fsB96xGA3QzeSFzTJWCVj1dv2yvpW9fF8Wg/KTzd+ixgFNksMOYUxJ6yrOxOg/
-	 x2iwLIK5nG+5f2VX9dmTYnDcqsc9bCKtTyUrB95bC6BYf6emnBU/1QKcRbcfQjc5TQRbc
-	 mAPjK7/zcvHwoRS25IC+3u1fUXuLUbUYgRTM/IJDZn9S1/xos1sXEBgbexhWzEKrYxIAy
-	 agOkmlgfpGeW550RgfMgLHBbI3YnEPXKWCmxvsPDfZlg3rKxNSfMsrhmqBbGerrasRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836804;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=4kOjhXmLBTfcmhjf8CU0t8bQF9zeY0FxfUpgtYZBkfk=;
-	b=rArqoIuUZmjuAB1E8LW2EO+fDncmoNbyBW00cYzAiTe+O3vAsc6+S9028OF3iiKW3kuI
-	 /Nw3clp9xioK8VfYVsBsPH/4Vng+FqELizK1l1SNoK1Wlzgp5Ktw/FEbBGSs0lvdNLKn8
-	 8hTt1ynYBHIBOd/zkTo75Yzn4yhxCQqoxwFimzBfjWrevnwQ5Td7frThe2mk4v4tdqOc4
-	 n3HD32bPYNYTrdlMwLnB6SxqVq3sXwEOT80Si3rIf2Cz8W+SyPezOd8/ulOH9HgwsOVYP
-	 3XHqYQZzw8I9jXxLBBdrNloi14CvlWW0+KkIBKb55WsJE4uWaYdvl/+DwrnWcJQwQvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+p22lsw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA8E606A338;
-	Mon, 21 Dec 2026 07:06:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+p22lsw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797836803;
-	b=2m54y4Ebj5WJxKiKt1mlocuQvzk1FbzFIflAqyAQ1SsUfrD/6pCpC51ZpCjO8aKY2fSv
-	 P3HhvawbixMsjUkGYFcSzTFJRZy/+X6+qFEU11QcXV1jv4ggEmXuyBVKawjPeXRc5jYwP
-	 XPsH9hZDezmuK+gKxXUgpGysh9V8F9/rlN/fK0R0i86VDA38LaABHnLxtqzc3zasBNWJO
-	 9zJ1bRty+rkjWrwycRyabx6LVcRnxEVC1DunSa0FYGla2M06Ad88R/hnymvoj01Zf3dCY
-	 pA4A19EiiG7eCoVouDplY6SNaIeLMsiCH3LfDXogeEffwo4hLToVp47HGEdZqhDJ5LA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797836803;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4kOjhXmLBTfcmhjf8CU0t8bQF9zeY0FxfUpgtYZBkfk=;
-	b=q1OdxHQ6iQfHWYRSIBd2NfG+emSG55qqlZVPGrpxu/kcUmJpXobf3vPLZ9UoFMBbqVVH
-	 BmNYQ346kGCETFjbjEnfgrIKag0VZ+2Y0eflnAM13GgswGRPWFthpFkz/Ay5/b62yNvzG
-	 elKUT/QuQ1u/18ClU7S+v6DQumzBncQw6jn+csEiq2sFQCCp9U1TnhLFzsAPyHyswEFOK
-	 zKJrSX/9olPlOvddnYw3hrziHGM9YsLQb10XgEzU+vR/ecpl+8T8o38xd8HDwZmcd+hmo
-	 lvJPYOkZyKCOM7q3T11NBGh2vu0/gZDEnXAabs3O8CMN52/j8sl6/i89u903QpwUPYg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797836987;
+	b=uveWgKpoKJECZtJcn6PEUviS9IjHxcjEJ0FeTHO3WndMP1c7EMn3cV3qj2Fr/VkFZsE8
+	 5YfAc5PkP0HpSSPoV+UTyedd6TAqk1XK74+Fv2e97SQLEez7I9/seNt8DkSFDOV95RNU3
+	 5GccjP9aYRC3cht3rGjBRTQNY1+fkFY9LmmrcAHgZfW9+XOG0uX7Pg2hz3F3mRmeWpHNW
+	 eTyl27hLjfYmp8TSslZ+eghzK8cKx2mOUZn9yvxoUCJho5MyzXNWCHG3Zqx3SpReV1o7p
+	 pTHxfHb+eUQy7vgwpKjlUuciTfNEXl8hahmVbuKBdg6ogtb1eqoeQR/YWbnhqdfdhZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+syJ66Uyl2Z1rzoEyWj8SduMIWwIQq5IJPP/weCPTgI=;
+	b=QZNuMaxhrpV2dfwcvGI0S4TIn0CPQtR1nTLZQCqWsnck3RliMETr2uxQHuVGx35pK8Q9
+	 KkyOX7QsGlXEFdhrqMQfC3C07pSMWNkIWGXEpmTSh2/gTNEUl1VZl3HdvdW753tNUq59l
+	 cJRKWaxqxG7Bt3lTFPUreYYFzcHskL8DX7BIfmhkpDZTSVbizhjTXMnA9DAb1KDKS90Eu
+	 nrGUcLZH2hRoQFdkeyHioJ6EyJGDUT7cp5MylxljyT8vjUvC/PlOPRuxglA1cAdJYtGXZ
+	 b/HNGUGuBjqD41nojAiUwN6Up3ai+OtmlWsklj+l80iqYNPS21C/c55NEdjI0ELr3og==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CqU1czpp;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2C9371F000DD;
-	Mon, 21 Dec 2026 07:06:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797836803;
-	bh=4kOjhXmLBTfcmhjf8CU0t8bQF9zeY0FxfUpgtYZBkfk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=I+p22lsw89gpzI96m4Ra43ylhVqhA2fJApB/MiypwBQJL5H/UTxDxgkShIjVK9LIk
-	 X9WBAdRMkd1lywH7diwYhOMA89wkFeYgZh5RxbCXHLTpwdOqShOxea67oRHlvbjy2B
-	 YzO5rn8tJQbiA0sQ5tJtBc57Z7tYbmDWn+McLcKyshf7q7n46pqYiLiX4BNXKYIWZN
-	 aEZfoWjG7qY4DkSm1dPVJV4cnRKyUVseQcau5XRu95IFI1N6X/OKigy5o3TNuFiQUI
-	 I0wuQMOyfhJtkvsk2zwBZjYLfJNbdh3uRr6TSHWIhpSyr8tJLqbTrvnvgLi00ZKF5x
-	 Bg+MIivZEckLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1DC255FA6;
-	Mon, 21 Dec 2026 07:06:40 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Subject: [PATCH v5 0/4] fstests: tests for btrfs truncate, nbytes and COW
- direct write fixes
-Date: Mon, 21 Dec 2026 08:06:39 +0100
-Message-Id: <20261221-btrfs-dio-cow-rewrite-v5-0-241007f7ff21@proton.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8837606A335
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 07:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8837606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CqU1czpp
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd84544573so28385915e9.0
+        for <linux-btrfs@vger.kernel.org>; Sun, 20 Dec 2026 23:09:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797836985; x=1798441785; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+syJ66Uyl2Z1rzoEyWj8SduMIWwIQq5IJPP/weCPTgI=;
+        b=CqU1czppKjEJ84sDwDOUPFh+v9KSjbX6oPhwvxX37CxztnODg1n9tIRq3fFKaaJ+of
+         b2cEYCDafHqq6H+BFrlDYqkXZgSLuuPX0U575nPFLvbgOc2/BcIRmMHWkJ/t0KlbH34L
+         +6iXVLBF4nKogIhsw2Sm2j+5MW5JJoqFz7f2wgLkY+17kTVH2EwXRM8AY38P95aeMyYA
+         DVcIpgeIa/Q89p1QXZJ6ftVg/3Ud8eVef1KiG3QYP7ApfrgTejKDZeuD2ZU1GlPzd90G
+         b/O8CuXyE/K1rt/f+Sva8W0g9q53ji9lvdMm3v/M068AKKz/wLbiQhxU7vgD2q+KylT4
+         k8ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797836985; x=1798441785;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+syJ66Uyl2Z1rzoEyWj8SduMIWwIQq5IJPP/weCPTgI=;
+        b=abGRbAAJgTReSG2Tjeua1i1BND6iTBM2CybsCTBZlC5BcZ/hB3+ntHNfmfqWcsmcL3
+         03pphykh8ICQyBdYYZI3Vz40VRT911VJEnsTGwgbaYLk8Du9hPX2lDuW43yi+fAJwVN8
+         SlkGHa0qHjlk8KVsv/4rS1e/IRLL5j4JvWOzI28AV3V17IlKCKEXCqx/PTIfvBZ/1/By
+         5uARHWHbiiuLh6IIMDsWoe/xsAtPrZRyO0t+R6RIOxcfGTns4vUExVvwapDKATxCMAHB
+         Cx2tjOFHxkAAHLWJEjPQLU3KWn95O36pFqctX4+8tdhnBU4aBpeZVfHmnE8kY6Lf3Hme
+         5TSg==
+X-Forwarded-Encrypted: i=1; AL+hErGg0+WVfyc6uiPioxfDOkk4CHWJEJsTiWAruS734WIhRey+KOAOjI4mw6SbJYvMyrTgKg9cA0mbvSO98A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrQJfvXhDI70PMpNy+Fa8R/E4OgiBYwaA6Eo5KHxGheUUP1wBF
+	3F+IAWiG1Id8SGv4pnNoJaGGzebgZS3/W8OWoVc4nuP4L4Ckdfw6bJh/LtHD/+bWi+s=
+X-Gm-Gg: AZFdTZd2mJX2Wf/oWq6tUMJlvOD5NFN+tiUwCkGcLp71GHGyIhnSMezEGO/WYtNOu1z
+	99P87eB+Xsa9/DYrD9yYgp7Ten410Sew9QTKD0HEooVjUahxTcuGYqLMzWM03qXsxP5Z0qIe/Y9
+	4Tf8hOQ0mRFsqIhX5F7oTyyEoVxTgZwX6j5dXVPePwk8txRgVn8kWwswjb/27Yyb4NNpAUE7/Fj
+	V9kkVjPNkHNJaXf0G3kFXnS5wJHyr8EGMVP5ddCcEUIALV/ugPPezb3FExV1jaStcWtHV3/6CTx
+	TOGPrRCn608CFwyVdGkgLwFIrXzGjOHW1m9bFddeQBv4yX+Jolto6VkejzfmMj6DgakyodWY4EF
+	/jOYRV8G0p0A07wCoI66ZxH7W762svmrUtYUOiCst1ZE5zpSv+nGBhu24zJW4KfBgUcGX9jKAmT
+	5soIF9APudkjwIl2chO8/R22jpIzptQy/T9stQ3MiSmPN6bqDwWkv9JXJKELO7e9LMU1DpZWt/v
+	8+WM7gVUa0fVW1QSosMtp0xsEhEU6rtbSqhDzFNNO8BJNdUjfYuYu6x72KF8W3v47Kbt/sTh3ec
+	ZmYl5wIBgZ0eAdXElwL6T9d9U2bXCi3hU6IYTo6Omu4=
+X-Received: by 2002:a05:600c:c16e:b0:4bd:c399:7769 with SMTP id 5b1f17b1804b1-4bdc3997c32mr17038015e9.2.1797836985044;
+        Sun, 20 Dec 2026 23:09:45 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm4534501a91.14.2026.12.20.23.09.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 23:09:44 -0800 (PST)
+Message-ID: <5bfd69d9-5922-481b-b992-1a89a30216ed@suse.com>
+Date: Mon, 21 Dec 2026 17:39:37 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,100 +92,157 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOTU7DMBAF4KtUXjPgvyQuK+6BWDj2uDESdjU2a
- VGVuxOXTQSKWL7Rm0/vxgpSxMKeDzdGOMcSc1pD93BgbrLphBD9mpnksheSaxgrhQI+ZnD5AoQ
- XihUhGGX4EY0YFLL190wY4vXuvr795PI5vqOrDWuN0RaEkWxyUztliqeYnkImSHitrTHFUjN93
- afNokn/rZgFCBiV81z1HoMwL2fKNafHD2RtxSy3Sr+nSODAXdD9gJ01uvutqK1i9hS1KtIrO/g
- ghVV/tuiNIro9Ra9K0FZ2VmknMWyVZVm+ASsBEjLAAQAA
-X-Change-ID: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>, 
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3382;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=7GHXlx+K/4hNi/QB7UMdHPoSD42C7tXB3wOnlgBeFLY=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN8/+9Nj1b8ctnNv8y3+7I+zm3r8taxcxasWrR9w2zN
- 3T9t1nD31HKwiDGxSArpsjS8f9GiE/It0/L4rT6YOawMoEMYeDiFICJ6DMwMtx5c/FMsMMcB6m5
- YuFHslr2/bym9PLFpKsy37QsjZcfEZzL8Fcmt7NOsJLJ44L7DbfPBfxiM77/uPDkjtlKixmThS/
- OfMcMAA==
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: fix data races on the compression folio pool count
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>, David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>, Hanxiang Xu <xuhx@hust.edu.cn>,
+ linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221061840.880495-1-zhangjiayi1014@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261221061840.880495-1-zhangjiayi1014@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Tests for four btrfs patches sent to linux-btrfs as three submissions:
 
-  btrfs/366    a direct IO rewrite of a fragmented file is not split at
-               the old extent boundaries [1], now in btrfs for-next
-  generic/819  reflinking a range that starts with a hole keeps the
-               right block count [2] (was btrfs/367; nothing in it is
-               btrfs-specific)
-  btrfs/368    a truncate near the qgroup limit followed by a write past
-               EOF keeps the right block count [3]
-  btrfs/369    a truncate of a compressed inline extent that fails at
-               the qgroup limit keeps the old size and data [3]; the test
-               fails only when the patch that btrfs/368 tests is
-               applied without this fix
 
-Tested in QEMU with 16K and 64K nodes. On btrfs for-next 2375ccb8d8d8,
-btrfs/366, generic/819 and btrfs/368 fail without their patch and pass
-with it. generic/819 also passes on XFS. This version of btrfs/369 fails
-with truncate v5 and passes with truncate v6 on for-next fbedd949320.
-The _fixed_by_kernel_commit hashes will be filled in once the patches
-are merged. btrfs/365 is taken by two patches on the list, so renumber
-as needed.
+在 2026/12/21 16:48, Jiayi Zhang 写道:
+> btrfs_compr_pool_scan() checks compr_pool.count for zero without taking
+> compr_pool.lock, while btrfs_alloc_compr_folio() and
+> btrfs_free_compr_folio() update the count under that lock. KCSAN
+> reports the race:
+> 
+>    BUG: KCSAN: data-race in btrfs_alloc_compr_folio / btrfs_compr_pool_scan
+>    read to 0xffffffff89c243d8 of 4 bytes by task 1 on cpu 2:
+>     btrfs_compr_pool_scan+0x4e/0x210 fs/btrfs/compression.c:160
+>     do_shrink_slab+0x32a/0x6e0 mm/shrinker.c:452
+>     shrink_slab+0x21c/0x9c0 mm/shrinker.c:683
+>     drop_slab+0x107/0x1f0 mm/vmscan.c:506
+>     drop_caches_sysctl_handler+0xdf/0x1b0 fs/drop_caches.c:68
+>    read-write to 0xffffffff89c243d8 of 4 bytes by task 3090 on cpu 3:
+>     btrfs_alloc_compr_folio+0x12f/0x160 fs/btrfs/compression.c:195
+> 
+> btrfs_compr_pool_count() also reads the count without the lock. It uses
+> READ_ONCE(), but the updates under the lock are plain accesses, so
+> KCSAN reports that pair as well.
+> 
+> The races do not corrupt the pool. A stale value at worst makes one
+> scan call return early, or take the lock and find the list empty.
+> 
+> Do the zero check under the lock. Reclaim calls btrfs_compr_pool_scan()
+> only after btrfs_compr_pool_count() returned a non-zero value, so taking
+> the lock for an empty pool is rare. Update the count with WRITE_ONCE()
+> so that the writes pair with the lockless READ_ONCE() in
+> btrfs_compr_pool_count().
+> 
+> Hanxiang Xu reported the race with KCSAN and a trigger module. It
+> reproduces on v7.4-rc6 with the same setup.
+> 
+> Fixes: 4cea422a7765 ("btrfs: use shrinker for compression page pool")
 
-[1] https://patch.msgid.link/20261209-btrfs-cow-dio-extent-split-v6-0-8204ecc8509a@proton.me
-[2] https://patch.msgid.link/20261208-btrfs-replace-extents-nbytes-v4-1-97d44bb7ceb1@proton.me
-[3] https://patch.msgid.link/20261221-btrfs-truncate-qgroup-v6-0-4b9d44211fbe@proton.me
+As you said in the commit message, there is nothing corrupted, at most 
+make scan return early.
 
----
-Changes in v5:
-- btrfs/369: also check that the file reads back its data right after
-  the truncate, not zeroes left in the page cache. The kernel patch
-  in truncate v5 failed that, v6 passes [3].
-- btrfs/366: fail when the random writes did not fragment the file,
-  or when an extent item is missing, instead of passing.
-- The other tests are unchanged.
-- Link to v4: https://patch.msgid.link/20261215-btrfs-dio-cow-rewrite-v4-0-f4a25a34c2ef@proton.me
+So why use fixes tag?
 
-Changes in v4:
-- generic/819: use _get_file_block_size (Christoph).
-- btrfs/368: add _require_btrfs_no_nodatacow. A nodatacow write reuses
-  the extents left past EOF, so the test passed without the fix.
-- btrfs/369: say in the test that it needs the truncate transaction
-  patch to show the bug.
-- The patch that btrfs/366 tests is now in btrfs for-next.
-- Link to v3: https://patch.msgid.link/20261208-btrfs-dio-cow-rewrite-v3-0-2d3a7df21a38@proton.me
+> Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+> Closes: https://lore.kernel.org/all/4cbd7a1f.28fd9.1a1e983f1b1.Coremail.xuhx@hust.edu.cn/
 
----
-Ernest Borowski (4):
-      btrfs: test that a direct IO rewrite does not keep old extent boundaries
-      generic: test that a reflink starting with a hole keeps the block count
-      btrfs: test a shrinking truncate close to the qgroup limit
-      btrfs: test a failed truncate of a compressed inline extent
+This is not the correct tag, you should go with Link: instead.
 
- tests/btrfs/366       | 119 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/366.out   |   9 ++++
- tests/btrfs/368       |  70 +++++++++++++++++++++++++++++
- tests/btrfs/368.out   |   2 +
- tests/btrfs/369       | 110 ++++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/369.out   |   2 +
- tests/generic/819     |  62 ++++++++++++++++++++++++++
- tests/generic/819.out |   3 ++
- 8 files changed, 377 insertions(+)
----
-base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
-change-id: 20261204-btrfs-dio-cow-rewrite-f83809e8173e
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> ---
+> Tested on mainline 292ac9b693fa in QEMU with KCSAN, 8 vCPUs and a
+> btrfs filesystem mounted with compress-force=zlib. The reporter's module
+> calls btrfs_alloc_compr_folio() and btrfs_free_compr_folio() from four
+> threads while drop_caches runs every 20 ms. In 900 seconds the unpatched
+> kernel gave 75 KCSAN reports on compr_pool.count: 74 against
+> btrfs_compr_pool_count() and 1 against btrfs_compr_pool_scan(). The
+> patched kernel gave none, with 1.34 million allocations and frees.
+> A further 300 seconds on the patched kernel with lockdep gave no
+> lockdep reports. Built with GCC 8.5 and W=1 without new warnings.
+> 
+> AI tools assisted with the analysis, the code and the changelog.
+> 
+>   fs/btrfs/compression.c |   14 ++++++++------
+>   1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
+> index ad90e14..ec61b01 100644
+> --- a/fs/btrfs/compression.c
+> +++ b/fs/btrfs/compression.c
+> @@ -157,14 +157,16 @@ static unsigned long btrfs_compr_pool_scan(struct shrinker *sh, struct shrink_co
+>   	struct list_head *tmp, *next;
+>   	int freed;
+>   
+> -	if (compr_pool.count == 0)
+> +	spin_lock(&compr_pool.lock);
+> +	freed = compr_pool.count;
 
-Best regards,
---  
-Ernest Borowski <ernest.borowski.git@proton.me>
+Why not just if (READ_ONCE()) other than taking the lock?
 
+It completely kill the meaning of lockless early check.
+
+In fact, if you're taking the lock early, there is no need to do the 
+check, you can just continue to the list splice.
+
+> +	if (freed == 0) {
+> +		spin_unlock(&compr_pool.lock);
+>   		return SHRINK_STOP;
+> +	}
+>   
+>   	/* For now, just simply drain the whole list. */
+> -	spin_lock(&compr_pool.lock);
+>   	list_splice_init(&compr_pool.list, &remove);
+> -	freed = compr_pool.count;
+> -	compr_pool.count = 0;
+> +	WRITE_ONCE(compr_pool.count, 0);
+>   	spin_unlock(&compr_pool.lock);
+>   
+>   	list_for_each_safe(tmp, next, &remove) {
+> @@ -192,7 +194,7 @@ struct folio *btrfs_alloc_compr_folio(struct btrfs_fs_info *fs_info, gfp_t gfp)
+>   	if (compr_pool.count > 0) {
+>   		folio = list_first_entry(&compr_pool.list, struct folio, lru);
+>   		list_del_init(&folio->lru);
+> -		compr_pool.count--;
+> +		WRITE_ONCE(compr_pool.count, compr_pool.count - 1);
+>   	}
+>   	spin_unlock(&compr_pool.lock);
+>   
+> @@ -216,7 +218,7 @@ void btrfs_free_compr_folio(struct folio *folio)
+>   		do_free = true;
+>   	} else {
+>   		list_add(&folio->lru, &compr_pool.list);
+> -		compr_pool.count++;
+> +		WRITE_ONCE(compr_pool.count, compr_pool.count + 1);
+>   	}
+>   	spin_unlock(&compr_pool.lock);
+>   
 

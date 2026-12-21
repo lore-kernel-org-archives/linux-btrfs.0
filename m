@@ -1,78 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831622;
-	b=tXbP2aNHCI4By6IBy4YMwbOe0xJNHCYRkKqIHTS6MyeIbsAhLAwCT1Ehrg9m/KHrDhyP
-	 up1GcL+rnv24OpGf01YFlGQtxw6n7byWp3gCtJU4XaQAEUpTZpwhpYn9gY7Fh5rIBUiMc
-	 DZ1G60LanVmkrmJb82QxcGmrTjdN6J0KF2diNQgs3HcpBsH81KB+FSvnxGWR9nRcUzcni
-	 gjOenkYxftxaPOJSQJZUfexamsZUDRFdS8kJnNJP9lw+5FIBN/1rN3FW5cz3JEphp0C/R
-	 se9wLdqJFa7PmZUACM0EmCIAOdtiwYNVmtC3UTCGamNU/b6eAahYHxgIRGezDjXMYhQ==
+	t=1797832410;
+	b=PyfIWosuWJg6LNrLoVDDkhFrXfxf8SfFix6Hyq7IaT1c8M7sUf+zinHvHXTrGdhAkpMk
+	 A1Z1XcuMZdp08O86dn/ysLt1gHe7gdMIt2Zdl6J16Am1bLSPb3Df1S+94kiatCkNg4aKL
+	 9Be6DmT8NNZm1VO3SNphuccR6wAPzRDdV/pYLjaQ3B7Rq9nK7KuqaMrAsnUZrjYDGMrzU
+	 Gi8ErUdUvJU0rngeZN832y7DBSWmLT+k1mSH71SvLfdZTK+M70Ji8rQUo36oBXxEZjY2i
+	 xI/1vhVbssRPttz4o+S+zFFrFkP9vEy+tmq+DPTnWynwxiM1tgu9iDc6CelYYF03BrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831622;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=U0ThBffMpwuo1sUqwQPfbA74PY3bZEIxd0iJ2kgbKi4=;
-	b=MDfqsoKBmQTToYbnEHTAyNkZWZO8/N76glRE1ENNfKE4+PS5cfkjZWnHXioSBUi2OGLf
-	 ARKrDErGCVzk3jAeTDHP9xMQdXTgK++DOFabd899lzkiqCpNmYpbaIkhTa1nteGhKRSUB
-	 AvVMS0HYBB6RGrGLt4SDhm6saei03qsPNgx4PiP9UkorvsUGZ6X5H5SCxcgM2QyY0mEFT
-	 9AI5zrLUFv6g5Qrs/FB5ZPxCfT9uzv2mpowPRy0GjvO1I388cAc/FpBEIlR0Vic9JWtV2
-	 VDyC/km3jXc0EJNwJiBzc0H34dTDEqtyl+KvVDIO8JhmdFFRWEz9yCT7GNwGPav43Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832410;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=MwAnm6LCuYiWgbnWj6/EF/jbz7wI6ZJH5Eyk8Bl258Y=;
+	b=4rXT5RmhFn6DEq77w8R84BQ33aZYfMToHiy22zVUGIXQ4E/C5EIqFgVGpvZ5e0P0U7C9
+	 0ovFBraRIt/NBFNqgPLuDNvQ5LbmH8luvewD5PubZds80+X943vVq+OZ/q3zzunvnQMbn
+	 W1DsjbT9YEmS+FXvv1pavVKAxf1Qpq83y7Ajtj+UO4FkDiQvQT8cu7XEL2IKdXNMJTuYW
+	 j4h+DTOfvzmKm/GkcCaR7jCZVVfCMVrfz6Mt3k8GGaLmxswGKrfWNCPFevvU+9/+wgf4m
+	 8K3p1P4vG25sxkM1lzVhvLaKfIcN/VNsxIXtiTA+YhA+29BTlm27iOuv4V8PoBbUmgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vt80uMtV;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fKPbwwvK;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P2rI8f3A;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0018606A31A;
-	Mon, 21 Dec 2026 05:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0018606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6642606A31A
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 05:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6642606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vt80uMtV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=U0ThBffMpwuo1sUqwQPfbA74PY3bZEIxd0iJ2kgbKi4=; b=vt80uMtVZrKSdFFdfWZvx3pOIi
-	TNonFjGIx7s3NeIy0HtVqdNlgj//HtnJ82af9zL7QdntyrxFG++qB98XtUTaGmg7T7VOPfBx353xs
-	HWnH1mUrFWV3U95AdyXfOQ/MM1n2vEpZhhbpwZm9Wr3DjP4yGi9Ac1fknvTmrWVKdJ8Seu5fFlawE
-	RyMeXSYhyNDBcP4aQeFgNjPVVRCjdzWwWoV5QMOcvKjAC84cern0cDQ6yJYgSEjaVUVkVXUqz8wTL
-	8aMEEjSUsB9QfwpWGTV6RNDTka298DyW61LqxD6sk0hHi1gSBaieZyHE3DO4hEP51vYJidNJlAcU+
-	imWvMMBQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfW88-00000007DjR-2l7X;
-	Mon, 21 Dec 2026 05:40:16 +0000
-Date: Sun, 20 Dec 2026 21:40:16 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Peng Huang <penghuang@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Waiman Long <longman@redhat.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	John Stultz <jstultz@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, linux-btrfs@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v3 1/6] locking/rwsem: Track held rwsems per task
-Message-ID: <ayi7wEk7gUHQGZx7@infradead.org>
-References: <20261217170850.3003141-1-penghuang@google.com>
- <20261217170850.3003141-2-penghuang@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fKPbwwvK;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=P2rI8f3A
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 6284A2219E
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 05:53:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797832402; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=MwAnm6LCuYiWgbnWj6/EF/jbz7wI6ZJH5Eyk8Bl258Y=;
+	b=fKPbwwvKjF6C5cIm2/1c2j4M5pf39IG/GVPGr1SDcw8wcD725EvMk79AXnWWeHEPIJP4/E
+	RatfQ62RmNB8LrQ49JtIlz5UMdOD47evT0C1P6lvxz+boKrhNkMSXe7r3FBLbXsVDmLBR2
+	4Y8wSKsaUifdyI2QK2c7kpG9Md+it3g=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797832401; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=MwAnm6LCuYiWgbnWj6/EF/jbz7wI6ZJH5Eyk8Bl258Y=;
+	b=P2rI8f3AwS7EswmYZaT+kpDslDh2j6jEYjs0CtDfZT8XFTYvkvxx2nWJZ57gwLcWx9yOpU
+	1P9enf93TZqtkh4oJ4binPSXzsMRDR9vQBSJfWeHxGjX3jAB5p8CVF2dmSgvAZxcIC07HN
+	BXP+OSpTIzSNnvgw5vk6skZ5GzC3tZ0=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1F3CB1339F
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 05:53:19 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id DFs5G8++KGuqLgAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 05:53:19 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH 0/3] btrfs: dev-replace: fix btrfs_dev_replace_finishing() error handling
+Date: Mon, 21 Dec 2026 16:22:54 +1030
+Message-ID: <cover.1797832239.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -82,14 +84,74 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217170850.3003141-2-penghuang@google.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
-The disown/own API looks good, but it probably should be split into
-a separate prep patch, with conversions to it right after.
+Sashiko is not happy with any patch touhcing the error handling of
+btrfs_dev_replace_finishing(), because it's a total mess.
 
-And from grepping for rwsem_acquire_read there seems to be a few
-other candidates.
+We have several pre-existing problems already, but this time I am only 
+going to address one problem a time, and it's mostly the canceled case.
+
+Firstly, if btrfs_start_delalloc_roots() and btrfs_start_transaction()
+failed in btrfs_dev_replace_finishing(), we error out without canceling
+the replace, so new new replace can be started or canceled.
+This is fixed by the first patch, by marking the fs error.
+
+Then the main problem is a window where replace target device can be
+wiped before committing the CANCELED replace item, so that if a power
+loss happen in that window, the next mount will fail due to unable to
+find the replace target device to resume the replace.
+
+The second patch is to enhance btrfs kernel handling of
+canceled/finished replace item but with a replace target item.
+So that we will remove and scratch the target device, without requiring
+user intervention.
+
+With that addressed, now we can commit the CANCELED replace item first,
+then if the commit succeeded, wipe the target device.
+
+Please note there are tons of existing bugs, from the replace_task
+problem to others, so Sashiko may still report errors even if those
+patches are not touching those paths.
+
+One will need to re-check the sashiko complaints to determine if it's
+really new or not.
+
+Qu Wenruo (3):
+  btrfs: mark the fs error if btrfs_dev_replace_finishing() failed
+  btrfs: dev-replace: remove stale replace target at mount time
+  btrfs: dev-replace: commit the canceled state before wiping the target
+    device
+
+ fs/btrfs/dev-replace.c | 60 ++++++++++++++++++++---------
+ fs/btrfs/volumes.c     | 87 +++++++++++++++++++++++++++++++++---------
+ fs/btrfs/volumes.h     |  3 ++
+ 3 files changed, 115 insertions(+), 35 deletions(-)
+
+-- 
+2.56.1
 

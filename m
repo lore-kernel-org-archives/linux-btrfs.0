@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874234;
-	b=Kjid5SrEcd+n9bmz9PmfgptjeQi6OdZMSS/Kf4cAwojquO279g7Qf7YzFIIYr5dAhxtT
-	 g+WBpA8i7CpvSGlBBqKgQAailz0fLyUy1PnW6KdLHco5ZTPk5A+zqxfUEel3+lF0AqUna
-	 dtRGBf7MXVXpMqffn87xptRo2t7q3HExJMb6jbn76NS1G7MlbIgqWpC6R4YwskSkGAhwq
-	 lRxp2T0lErM3imwms8iShSqBs31BrNKAggmGa9rjOTOmircGctUhi9LLFhrvWdlP7ldhK
-	 bmkyZM8PcKA+0egn8Uogg5J7xZb1mUsK2oDX3B+LRtfRDf2cP/WAnHNkgm+RInHvuuA==
+	t=1797874267;
+	b=MQeDSASaQwEZkGNtFEHSy83xAmXUGg/a1fK5OcU/dEHHY/QYRYlvPnSNm1H3sX+dUkta
+	 lF1emN0imhWzJHkgyvTxdm1n3ca/7pVf2YXB/H+rSH+D8VrmpFPF+WzdrqKZ7iW/Zbwvx
+	 oRX69T9lLl3eSLBSXdcezcW2kPu4Qbq7CA/vwxjRMzb2p4XPu3P0SI4jiIOIRG74icAo/
+	 Qx5C+mslQgzaXf3umUtsTDCxtkthJLohTfV23EcdeWD0nt2iJo4kw2dGLFSBYppKV9SxA
+	 yocoKCU2g5gp5gHqyQSfa6KZE3jZzVxAYXkmiQhgq/6wdnhF5f3YT/eWbyZBAzKdMzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=q0O6xwwKig/wnTDRMMzAPjDAFn7Iglv/SBjG0kM/YlQ=;
-	b=liYLH+hZ/v6R4htjJI49JKPlF+5uCpP8L7QNv2wHqkXjFDZvNm44R2R8iJ635h8bwUCr
-	 0g1QvSH41EmckEb4TH1LO0f+wAJpf58alWrPsRQpyEChEKf9SUQBeU57b0XmRd7aUyV9o
-	 UeUn9Had7Lp2QCAhlnnaIsv2NO8vS2CLFtyEwQFtr+y0YJCXJn4thH8VYmtTA/Mkg0+r5
-	 QSNXetF2BXLkWmcv2Wi/4J5utpOKqZLEEo95As2rSIvjcNn8NTmWKJuwuXqBg6qNikjLM
-	 /0+73HJ58M2CXv+vnPqnLIEEX4Ru3AYBO1tIK0OxxxQRuKgT5KhuWgfbqWBefIZe10g==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
+	b=RziuIGkb4NC2PtaySuSobtJQRqw2+OFoqjQShZzls7YKi7dToInN5IdAw99Y91gSoQrq
+	 ykyuQ7XG1+kEXN5nkNBXdWG2TNyi+fXOpkipKZEDTLlm5fE8iRPbFYPWYeTk1kwkiTpCi
+	 IPa+nMRGF6M9vdqRoxlZgezoNOPjNvpwL9mmmZdSKdo+EM9FtuOjtxJdZT0h+lk2QRGCW
+	 MPl5CcmDu4z9TBpwEuV4EIooZTKEJIBxZAJpLN212nUSzzaC2lQgDPalZgMzmRj08fT+t
+	 I/nFuL5sEXGbsz+3dGQhbji1cYXQKBAMrXtSqZBDXDMPfmCmdCx1DjsT7+aSpuu93uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeV0fMCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QHC/5CMy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D3B609731B;
-	Mon, 21 Dec 2026 17:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF94606A64D;
+	Mon, 21 Dec 2026 17:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeV0fMCS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFD51F000D9;
-	Mon, 21 Dec 2026 17:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHC/5CMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F231F00AC4;
+	Mon, 21 Dec 2026 17:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874233;
-	bh=q0O6xwwKig/wnTDRMMzAPjDAFn7Iglv/SBjG0kM/YlQ=;
+	s=k20260515; t=1797874267;
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AeV0fMCSOIVRJRu+Rr4Y6c9lQEXXUeqZ0qbUjPVF5EDu50UQqJyujaiejJWhwL1zP
-	 TroPKZQxuhiQtolHKgcwqZvSHy6tJGnxoqR+Sbq1qkAdCeM7sGTHBkSzRvAtbZlwNT
-	 Qi5SWMXDmcDhlpqlhqFUP/mLp/eD9D4waneD6WOqHkU0qRIbDNfgQDeyqSJ1nUDlhf
-	 yo1cXIDLle29fBleZUQPjvlzDBL0ivQG4pNR+lgFZzISIojILe6u5OiTXE/eYBJ/g7
-	 jKT/y1045ayMKgncHFIyZl+PS89N+08o+oWjby/jFp0bUWFhsMw3yuYiECGMVQr30I
-	 b2MK4aH92HVww==
+	b=QHC/5CMyw7IHHobPuV6dNgxn6lOEmdNOs0hNrPoIf8roq/6uHTgHuPfcGdSSRqztI
+	 /I7d8x6cwUDIcH/fb5NsygBHGcJtr7CtTAi//VHytubwOFeBkHe+xAzgykgLJH80hX
+	 7xTa/VJJp8oQCsqRCaJNCBfkZhL8U1Qk6NRBkOQ1o0Xk/cW8DR/ZUQEIzx7urIECg1
+	 xQz/TgvDyQhp3ykMtgzJ0veOGM8N/UlXo70G92EmJmixl0auqgAqROdi6wuNrCT/Zg
+	 27Toe6WwNCePo9tBYQlk+9B9XyOwAGTcIZB9elTsfPgymWY+xETACfJxx6MYcMG6y9
+	 AH0+YL3B+Vqmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -51,9 +51,9 @@ Cc: Qu Wenruo <wqu@suse.com>,
 	josef@toxicpanda.com,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: do not leak -ENOENT from btrfs_remove_qgroup()
-Date: Mon, 21 Dec 2026 11:57:48 -0500
-Message-ID: <20261221171316.1184659-553-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: defrag: fix missed extent when the lookup lands on the next inode
+Date: Mon, 21 Dec 2026 11:58:06 -0500
+Message-ID: <20261221171316.1184659-571-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,26 +69,24 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 727bb633fea9a3b37061b837c85647218dc28485 ]
+[ Upstream commit 4ceb4d457f3e3516b8c5ecf959543419d6f9942e ]
 
-If btrfs_remove_qgroup() is called on a qgroup that only exists in the
-rb-tree, then del_qgroup_item() will return -ENOENT, and we tolerate
-that -ENOENT.
+In defrag_get_extent(), if @start is inside the last extent of an inode
+and the next inode's items are in the same leaf, btrfs_search_slot()
+points to the next inode's item.
 
-However if the to-be-deleted qgroup has no parent qgroups, the @ret will
-not be updated, and will leak to user space.
+The code then checks the item at the current slot to decide whether to
+go one slot back, which is never an EXTENT_DATA of our inode in this
+case. So the extent covering @start is skipped and we return NULL.
 
-It will make the ioctl() caller incorrectly assume the operation failed.
+Fix it by checking the previous item instead, which is the one that can
+cover @start.
 
-Fix it by resetting @ret to 0 after a successful or tolerated
-del_qgroup_item() call, so the -ENOENT from del_qgroup_item() won't be
-leaked.
-
-Assisted-by: LLM (exposing this pre-existing problem)
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
@@ -97,207 +95,310 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6, though the user-visible impact is
-low. It's a one-line fix to a real wrong return code. Patch 1 of the
-same 3-patch series is already in this tree, and this one applies
-cleanly on top of it.
+The buggy slot check is in this 7.3.6 tree, and the upstream fix is not.
+Defrag silently drops the last extent of a file when the lookup offset
+falls inside that extent and the next inode shares the leaf.
 
 ## Phase 1: Commit message forensics
-- **1.1 Subject.** Subsystem `btrfs: qgroup:`; verb "do not leak". It
-  stops a tolerated `-ENOENT` from being returned by
-  `btrfs_remove_qgroup()`. Record: [btrfs qgroup] [do not leak] [stop
-  returning a stale -ENOENT when the qgroup was in fact removed]
-- **1.2 Tags.** Reviewed-by: Filipe Manana (btrfs core developer); SoB
-  Qu Wenruo (qgroup author) and David Sterba (btrfs maintainer);
-  `Assisted-by: LLM (exposing this pre-existing problem)`. There is no
-  Fixes:, Reported-by:, Link: or Cc: stable. Record: maintainer-path
-  review, no external reporter.
-- **1.3 Body.** If the qgroup exists only in the in-memory rb-tree,
-  `del_qgroup_item()` returns -ENOENT and the code tolerates it. If the
-  qgroup also has no parent qgroups, nothing overwrites `ret`. The
-  removal then completes (rb entry deleted, sysfs entry removed, memory
-  freed) but returns -ENOENT to the ioctl caller, which wrongly
-  concludes the operation failed. Record: wrong errno to userspace on a
-  successful removal.
-- **1.4 Hidden fix?** No. It openly says it fixes a wrong return value.
+
+**Step 1.1:** Record: [btrfs defrag] [fix] [do not skip the extent that
+covers the lookup offset when `btrfs_search_slot()` lands on the next
+inode in the same leaf]
+
+**Step 1.2:** Tags on the upstream commit
+`4ceb4d457f3e3516b8c5ecf959543419d6f9942e`:
+- Reviewed-by: Filipe Manana `<fdmanana@suse.com>`
+- Signed-off-by: Qu Wenruo `<wqu@suse.com>`
+- Signed-off-by: David Sterba `<dsterba@suse.com>`
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: on the
+  committed patch
+- Sasha Levin’s Signed-off-by on the local cherry-pick is pipeline
+  metadata and is ignored
+
+**Step 1.3:** Record: `defrag_get_extent()` misses the extent that
+covers `@start` when that extent is the inode’s last `EXTENT_DATA` item
+and the next inode’s items sit in the same leaf. `btrfs_search_slot()`
+then points at the next inode. The code decides whether to step back by
+reading that slot, which is never this inode’s extent data, so it stays
+put and returns NULL. The user-visible result is that defrag skips a
+real target. No version range or stack trace is given. The root cause is
+checking the current slot instead of the previous one.
+
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
+cover letter calls it a corner case, but the mechanism is a wrong index
+on a normal lookup path.
 
 ## Phase 2: Diff analysis
-- **2.1** One file, one line added (`ret = 0;`), in
-  `btrfs_remove_qgroup()`. Surgical.
-- **2.2** Before: when `del_qgroup_item()` returned -ENOENT and
-  `qgroup->groups` was empty, `ret` stayed -ENOENT through
-  `del_qgroup_rb()` and `kfree()` and was returned. After: `ret` is
-  reset to 0 once the error has been accepted. If parent relations
-  exist, the loop sets `ret` from `__del_qgroup_relation()` as before.
-- **2.3** Logic/correctness bug: an error code is returned on the
-  success path.
-- **2.4** Obviously correct. Every path that reaches the new line has
-  either `ret == 0` or a tolerated -ENOENT, and the loop re-assigns
-  `ret` anyway. Regression risk is close to zero.
+
+**Step 2.1:** Record: `fs/btrfs/defrag.c`, one function,
+`defrag_get_extent()`. Upstream stat is 8 insertions and 2 deletions.
+Single-file surgical change.
+
+**Step 2.2:** Record: Before, a non-exact hit re-read `path.slots[0]`
+and stepped back only if that item was this inode’s `EXTENT_DATA`.
+After, it reads `path.slots[0] - 1` and steps back only if that previous
+item is this inode’s `EXTENT_DATA`. The perfect-match path and the later
+scan loop are unchanged. This is the normal defrag lookup path, taken
+for both `btrfs_search_slot()` and `btrfs_search_forward()`.
+
+**Step 2.3:** Record: Logic bug. `btrfs_bin_search()` returns 1 and sets
+the slot to the first key greater than the search key
+(`fs/btrfs/ctree.c`, slot set to `low`). If `@start` is strictly inside
+the last extent, that next key belongs to the next inode whenever the
+inodes share a leaf. `BTRFS_INODE_ITEM_KEY` is 1 and
+`BTRFS_EXTENT_DATA_KEY` is 108, so the current slot fails the old test.
+The extent that actually covers `@start` is the previous item. Callers
+treat NULL as “stop”: `defrag_collect_targets()` breaks out of its scan.
+
+**Step 2.4:** Record: The fix matches the comment that was already there
+(“go one slot back”). The old second `btrfs_item_key_to_cpu()` re-read
+the slot loaded a few lines above, so it could not see the previous
+item. Stepping back one slot is safe: if that extent ends at or before
+`@start`, the existing loop advances with `btrfs_next_item()` and still
+builds a hole or returns not-found. No locks, no API, no on-disk format
+change. Regression risk is low.
 
 ## Phase 3: Git history
-- **3.1 Blame.** The `if (ret && ret != -ENOENT) goto out;` check comes
-  from 36b96fdc6b2dc6 ("btrfs: Report error on removing qgroup if
-  del_qgroup_item fails", 2017, about v4.15). The bug has been in this
-  tree since then.
-- **3.2** No Fixes: tag. The logical origin is 36b96fdc6b2dc6, which is
-  in this tree.
-- **3.3 Series.** Upstream this is 3/3 of "btrfs: small fixes related to
-  qgroup deletion":
-  - 1/3 dd906477cc2c3 ("do not treat ret > 0 as error when deleting a
-    qgroup") is already in this tree as eda6dba2125b1.
-  - 2/3 65583d4749af1 (`qgroup_mark_inconsistent()` in
-    `quick_update_accounting()`) is not in this tree. It only improves
-    error reporting in another function and is not a prerequisite.
-- **3.4** Qu Wenruo is a long-time qgroup maintainer/contributor.
-- **3.5** No dependencies. `git format-patch -1 727bb633fea9a | git
-  apply --check` succeeds, with Hunk #1 at offset -11.
+
+**Step 3.1:** Record: `git blame -L 640,680 v7.3.6 -- fs/btrfs/defrag.c`
+attributes the buggy lines to `a6a01ca61f4949` (“btrfs: move the file
+defrag code into defrag.c”, 2022-12-05), which only moved them out of
+`fs/btrfs/ioctl.c`. The same wrong slot read was introduced by
+`d5633b0dee02d` (“btrfs: defrag: bring back the old file extent search
+behavior”, 2022-02-23), named `tags/v5.17-rc6~10^2~3`. Both commits are
+ancestors of `v7.3.6`.
+
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`d5633b0dee02d`, and it is in this tree (`git merge-base --is-ancestor`
+exit 0).
+
+**Step 3.3:** Record: Recent `defrag.c` history on `v7.3.6` includes
+another missed-target fix, `5aafa33294ae8` (“btrfs: defrag: fix check to
+see if next extent can be defragged too”). Nothing in that history
+replaces this slot check. The submitted series was two patches; patch
+1/2 (“break the loop early in defrag_get_extent()”) only reorders the
+“past this inode” tests and was not merged. This commit does not depend
+on it. `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c` is empty,
+so no follow-up reverted or amended the fix before v7.4-rc6.
+
+**Step 3.4:** Record: Qu Wenruo is a long-standing btrfs developer with
+many `defrag.c` commits. Filipe Manana reviewed it. David Sterba, the
+btrfs maintainer, committed it.
+
+**Step 3.5:** Record: No prerequisite commit. The patch only changes an
+existing index in `defrag_get_extent()`. It applies to the `v7.3.6`
+function as written.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig` matched the v1 series
-  (cover.1790831600.git.wqu@suse.com) and found only one revision. The
-  cover letter says patch 1 fixed the root issue from the bug report. It
-  describes this patch as fixing "a pre-existing problem exposed by that
-  'ret > 0' handling": the function "will return -ENOENT meanwhile still
-  deletes the in-memory qgroup".
-- **4.2** Filipe Manana gave Reviewed-by on the whole series ("Looks
-  good, thanks."). No objections and no NAKs.
-- **4.3** No external report for patch 3 itself. Patch 1 had a user
-  report (c.f.a@posteo.de).
-- **4.4** The series context is covered above. Patch 3 stands alone.
-- **4.5** A lei search turned up the patch only in the "[GIT PULL] Btrfs
-  updates for 7.4" list. Nothing on stable@ about it, and no rejection.
 
-## Phase 5: Code semantics
-- **5.1** Function changed: `btrfs_remove_qgroup()`.
-- **5.2 Callers.**
-  - `btrfs_ioctl_qgroup_create()` with `sa->create == 0` (qgroup
-    destroy, needs CAP_SYS_ADMIN) returns `ret` straight to userspace.
-  - `btrfs_qgroup_cleanup_dropped_subvolume()` already maps -ENOENT to
-    0, so this patch doesn't change its behavior.
-- **5.3 Callees.** `del_qgroup_item()` returns -ENOENT if the INFO item
-  is missing (before deleting anything) or if the LIMIT item is missing
-  (after deleting INFO).
-- **5.4 Reachability.** An rb entry without matching on-disk items can
-  come from `btrfs_read_qgroup_config()`, which creates an rb entry for
-  a LIMIT item that has no INFO item (marked "inconsistent qgroup
-  config"). Before patch 1, a failed remove also left such stale rb
-  state; patch 1 is already here. The path is reachable from the destroy
-  ioctl.
-- **5.5** `__del_qgroup_relation()` already resets correctly with "At
-  least one deletion succeeded, return 0". This patch brings the same
-  pattern to the item deletion.
+**Step 4.1:** Record: `b4 dig -c 4ceb4d457f3e` found one revision,
+submitted as patch 2/2 on 2026-11-17: https://lore.kernel.org/linux-btrf
+s/099289b46c357f0b67d86ff222d828acab46c92e.1794864101.git.wqu@suse.com/.
+Cover letter: https://lore.kernel.org/linux-
+btrfs/cover.1794864101.git.wqu@suse.com/. The author describes it as
+skipping a valid target when the defrag range starts inside the last
+extent. Filipe Manana replied “Reviewed-by” / “Looks good, thanks”
+(https://lore.kernel.org/linux-btrfs/CAL3q7H4dDTjzuHkccHi0_Kqyxs31A69fPR
+4Qx9-DzFoxTEKM1w@mail.gmail.com/). No NAK, no request for a v2, no
+stable nomination in the thread.
 
-## Phase 6: Local tree
-- **6.1** `git describe` gives v7.3.6. The buggy code is present at
-  `fs/btrfs/qgroup.c:1839-1841`.
-- **6.2** Applies cleanly, offset only.
-- **6.3** No other fix for this is present; the `ret = 0` reset is
-  missing here.
+**Step 4.2:** Record: `b4 dig -w` shows the patch went to `linux-
+btrfs@vger.kernel.org`. Filipe Manana reviewed the series. David Sterba
+merged it.
+
+**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked to
+this patch. Patch 1/2 was a Sashiko performance report and is a
+different change. This bug was found by code inspection.
+
+**Step 4.4:** Record: Patch 1/2 is an independent performance fix (keep
+walking the next inode when its item type is below `EXTENT_DATA`). It is
+not in this tree and is not required for patch 2/2. The committed hunk
+does not touch that check, and `v7.3.6` still has the combined `WARN_ON`
+test.
+
+**Step 4.5:** Record: A lore stable search for the subject did not find
+a discussion of this patch. No recorded rejection.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: Only `defrag_get_extent()` is modified.
+
+**Step 5.2:** Record: Call chain in this tree:
+- `defrag_get_extent()` is called only from `defrag_lookup_extent()`
+- `defrag_lookup_extent()` is called from `defrag_collect_targets()` and
+  `defrag_check_next_extent()`
+- `defrag_collect_targets()` is called from `defrag_one_cluster()` and
+  `defrag_one_range()`
+- `defrag_one_cluster()` is called from `btrfs_defrag_file()`
+- `btrfs_defrag_file()` is called from the defrag ioctl
+  (`fs/btrfs/ioctl.c`) and from autodefrag (`btrfs_run_defrag_inode()`)
+
+The ioctl allows the file’s writer or `CAP_SYS_ADMIN`. Autodefrag runs
+from the kernel when the filesystem is mounted with autodefrag. Not an
+interrupt handler and not a privilege-escalation path.
+
+**Step 5.3:** Record: The changed block calls `btrfs_item_key_to_cpu()`
+and may decrement the slot. The surrounding function searches with
+`btrfs_search_slot()` or `btrfs_search_forward()`, then walks items with
+`btrfs_next_item()` and builds an extent map with
+`btrfs_extent_item_to_extent_map()`.
+
+**Step 5.4:** Record: Reachable from the defrag ioctl and from
+autodefrag. A full-file defrag walks 256K clusters
+(`btrfs_defrag_file()`). The next cluster starts in the middle of an
+extent whenever the last extent crosses a 256K boundary, which is
+exactly “`@start` inside the last extent,” not on its key offset. A
+missed lookup makes `defrag_collect_targets()` stop, so that tail is
+never queued.
+
+**Step 5.5:** Record: The wrong-slot read exists only at this site. No
+sibling copy in `fs/btrfs`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `Makefile` is 7.3.6. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:fs/btrfs/defrag.c` still has
+`btrfs_item_key_to_cpu(..., path.slots[0])` in the step-back check.
+Upstream `4ceb4d457f3e` is `tags/v7.4-rc6~17^2~2` and is not an ancestor
+of `v7.3.6` or of `HEAD`. The bug has been in the tree since v5.17.
+
+**Step 6.2:** Record: The `v7.3.6` text matches the pre-change side of
+the diff, including `BTRFS_PATH_AUTO_RELEASE` and the combined `WARN_ON`
+check. Expected to apply cleanly.
+
+**Step 6.3:** Record: `git log v7.3.6 -- fs/btrfs/defrag.c` has no other
+change that checks `path.slots[0] - 1` here. The bug is still present on
+the 7.3.6 base.
 
 ## Phase 7: Subsystem
-- **7.1** fs/btrfs qgroups: IMPORTANT, but only for users with quotas
-  enabled.
-- **7.2** Actively maintained; several qgroup fixes have landed
-  recently.
+
+**Step 7.1:** Record: btrfs file defrag, filesystem path. Criticality
+IMPORTANT: every btrfs filesystem that uses the defrag ioctl or
+autodefrag, not the whole kernel.
+
+**Step 7.2:** Record: `defrag.c` is still actively fixed on this tree
+(several defrag fixes on `v7.3.6`). The lookup helper itself has been
+stable since the v5.17 rewrite.
 
 ## Phase 8: Impact and risk
-- **8.1 Who is affected.** btrfs users with qgroups enabled who destroy
-  a qgroup.
-- **8.2 Trigger.** Destroying a qgroup that has no parents and whose on-
-  disk INFO/LIMIT item is missing. That is a rare, inconsistent state.
-  It needs root.
-- **8.3 Failure mode.** The ioctl reports failure ("No such file or
-  directory") although the qgroup was removed from memory and sysfs.
-  There's no crash or corruption. Severity LOW.
-- **8.4 Benefit vs risk.** Low benefit, near-zero risk (one line,
-  success path only, the other caller already ignores -ENOENT). On
-  balance, mildly positive. It also keeps this function in line with
-  upstream next to patch 1, which is already here.
+
+**Step 8.1:** Record: btrfs users who defrag a file, or who mount with
+autodefrag. Not universal across all filesystems.
+
+**Step 8.2:** Record: Trigger is deterministic, not a race. It requires
+an offset strictly inside the inode’s last extent while the next inode’s
+items share the leaf. Shared leaves are normal. Mid-extent lookups are
+normal for a range defrag and for the 256K cluster walk. A writer of the
+file can trigger it through the ioctl. Autodefrag triggers it without a
+direct syscall.
+
+**Step 8.3:** Record: Defrag returns success but skips that extent, so
+the file stays fragmented. File data is not corrupted, and there is no
+oops, deadlock, or information leak. Severity MEDIUM: wrong result from
+a supported maintenance operation.
+
+**Step 8.4:** Record: Benefit is moderate (defrag actually covers the
+last extent). Risk is low (one index, reviewed, loop still checks
+coverage). Favorable ratio for a stable fix of this size.
 
 ## Phase 9: Synthesis
-- **For:**
-  - Real bug: userspace is told a successful operation failed.
-  - One line and obviously correct.
-  - Reviewed by Filipe Manana and merged by the btrfs maintainer.
-  - Companion of a series patch already in this tree.
-  - Clean apply, no dependencies.
-  - The code has been buggy since about v4.15.
-- **Against:**
-  - Low severity: wrong errno only.
-  - Rare trigger, and the main stale-state source is already fixed here
-    by patch 1.
-  - No user report for this specific symptom.
-- **Unresolved:** I did not confirm a reproducer on 7.3.6. The trigger
-  analysis comes from reading the code.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Reviewed, and in mainline since
-   the 7.4 merge window.
-2. Fixes a real bug: PASS. Wrong ioctl result.
-3. Important issue: FAIL. Wrong errno, not a crash or corruption.
-4. Small and contained: PASS. One line.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+**Step 9.1:** For: real deterministic bug, present since v5.17 and still
+in this 7.3.6 tree, user-visible missed defrag, tiny and obviously the
+change the comment already described, reviewed by Filipe Manana and
+merged by David Sterba, no follow-up fix, no dependency on the unmerged
+companion patch, clean context match.
 
-No exception category applies.
+Against: no crash, corruption, or CVE; the author called it a corner
+case; no user report or syzbot report for this specific bug; no Cc:
+stable (absence is not a reason to reject).
 
-**Decision:** Yes. Rule 3 is weak, but this is an obviously correct one-
-liner fixing a user-visible wrong result. The fix it completes (patch 1)
-is already in the tree, and taking it carries no realistic regression
-risk.
+Unresolved: no in-tree test was added by this commit. I did not find an
+fstests change in this repository.
 
-## Verification
-- [Phase 1] Read the upstream commit 727bb633fea9a. Tags: Reviewed-by
-  Filipe Manana, SoB Qu Wenruo and David Sterba, Assisted-by LLM. No
-  Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Read `btrfs_remove_qgroup()` and `del_qgroup_item()` in this
-  tree. Confirmed `ret` stays -ENOENT when `qgroup->groups` is empty,
-  and the function still deletes the rb entry and frees the qgroup
-  before returning it.
-- [Phase 3] `git blame`: the tolerated -ENOENT check comes from
-  36b96fdc6b2dc6 (2017). The loop's `if (ret < 0)` comes from
-  eda6dba2125b1, which is upstream dd906477cc2c3 (series 1/3), present
-  in v7.3.6.
-- [Phase 3] `git log` upstream: the series is dd906477cc2c3,
-  65583d4749af1, 727bb633fea9a. `git merge-base --is-ancestor
-  65583d4749af1 HEAD` says it is not in this tree; it changes only
-  `quick_update_accounting()` and is not needed.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeds, with Hunk #1 at offset -11.
-- [Phase 4] `b4 dig -a` found a single v1 series. `b4 dig -m`: cover
-  letter plus Filipe's "Reviewed-by ... Looks good". No objections.
-- [Phase 4] lei search by subject found the patch only in the 7.4 btrfs
-  pull list. No stable@ discussion.
-- [Phase 5] Callers: the ioctl in `fs/btrfs/ioctl.c` (destroy path,
-  CAP_SYS_ADMIN, returns `ret`) and
-  `btrfs_qgroup_cleanup_dropped_subvolume()`, which already maps
-  -ENOENT/-EBUSY to 0.
-- [Phase 5] `btrfs_read_qgroup_config()` creates rb entries for LIMIT-
-  only items ("inconsistent qgroup config"), which gives one reachable
-  trigger.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The bug is present and
-  unfixed.
-- UNVERIFIED: no runtime reproduction. The frequency of the trigger in
-  the field is unknown.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The slot math matches
+   `btrfs_bin_search()`, and the maintainer-level reviewer accepted it.
+   No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Defrag and autodefrag skip
+   a real extent.
+3. Important? PASS, as an “oh, that’s not good” functional failure of
+   defrag. Not a crash or data corruption.
+4. Small and contained? PASS. One function, about 10 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The buggy lines are in `v7.3.6` and match
+   the diff.
+
+**Step 9.3:** Record: Not a device ID, quirk, device-tree, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4:** Backport it to this 7.3 tree. The last extent of a file is
+a normal defrag target, the miss is deterministic, and the repair does
+not change behavior for lookups that already found the right item.
+
+Verification:
+- [Phase 1] Upstream commit `4ceb4d457f3e` message: missed last extent
+  when the slot lands on the next inode; Reviewed-by Filipe Manana; no
+  Fixes/Reported-by/Cc stable
+- [Phase 2] Diff is one hunk in `defrag_get_extent()`: read
+  `path.slots[0] - 1` instead of `path.slots[0]` before stepping back
+- [Phase 2] `btrfs_bin_search()` (`fs/btrfs/ctree.c`) returns 1 and sets
+  `*slot = low`, the first greater key
+- [Phase 2] `BTRFS_INODE_ITEM_KEY` is 1, `BTRFS_EXTENT_DATA_KEY` is 108
+  (`include/uapi/linux/btrfs_tree.h`)
+- [Phase 2] `defrag_collect_targets()` breaks when
+  `defrag_lookup_extent()` returns NULL
+- [Phase 3] `git blame` on `v7.3.6`: lines from the move commit
+  `a6a01ca61f4949`; original logic in `d5633b0dee02d` (v5.17-rc6),
+  ancestor of `v7.3.6`
+- [Phase 3] `git show d5633b0dee02d`: the same current-slot re-read was
+  introduced there
+- [Phase 3] `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c`: no
+  follow-up
+- [Phase 3] `git log --grep='break the loop early in defrag_get_extent'
+  -- fs/btrfs/defrag.c`: companion patch not in this tree
+- [Phase 4] `b4 dig -c 4ceb4d457f3e`: lore thread above; only v1; Filipe
+  Manana Reviewed-by; no NAK
+- [Phase 4] `b4 dig -w`: To `linux-btrfs@vger.kernel.org`
+- [Phase 4] stable lore search: no discussion of this patch
+- [Phase 5] Grep: ioctl and `btrfs_run_defrag_inode()` call
+  `btrfs_defrag_file()`; clusters are 256K
+- [Phase 6] `Makefile` VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `git
+  describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`
+- [Phase 6] `v7.3.6` still checks `path.slots[0]`; `4ceb4d457f3e` is not
+  an ancestor of `v7.3.6` (merge-base exit 1)
+- [Phase 8] Failure mode verified from callers: skipped defrag target,
+  not an oops or checksum failure
+- UNVERIFIED: No fstests or other runtime test for this case was found
+  in this repository
 
 **YES**
 
- fs/btrfs/qgroup.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/btrfs/defrag.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 8fe2b2c93f7a4..1fedd2a6a4610 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1843,6 +1843,7 @@ int btrfs_remove_qgroup(struct btrfs_trans_handle *trans, u64 qgroupid)
- 	ret = del_qgroup_item(trans, qgroupid);
- 	if (ret && ret != -ENOENT)
- 		goto out;
-+	ret = 0;
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 228e3456bdb81..aed05771519fa 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -661,9 +661,15 @@ static struct extent_map *defrag_get_extent(struct btrfs_inode *inode,
+ 	    key.offset == start)
+ 		goto iterate;
  
- 	while (!list_empty(&qgroup->groups)) {
- 		list = list_first_entry(&qgroup->groups,
+-	/* We didn't find a perfect match, needs to go one slot back */
++	/*
++	 * We didn't find a perfect match, go one slot back if the previous item
++	 * is an EXTENT_DATA of our inode, as it may cover @start.
++	 *
++	 * Note the item at the current slot can belong to the next inode, in
++	 * which case we still need to check the previous one.
++	 */
+ 	if (path.slots[0] > 0) {
+-		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0]);
++		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0] - 1);
+ 		if (key.objectid == ino && key.type == BTRFS_EXTENT_DATA_KEY)
+ 			path.slots[0]--;
+ 	}
 -- 
 2.53.0
 

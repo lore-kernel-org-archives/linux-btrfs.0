@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874542;
-	b=e6jKXzIjpizBDTp7WAVTBGqPWNHQdodMO6E85DTovvrtqgZqel//Ww4sI6q/uiAfYYuu
-	 niC6nIh+4s/CIScVtbRLzHcr3HJMmOR5Lq1xVehyAFcLeRLioRNy8jfiWAEI8Q/4SWMHj
-	 +ikcpxmqwBm21hNFoHGwbFdRNY8hcSpYRI0/JL1UJ4LpPEY47DmoUCaqagoTSmeVFbcHG
-	 pxvE2lH7XgHQL0UhJfgoj6kO8/wrJ9YX9DD3NPRRyiz9eW2PbFUk3iEvMIQjQwOuR/90e
-	 TUR1/1L4cBmVvQqKlPCb1xkMzDunu996UkRJJaNLaS15uhZSu8dwnfYAq31gEO4Zyrg==
+	t=1797874718;
+	b=0I+igyPcL7PR9w8VvLkMdotmMaOUPZczfIsWtv68GXpSB7t2CQHxK8oSxHzEyU93xrOZ
+	 lJ/UQFpfemiV3OBHUdqG1TZhIBGPkR27VilwBRVxKU80EGP5Wb8GxsM6qi8bdT39yqhY6
+	 zz4MIg1BKeiBmNO/cKoXhZl2cGxzCOufepddaOlPJndmoFeY/Cc7cSoRPc2t+cKwUWfb3
+	 Q8p+rN7lk+GyASnhWvIvqdz8ziFZBcVNPpgyh6qSAsJhm+p/q7YgREShmi0lJvIOpnpZu
+	 lQbZlL7/gNipBzkHzTtpWFIabjjaHubpmSpyfe6709HQ8dZs4YB7o+ggdwL/2sX3h+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
-	b=tR36FtOve78SJSZbs10LZh4c7ySeQyYenAOP8RFFEQvwhQivWCXdwbieojj6UUQClqmk
-	 TON1Sh7C6B2HsJIQ3n31D6KKliMtszrILG3H7+vUL6mY55uAJl+nCVtAM51YRpeBstd9h
-	 W2wYf8eUAPwQ2mfUBlJqQPpuCwKz30ROpo2x899SOX4/mnBRKBJ3wZtfht2wA/QfHZ9EJ
-	 g/1bH95oxOEeKiZz55RXTpSiUZthlN5XrGDhzxdp5/a92idNUuhxX6Ms7q9nFD5H9Lx4d
-	 igTidCSCVR0kTO7xu6+onKYjZCk7II7+kArEVay51ktr6xq9t/PX/KTCw5lS/mRYV/A==
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
+	b=FtJy/isuVjnfaIHT1VOI6tSG3erwjfZRHsVRRaFt3oKTZWEW4HWvVC770oqAq/NOzMRl
+	 Y0U1OacbspRYvm4kQx39TFhptOyt63GF9t+bI5y4eUCCSWj7HLz8z4p5TzxOR07xqhuUj
+	 hTmBv1Am1tuuzlZEToBL8YCJLijxIJZ4n/ED2avCjoZGI5ekFbWT2usSsaNJPwdlLD4vD
+	 CEMAE19sb1p/xQTBDrymstvqAE8vV8G92ZJXwCuYHF/Ho4U5yXSFK1DfUVeHYY0+5AW2C
+	 +8OGuICiQEpb2R14xDEWx8s9rpqP7ad375W2N6AoTKbB7wWYoB56hYj34iu/5iW4V8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E53A60AC56B;
-	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C8B6081BA1;
+	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33221F000D9;
-	Mon, 21 Dec 2026 17:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFD81F000D9;
+	Mon, 21 Dec 2026 17:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874542;
-	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
+	s=k20260515; t=1797874718;
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dmg4RRk6xRiBhsYjp9ibDXDpvPf8kz8a/yGkxv9OJVZWfXqRqxBhAcodTLc8NI+vY
-	 zp3M+EfKH6tyCIsBOG2AEDd++RG0SqhOucEp8wat10qaw7FEEz8cCTUWFpPKkpOH1O
-	 w7mBdB2ykXoYGjAm07gGVFXx/TPLPfbocO5/8QnQpvFRww1vdzF9dnbZ7uKwlX0s7t
-	 Lg8dDlgzT7M3vW2WpYIR2Y7rIGhrM8h98aoIkip3U4PztMK06WjkUkMc6EkEYFY4c7
-	 5VOeK4u0cBCBl+BUcw3jb7zLdJzcZhRS0cCitdfLPv5+Hy24qYBcb7oFtEPV9K2j6p
-	 IOadPdcdAPhcA==
+	b=Be13H8xTBIIVRiXfP4QWSgCQXRBTLkLtBj0gQ/pR3LAL1Jq2wqG0nzFdheg9IywJL
+	 XZwaWmRhuU5j2kr/s3k+/T4lJDGILuhTxr4oIlk73pQk/DZ5nRucRTZEOp7Ckc7M23
+	 j6W95Q3rfGVrilIXmwaMFDabfk9mzwK1+S3jaou9vP4SzK1HTHJ5FmPsmDXwXuQkJN
+	 lza629UgGcXHuEF1ClzYbfaeeni6BJciIoYdQ/uKB4hlzQ15xZRAygvKi671YJoj0l
+	 n75cHMjzpvBl/Ac967Gqi0f/k/BZgYkbilYLDVG54DMFNtMGlkoW8S3jCnPU/gjWga
+	 U2wNBDXOZd66Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
 	clm@fb.com,
 	josef@toxicpanda.com,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: props: validate property values loaded from disk
-Date: Mon, 21 Dec 2026 12:00:41 -0500
-Message-ID: <20261221171316.1184659-726-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: abort transaction on failure to add qgroup relation
+Date: Mon, 21 Dec 2026 12:02:17 -0500
+Message-ID: <20261221171316.1184659-822-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,364 +72,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 9616d86bedb5b74c862e0956ee4941abc278c30c ]
+[ Upstream commit ba35b470084d97d729da87e6d2a1e55571a9aada ]
 
-Sashiko reported an out-of-bounds read during prop_compression_apply().
-It only checks the length for "no" and "none", but not for "lzo", "zlib"
-and "zstd". A crafted or corrupted image with a short value such as "lz"
-makes strncmp() read past the end of the buffer.
+When adding a qgroup relation, if we fail to add the relation item from
+"dst" to "src", we attempt to delete the relation item from "src" to "dst"
+that we added just before, however we ignore the deletion result and if we
+failed to delete we leave an inconsistency in the quota root. So check the
+result of the deletion and if it fails, abort the transaction to avoid
+persisting an inconsistent state.
 
-Normally a prop is validated before applying, but that only applies to
-set and inherit paths, not the loading-from-disk path.
-
-Hardening the behavior by calling handler->validate() for non-empty values
-before applying them, the same as the set and inherit paths do. Invalid
-values are skipped with a warning.
-
-This may cause a behavior change: validate also rejects compression on
-inodes that cannot be compressed (NODATACOW or NODATASUM). Such an inode
-with an existing compression xattr, e.g. one set before "chattr +C" on
-an empty file, used to get BTRFS_INODE_COMPRESS applied on load. Now the
-property is skipped with a warning.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The out-of-bounds read is present in this 7.3.6 tree, and the fix is a
-small, maintainer-acked validation of on-disk property values before
-they are applied. It should be backported here.
+# btrfs: qgroup: abort transaction on failure to add qgroup relation
+(upstream ba35b470084d9, in v7.4-rc1)
 
-## Phase 1: Commit message forensics
+**Local tree:** v7.3.6 (`git describe HEAD`; Makefile shows 7.3.6).
 
-**Step 1.1**
-Record: [btrfs] [validate] [property values loaded from disk must be
-checked before `prop_compression_apply()`]
+**Short answer:** this should go into 7.3.y. It is a 5-line, reviewed
+change to a rarely reached error path. Without it, a half-written qgroup
+relation can be committed to disk, and after the next mount the quota
+numbers are silently wrong. It applies cleanly and has no prerequisites.
 
-**Step 1.2**
-Record: Reported-by: Sashiko <sashiko-bot@kernel.org>. Link:
-https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95.
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>. Signed-
-off-by: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>. No
-Fixes: tag and no Cc: stable (expected for this review). Upstream object
-`9616d86bedb5b74c862e0956ee4941abc278c30c` has the same body and was
-committed by David Sterba.
+## Phase 1: Commit message
 
-**Step 1.3**
-Record: A short compression property such as `"lz"` is passed to
-`strncmp()` for `"lzo"` (3), `"zlib"` (4), and `"zstd"` (4). The on-disk
-value is not NUL-terminated and is only `data_len` bytes long, so those
-comparisons read past the buffer. Set and inherit already call
-`handler->validate()`; the load-from-disk path does not. Invalid values
-are skipped with a warning. The author also records a behavior change:
-`validate()` rejects compression on `NODATACOW` / `NODATASUM` inodes, so
-an existing compression xattr on such an inode is no longer applied at
-load.
+**1.1 Subject.**
+- Record: [btrfs: qgroup] [abort] [stop an inconsistent quota tree from
+  being committed when the rollback inside `btrfs_add_qgroup_relation()`
+  fails]
 
-**Step 1.4**
-Record: This is an explicit memory-safety fix, not a cleanup disguised
-as one. The `NODATACOW` note is a documented side effect of reusing the
-existing validator.
+**1.2 Tags.**
+- Record: Reviewed-by Qu Wenruo and Reviewed-by David Sterba (btrfs
+  maintainer). Signed-off-by Filipe Manana (author) and David Sterba.
+- Record: no Reported-by, Link, Fixes or Cc: stable tags.
 
-## Phase 2: Diff analysis
+**1.3 Body.**
+- Record: the function adds the relation item "src→dst", then "dst→src".
+  If the second insert fails it tries to delete the first one, but it
+  ignores what that delete returns. If the delete also fails, the quota
+  root is left with only one of the two relation items.
+- Record: the symptom is an inconsistent on-disk quota tree. No kernel
+  versions are mentioned.
 
-**Step 2.1**
-Record: `fs/btrfs/props.c` only. The submitted patch is +15 lines in
-`inode_prop_iterator()`. Scope: single-function, single-file.
+**1.4 Hidden fix?**
+- Record: this is an outright fix for an error path that does not check
+  a return value.
 
-**Step 2.2**
-Record: Before, `inode_prop_iterator()` always calls `handler->apply()`.
-After, a non-empty value is passed through `handler->validate()` first;
-a non-zero result logs `invalid prop ...` and returns without applying
-or setting `BTRFS_INODE_HAS_PROPS`. `len == 0` still goes straight to
-`apply()`, which resets compression to defaults. This is the inode-load
-path (`btrfs_load_inode_props()` → `iterate_object_props()`).
+## Phase 2: Diff
 
-**Step 2.3**
-Record: Memory safety / bounds. `iterate_object_props()` allocates
-`value_buf` with `kmalloc(data_len)` and copies exactly `data_len`
-bytes. In v7.3.6, `prop_compression_apply()` length-checks only `"no"`
-and `"none"`, then does `strncmp(value, "lzo", 3)`, `strncmp(value,
-"zlib", 4)`, and `strncmp(value, "zstd", 4)`. A 1–3 byte value reads 1–3
-bytes past the allocation. `prop_compression_validate()` rejects that
-value: `btrfs_compress_is_valid_type()` skips `strncmp` when `len <
-comp_len`, and the `"no"` / `"none"` checks require an exact length.
+**2.1 Inventory.**
+- Record: `fs/btrfs/qgroup.c`, +5/−1 lines, one function
+  (`btrfs_add_qgroup_relation`). Single-file, surgical.
 
-**Step 2.4**
-Record: The change matches the set and inherit paths. The only handler
-in `prop_handlers[]` at v7.3.6 is compression, and its `.validate` is
-`prop_compression_validate` (non-NULL). Regression surface is the
-documented `NODATACOW` / `NODATASUM` case. Johannes Thumshirn reviewed
-that side effect as correct. No API or locking change.
+**2.2 Code flow.**
+- Record: before, the result of `del_qgroup_relation_item(trans, src,
+  dst)` was thrown away.
+- Record: after, if that delete returns < 0,
+  `btrfs_abort_transaction(trans, ret)` runs. Both before and after, the
+  function then returns the original error.
+
+**2.3 Bug mechanism.**
+- Record: category (a)/(g), a missing check on an error path.
+- Record: the caller `btrfs_ioctl_qgroup_assign()`
+  (`fs/btrfs/ioctl.c:3706-3720`) always ends with
+  `btrfs_end_transaction()`, even when an error comes back. So the
+  leftover src→dst item gets committed.
+- Record: at the next mount, `btrfs_read_qgroup_config()`
+  (`qgroup.c:581-593`) builds relations only from items whose objectid
+  is lower than their offset. That is exactly the leftover member→parent
+  item, so it is loaded as a real relation.
+- Record: `quick_update_accounting()` never ran for that relation, and
+  nothing marks quotas inconsistent. The parent qgroup's usage and
+  limits are therefore silently wrong until a rescan.
+
+**2.4 Fix quality.**
+- Record: obviously correct, and it follows the usual btrfs rule of
+  aborting when a metadata update fails halfway.
+- Record: the only new behaviour is an abort (filesystem goes read-only)
+  in a path that requires two failures in a row. Regression risk is
+  essentially zero.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: At v7.3.6, the unchecked `strncmp` lines are from
-`3dcf96c7b9fe80` (Anand Jain, 2019-03-01). The `"no"` / `"none"` length
-checks are from `5548c8c6f55bf0` (David Sterba, 2021-06-14). Both
-commits are ancestors of v7.3.6. The exact-sized `value_buf` allocation
-is in v7.3.6.
+**3.1 Blame.**
+- Record: the rollback call that ignores its result comes from
+  99d7f09ac01cbe (Lu Fengqi, 2018, about v4.19). The underlying
+  structure dates back to bed92eae26ccf2 (2012).
+- Record: the bug has been in every tree since then, including this one.
 
-**Step 3.2**
-Record: No Fixes: tag. The upstream fix `9616d86bedb5` is not an
-ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1). The bug-
-introducing commits are in this tree.
+**3.2 Fixes: tag.**
+- Record: none present, so there was nothing to follow.
 
-**Step 3.3**
-Record: Between v7.3.6 and this change, `fs/btrfs/props.c` also has
-`a0fac8a8efcae` (`btrfs: remove fs_info argument from
-btrfs_block_rsv_add()`). That hunk is only the `btrfs_block_rsv_add()`
-call in `btrfs_inode_inherit_props()`. It does not overlap
-`inode_prop_iterator()`. Standalone fix.
+**3.3 File history.**
+- Record: this is patch 2/6 of Filipe's v2 series "btrfs: some qgroup
+  fixes and cleanups". Of that series, only 1/6 (the swapped-blocks fix)
+  is in this tree, as fbf5826ca9ccd.
+- Record: 2/6 does not depend on any of the other patches.
 
-**Step 3.4**
-Record: Qu Wenruo is a long-time btrfs developer. David Sterba (btrfs
-maintainer) committed the upstream patch. Other recent props.c work from
-Qu in this history is unrelated (`btrfs: make module init/exit match
-their sequence`).
+**3.4 Author.**
+- Record: Filipe Manana is a long-time core btrfs developer. Several of
+  his qgroup fixes landed in the same window.
 
-**Step 3.5**
-Record: `handler->validate`, `prop_compression_validate()`, and
-`btrfs_compress_is_valid_type()` already exist at v7.3.6. The patch
-context matches v7.3.6's `inode_prop_iterator()` exactly. No
-prerequisite commit.
+**3.5 Dependencies.**
+- Record: none. `git apply --check` of the upstream patch succeeds on
+  v7.3.6 with only a −11 line offset.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig` found a single revision: https://patch.msgid.link/27eb7
-29ab79e98927812e0e1df9e699716df6036.1794522787.git.wqu@suse.com
-(2026-11-13, Qu Wenruo). Johannes Thumshirn replied on 2026-11-17 that
-skipping compression on inodes that cannot be compressed “is the correct
-thing to do either way” and added Reviewed-by. No NAK, no v2.
+**4.1 Original thread.**
+- Record: `b4 dig` found v1 (2026-10-02) and v2 (2026-10-03). v2 only
+  changed a comment in 1/6 and added review tags. The applied version is
+  v2.
+- Record: Qu Wenruo replied with a plain Reviewed-by and no concerns.
+  There were no NAKs.
 
-**Step 4.2**
-Record: Sent to linux-btrfs@vger.kernel.org, Cc Sashiko. Reviewed by
-Johannes Thumshirn; committed by David Sterba.
+**4.2 Reviewers.**
+- Record: Qu Wenruo reviewed the patch, and David Sterba (maintainer)
+  reviewed and applied it.
 
-**Step 4.3**
-Record: The Sashiko URL is a client-rendered page; the fetch returned
-the project description, not the bug body. The report content used here
-is the one quoted by the author and present on lore. Trigger described
-there: short on-disk value `"lz"` during `prop_compression_apply()`.
+**4.3 Bug report.**
+- Record: none. The bug was found by code inspection.
 
-**Step 4.4**
-Record: One-patch series. The load-path check is self-contained.
+**4.4 Series.**
+- Record: the other patches are independent fixes or cleanups. This one
+  stands alone.
 
-**Step 4.5**
-Record: A lore stable search for this subject returned only routine
-stable-release mail, not a discussion of this patch. Linux 7.3.6 was
-announced on 2026-11-23, after the 2026-11-13 submission and 2026-11-17
-review, which is consistent with the fix missing that tag.
+**4.5 Stable list.**
+- Record: the patch thread contains no stable nomination. A lore phrase
+  search returned only unrelated matches.
+- Record: there is precedent. A similar Filipe patch, "btrfs: abort
+  transaction on failure to update inode for hole punching and
+  reflinking", shipped in 7.2.8.
 
-## Phase 5: Code paths
+## Phase 5: Code semantics
 
-**Step 5.1**
-Record: Modified function: `inode_prop_iterator()`. Callees relied on:
-`prop_compression_validate()`, `btrfs_compress_is_valid_type()`,
-`prop_compression_apply()`.
+**5.1 Functions modified.**
+- Record: `btrfs_add_qgroup_relation()`.
 
-**Step 5.2**
-Record: `btrfs_load_inode_props()` has one caller,
-`btrfs_read_locked_inode()` in `fs/btrfs/inode.c`, when the inode item
-is followed by an xattr. That runs on ordinary inode instantiation
-(lookup, open, stat) for any inode that has xattrs.
+**5.2 Callers.**
+- Record: its only caller is `btrfs_ioctl_qgroup_assign()`
+  (BTRFS_IOC_QGROUP_ASSIGN). That ioctl requires CAP_SYS_ADMIN.
 
-**Step 5.3**
-Record: `validate()` checks `btrfs_inode_can_compress()` and the value
-length, then `apply()` updates inode compression flags. The value buffer
-is not NUL-terminated.
+**5.3 Callees.**
+- Record: `add_qgroup_relation_item()` and `del_qgroup_relation_item()`.
+  Both can fail with -ENOMEM (path allocation) or with errors from
+  `btrfs_search_slot()`, `btrfs_insert_empty_item()` or
+  `btrfs_del_item()`, such as I/O errors.
 
-**Step 5.4**
-Record: Reachable from userspace by mounting a filesystem whose
-compression xattr is short and then accessing the inode.
-`btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()` before
-`btrfs_set_prop()`, so a normal `setxattr` of `"lz"` is rejected. The
-bad value comes from disk corruption or a crafted image.
+**5.4 Reachability.**
+- Record: path is ioctl → add relation → second insert fails → rollback
+  delete fails. A privileged user can reach it, but only under error
+  conditions.
 
-**Step 5.5**
-Record: Set (`btrfs_set_prop()`) and inherit
-(`btrfs_inode_inherit_props()`) already validate before apply. The load
-iterator was the remaining path. `"no"` and `"none"` were already
-length-checked inside `apply()`; the algorithm names were not.
+**5.5 Similar patterns.**
+- Record: `__del_qgroup_relation()` also returns early after a partial
+  deletion without aborting. This patch does not touch it.
 
-## Phase 6: This tree
+## Phase 6: Local tree
 
-**Step 6.1**
-Record: This checkout is 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`; `git describe` base tag `v7.3.6`). v7.3.6's
-`inode_prop_iterator()` calls `apply()` with no preceding `validate()`.
-The short-value `strncmp` and the exact-sized `value_buf` are both
-present. Upstream fix `9616d86bedb5` is not in v7.3.6.
+**6.1 Is the bug here?**
+- Record: yes. The ignoring call is at `fs/btrfs/qgroup.c:1608`.
 
-**Step 6.2**
-Record: Clean apply. v7.3.6's iterator matches the patch context.
-`a0fac8a8efcae` does not touch this function.
+**6.2 Backport difficulty.**
+- Record: clean apply.
 
-**Step 6.3**
-Record: No other fix for this load-path overread is in v7.3.6. `git log
-v7.3.6..bb5412cb9f669 -- fs/btrfs/props.c` shows only the unrelated
-`btrfs_block_rsv_add()` signature change and this patch.
+**6.3 Related fixes already here?**
+- Record: none.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: btrfs, filesystem. Criticality: IMPORTANT (widely used
-filesystem; inode load is a common path).
+**7.1 Subsystem and criticality.**
+- Record: btrfs qgroups (fs/), IMPORTANT. Quotas are used by snapper-
+  style setups and container hosts.
 
-**Step 7.2**
-Record: props.c has a long history (property support from 2014,
-compression-value parsing since 2019). The missing length check has been
-in this tree's history since those commits.
+**7.2 Activity.**
+- Record: the subsystem is very active, with many qgroup fixes in
+  7.4-rc1. The specific bug is old.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Users of btrfs who mount a corrupted or crafted filesystem and
-access an inode whose compression property is shorter than the algorithm
-name.
+**8.1 Who is affected.**
+- Record: btrfs users with quotas enabled.
 
-**Step 8.2**
-Record: Trigger is a compression xattr of length 1, 2, or 3 (anything
-shorter than `"zstd"` / `"zlib"`, or shorter than `"lzo"`). Not a normal
-`setxattr`. It runs on every load of that inode. An unprivileged user
-reaches it if they can mount such an image.
+**8.2 Trigger.**
+- Record: a relation-insert failure followed by a failed rollback
+  delete, for example from ENOMEM or I/O errors. This is rare and needs
+  a privileged caller.
 
-**Step 8.3**
-Record: Out-of-bounds read of 1–3 bytes. With KASAN this is a slab-out-
-of-bounds report. Those bytes are leftover object contents; a match
-makes `apply()` treat the property as lzo, zlib, or zstd and can set the
-compression type and the filesystem incompat bit from bytes that are not
-part of the xattr. Severity: HIGH.
+**8.3 Failure mode.**
+- Record: an inconsistent quota tree is persisted, leaving a phantom
+  relation with wrong accounting and limits that the kernel does not
+  flag. Severity is MEDIUM: metadata inconsistency, but no data loss.
 
-**Step 8.4**
-Record: Benefit is high for a memory-safety bug on inode load. Risk is
-low: 15 lines, existing validator, one handler. The `NODATACOW` /
-`NODATASUM` change only drops an in-memory compression flag that
-`btrfs_inode_can_compress()` already refuses to honor
-(`inode_need_compress()` returns 0). The reviewer explicitly accepted
-that. Benefit outweighs risk.
+**8.4 Risk and benefit.**
+- Record: benefit is low to medium. Risk is very low: five lines, active
+  only in a double-failure path.
+- Record: the ratio is favourable.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real overread of a non-terminated, exact-sized disk buffer; common
-inode-read path; fix is the same check the set and inherit paths already
-use; 15 lines; maintainer commit and reviewer endorsement of the only
-behavior change; buggy code is in v7.3.6 and the upstream fix is not.
-Against: trigger is a corrupt or crafted image, not a normal syscall;
-overread is a few bytes; inodes that cannot be compressed stop receiving
-`BTRFS_INODE_COMPRESS` from a leftover compression xattr.
-Unresolved: the Sashiko page did not render the original report body.
-The lore mail already contains the bug description used above.
+**Evidence for:**
+- It prevents committing inconsistent filesystem metadata.
+- It is tiny, reviewed by Qu and by the maintainer, and applies cleanly.
+- The buggy code is in this tree.
+- Btrfs abort-on-failure fixes of the same kind have shipped in stable
+  before (7.2.8).
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same validator as the other
-   paths; length checks are in `btrfs_compress_is_valid_type()` and the
-   `"no"` / `"none"` comparisons; reviewed and merged upstream.
-2. Fixes a real bug that affects users? PASS. Short on-disk compression
-   values overread on inode load.
-3. Important? PASS. Out-of-bounds read that can also mis-classify the
-   compression type. Severity HIGH.
-4. Small and contained? PASS. +15 lines, one function, one file.
-5. No new features or APIs? PASS. It refuses values the set path already
-   refuses.
-6. Applies to this tree? PASS. v7.3.6 context matches; dependencies are
-   already present.
+**Evidence against:**
+- The trigger is rare and needs root.
+- The consequence is wrong quota accounting rather than a crash or data
+  loss.
 
-**Step 9.3**
-Record: No device-ID, quirk, devicetree, build, or documentation
-exception. It qualifies as a normal bugfix.
+**Unresolved:**
+- Whether `btrfs check` reports the orphaned half-relation. I did not
+  test this.
 
-**Step 9.4**
-This 7.3.6 tree still loads compression properties from disk without the
-length check that set and inherit already perform. The repair is the
-existing validator, it applies as written, and the only behavior change
-was reviewed as the right outcome.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. It is trivially verifiable and
+   was reviewed by two btrfs developers.
+2. Fixes a real bug: PASS. The ignored rollback failure leaves a
+   committed half-relation.
+3. Important issue: PASS, at the margin. It is metadata inconsistency,
+   the class btrfs routinely backports aborts for.
+4. Small and contained: PASS. +5/−1 lines in one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. Clean apply.
 
-Verification:
-- [Phase 1] Parsed the supplied message and `git log -1` of upstream
-  `9616d86bedb5`: Reported-by Sashiko, Link, Reviewed-by Johannes
-  Thumshirn, SOB Qu Wenruo and David Sterba. No Fixes: tag.
-- [Phase 2] Diff is +15 lines in `inode_prop_iterator()` calling
-  `handler->validate()` before `apply()` when `len > 0`.
-- [Phase 2] v7.3.6 `iterate_object_props()` uses `kmalloc(data_len)` and
-  `read_extent_buffer(..., data_len)`; name buffer is the one that gets
-  a trailing NUL.
-- [Phase 2] v7.3.6 `prop_compression_apply()` length-checks `"no"` /
-  `"none"` only, then `strncmp` of 3 or 4 bytes for lzo/zlib/zstd.
-- [Phase 2] v7.3.6 `btrfs_compress_is_valid_type()` continues when `len
-  < comp_len` before `strncmp`.
-- [Phase 2] v7.3.6 `prop_handlers[]` has one entry, `.validate =
-  prop_compression_validate`.
-- [Phase 3] `git merge-base --is-ancestor 3dcf96c7b9fe80 v7.3.6` and
-  `5548c8c6f55bf0 v7.3.6` both exit 0. Upstream `9616d86bedb5` vs v7.3.6
-  exits 1.
-- [Phase 3] `git blame -L 314,355 v7.3.6 -- fs/btrfs/props.c` assigns
-  the unchecked `strncmp` to `3dcf96c7b9fe80` (2019-03-01).
-- [Phase 3] `a0fac8a8efcae` changes only `btrfs_block_rsv_add()` in
-  `btrfs_inode_inherit_props()` (`@@ -440`).
-- [Phase 4] `b4 dig -c 9616d86bedb5` and `-a`: single v1 at the msgid
-  above. `b4 dig -m` review: Johannes Thumshirn, “correct thing to do
-  either way”, Reviewed-by.
-- [Phase 4] `b4 dig -w`: To linux-btrfs, Cc Sashiko.
-- [Phase 4] WebFetch of the Sashiko URL returned the site description;
-  bug-body details are UNVERIFIED beyond the lore text.
-- [Phase 4] lore stable search did not show a dedicated thread for this
-  patch.
-- [Phase 5] `btrfs_load_inode_props()` caller is
-  `btrfs_read_locked_inode()` (`fs/btrfs/inode.c` around the xattr
-  slot). `btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()`
-  before `btrfs_set_prop()`.
-- [Phase 5] `inode_need_compress()` returns 0 when
-  `btrfs_inode_can_compress()` is false (`NODATACOW`, `NODATASUM`, or
-  data-reloc root).
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. v7.3.6 `inode_prop_iterator()` matches the pre-
-  patch code.
-- [Phase 8] Failure mode is a 1–3 byte read past a `kmalloc(data_len)`
-  buffer on inode load. Severity HIGH.
+**Exception category:** none.
+
+**Decision:** the benefit is modest, but the risk is close to zero and
+it matches btrfs fixes that stable has taken before.
+
+## Verification
+- [Phase 1] Read the upstream commit ba35b470084d9 (`git show`). Its
+  tags are only Reviewed-by Qu Wenruo and David Sterba plus sign-offs.
+  `git describe --contains` places it in the 7.4-rc1 merge window.
+- [Phase 2] Read the diff and confirmed it only adds the return-value
+  check and the abort.
+- [Phase 2] Confirmed `btrfs_ioctl_qgroup_assign()` calls
+  `btrfs_end_transaction()` on error (`ioctl.c:3712-3723`).
+- [Phase 2] Confirmed `btrfs_read_qgroup_config()` loads objectid<offset
+  relation items as real relations (`qgroup.c:581-593`).
+- [Phase 3] `git blame` shows line 1608 comes from 99d7f09ac01cbe (2018)
+  and the surrounding code from bed92eae26ccf2 (2012).
+- [Phase 3] Checked the series siblings by subject. Only the swapped-
+  blocks fix is in HEAD (fbf5826ca9ccd).
+- [Phase 3] `git apply --check` succeeds with a −11 line offset.
+- [Phase 4] `b4 dig -a` showed v1 and v2. `b4 dig -m` saved the thread;
+  I read the cover letter, the v2 2/6 patch and Qu's Reviewed-by reply.
+  There were no objections and no stable nomination.
+- [Phase 4] The lei phrase search returned no relevant stable
+  discussion.
+- [Phase 4] Found the precedent `btrfs-abort-transaction-on-failure-to-
+  update-inode-f.patch` in `stable-queue/releases/7.2.8`.
+- [Phase 5] `git grep` shows `btrfs_add_qgroup_relation` has one caller,
+  which is gated by CAP_SYS_ADMIN.
+- [Phase 5] Read `add_qgroup_relation_item()` and
+  `del_qgroup_relation_item()` to establish their failure modes.
+- [Phase 6] Confirmed the buggy call is at `qgroup.c:1608` in v7.3.6.
+- UNVERIFIED: whether `btrfs check` flags the orphan half-relation, and
+  how often the double-failure happens in practice.
 
 **YES**
 
- fs/btrfs/props.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ fs/btrfs/qgroup.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
-index bb77d46376d4b..5f706fe73127f 100644
---- a/fs/btrfs/props.c
-+++ b/fs/btrfs/props.c
-@@ -273,6 +273,21 @@ static void inode_prop_iterator(void *ctx,
- 	struct btrfs_root *root = BTRFS_I(inode)->root;
- 	int ret;
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index 5fd0292765082..8fe2b2c93f7a4 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -1605,7 +1605,11 @@ int btrfs_add_qgroup_relation(struct btrfs_trans_handle *trans, u64 src, u64 dst
  
-+	/*
-+	 * The value comes from disk and is not trustworthy, nor NUL terminated.
-+	 * An empty value is valid and just resets the property to defaults.
-+	 */
-+	if (len > 0) {
-+		ret = handler->validate(BTRFS_I(inode), value, len);
-+		if (unlikely(ret)) {
-+			btrfs_warn(root->fs_info,
-+				   "invalid prop %s for ino %llu (root %llu): %d",
-+				   handler->xattr_name, btrfs_ino(BTRFS_I(inode)),
-+				   btrfs_root_id(root), ret);
-+			return;
-+		}
-+	}
+ 	ret = add_qgroup_relation_item(trans, dst, src);
+ 	if (ret) {
+-		del_qgroup_relation_item(trans, src, dst);
++		int ret2;
 +
- 	ret = handler->apply(BTRFS_I(inode), value, len);
- 	if (unlikely(ret))
- 		btrfs_warn(root->fs_info,
++		ret2 = del_qgroup_relation_item(trans, src, dst);
++		if (ret2 < 0)
++			btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
+ 
 -- 
 2.53.0
 

@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797823479;
-	b=YALghf4JPTKhHtNlvIGkWerHN9ePKb1sc4+G0fqRlFFQU+1d7Ey88AQovO8yjDAyquqW
-	 ILQm7sE2EH+wPIYDJnMiQjl9JJPAbEqoaw95QPg+guAkiMa7LDERzfVpvf4KRcSKEbXcR
-	 H7cqDg+y4xP4oe8NU2GSrhG2qf07VH2ACSA6lqsTscFQi+6fz7t8bhPKIHgX/CNawYg7v
-	 +dXj6hVCrq9IL9NB/zri9o2FrfOBjhsnTPyBtU+baXkTAshbju4ZkanR+jHW9kECZ6hs8
-	 3MzUwRg/TTLI6Usbrd31F0vjy2ghYpremoUz8MbwJWMKvmO0FOcqv5ElLEWS2bdKwLQ==
+	t=1797823482;
+	b=qFw1/BwC4vOb2qugTORdZwCJFlxU7uv9DOS8dACJ7sGL6I5/9vhJMvODgG8qejGwS2ce
+	 IbV7IakrlYED7WkgAibJkm4VkyyNUXj+9PeHsXl6B4KHpPSAm+i35Ns6AGKSkZEpKpgcr
+	 NalSeRqD7W1QzmyomG4JKIrezl5Gy+FVnkJzNVbAIG9wP35ExDK0oOYFBWRmKqR9YwUDu
+	 Ih7q0dtZokUg/O3CLGUeEM0dyMXcelISnSWHPwBuAluG2GahjVhIaa7KxlobRyAMUlbl8
+	 Zy7HHRfDXkc8tXexv4ThnZJfoPMUMEmZ5J96t3NUXqelJb3fX9BZR9HPmy7Aw5mbeYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823482;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fxXbBWH5rzLjriJclTmKfY8OAqvgdmKzSfiZpa9XYGw=;
-	b=zR+jgk7d20wpJR+jkZsaHpJuqMypSMJTSXadw1MDf/WFU3bk8fjryeOwGtSjKze56SEn
-	 ZBiYBqRZa62R2Gxjh7qi0lZoRKAdFI4bJarh0H64jcuyIbC0F3FZDnseMYPfZuCrRliRV
-	 xra+98NMqtH0nzsQ2KJzc5MZ1uxA973GS9gULoMKD1yAmKis+vZ8Qst/eU+jHbOZtYk6v
-	 pbgGkPCn6pqApBV47wkuJ0jVdzHSdvfTGvcHZsIzWNcsfKHi6hdEIGPCT9fHCRocnUkrZ
-	 6bakIRK5pZFXO7ZaOU30fCXS7byTXqzcZI1L6MK+3sO4no/L6f27rsNc64nD0ix1bjA==
+	bh=K5Y/JrRaCraBMIIlx5LS8h7RKpmh4WW1ARzusHv3nfA=;
+	b=sVfdYRr0pX8OgW7VPFy5SnTSsTrt5vPstlX4lAJ2yaYW4H0siUlZjQr1oxdrA3wavg/P
+	 JPbpye+Pzvp911LX1fGNIkM8eQ5KBfm3w41y3BgQ3KXM6aUVedqYiVYhkK39aSzWBLMGD
+	 s1qGpR6VRZ4X/cwXHy8foOTSWcArnF78ztYQdYKGxg4alfQzltbcO59MWSD32JfKX5NNQ
+	 F5WVkPmGvNB8eUODBDHt4hKtPpjFTkgeI1GBs5356IjHDPPdz7CD94ALrgUTVgEqjeH1f
+	 LCIdmuaINMXxoovcBy6ywIt2hBVorREEylCOEHBKpTas2B2wBcpWRlS0PYPFbokPOrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="h+ZDDK/8";
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bn9H3yhy;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB287606A31A
-	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 03:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB287606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505B7606A31A
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 03:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 505B7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=h+ZDDK/8
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bn9H3yhy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797823476; x=1798082676;
-	bh=fxXbBWH5rzLjriJclTmKfY8OAqvgdmKzSfiZpa9XYGw=;
+	s=protonmail; t=1797823479; x=1798082679;
+	bh=K5Y/JrRaCraBMIIlx5LS8h7RKpmh4WW1ARzusHv3nfA=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=h+ZDDK/85Da7lCpTIEyLC5RMtaB2OQXfjSA08gTH2BvNn2CfcDt1ylGYO/Cv3Q8dw
-	 GOiPwLjP1vxK9QSw887/ymHPZ8N416YkE8f//Zjzk3wzU/VjaMZmA2Ftzmq5udHTE8
-	 YOJJS2rqr5Y2c5/slNA5muSKyPdigpbvYcXjC85xpBvqIQPW5ibz6sF3mFq5LzJVZe
-	 2461P8xXFJy+AiTpEESDx3xn2nosFrr0ZCKA3w2HiXvYfOv+tCxnRJKW0EAhyE1ZZ1
-	 VD/YyqAwPAtZQ/lvlsc1z3mJ+ET8gT7MYmHuiaHTNJsjI+M2G01EEp64A9/Qpqr7pG
-	 vfKruDu0Njseg==
-X-Pm-Submission-Id: 4jt3XL6XPMz2SchC
+	b=Bn9H3yhyu9uwL3jx0J2ZbXaA478f3AQuFkXhFkTe0axDzVabv4f35aJMgDTuvqyQo
+	 LXGIamMTmA9F5h8mysFCEFpqcQc25LvZEKmbEgKOQMHZpDzjz2WQHG8nGibtyODITm
+	 TIa2fePvp//Z+u0Z9TlLOEPAdLD5Jirty8gEVlFKi/Gmuw7IVBssXohuSfqJNmD/i7
+	 wwlhmp7IcJalR+GUcB9ZNwyDX/3UpKM6V8J2J2UesXQm1IwyyudUcDKF1gSrdgzwg+
+	 7CeT0dGe5zqU/WdLjZ1Q4z7Dic+5Y15eVrcWpqz6ayAYjoo2twdEq4cwvvfI6/NOzJ
+	 AF6c65hiCSEWg==
+X-Pm-Submission-Id: 4jt3XN4Ftxz2ScQD
 From: Miroslav Cimerman <mc@raidlab.org>
 To: linux-btrfs@vger.kernel.org
 Cc: David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
 	Naohiro Aota <naohiro.aota@wdc.com>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: [PATCH v4 1/3] btrfs: zoned: use zone append for every copy of a mirrored write
-Date: Mon, 21 Dec 2026 03:24:22 +0000
-Message-ID: <20261221032424.399036-2-mc@raidlab.org>
+Subject: [PATCH v4 2/3] btrfs: zoned: wait for zone finish works at removal and unmount
+Date: Mon, 21 Dec 2026 03:24:23 +0000
+Message-ID: <20261221032424.399036-3-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221032424.399036-1-mc@raidlab.org>
 References: <20261221032424.399036-1-mc@raidlab.org>
@@ -68,53 +68,213 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit b39b26e017c7 ("btrfs: zoned: don't zone append to
-conventional zone"), btrfs_submit_dev_bio() uses zone append only if
-can_use_append is set in the btrfs_bio. For a mirrored write,
-btrfs_submit_mirrored_bio() sends the original bio to the last stripe
-and a clone to every other stripe. The clone is set up with
-btrfs_bio_init(), which clears can_use_append. So on a zoned filesystem,
-every copy of a mirrored data write but the last is a regular write at
-the allocated address.
+btrfs_schedule_zone_finish_bg() finishes the zones of a full metadata
+block group from zone_finish_work. The work holds a reference to the
+block group, and nothing waits for it at unmount. When unmount starts
+shortly after a metadata block group became full, the work can still be
+queued or running when close_ctree() frees the block groups:
 
-A regular write to a sequential zone has to arrive at the zone's write
-pointer. Writes to one zone can arrive in a different order than they
-were allocated, for example from two writers. The copy that arrives too
-early then fails:
+  close_ctree()                     zone_finish_work
+                                    still queued
+  btrfs_free_block_groups()
+    empties zone_active_bgs
+    ASSERT(refs == 1) fails
+                                    do_zone_finish()
+                                      drops the active_bg_list
+                                      reference a second time
 
-  extent A at offset 0, extent B at offset 64K of one zone
-  last stripe (zone append):  B, then A: both written
-  stripe 0 (regular write):   B fails, the write pointer is still at 0
+Without CONFIG_BTRFS_ASSERT, the work then drops its own reference on a
+freed block group.
 
-A RAID1 write succeeds with one failed copy. A buffered write then
-completes with one copy less. Only the device's write error counter and
-its "errs: wr" log line show it. The failed write also leaves the write
-pointer of that zone behind, so every later regular write to the zone
-fails too.
+A block group removed by relocation or by btrfs_delete_unused_bgs() is
+no longer in the tree that unmount walks. Its work can then run after
+close_ctree() freed the fs_info.
 
-Copy can_use_append to the clone, as commit c757edbef980 ("btrfs: fix
-copying the flags of btrfs_bio after split") does for split bios.
+btrfs_reset_unused_block_groups() resets the zones of an unused block
+group and keeps the block group. A work that is still queued then
+finishes the zones of the reused block group. btrfs counts them as
+empty, and writes to them fail.
 
-Fixes: b39b26e017c7 ("btrfs: zoned: don't zone append to conventional zone")
-CC: stable@vger.kernel.org # 6.18+
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Wait for the zone finish works of all block groups once no write is
+left, in close_ctree() and in the error path of open_ctree(). Wait for
+the work of a single block group before it is removed, in
+btrfs_zone_finish_relocated() and btrfs_delete_unused_bgs(). Neither
+holds a transaction handle there. btrfs_reset_unused_block_groups()
+picks a block group under two spinlocks and cannot wait there. Let it
+skip a block group whose work is queued or running.
+
+Fixes: 56fbb0a4e8b3 ("btrfs: zoned: properly finish block group on metadata write")
+CC: stable@vger.kernel.org # 5.19+
 Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
- fs/btrfs/bio.c | 1 +
- 1 file changed, 1 insertion(+)
+v4:
+- Wait before the block group is removed and without a transaction
+  handle, in btrfs_zone_finish_relocated() and
+  btrfs_delete_unused_bgs(), instead of in btrfs_remove_block_group()
+  (Sashiko).
+- Let btrfs_reset_unused_block_groups() skip a block group with a
+  queued or running work. This was in 3/3 before, and the metadata work
+  needs it too.
+- Dropped Reviewed-by from Johannes.
 
-diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-index c715c452ab9f..635e0b0860cd 100644
---- a/fs/btrfs/bio.c
-+++ b/fs/btrfs/bio.c
-@@ -538,6 +538,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io_context *bioc, int dev_nr)
- 		bio_inc_remaining(orig_bio);
- 		btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
- 			       orig_bbio->file_offset, NULL, NULL);
-+		btrfs_bio(bio)->can_use_append = orig_bbio->can_use_append;
- 		/* We need to use endio_work to run end_io in task context. */
- 		bio->bi_end_io = btrfs_clone_write_end_io;
- 	}
+btrfs_zone_finish_relocated() is new in 7.4 (8c3d1c20617e). Trees
+without it need the wait in the relocation code.
+
+The flush at unmount runs after btrfs_zoned_release_dirty_metadata(), so
+no later metadata write can queue a work. It runs before
+invalidate_and_check_btree_folios(), because a queued metadata work
+holds an extent buffer.
+
+ fs/btrfs/block-group.c |  2 ++
+ fs/btrfs/disk-io.c     |  7 ++++++
+ fs/btrfs/zoned.c       | 50 +++++++++++++++++++++++++++++++++++++-----
+ fs/btrfs/zoned.h       |  6 +++++
+ 4 files changed, 60 insertions(+), 5 deletions(-)
+
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 3c8230e629f0..1078ed583daf 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1736,6 +1736,8 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 			goto next;
+ 		}
+ 
++		btrfs_zoned_flush_finish_work(block_group);
++
+ 		/*
+ 		 * Want to do this before we do anything else so we can recover
+ 		 * properly if we fail to join the transaction.
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 20302219fa4e..e5c317031880 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -3860,6 +3860,7 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
+ 	 * kthreads
+ 	 */
+ 	filemap_write_and_wait(fs_info->btree_inode->i_mapping);
++	btrfs_zoned_flush_finish_works(fs_info);
+ 
+ fail_sysfs:
+ 	btrfs_sysfs_remove_mounted(fs_info);
+@@ -4648,6 +4649,12 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
+ 	 */
+ 	btrfs_zoned_release_dirty_metadata(fs_info);
+ 
++	/*
++	 * No write is left that could queue a zone finish work. Wait for the
++	 * queued ones. They still hold block groups and extent buffers.
++	 */
++	btrfs_zoned_flush_finish_works(fs_info);
++
+ 	/*
+ 	 * We must make sure there is not any read request to
+ 	 * submit after we stop all workers.
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 3703450f9227..7f3ce392867d 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2763,10 +2763,11 @@ int btrfs_zone_finish(struct btrfs_block_group *block_group)
+  * Here nothing is left to write: the block group is read-only and empty,
+  * relocation waited for its reservations and ordered extents, and
+  * relocate_block_group() committed the transaction. So only wait for extent
+- * buffer writeback and finish it as fully written. do_zone_finish(bg, false)
+- * would take it read-only again, which for a system block group can allocate
+- * a system chunk under ro_block_group_mutex and finish another block group to
+- * activate it, taking the mutex again.
++ * buffer writeback and for a queued or running zone finish work, and finish
++ * the block group as fully written. do_zone_finish(bg, false) would take it
++ * read-only again, which for a system block group can allocate a system chunk
++ * under ro_block_group_mutex and finish another block group to activate it,
++ * taking the mutex again.
+  */
+ void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group)
+ {
+@@ -2779,6 +2780,7 @@ void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group)
+ 	if (block_group->flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM))
+ 		wait_eb_writebacks(block_group);
+ 
++	btrfs_zoned_flush_finish_work(block_group);
+ 	ret = do_zone_finish(block_group, true);
+ 	if (ret)
+ 		btrfs_warn(fs_info,
+@@ -2969,6 +2971,33 @@ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 	queue_work(system_dfl_wq, &bg->zone_finish_work);
+ }
+ 
++/*
++ * Wait for the zone finish work of a block group before the block group is
++ * removed. Unmount waits only for the works of the block groups in the tree.
++ */
++void btrfs_zoned_flush_finish_work(struct btrfs_block_group *bg)
++{
++	/* The work is initialized when it is queued the first time. */
++	if (bg->zone_finish_work.func)
++		flush_work(&bg->zone_finish_work);
++}
++
++/*
++ * Wait for the zone finish works of all block groups. Unmount calls this before
++ * it stops the workers and frees the block groups.
++ */
++void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info)
++{
++	struct btrfs_block_group *bg;
++
++	if (!btrfs_is_zoned(fs_info))
++		return;
++
++	for (bg = btrfs_lookup_first_block_group(fs_info, 0); bg;
++	     bg = btrfs_next_block_group(bg))
++		btrfs_zoned_flush_finish_work(bg);
++}
++
+ void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg)
+ {
+ 	struct btrfs_fs_info *fs_info = bg->fs_info;
+@@ -3302,7 +3331,18 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
+ 			 */
+ 			if (!spin_trylock(&bg->lock))
+ 				continue;
+-			if (btrfs_is_block_group_used(bg) || bg->zone_unusable < bg->length) {
++			/*
++			 * A queued or running zone_finish_work would finish the
++			 * zones after the reset. Nothing is left to write to an
++			 * unused block group, and no new work can be queued.
++			 * work_busy() is exact then: it reports the work from
++			 * queue_work() until the work function returns. The
++			 * work is initialized when it is queued the first time.
++			 */
++			if (btrfs_is_block_group_used(bg) ||
++			    bg->zone_unusable < bg->length ||
++			    (bg->zone_finish_work.func &&
++			     work_busy(&bg->zone_finish_work))) {
+ 				spin_unlock(&bg->lock);
+ 				continue;
+ 			}
+diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
+index 5d2236a96da0..2e014ae3e613 100644
+--- a/fs/btrfs/zoned.h
++++ b/fs/btrfs/zoned.h
+@@ -92,6 +92,8 @@ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
+ 			     u64 length);
+ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 				   struct extent_buffer *eb);
++void btrfs_zoned_flush_finish_work(struct btrfs_block_group *bg);
++void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info);
+ void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg);
+ void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info);
+ void btrfs_free_zone_cache(struct btrfs_fs_info *fs_info);
+@@ -260,6 +262,10 @@ static inline int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info,
+ static inline void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 						 struct extent_buffer *eb) { }
+ 
++static inline void btrfs_zoned_flush_finish_work(struct btrfs_block_group *bg) { }
++
++static inline void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info) { }
++
+ static inline void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg) { }
+ 
+ static inline void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info) { }
 -- 
 2.53.0
 

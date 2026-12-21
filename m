@@ -1,62 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873238;
-	b=CzEIWsFsl+buagSDXTZhlwwxBphZkF14aouMTp5Slzt1seH4mfivMdDoSVo+Kn3a7Fhs
-	 E2Hx982d/xbexCZW54LHgIlEyayB02MeEWaYQhPY0GPrfCs31OLQe5TD0v0faOJvLGVt/
-	 n8rfnwgAnTi5dtAMhOhBSBdDU8BgxInVpqW9KAqSxWehghl617aP+YxNqI5WytU42pOzR
-	 nVhXyPAY0Ew8x0FhLeW4vh65kxLhVBWgYDahgyVlAMqVCo7gXKjtx0EO3OpdjLT/EMfmp
-	 S24ZFC2X7RKqhgeS5ecITMeiLqOYTpHX4buwKpMxv5tgU4UloY7zU2hsolrHJQNMuFw==
+	t=1797873286;
+	b=zlWEMvGVzRtoaH+F+NZJfcz3GTC+J29KPPLl8l/DNEtXsPhN/OBu1ErK/D1VwFuim2V0
+	 i7mWbgFj4v/zbimnICjGPoDQPEIiD0Ab3fANYyNTRhqsuO1FTOPPfy619hYWS4oYptf4O
+	 5CAOyaOMCKNt0W3xCKCuoyFoJF05rw7DMdQsF6tpXuABnKrcJrELJvWUaT28jKeQgyxnh
+	 SdHZ5Dp2Zwvu0P0gYQGYBvK2J+KE0dRoni1MSfXYz6JekfeuH/qEP13JyN09H+oD2RRvl
+	 UoK7VNh2BTzVJEFnQR3rafogMTWvq5YdFvOWAAxfwEic6UHAhLIi4vFEg9Zy4m5mAAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873238;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
-	b=RFaGv+CIiwGWT8AH8Qiz/bI/A2FRzggTCI7AK+krTvsNc2EcV2P3WmTr8bPun3L9tj7y
-	 IADzv7qgEjHUmOr79Gh/17fGDrz12O0Q/eJQNmDyliIaz1BotlDmzIgULDUdOX0kP+aeH
-	 1zvM5yqHkIvgsMuslLBnxUSu9/GHi1gOH0zdOMtjefTFeCwR/kON+RE7nOJwOwaJWbNFK
-	 wmq6jDmZerW5LEsPI0xh4l4xM52ob7/xOz/hAC1DNFzfyBPFQ322fBAp3GAQa2PCKj7Yx
-	 +cLn+6FBXmNXaJwM3iL+DPAbFQG2TJAtus/9eHJSHecZZbaq9ebhAqH50fKtDcUGPyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873286;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Jml17ZbIuXQ1pSidVFzaRVlAcvJXXZrUhfndOrhks88=;
+	b=Ll2V/28EKhcZtZHrr9cEe8dInDeCcLBVQRNKiMJkuCyox+xSnm2S1CXFo7FMEFZ/DQ+x
+	 jzavdmTGj6yX0CUli/v7hBhaNE09Xgy7TjQLrpeq6ZBB2lakfRZYZ1+csBpmx5582AnJr
+	 W7HSJ+DGKSzystH5I2TIeiW3UjaYoA1cNXzFJvnjFrlOCcloW5a5jMdaKAoJeuFAuZImN
+	 9tzIYLTaZfMnoCSRKAyXcucp9Jp4NLwCP6+1bAf1XdjJeBRK5io8P908AI9+8DZDgzaa+
+	 t536DZiVtU94+OvijnuXLQwt1L5phQDCu2frHivm9PxjPETaWvxb7YrO5SpFXn4E8TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tt41A/Ku";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=hnWuj4g1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZLHkMLkJ;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF4C606A699;
-	Mon, 21 Dec 2026 17:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0822606F65D
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 17:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0822606F65D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt41A/Ku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F011F000DA;
-	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873238;
-	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tt41A/Kus7hvTEA01MpBwbklRb/r3jfrZ34JFPyN9W6Vr31Vh4vZzClf0gRt4mwaM
-	 tK4FoNxFyEau+NXcN3ZXagt5tKNG0+tVrfpnKJmPHqsGRle23GXtZurWoBAcwKHZP8
-	 9NENWKveLwP98VwY/Ama9aBXVaz3WDYZLee1qRcGNBOtk++1xCiZuKh6jsJvWQoU0i
-	 ZowmipEQBPY+lkuNLDeYrSuJ+/HmfZgVnWDVw5qMX4IwtZNHieCmqj/4YrxKUxjszO
-	 FuJTbBAIDAtA0s14qB5CdcLSH2x5ttXpM+XUTxmFZRBhiGzrmWO0bE8846o4rRb9UZ
-	 WB0pnFpC39KXQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Tal Zussman <tz2294@columbia.edu>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
-	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] btrfs: use folios for reading super blocks from the block device
-Date: Mon, 21 Dec 2026 11:48:58 -0500
-Message-ID: <20261221171316.1184659-23-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=hnWuj4g1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZLHkMLkJ
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 174BFEC047A
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 12:14:45 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 12:14:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc
+	:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm2; t=1797873285; x=1797959685; bh=Jml17ZbIuXQ1pSidVFzaR
+	VlAcvJXXZrUhfndOrhks88=; b=hnWuj4g12VCUHY9hggW1a0apAdCQUZAsNScPX
+	3P8f1qbqQO6ww8XOABH+4aEIAY+PyDvx8Smv8roD0JBk8rgSwRlDXPYG2l+hNcYC
+	a3saFJMC2qN18JsdodC7v29iLCxCWEcd/ZpUAovvTGmeDJ3zVZejBWF40GCZvEzP
+	deROuVnrawCGNI/HfS7+VW65b6lsaDV20OKJR/gEx+G2WjxAbPiSXU1Q2DbaTCVs
+	BadxiG6jp8FjyqAp31ZoPYpj4Hhl/kxcnjyxudUn02N5ZJsCOSkKVMLqZrPfFF8y
+	riL3g/dMxqDMFa51XzJyY6sSS0cWxdzUOAHPgPlD/gf/So9iw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:date:date:feedback-id:feedback-id:from:from:in-reply-to
+	:message-id:mime-version:reply-to:subject:subject:to:to
+	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797873285; x=1797959685; bh=Jml17ZbIuXQ1pSidVFzaRVlAcvJXXZrUhfn
+	dOrhks88=; b=ZLHkMLkJ4jZmDRTY7ET/8TdNkV1Q+r3WhYp0PgBcBEORR51Spqy
+	I7FQfztflI+esNm1gnm9oFlamiszueekrGBDCLkuxtfNOOS20pEPxADe7RW0V5IK
+	/EP78zIsSUSB2rJspBmwV7mbGa+K1WZXSOO/rKoxIRdmQmuJ/SPHwK8bfYPL5FDX
+	/nFzhEE9fC9DgRwBUZALsdkeg1YjTIksQraTL1rICDA+em4P5a6oUexUsCeDfoFD
+	IJqjpAfkNIOb2ciSfYwq9aXqnQimVk9d02idPkvqtxkAcskpacck8QAMdcd/8xWT
+	x+yCv+wX/h/5RkWnDISp+YnXk0eUTr53zjQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797873285; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:sJVcKW2OCsMZi2ngRdidiMBTZYwjU1NYWwZVmL89Xvw9zun
+	m4m1MG+5z+txdL6F3mO2jjTiJHAl8L7JOdAo5mLujhWuAMFMB08RQjJp9yIaQIvs
+	ixfi9A3oTnCSQs0zf9qBc6ZgvmG0drJFNOolmigLyIBGjDM37JZBASOc+vVjO0PK
+	kp/48WgQWVxdoxRk1mx7kOA2rWzmveYo6eOG1MJGkz0GNwa6IU4YyxyLdKmqvvMD
+	VH6NJak1/BZ9yHqmjkrd9pbuav5c3DHy9aAvRSQy3pDdT9OtrBgWJfsRwj6JogR0
+	mANCyWfuJKAK4nEolyJRuQYuZaccjEASX2b+ZVw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=8;
+	hn=content-transfer-encoding,date,feedback-id,from,message-id,
+	mime-version,subject,to;
+Message-Instance: m=1; h=sha256:vBE7kdcyN1hXAxLgH+2EfA7kABybQ1+is9e6nyyWttc=:yjrwfyzYJasHtuX1EkpMcPmoajY7NJtx16eOTQzxNlE=;
+X-ME-Sender: <xms:hF4pa_HYHkme536V5WUE4waApADfCTMzYszq9vsjwVNhUB3iC6Z9mw>
+    <xme:hF4payWEyq1o49G9tVmSLM_4Brv3vZpLpvSneGpzoZN4VDndOfGx_mFkNIZf9AO_c
+    gxCfKGUSnF9g-89G1KZ4lxAD2Xk1LPo8_5jLxTXnFQUnveZcV0-QCue>
+X-ME-Received: <xmr:hF4pa-x3WA4jQzOP9TQRQdMLqnjR7Wjr8Hb4e0FPE6YGlXhKW8ZyCedg>
+X-ME-Proxy-Cause: dmFkZTEef63I7kre/FpKi/A3kRN2XiaWO9uCMFuAAFnOFZyPXgGey3tVsYGQTtlO07mtG6
+    J59TcNQuLQiWR4yR6grrrMvo9vds3MEwPCyxTzu/U8RJ8Ul+p+pm9uVl5KBGqEo1Rr9kb6
+    sZ3PX0mPU/MUTVqV13Lg4FZPdozqA8vnxsRYqWQxpln5XhcNCoQRU70tyYGgkt2sfD0aUX
+    OeXyctqLEi590b+dPLV3V44crvU+WRwhEpkClFhNVaZFPqQkd3Yp9H0xNgLZUCJZMLTX/w
+    mOz0VakDKA/Y3y+F83OlxSHVPlHV4VToIYzRlBB32Kd5Gc/9JFQePW93LHbSn0UNA5q3dS
+    9l08hekmkAYDBmNeUhBLRlFjuCJ2roSmFCdjjOpMCRAGm5gsLZQRIQhXXToEt83fBRJvbX
+    /5sHh61aaKrFD8dJaPeDCwNFj7IbrlloN1Gu/FTS2R7W5WkJVq0WPauWddUjTQtMOTWx5B
+    VyH8pACActvgWoVjRGS7hvaol6grc4kA7eTKdgg3RZyHg/vG2GNCwHoR9f7XAtMrhcFTgn
+    VsooawCU3ABVjHJRazFyvT1SJDWafjeTFtTJzrF/WjxEDBXb/07gH6XQjgPMqbLK9LYOZC
+    inrYpQQaC36JrrpHiQeCW96XVaYh3F4Sd+BS/IkZWsextYTDvnDFgEYdg1NQ
+X-ME-Proxy: <xmx:hF4pa4Ng0_S5RBuGRLaZ8m7zuY0_aoS7YmWmJIywzhZaf1eqD433Gw>
+    <xmx:hF4pa35HQKO6d9Zr0gtYAIQlt5QfYevU-ZP_oGxcnVliOSzyTbZ-MQ>
+    <xmx:hF4paxOQWQxCIHN-6Xr8fT5syGlztQA7uQEjdyA4tmCkiaviuu3mNQ>
+    <xmx:hF4pa9kcrOAGIpkmi6GC199asqkFMqakdkrYtRYOg6DZDPJUrKrM-Q>
+    <xmx:hV4pa9GoAxUArbNH4t4WTRxi5OB382kr7Vbi0B7HVJ4H5UoBrI4OEQGF>
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 12:14:44 -0500 (EST)
+From: Boris Burkov <boris@bur.io>
+To: linux-btrfs@vger.kernel.org,
+	kernel-team@fb.com
+Subject: [PATCH v2] btrfs: don't reuse dir indexes that are still in the commit root
+Date: Mon, 21 Dec 2026 09:15:09 -0800
+Message-ID: <10a7cc1ecba034768cd65235042512784bf5d6e5.1797873132.git.boris@bur.io>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -66,327 +120,165 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tal Zussman <tz2294@columbia.edu>
+After a directory inode is loaded, index_cnt is computed on the first
+new entry, opendir or llseek, as the highest dir index item in the
+subvolume tree plus one. If the highest entries were deleted in the
+current transaction and the deletions were already flushed from the
+delayed items to the subvolume tree, their indexes are handed out again
+while they are still in the commit root.
 
-[ Upstream commit cf7ded644ed72747748b62dd7eda7e67c2d1b547 ]
+If the new entry's inode is then fsynced, the log has an inode ref with
+an index that the last committed tree uses for a different name. If the
+filesystem then goes down due to a power failure or abort, then on the
+next mount we will be applying the log to the previous commit root and
+will hit an error from the duplicate dir index:
 
-btrfs_read_disk_super() and the zoned super block log comparison go
-through read_cache_page_gfp() and page_address(), and
-btrfs_release_disk_super() recovers the page with virt_to_page(). Use
-mapping_read_folio_gfp(), folio_address(), and virt_to_folio() instead.
-This removes the last callers of read_cache_page_gfp() and put_page()
-in btrfs.
+  BTRFS: error (device dm-0 state A) in __btrfs_run_delayed_items:1161: errno=-17 Object already exists
+  BTRFS error (device dm-0 state EA): failed to recover log trees with error: -EEXIST
+  BTRFS error (device dm-0 state EA): open_ctree failed: -EEXIST
 
-Compute the super block address with offset_in_folio() as
-write_dev_supers() does, rather than assuming it is at the start of
-the page.
+This can be reproduced with:
 
-Assisted-by: Claude:claude-fable-5-1
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+  mkdir /mnt/dir /mnt/other
+  touch /mnt/dir/foo
+  umount /mnt
+  mount /mnt
+  rm /mnt/dir/foo
+  # create 3000 files in /mnt/other to flush delayed items without a commit
+  touch /mnt/dir/bar
+  xfs_io -c fsync /mnt/dir/bar
+  <power failure or abort>
+  mount -> -EEXIST
+
+Fix this by also searching the commit root when the directory was
+changed in the current transaction, and using the highest index we find,
+as that is the highest possible index reachable in this dir before the
+transaction commits.
+
+A test case for fstests will follow soon.
+
+Signed-off-by: Boris Burkov <boris@bur.io>
 ---
+Changelog:
+v2:
+- handle dir generation == cur generation to fix an illegal unlocked search
+  for a freshly created subvolume where the commit root is the current live
+  root.
+- Mark inode->last_trans access with data_race()
 
-LLM Generated explanations, may be completely bogus:
+ fs/btrfs/inode.c | 66 ++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 58 insertions(+), 8 deletions(-)
 
-I recommend **YES** for 7.3.y, though it's borderline. It is presented
-as a folio conversion, but the `offset_in_folio()` change fixes a latent
-superblock misread for zoned btrfs when PAGE_SIZE > 4K. On 4K-page
-kernels it changes no behaviour, so the risk is close to nil. Nobody has
-reported the bug, and I did not reproduce it on a large-page kernel.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `btrfs:`, verb "use". The stated aim is to switch the
-  superblock read helpers from page to folio APIs.
-- **1.2 Tags:**
-  - Reviewed-by: Qu Wenruo (btrfs reviewer).
-  - Reviewed-by and Signed-off-by: David Sterba (btrfs maintainer).
-  - Assisted-by: Claude.
-  - No Reported-by, Fixes:, Link: or Cc: stable.
-- **1.3 Body:** it is mostly a conversion. The second paragraph is the
-  one behaviour change: "Compute the super block address with
-  offset_in_folio() as write_dev_supers() does, rather than assuming it
-  is at the start of the page." No symptom is described.
-- **1.4 Hidden fix?** Yes. The read side assumes the superblock starts
-  at the page boundary, while the write side places it with
-  `offset_in_folio()`. When PAGE_SIZE > 4K, those two disagree for any
-  superblock that is not page-aligned.
-
-## Phase 2: Diff
-
-- **2.1 Scope:** `volumes.c` (+7/−9) and `zoned.c` (+6/−6). Functions
-  touched: `btrfs_release_disk_super()`, `btrfs_read_disk_super()` and
-  `sb_write_pointer()`. It is a small fix confined to one subsystem.
-- **2.2 Before and after:**
-  - The read changes from `read_cache_page_gfp()` to
-    `mapping_read_folio_gfp()`.
-  - The address changes from `page_address(page)` to
-    `folio_address(folio) + offset_in_folio(folio, bytenr)`.
-  - The release changes from `put_page(virt_to_page())` to
-    `folio_put(virt_to_folio())`.
-  - In `sb_write_pointer()`, the `page[]` array goes away; the same
-    offset fix applies.
-- **2.3 Mechanism:** this is a logic bug (wrong buffer offset).
-  - In zoned mode, `btrfs_advance_sb_log()` moves the write pointer by
-    `SUPER_INFO_SECTORS` (4K) per commit.
-  - `sb_log_location(READ)` returns `wp - 4K`, and the full/full compare
-    case reads `ALIGN_DOWN(zone_end, 4K) - 4K`. Both are 4K-granular.
-  - With 16K or 64K pages, `page_address()` returns the start of the
-    page, which holds a different log entry. That entry is either an
-    older superblock or unwritten space.
-  - Every log entry stores the same `btrfs_sb_offset(i)` in its bytenr
-    field. So a stale superblock passes both the magic check and the
-    `btrfs_super_bytenr() != bytenr_orig` check.
-- **2.4 Quality:** the change is obviously correct and mirrors
-  `write_dev_supers()`, which already uses `offset_in_folio()` here.
-  - On 4K pages the offset is always 0, so behaviour is identical.
-  - For block devices with large logical blocks (a bdev page cache with
-    larger folios), the old and new code both find the right address.
-  - `bd_mapping` uses `GFP_USER` (`block/bdev.c:512`), so there is no
-    highmem and `folio_address()` is safe.
-
-## Phase 3: Git history
-
-- **3.1 Blame:**
-  - The `zoned.c` read came from 12659251ca5df0 ("implement log-
-    structured superblock", v5.11).
-  - The `volumes.c` read came from 63f32b7b5d5a9 (v6.16). That merge
-    removed the old scan-path `disk_super = p + offset_in_page(bytenr)`
-    and adopted the variant without an offset. So the scan path in 7.3
-    also lost the offset handling.
-- **3.2 Fixes: tag:** none.
-- **3.3 Related commits:** this is patch 7/7 of a folio-conversion
-  series. The other six touch tests and compression and are independent
-  of it. No mainline follow-up fixes reference cf7ded644ed72.
-- **3.4 Author:** an occasional contributor; reviewed by Qu and merged
-  by Sterba.
-- **3.5 Dependencies:** none. `mapping_read_folio_gfp()` exists in 7.3
-  (`include/linux/pagemap.h:999`). `git apply --check` succeeds cleanly
-  on v7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1 Thread:** `b4 dig` found it at
-  https://patch.msgid.link/20260907-btrfs-folio-
-  conversions-v2-7-b5fe79f7607b@columbia.edu. v1 had 10 patches; v2 has
-  7, and only the dropped v1 space-cache patches changed. Qu pushed it
-  to for-next. The only open request from Sterba concerns a cast in
-  patch 5.
-- **4.2 Reviewers:** Sterba, Chris Mason, Qu and Willy were on the To/Cc
-  lines. No objections were raised.
-- **4.3 Bug report:** none found. A lore search for zoned superblock
-  problems on 64K pages found nothing relevant.
-- **4.4 Series context:** in the 2024 subpage+zoned thread, Qu says he
-  tested on aarch64 with tcmu-runner emulating a zoned HDD. HM-SMR
-  layouts normally put conventional zones at LBA 0, where the primary
-  superblock has a fixed, aligned location. That plausibly explains why
-  this misread was never seen.
-- **4.5 Stable discussion:** none.
-
-## Phase 5: Code reach
-
-- **Callers of `btrfs_read_disk_super()`:**
-  - `open_ctree()` (mount).
-  - `super.c:2348` (`drop_cache` check).
-  - `btrfs_get_bdev_and_sb()`.
-  - `btrfs_scan_one_device()`.
-  - `btrfs_scratch_superblock()`.
-- **`sb_write_pointer()`:** reached from device scan and mount through
-  `btrfs_sb_log_location_bdev()`.
-- **Reachability:** both paths run on every mount and device scan.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1** The affected code is present (`volumes.c:1399-1404`,
-  `zoned.c:135-143`), and nothing blocks zoned mode on large pages:
-  `btrfs_check_zoned_mode()` has no PAGE_SIZE or sectorsize restriction.
-  Subpage+zoned has been supported since 2024.
-- **6.2** The patch applies cleanly.
-- **6.3** No alternative fix is present in the tree.
-
-## Phase 7: Subsystem
-
-- **7.1** btrfs: important filesystem code, though this path only
-  matters for zoned devices.
-- **7.2** The subsystem is actively developed.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** zoned btrfs users whose superblock log zones
-  are sequential-write-required (for example ZNS NVMe drives, which have
-  no conventional zones) on kernels with pages larger than 4K. That
-  means arm64 16K/64K, ppc64 64K and LoongArch 16K.
-- **8.2 Trigger:** any mount or scan after more than one superblock
-  write in the log zone.
-- **8.3 Failure mode:** either a stale superblock is accepted (lost
-  recent transactions and inconsistent state) or mount fails with
-  -EINVAL. That is high severity, but the population is small.
-- **8.4 Benefit versus risk:** low-to-medium benefit against near-zero
-  risk. There is no change at all on 4K pages, the patch is 13+/15−
-  lines, and it has been in mainline since v7.4-rc1 with no follow-ups.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- A concrete read/write offset mismatch that can silently load a stale
-  superblock.
-- Two btrfs maintainers reviewed it.
-- It is tiny, applies cleanly and has no dependencies.
-- No behaviour change for 4K-page users.
-
-**Against backporting:**
-- It is framed as a cleanup, and nobody called it a bug fix.
-- There is no user report.
-- The affected configuration is rare.
-
-**Unresolved:** I did not reproduce the misread on a large-page kernel.
-The mechanism comes from reading the code.
-
-**Stable rules checklist:**
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (mirrors `write_dev_supers()`,
-reviewed, in mainline) |
-| 2. Fixes a real bug | PASS (code-verified offset mismatch; runtime
-unverified) |
-| 3. Important issue | PASS (stale superblock or mount failure, on a
-narrow configuration) |
-| 4. Small and contained | PASS (28 lines, 2 files) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to the local tree | PASS |
-
-No exception category applies.
-
-## Verification
-
-- [Phase 1] Read the commit cf7ded644ed72 with `git show`: tags as
-  listed, no Fixes: or Reported-by:. `git describe --contains` places it
-  in the v7.4-rc1 merge window.
-- [Phase 2] Read the local `volumes.c:1358-1420` and `zoned.c:87-160`.
-  The read uses `page_address()` with no offset. `sb_log_location()`
-  gives READ = `wp - BTRFS_SUPER_INFO_SIZE`. `btrfs_advance_sb_log()`
-  moves `wp` by `SUPER_INFO_SECTORS`.
-- [Phase 2] `write_dev_supers()` (`disk-io.c:3920-3946`) uses
-  `offset_in_folio()` and `folio_address() + offset`, which confirms the
-  asymmetry.
-- [Phase 2] `block/bdev.c:512` sets the bdev mapping to `GFP_USER`, so
-  there is no highmem concern.
-- [Phase 3] `git blame`: lines from 63f32b7b5d5a9 (v6.16) and
-  12659251ca5df0 (v5.11). `git show 63f32b7b5d5a9` shows the removed
-  `offset_in_page(bytenr)`.
-- [Phase 3] `git log origin/master --grep=cf7ded644ed7 -- fs/btrfs`
-  found no follow-ups.
-- [Phase 4] `b4 dig -a`: v1 → v2, and the applied version is v2. The
-  mbox shows no objections, Qu pushed it to for-next, and nobody
-  mentions stable.
-- [Phase 4] `lei` searches found no report, plus Qu's 2024 subpage+zoned
-  thread with the tcmu-runner test setup.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean.
-  `mapping_read_folio_gfp()` is declared at `pagemap.h:999`.
-  `btrfs_check_zoned_mode()` has no page-size restriction.
-- UNVERIFIED: no runtime reproduction on a 16K/64K-page kernel with
-  sequential superblock log zones.
-
-**YES**
-
- fs/btrfs/volumes.c | 16 +++++++---------
- fs/btrfs/zoned.c   | 12 ++++++------
- 2 files changed, 13 insertions(+), 15 deletions(-)
-
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index df6c3a1819f8d..d2da626642d00 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -1358,16 +1358,14 @@ int btrfs_open_devices(struct btrfs_fs_devices *fs_devices,
- 
- void btrfs_release_disk_super(struct btrfs_super_block *super)
- {
--	struct page *page = virt_to_page(super);
--
--	put_page(page);
-+	folio_put(virt_to_folio(super));
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index b7bfe02b48ed..e52326405569 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -6164,11 +6164,8 @@ static struct dentry *btrfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	return d_splice_alias(inode, dentry);
  }
  
- struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
- 						int copy_num, bool drop_cache)
+-/*
+- * Find the highest existing sequence number in a directory and then set the
+- * in-memory index_cnt variable to the first free sequence number.
+- */
+-static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
++static int find_next_dir_index(struct btrfs_inode *inode, bool commit_root,
++			       u64 *next)
  {
- 	struct btrfs_super_block *super;
--	struct page *page;
-+	struct folio *folio;
- 	u64 bytenr, bytenr_orig;
- 	struct address_space *mapping = bdev->bd_mapping;
+ 	struct btrfs_root *root = inode->root;
+ 	struct btrfs_key key, found_key;
+@@ -6176,6 +6173,9 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 	struct extent_buffer *leaf;
  	int ret;
-@@ -1388,7 +1386,7 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
- 		ASSERT(copy_num == 0);
  
- 		/*
--		 * Drop the page of the primary superblock, so later read will
-+		 * Drop the folio of the primary superblock, so later read will
- 		 * always read from the device.
- 		 */
- 		invalidate_inode_pages2_range(mapping, bytenr >> PAGE_SHIFT,
-@@ -1396,12 +1394,12 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
++	if (commit_root)
++		lockdep_assert_held_read(&root->fs_info->commit_root_sem);
++
+ 	key.objectid = btrfs_ino(inode);
+ 	key.type = BTRFS_DIR_INDEX_KEY;
+ 	key.offset = (u64)-1;
+@@ -6183,6 +6183,8 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
+ 	path = btrfs_alloc_path();
+ 	if (!path)
+ 		return -ENOMEM;
++	path->search_commit_root = commit_root;
++	path->skip_locking = commit_root;
+ 
+ 	ret = btrfs_search_slot(NULL, root, &key, path, 0, 0);
+ 	if (ret < 0)
+@@ -6201,7 +6203,7 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
  	}
  
- 	filemap_invalidate_lock_shared(mapping);
--	page = read_cache_page_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
-+	folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
- 	filemap_invalidate_unlock_shared(mapping);
--	if (IS_ERR(page))
--		return ERR_CAST(page);
-+	if (IS_ERR(folio))
-+		return ERR_CAST(folio);
+ 	if (path->slots[0] == 0) {
+-		inode->index_cnt = BTRFS_DIR_START_INDEX;
++		*next = BTRFS_DIR_START_INDEX;
+ 		return 0;
+ 	}
  
--	super = page_address(page);
-+	super = folio_address(folio) + offset_in_folio(folio, bytenr);
- 	if (btrfs_super_magic(super) != BTRFS_MAGIC ||
- 	    btrfs_super_bytenr(super) != bytenr_orig) {
- 		btrfs_release_disk_super(super);
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 6a7ffbf8bf57a..040e26b1d93df 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -123,24 +123,24 @@ static int sb_write_pointer(struct block_device *bdev, struct blk_zone *zones,
- 	} else if (full[0] && full[1]) {
- 		/* Compare two super blocks */
- 		struct address_space *mapping = bdev->bd_mapping;
--		struct page *page[BTRFS_NR_SB_LOG_ZONES];
- 		struct btrfs_super_block *super[BTRFS_NR_SB_LOG_ZONES];
+@@ -6212,11 +6214,59 @@ static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
  
- 		for (int i = 0; i < BTRFS_NR_SB_LOG_ZONES; i++) {
- 			u64 zone_end = (zones[i].start + zones[i].capacity) << SECTOR_SHIFT;
- 			u64 bytenr = ALIGN_DOWN(zone_end, BTRFS_SUPER_INFO_SIZE) -
- 						BTRFS_SUPER_INFO_SIZE;
-+			struct folio *folio;
+ 	if (found_key.objectid != btrfs_ino(inode) ||
+ 	    found_key.type != BTRFS_DIR_INDEX_KEY) {
+-		inode->index_cnt = BTRFS_DIR_START_INDEX;
++		*next = BTRFS_DIR_START_INDEX;
+ 		return 0;
+ 	}
  
- 			filemap_invalidate_lock_shared(mapping);
--			page[i] = read_cache_page_gfp(mapping,
--					bytenr >> PAGE_SHIFT, GFP_NOFS);
-+			folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT,
-+						       GFP_NOFS);
- 			filemap_invalidate_unlock_shared(mapping);
--			if (IS_ERR(page[i])) {
-+			if (IS_ERR(folio)) {
- 				if (i == 1)
- 					btrfs_release_disk_super(super[0]);
--				return PTR_ERR(page[i]);
-+				return PTR_ERR(folio);
- 			}
--			super[i] = page_address(page[i]);
-+			super[i] = folio_address(folio) + offset_in_folio(folio, bytenr);
- 		}
+-	inode->index_cnt = found_key.offset + 1;
++	*next = found_key.offset + 1;
++
++	return 0;
++}
++
++/*
++ * Find the highest existing sequence number in a directory and then set the
++ * in-memory index_cnt variable to the first free sequence number.
++ */
++static int btrfs_set_inode_index_count(struct btrfs_inode *inode)
++{
++	struct btrfs_fs_info *fs_info = inode->root->fs_info;
++	const u64 cur_gen = btrfs_get_fs_generation(fs_info);
++	u64 next;
++	int ret;
++
++	ret = find_next_dir_index(inode, false, &next);
++	if (ret)
++		return ret;
++
++	/*
++	 * If the directory was changed in the current transaction, it is
++	 * possible that change was the deletion of an entry whose index was
++	 * the maximum index for the directory and that entry would then still
++	 * be in the commit root. If we re-use the index and log it with fsync,
++	 * then crash and mount the commit root, the log would have a duplicate
++	 * index.
++	 *
++	 * So to be safe, if the directory has changed, we have to check the
++	 * commit root for a higher index than what we found in the current
++	 * transaction root.
++	 *
++	 * A directory created in the current transaction has no items in the
++	 * commit root, and if its subvolume was created in it too, the commit
++	 * root is the root node itself, which can't be searched unlocked.
++	 */
++	if (inode->generation < cur_gen &&
++	    data_race(inode->last_trans) == cur_gen) {
++		u64 commit_next;
++
++		down_read(&fs_info->commit_root_sem);
++		ret = find_next_dir_index(inode, true, &commit_next);
++		up_read(&fs_info->commit_root_sem);
++		if (ret)
++			return ret;
++		next = max(next, commit_next);
++	}
++
++	inode->index_cnt = next;
  
- 		if (btrfs_super_generation(super[0]) >
+ 	return 0;
+ }
 -- 
-2.53.0
+2.56.0
 

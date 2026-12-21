@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874152;
-	b=W64a6brxR6QzYO/9WuK4ahBezpncxmZML41CzqnOLlu81dmhQg3tcSHbBjDjTeVsRMk7
-	 TEaSrEb7qB1Pxkyzf/PnGYlatatF/Q2XxEe++udeSequBRZyqJ7iB+na0R3SSNw/5YrXG
-	 jzjK3b3P2VeV5H4UuHbIxkOFOCMf2XHN2Awh2GrM5Vd2MFkMcVpa0HiKCKUFLx+ZKAXIx
-	 ekbgnQFYnOfOGsWxKEp9qGdR8Wz4jvPG325ivcJbW9qOIY9VP59qC5jodj2eSiJ4SKTwZ
-	 TXxhv0bTvfdI9LTQNS9KpgMVpc1gKJVfK9CbFmOmLR4hp35do/bzzELehmCAIAdLQXg==
+	t=1797874173;
+	b=ZFnYPRVvjRREeRdhYGwmUJY6BYTek42LuZI+FBCDQv5ov4b3BPYxR16lfLjJn4Y2+8OO
+	 22eKoO9PyFpePREBgCeOji4hmL0F2wSuAuiqQbcxQZepZDusEvocM5IY6yct1c/WjN74m
+	 +9QC78zYXb2d22sJ/pigY7ZpibX7WYvhOG05JN3ksn6Zjv6lOhtMbul5deprgtr9h2/Du
+	 4MPoaNXYKuWH/U7YTchiDE1tcIOPJB0Hher+EmMeWHyYYMS/lDPh+CLTKYkJgBIc2/OP6
+	 KmbdhGJTXFjMtFN9YQCJStFOeGFz4zv2GjvRjdfY4LY6g/SNYwSiePATuNle4c3+y4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874173;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
-	b=JjvKRaW1U4J2m47ZOYa8mBRvVAdceiNBcppG+d99isay7MYaQM57Y7tPC1oKvdPmu3Ei
-	 7j4MEY9Cd2DWNd3PTL11t+y3bfNEKbphk3Jps0imAXPs3eLxel88sapGutDW4kSdecgx6
-	 jpxKfNfxg5DzXEJfaqX9G/dagbLWtMmwoEw3ts3rbg4HB2sZxXyjgDdF6gEmUFaCHoOwY
-	 vXxW5X+9vdWA8flaARvuwO/kA8mMr8F8UfHWFPQehJjjTkGqGgGxaM4GLKhBZ5MEohLRX
-	 HbeVlNzNy3z8PxlO7+RPoZXwSDBWvyxU4lEKo56aXeAbaz5tNsAEkUJ2ueIqp7lM1dg==
+	bh=Ap/V+EwdAvd90AEmS2jb89JXeyaOx5xGUetPOCEZLRc=;
+	b=fJ5mnc6bDrTfAHn+z2fCo8xcYHw9zSBghT8PLpF/kA4mKj6cQFTqWovmW8/RNrPxdN/1
+	 jxXrwi9KCXKoqvv1plhk0eXQfBdWLRY+d0nRXquZTeYjnFezX04Je7W5nE4r+BFSYSDmJ
+	 Bf7h7Xrb/MgfIcAoQAt1EIcdTxpfEdfI6X6UXnhWPRGinmu9lxNdLq7Cbe3C1sbb2Qng3
+	 OT/PB6C2YSMi3cxp2k0rHcH3NlTBRRaWNxSG1DTfZKMM2aldQ8eZxpUAoj4YrPW02/pDO
+	 7arREngG3OqUDqhgxKegpHw8ARZrykL0RasmEtxyGXfXst0Kw0um3i4jb/FZuORF71A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPlzguZJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3722B6093EDD;
-	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CDD60EE545;
+	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B791F008B4;
-	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPlzguZJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B87D1F000DD;
+	Mon, 21 Dec 2026 17:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874151;
-	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
+	s=k20260515; t=1797874173;
+	bh=Ap/V+EwdAvd90AEmS2jb89JXeyaOx5xGUetPOCEZLRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d54812mHLVEdBFfMq1v3ET0rmLhVl1tRthNheXge+zHos6miWGuPWWAe4O10qcgdQ
-	 3QpciAC3QSFugNrR5iWeAMdh/+zgY2g+QEwNXyeYYutG7ndTdTXHPK9vPCxgLEXaHt
-	 ZhsckwAWYS8fN7jEQFTfjlCftntDZISVbmifLrsrNRv8sMX20hBaEvMf6f2fYlf9ws
-	 7NBE3vdxuQTZdkV8kLBSArpwts5yjNj2Ev+70ccusDLpREZay55N4zOUQiINuBh77Z
-	 OiFdmCF5Hx0TbU96eppuxTsioV7CjTSJQsJoqWuzUIjCZCXNkGXpxAbR5A7mSiEwC0
-	 rk+fXeulG+eKA==
+	b=jPlzguZJmsAqNyzksMOiZEo6XmKn3csaT/zLANGnmNOar6ilahvN2gQWwA/VQ/KCJ
+	 r6xY8Ad4EKgb5BIdovfpOA2tmy8pog98E3aRG1lMjhpwrzTshA92azHKS9QsinQfnt
+	 PDINrmCc4I6SI/pI4w+5NLjlHY3Ofcp0D4My/GVNioDmSEJvoLobAg4wYDh32PZvsx
+	 7y7yHoJA3eXHUeX3AfkixZbE2g2MJygxFCT/+xGpwDXuYa8vURzezFbfYj5e9uQLA+
+	 pNuL3SCnxYkcc32/9/c9hDH3shy+YRzQ6XrI4Fv8f5GZ+No9fPf6VKRF138D/T1QoK
+	 OknXqpGczM9Qg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Filipe Manana <fdmanana@suse.com>,
-	Alex <linuxkernel+co@alexs.space>,
 	Qu Wenruo <wqu@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
@@ -52,9 +51,9 @@ Cc: Filipe Manana <fdmanana@suse.com>,
 	josef@toxicpanda.com,
 	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: drop the link count of a subvolume inode when deleting the subvolume
-Date: Mon, 21 Dec 2026 11:57:01 -0500
-Message-ID: <20261221171316.1184659-506-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: defrag: prevent inode truncated to zero from not being defragged again
+Date: Mon, 21 Dec 2026 11:57:14 -0500
+Message-ID: <20261221171316.1184659-519-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,432 +74,308 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 016bbc403305b3d5d61e5a1b543bd69dc7c813c3 ]
+[ Upstream commit b5af0db0ede2b3897a4313f2f5a4baa1476708c1 ]
 
-When we delete a subvolume we don't drop the link count of the subvolume's
-inode. This is harmless in general, however if someone is holding an open
-file descriptor on the inode while and after the subvolume is deleted, the
-subvolume will still be listed by btrfs-progs.
+If we add an inode to autodefrag and the inode is truncated to an i_size
+of zero before it's picked by autodefrag (run by the cleaner kthread),
+we exit btrfs_run_defrag_inode() leaving the BTRFS_INODE_IN_DEFRAG flag
+set in the inode, which prevents the inode from being auto defragged in
+the future until it's evicted, loaded again and small writes happen to
+it again.
 
-Example reproducer:
+Fix this by clearing BTRFS_INODE_IN_DEFRAG before we check if the current
+offset is at or beyond the inode's i_size.
 
-  $ cat test.sh
-  #!/bin/bash
-
-  DEV=/dev/sdi
-  MNT=/mnt/sdi
-
-  mkfs.btrfs -f $DEV
-  mount $DEV $MNT
-
-  btrfs subvolume create $MNT/sv
-
-  echo "*** Setting up inotify ***"
-  inotifywait -m $MNT/sv &
-  sleep 1
-  echo "*** Setup done ***"
-
-  echo "*** Deleting subvolume ***"
-  btrfs subvolume delete $MNT/sv
-  echo "*** Subvolume deleted ***"
-
-  echo "*** Sleeping and syncing ***"
-  sleep 30
-  btrfs filesystem sync $MNT
-
-  echo "*** Listing subvolumes ***"
-  btrfs subvolume list -d $MNT
-
-  echo "*** Killing inotify and syncing ***"
-  kill %1
-  sleep 5
-  btrfs filesystem sync $MNT
-
-  echo "*** Listing subvolumes again ***"
-  btrfs subvolume list -d $MNT
-  echo "*** Done ***"
-
-  umount $MNT
-
-When running this, the first subvolume listing still shows the deleted
-subvolume and inotify does not report the subvolume as deleted:
-
-  $ ./test.sh
-  (...)
-  Create subvolume '/mnt/sdi/sv'
-  *** Setting up inotify ***
-  Setting up watches.
-  Watches established.
-  *** Setup done ***
-  *** Deleting subvolume ***
-  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
-  /mnt/sdi/sv/ OPEN,ISDIR
-  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
-  *** Subvolume deleted ***
-  *** Sleeping and syncing ***
-  *** Listing subvolumes ***
-  ID 256 gen 9 top level 0 path DELETED
-  *** Killing inotify and syncing ***
-  *** Listing subvolumes again ***
-  *** Done ***
-
-Fix this by dropping the subvolume's inode link count when we delete a
-subvolume.
-
-After this, running the reproducer gives us:
-
-  $ ./test.sh
-  (...)
-  Create subvolume '/mnt/sdi/sv'
-  *** Setting up inotify ***
-  Setting up watches.
-  Watches established.
-  *** Setup done ***
-  *** Deleting subvolume ***
-  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
-  /mnt/sdi/sv/ OPEN,ISDIR
-  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
-  /mnt/sdi/sv/ DELETE_SELF
-  *** Subvolume deleted ***
-  *** Sleeping and syncing ***
-  *** Listing subvolumes ***
-  *** Killing inotify and syncing ***
-  *** Listing subvolumes again ***
-  *** Done ***
-
-The subvolume is no longer listed after deleting it while inotifywait is
-running and inotifywait reports the deletion.
-
-Reported-by: Alex <linuxkernel+co@alexs.space>
-Link: https://lore.kernel.org/linux-btrfs/18e431317f832f21-26f56778@a-workstation/
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `016bbc403305` to the checked-out v7.3.6 tree.** A Syncthing
-user reported that deleting a watched Btrfs subvolume removed its name
-but left the subvolume pending cleanup until Syncthing released its
-watch. The local source has the same missing link-count update. Both
-hunks apply cleanly, and the author’s before-and-after test demonstrates
-that the watcher receives `DELETE_SELF` and the deleted subvolume clears
-while the watcher is still running. [User
-report](https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/) · [Final patch and test
-output](https://lore.kernel.org/linux-btrfs/1b1749d57e2b5be1c47b04937f5d
-7b9e2546c178.1793994629.git.fdmanana@suse.com/)
+Backport `b5af0db0ede2` to the checked-out **Linux v7.3.6** tree. Its
+Btrfs cleaner can discard the only queued defrag request while leaving
+the inode marked as queued. I reproduced the effect in a focused test of
+the local worker and queue functions. After a truncate to zero, the
+original code rejected the next enqueue and the patched code accepted
+it. The upstream patch applies cleanly.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `btrfs` is the subsystem. The verb is “drop.” The intent
-is to decrement the subvolume root inode’s link count when deletion
-succeeds. |
-| 1.2 Trailers | In order, `Reported-by: Alex
-<linuxkernel+co@alexs.space>`, `Link: https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/`, `Reviewed-by: Qu Wenruo
-<wqu@suse.com>`, `Signed-off-by: Filipe Manana <fdmanana@suse.com>`,
-`Reviewed-by: David Sterba <dsterba@suse.com>`, `Signed-off-by: David
-Sterba <dsterba@suse.com>`. No `Fixes`, `Tested-by`, `Acked-by`, or
-stable `Cc` trailer. |
-| 1.3 Body | Before the fix, `btrfs subvolume list -d` still showed
-`path DELETED` after a 30-second wait and a filesystem sync. The watch
-received open and close events but missed `DELETE_SELF`. After the fix,
-it received `DELETE_SELF` and the first listing was empty. The commit
-gives no kernel version. The linked report identifies a CachyOS 7.3.0
-build. |
-| 1.4 Hidden fix | The subject describes a bookkeeping operation. Its
-user-visible purpose is to deliver a missing deletion event and allow a
-watched subvolume to finish cleanup. The commit supplies output for both
-effects. |
+| 1.1 | **Subsystem:** `btrfs: defrag`. **Verb:** `prevent`. The intent
+is to keep a file eligible for automatic defragmentation after it has
+been truncated to zero and written again. |
+| 1.2 | The complete trailers are `Reviewed-by: Qu Wenruo
+<wqu@suse.com>`, `Signed-off-by: Filipe Manana <fdmanana@suse.com>`, and
+`Signed-off-by: David Sterba <dsterba@suse.com>`. There is no `Fixes`,
+`Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 | The author describes a specific ordering. An inode is queued,
+truncated to zero, then picked up by the cleaner. The worker exits with
+its runtime flag set. Subsequent qualifying writes cannot queue that
+inode again until eviction and reload. The message gives no affected
+release, crash trace, or test result. |
+| 1.4 | This is an explicit functional fix. The symptom is observable on
+a file that is rewritten after truncation. Skipping defrag while the
+file is empty is correct. Suppressing later requests is the bug. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `fs/btrfs/inode.c`, **9 additions, 0 removals**, two
-functions. |
-| 2.2 Hunk behavior | In `btrfs_delete_subvolume()`, the `!ret` path now
-calls `drop_nlink(inode)` immediately before `d_invalidate()`. In
-`btrfs_evict_inode()`, a root-directory inode with zero Btrfs root
-references takes the existing `out` cleanup path before per-inode
-truncation. |
-| 2.3 Mechanism | Btrfs already set the deleted tree’s root-reference
-count to zero, but left the VFS inode link count at one. The VFS tests
-`i_nlink == 0` **and** an empty dentry-alias list before sending the
-self-deletion event and clearing marks. A surviving inotify mark can pin
-the inode, delaying dead-root cleanup. [Btrfs
-deletion](/home/sasha/linux-cve/fs/btrfs/inode.c:4838) · [VFS
-notification condition](/home/sasha/linux-cve/fs/dcache.c:459) |
-| 2.4 Quality and risk | Both changes belong together. Dropping the last
-link makes the old positive-link eviction shortcut inapplicable. The
-second hunk preserves the appropriate cleanup for the deleted root,
-whose B-tree is dropped as a whole. Its checks cover both the root-
-directory object ID and zero root references. Both deletion callers hold
-the target inode lock. [Local eviction path](/home/sasha/linux-
-cve/fs/btrfs/inode.c:5623) · [Deleted-tree cleanup](/home/sasha/linux-
-cve/fs/btrfs/transaction.c:2701) |
+| 2.1 | One file, `fs/btrfs/defrag.c`, one hunk, one function,
+**+10/−1**. The only executable change moves an existing `clear_bit()`
+in `btrfs_run_defrag_inode()`. The rest is a comment and spacing. |
+| 2.2 | Before the patch, `cur >= i_size` takes the `iput()` and cleanup
+path before the flag is cleared. After the patch, a successful inode
+lookup is followed by the clear and then the size check. An empty file
+still gets no defrag I/O. |
+| 2.3 | This is a queue-state bug. The picker erases the record from the
+tree, the worker frees it, and `btrfs_add_inode_defrag()` treats the
+surviving flag as grounds to return immediately. |
+| 2.4 | The fix preserves cleanup and uses the existing atomic bit
+operation. There is one small cost worth recording. If a writer queues
+fresh work during a batch, the worker’s final EOF iteration can clear
+the flag for that fresh entry. A later enqueue can then allocate a
+temporary record. The locked tree lookup retains the existing entry and
+the caller frees the duplicate. I exercised that ordering in the focused
+test. |
+
+The relevant local code is the [queue insertion and duplicate
+handling](/home/sasha/linux-cve/fs/btrfs/defrag.c:79), [queue
+removal](/home/sasha/linux-cve/fs/btrfs/defrag.c:191), and [worker EOF
+exit](/home/sasha/linux-cve/fs/btrfs/defrag.c:245).
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `76dda93c6ae2` introduced the destroy ioctl
-with the missing decrement and the positive-link eviction shortcut. It
-first reached v2.6.32, verified by release-tag ancestry and the original
-code. `f60a2364a4ee` later extracted the shared deletion helper. This
-dates the code defect. The directly verified runtime report is from
-7.3.0. |
-| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of
-`76dda93c6ae2` independently established the origin, and `git merge-base
---is-ancestor` confirmed it is in local `HEAD`. |
-| 3.3 Related history | `a79a464d5675` made empty-subvolume `rmdir()`
-use this path. `3324d0547861` changed deletion locking and
-`b7b1167c3635` simplified eviction exits. The current bodies retain the
-defect. The recent file history showed no prerequisite in an adjacent
-patch. |
-| 3.4 Author | Filipe Manana is a regular Btrfs contributor. The path-
-limited author log includes inode, xattr, and other filesystem fixes.
-Local `MAINTAINERS` names reviewer David Sterba as Btrfs maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675) |
-| 3.5 Dependencies | The local tree provides `drop_nlink()`,
-`btrfs_ino()`, `BTRFS_FIRST_FREE_OBJECTID`, `btrfs_root_refs()`, and the
-common eviction exit. The fix stands alone. |
+| 3.1 | Current-line blame points to `b204e5c7d4dc`, which changed the
+inode pointer type. Following the code back through the move to
+`defrag.c` identified **`26fbac2517fc`**, “btrfs: autodefrag: only scan
+one inode once.” Its diff inserts the EOF exit immediately above the
+existing flag clear. It first reached mainline in **v5.17-rc6** and is
+an ancestor of this checkout. |
+| 3.2 | No `Fixes` trailer to follow. The introducing diff and ancestry
+checks independently establish the origin and local applicability. |
+| 3.3 | Nearby fixes `04136cd21c64` and `eb55bc2bfe20` changed
+`btrfs_defrag_leaves()` and `defrag_check_next_extent()`, respectively.
+Neither changes this worker. |
+| 3.4 | Filipe Manana is a regular Btrfs contributor. The scoped author
+history includes both nearby defrag fixes. The local `MAINTAINERS` entry
+names David Sterba, who signed off this commit, as Btrfs maintainer. |
+| 3.5 | No prerequisite emerged. The candidate parent and local `HEAD`
+differ in this file only in `btrfs_defrag_leaves()`. The worker already
+has the required flag, lookup, size check, and cleanup. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` found v1, v2, and v3. V1 put the
-decrement in a helper also used by rename. V2 moved it into the ioctl
-after review identified a rename `BUG_ON()` concern. V3 put it in the
-shared deletion path to cover `rmdir()` and added the eviction guard. V3
-was the latest revision found. Its executable changes match the commit.
-A comment was reworded. [Revision notes](https://lore.kernel.org/linux-b
-trfs/1b1749d57e2b5be1c47b04937f5d7b9e2546c178.1793994629.git.fdmanana@su
-se.com/) |
-| 4.2 Recipients and reviewers | `b4 dig -w` identified
-`fdmanana@kernel.org` and `linux-btrfs@vger.kernel.org`. Qu Wenruo
-reviewed v3 and suggested a named helper for the root-directory
-predicate as a future cleanup. David Sterba’s review and sign-off appear
-in the commit. No outstanding objection appeared in the retrieved
-thread. [Qu’s review](https://lore.kernel.org/linux-
-btrfs/18b6b846-6af3-4c77-ad3e-4f203dc86fea@gmx.com/) |
-| 4.3 Bug report | One independent reporter, Alex, observed the problem
-with Syncthing and reproduced it with `inotifywait`. Alex reported
-missing `IN_DELETE_SELF` and `IN_IGNORED`, and the same behavior with
-`rmdir()` on an empty subvolume. Releasing the watch allowed cleanup.
-[Original report](https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/) |
-| 4.4 Series | Three revisions of one patch. Neither earlier revision
-needs to be applied. |
-| 4.5 Stable discussion | Searches of the stable archive by patch
-subject and by `subvolume` with `inotify` returned no matches. The
-retrieved review contained no stable nomination or stable-specific
-objection. |
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found a single
+revision, v1. The retrieved thread contains the patch and Qu Wenruo’s
+review. His reply adds `Reviewed-by` without requesting changes or
+nominating it for stable. [Original
+submission](https://lore.kernel.org/linux-btrfs/a010e1306817aa6aaf248bbd
+ce7fc37ce9147a72.1791910727.git.fdmanana@suse.com/) · [Review
+reply](https://lore.kernel.org/linux-
+btrfs/202d137f-e267-4206-aa68-1fc7d4225f32@gmx.com/) |
+| 4.2 | `b4 dig -w` and the message headers identify `linux-
+btrfs@vger.kernel.org` as the original recipient and
+`fdmanana@kernel.org` as the sender. There was no individual Cc. Qu
+reviewed on-list. David’s sign-off is in the committed patch. |
+| 4.3 | There is no linked or credited bug report. A Btrfs archive
+search for the symptom returned the submission and review. The number of
+affected users and production frequency remain unverified. |
+| 4.4 | The submission is a standalone `[PATCH]`. The revision search
+and thread showed no companion patch. |
+| 4.5 | Stable-list searches by subject and by flag name plus symptom
+returned the archive’s no-match response. I found no separate stable
+nomination or objection in those searches. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code paths and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `btrfs_delete_subvolume()` and `btrfs_evict_inode()`.
-|
-| 5.2 Callers | `btrfs_ioctl_snap_destroy()` and the empty-subvolume
-branch of `btrfs_rmdir()` call the deletion helper.
-`btrfs_evict_inode()` is the Btrfs `.evict_inode` callback invoked by
-VFS eviction. [Destroy ioctl](/home/sasha/linux-
-cve/fs/btrfs/ioctl.c:2451) · [Btrfs rmdir](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4897) · [Eviction registration](/home/sasha/linux-
-cve/fs/btrfs/super.c:2535) |
-| 5.3 Callees | Deletion calls `btrfs_unlink_subvol()`, zeroes the
-tree’s root references, ends the transaction, invalidates the dentry,
-and prunes aliases. Ordinary zero-link eviction can call
-`btrfs_truncate_inode_items()`. The new guard takes the exit that still
-calls `btrfs_remove_delayed_node()` and `clear_inode()`. |
-| 5.4 Reachability | Both destroy ioctl variants and `rmdir()` reach the
-fix. On last-alias teardown, `dentry_unlink_inode()` checks the link
-count, then `fsnotify_inoderemove()` sends `FS_DELETE_SELF` and clears
-the marks. When the last inode leaves a zero-reference Btrfs root, Btrfs
-can queue that root for cleanup. A separately held directory descriptor
-can still delay last-alias teardown. The author’s demonstrated result is
-for an inotify watch. [fsnotify removal](/home/sasha/linux-
-cve/include/linux/fsnotify.h:310) · [Dead-root
-queuing](/home/sasha/linux-cve/fs/btrfs/inode.c:5865) |
-| 5.5 Similar paths | Ordinary `btrfs_unlink_inode()` already decrements
-the link count after successful unlink. Rename and exchange also use
-`btrfs_unlink_subvol()`, confirming the review concern about placing the
-decrement there. [Ordinary unlink](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4497) · [Subvolume rename](/home/sasha/linux-
-cve/fs/btrfs/inode.c:8722) |
+| 5.1 | `btrfs_run_defrag_inode()` is the sole modified function. |
+| 5.2 | Its sole direct caller is `btrfs_run_defrag_inodes()`, after
+`btrfs_pick_defrag_inode()` has removed the record. The outer loop runs
+from `cleaner_kthread()` in process context. |
+| 5.3 | The worker gets the root and inode, releases the root reference,
+checks file size, and calls `btrfs_defrag_file()` for an eligible batch.
+On the EOF path it drops the inode reference and frees the request. |
+| 5.4 | Qualifying small writes reach `inode_should_defrag()` from
+`cow_file_range()` or `compress_file_range()`, then reach
+`btrfs_add_inode_defrag()`. Separately, `ftruncate()` on a writable
+regular file reaches `btrfs_setattr()` and `btrfs_setsize()`. An
+ordinary writer can therefore produce the required ordering on an
+`autodefrag` mount. |
+| 5.5 | Searching the Btrfs code for this flag found its setter in queue
+insertion, its two tests in the enqueue path, and its explicit clear in
+this worker. Inode allocation initializes `runtime_flags` to zero,
+confirming why eviction and reload restore eligibility. |
 
-### Phase 6 — Local applicability
+Sources are the [cleaner call site](/home/sasha/linux-cve/fs/btrfs/disk-
+io.c:1506), [small-write predicate](/home/sasha/linux-
+cve/fs/btrfs/inode.c:767), [VFS truncate path](/home/sasha/linux-
+cve/fs/open.c:164), [Btrfs size change](/home/sasha/linux-
+cve/fs/btrfs/inode.c:5371), and [inode
+initialization](/home/sasha/linux-cve/fs/btrfs/inode.c:8065).
+
+### Phase 6 — Local-tree applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138`. Its successful deletion path goes directly to
-`d_invalidate()` with the link count still positive. Its eviction
-function lacks the companion guard. [Deletion site](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4888) · [Eviction site](/home/sasha/linux-
-cve/fs/btrfs/inode.c:5645) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both upstream hunks with a 15-line offset each,
-including with the supplied 20 lines of context. No edits are needed. |
-| 6.3 Equivalent fix | Inspection of both function bodies and the path-
-limited history found no equivalent fix. The local source file matched
-`HEAD`. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, commit `1a0388846138`.
+The local worker starts `cur` at zero, checks EOF at line 245, and
+clears the flag at line 251. The bug is present. |
+| 6.2 | `git apply --check --index --verbose` succeeded with the
+upstream diff. No backport adjustment is needed. |
+| 6.3 | The file history and flag-use search found no equivalent fix.
+The original local functions also exhibited the stale flag in the
+focused test. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. Both changes are
-in Btrfs. The VFS and fsnotify code explain the effect but require no
-changes. |
-| 7.2 Activity | The latest 20 non-merge commits under `fs/btrfs`
-included recent inode, extent, qgroup, and deletion fixes. Blame and the
-original ioctl show that this particular omission is longstanding. |
+| 7.1 | **IMPORTANT**, filesystem-specific. The affected code implements
+Btrfs background defragmentation and is gated by the `autodefrag` mount
+option. |
+| 7.2 | The last 20 commits touching `fs/btrfs/` show active maintenance
+across defrag, inode handling, extent maps, and other areas. The blame
+history establishes that this particular ordering is longstanding. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Btrfs users deleting watched subvolumes,
-with a documented Syncthing case. The demonstrated configuration
-requires Btrfs and userspace inotify support. |
-| 8.2 Trigger and privileges | A watch persists across successful
-deletion of the subvolume root. No timing race was needed in either
-published account. An unprivileged user with sufficient directory
-permissions can use `rmdir()` on an empty subvolume. Unprivileged use of
-the destroy ioctl additionally requires `user_subvol_rm_allowed` and its
-permission checks. Frequency in deployed systems is unknown. [VFS
-permissions](/home/sasha/linux-cve/fs/namei.c:5493) · [Ioctl
-permissions](/home/sasha/linux-cve/fs/btrfs/ioctl.c:2406) |
-| 8.3 Severity | **MEDIUM.** The watcher misses the deletion event, and
-the deleted subvolume can remain pending cleanup for the lifetime of the
-watch. The evidence establishes a filesystem lifecycle defect. Neither
-the report nor the test describes a crash, corruption, or security
-impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
-restores observable behavior for a real workload. The decrement is
-confined to successful deletion, and the companion guard preserves
-whole-tree cleanup. The principal risk identified in review,
-decrementing a still-live subvolume during rename, was addressed before
-the final revision. |
+| 8.1 | Affected users are writers on Btrfs filesystems with
+`autodefrag` enabled. The failure follows an individual cached inode. |
+| 8.2 | The cleaner must observe size zero after the inode was queued.
+The effect becomes visible when the file receives another qualifying
+write while the same inode remains cached. A user with ordinary write
+access can reach both operations. Trigger frequency is unmeasured. |
+| 8.3 | **MEDIUM.** Automatic defragmentation silently stops accepting
+work for that inode. The code and test establish a persistent loss of
+requested functionality. They provide no evidence of data loss, a crash,
+or a security impact. |
+| 8.4 | **Moderate benefit, low regression risk.** The change restores
+future queueing without performing I/O on an empty file. The concrete
+trade-off is the redundant allocation and duplicate lookup possible when
+a new request overlaps the worker’s final iteration. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting is the matching defect in
-v7.3.6, an independent application-level report, the author’s before-
-and-after test, subsystem review, and a clean application of both hunks.
-The limiting factors are the filesystem-specific scope and the lack of a
-local runtime test. The available evidence does not establish how many
-installations are affected.
+**9.1 Record:** The evidence for backporting is the verified local
+failure, a successful before-and-after test, subsystem review, and a
+clean one-function patch. Weighing against it are the limited population
+and possible redundant enqueue work. Production incidence and full
+mounted-filesystem behavior were not independently measured.
 
-**9.2 Record:** The local stable rules accept a demonstrated bug that
-bothers users. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.2 Record:** I applied the criteria in the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** The local VFS predicate
-explains the failure. The author demonstrated the corrected event and
-completed cleanup. |
-| 2. Real user-facing bug | **PASS.** Independently reported with
-Syncthing and reproduced with `inotifywait`. |
-| 3. Important issue | **PASS.** A persistent watch can prevent deleted-
-subvolume cleanup and deprive the watcher of its deletion event. |
-| 4. Small and contained | **PASS.** Nine additions in two functions in
-one file. |
-| 5. No new feature or API | **PASS.** Uses existing inode accounting,
-notification, and cleanup interfaces. |
-| 6. Applies to this tree | **PASS.** Both hunks passed the local
-applicability check without adjustment. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The focused test exercised the
+actual worker and enqueue functions before and after the change. Kernel
+services were stubbed. |
+| Fixes a real user-affecting bug | PASS | The old code rejected the
+next enqueue for a rewritten inode. The patched code accepted it. |
+| Important enough for stable | PASS | An explicitly enabled filesystem
+service silently stops processing a file across later writes. The
+failure persists for the cached inode’s lifetime. |
+| Small and contained | PASS | One function, +10/−1, one executable
+statement moved. |
+| No new feature or API | PASS | The patch changes the placement of an
+existing runtime-flag clear. |
+| Applies to this checkout | PASS | The unmodified upstream diff passed
+the index and worktree applicability check. |
 
 **9.3 Record:** No exception category applies. This qualifies as a
-filesystem correctness fix.
+functional bug fix.
 
-**9.4 Record:** Take the complete two-hunk commit for v7.3.6. The
-eviction guard is part of the fix.
+**9.4 Record:** The persistent loss of autodefrag for a rewritten file
+outweighs the small, verified enqueue overhead on an overlapping
+request.
 
 ### Verification
 
-- **Phase 1.** Located the exact non-merge commit in `origin/master`,
-  read its full message and trailers, and matched its before/after blob
-  IDs to the supplied diff. The older local `master` lookup had returned
-  no candidate.
-- **Phase 2.** Inspected the full upstream diff, `--numstat`, and both
-  local function bodies. Confirmed nine additions, the success
-  condition, the two-part eviction predicate, and common cleanup. `git
-  diff --check` passed.
-- **Phase 3.** Ran bounded blame on both changed regions, inspected the
-  original destroy ioctl and historical VFS link-count check, and tested
-  release-tag and `HEAD` ancestry. Checked path-limited file, function,
-  and author history plus `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct WebFetch
-  failed and direct HTTP GET returned 403. Recovered and read the patch
-  and report threads through `b4` and `lei`. Compared v3 against the
-  commit after their patch IDs differed and verified the sole changed
-  addition was comment wording. Confirmed the stable archive returned
-  “No results found” for the targeted searches and returned messages for
-  a control query.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace ioctl dispatch, `rmdir`, inode locking,
-  dentry teardown, mark pinning and removal, VFS eviction, and Btrfs
-  dead-root cleanup. An initial search included a nonexistent
-  `fs/notify/inode_mark.c` path. The relevant implementation was
-  verified in `fs/notify/mark.c` and `fs/notify/fsnotify.c`.
-- **Phase 6.** Verified the tag, `HEAD`, Makefile version, candidate
-  ancestry, clean target file, and absence of both changes. Ran read-
-  only application checks at standard and 20-line context. Both passed.
-- **Phase 7.** Checked subsystem ownership, filesystem scope, and the
-  latest 20 non-merge Btrfs commits in this tree.
-- **Phase 8.** Checked Btrfs and inotify configuration, ioctl privilege
-  and mount-option checks, and VFS `rmdir()` permissions. The severity
-  assessment uses the observed missing events and delayed cleanup.
-- **Phase 9.** Read the checkout’s stable rules and checked all six
-  criteria. **Unverified locally:** no patched runtime or build test was
-  performed. The workspace `.config` disables Btrfs and the running
-  kernel differs from the target. Runtime evidence comes from the
-  published report and author test.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the Makefile, `git describe HEAD`, commit metadata, body, and
+trailers. A path-limited search on local `master` returned no match. The
+same search on `origin/master` identified `b5af0db0ede2`; ancestry
+confirmed it is in mainline. |
+| 2 | Compared the commit’s full diff, stat, and numstat against the
+local worker. Read the picker, enqueue logic, duplicate handling, and
+`rb_find_add()` implementation. |
+| 3 | Blamed the local worker and its predecessor in `fs/btrfs/file.c`.
+Inspected `b204e5c7d4dc`, `6e3df18ba7e8`, and `26fbac2517fc`. Ancestry
+checks placed the introduction after v5.17-rc5 and in v5.17-rc6 and
+local `HEAD`. Checked file, function, and author history with path
+limits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both archived
+messages. Direct web and Atom requests failed. The b4 archive client
+recovered the thread and Btrfs search results. Stable-list queries
+returned HTTP 404, the client’s documented no-match response. |
+| 5 | With no semcode tool available, searched the local source for
+callers, callees, mount-option handling, truncate permission checks,
+flag references, and inode initialization. Traced the cleaner,
+writeback, and truncate paths. |
+| 6 | Compared the candidate parent with `HEAD`, searched local history
+for a related fix, checked patch application against the index and
+worktree, and confirmed `fs/btrfs/defrag.c` remained unmodified. |
+| 7 | Read the Btrfs `MAINTAINERS` entry, Kconfig/build wiring, and the
+last 20 subsystem commits. |
+| 8 | Compiled the local and patched worker and queue functions into a
+standalone harness. At zero size, both versions made zero defrag calls.
+Only the patched version accepted the subsequent enqueue. A nonempty
+control passed on both. An enqueue during a batch retained one queued
+record on both and showed the extra allocation and free on the patched
+version. |
+| 9 | Checked the local stable rules against the diff, review,
+applicability check, and test. **Unverified:** a mounted-kernel
+integration run, production frequency, and the number of affected users.
+|
 
 **YES**
 
- fs/btrfs/inode.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/btrfs/defrag.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 4498cf3994fbc..705e6b0635c96 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -4870,6 +4870,7 @@ int btrfs_delete_subvolume(struct btrfs_inode *dir, struct dentry *dentry)
- out_up_write:
- 	up_write(&fs_info->subvol_sem);
- 	if (!ret) {
-+		drop_nlink(inode);
- 		d_invalidate(dentry);
- 		btrfs_prune_dentries(dest);
- 		ASSERT(dest->send_in_progress == 0);
-@@ -5629,6 +5630,14 @@ void btrfs_evict_inode(struct inode *inode)
- 	if (is_bad_inode(inode))
- 		goto out;
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 70f1d7d78c437..228e3456bdb81 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -242,13 +242,22 @@ static int btrfs_run_defrag_inode(struct btrfs_fs_info *fs_info,
+ 		goto cleanup;
+ 	}
  
 +	/*
-+	 * For a deleted subvolume we drop the link count to 0 and we don't need
-+	 * to truncate items in its btree (which is dropped all at once).
++	 * Clear the flag right away. On the first iteration (cur == 0) if the
++	 * inode happened to have been truncated to 0 after it was added to
++	 * autodefrag and before we were called, then we need to clear the flag,
++	 * otherwise if writes are done to the inode we won't be able to add it
++	 * to autodefrag again (unless the inode is evicted, loaded again, and
++	 * small writes to it happen again).
 +	 */
-+	if (btrfs_ino(BTRFS_I(inode)) == BTRFS_FIRST_FREE_OBJECTID &&
-+	    btrfs_root_refs(&root->root_item) == 0)
-+		goto out;
++	clear_bit(BTRFS_INODE_IN_DEFRAG, &inode->runtime_flags);
 +
- 	if (test_bit(BTRFS_FS_LOG_RECOVERING, &fs_info->flags))
- 		goto out;
+ 	if (cur >= i_size_read(&inode->vfs_inode)) {
+ 		iput(&inode->vfs_inode);
+ 		goto cleanup;
+ 	}
  
+ 	/* Do a chunk of defrag */
+-	clear_bit(BTRFS_INODE_IN_DEFRAG, &inode->runtime_flags);
+ 	memset(&range, 0, sizeof(range));
+ 	range.len = (u64)-1;
+ 	range.start = cur;
 -- 
 2.53.0
 

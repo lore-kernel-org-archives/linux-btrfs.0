@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843359;
-	b=1TEqPSAyANJoyx0Se7KPzJm3FdrYuhLs+0OAbgVM8BNc1FdV7KCbcac/s5+hf6ZBdCqI
-	 SSC8KhKG2VqtIt7CI2WTL7N7l3/mLxPgQfgem4lXsBlq35kLftpolkoTZrAGsmkXVjYgg
-	 5XQOYnn+Nt13kjFyT6/YaCHo/HWbbo9dbK/xhwZlXN7OnFr49HWjx6zDA1BUHPKMulXOU
-	 Fk0j3v40U0oLn+ShSOvUaGdgx6yvkHBP0fVfp1Jsh53MnfJMR+fl2mmI7wTx1gRnZHi2/
-	 N9XXWSc7j3JTcdOkEgc+oF6wROQXJaD7puUD2y4ULBIk9qpjrRQ3+JoIiLGe/h9GI9A==
+	t=1797843974;
+	b=zmyCBNVBEEmEdOlGdvdbebgm0ddTjnZZiulYsjcSNmxoLFf9IY8zEXW8csY3eOvuW0tV
+	 +8jaBkeoqs/NdGOzOLS1XvmJgMZuzqILFZG2IpMsxrNIGHnU5rd8zUjVHuL9neuURKz9O
+	 RD9ztxhlOLBtEvvhXamgoagefMRcVBhKml4P9DPr6hVcuSO+5TYBcotxsAe8Mo9+yWo4T
+	 clynMoSHjTLX+IeH/GK1L3R+yoiPIx/ixJN76dEyFeJsGkBhOMQ1pf7qNRVbD1eEtUHB6
+	 YKdfXRxgb06n3ojadUqxpwuYmKK4MtjPQlNXILu1GU+tHSzWyt/8slou4teabYmoteg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5TOyZ/20+gOQu/fx4hM/MflHUciMa2G12pm0KwRBEUM=;
-	b=sAwAIkHVitlQ+L3uul/2KGqFkfU9ybVlYqMZfoBeFku8IADtiqhBQOfjp/6Jn6T0rN16
-	 Ks2TI1CPrR86ULpU2O/YE7qdKxz/+jJ6cPg0M61OnXea0kiMlMBEnVJHvb6yC9MLU3vZt
-	 l3s6agtjgqtZT5rIutNo13K5VL0pIHEhXuw9uW09olI16N1IUE2IgB9QxDFef5C9dyf0C
-	 vABOdzSyGyiHyVv2p9W9I3wpcnlZ28XG6VIPdUq1IotYS6jOw3D/p1447ZGtzQfMQXcOQ
-	 o/oTuCEw24tJ2Aljme0MzYhhALGFuBL1YiKKymOAzpvha4ubgyw+1NCPu+u7mPwGH6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843974;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=6cVFtoOn13bSTEglp3z+uBRsLrOLZYLoc0FGdOlLOE8=;
+	b=2GxjFbBKJ3ILWp+Lhxbs+rxV41BY9jQ04NhdbrrQ54E794omilQyM2S7s2YVtOBwoZ+o
+	 zmYwEYAp0HLmCIXbxwe36F8LP2JNGNJs7tjL1EHNRnso6FhBacD1VHV3f5yjU13ryLd73
+	 bp6YIc7r5E8XRf6ETYdG87wY8UCAtdHlmDY/CGD93nVBtl67W3kTJPyAiWLlEyXKHCh1r
+	 KchUqCIIV0+Z3TpiKfonnRpQZoSHW4Es5m4Ac/GteVzjPuoGdSCkX4rCR6J+0Wz3E0FJn
+	 7eS7guz403Eyaob9zSzkWFAjWt4vOUEdby4KfgugvphfW5Qjw66sgwQ0xYyxY2OR/1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PenbXGL/";
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="cQn/zmRl";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="cQn/zmRl";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA42606A31A
-	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 08:55:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E871E606A31A
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 09:06:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E871E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PenbXGL/
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c530a7692bcso564851566b.2
-        for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 00:55:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797843357; x=1798448157; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5TOyZ/20+gOQu/fx4hM/MflHUciMa2G12pm0KwRBEUM=;
-        b=PenbXGL/PYMHqIFw92kf2Jy1JfzvhGJRIvEPg8xSAecMwfmx676M7iGdR9atmBae8y
-         FcJzpLu/AnMBS7m4gpzVDkOc67LvlKW2gbDqz6VAcR9WUyRO0a3D+lClp8DGlA2oZveH
-         EFBmx9aeEJk1Db8dRHFMTYTnGec6iiuAziI3skhjrUd/zKehZWKMZaPOy3p9xcHBm8sY
-         5h6GCfQxSm3Fy22Yy+gYLUH3FZxUVk9mpv94CDT+zCiFzwqhxBhqur/o46/V/KS+PvpR
-         OAN7MSQFuFkqDb2DtJc8s8k84nUqvdYZVaoJEDimFyXrEzHm+SHepWe7G9Dir7+d/nwM
-         +Vvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843357; x=1798448157;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5TOyZ/20+gOQu/fx4hM/MflHUciMa2G12pm0KwRBEUM=;
-        b=2df72OmduqhVpbYMx/Ck/eCgB+pEpznboNNojKC6LOsMjfCR0JaVXl4hC0tHTCvzzq
-         6mQlNEmlWb66izgsFCL28Jh5UHeucq4LNC4G2HKjXnDLRuuJ20MTmS7fpkvKkz8U7zh/
-         t27yXs+Rv3TkcVDWBr5d6UFeUkP9HDI8n6tE/1FbrOvmvYKaXCTYCQEkVLfr3btBaWnv
-         LWjbIBEiACqQOxv6eFl5w/dakSfo4NG3Wo2kvpPiQXw03PcfSmMItS0VZumqUgMHVE0h
-         2LiFb8Ncl//f+XMi3waQFQM4U0PcSkjiloN3uH2G51Esm73WBAQNMeunF3Ih3mn9YZng
-         lFNA==
-X-Gm-Message-State: AB4q+uFX1LtPA2IKK7TgX1QaXfsSAEkitHbfULqB1h6BcVT8MeAlGnPC
-	rwCq6gNwiZheUymkYbPJDlZVNUqWhnDghxectqXItsqwIyhUFKMv0BkV9vDVIQ==
-X-Gm-Gg: AZFdTZfsAokc0w1qhGRz+94z7JR3ylfej3XzO/L+y1Z8ADXau2tHwv2PovfoO8WEvP8
-	FiyNXp5xU+z6D/9qOyrUzCooVonEk1rGcOV6iZ7+zzYJB6oCjXjCkTOhs4/fRoe0WDj7JFooOEz
-	VwuJNv+Ee9kmA8p8lp+YQl/1wmjSSUXUs4SeNKLT61SVGFEU6fZ3hrH4epwEmla1j0jH5sZjnW1
-	+ieVNpJQ9E4c3lyM03HxAwyeDXaqCDtXpOMtYbBCtp4Ef+pH1a2+bthh7nL108k4Y22EtI0n5dP
-	skQqMwKowLgrH0zcW2nNTKuKy/YLAzKpnRJptbk1GlmTTo1DPrunxyAMCue7xzMboHpV6vWHExw
-	HMVuQuU2RG8vSVGf0nxbgqDlW8SuDLqYoWrW9kBZCRYBbzR2fnJOiFuYXVaj4ksD7yV9OieV+Ro
-	mPhzBastRisBM3rJuEz+S0KP3WZQEcH6rwlmQLynpfmfl+0sZNwkmHS2mZ8l3Ri8AvlrSCOE+Cm
-	kvh70Br1uoNeteYFJlkkBBigQzCZMmdDlib4PLcDsdn0iTJVjtGhwVoxnaB7BLlMHmO8JXZn1dr
-	ppX+7QLzdSXM0JWCeTxZI1CRRmxiN/41f7qXmFFNI14c3rcjvmKKaHo2B1AKBmxmRyt00WamofY
-	G7sJibuJ+saqN3cimeYXN9d4cnEu9L9HbixQ0S6JBxSelmvU=
-X-Received: by 2002:a17:907:3e8c:b0:c56:c70a:7fcc with SMTP id a640c23a62f3a-c599c6558d3mr384374466b.15.1797843357174;
-        Mon, 21 Dec 2026 00:55:57 -0800 (PST)
-Received: from localhost.localdomain (host-188-122-3-146.finemedia.com.pl. [188.122.3.146])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e45sm159645266b.4.2026.12.21.00.55.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:55:56 -0800 (PST)
-From: Kyrylo Biryuk <illofspeed@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cQn/zmRl;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cQn/zmRl
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BE2C322CEB
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 09:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797843966; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=6cVFtoOn13bSTEglp3z+uBRsLrOLZYLoc0FGdOlLOE8=;
+	b=cQn/zmRl7EkjK5lFw1fejwFpspoq38ScEKXgcLBqBOtnSYBflW2s4b/KK7d6cSJUEClTzd
+	fyee8DFjCxoAgVwu3+XafK+zZI6QxGBzdB9crEJKnVDH+sT6U5hE48Q74IHskDo4VZYtgI
+	dfzuu2/FNCiQ3Bt8EowFkHbXeVSan8U=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797843966; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=6cVFtoOn13bSTEglp3z+uBRsLrOLZYLoc0FGdOlLOE8=;
+	b=cQn/zmRl7EkjK5lFw1fejwFpspoq38ScEKXgcLBqBOtnSYBflW2s4b/KK7d6cSJUEClTzd
+	fyee8DFjCxoAgVwu3+XafK+zZI6QxGBzdB9crEJKnVDH+sT6U5hE48Q74IHskDo4VZYtgI
+	dfzuu2/FNCiQ3Bt8EowFkHbXeVSan8U=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4BAD134B1
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 09:06:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id dEoNBfrrKGuxYwAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 09:06:02 +0000
+From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Subject: [PATCH] btrfs: zoned: fix race when pivoting the active metadata block group
-Date: Mon, 21 Dec 2026 09:55:55 +0100
-Message-ID: <20261221085439.mp-90865885@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH v2] btrfs: tree-checker: add size check for btrfs_dev_replace_item
+Date: Mon, 21 Dec 2026 19:35:44 +1030
+Message-ID: <343e25636aa8bef759ff1d82adb996a77bec7a8e.1797843899.git.wqu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -94,356 +85,195 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
-check_bg_is_active() drops zoned_meta_io_lock while it waits for the
-writeback of the tracked active metadata (or system) block group and
-attempts to finish it. After retaking the lock, it clears *active_bg
-only if it still points to that block group, activates the block group
-it wants to write to, and asserts that *active_bg is NULL before taking
-it over.
+Since the introduction of the structure in commit a2bff64025d7 ("Btrfs:
+introduce a btrfs_dev_replace_item type"), its size has never changed,
+despite a comment mentioning it can be expanded.
 
-btree_writepages() can run in several contexts at the same time (the
-flusher, transaction commits, relocation), and each of them takes
-zoned_meta_io_lock on its own. While the lock is dropped, another writer
-can pivot away from the same block group and make a third block group
-the active one. The first writer then finds *active_bg pointing to that
-block group and trips the assertion, here in fstests generic/127 on
-zoned null_blk with btrfs for-next
-(github.com/btrfs/linux 25ded2c60db9):
+Add new checks to dev replace items:
 
-  assertion failed: *active_bg == NULL, in fs/btrfs/zoned.c:2257
-  kernel BUG at fs/btrfs/zoned.c:2257!
-  Workqueue: writeback wb_workfn (flush-btrfs-6)
-  RIP: 0010:btrfs_check_meta_write_pointer.cold+0x1f/0x21 [btrfs]
-  Call Trace:
-   write_meta_extent_buffer+0x22/0x80 [btrfs]
-   btree_writepages+0x172/0x5b0 [btrfs]
-   do_writepages+0xd0/0x170
-   __writeback_single_inode+0x57/0x620
-   writeback_sb_inodes+0x262/0x880
-   __writeback_inodes_wb+0x4c/0xf0
-   wb_writeback+0x21b/0x450
-   wb_workfn+0x435/0x560
+- Key objectid/offset check
+  Both should be zero.
 
-The assertion needs CONFIG_BTRFS_ASSERT. Without it, the code would
-overwrite *active_bg, which would leak the reference held for the other
-block group and could leave that block group active but no longer
-tracked, so that no later pivot would finish it. That effect was not
-observed.
+- Item size check
+  The structure size has never changed. So the item size should always
+  be a fixed value.
 
-The writer also does not hold its own reference to the block group it
-pivots away from: once another writer has dropped the *active_bg
-reference, the block group could go away while it is still being waited
-on and finished. This was not observed either.
+  This will also replace two existing runtime checks, so runtime callers
+  can just use ASSERT() to compare the size.
 
-Take a reference on the block group for the duration of the pivot, and
-if another writer has set *active_bg while the lock was dropped, start
-over from that state. Before that, check that the extent buffer was not
-written in the meantime: another writer may have activated our block
-group, written the extent buffer and even finished the block group,
-which must then not be activated again. Return false in that case, so
-the caller skips the extent buffer with -EBUSY. A restart only happens
-after another writer completed a pivot while the lock was released, so
-each restart follows progress made by another writer.
+  For future expansion, one should introduce a dedicated incompatible bit.
 
-For a transaction commit, starting over in check_bg_is_active() is not
-enough. btree_writepages() flushes the active block groups before its
-walk, so that a commit can pivot away from them. A block group that
-another writer made active while the lock was released, for this or an
-earlier extent buffer, was not covered by that flush and usually still
-has dirty extent buffers. The commit cannot pivot away from a block
-group with unsent IO, so it gets -EAGAIN and the transaction is aborted.
-
-On -EAGAIN, flush the currently tracked metadata and system block
-groups again. Retry if the flush submitted metadata or the tracked
-groups changed. Stop if neither happened. This recovers when the
-earlier flush missed dirty buffers. A zone finish already in progress
-in another writer is waited for by do_zone_finish() itself, not by this
-retry. In the generic/127 runs below, the patch without this retry
-(only its zoned.c part) aborted the transaction with -EAGAIN in 10 of
-10 runs, in 23 of 50 passes; with the retry, in none.
-
-The retry is not limited by a count, because giving up aborts the
-transaction. It is only repeated after progress: the flush submitted at
-least one extent buffer, which moves the write pointer of a tracked
-block group forward, or another writer changed the tracked block
-groups, which takes a pivot or an activation of its own and can only
-happen while this writer has released zoned_meta_io_lock. When neither
-happened, the loop ends and -EAGAIN is returned as before. This is an
-argument from the code, not a proof that the loop ends.
-
-Tested on btrfs for-next (github.com/btrfs/linux 25ded2c60db9, 7.4-rc7)
-in a VM, with a debug kernel with lockdep and BTRFS_ASSERT, in fstests
-generic/127 on a fresh zoned null_blk device (8 GiB, 64 MiB zones, 14
-max active zones, -m dup), up to five passes of the test per run, ten
-runs per kernel. Without this patch all 10 runs crashed at the
-assertion, 7 of them in the first pass; an earlier round on the same
-base crashed in 5 of 5. With this patch none of the 10 runs crashed and
-all 50 passes were run. 3 of the 50 passes failed with a transaction
-abort with -ENOSPC in btrfs_finish_one_ordered(), which this patch does
-not address. Without the patch only 5 passes completed before the crash,
-none with this abort, so these runs cannot show whether it also happens
-there.
-
-The analysis, the patch and this message were drafted with LLM
-assistants (Claude; reviews by Gemini, GPT and Codex). I reviewed the
-change and checked the test results against the logs.
-
-Fixes: 13bb483d32ab ("btrfs: zoned: activate metadata block group on write time")
-Cc: stable@vger.kernel.org # 6.6+
-Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
-Base: btrfs for-next of github.com/btrfs/linux, 25ded2c60db9
-(2026-12-18, 7.4-rc7), debug kernel with lockdep and BTRFS_ASSERT,
-zoned null_blk in a VM, not hardware. All arms of a round on one build,
-btrfs.ko swapped per arm.
-  generic/127, fresh device, up to 5 passes per run, 10 runs per arm:
-      unpatched         10 of 10 runs crash at zoned.c:2257, in pass
-                        1 (7 runs), 2 (2 runs) or 4 (1 run)
-      this patch        0 of 10 runs crash; 3 of 50 passes end in a
-                        -ENOSPC transaction abort; no lockdep report
-      this patch without the btree_writepages() retry (separate build
-      of the same tree, later round)
-                        0 of 10 runs crash; 10 of 10 runs and 23 of 50
-                        passes end in a -EAGAIN transaction abort
-      this patch with "btrfs: skip chunk allocation flush states when
-      the space info is full" and "btrfs: zoned: reserve the data
-      relocation block group after log replay"
-                        0 of 10 runs crash; 1 of 50 passes ends in a
-                        -ENOSPC transaction abort
-  fstests quick on zoned null_blk, 2 runs unpatched and 2 with all
-  three patches: 38 of 947 fail in every run (447 not run), the same
-  tests except that generic/263 fails only in the first unpatched run
-  and generic/615 in the other three; no lockdep report. generic/449,
-  5 runs with all three patches: all pass.
-On the for-next of 2026-12-08 (d175eb4783a2), generic/127 crashed in 10
-of 10 runs unpatched and in none of 20 runs with this patch.
+Changelog:
+v2:
+- Remove the dead check for smaller replace item in
+  btrfs_run_dev_replace()
+  Since we have no history of smaller dev replace item, and all replace
+  item size is already checked by tree-checker, we should never need to
+  delete the old item.
 
-The retry relies on the flush of the active block groups at the start of
-btree_writepages() (flush_active_meta_bg()). v6.6, v6.12 and v6.18 were
-released without it. 6.18.y has it by now, and this patch applies to
-v6.18.64 and v7.3.6 with line offsets only (not built or tested there).
-I have not checked 6.6.y and 6.12.y. Where it does not apply, I will
-send a backport.
+  Replace the whole block with a simple ASSERT().
 
-Related postings:
-- "[REF 3/3] btrfs: zoned: finish active block groups when metadata
-  activation fails" <20261206161017.50644-4-waautomata@gmail.com>
-  (2026-12-06) also holds a reference on the block group across the
-  unlock and starts over after the pivot (item 5 of its message). It
-  does not check whether the extent buffer was written while the lock
-  was released, and it does not retry the btree_writepages() walk of a
-  commit after -EAGAIN. It also changes how block groups are finished
-  when an activation fails, which this patch does not touch.
-- Three patches of Johannes Thumshirn's v8 series change the same code:
-  "[v8 08/27] btrfs: zoned: only take the metadata IO lock for append
-  only block groups"
-  <20261125102956.266389-9-johannes.thumshirn@wdc.com>,
-  "[v8 11/27] btrfs: zoned: use plain mutex lock in check_bg_is_active"
-  <20261125102956.266389-12-johannes.thumshirn@wdc.com> and
-  "[v8 13/27] btrfs: zoned: remove btrfs_zoned_meta_io_(un)lock"
-  <20261125102956.266389-14-johannes.thumshirn@wdc.com>.
-  08/27 adds a flush_active_meta_bgs() of its own. If they go in first,
-  this patch needs a rebase, which I will send.
+- Update the commit message about the compatibility change in the future
+  It will require an incompatible flag instead of compatible one.
+---
+ fs/btrfs/dev-replace.c          | 35 +++++----------------------------
+ fs/btrfs/tree-checker.c         | 24 ++++++++++++++++++++++
+ include/uapi/linux/btrfs_tree.h |  6 ++++--
+ 3 files changed, 33 insertions(+), 32 deletions(-)
 
- fs/btrfs/extent_io.c | 80 +++++++++++++++++++++++++++++++++++++++-----
- fs/btrfs/extent_io.h |  8 +++++
- fs/btrfs/zoned.c     | 28 +++++++++++++++-
- 3 files changed, 107 insertions(+), 9 deletions(-)
-
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index 37ef5aa3d..f0e501560 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -2575,6 +2575,7 @@ static int write_meta_extent_buffer(struct btrfs_eb_write_context *ctx,
- 		btrfs_schedule_zone_finish_bg(ctx->zoned_bg, eb);
- 		ctx->zoned_bg->meta_write_pointer += eb->len;
+diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
+index d666862f3623..a7aad9fea42f 100644
+--- a/fs/btrfs/dev-replace.c
++++ b/fs/btrfs/dev-replace.c
+@@ -94,7 +94,6 @@ int btrfs_init_dev_replace(struct btrfs_fs_info *fs_info)
+ 	key.offset = 0;
+ 	ret = btrfs_search_slot(NULL, dev_root, &key, path, 0, 0);
+ 	if (ret) {
+-no_valid_dev_replace_entry_found:
+ 		/*
+ 		 * We don't have a replace item or it's corrupted.  If there is
+ 		 * a replace target, fail the mount.
+@@ -127,12 +126,7 @@ int btrfs_init_dev_replace(struct btrfs_fs_info *fs_info)
+ 	item_size = btrfs_item_size(eb, slot);
+ 	ptr = btrfs_item_ptr(eb, slot, struct btrfs_dev_replace_item);
+ 
+-	if (item_size != sizeof(struct btrfs_dev_replace_item)) {
+-		btrfs_warn(fs_info,
+-			"dev_replace entry found has unexpected size, ignore entry");
+-		goto no_valid_dev_replace_entry_found;
+-	}
+-
++	ASSERT(item_size == sizeof(struct btrfs_dev_replace_item));
+ 	src_devid = btrfs_dev_replace_src_devid(eb, ptr);
+ 	dev_replace->cont_reading_from_srcdev_mode =
+ 		btrfs_dev_replace_cont_reading_from_srcdev_mode(eb, ptr);
+@@ -369,7 +363,7 @@ int btrfs_run_dev_replace(struct btrfs_trans_handle *trans)
+ 	if (!path)
+ 		return -ENOMEM;
+ 
+-	ret = btrfs_search_slot(trans, dev_root, &key, path, -1, 1);
++	ret = btrfs_search_slot(trans, dev_root, &key, path, 0, 1);
+ 	if (ret < 0) {
+ 		btrfs_warn(fs_info,
+ 			   "error %d while searching for dev_replace item!",
+@@ -377,28 +371,9 @@ int btrfs_run_dev_replace(struct btrfs_trans_handle *trans)
+ 		return ret;
  	}
-+	ctx->submitted = true;
- 	write_one_eb(eb, wbc);
+ 
+-	if (ret == 0 &&
+-	    btrfs_item_size(path->nodes[0], path->slots[0]) < sizeof(*ptr)) {
+-		/*
+-		 * need to delete old one and insert a new one.
+-		 * Since no attempt is made to recover any old state, if the
+-		 * dev_replace state is 'running', the data on the target
+-		 * drive is lost.
+-		 * It would be possible to recover the state: just make sure
+-		 * that the beginning of the item is never changed and always
+-		 * contains all the essential information. Then read this
+-		 * minimal set of information and use it as a base for the
+-		 * new state.
+-		 */
+-		ret = btrfs_del_item(trans, dev_root, path);
+-		if (ret != 0) {
+-			btrfs_warn(fs_info,
+-				   "delete too small dev_replace item failed %d!",
+-				   ret);
+-			return ret;
+-		}
+-		ret = 1;
+-	}
++	if (ret == 0)
++		ASSERT(btrfs_item_size(path->nodes[0], path->slots[0]) ==
++		       sizeof(*ptr));
+ 
+ 	if (ret == 1) {
+ 		/* need to insert a new item */
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index 6ad9fbe7bfdd..07f51cd2f300 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -2524,6 +2524,27 @@ static int check_free_space_bitmap(struct extent_buffer *leaf,
  	return 0;
  }
-@@ -2626,6 +2627,52 @@ static void flush_active_meta_bg(struct address_space *mapping,
+ 
++static int check_replace_item(struct extent_buffer *leaf,
++			      struct btrfs_key *key, int slot)
++{
++	struct btrfs_dev_replace_item *ri;
++
++	if (unlikely(key->objectid != 0 || key->offset != 0)) {
++		generic_err(leaf, slot,
++	"invalid key objectid/offset, has objectid %llu offset %llu expect 0/0",
++			    key->objectid, key->offset);
++		return -EUCLEAN;
++	}
++
++	if (unlikely(btrfs_item_size(leaf, slot) != sizeof(*ri))) {
++		generic_err(leaf, slot,
++		"invalid item size for dev replace item, has %u expect %zu",
++			    btrfs_item_size(leaf, slot), sizeof(*ri));
++		return -EUCLEAN;
++	}
++	return 0;
++}
++
+ /*
+  * Common point to switch the item-specific validation.
+  */
+@@ -2612,6 +2633,9 @@ static enum btrfs_tree_block_status check_leaf_item(struct extent_buffer *leaf,
+ 	case BTRFS_REMAP_BACKREF_KEY:
+ 		ret = check_remap_key(leaf, key, slot);
+ 		break;
++	case BTRFS_DEV_REPLACE_KEY:
++		ret = check_replace_item(leaf, key, slot);
++		break;
  	}
- }
  
-+static void put_flushed_meta_bgs(struct btrfs_eb_write_context *ctx)
-+{
-+	if (ctx->flushed_meta_bg)
-+		btrfs_put_block_group(ctx->flushed_meta_bg);
-+	if (ctx->flushed_system_bg)
-+		btrfs_put_block_group(ctx->flushed_system_bg);
-+	ctx->flushed_meta_bg = NULL;
-+	ctx->flushed_system_bg = NULL;
-+}
-+
-+/*
-+ * Flush the active metadata and system block groups, and remember them, so
-+ * active_meta_bgs_changed() can tell whether another writer changed them while
-+ * zoned_meta_io_lock was released.
-+ *
-+ * Return: true if any extent buffer was submitted for writeback.
-+ */
-+static bool flush_active_meta_bgs(struct address_space *mapping,
-+				  struct writeback_control *wbc,
-+				  struct btrfs_eb_write_context *ctx)
-+{
-+	struct btrfs_fs_info *fs_info = inode_to_fs_info(mapping->host);
-+
-+	put_flushed_meta_bgs(ctx);
-+	ctx->flushed_meta_bg = fs_info->active_meta_bg;
-+	ctx->flushed_system_bg = fs_info->active_system_bg;
-+	if (ctx->flushed_meta_bg)
-+		btrfs_get_block_group(ctx->flushed_meta_bg);
-+	if (ctx->flushed_system_bg)
-+		btrfs_get_block_group(ctx->flushed_system_bg);
-+
-+	ctx->submitted = false;
-+	if (ctx->flushed_meta_bg)
-+		flush_active_meta_bg(mapping, wbc, ctx, ctx->flushed_meta_bg);
-+	if (ctx->flushed_system_bg)
-+		flush_active_meta_bg(mapping, wbc, ctx, ctx->flushed_system_bg);
-+	return ctx->submitted;
-+}
-+
-+static bool active_meta_bgs_changed(const struct btrfs_fs_info *fs_info,
-+				    const struct btrfs_eb_write_context *ctx)
-+{
-+	return ctx->flushed_meta_bg != fs_info->active_meta_bg ||
-+	       ctx->flushed_system_bg != fs_info->active_system_bg;
-+}
-+
- int btree_writepages(struct address_space *mapping, struct writeback_control *wbc)
- {
- 	struct btrfs_eb_write_context ctx = { .wbc = wbc };
-@@ -2669,14 +2716,8 @@ int btree_writepages(struct address_space *mapping, struct writeback_control *wb
- 	 * transaction commit with -EAGAIN.
+ 	if (unlikely(ret))
+diff --git a/include/uapi/linux/btrfs_tree.h b/include/uapi/linux/btrfs_tree.h
+index 47ee52859b45..28229a19ee24 100644
+--- a/include/uapi/linux/btrfs_tree.h
++++ b/include/uapi/linux/btrfs_tree.h
+@@ -1144,8 +1144,10 @@ struct btrfs_dev_stats_item {
+ 
+ struct btrfs_dev_replace_item {
+ 	/*
+-	 * grow this item struct at the end for future enhancements and keep
+-	 * the existing values unchanged
++	 * Grow this item struct at the end for future enhancements and keep
++	 * the existing values unchanged.
++	 * A new flag is required to expand the structure, otherwise larger
++	 * item will be rejected by tree-checker.
  	 */
- 	if (btrfs_is_zoned(fs_info) && wbc->sync_mode == WB_SYNC_ALL &&
--	    !wbc->for_sync) {
--		if (fs_info->active_meta_bg)
--			flush_active_meta_bg(mapping, wbc, &ctx,
--					     fs_info->active_meta_bg);
--		if (fs_info->active_system_bg)
--			flush_active_meta_bg(mapping, wbc, &ctx,
--					     fs_info->active_system_bg);
--	}
-+	    !wbc->for_sync)
-+		flush_active_meta_bgs(mapping, wbc, &ctx);
- retry:
- 	if (wbc->sync_mode == WB_SYNC_ALL)
- 		buffer_tree_tag_for_writeback(fs_info, index, end);
-@@ -2688,6 +2729,28 @@ int btree_writepages(struct address_space *mapping, struct writeback_control *wb
- 			ctx.eb = eb;
- 
- 			ret = write_meta_extent_buffer(&ctx, wbc);
-+			/*
-+			 * Zoned: the active block groups may have dirty extent
-+			 * buffers that the flush above did not cover, e.g. when
-+			 * another writer made another block group active while
-+			 * zoned_meta_io_lock was released, here or for an earlier
-+			 * extent buffer. A transaction commit cannot pivot away
-+			 * from such a block group and gets -EAGAIN. Flush the
-+			 * active block groups again and retry if the flush
-+			 * submitted an extent buffer or they changed. Stop if
-+			 * neither happened. This does not wait for a zone finish
-+			 * that another writer has in progress.
-+			 */
-+			while (ret == -EAGAIN) {
-+				bool changed = active_meta_bgs_changed(fs_info, &ctx);
-+				bool submitted = flush_active_meta_bgs(mapping, wbc, &ctx);
-+
-+				if (!changed && !submitted &&
-+				    !active_meta_bgs_changed(fs_info, &ctx))
-+					break;
-+				ctx.eb = eb;
-+				ret = write_meta_extent_buffer(&ctx, wbc);
-+			}
- 			if (ret == -EBUSY) {
- 				ret = 0;
- 			} else if (ret) {
-@@ -2719,6 +2782,7 @@ int btree_writepages(struct address_space *mapping, struct writeback_control *wb
- 
- 	if (ctx.zoned_bg)
- 		btrfs_put_block_group(ctx.zoned_bg);
-+	put_flushed_meta_bgs(&ctx);
- 	btrfs_zoned_meta_io_unlock(fs_info);
- 	return ret;
- }
-diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
-index c55b37cb2..5225df424 100644
---- a/fs/btrfs/extent_io.h
-+++ b/fs/btrfs/extent_io.h
-@@ -143,6 +143,14 @@ struct btrfs_eb_write_context {
- 	struct extent_buffer *eb;
- 	/* Block group @eb resides in. Only used for zoned mode. */
- 	struct btrfs_block_group *zoned_bg;
-+	/*
-+	 * Zoned mode: the active metadata and system block groups as of the
-+	 * last flush of them in btree_writepages(), with a reference held.
-+	 */
-+	struct btrfs_block_group *flushed_meta_bg;
-+	struct btrfs_block_group *flushed_system_bg;
-+	/* Set when an extent buffer was submitted for writeback. */
-+	bool submitted;
- };
- 
- static inline unsigned long offset_in_eb_folio(const struct extent_buffer *eb,
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 3703450f9..501af3b85 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2210,6 +2210,7 @@ static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
- 	struct btrfs_block_group *block_group = ctx->zoned_bg;
- 	struct btrfs_fs_info *fs_info = block_group->fs_info;
- 
-+again:
- 	if (test_bit(BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE, &block_group->runtime_flags))
- 		return true;
- 
-@@ -2241,7 +2242,12 @@ static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
- 					return false;
- 			}
- 
--			/* Pivot active metadata/system block group. */
-+			/*
-+			 * Pivot active metadata/system block group. Hold our own
-+			 * reference, as another writer can drop the one of
-+			 * *active_bg while the lock is released.
-+			 */
-+			btrfs_get_block_group(tgt);
- 			btrfs_zoned_meta_io_unlock(fs_info);
- 			wait_eb_writebacks(tgt);
- 			do_zone_finish(tgt, true);
-@@ -2250,6 +2256,26 @@ static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
- 				btrfs_put_block_group(tgt);
- 				*active_bg = NULL;
- 			}
-+			btrfs_put_block_group(tgt);
-+
-+			/*
-+			 * Another writer may have activated our block group,
-+			 * written @ctx->eb and even finished the block group
-+			 * while the lock was released. Do not activate it
-+			 * again; the caller skips the extent buffer.
-+			 */
-+			if (block_group->meta_write_pointer != ctx->eb->start)
-+				return false;
-+
-+			/*
-+			 * Another writer may have pivoted to some other block
-+			 * group while the lock was released. Start over from
-+			 * that state, so we neither overwrite its *active_bg
-+			 * (leaking a reference) nor activate a block group that
-+			 * is not tracked.
-+			 */
-+			if (*active_bg)
-+				goto again;
- 		}
- 		if (!btrfs_zone_activate(block_group))
- 			return false;
-
-base-commit: 25ded2c60db9cd2ec50c505c0d6700b51deb2690
+ 	__le64 src_devid;
+ 	__le64 cursor_left;
 -- 
-2.47.3
+2.56.1
 

@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897418;
-	b=Pf1pIPGKUL3eF47nsC/QeD8z3k3uR2dlWabam9pj23gFLV2KYL7uywsUeqRPsEJg92+p
-	 zMY3jTZrSWIRNdmgd1YUJShFlha4YFabWaDYPz9dOIkpOOD2y/ONdYHhzBHDcIqe52Ksb
-	 xoNE9A1oGJHepvXJDKbtzvayxYehxozdKJDtuH4BIoy1jxGVurA7GArb4QlJHjRKNYZI7
-	 QhFpF4G/fuhwholbl+em4T7kJXAZ2FksBsYK/4OvE8Ommm0HREEr0aJESAqUTh5YXuvUP
-	 OltTwBSB8MqjLKzEjOPlapqr3EdFtXf319edTfgqBingZNlyooMRhAhEtlZTUxCvhUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897418;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
-	b=Bk3A3vwH0YaIb4H1q7cTEFae65AJqsqLRyq57AyEBGsk5KoNIDW6QILzNHMHW9/GTAPh
-	 dMhEVCtVAEB6bT6gXziui0qAK6fXO8ATKf3mCtcHAj269tLPw0Rdy5o7N3eyxwTSdxCRy
-	 Y8GAPpIw1f/+ToIpIa61oEGxSDWkMhQBgl7+jADtG4Euy69dvScV6NRHs08DkvizpTetP
-	 BDkUBRtbeE8v883oR/VatlGZpx53GwZaxZNE9+dDRV+ra6BiwrSwdr39QLICcSN8tpn7j
-	 UNCxKVXPcwKBzerGC3HrKrLEXlDt64blL9q+l6tTUp5vmZDm3CIag7f2I9qNBDQSoWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797899148;
+	b=kNwp5pY6itRM0+HF3L0MahCCLhsYaWZc5DfKdffglNMp+BNhry9EirAzHxzil6C1smHr
+	 XYzX8w5N9VU/zGoBQFacsmC0tb3YIdAUJOVi13vPqPrvVmFmaprPhPbgIBt1adFp710vo
+	 EkTVhCxkMZWRtan0fTUWsRSEeGVAHMeQvhg9BeOTkgqExCATmEAsGExHy2knPgRiJtmAA
+	 lLi5+M4G2HzeuhldzPBfLTaeYZyQak9Cf2bx7xWfWcRo6cX5Cx44Od1e6Ry/Z80Q7zMKX
+	 6/6bCzu/3a+gpll86UYRmZncrZQwZ3Df5iOKkfY5ugek7PJdOdkzQuB075WnE2QGCow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797899148;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Lgf+q8jqq3s9dnljsoDChbn1vAJEYaWwdDf1/ID2jZw=;
+	b=x6rqhPpXDQq5G7b9XBXPTNGimGDTBQ48IsrWAEl5A1kqFKhOMAOx5cRD7yKTwHYWkyT6
+	 NR1j3QKW221uYA5wI1pLcNy/nYtG7GZOmhItKbZc4/auXUddxH8cJ2V/u2Ku8C3feYV1F
+	 5wT8Jv1McLKbqyjV5aFeBqMkQchgEpvg6Xek3Ot8yua5RfCbM7vOcJ34HHrIIzbZBMuq1
+	 ZjJoE/2KTnK6zloAlwP8xMJbpgGXE0oMDbCygnBr3gUDMgLzdLqmqdprzzNdsNZHPB2PM
+	 CYu1SXdholbEsykJV0O54vScy7Yu13eVVW2iDfufLVfsT5L1CIe6uboPKGMmEgOolnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXd6T6sk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE7D606A31A;
+	Tue, 22 Dec 2026 00:25:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXd6T6sk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797899148;
+	b=nukMnmjApA/UFZO9gVmKqtXGRJysl2HopKPnKLg3mNVJRmuon3oqgv4ULUxL0Dt5KB4g
+	 97QYXLCAVKbf37ynlOH82HAUbQZe2BVR1DQpZ9sQMUGXfI7JkL/RkSmb0fzbSZ5rdXLCJ
+	 5UUi1/9Xnm6Stas3KzRhFcBy4b+E9jVRkRGutdwvbHmO10F/g8TtHhKMWQgC5C/WU2kOi
+	 Hv+sNLklyI9goZHN4gAlxbQ8GKByiBtPwq0q2smFSQpZGPyPaSZYkj37NzjWmjYNHPJXS
+	 jlcULqa2cpPtBaw8AvX3wlMdnnV00tVzFXoKQBx4SAapfFmNDMHotsuxB7x66by7JNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797899148;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Lgf+q8jqq3s9dnljsoDChbn1vAJEYaWwdDf1/ID2jZw=;
+	b=Sw9EobyyNzNJd4bm5ujRPS9DLoxOlrOAbFXNhO3w9y79pR7gZPFI0unP+lShEaZhvvjZ
+	 HgN6zhsG9IgwKDJSVarXNUzteftwZKErsqS0tYK82YwYsSOo4xd3fNuob79p/+kMxRGQc
+	 bthqcPQs+4y+F9vchZGmpBvbEKoiIYUhegFIqvTzSOAF+rImM9JxJ7f5gY7N2AmJT04v5
+	 gGAwvSWbzH5GZSA+Mdlg1SzG/ZHWYB25rA9GXrnCrligIfu9yh5TjLejjNlKDCwmEM8Oo
+	 MAyjAyuMYfGlJYsMw0d4ndDkNxyRs40voV/M53+EtcNNb37BuM5nyXPo3WKiCsFD90Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9B8606A338
-	for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 23:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9B8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-85a5455bd3cso137781a34.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 15:56:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897417; x=1798502217; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
-        b=i4qP70kDRpWyE3tLfFyRf9eyEWAPiADcuxJrU5pe0/bR2Zt6ML9etn1ycTw6YzxCpm
-         Bp9ExYqtACf87q7vJEBbeqx8/2Pa9YMBsi2kVKy5xIr2lXC4dFJZv11oGd2mQ0/I5iYh
-         IL6miQ/9hhEUznnM9ptv9hsKPC9NX4P/ZPaYvmBWD5qlRiSzfD+H+T99UDicJzBd66+J
-         mOKKUyDdRBwpywjFirRn3VrhihzHCRqQUOmGQR/9LjbUc2TvgsnlL2/ECDygPoV0t0Zs
-         dcEvsi7xrYR8P25w03qZZqOMBSr+vwUy3qa/Y5NomrGt9V0NVVDPraZNsELz/6xkJxVz
-         x8mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897417; x=1798502217;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
-        b=Yomzr90romxMeVki81N3UrZknI5dYI0rixSUE3DBUOYR3gL6xunfpPS6bsXHCtPFMl
-         MThdAvW5J5z2cfOgu81bGWcE6IfjE4R5w1DBjUGsLD7NvhDMN2B3I55DEisAIInilFjT
-         C+2QpyXYvCmGZ0Cx6hoLE7TCdkYF7ZKVi1tO1KrF6ZtGhAqzJE4k9Go4pFUXQ99HJu/L
-         ELVWZGaqw+pWowmCD2hV5s5ktC1TFd87C81v9wjzbA9l2Ax4ASOPE1UVCW0GHWgLFIuL
-         C22m3GNAwfoDKc2RHq42LZa9+SEi2idMKXxr+mMwAMW8hTYwCNmpUmqhZx2DAPVIBD+V
-         WIow==
-X-Forwarded-Encrypted: i=1; AL+hErEsD1jXEyjm07ueipATrJqV1dqbLCZCu89tL0tJ1+yGKMan8wp1CSTjclf0upLjDWIEHEBiU2CNu5RYyw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+/3uNvMjcqp/jnz1iqoUU7kXPwCGZR/grxVPEm1X+Q1IQDdDp
-	KB9JrAgaGI6K2UlbE3LJCfIR4xwYsLN6ePmTi5XvdO3qpazJ2B3BGIey
-X-Gm-Gg: AZFdTZeO3MXa9zFmk6aDzBoEGHGkTue0RwtE3X/W0teh7jBfbfqC/ymFyBGDgVd51pu
-	dVVBSXPfoYm/H+c1hr7j3xgrlbUAlPWuO29Fj0Ge4Q+y0mBaP4AOdvT9Vm1aZwU34RV3AvbdhPv
-	cCVxTmwXL/TrEDOHFAc7Tu9fvZ1dJWccpIfbbCasHXndBhbdRH/in03at0uI45YmPJ2gF3LbhsM
-	hJkdjtI0MX2mVgptsoiuOMRfTXmszUwjTw6sP1N/qs1ntupzhDDWWqHmfdKIBnBWTid3DsXGijN
-	LN3WFizrEB+YEFABNitQf5PupI97MoLoISDyKqtCqa4j4aDrbnXkwVaKv45PHhwDkqbX+C2iYvV
-	bgi3oiRmALOJ/A0kgvbQAhSZ8X8MviJeLNOUCm93zdHiQTo5v8FiiP91KSjlmzCBmS7i5nm6muz
-	vrMsNFgpA1t0SwjCSK50h/zOxhC73dmmwCqPPNtFyN1EreMzlKXB+wQM9WY/RPfH33+o33yTnQ9
-	vvULuY+xS4xzD0vRadwkaTrBBV8ClS4xdr+5Cr0IXNNudarbeKvkhbdtW9oW0Kp6qdArEiPyiZL
-	K8CLKD6kDstFUlSt+uNE+RLtDsrBt0g1gbZNaOWpz7xrXycrziHOloOzjrEMjfmZc+4GqiY3zDE
-	FojO+FJjszr1zzoLXbDP0zdrmRE34So0OUbl3SR8=
-X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr288243b6e.60.1797897417569;
-        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm5898489b6e.0.2026.12.21.15.56.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Boris Burkov <boris@bur.io>
-Cc: Chris Mason <mason@kernel.org>,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] btrfs: tests: fix return value of merge_tests() when no ref head is found
-Date: Mon, 21 Dec 2026 23:56:54 +0000
-Message-ID: <20261221235654.1021226-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id D275B1F000D9;
+	Tue, 22 Dec 2026 00:25:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797899148;
+	bh=Lgf+q8jqq3s9dnljsoDChbn1vAJEYaWwdDf1/ID2jZw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YXd6T6skQQCrqyMq+Zbtb2nle1gWJuhR/whwq4PYjp40VdjHlKTz1timnhKJslu85
+	 XZvPEQXkbDA8JQtBRidDIslw0IbeFktwoG96Evn2j1u8kQRDx71h3F1omONUfOvft1
+	 L34vlPyP80lK2931yxoFYHPWnikUj+PTO3UJYMOY/Yz+K96LjC89vx4tQ3ojJD2tAC
+	 FxYKZV8gm/2VBU6G60aAC5At3pEfZcPpyoIUkRQIw9y9eoi68d38W12IT9IpssBxea
+	 cjWLAJAnph+9nkAqqTKHl1b4jaBFqKTetrEDqJlvHXGaX3h68D3I78wRsvnn4Tq7t2
+	 fTa4JWqUEd3qA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 62BC556538;
+	Tue, 22 Dec 2026 00:25:47 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v8 0/6] btrfs: fix truncates that fail at the qgroup limit
+Date: Tue, 22 Dec 2026 01:25:45 +0100
+Message-Id: <20261222-btrfs-truncate-qgroup-v8-0-a7a07963701b@proton.me>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -98,83 +83,88 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwWrEIBQF0F8ZXNcSrSaxq/5H6cJnXiYWqunTh
+ ClD/r06QyEMBLoRrtx3uFeWkDwm9nq6MsLVJx9DCf3TibnJhjNyP5TMZCNbIZuOQ6Yx8UxLcDY
+ j/z5TXGbevwiB5VGDcqzczoSjv9zc9497Tgt8ossVqw2wCTmQDW6qX3d2jMQDXnItTD7lSD+3Z
+ auq0N+I/mDEqnjD0QxGWMBOQv82U8wxPH8hqyNWvVOEPlJ0UUwjLWoJzhr5qLQ7RYojpS2KAjM
+ oJYUYAR+V7l9KVxSNQmkDMJbuXtm27RcUYM68vwEAAA==
+X-Change-ID: 20261207-btrfs-truncate-qgroup-8311e8314d4c
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2579;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=FZgrI/RdAJ5685daTZsrA5FeAkRDDAXy+lLyA3Q+vGU=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzNw52brhUGvMv94LJjjfUP285qJes7tZ7OBoeOPclaG
+ Lzi412pjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExEMZiR4eHb7fNM7kbOFH84
+ c/Hn7ZFcl0K8G2c3Ts/qDN5XtFBoYhXD/8hValO8FKV+fN1TOf+esnzAou3bpnSVPpA93/x4x+t
+ WewYA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-In the first three blocks of merge_tests() (add then drop, double add,
-double drop), the check after btrfs_select_ref_head() prints an error
-and jumps to out when the call fails or finds no delayed ref head, but
-does not set ret. At that point ret still holds 0 from the preceding
-btrfs_add_delayed_{tree,data}_ref() call, so merge_tests() returns 0
-and the sanity tests report success although the test has just printed
-a failure.
+A shrinking truncate that fails with -EDQUOT can leave file extent items
+past the new size. A later write past EOF then over-counts nbytes, and
+"btrfs check" reports "nbytes wrong". btrfs/232 failed 11 of 360 runs
+because of it.
 
-The later blocks of merge_tests() set ret = -EINVAL in the same branch,
-and the other tests in this file return -EINVAL there. Do the same in
-the three blocks that miss it.
+Patch 3 lets the truncate transactions use the global reserve, as unlink
+does. Patches 1, 2 and 6 fix other steps that can still fail. Patches 4
+and 5 handle a truncate that fails anyway: patch 4 drops the extents
+it left past EOF when the file grows again, and patch 5 makes later
+writes and fsyncs look for them.
 
-This was found with an experimental script that looks for error
-branches that jump to the exit label while the return variable still
-holds the 0 of an earlier successful call. We wrote it for a research
-project that turns review feedback on earlier kernel patches into
-search rules. The hit was then checked by an AI code review agent, and
-I confirmed it by reading the code.
+In the fstests series, btrfs/368 tests patch 3 and btrfs/369 tests
+patch 1. The other reproducers are in linux-ntfs [1],
+tests/btrfs_truncate.sh.
 
-I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c with
-CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y and a test module that puts a kprobe
-on btrfs_select_ref_head() while btrfs.ko is being loaded and makes one
-call from merge_tests() return NULL. I did that for each of the 12
-calls of the first test round in turn (6 call sites, run for metadata
-and for data refs). Without this patch, in 6 of the 12 loads the test
-prints "failed to find delayed ref head" (delayed-refs-tests.c lines
-408, 458 and 521) and the module loads anyway. With this patch all 12
-loads fail with -EINVAL.
+[1] https://github.com/xerrni/linux-ntfs
 
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
-
-Fixes: 2b34879d97e2 ("btrfs: selftests: add delayed ref self test cases")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- fs/btrfs/tests/delayed-refs-tests.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v8:
+- Patch 1: give the file its old size back only when no dirty data past
+  the new size was dropped, since the old data on disk would show
+  up in its place. Before dropping the folio at the new size, wait
+  for one that a page pin dirtied. Do this for files without links too.
+- Patch 4: when fallocate() grows the file, replace the part past EOF
+  of an extent that crosses EOF, and check the inode update.
+- New patch 5: appending to a file after a failed truncate could still
+  give the wrong nbytes.
+- New patch 6: the inode item kept the bytes of preallocated extents
+  that a truncate deleted before it got to a compressed inline extent.
+- Patches 2 and 3: no changes.
+- Link to v7: https://patch.msgid.link/20261221-btrfs-truncate-qgroup-v7-0-5e1459bbf026@proton.me
 
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
+---
+Ernest Borowski (6):
+      btrfs: keep the size when truncating a compressed inline extent fails
+      btrfs: do not fail setattr at the qgroup limit after a size change
+      btrfs: do not enforce qgroup limits on truncate transactions
+      btrfs: drop extents left past EOF when a NO_HOLES file grows
+      btrfs: remember when a failed truncate left extents past EOF
+      btrfs: update the inode before truncating a compressed inline extent
 
-The test module used for the reproduction above is not part of this
-patch; I can send it if that is useful.
+ fs/btrfs/btrfs_inode.h      |  12 +++
+ fs/btrfs/file.c             |  11 ++-
+ fs/btrfs/free-space-cache.c |   2 +-
+ fs/btrfs/inode-item.c       |   7 +-
+ fs/btrfs/inode-item.h       |   6 +-
+ fs/btrfs/inode.c            | 191 ++++++++++++++++++++++++++++++++++++--------
+ fs/btrfs/tree-log.c         |   2 +-
+ 7 files changed, 192 insertions(+), 39 deletions(-)
+---
+base-commit: fbedd949320b4a18845522c7d594abe4f3c7e80f
+change-id: 20261207-btrfs-truncate-qgroup-8311e8314d4c
 
-diff --git a/fs/btrfs/tests/delayed-refs-tests.c b/fs/btrfs/tests/delayed-refs-tests.c
-index ccab45d849bb..c3b9b8a8e40e 100644
---- a/fs/btrfs/tests/delayed-refs-tests.c
-+++ b/fs/btrfs/tests/delayed-refs-tests.c
-@@ -406,6 +406,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
- 				 PTR_ERR(head));
- 		else
- 			test_err("failed to find delayed ref head");
-+		ret = -EINVAL;
- 		goto out;
- 	}
- 
-@@ -456,6 +457,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
- 				 PTR_ERR(head));
- 		else
- 			test_err("failed to find delayed ref head");
-+		ret = -EINVAL;
- 		goto out;
- 	}
- 
-@@ -519,6 +521,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
- 				 PTR_ERR(head));
- 		else
- 			test_err("failed to find delayed ref head");
-+		ret = -EINVAL;
- 		goto out;
- 	}
- 
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
 

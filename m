@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.89.151.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909434;
-	b=IU+h1hbHDYJ/omTXfbLI6V+zi4EoqtMCG1LMRvXsOS1yCEauRRPk0XdLZ94luhna3rEW
-	 7aU+1gtKKHFUzScF2JGi+5zWHw5AiudK4GpkVe0yEHPmMbECDXqbrArJRVRDhi7Hawnnz
-	 nXw2CaOo1T0h9FmSy7YsXcRLEnYEPlvOQVVvV/Xw2g9Dzqf88+QBm46P7sGH2OgFprKc5
-	 QU+ua+b/uT0QJUWAB0zdWXQxZdiQvk8kM2sas+jtAk+/m9a5Fx60OaiCQfJs8Gevt8FkC
-	 W30hKZWn51YtoWkFhrYHF75IIbCkh0XqnpWUS8/0W1dfO1v/jL9JE0TrT/rRhsP0QQg==
+	t=1797914276;
+	b=plbD5flq7YHdyPZGFG6qBK9xfsHFKWqoL1nuo1QmYOq0kqI39stJQYJrZasmi2QbWSEL
+	 5USrVzXP6JpkOXU/tyw5Y+066bo2tltuiyDPiG14BVOQMxkFO9xZcNE1X0STo4kdHhZOS
+	 FsBFG0IwDZrIy6Z4SjX9LH0AxQFnff/NVfsrlyusNvRcytJf1tUfn4SrzvYsMgbgXygwg
+	 p5q8HELCPU+6+guUNI2QsLxefW4LRz1nIleELeRhm8ugkiPaIk5UUyaz4H44AMTA4JS4i
+	 SfYlsn4W0VMe2J9fhfUd8JNY2DEPZ4T3Plc1MQLIDCGT2edF241A/NXHl6OkpUIV+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BjthtTPx2FnnXQmsQcHDYTv5MIX/O3En3iitaYeOcdw=;
-	b=YswtImgPIOshJ9w5TasWkXQgIuSER2bAYQjBsTGYyLl4/JgeMJEcoejNKfRl3+vqqzk0
-	 AKogaYtLfSitb9PqehkzP3p42zDipJiBwUdyhxdR5m9uvTFhUZM0MHxTbghCjvOJe8HLy
-	 XN/YXK8yERKGkpqGRu0bT1wrkDwd3qiFJ9A1k2NRzoB42tEEiQKb1SBjHd6Rx9nzcraDH
-	 HVd+49B3Dc8REO3mBETIbFW7CE1l9pLiXMyL0IBpsa7g9rsLPHGFX93W3wyGkTGNLtn+X
-	 QbU/Qu0HRlMSvhXcDGg76IgLU5muKPH8fUa5oiiwiZQzPPkB/Sn0Imsjc1N0rXEaeuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914276;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=v+8XxBwbvoHWjX7aEJVZ0ttwhABH8isMr8eWC/SL0Bs=;
+	b=GCVmzoLToUuN7HA5ZWqu4MsHry3hAS2HdsaKk5zwo21ezz4o0sIr27C5try6hgbx5Dn4
+	 CmOotfw5BrTG+7X40KHrPDA1C7ONgkxUCwUIKiYJGMOzerZjyxdrAVOrMf6WfuSv/ncK5
+	 eESsFm1hBKeIU23BAMEma3fSYxlLsftK8xS63+kuklsB3VYYcBBasUcx52p7xlqYuPHZt
+	 NGXM4Z4jM1qqzhDiBx4X+HVF2UwWsaojzHCiS/fSK8TpGzfoGzKjcT0SCqtBffUxKGQLR
+	 XSgO6C1dcZ8lI+V8RMRrYbDRoxFntVRX5HRwHnVb330DJszBG7NGnCam12ZV9B4S9zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cgj8JWEQ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D78606A33C
-	for <linux-btrfs@vger.kernel.org>; Tue, 22 Dec 2026 03:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D78606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cgj8JWEQ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so3443495e9.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 21 Dec 2026 19:17:13 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=159.89.151.119
+Received: from zg8tmtu5ljg5lje1ms4xmtka.icoremail.net (zg8tmtu5ljg5lje1ms4xmtka.icoremail.net [159.89.151.119])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8460606A31A;
+	Tue, 22 Dec 2026 04:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8460606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797909432; x=1798514232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BjthtTPx2FnnXQmsQcHDYTv5MIX/O3En3iitaYeOcdw=;
-        b=cgj8JWEQSHswNvtyonsTn2qsl/SBEi5bQmjU6gBO9Pa1XVg7MBwcgTMA96yTCN+X0w
-         RpHxd+h33ShZlGF/jso+HfNpnF/1CwFszrycDlOBoyfFT+duJYsVKDUUrU3eVZC39akj
-         0A5LPSPQVrjyaxc7GY5X8MJ04+xRhnyDmQ9di31vYjMKNt+DMXdZrf4XYi4OX3OE/Y8V
-         j2RNpNca0vhc7RYf1tUZujIzuMZ3k7hoiuuuOchszb80Ps/VKhIKNFzeBMnQ79efPA/g
-         0uLq/Bw3OCK1toMvE2NQhmXP5mmftKAYSOS+Q58k3+2lep11XVHEuP18QJr/e3O8VlAO
-         qlsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797909432; x=1798514232;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BjthtTPx2FnnXQmsQcHDYTv5MIX/O3En3iitaYeOcdw=;
-        b=h4joaaCDoEm87UbuJ7Lh3beVPmBQACYulJzfmO3+Llqe9Lh7/Lj3RxJJxs8hBd2Bhd
-         JVIONGnsoidLXjl2YUIfZPiMdMwrYTrAuPWIo3p6nl8ylKjjWRxVvqbrcU2aj5wuHU8j
-         nhj+5d24pJXhWuPd6D1nkC7v+/kizOANQ2CRvzQ2uKq1P26niHwuOkr7Yl1/7JjcNxHG
-         9AHhit1gPerKwrYzNr+nYwIk4uyAm8axBz7An9KL4TEHYzbZW0e+nx33YsuzyQ/1ruFt
-         lIphFilswWxlXirpDkQ33IliWDSkif1Wogdoi7MZPgy1Y0ONYUOHw5odWI5MhPaCl9jC
-         YJjA==
-X-Forwarded-Encrypted: i=1; AL+hErEwMJBFniLr5ozB9TCEsPWRTTr7q7W2RjHrpC6pBJJqIaxat+bDgqdE/TBnurUH8mqrgMPzixanZQsM1A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFcdOBBwvwJIikCfIDl1LdffjK6lxC7M05GZ2Pj2gkaSNcl0Wg
-	OVj5bVrQ8Y9+wkh3i1+oEA3hPahhNzcQc2+he5shRXncU04xo0VeylcQdCYw8Sji5tiRQxZBV53
-	Eviuubnc=
-X-Gm-Gg: AZFdTZfmfAqOojjOg61SFQnUGN2h6ppX2TvMT6olCuGBU0E96NQ4k1qaq66hBATSxXM
-	kVUUN1RR4GMW6ergCXXviIFbEsqV+glhkNXGInOTfcdbOTZZs4Q6RUTe0yynIcZ8yoDa8q18lcC
-	JaNOH/KCjx7UpzO4/1GThZF531JR3wwW7g6ItigvBcNFg4bvL7OQ8ImZ6TwuDz7xpYLc4KbnxAz
-	ede2C/20zripFuMGgOW/djxdCfDj8/iI7VNweT4oEmOFJokcErS9DjxAxQB4JLH7EH94d2JEwhb
-	PKkLMdKR6FD0BiAiEJTVKmhrVEaxwilO+Dd29QFBdrXkYcktXam+F9mP9+oHWPJXOv2+lXQXNwk
-	bjD1xk4sFmt8vt7IpC+C92pd3Q6U7K8lTBTiVdW0gLBcHeokDLtwcfUbJlA7JyH2UymZGA4p9iI
-	BJ8Wb7AjwjVY91wl5AHYzb8T7kHQ6q7SteFiKy0WQ4KPulclzEjRr7dUWXnbiDihshXCx2y32TI
-	B3D+1aZpfMsye3GTK8BCwcMFYRM+atw2chDLOpy6ESBfe3qs4LTCqhY+BiJdqloYDqE1QN8LxcW
-	aQMYFhU0eXZfwadb7z1opWTTIFCXAqF3NAKTfR1HBQ4=
-X-Received: by 2002:a7b:c311:0:b0:4bb:5f12:336a with SMTP id 5b1f17b1804b1-4bdccf5624cmr25587505e9.10.1797909431983;
-        Mon, 21 Dec 2026 19:17:11 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm57940485ad.73.2026.12.21.19.17.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 19:17:11 -0800 (PST)
-Message-ID: <b50a32fd-801c-44d8-8e8b-c7ffc506ab81@suse.com>
-Date: Tue, 22 Dec 2026 13:47:06 +1030
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=v+8XxBwbvo
+	HWjX7aEJVZ0ttwhABH8isMr8eWC/SL0Bs=; b=lRjuWwVM+G9eTfh9Ecuzm0gvcF
+	/ZvY23AEyW7E/L3VBBPwayELSQNIYMkOTneoDUUVcRgt0pqWV6JnybLXj0lxqDqL
+	I/kz1uRRhZDfjXAw7cpl99ZZI1qgpX6zxjtElFHpumoM94Qx9+8FWTY1SL2tG8Lg
+	6rQtOk/SlqY2zgQ1Y=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2408:8670:ae1:0:b7ac:941c:b2eb:8451])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGTQCL_ilrjUUZAA--.10198S2;
+	Tue, 22 Dec 2026 12:37:32 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: dsterba@suse.com
+Cc: mason@kernel.org,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH] btrfs: keep relocation data inode alive with reloc control
+Date: Tue, 22 Dec 2026 12:37:29 +0800
+Message-Id: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -93,188 +58,71 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] btrfs: defrag: skip readahead until the first page
- cache gap
-To: peder.bergan@gmail.com, David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-References: <20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com>
- <20261221-perf-btrfs-defrag-series-v2-3-af971d47c46c@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261221-perf-btrfs-defrag-series-v2-3-af971d47c46c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGTQCL_ilrjUUZAA--.10198S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrWxtFW5uw1DXFykZrW7CFg_yoW8uw4kpF
+	srCw1UtayUtr1DKr4kKa1I9w1Sga1kW3y7G390kws7Z3Z3Aw1Fy340vr48uFyqvrZ7ArWj
+	vF9Ykr1UXa1DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwACjI8F5VA0II8E6IAqYI8I648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK6x8JMx
+	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUILZcUUUUU
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUPEWspPeJbJgAAs5
 
+The relocation data inode is stored in rc and used by concurrent COW paths
+that hold a reference to rc. However, btrfs_relocate_block_group() drops
+the inode reference before dropping its reloc_control reference. If
+relocation exits with an error while a COW path still holds a reference to
+rc, replace_file_extents() can access the freed inode.
 
+Drop rc->data_inode from put_reloc_control() when the final rc reference is
+released. This keeps the inode alive until every user holding rc has
+finished. Use btrfs_add_delayed_iput() so the final release does not evict
+the inode synchronously from a COW or transaction context.
 
-在 2026/12/22 07:51, Peder Bergan via B4 Relay 写道:
-> From: Peder Bergan <peder.bergan@gmail.com>
-> 
-> Defrag requests readahead for every target. Even when the whole file
-> is cached and no reads are submitted, readahead walks overlapping
-> windows of cached folios. For example, on a 32 MiB file with 64 KiB
-> extents, page_cache_ra_unbounded() scans 320 pages at index 128
-> and then 448 at index 192, just one 256 KiB cluster further on.
-> 
-> Check for a gap in the target and one page beyond it so we can start
-> readahead before reaching the first missing page. Take a reference
-> to each cached folio with filemap_get_folio() and advance to its end
-> even if the target starts partway through it. This is only a hint.
-> We still check each folio when preparing the range.
-> 
-> After the first gap, keep issuing readahead for every target. Earlier
-> readahead may have populated the current target and we want to read
-> the next window while processing it. Keep this decision local to the
-> defrag call. Leave autodefrag alone as it can resume a stream across
-> multiple calls.
-> 
-> On a cached 32 MiB file with 64 KiB extents, tracing shows one
-> page_cache_sync_ra event instead of 128 and no block requests in
-> either case. The lookahead goes past EOF on the last target.
-> 
-> I timed btrfs filesystem defragment on 32 MiB files before fsync
-> in a two-vCPU KVM guest with NVMe-backed virtio storage and a
-> 4 MiB readahead limit. The table shows geometric means of per-boot
-> medians from three trials per layout in 12 paired rounds against
-> the parent of this patch.
-> 
->    Cache and extents     Before     After
->    Cached,  4 KiB       2.58 ms   1.69 ms
->    Cached, 64 KiB       1.98 ms   1.06 ms
->    Cold,    4 KiB      21.65 ms  21.30 ms
->    Cold,   64 KiB       9.24 ms   9.40 ms
-> 
-> Both cached layouts were faster in all 12 rounds. The cold runs
-> showed no consistent difference.
-> 
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
+Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=c435d32981ccbda358da
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+---
+ fs/btrfs/relocation.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Please also check sashiko after sending our your patch:
-
-https://sashiko.dev/#/patchset/20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c%40gmail.com
-
-> ---
->   fs/btrfs/defrag.c | 61 ++++++++++++++++++++++++++++++++++++++++++++++---------
->   1 file changed, 51 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-> index 3dc3986cd01358..40a20dea7e3394 100644
-> --- a/fs/btrfs/defrag.c
-> +++ b/fs/btrfs/defrag.c
-> @@ -1239,8 +1239,47 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
->   	return ret;
->   }
->   
-> +struct defrag_ra {
-> +	struct file_ra_state *ra;
-> +	bool check_cache;
-> +};
-> +
-> +static void defrag_readahead(struct address_space *mapping, struct defrag_ra *state,
-> +			     u64 start, u32 len)
-> +{
-> +	const pgoff_t index = start >> PAGE_SHIFT;
-> +	const unsigned long nr_pages = ((start + len - 1) >> PAGE_SHIFT) - index + 1;
-> +
-> +	if (state->check_cache) {
-> +		pgoff_t cur = index;
-> +
-> +		/*
-> +		 * Check one page past the target so we can start readahead
-> +		 * before reaching a gap. This is only a hint, as we still
-> +		 * check each folio when preparing the range.
-> +		 */
-> +		while (cur - index <= nr_pages) {
-> +			struct folio *folio = filemap_get_folio(mapping, cur);
-> +
-> +			if (IS_ERR(folio))
-> +				break;
-> +			cur = folio_next_index(folio);
-> +			folio_put(folio);
-> +		}
-> +		if (cur - index > nr_pages)
-> +			return;
-> +
-> +		/*
-> +		 * Once we start reading, even a fully cached target can
-> +		 * advance the readahead window for the following targets.
-> +		 */
-> +		state->check_cache = false;
-> +	}
-> +	page_cache_sync_readahead(mapping, state->ra, NULL, index, nr_pages);
-> +}
-> +
->   static int defrag_one_cluster(struct btrfs_inode *inode,
-> -			      struct file_ra_state *ra,
-> +			      struct defrag_ra *state,
->   			      u64 start, u32 len, u32 extent_thresh,
->   			      u64 newer_than, bool do_compress,
->   			      unsigned long *sectors_defragged,
-> @@ -1281,10 +1320,7 @@ static int defrag_one_cluster(struct btrfs_inode *inode,
->   		if (entry->start + range_len <= *last_scanned_ret)
->   			continue;
->   
-> -		page_cache_sync_readahead(inode->vfs_inode.i_mapping,
-> -				ra, NULL, entry->start >> PAGE_SHIFT,
-> -				((entry->start + range_len - 1) >> PAGE_SHIFT) -
-> -				(entry->start >> PAGE_SHIFT) + 1);
-> +		defrag_readahead(inode->vfs_inode.i_mapping, state, entry->start, range_len);
->   		/*
->   		 * Here we may not defrag any range if holes are punched before
->   		 * we locked the pages.
-> @@ -1329,6 +1365,11 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
->   {
->   	struct btrfs_fs_info *fs_info = inode->root->fs_info;
->   	unsigned long sectors_defragged = 0;
-> +	struct defrag_ra state = {
-> +		.ra = ra,
-> +		/* Autodefrag can resume an existing stream across batches. */
-> +		.check_cache = max_to_defrag == 0,
-> +	};
->   	u64 isize = i_size_read(&inode->vfs_inode);
->   	u64 cur;
->   	u64 last_byte;
-> @@ -1421,11 +1462,11 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
->   			inode->defrag_compress = compress_type;
->   			inode->defrag_compress_level = compress_level;
->   		}
-> -		ret = defrag_one_cluster(inode, ra, cur,
-> -				cluster_end + 1 - cur, extent_thresh,
-> -				newer_than, do_compress || no_compress,
-> -				&sectors_defragged,
-> -				max_to_defrag, &last_scanned);
-> +		ret = defrag_one_cluster(inode, &state, cur,
-> +					 cluster_end + 1 - cur, extent_thresh,
-> +					 newer_than, do_compress || no_compress,
-> +					 &sectors_defragged,
-> +					 max_to_defrag, &last_scanned);
->   
->   		if (sectors_defragged > prev_sectors_defragged)
->   			balance_dirty_pages_ratelimited(inode->vfs_inode.i_mapping);
-> 
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index 06f144e..c35a175 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -214,6 +214,10 @@ static void put_reloc_control(struct reloc_control *rc)
+ 	if (refcount_dec_and_test(&rc->refs)) {
+ 		struct mapping_node *node, *tmp;
+ 
++		/* Keep data_inode alive until the last reference to @rc is dropped. */
++		if (rc->data_inode)
++			btrfs_add_delayed_iput(BTRFS_I(rc->data_inode));
++
+ 		if (rc->extent_root)
+ 			ASSERT(rc->extent_root->fs_info->reloc_ctl != rc);
+ 
+@@ -5560,8 +5564,6 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
+ out:
+ 	if (ret && bg_is_ro)
+ 		btrfs_dec_block_group_ro(rc->block_group);
+-	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
+-		iput(rc->data_inode);
+ 	btrfs_free_path(path);
+ 	reloc_chunk_end(fs_info);
+ out_put_rc:
 

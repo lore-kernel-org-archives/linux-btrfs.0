@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797995270;
-	b=qrSF28dYSia6rxBq0n72e32ed1qSLdbTfqSgHxZCBM9oLVyT5haiEMikwIVHlUkuZ4Vx
-	 nRY3LnjFXEH59OTyQn4Lq3ZqukfhW7fWNe9ac2tNsqBa8XW0M9o0XGAuF4R5uxMUbiJNC
-	 1TJkDYRqOrHWzaEQV/hNAHRis0Q1cW/oO39uALkPyGsH/R0Ft3EDgM0HHUb1i2Y/9kAIw
-	 0IZRrgHp1PU5GNWs3QaLVMhB5PdHwmXqZ7Tfh9aSDua4yTeGMa1HKm5DjwLSTndkL6SBV
-	 ZXThGIehc9L6NkpSdmO7UmHuLot2sq+Pzft6SjpI03gdKQIxSmRcSN8/plv0MZRaoxg==
+	t=1797995489;
+	b=HAaXCS4rga4AJRQg6V/OsoLbyHlsSltm/enOQ/E4V05Ygdt6lxE5kU983fhNCPP2N1gZ
+	 1p6bpLQ7QhFydrQJr/5hE9+rZWxWkF4kN2sJ9/YcpiMKsdTONd8CcWUBSe1d9xzLuNvBd
+	 hn7DBYQ0bqTducbENaT7z/4now69rg3W0BC7lZoPQzAcbzBOE3/ba+fi9CNaHr+PZ4eKP
+	 2FPOBKRDap4gLCmsh84aVQpVDyDW6OdtlGGJx7wB9wFHhSGSLitjUUOAdmTMlTZRTs4H2
+	 xJWkDCmfQVtsZ7ach1UUwCGr271Nuj1HKDEqe6LdAfo0WywqR205AN7qccVHpWVpF7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797995270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995489;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=bw/y4m5kjvCWZz37198zhJKfhx5eSacUXMlj41jnUJI=;
-	b=lUCLC+b9N9ePky3H4Uyvo4HwfADCnlxtEH0JMPPF1TxelyhyG57yB9Q+FqB724CM1Zop
-	 6CuoEWZKTCvlIYm8WBKPSH+qKTONqPD5KK0M6cF622rBHyEo3TnKhh1FF8czieLlS6Kd7
-	 vX++Mqv7DKKVXS09zNju8e/HOqKPsyw/hniWVpA1yBx+YOdh0JCU+9vjXlz3C6fc1FXDk
-	 l9TSGnq4AEcPGkPysuaS4YewLaDfw0GMpH01bf2MJhOByJcR/38LfeuhzeNyYoN2kBF/r
-	 o+CIiGp3WXaq8FISKTfWHrzjhAyoQN2w2ogyUUW4Ld8GyoXlvt3Ed5b6CqMQoH7Qy9g==
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
+	 X-Spam-Level;
+	bh=2ZuOxyLkYyo8oxlYxwrXfoAwZm6OmjZj/SPccNkT2Xg=;
+	b=d4eA/EeGDLjdekbvmA7sW3AtH6mxd+rxV/KmoMyyCcb1vrZzqmZWwdYXVb37dzvkXjiz
+	 daTgPssrTB66nwAH7t05Rqd3vINRcMiU8cCGlO/dWCc72KzztMsE0nit23AzY8YvnPTzW
+	 ENZ8JbpWg24Ne6L60bGp4cCUlrK/nvAZ8brq0154IuMmds0c+KiuVStKc6frWTBoISVMI
+	 g6zTZ/zilg9p2l12pxQwhnq52CZ8D2DtwkRKN3Jo6e8mX791KqlFkEiXR1CtoTP9IPcP7
+	 R3SRBuD1Bg2L5aw3EaRd0V7fQ0UaDLmt3DLcu+BfDxBKYstA8vcoFFwTfFoVF8jeLHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VJZpU4HP;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KnU8OilB;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=byQhfjy+;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=byQhfjy+;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A16D606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:07:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A16D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172FF606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 172FF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=VJZpU4HP;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=KnU8OilB
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=byQhfjy+;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=byQhfjy+
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DFCA521FE9
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:07:47 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1D6E222050
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797995268; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797995487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=bw/y4m5kjvCWZz37198zhJKfhx5eSacUXMlj41jnUJI=;
-	b=VJZpU4HPvp7ve+Ug6mY4Q+t7Swzn3o4fGxfQRCtzFmZ3P8zbXmf6U6csCMW+EpSSlzjD4I
-	cUzimi8LgSVXOofIH8s0B2ytqhxt9Gw5bISmyKvxwsl0Z7pP/TYxL2OAUOyv8iZQAsSZXy
-	cynRNmR7PtpRNUJwRCwvhZOML3durHA=
+	bh=2ZuOxyLkYyo8oxlYxwrXfoAwZm6OmjZj/SPccNkT2Xg=;
+	b=byQhfjy+hyBw+xQ2H+FNgDe8EzN3xYj8veWW9O3a6nwFDksZvG6IDmcAeOd4LZCnVwwDr9
+	5jFYMhiCfPzHw3GR9W3M1Zt8XWvJ8YLXWUOwn/+BEIZGs9+9xdPgKQQDHpeK3rt0ah4Lcr
+	C90xst8wbNngbw8Ghv6FCNc3GKwL2Vo=
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=KnU8OilB
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797995267; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1797995487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=bw/y4m5kjvCWZz37198zhJKfhx5eSacUXMlj41jnUJI=;
-	b=KnU8OilBLYm096SK+6KZn5WFbBrEtuuumtzNttG2LtH2g9TsXNKilREy3jwH9D5d3JVXtL
-	XFVHdrSypFGJvpRjWKeLaFeYBQpbaWCCFpc7VpriXtuwmN4CGtDzrIpHU94N7PlFA1wxJl
-	kEzJhyqws4K400W+Zd8SYQlkIYApyKI=
+	bh=2ZuOxyLkYyo8oxlYxwrXfoAwZm6OmjZj/SPccNkT2Xg=;
+	b=byQhfjy+hyBw+xQ2H+FNgDe8EzN3xYj8veWW9O3a6nwFDksZvG6IDmcAeOd4LZCnVwwDr9
+	5jFYMhiCfPzHw3GR9W3M1Zt8XWvJ8YLXWUOwn/+BEIZGs9+9xdPgKQQDHpeK3rt0ah4Lcr
+	C90xst8wbNngbw8Ghv6FCNc3GKwL2Vo=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B135F134E6
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:07:46 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EB1EE134E6
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:11:25 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id g3gyBAI7K2vDNQAAD6G6ig
+	id +31wEt07K2urOAAAD6G6ig
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:07:46 +0000
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:11:25 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs-progs: tune: reject setting seeding flag with missing devices
-Date: Wed, 23 Dec 2026 13:37:28 +1030
-Message-ID: <38a433cd466d5bc20926b887ae52f950a7a5bfed.1797994635.git.wqu@suse.com>
+Subject: [PATCH] btrfs: tree-checker: reject devid 0 in device item and chunk stripes
+Date: Wed, 23 Dec 2026 13:41:07 +1030
+Message-ID: <c49225f9897ce4f757799b0c2077ec0973abea97.1797995461.git.wqu@suse.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -85,76 +85,90 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: DFCA521FE9
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
 	RCPT_COUNT_ONE(0.00)[1];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.com:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	RCVD_COUNT_TWO(0.00)[2];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+]
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Flag: NO
 X-Spam-Level: 
-X-Spam-Score: -12.01
-Message-ID: <20261223030728.AxkDbkmIGGuE85lxW08rwN2Q2BhaqshvZkr4i_b0pYk@z>
 
-"btrfstune -S 1" succeeds on a filesystem with missing devices, without
-any warning.
+Devid 0 (BTRFS_DEV_REPLACE_DEVID) should never show up in tree blocks,
+except dev stat item.
 
-The check on seed device is a little too loose, causing a lot of
-unexpected corner cases, including such missing device situation.
+Devid 0 is the replace target device, so old data will be written into
+that device and new writes into the source device will also be
+duplicated into devid 0.
 
-Enhance the check to reject setting seed flag when there is any missing
-device.
+After replace is finished, the target device will be updated to use the
+same devid as the source, so there should be no dedicated items for
+devid 0.
 
-This is inspired by a Sashiko review that kernel even allows multiple
-devices with devid 0, including devid 0 in a seed fs.
+Reject such devid 0 from the following items:
+
+- Device item
+
+- Chunk stripes
+
+The only exception is the dev stat item, which can be created if there
+is any IO error during replace.
 
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- tune/main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/btrfs/tree-checker.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/tune/main.c b/tune/main.c
-index 3dd110e0dba9..a492d54771f3 100644
---- a/tune/main.c
-+++ b/tune/main.c
-@@ -435,9 +435,12 @@ int BOX_MAIN(btrfstune)(int argc, char *argv[])
- 	 * operations also change the fsid/metadata_uuid, which are key
- 	 * parameters for assembling the devices and need to be consistent on
- 	 * all the partner devices.
-+	 *
-+	 * Changing the seeding flag is also rejected if there is a missing
-+	 * device.
- 	 */
--	if ((change_metadata_uuid || random_fsid || new_fsid_str) &&
--	     fs_info->fs_devices->missing_devices > 0) {
-+	if ((change_metadata_uuid || random_fsid || new_fsid_str ||
-+	     seeding_flag) && fs_info->fs_devices->missing_devices > 0) {
- 		error("missing %lld device(s), failing the command",
- 		       fs_info->fs_devices->missing_devices);
- 		ret = 1;
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index 8a5135af2fc5..c588d02a5f82 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -970,6 +970,14 @@ static bool valid_stripes(const struct extent_buffer *leaf,
+ 			  const struct btrfs_chunk *chunk,
+ 			  u64 type, u16 num_stripes)
+ {
++	/* Make sure no devid 0 is in the chunk map. */
++	for (int i = 0; i < num_stripes; i++) {
++		u64 devid = get_stripe_devid(leaf, chunk, i);
++
++		if (unlikely(devid == BTRFS_DEV_REPLACE_DEVID))
++			return false;
++	}
++
+ 	/* Dup stripes should be on the same device. */
+ 	if (type & BTRFS_BLOCK_GROUP_DUP)
+ 		return get_stripe_devid(leaf, chunk, 0) ==
+@@ -1290,6 +1298,14 @@ static int check_dev_item(struct extent_buffer *leaf,
+ 		return -EUCLEAN;
+ 	}
+ 
++	/* Replace target device should never exist in chunk tree. */
++	if (unlikely(key->offset == BTRFS_DEV_REPLACE_DEVID)) {
++		dev_item_err(leaf, slot,
++			     "devid %llu should not exist in any tree",
++			     BTRFS_DEV_REPLACE_DEVID);
++		return -EUCLEAN;
++	}
++
+ 	/*
+ 	 * For device total_bytes, we don't have reliable way to check it, as
+ 	 * it can be 0 for device removal. Device size check can only be done
 -- 
 2.98.0
 

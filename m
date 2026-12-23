@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020759;
-	b=0tfLDxaQPotHr5Uz7kPBT/6RfnHZwjCWPw1dytHGzUORqMSh55L4DuOIe3uIn7+BdCLq
-	 y2ungsHmGpvtNQfbY92pywbDsdwOSPB3O3aBQpcxl7ZFzzeJxuWhJO/424KsGrshIVxNn
-	 I49O94l6ceI3/4fsoldLgceNKxgRw/5sEDA8DYdar3EWkvvL2QrYCZJSIJxEcgi/j/jzE
-	 eZrA7ZCoxo0A2sC03ne6y4/iSQnjKazYulXHPTJ0qh61EBhoAHmFIRmrIU0i0O0eBD1Zl
-	 GYLOxEs+WpkgZIpNaFzfA8Pb31X4Z2cis+oHrHqdQSCgy4JXw9nePd2jgCc5UKaLrXg==
+	t=1798021199;
+	b=X65LxCWsuIqMpjKIySPjop3hV+BnTqpP3NDmyOn7bRO21vP7BUJ75IOJ1ZK1elOzxteD
+	 ap1krK7J+6TfjnpOhKzSWApTr5x9hrL6uC4R35fv/OzbJGYF24jrL2XSrIHPfBo8SaWlb
+	 RztSmrP2L0zYiJ+VrC1Jif1NFfQMt8HZU8BnfMxSojGeafTBOOCUqzi3lTApZzKo++ukj
+	 gkzlbZ+9FUNEa65Ls6Z++4kuuG1WUQlF84iyPgkp6YeYXnFt4M8KMiRTpPqDL47hr+c17
+	 0lpuQv6WrKPFBLjjBIPisadRoDNZRlmX/SHUixM0q8V4InNQMo+FQOuPMvOyGI4Gmeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021199;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-	b=RKv7KJ06cUH/iQ2YrhCbKBsnrwEVDlHZVNaMJ/Rz6IadDQCGkIg8AfiZ2Gdn02r5dshf
-	 Dy0twCwFpU6W7JIa/VLEURqfSm8sEye88bul9JG5i1+21/iegG3YsRJ8Ju6WeYLEo4FeG
-	 N9WipVYXaIHpppuEscySXKFZP4QT5680GqX3uMRxRK8IC0kiABRbT25BXIfKi8kwCt2k/
-	 kd1SQxsNVMfshsgrLGd5I1VQh351rSUFx8f14g4ow8r0flVl4sabEFIcDvdQ4PSTJt/fR
-	 G6+zbGZfJRk8HwOorFSDBqijmugtAacLXlPdFj8r0sV8OHyri7LXH//qoSPu3PuG4UA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=m4IiHZudwJOhoWu9Pzq7NF3wq3yKjiXxlC546bWaFH0=;
+	b=JqVs9Qn2aew7vla054FxAR/JjlIOu9e6mYLq6yRI1IELRZAexRiZUJR/UlOJiJ7WW3nd
+	 77SWdcnV1NxPA9gI966/eoZKjayGaRfuwUUwV/MRq1INyAuPbpxDzG7o8z8WWC/6wd1Lp
+	 xaBlF5XLXpfcBK2ccbHk5w5AlOuGwgWew2VqketSwhVGr16hIIvXu/l3v1uGJd2wM0WXu
+	 JoFuuCO5p4uf+82ObwpLTFHvfQ6C1F6rTV+ikGSOKbXnCJx+AaUd/gM833ONXudCZuPDk
+	 x7QqJuLfGdofUPtJPEfVhiC2UT8Gy6xZAHbQlnuuTXcymPF2ZAiFvNd4RxcXdQu+Nbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f7cjqxkF;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VutEAEDB;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D36606A333
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 10:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D36606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95489606A333
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 10:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95489606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f7cjqxkF
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so15707445e9.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 02:12:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VutEAEDB
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so13731215e9.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 02:19:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798020758; x=1798625558; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-        b=f7cjqxkFi34Ha15wM5h91b+QCDS9oWHdKaQTdaHe64NU+qkpm9wJ7ksIWuZOPGMNEO
-         a7ccuJ4+LCfkFTnMDNnQUC+qxgC7rNp+t0SYRZW6yz2cmrrBqbyXUvszMS3o0QVumdC/
-         djv3lz0rHMxjIGvs2koBYpf9iKruY3mG3c12wgPrVYfQ+4NbPzMVt++FY6BmC5rh21V8
-         TclhxLpz5qcD16Pw8WullmG1gYPAzr0CEv5Gaa8FxPoggwsiiTnK+HKQF9kUkqAvnK3D
-         A99BeBlFnbnpP117iYUbULavfmAaqnwQ0ECr7vKZxAJ5EotYSP3gPyVpKgniIcUGPxom
-         h8Og==
+        d=gmail.com; s=20260707; t=1798021197; x=1798625997; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m4IiHZudwJOhoWu9Pzq7NF3wq3yKjiXxlC546bWaFH0=;
+        b=VutEAEDBS0mZxDR00/ja9CHlE8njAfQpQFTmJ6nIna0wBD/bnmG5aOFh3MPPiBlL4Q
+         33/bxMkJ8RQTfwVbSKc/mnCy5jysuOm2hr/AXvOSLD6liMsvfygoafyt3txW9wWD6jyZ
+         d0FI8MRNDIJ98NdvmeUivYjZDvw9tt2dZ5qzcTc6LH+NrR1/a7xf9+QTVFEaQypqfO41
+         7ws+f4tQpiueFvRXjsAGg/ihmi8+uAsKnXrTegXzbbFPWyh5k/fJBUJcSHm5DIVN0nbo
+         QINbd9O8HBChS3u8cX6pxLmckHkPQ9mv6lGI5AS56kYtOuLLrv3k/I5JE23PIuWZrXaS
+         XRiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798020758; x=1798625558;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798021197; x=1798625997;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QG90XYWhx5lUKvUPItRvdYv0gtaSLqSHBQeiXQYGDFE=;
-        b=DRSl3nyEL+U1dYwo/LYu7FukEty5abkEErwsr7eAIHuMxlPyR/OHdcti+BLuqp3+g+
-         mjC+sZGJP71OtEdgCjhX5GmwTHJOsmAyNXghjrVyLc7p6uZGBe9r5RqSuSOr4zvoORkm
-         f/shcHuUKD/YmV1Gj+bnn1zobIcZUXyY+1npZ1fclU8RLG3vfGDVSBfvZW1ylRE5EHp2
-         Vd4CSkwdy6msDrKr2u4t/AKbJaQyFWK+s0WpavPvJntMcz7lPnLVx8KnFyKENx37UCz1
-         hlTo4JwZAjLwI9z+JEdr8U8YQwZM+0mnmdBBlgqrMuoP7KYwr5A1ci9FNcDW2ma+jLPI
-         WD9w==
-X-Forwarded-Encrypted: i=1; AL+hErEfWDZzcCz4+Mb9u+L3MOjNV4QUZkcz+FiD+jW3lpIjpAOhsXJk84MFKneSuEqbBaD+ca/qvoC8k8oASw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOhUcLnLg803nvqQK8IOSDSx4Lq6qSkfZi9B5QdRA1w8D6/0Li
-	aBQtABeBmKtKO5c6J7iDzPb1zDo8Sg3pPnKPcCYpYdvfoXBK/8+Kw3gllkp3J41vhV4=
-X-Gm-Gg: AZFdTZflrLPCEk/bf8DEOBT5hUMOKP2H2cIg34nyPhTAgZoXb+rvCGIOxaFJeGBWHWQ
-	1/2Erz8pv8EWLC4tGgm9LajV5v+g5jOOXoTsizkqn1irpvcEWuNE4tBTaM6UKYFQgPhsBEl2h/h
-	mH1psWnocEoodHKNCH/q+DR40ZGIxktdB1Pkb04AYTXk4dJn2DiHHJn/g/isD9bVNsAmMgcB5F0
-	P/cuQBpf3lIGpHSq5kuWgCbllXwaGMAzgKDI/HQFMKtepKDI3LIcNSDl4cgyHO++zl4Xa8/XMmt
-	bRQu0M0GMj2tFwJpyz3uK/v/KfXI6cPLHOt4eYzaH5L4fo269AVL0YNNGGHmB5nbeWtKgIW9pFI
-	2xWfseezK7yZ48Iy5RXOf3fOPSSJZFnk8xjoPfKDcoxXFA9Zpjyt/hi6jxXC7myfg/PtxnNiT9l
-	NkATrAPp6JdjX4i+v8uAa2HVLIcjrPoPJPbgofxFfd2eq2DAGoaml4W7bdCm/FDXsBR8vy6/jQE
-	uYZdbej5CYEk1+F2ocVzTaMpMg1RkYkj4ZJBMYg81qBQC72kbYCqDcW3oyCNuacxTbG5Cs6FC47
-	YR3mSivk7PZnWCrdzG8Hq36rj20LG+P+WVd+rh7QT7Y=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr90341155e9.21.1798020757692;
-        Wed, 23 Dec 2026 02:12:37 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm10327288a91.4.2026.12.23.02.12.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:12:36 -0800 (PST)
-Message-ID: <27fac27a-c4ed-4e83-9c6f-9816f03b3960@suse.com>
-Date: Wed, 23 Dec 2026 20:42:30 +1030
+        bh=m4IiHZudwJOhoWu9Pzq7NF3wq3yKjiXxlC546bWaFH0=;
+        b=QULi/jqzTIzf6CDMSSO1AW3wb7/hkwBUTlS1zHJX3JVdZsJI2K6MnHZsP02rm103C2
+         i/sdDiaZr6Ho79kKBLB6FAeRPWbfGOUd9p6/hrIfqrhSdX9tOLXNireYcrd9OUhQzg05
+         XPAjRt5i8AiE9Q4l5V75ZBWYmZxfQudE4q33MCC4EO0Z10lzXljMF60W89+ndQAS5CCj
+         R7Ln5xPUCKEz+tUnneHUTk3qzoK08dPH0wx5rorcRfZCA/cERVJxgsBaRqs7W3VKDd4Z
+         fLBHRuVcSf18e46zcA1Bv/GXYz6oJeyf1YVrPPM26nEdYsHHnnG0tUvxDsgEhO7NOouZ
+         pi7w==
+X-Gm-Message-State: AB4q+uGfPnEG+ioPwig3ev3szaQN9Afo6EX6pNFuPmTuFTfBYVDm7LNl
+	tvHj/0RSXZ+mipk8qyfzfFjFEsxF56tnnj6M9qM1mv2iyubmvwZJxCoQ
+X-Gm-Gg: AZFdTZdPieUyzJd5BVjC+E8QmA0YIu3ZW8Z6VLiKBzvhnCu6FHMWk699n1GBpLcQs6Y
+	tDjCthl82k7Nd9IzY+K9rRRe1Vn30mhNe+vV0kU4aVIddzwnYW86LlAFCIbEKf4kBKg+RBaquha
+	tyzOQsBaow56mSEP0BccL9sdIVE9CVgpVBORw67zrT5H7QMABb3QQwh7/gu+We+R6bE48fpfOYx
+	8a+9rKCYI+KFlHK/+rYivZ8dnn3oQGPxce6pLa8UwmbmUJSEtFukchlMmTPB7YIkofeU3CU3nt7
+	pBqzbWRNUYIDzO8RThNb/+11JBkd/TmovyPM6IHzXoVAlWFY0YHq54nk7n03LiAtwqRVSQbqteh
+	+l9vFNnP+/inIBR9rKj6+lgc7k4KbEYbRRMFuk6lzRM35e8R4CyNQcA5/nE9eP58LA8Fg7OZyJD
+	RL228Fn9aSSBxEOPopBRiVelzFWSwmt7rMMcEnnI175Pm9Zx4FvxoC/dCGTOnIq6cds7skqaBKq
+	+7UMoDamI1XK1uWkAohfWJlhA9DSll28pKB1qpsa+LLsCD8MuIDHV+pdMDCQWZG0sxzyKKuF1/J
+	pg6ZDL11RCV+tCXk5QmuQhp5iVGvI0Wp+sdldst+PBmXqeZ0FLoJKPuYaOFBIiVp+mSsqHgC7Ff
+	7/IDmsTIUgh/c4irPQCsj2axmgvMcyyzx0ec1JqCktA==
+X-Received: by 2002:a05:600c:4998:b0:4bd:9983:35ca with SMTP id 5b1f17b1804b1-4bdccf5603amr87236215e9.8.1798021196730;
+        Wed, 23 Dec 2026 02:19:56 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm31063289f8f.56.2026.12.23.02.19.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 02:19:56 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Zorro Lang <zlang@kernel.org>,
+	Anand Jain <asj@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>
+Subject: [PATCH fstests v2] btrfs: test replacing two missing devices of a RAID6
+Date: Wed, 23 Dec 2026 11:19:55 +0100
+Message-ID: <20261223110000.365003-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,117 +96,131 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression
- pool count
-To: Li Kaixuan <kaixuan.li@ntu.edu.sg>, Qu Wenruo <quwenruo.btrfs@gmx.com>,
- Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Hanxiang Xu <xuhx@hust.edu.cn>,
- "linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "conduct@kernel.org" <conduct@kernel.org>
-References: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
- <a6548033-f303-4b4e-827c-3fa1d84de0cc@gmx.com>
- <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
- <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
- <SEL0PF8A7A22702BC9FD57580A06D245F9EBF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
- <07d811e5-4898-4b3e-8377-428de850b60c@gmx.com>
- <SEL0PF8A7A22702108FFD0AE87D7824CA28BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
- <3dd3943e-009c-4460-a880-7357692df914@suse.com>
- <SEL0PF8A7A227028188334606FA00D5F018BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <SEL0PF8A7A227028188334606FA00D5F018BF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+Remove two devices of a RAID6 with NODATASUM data, replace them one after
+the other and verify the data.
 
+On an unfixed kernel the first replace also writes the content of the other
+missing device to the target. This is fixed by the following kernel patch:
 
-在 2026/12/23 20:39, Li Kaixuan 写道:
+  btrfs: scrub: do not mix up missing devices during replace
 
-> I am asking you to take responsibility for all of your
-> remarks and apologize directly to Jiayi.
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+---
+Changelog:
+v2:
+- Replace the awk script by a simple grep like in btrfs/237, and compare all
+  data chunks
 
-OK, Sorry to Jiayi.
+v1: https://lore.kernel.org/fstests/20261223090000.365001-1-caberliner@gmail.com/
 
-> 
-> Kaixuan
-> 
-> ________________________________________
-> From: Qu Wenruo <wqu@suse.com>
-> Sent: Wednesday, 23 December 2026 17:44
-> To: Li Kaixuan; Qu Wenruo; Jiayi Zhang
-> Cc: David Sterba; Chris Mason; Hanxiang Xu; linux-btrfs@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression pool count
-> 
-> [Alert: Non-NTU Email] Be cautious before clicking any link or attachment.
-> 
-> 
-> 在 2026/12/23 20:06, Li Kaixuan 写道:
->> Qu,
->>
->>> If you just want to escalate, go ahead, I really don't
->>> care whatever you feel.
->>
->> You didn't copy the Code of Conduct Committee on this
->> reply, so I'm copying them here.
-> 
-> Because I crafted the reply before your escalation.
-> 
->>
->>> Nor respect someone who just wants to use this to
->>> escalate and force anyone to lower the bar.
->>
->> Which review standard would you have to lower to treat
->> contributors with basic respect?
->>
->>> It's also not an execute to contribute to it.
->>
->> I assume you meant "excuse".
->>
->> Even if a tag was wrong, that is still no excuse for the
->> way you spoke to Jiayi.
->>
->>> If you feel offended, then I'm sorry.
->>
->> I asked you to apologize to Jiayi.
->>
->> I stand by my request for a public apology to him in
->> this thread.
-> 
-> OK, if anyone, including Jiayi, feels offended by calling an
-> *assumption* stupid, I'm sorry.
-> 
->>
->> Kaixuan L
-> 
-> ________________________________
-> 
-> CONFIDENTIALITY: This email is intended solely for the person(s) named and may be confidential and/or privileged. If you are not the intended recipient, please delete it, notify us and do not copy, use, or disclose its contents.
-> Towards a sustainable earth: Print only when necessary. Thank you.
+ tests/btrfs/365     | 86 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/365.out |  2 ++
+ 2 files changed, 88 insertions(+)
+ create mode 100755 tests/btrfs/365
+ create mode 100644 tests/btrfs/365.out
+
+diff --git a/tests/btrfs/365 b/tests/btrfs/365
+new file mode 100755
+index 00000000..c5912891
+--- /dev/null
++++ b/tests/btrfs/365
+@@ -0,0 +1,86 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
++#
++# FS QA Test 365
++#
++# Test replacing two missing devices of a RAID6 one after the other. Make sure
++# that the content of one missing device is not written to the replacement of
++# the other one. Use NODATASUM data, as data with checksums would be repaired
++# when it is read.
++#
++# With CONFIG_BTRFS_ASSERT a kernel without the fix crashes.
++#
++. ./common/preamble
++_begin_fstest auto quick replace raid volume
++
++. ./common/filter
++
++_require_scratch_nocheck	# checked after each order
++_require_scratch_dev_pool 6
++_require_scratch_dev_pool_equal_size
++_require_btrfs_raid_type raid6
++_require_fs_sysfs_feature_attr raid1c34
++_require_btrfs_command inspect-internal dump-tree
++_require_command "$WIPEFS_PROG" wipefs
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: scrub: do not mix up missing devices during replace"
++
++devs=( $SCRATCH_DEV_POOL )
++_scratch_dev_pool_get 4
++
++# Print the physical offsets of all data chunks on devid $1.
++get_data_physical()
++{
++	$BTRFS_UTIL_PROG inspect-internal dump-tree -t chunk $SCRATCH_DEV | \
++		grep -A 10 "type DATA|RAID6" | \
++		grep -Eo "devid $1 offset [[:digit:]]+" | cut -d ' ' -f 4
++}
++
++# $1, $2: devids of the missing devices, in the order they are replaced
++workload()
++{
++	local physical
++
++	echo "=== Replace devid $1, then devid $2 ===" >> $seqres.full
++	_scratch_pool_mkfs -d raid6 -m raid1c3 >> $seqres.full 2>&1 || \
++		_fail "mkfs failed"
++	_scratch_mount -o nodatasum
++	$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 64M" \
++		$SCRATCH_MNT/data >> $seqres.full
++	sync
++	md5sum $SCRATCH_MNT/data > $tmp.md5
++	_scratch_unmount
++
++	# The two devices can only be mixed up if the data chunk has the same
++	# physical offset on both of them.
++	physical=$(get_data_physical 2)
++	[ -n "$physical" ] || _fail "no data chunk found"
++	[ "$physical" == "$(get_data_physical 3)" ] || \
++		_notrun "data chunk has different offsets on devid 2 and 3"
++
++	$WIPEFS_PROG -a ${devs[1]} ${devs[2]} >> $seqres.full 2>&1 || \
++		_fail "wipefs failed"
++	_scratch_mount -o degraded,nodatasum
++
++	$BTRFS_UTIL_PROG replace start -B -f $1 ${devs[4]} $SCRATCH_MNT \
++		>> $seqres.full 2>&1 || _fail "replace of devid $1 failed"
++	$BTRFS_UTIL_PROG replace start -B -f $2 ${devs[5]} $SCRATCH_MNT \
++		>> $seqres.full 2>&1 || _fail "replace of devid $2 failed"
++
++	echo 3 > /proc/sys/vm/drop_caches
++	md5sum -c --quiet $tmp.md5 || _fail "wrong data after replacing devid $1 and $2"
++	_scratch_unmount
++	_check_scratch_fs
++}
++
++# Only one of these orders hits the problem, it depends on the order of the
++# stripes in the chunk.
++workload 2 3
++workload 3 2
++
++_scratch_dev_pool_put
++
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
+new file mode 100644
+index 00000000..70cc2c64
+--- /dev/null
++++ b/tests/btrfs/365.out
+@@ -0,0 +1,2 @@
++QA output created by 365
++Silence is golden
+-- 
+2.98.0
 

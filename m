@@ -1,65 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.63.252.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035887;
-	b=EEnY34bp706M6ZStchS57AvD+duzEDuAZUKiXmvZY+zbyOG0dvq3aQTMv346ADDHo04k
-	 eLhxfNcklwTH7e8oBx32OhY0gZ48glpcyuL1uDFGq+HWaUzHxybBsZ1cfnDoSlkzOBxOf
-	 KbjzPmN3BhIOC0BS6DCc5cUY+WGHykd3yy6ub11+pWJb0Slpz9O1SouS1U1OVs5SxJihR
-	 +HDZw7STClzuaGulxg4D9j2AzqVpo+7jGbS6X0KReoYCMVP6mA8Oamdr8UIBXPmhsB3ay
-	 S4SV2ws7X68TdlJzs5pDp0EDZqNea4c6/q8mUTSU9YIDzCsDt3dMU8C0Kko3KKfbaUw==
+	t=1798037036;
+	b=HyM/aAoSGN99CFLaPjCYw/uSlpL4V1lYsPy4V3BetB3OoEbuwiXtAReiCWxrNGyA3Jrz
+	 hW85OZhhy1GTmF/EHObQyQZMRqX3QSJ2zlBxDmL1SxxNY0lmS3wCq58yzeeQpNYJyIcsf
+	 BoFOguTZAEFiK6EPIEWUPr0zlf8UEbTGhrT2bjHhCFGM6NLmhA5N4T16TyaXpB9/pUPB7
+	 mNKjse1KnPvaijMVpBD7yPkFiQShVqeVbVJDssZk+BQ8yEl7U8Kk2l78iAcBogVEuJdEZ
+	 N5Zfhrwj+vw2OWGiDJ6b72br9MMixsJl4CS8Jtte+C56yRciNBgBOv0iE2aTQVDed0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035887;
-	h=DMARC-Filter:DKIM-Signature:Received:To:Reply-To:From:Subject:
-	 Message-ID:Date:User-Agent:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mq21Z420K9FWUPLmJUNIqguF3+ENPLU2KlX7+nP1Z3E=;
-	b=IGO3rxhGbwSFwCnGfjMDJgJgOBt8wt+ndhoubKdVfjN7MnRe8H1JDoyU2FBUsgTdBoy7
-	 AXVEcvkwQJoXVhrZzZEVkTpShLFycUCqSfk76HhwaB0ILT689FLuoU8sLSMYnX1O36wNo
-	 cOZfpW4fVjLZ1Qf4CXx+EmqLBk/cA38kuqFMo+taaVCxF5cIPxt5xnnUZwX+HFU92m/WV
-	 lQ285yBWm3vTozYfcaX3zbPgri8h3fzJDRxmwbafxjrnq6ySm1BFlhxCnhXNo43wTQnq/
-	 PAh/hiWj0R1ojhayIuqNtOdhEaYnWHN/L8hmZWae4BQTb35znULaeppe92zZSwG/DYw==
+	bh=AB58yEqTyw8bviauNtGxxLTN3GE3ukfGWdiodpOQ5FU=;
+	b=SJP5HjUtVImHFdoCEJTOZkbeBE8bjzVv9iM2xLzk9WZpDYEJzfsEeg0JSjOHa3ZBBo3C
+	 eTKHuk5G/Y0KLwtglmCC/IJzjNxnAvY6OsRPYuf3tHOdi0tgeeBvvBjSV9ipP/5l7U3my
+	 m1x7MqEASp4Ct8qq0vaxaKTCBEjIZaH4yazJ8CsE3gHfGreDP40aODyIQ6LlxkAYRJ4qi
+	 szi6VpzfZLjrYeJ+vT2e73V6G0pS/hOKCcmLONmjTfUkf6Fs7a2dCWg3qBN+zqjfy+1o+
+	 GAe/zQhxps+cnbJiDzgr7kQlhBOhVHi11/qO6vmMjnDehs7Y+OFO7IKfaWRkSRjjj5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dirtcellar.net;
-	spf=pass smtp.mailfrom=dirtcellar.net;
-	dkim=pass header.d=dirtcellar.net header.i=@dirtcellar.net header.a=rsa-sha256 header.s=ds202612 header.b=IcHhNd59;
-	arc=none smtp.remote-ip=194.63.252.55
-Received: from smtp.domeneshop.no (smtp.domeneshop.no [194.63.252.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hawIVnFC;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B68606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 14:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B68606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dirtcellar.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dirtcellar.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A42D606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 14:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A42D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dirtcellar.net header.i=@dirtcellar.net header.a=rsa-sha256 header.s=ds202612 header.b=IcHhNd59
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=dirtcellar.net; s=ds202612; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Date:Message-ID:Subject:From:Reply-To:To:From:Sender:Reply-To:
-	Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:
-	List-Owner:List-Archive; bh=mq21Z420K9FWUPLmJUNIqguF3+ENPLU2KlX7+nP1Z3E=; b=I
-	cHhNd59sO2WZsfYw/pxSPKiajN4gzt1JLfev4sB6k0l6iTc5RhrdwD4hA3LbuoJH774p2TwPlUc5P
-	1D0Yswwhwd6Z7lCfJkcN84vF8a/U8CbOfWfoZvitZ6A7eenrZIeMbhJsB9aHtt5TBIrqiE8O72Rpn
-	SweVE0MYpahtO8I8wzWx/MtY9ZH+1wQ6iU1384pmuNXCHJCI/bnN5TJtNVhgRHY8w2urFZujENgV8
-	JDyGnPBfgLcXIE0o0OcwBmqNsNpeA2jT8Ugk9q0cIE1Ci4nTzG40lfcKEal4Lk5CoNz29acGadA/z
-	rlnId23TmMkbfH1SE5oQD1h8mQa64aB6A==;
-Received: from smtp
-	by smtp.domeneshop.no with esmtpsa (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	id 1xgNGm-00HQZG-PY
-	for linux-btrfs@vger.kernel.org;
-	Wed, 23 Dec 2026 15:24:44 +0100
-To: Btrfs BTRFS <linux-btrfs@vger.kernel.org>
-Reply-To: waxhead@dirtcellar.net
-From: waxhead <waxhead@dirtcellar.net>
-Subject: BTRFS List of grievances 2026
-Message-ID: <71cdb570-2b75-4d92-0233-1310fa0c78a6@dirtcellar.net>
-Date: Wed, 23 Dec 2026 15:24:44 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101
- Firefox/140.0 SeaMonkey/2.53.25
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hawIVnFC
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so15698045e9.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 06:43:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798037035; x=1798641835; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AB58yEqTyw8bviauNtGxxLTN3GE3ukfGWdiodpOQ5FU=;
+        b=hawIVnFCJYsYR8/m4WYg3fpfO42G3hoHjHzSvStFkw54hwksS0fE8DcyY3XEa+Rx4A
+         j7FaM2bbTWsnYChXhCjsgnegYpQTvuwHyJgxtPEh9KyvtDHwhn3vFNW8mhM5Ps5/wB7S
+         zTFJQM7ACu1+XSLQNGxpaH96pkwxMcJdIuJ3LkLtb6x4AqlTYrTN+nZ2nZaFx0j5adNM
+         gqNM4XRgRXPQooRku2ks3FgXXIvCSulRFw9QL0pP4rr6gxIeQOI5Td9t8n3JFfxKIuQn
+         7UiqXqxFGBfn6zDsQMj3IeyONCHvv/LeCy/7bh4NXJIVgVa8SfRyaigoQGj896/oHATg
+         3kAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798037035; x=1798641835;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AB58yEqTyw8bviauNtGxxLTN3GE3ukfGWdiodpOQ5FU=;
+        b=19XBT7/L42jaCczc26HvFVVSaSMxwAozuaQsPldFYvAg6CQ348UmMGd5RAabuy0mU6
+         JlBfLJtg9vqTPqtht3FZ9LY+YapzGm97NW5mYLIEyx81BNEpDSxbmHxQ1f2YAoM08AIG
+         m4eC2weWYsPekR5/5hw6YeOZM8PDieVoTj4pMSu6Ynlh9MUdzkn2qOiybQ5MDJUKB0OY
+         7vulON9Vow3WgB2NeeNioKtm7YdV3Lk28EGMD7MOwTk447M3nXdAV4wtkg8XlmLedqAB
+         gtD3YwFVoySl+TCOEJy3ICuklK2ymu6DCiQBbjmS3XKCgAzLXdlro6kDPUWXaeWhoIHo
+         ITZw==
+X-Gm-Message-State: AB4q+uE0jTyXzyyxCpejRDCaFAvLZ9IPEroKkqcHpz1dyJvp9FVOpGxs
+	OQT0RJ4gOTYhjp3jhghNU98rzrZ61rQjuU0xOvzmzBOU7BgaFu0lQhEo
+X-Gm-Gg: AZFdTZcmsPpT8i77vzrlB9MbIwuJLKA5MzO69uhrTCvVX5U3Mctna+YVLGZ1jn8xGkL
+	wo2P8jplL1NqLaDfj2c/F4yb5bo769Mdpz160Cb9R4RL0GNhS8kAe7gZ8KspK5Ue1Pu759+RvmU
+	qGdiknBASBib7ucE7ljMVTrikhuarAFNa79QnYAOENWSXUZfzJU9tG+gbEOirDILOC+MXRGXh84
+	s0Ta+KOtUpGgcxuYCOh3LV86S+6Zm6v9Lk7Apn+vdy4G6cmA/NkkJ6a9TLFNkd+wJXmqhTTMRQP
+	+sSdzwbPczAGe+h7lu76pmGZZw0hEjlChfzVs1l1+a+jaK5dTtw7WAT7uWP/r0lFm2mjor4H2e3
+	7pW///2R5BgEcN7aZNuVGg3UjFh6YUryzdZcljOoA2T672SMZ0yb6lrzD8L+00R7dNww/CMiQod
+	Mzhz9NiUY3J55vCbWzup1lQfx9ywslnh6EcI+3NbYOeaWgwW6yZMIbr7ML+rByMQPIiqQXC7dHG
+	IFVrqMri87I5YXiftGTa9D1y1la9WWY8dROGli1UogWKBlz0Y5xJytayHDXkjTBVr/QIt8hTx9b
+	kIDvsyP3ZreJv3kz5/48+Vd1rxt9y3AUIPxAgRdm6rHIL4ghVjJ8fLIoU4KBlZG6nnw8ME1NBsX
+	7gd7CFGe2r/8h8m1qA8BSPgcSMW9rshY8hfznrKI7GQ==
+X-Received: by 2002:a05:600c:3e87:b0:4bd:b783:56e1 with SMTP id 5b1f17b1804b1-4bdcf85bc2emr104419685e9.4.1798037034408;
+        Wed, 23 Dec 2026 06:43:54 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm23998327f8f.27.2026.12.23.06.43.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:43:54 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: Torstein Eide <torsteine+linux@gmail.com>
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2 1/4] btrfs: raid56: write all data sectors to the dev-replace target
+Date: Wed, 23 Dec 2026 15:43:53 +0100
+Message-ID: <20261223144353.1074011-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261223-btrfs-raid56-replace-parity-v2-1-d994f401eff9@gmail.com>
+References: <20261223-btrfs-raid56-replace-parity-v2-1-d994f401eff9@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -69,96 +99,38 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-For those that missed it, I am NOT a BTRFS developer, but a long time 
-(since 2013) BTRFS user (and fan). While "just" an user, I have 
-programmed in C for years, and my specialty is summoning segmentation 
-failures.
+Hi Torstein,
 
-I use BTRFS for nearly everything, and it has been an as good as trouble 
-free experience for me so far, for almost 14 years now (not bad). 
-Nothing is however perfect, and since the Festivus tradition of airing 
-of grievances is upon us, I feel that I should be entitled to unload 
-whatever I can before I loose my train of thought. (see this as a 
-personal wish-list more than anything else).
+thanks for splitting this up and for the cleanup.
 
-(Note - this is more or less a follow up on my 2024 list of grievances, 
-but somewhat smaller this time (it's a Festivus miracle) )
+I found a problem in this patch, and it is in my part. With "replace -r"
+it can overwrite good data on the target.
 
-1. FS MANAGEMENT:
-=================
-Personally I feel that "everything" should be done as properties to a 
-subvolume, and that mount options should be avoided where possible. For 
-example compress-force is something I believe could be set as a property 
-on the root subvolume (for the entire pool) instead of as a mount option.
+If the source has silent corruption in a NODATASUM file, "replace -r"
+rebuilds the sector from the other devices, so the target gets the
+correct data. A later sub-stripe write to the same vertical stripe reads
+the corrupted sector from the source. With this patch, that sector is
+now also sent to the target and replaces the good copy.
 
-Even compression, scrub, balance/convert, defrag or device add/remove is 
-something I believe should be a property you set on the root subvolume. 
-I.e. set and forget. If the filesystem succeed it could clear the 
-property and set a complete/failure property (which would essentially 
-make everything a background job).
+I tested this in a VM with RAID5 on 3 devices: corrupt 64K of the file
+on the source, start "replace -r", wait until the stripe is copied, then
+write three 4K blocks to the other data stripe while the replace is
+still running. Wrong 4K blocks in the file after the replace, the same
+in 3 of 3 runs:
 
-As far as I know BTRFS was always supposed to support per. subvolume 
-storage profiles etc, so imagine a future where you can add/remove 
-devices to certain subvolumes and/or set weight for using disks assigned 
-to the root subvolume perhaps, or set read policy etc, would it not make 
-sense to do as much as possible by simply setting a flag for either the 
-root subvolume (encompass everything) or a separate subvolume?
+                                  for-next   with v2
+  all devices present                 0          3
+  target missing                      3          3
+  other data device missing           3          3
+  parity device missing               0          3
 
-2. USE DEVICE ID's EVERYWHERE INSTEAD OF /dev/sdX:
-==================================================
-Actually a near non-issue for me, but I would still like to mention it.
+So for-next is not correct here either, as P is calculated from the
+corrupted sector. But the good data is still on the target.
 
-3. THE ABILITY TO SET A LABEL FOR A DEVICE ID:
-==============================================
-I personally would really have loved to be able to set a 
-label/description for device ID's.
-For example ID1 = "Shelf01.r2.c4", "localdiskXYZ"
+Please do not merge this patch as it is. I am working on a fix and will
+send it to you once it is tested.
 
-4. DEDUPLICATION SHOULD BE INTEGRATED IN BTRFS:
-===============================================
-It is probably mostly a psychological thing , but the fact that BTRFS 
-does not offer a deduplication tool as part of btrfs progs generally 
-raise the bar for trying to use it.
-I think most BTRFS users are slightly above average concerned about data 
-loss, and using a third party tool may be perfectly safe, but the thing 
-is that it does not "feel" safe. How can I be sure that a third party 
-tool gets properly tested and maintained? It would feel much better if 
-BTRFS had it's own official tool.
-And ref. my idea above of having everything be a propery - imagine how 
-great it would be to simply set "btrfs property set /mnt deduplicate 
-method maxram" or something like that. (Note: I am NOT saying that this 
-is not the job of a configurable daemon running in userspace)
-
-5. DEVICE STATS / ERROR REPORTING:
-==================================
-Running btrfs de st -T /mnt is great in theory, but for me completely 
-unusable (and mostly unreadable)
-I don't understand what errors are fixed (=not a concern) and what 
-errors are unfixable (=accumulated corrupted data).
-Nor do I get a list of subvolumes (or files) that may potentially be 
-damaged which would help a lot for verifying against / restoring from 
-backups.
-
-6. ABILITY TO RESERVE SPACE SPACE:
-==================================
-Due to the way BTRFS works, a spare device makes little sense. It would 
-be much better to assign spare space so that if a device fails (or start 
-failiing) data could be replicated on other devices immediately
-
-7. AUTOREJECT FAILING DEVICES:
-==============================
-Devices with high error count should be rejected or preferably set to a 
-negative usage weight (less willing to use that device).
-
-8. ABILITY TO MERGE/IMPORT EXISTING BTRFS FILESYSTEM AS A SUBVOLUME:
-====================================================================
-Your harddrives will adapt to service us. Resistance is futile.
-In other words, adding existing btrfs harddrive(s) to a pool would have 
-been nice if was possible.
-
-9. EOF:
-=======
-PS! HAPPY FESTIVUS EVERYONE and THANKS FOR ALL THE GREAT WORK ON BTRFS!
+Thanks,
+Christoph

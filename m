@@ -1,88 +1,162 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009281;
-	b=cNy2hFRVzbEA/gga3uBMspNBNdLnzvWLWMJSktdwQLOwqSHjY+8YLslPwg5lusbnNkeK
-	 1wFGn8+cUgN22RZVDhbAU8fUiOBZZs5+jS8QUYy4/Tgv7T1SrPHWoUgWQud7FpRG+OfLg
-	 8TTJqiCVHgEuD6cAg9Dnjq7094TKFU6nJAvcEUiSSam0upSao3N6XPyDssJZN0U9Xudmv
-	 pSsAz6tqXfBp86v4NG25CcL8B2jje1rrc7mTthK+S82vunrrkgkfvlAImf4HLUx7LVjLW
-	 yYoUbm3fVnQ5/9Dlt/9I193KyI9pWdN5VCN7OAnbLrKwSJ+0C12wZqFyX4eY5rK2b6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
-	b=m4GJNPY8LOOpUK2wW6v4xJvwp7EgEaQdOzcChzy4Xyopg+5PqrFqd5z8/rkqItgZEJN7
-	 4VexDBKloK8z9SdLChNAF4hUkBCRtowOyxJZM8LZ5GFNlrqhkVFLYljHmbYfyQVBOLpnT
-	 kqgo5eKSVPH/be00eFoDQ8jklH7EvJNZ4idd9US4YODOYcDm5AUCwwGlQC79JVEMA8nb/
-	 i6+sQfp7Lz+TVBRKeqAGcu8S3/Y6Brj47p8YpxXPbWIYiL9l6rOVL2fUKqA3XiZR3Ei0h
-	 Zam3Sx5oNfGlWEk0tTS6q+3uSoV9GdCv+0fm89JFeg6pZ5oZLHUDmhRGnk4G19oyTvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fPIYSOZV;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798011888;
+	b=KZec9DNgQQfSlbUKN8wUtz1I3/zVKFCvXBICQjRanx+JAleEOngClvMNEMAv0EUFKZik
+	 rHA+Ptl/TYoroLZvyXfUSCEW2m9/kjyHlWpt6UHGbC/DMa83bcBYSRX7fLlf1EH5iIUxr
+	 zx2VwFSQKxHTx0xdOY7Uy2X18kCgtnBslNYuQLH3AADx1PcqyXrUBmnVMpuiuJy85krNo
+	 Y2S3NHWO6RBnzMWO/I81o71anG1CbZ2c7ytUCAu3RxQrEiA4xpaANx45t3aKXGMRmOa/d
+	 fW9wzCZ9D2+tak/UhDRLFv6A5Hhz+l5JK60dx/ORDCJ++61AlD3ZC5y6xFIM1uQ/N1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011888;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-o365:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Z1CfOo5gYNlLI1G9gN3DDQh47P8lCtDJ8TSOHtsKRbs=;
+	b=H4s+fQ5UiStgaen5Z2ARDSASZsruQXZ588BdR9XUzRU9OVFKdmuU6Hi5bCqPak157yop
+	 p+RjSqBNxsMGPAlYRwhA8lkvcsO0QGmMnCNiyoMJJ38EzIo07dCWE8f1VrVQmPeoxGH2L
+	 nYrUAkL/QSYhVLufoEXGLX/bydGSJo4QsXBG9su69kQrVDtrHjib9OsEkdMCeWmfwBUII
+	 flF/JdtvgnyzbcgRFg2ibYuF6U3M6+M6Aam2rRrlmeIXE6jkh7ZhhkNZ8lCGFgkS5M5dS
+	 Nq5NANRSzgHXRAHPxenBPKEag+4gxJFd6NBeh898Ycxsqz0wrBGq0h3St/e8rKJLxDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ntu.edu.sg;
+	spf=pass smtp.mailfrom=ntu.edu.sg;
+	dkim=pass header.d=ntu.edu.sg header.i=@ntu.edu.sg header.a=rsa-sha256 header.s=selector1 header.b=pL4PSy5Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.46
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11012046.outbound.protection.outlook.com [52.101.126.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A37606A687
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 07:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A37606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DF4606A31A;
+	Wed, 23 Dec 2026 07:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DF4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ntu.edu.sg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ntu.edu.sg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fPIYSOZV
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso12932765e9.1
-        for <linux-btrfs@vger.kernel.org>; Tue, 22 Dec 2026 23:01:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798009279; x=1798614079; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
-        b=fPIYSOZVo9+Ffm5V1cRIPjsmwWPoClVXA+pFdE1vbfHBCfkcVKRT8Fn8t9LoOaRAPQ
-         66+znLPVEAM87dFtJaNWwo1qpH9qcKzOymifsE6Lkz8J0zGTq91LYLZzdEnHD93GHiBz
-         mMYiFn64hiSkMC19U17FAIVrYZtmM1l1r1Mz/H+cVSV+QcRjrnpG3/DqHtuhqTz9wGcn
-         afEM6OGPLyWPX7p9nxk1t9D5EOLR2ailCXMq5J8NLywYHXc4JxsoMfAilbiZAUsMahDB
-         Np93BT1CKTSUZ5q1jqPDHSqreqvlVuxxi3Jzu1RdiqUguQD1staHAH1g7AlKpXPdK86P
-         5apA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009279; x=1798614079;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZFjahoSPkX4I5PbHY+8QMAmmA0d1d1RetP8a5S0RGY=;
-        b=T6HcIuLOX18LlzQdEZ+4veCk1o62JjdPmxZsRxEqrd8FwvB1tF8doKGdVtChF8coSX
-         UFtId6yc5A0UnZ1+PUsXzGbtGWUVWLlOEF0keY7pkswcrz67oMr7Y8mfOtT7jWx8Vh2n
-         Nes9d3H12rEnqXTLa7I7JqOX3ZSQpfs5dh3FxusRrT/M1YN1tjE3Mkh8LvJz5Hqfm/89
-         BGap7auzqSp3v0OBj65DilHCAdgyI/LFYiDYgBlYDFoIfabk0JFQ6WS6tP+g8mUbgWDf
-         Wx1Izixike0aGCnZSJikaZ1JYjBMFnBXFrV6tgMMH3q9YqJW4BvDcA0NgGFvSfBBFTCw
-         RCOA==
-X-Forwarded-Encrypted: i=1; AL+hErESaDQDxCDhJPVAx/PCjl9pObDt5UC/IeJm3qdBqqsffjIBI7y9sz/cgIxcQVeDgPDY9aLQH496U0fUng==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnLl9yZhYyzgYCJ1hGF7XYoiZ1WSJHFRk87+wBFyKoyKVn0fJW
-	iwwmiqnLS+y/3jsFKYOXHbOWWDZkVSJU9mKPLqTKtZGm8lJwpCy4ulB3uNZPX2aEQWc=
-X-Gm-Gg: AZFdTZd9Iet6gffz4Tj/sTsPgFqjMBl2izox0I1naSykNHaxvf+A0UXpd+nS/Xh8HL+
-	cN0xdE7v8B0WaAvq9Dt/ScesesdrrtVn4sPFNwnd7gRi2VQyzAs698nnyhyMoFblEikLkVHAD1a
-	HVlKrIhsZk61E69WnDEyCWRBYxk85KrEkxcA5AUn4GFRtqvSVaOI5Eh6IQQgwXvmk+m2gZoCjcM
-	cf/AVlsTOScKRkno4UgkPMoUfsSwtonSShnNBW3ZWEzkdaMDV1G9oAOfnvoaor3GGJGOOuHCV4o
-	EeR6KIxds6J+/a7KW14W0CAtiH425vHZ9uc8DAbhtR4AcfDXWaTPntp8qwGxII9Ib1dxKNw2x8T
-	dQN9mLJZL8iy8O+CaEPVUgP/z7HJI4RxjGBrNAIt0ySJWxuKVdoCPv3xxAILqgaFb8E6Wu9M1RS
-	7h7IvclsRmCtm5BjbewN7tgy2o4niYoJM5PM1t95hQCEsBtQWERTahpr9PGT6+9lb0ya/WQ0625
-	ghqPVlDvo58imA2tt6vh6DFz/6vjDj8dvCnyBMBwl/ynnKck2y0k2DgOaYkdo3HQjvPZmUl/sHB
-	kGeCoayV3bomcdlFCa19O3GFvPFYvWxsgXDc8ipPx3I=
-X-Received: by 2002:a05:600d:6507:10b0:4bd:b035:9cc4 with SMTP id 5b1f17b1804b1-4bdcf85c89amr54569055e9.1.1798009278954;
-        Tue, 22 Dec 2026 23:01:18 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm82417065ad.1.2026.12.22.23.01.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 23:01:18 -0800 (PST)
-Message-ID: <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
-Date: Wed, 23 Dec 2026 17:31:11 +1030
+	dkim=pass (2048-bit key, unprotected) header.d=ntu.edu.sg header.i=@ntu.edu.sg header.a=rsa-sha256 header.s=selector1 header.b=pL4PSy5Q
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=y4OB/lTZ4zc/1xpHlG9G8pwwAJ+CvA+F8pE1rEEtdyb4xAhDTwb9dd8kM0rpjGZngMKw2yrJ3ocv8zqEst9DDLZ6ADN1W0arz7Uzsclkw8ABMKEQXhG4bb4GQgDzIm/viUMmMweosYsxMX2g+mIeGgDlUVHf03mMsMqdhPjkfcN5jetfErAsoHiEMWWd399KvkRsX3OkGZB6NTmymwJZkKWY8jNglHCDtw8m5/0POUi5TIg+YeQPT6WytJ6Gd5shWbAO/Gn80KjU9JzQODv84vlzBPvNtuviI221VVRlL1NZx4JtJ6QpFTxaLoEV1jHko0ZngHEs8EEVRUDhCQVRGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Z1CfOo5gYNlLI1G9gN3DDQh47P8lCtDJ8TSOHtsKRbs=;
+ b=KPpiff1k2ZSi5hd675sZri9iwp5UWad4a2ChzJwBogTwJmpUlUG0R9VOXO/fOa/2s9JtufCjtm4SFU2hRkApbqaVe2Qd9ue3UGdg4N1uecX6mq6rBZjNtUTQQ8L7cKkYIcpu4eduEusr08KIU6nj1rVbyKa3wbxmDuNj7J0SXopLhZ35SFh8pkFXGKBU5YutEarMviY5x+KWHcB6pF1TCIOPwix8EPuVTepMb84oJlF/CJGH2dg+ebgRB7bCvT1twxAbjP7lorwbifvR7n734uUCspkyzxF8vNJsxHeDIgUpsljhxrFhtvskszHScj5JpTe6acxNGuW01wC+tHIqtA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ntu.edu.sg; dmarc=pass action=none header.from=ntu.edu.sg;
+ dkim=pass header.d=ntu.edu.sg; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ntu.edu.sg;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Z1CfOo5gYNlLI1G9gN3DDQh47P8lCtDJ8TSOHtsKRbs=;
+ b=pL4PSy5QalNy+r8O2F8Lq75XFrjpESr+oDd4H5z1WCcsOwNAZjm9aQTwwIo4hTc9b7vAnXXLECJg3yWyPEi+EqcBVzO27YU+BoIV3YhX6p3IJ6FRn9jZlA9pxt97nn+2SLrvK5XyewAoKBE0LNT+7AnS49J4zWtorrjMCLWjig1ifN+qkB0s75FtIrF4NO2DzdKo6lgWb7Z+6NfhE1Bs1Q1W/RALQdhTry/sYnkyxoFPdBJ5zLr56V8ppXxLLum0kcyQnZSY5IqHRt+D9qd/6fFw7QUBtpvXhlJg2qLLiN479yVivjZGEdXPRvPH399ezy5ghO9LkuRD8/8T5J54aQ==
+Received: from SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com
+ (2603:1096:108:1::5b4) by SEYPR01MB5169.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Wed, 23 Dec 2026 07:44:42 +0000
+Received: from SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com
+ ([fe80::c2da:ccdd:23af:fccd]) by
+ SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com
+ ([fe80::c2da:ccdd:23af:fccd%5]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 07:44:42 +0000
+From: Li Kaixuan <kaixuan.li@ntu.edu.sg>
+To: Qu Wenruo <wqu@suse.com>, Jiayi Zhang <zhangjiayi1014@gmail.com>, Qu
+ Wenruo <quwenruo.btrfs@gmx.com>
+CC: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Hanxiang
+ Xu <xuhx@hust.edu.cn>, "linux-btrfs@vger.kernel.org"
+	<linux-btrfs@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject:
+ =?gb2312?B?u9i4tDogW1BBVENIIHYyXSBidHJmczogYW5ub3RhdGUgbG9ja2xlc3MgYWNj?=
+ =?gb2312?Q?esses_to_the_compression_pool_count?=
+Thread-Topic: [PATCH v2] btrfs: annotate lockless accesses to the compression
+ pool count
+Thread-Index: AQHdkjC35TOujRAlNEmyrsFD+Gyi97dphj+AgACoAQCAAAQngIAAC8HQ
+Date: Wed, 23 Dec 2026 07:44:42 +0000
+Message-ID:
+ <SEL0PF8A7A22702BC9FD57580A06D245F9EBF27A@SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com>
+References: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
+ <a6548033-f303-4b4e-827c-3fa1d84de0cc@gmx.com>
+ <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
+ <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
+In-Reply-To: <4c27939c-ff3e-4986-ad9e-1347f9edfef0@suse.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ntu.edu.sg;
+x-ms-traffictypediagnostic: SEL0PF8A7A22702:EE_|SEYPR01MB5169:EE_
+x-ms-publictraffictype: Email
+client-request-id: 281abf2a-f91e-47d7-92b1-5692849d8cfa
+request-id: ef814582-60b0-48d0-bde8-08df60c89b22
+x-ms-office365-filtering-correlation-id: ef814582-60b0-48d0-bde8-08df60c89b22
+x-o365: NTU-OFF365
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|786006|366016|23010399003|1800799024|376014|4143699003|11063799006|56012099006|5023799004|6133799003|22082099003|18002099003|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261022113327099003|261009223027099003|261102123227099003|38070700021|10067099003;
+x-microsoft-antispam-message-info:
+ iLkI0nRIhd/XaAc1osRSFklNA6+B1lk288ZkcI242XQDbU28QKekpByC3gH9VZ5RO7pjubLFcjU1vPma30Gc8vvo8FvwyNr3Zu9ySw52Loz7rxDmjR1eL74qMbG4mdN01wVShh58T8fEVHNVvzoxo7N1tX9vV824RK/mVxvYwgtQl3aHzsNVmCAfMD/ZcK0IIrTIdHya7gjVOohPFCRAQc7dOknswbCe6zw/+UPBgpOLEJDOhl3cPUrcyBQB2It3vLFQrI+QoAtABvX9oBQURZehM+k1IX7dcQJUHy6471RvFUGom6ZQSsZnfvLxq4CGkupeiUxInD70HLcnCOppxj8Np5nSThrj4YFwFFaQJ909JALQHiprGJ57SXezrvtevUM74THw9R4Sjo/6dU/2uwwDA+OjtYNpBZTmky/Zv6u+roI2/Jf5nHx7QIvQa2xl9vsA2GU1nw1CG2wzNXttNp4lrejJku2nOL2H/Tsxbk/K3HGswmRHTLc5LLpiRKO3LkFM0V3YEEBqh4Ao7g4VLEK3jdzZrPp47v5N3BWLK8iqkK4KQe/9F7HFUYBQnDm+Qxu7i9ewnKTRqEh/vKOblWQQE2sTokPzLwfQThqKaAJ8PkO3qgrSbct4KQyQUM4wxf5kfRoeAtV5l4mULS7ChK7Rj+p1WZBUD9XUHWJ2Y0I=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(786006)(366016)(23010399003)(1800799024)(376014)(4143699003)(11063799006)(56012099006)(5023799004)(6133799003)(22082099003)(18002099003)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261022113327099003)(261009223027099003)(261102123227099003)(38070700021)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?N05hMG9wRzJabmUrRWlLYTNMTllVbUNCWThWWk1FSjFQM0t1dzk5TFJoOTRu?=
+ =?gb2312?B?WEV4TjhpVStZdWt5cklKOTdxa0ZrajlvZFFLRUVoWFN1bmxrZnUwbVVsU3VV?=
+ =?gb2312?B?SWFHalZwOHBCVStvTy91ejZrYm1QQkdDREJTa3RMKzJuQXJpVFphcll6WlFp?=
+ =?gb2312?B?SU82ZC9Gc1hUMTlGUTNQSENVSFpHWGZ3YU9pTmdjUkFJaUN0cTYzSllFdTlN?=
+ =?gb2312?B?cS9xNTQyNzg3N3hVZGczUldFYXlrWnFuU1dGV3RmRmg3ZTUrbm9qQkM1ZlB5?=
+ =?gb2312?B?L0lHcHR3WVFub1JZNHhQQkl1NnZwcy90UWhGYmcxNzRuYmUrVC9KbEhBNDZv?=
+ =?gb2312?B?eWdlYzFKbFRGK1ZNamZMdS85RnpTSlJVdjlFaHNYQmVac1NiQkxkNDdzcXcx?=
+ =?gb2312?B?SkhwVFgzUXBnQ0tSSTdwNENjajBLZDVjeVNtVDBldHZDaEEyUDIxdjVYVy9v?=
+ =?gb2312?B?QzN6T1g2eCs5R291RE9TYXNBd2x5UEFMR000dUFVN2ZRNDlsRkd4WmwzUXVV?=
+ =?gb2312?B?aW9IYW1iaTk3TzFxY3Jkbm8ybzc2YjdOT2wvWTEwUWJHMUYwM09OTHZ5b0FV?=
+ =?gb2312?B?VUc0OGEzbDVrK0o3NVhMY1hKeW16RUhuMVViRGdYNWdLcWZjekM3YlFTRHdl?=
+ =?gb2312?B?bXRBUm9nUG5yYVYrM0tmZTMwUHlGOE8wY2c1ak04SVFFVXRLMmV5cHFVM2s3?=
+ =?gb2312?B?YklzNytPMEpXUDZ4ZW5XKy9pRDZObHhCelZRc1hTUm1VbWs0TUU3ZDBsVTV0?=
+ =?gb2312?B?NHVieUd2ZVFuQU9XSjhwSHIxZmV5UnpsekVESmREZjNIRlhxM1dJK2lqclFW?=
+ =?gb2312?B?ZUY5MzN1OFFyMVFjMTVuMGFvSkt4akswWjE3cUxBMStBc2h1TEtTYlBCS0VM?=
+ =?gb2312?B?MzFXU0pkRlB0RkZXYWpZM3JhMTBIS3BvdW05MDdCRVVUd1U1UDNIOVVXUlhh?=
+ =?gb2312?B?SVBsVzhxVjJvMXhVSVhxaTI4UDhxWDdDWHpuUlBwS2ZoNzJ2YkozZjJNVjJW?=
+ =?gb2312?B?aDhHSHQvYWo3OHBlZUNlTVhWM1dzbmJYNkVzV2pOQXVnR1RFOUhYZmRLdXp3?=
+ =?gb2312?B?TWtYb2dydlNZbkY0cUtqTDZnbWQ1TXRJZjJzMTdETUw2SG5BRnFqMGZINjdQ?=
+ =?gb2312?B?T0N2YitZeVQxcDFFOFU1WlMyWkNNMENFQ1l0WkxUMmNLcm5FWnBuK1M5L3lv?=
+ =?gb2312?B?KzUxT3RNTkljbVczeHBiNTdPOTV3YkFCenZSWVJxUko5VjB5OGlwbE1RQi9G?=
+ =?gb2312?B?K29KbjlHaDhNNHIwUWxUTVRsRWV4bnlYZWlTYWdHcC9HeTc3Ykx1R05wZjQv?=
+ =?gb2312?B?RHlscy9NeFFMWlNsVEIxYjNSWDBjNUo4UG1NdzRyUTFvQkpFSGV4bCs0a0Y1?=
+ =?gb2312?B?NzBxMU1Udjg4dmpTYTFBdjd4dE82ckFMRW44M245S3Q4UDd5bFV4SHFyUm1E?=
+ =?gb2312?B?RTI0c1NZenZpbkNZcHcrWXkzODhZeFpMeENMblV6aVBHTmE4VDAwbS9Kbkx6?=
+ =?gb2312?B?NlRZMVNaVjdJY1F2c1ZQb25ETm5IUlNPZmwzbGxHSDFLK3d1eFU0QWFtUEM2?=
+ =?gb2312?B?eXROc1pxWGNFOU9sYzU2YVJlTGtTM2FFc01OQ2hGNG8zQW1vSU12aS9OeXQy?=
+ =?gb2312?B?cVk5TW45amV1WDhtVlRVNHhZTnp4c05pT2tzOVZsSTNUYU90VlhNWWxGV2Ft?=
+ =?gb2312?B?d1RqM1BtcGRsbXlWVkRnWlEyT3hlUm5lK0Z6UGhFd21KeTZCNGNjVTdxZURE?=
+ =?gb2312?B?aHlNMkxTQmFxS3QvRlRZU2x3NUI4MmhoQ1A5SjB4UDNRbmZNemNWdGdsekpR?=
+ =?gb2312?B?dmtIVFVYNGpTdE1JbWRxQVRKVVk2c2FKR1IycnQzazdRMHhYRkZYc3ZlRkJm?=
+ =?gb2312?B?dVhUQW51MWlydXdBZXpQUGpaMEhKV2pMN2dpV2U0Vm55K2ZmRG81U21LajNF?=
+ =?gb2312?B?dDZTbE16c0tBcFlwR2lyTjRPT0xSSW9tYnZwaG4xUERqREJxSWlEZ016U040?=
+ =?gb2312?B?c2NnekI3aUx2czkxWm5Kcys0ejExa0w5NE1ZeVJBVzRSZjlQSFJRRENKd1N0?=
+ =?gb2312?B?ZHRYc281WHlrTkxtYnQybUtnWUthUEh6QnpJblNMT25HNWczY2FzSmE1WmRY?=
+ =?gb2312?B?YS8wYnFvc1dsTHRQcmI3dGloVEZHVmFVR1oxNk50c2FWZlEycXY0bGZGc1ZM?=
+ =?gb2312?B?V1B0M01vR3IwbHYxL1U0aWxpRklQbFJNeUN3OTVmNGhYdUZzRkRpUjMxSXhQ?=
+ =?gb2312?B?clRtQ2F0TVA2eCsycEU4cFdRclhwajZyNGdLVlRZTzQ5MVpON1VPQmROUm5O?=
+ =?gb2312?B?M1l2QjYzaEdydjFrK054SUY3ZStaVUZ4REExV0wrejhraTdaQ2FFSzdjQzk4?=
+ =?gb2312?Q?y4gEisAyOw7GNjCU=3D?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,119 +166,108 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: annotate lockless accesses to the compression
- pool count
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Qu Wenruo
- <quwenruo.btrfs@gmx.com>, Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Hanxiang Xu <xuhx@hust.edu.cn>, linux-btrfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222162230.130548-1-zhangjiayi1014@gmail.com>
- <a6548033-f303-4b4e-827c-3fa1d84de0cc@gmx.com>
- <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261223064620.3956273-1-zhangjiayi1014@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: ntu.edu.sg
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SEL0PF8A7A22702.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef814582-60b0-48d0-bde8-08df60c89b22
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 07:44:42.1982
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 15ce9348-be2a-462b-8fc0-e1765a9b204a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 8GPL61waKQl5m8ue1VwbkARmi0PnsR/7LPCzVaxsJIbg5m4a7P/ZpndVLNdbtIO3ZQM38JvJw+SaRM/d1qpqGhZOyz74ZAhrbwWwtaF41PHQHSu+SuCc9dDN0VJgmk2C
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR01MB5169
 
-
-
-在 2026/12/23 17:16, Jiayi Zhang 写道:
-> Hi Qu,
-> 
->> I suggested nothing, don't randomly add unrelated tags
-> 
-> I disagree. None of these tags were added randomly.
-> 
-> In your review of v1, you explicitly suggested:
-> 
->> Why not just if (READ_ONCE()) other than taking the lock?
-> 
-> https://lore.kernel.org/all/5bfd69d9-5922-481b-b992-1a89a30216ed@suse.com/
-> 
-> I incorporated your feedback and added the Suggested-by tag to
-> acknowledge your contribution. If you insist that the tag is
-> inappropriate, you may remove it. Documenting any Btrfs-specific
-> conventions on the use of Suggested-by would also help new contributors.
-
-Review is not a suggestion, no matter if it's btrfs or other subsystems.
-
-I didn't see any subsystem uses suggested-by for addressed review.
-> 
->> nor I see any reply from the other person mentioned in suggested-by.
-> 
-> Hanxiang Xu proposed this approach in the "Suggested direction" section
-> of his original report:
-> 
-> https://lore.kernel.org/all/4cbd7a1f.28fd9.1a1e983f1b1.Coremail.xuhx@hust.edu.cn/
-
-Again, it's not suggested-by.
-
-> 
-> I would therefore like to retain his Suggested-by tag.
-> 
->> Now I also strongly doubt about whether those tags are really useful.
-> 
-> I find this remark unwarranted. Kaixuan and I have put genuine effort
-> into developing this patch, and the tags accurately reflect his
-> contribution. If you have specific concerns regarding our authorship,
-> please state them explicitly.
-> 
-> As a new contributor, I welcome constructive criticism, but I expect our
-> contributions to be assessed based on facts rather than assumptions. I
-> believe mutual respect is important, regardless of how long someone has
-> been contributing to the community, and I think you would acknowledge
-> that too.
-
-Then don't do any stupid assumption and add such incorrect tags in the 
-first place.
-Just tell you agent to check and follow the git history of well known 
-developers, there are tons of examples to follow.
-
-E.g. btrfs: fix iput imbalance on failure to allocate path in 
-log_new_dir_dentries()
-
-There is a link to the original report, which has a suggested fix.
-
-
-Furthermore, it's not common to have multiple authors/co-developers for 
-a simple fix, no to mention you and your co-authors are not well known 
-inside the community.
-
-In this LLM flooding era, we have all reasons to question uncommon 
-behaviors.
-
-I'll remove the incorrect suggested-by tags during merge.
-
-> 
-> Thanks for your review, and happy holidays!
-> 
-> Best,
-> Jiayi
-
+UXUsDQoNCkFzIHRoZSBjby1hdXRob3IgeW91IHF1ZXN0aW9uZWQsIEkgaGF2ZSBhIGZldyB0aGlu
+Z3MgdG8gc2F5Lg0KDQpKaWF5aSBhbmQgSSBkZXZlbG9wZWQgdGhpcyBwYXRjaCB0b2dldGhlciwg
+YW5kIEkgY29uZmlybSBteQ0Kc2lnbi1vZmYuIElmIHlvdSBoYXZlIGFueSBxdWVzdGlvbnMgYWJv
+dXQgbXkgY29udHJpYnV0aW9uLA0KYXNrIG1lIGRpcmVjdGx5Lg0KDQpZb3UgY2FsbGVkIEppYXlp
+J3MgYXNzdW1wdGlvbiAic3R1cGlkIiBhbmQgdG9sZCBoaW0gdG8gaGF2ZQ0KaGlzIGFnZW50IGNo
+ZWNrIHRoZSBnaXQgaGlzdG9yeS4gWW91IGFsc28gcXVlc3Rpb25lZCBvdXINCmNvbnRyaWJ1dGlv
+bnMgcGFydGx5IGJlY2F1c2Ugd2UgYXJlIG5vdCB3ZWxsIGtub3duIGluIHRoZQ0KY29tbXVuaXR5
+Lg0KDQpUaGlzIGlzIGRpc3Jlc3BlY3RmdWwgYW5kIGNvbXBsZXRlbHkgb3V0IG9mIGxpbmUuDQoN
+CkppYXlpIHNwZW50IGNvbnNpZGVyYWJsZSB0aW1lIHJlcHJvZHVjaW5nIHRoZSBpc3N1ZSwgYW5h
+bHl6aW5nDQp0aGUgcm9vdCBjYXVzZSwgZGV2ZWxvcGluZyBhbmQgdGVzdGluZyB0aGUgcGF0Y2gs
+IGFuZCBhZGRyZXNzaW5nDQp5b3VyIHJldmlldyBjb21tZW50cy4gSGUgb3Blbmx5IGRpc2Nsb3Nl
+ZCBoaXMgdXNlIG9mIEFJIHRvb2xzDQphbmQgcHJvdmlkZWQgZGV0YWlsZWQgdGVzdCByZXN1bHRz
+Lg0KDQpXaGF0IGV4YWN0bHkgaGFzIGhlIGRvbmUgdG8gZGVzZXJ2ZSBzdWNoIHRyZWF0bWVudD8N
+Cg0KWW91IHN1Z2dlc3RlZCB0aGF0IEppYXlpIGNoZWNrIHRoZSBnaXQgaGlzdG9yeS4gSSB0b29r
+IGEgbG9vaw0KYXQgdGhlIGV4YW1wbGUgeW91IHByb3ZpZGVkLg0KDQpJbiB0aGF0IGNhc2UsIHRo
+ZSByZXBvcnRlciBzdWdnZXN0ZWQgaW5pdGlhbGl6aW5nIGN1cnJfaW5vZGUNCnRvIE5VTEwsIHdo
+aWxlIHRoZSBhY3R1YWwgcGF0Y2ggbW92ZWQgaWhvbGQoKSBiZWZvcmUgdGhlDQphbGxvY2F0aW9u
+Lg0KDQpJbiBvdXIgY2FzZSwgSGFueGlhbmcgWHUgZXhwbGljaXRseSBwcm9wb3NlZCB0aGUgZXhh
+Y3QNClJFQURfT05DRSgpIGNoZWNrIHRoYXQgSmlheWkgYWRvcHRlZCBpbiB2Mi4NCg0KVGhlcmUg
+aXMgYSBjbGVhciBkaWZmZXJlbmNlIGJldHdlZW4gdGhlc2UgdHdvIGNhc2VzLg0KDQpTbyB3aGF0
+IGV4YWN0bHkgd2FzIHRoZSAic3R1cGlkIGFzc3VtcHRpb24iIGhlcmU/DQoNCllvdSBoYXZlIGV2
+ZXJ5IHJpZ2h0IHRvIHF1ZXN0aW9uIHRoZSBjb2RlIGFuZCB0aGUgdXNlIG9mIHRhZ3MuDQpUaGF0
+IGRvZXMgbm90IGdpdmUgeW91IHRoZSByaWdodCB0byB0YWxrIGRvd24gdG8gY29udHJpYnV0b3Jz
+Lg0KDQpFdmVyeSB3ZWxsLWtub3duIGtlcm5lbCBkZXZlbG9wZXIgd2FzIG9uY2UgYW4gdW5rbm93
+biBjb250cmlidXRvci4NCk5vYm9keSBzaG91bGQgaGF2ZSB0byBlYXJuIGEgcmVwdXRhdGlvbiBi
+ZWZvcmUgYmVpbmcgdHJlYXRlZA0Kd2l0aCBiYXNpYyByZXNwZWN0Lg0KDQpJIGhhdmUgYWx3YXlz
+IGVuY291cmFnZWQganVuaW9yIHJlc2VhcmNoZXJzIHRvIGNvbnRyaWJ1dGUgdG8NCm9wZW4gc291
+cmNlLiBXaGF0IGNvbmNlcm5zIG1lIG1vc3QgaXMgdGhhdCBhZnRlciB0aGlzIGV4cGVyaWVuY2Us
+DQpKaWF5aSBtYXkgdGhpbmsgdHdpY2UgYmVmb3JlIHN1Ym1pdHRpbmcgaGlzIG5leHQgcGF0Y2gu
+DQoNCklmIHRoZSBjb21tdW5pdHkgd2FudHMgbW9yZSBwZW9wbGUgdG8gY29udHJpYnV0ZSwgdGhp
+cyBpcw0KZXhhY3RseSB0aGUga2luZCBvZiBiZWhhdmlvciB0aGF0IGRyaXZlcyB0aGVtIGF3YXku
+DQoNClRoZSBncm93aW5nIG51bWJlciBvZiBsb3ctcXVhbGl0eSBBSS1nZW5lcmF0ZWQgcGF0Y2hl
+cyBpcyBubw0KZXhjdXNlIGZvciB5b3VyIHJlbWFya3MuDQoNCllvdSBtYWRlIHRoZXNlIHJlbWFy
+a3Mgb24gYSBwdWJsaWMgbWFpbGluZyBsaXN0Lg0KWW91IG93ZSBKaWF5aSBhIHB1YmxpYyBhcG9s
+b2d5Lg0KDQpLYWl4dWFuDQoNCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X18NCreivP7IyzogUXUgV2VucnVvIDx3cXVAc3VzZS5jb20+DQq3osvNyrG85DogMjAyNsTqMTLU
+wjIzyNUgMTU6MDENCsrVvP7IyzogSmlheWkgWmhhbmc7IFF1IFdlbnJ1bzsgTGkgS2FpeHVhbg0K
+s63LzTogRGF2aWQgU3RlcmJhOyBDaHJpcyBNYXNvbjsgSGFueGlhbmcgWHU7IGxpbnV4LWJ0cmZz
+QHZnZXIua2VybmVsLm9yZzsgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZw0K1vfM4jogUmU6
+IFtQQVRDSCB2Ml0gYnRyZnM6IGFubm90YXRlIGxvY2tsZXNzIGFjY2Vzc2VzIHRvIHRoZSBjb21w
+cmVzc2lvbiBwb29sIGNvdW50DQoNCltBbGVydDogTm9uLU5UVSBFbWFpbF0gQmUgY2F1dGlvdXMg
+YmVmb3JlIGNsaWNraW5nIGFueSBsaW5rIG9yIGF0dGFjaG1lbnQuDQoNCg0K1NogMjAyNi8xMi8y
+MyAxNzoxNiwgSmlheWkgWmhhbmcg0LS1wDoNCj4gSGkgUXUsDQo+DQo+PiBJIHN1Z2dlc3RlZCBu
+b3RoaW5nLCBkb24ndCByYW5kb21seSBhZGQgdW5yZWxhdGVkIHRhZ3MNCj4NCj4gSSBkaXNhZ3Jl
+ZS4gTm9uZSBvZiB0aGVzZSB0YWdzIHdlcmUgYWRkZWQgcmFuZG9tbHkuDQo+DQo+IEluIHlvdXIg
+cmV2aWV3IG9mIHYxLCB5b3UgZXhwbGljaXRseSBzdWdnZXN0ZWQ6DQo+DQo+PiBXaHkgbm90IGp1
+c3QgaWYgKFJFQURfT05DRSgpKSBvdGhlciB0aGFuIHRha2luZyB0aGUgbG9jaz8NCj4NCj4gaHR0
+cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzViZmQ2OWQ5LTU5MjItNDgxYi1iOTkyLTFhODlhMzAy
+MTZlZEBzdXNlLmNvbS8NCj4NCj4gSSBpbmNvcnBvcmF0ZWQgeW91ciBmZWVkYmFjayBhbmQgYWRk
+ZWQgdGhlIFN1Z2dlc3RlZC1ieSB0YWcgdG8NCj4gYWNrbm93bGVkZ2UgeW91ciBjb250cmlidXRp
+b24uIElmIHlvdSBpbnNpc3QgdGhhdCB0aGUgdGFnIGlzDQo+IGluYXBwcm9wcmlhdGUsIHlvdSBt
+YXkgcmVtb3ZlIGl0LiBEb2N1bWVudGluZyBhbnkgQnRyZnMtc3BlY2lmaWMNCj4gY29udmVudGlv
+bnMgb24gdGhlIHVzZSBvZiBTdWdnZXN0ZWQtYnkgd291bGQgYWxzbyBoZWxwIG5ldyBjb250cmli
+dXRvcnMuDQoNClJldmlldyBpcyBub3QgYSBzdWdnZXN0aW9uLCBubyBtYXR0ZXIgaWYgaXQncyBi
+dHJmcyBvciBvdGhlciBzdWJzeXN0ZW1zLg0KDQpJIGRpZG4ndCBzZWUgYW55IHN1YnN5c3RlbSB1
+c2VzIHN1Z2dlc3RlZC1ieSBmb3IgYWRkcmVzc2VkIHJldmlldy4NCj4NCj4+IG5vciBJIHNlZSBh
+bnkgcmVwbHkgZnJvbSB0aGUgb3RoZXIgcGVyc29uIG1lbnRpb25lZCBpbiBzdWdnZXN0ZWQtYnku
+DQo+DQo+IEhhbnhpYW5nIFh1IHByb3Bvc2VkIHRoaXMgYXBwcm9hY2ggaW4gdGhlICJTdWdnZXN0
+ZWQgZGlyZWN0aW9uIiBzZWN0aW9uDQo+IG9mIGhpcyBvcmlnaW5hbCByZXBvcnQ6DQo+DQo+IGh0
+dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC80Y2JkN2ExZi4yOGZkOS4xYTFlOTgzZjFiMS5Db3Jl
+bWFpbC54dWh4QGh1c3QuZWR1LmNuLw0KDQpBZ2FpbiwgaXQncyBub3Qgc3VnZ2VzdGVkLWJ5Lg0K
+DQo+DQo+IEkgd291bGQgdGhlcmVmb3JlIGxpa2UgdG8gcmV0YWluIGhpcyBTdWdnZXN0ZWQtYnkg
+dGFnLg0KPg0KPj4gTm93IEkgYWxzbyBzdHJvbmdseSBkb3VidCBhYm91dCB3aGV0aGVyIHRob3Nl
+IHRhZ3MgYXJlIHJlYWxseSB1c2VmdWwuDQo+DQo+IEkgZmluZCB0aGlzIHJlbWFyayB1bndhcnJh
+bnRlZC4gS2FpeHVhbiBhbmQgSSBoYXZlIHB1dCBnZW51aW5lIGVmZm9ydA0KPiBpbnRvIGRldmVs
+b3BpbmcgdGhpcyBwYXRjaCwgYW5kIHRoZSB0YWdzIGFjY3VyYXRlbHkgcmVmbGVjdCBoaXMNCj4g
+Y29udHJpYnV0aW9uLiBJZiB5b3UgaGF2ZSBzcGVjaWZpYyBjb25jZXJucyByZWdhcmRpbmcgb3Vy
+IGF1dGhvcnNoaXAsDQo+IHBsZWFzZSBzdGF0ZSB0aGVtIGV4cGxpY2l0bHkuDQo+DQo+IEFzIGEg
+bmV3IGNvbnRyaWJ1dG9yLCBJIHdlbGNvbWUgY29uc3RydWN0aXZlIGNyaXRpY2lzbSwgYnV0IEkg
+ZXhwZWN0IG91cg0KPiBjb250cmlidXRpb25zIHRvIGJlIGFzc2Vzc2VkIGJhc2VkIG9uIGZhY3Rz
+IHJhdGhlciB0aGFuIGFzc3VtcHRpb25zLiBJDQo+IGJlbGlldmUgbXV0dWFsIHJlc3BlY3QgaXMg
+aW1wb3J0YW50LCByZWdhcmRsZXNzIG9mIGhvdyBsb25nIHNvbWVvbmUgaGFzDQo+IGJlZW4gY29u
+dHJpYnV0aW5nIHRvIHRoZSBjb21tdW5pdHksIGFuZCBJIHRoaW5rIHlvdSB3b3VsZCBhY2tub3ds
+ZWRnZQ0KPiB0aGF0IHRvby4NCg0KVGhlbiBkb24ndCBkbyBhbnkgc3R1cGlkIGFzc3VtcHRpb24g
+YW5kIGFkZCBzdWNoIGluY29ycmVjdCB0YWdzIGluIHRoZQ0KZmlyc3QgcGxhY2UuDQpKdXN0IHRl
+bGwgeW91IGFnZW50IHRvIGNoZWNrIGFuZCBmb2xsb3cgdGhlIGdpdCBoaXN0b3J5IG9mIHdlbGwg
+a25vd24NCmRldmVsb3BlcnMsIHRoZXJlIGFyZSB0b25zIG9mIGV4YW1wbGVzIHRvIGZvbGxvdy4N
+Cg0KRS5nLiBidHJmczogZml4IGlwdXQgaW1iYWxhbmNlIG9uIGZhaWx1cmUgdG8gYWxsb2NhdGUg
+cGF0aCBpbg0KbG9nX25ld19kaXJfZGVudHJpZXMoKQ0KDQpUaGVyZSBpcyBhIGxpbmsgdG8gdGhl
+IG9yaWdpbmFsIHJlcG9ydCwgd2hpY2ggaGFzIGEgc3VnZ2VzdGVkIGZpeC4NCg0KDQpGdXJ0aGVy
+bW9yZSwgaXQncyBub3QgY29tbW9uIHRvIGhhdmUgbXVsdGlwbGUgYXV0aG9ycy9jby1kZXZlbG9w
+ZXJzIGZvcg0KYSBzaW1wbGUgZml4LCBubyB0byBtZW50aW9uIHlvdSBhbmQgeW91ciBjby1hdXRo
+b3JzIGFyZSBub3Qgd2VsbCBrbm93bg0KaW5zaWRlIHRoZSBjb21tdW5pdHkuDQoNCkluIHRoaXMg
+TExNIGZsb29kaW5nIGVyYSwgd2UgaGF2ZSBhbGwgcmVhc29ucyB0byBxdWVzdGlvbiB1bmNvbW1v
+bg0KYmVoYXZpb3JzLg0KDQpJJ2xsIHJlbW92ZSB0aGUgaW5jb3JyZWN0IHN1Z2dlc3RlZC1ieSB0
+YWdzIGR1cmluZyBtZXJnZS4NCg0KPg0KPiBUaGFua3MgZm9yIHlvdXIgcmV2aWV3LCBhbmQgaGFw
+cHkgaG9saWRheXMhDQo+DQo+IEJlc3QsDQo+IEppYXlpDQoNCl9fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fDQoNCkNPTkZJREVOVElBTElUWTogVGhpcyBlbWFpbCBpcyBpbnRlbmRlZCBz
+b2xlbHkgZm9yIHRoZSBwZXJzb24ocykgbmFtZWQgYW5kIG1heSBiZSBjb25maWRlbnRpYWwgYW5k
+L29yIHByaXZpbGVnZWQuIElmIHlvdSBhcmUgbm90IHRoZSBpbnRlbmRlZCByZWNpcGllbnQsIHBs
+ZWFzZSBkZWxldGUgaXQsIG5vdGlmeSB1cyBhbmQgZG8gbm90IGNvcHksIHVzZSwgb3IgZGlzY2xv
+c2UgaXRzIGNvbnRlbnRzLg0KVG93YXJkcyBhIHN1c3RhaW5hYmxlIGVhcnRoOiBQcmludCBvbmx5
+IHdoZW4gbmVjZXNzYXJ5LiBUaGFuayB5b3UuDQo=

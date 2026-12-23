@@ -1,86 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021359;
-	b=BgD2uutnWOl9TtXPjY+ZsMIJdtYE3TDrlZrdeb6IwU6H4NQtA2zFkw6jxDfMjdCuXNIe
-	 afeex93eOffRcErRvwvsvlzjXWZBufBI/kjJ9BLjKczwTEvc/1u3a66Abqjs6HeLfYbQz
-	 xiLi0CemDhG3xfFoF9EOY2y1xlN51ibvu9zEyYQZv9bScKyZ0N1Il47CiXAXxn/Aarwdq
-	 xgwWmRHMYEcoPeQpaXiKZNXsJ39yGaEtTV2aG6wTR6tnXMEFaenneagJ88ubWePxJ2WFy
-	 Uc6EkHGocusf2jAdjrTIFuXdSHSMgf/z07filt8zaF/+P6lmykDYdOvYqYGrWthVo7g==
+	t=1798026671;
+	b=qHczTWZxNt3jkn/1VEkq9Z7h/RPxUBWOwcxFSqoY5ts/vkeNtRJi+GP/ZrFZOkj+PJZf
+	 T7sNgB3H1NJhgrertqlRlMO50HaX1wjflnwlrUsOvApajc2In3RAwakX8PZGFF0GptA/n
+	 Bnqvr+N+7yTqhkdSbYCWtjj0UDO9vSCOni68sXFxRXyjmGBUUkRjtv9D/1JjN4RcJhWhL
+	 ycUpHpx32YLl7wdtcf1S8ND1g2mn2pjSKZE++m54cSi4K0WNqFMJODgGWAzNo7LvMcZd1
+	 lv8crsI7iCjJrykANo+Gmb7QNwdw9Uv4bp5yk1OyJlzUjX70A2BRh2wK+E4Wk3t0wJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=f6ap+84bwEdnqQWDsceaO4zUFoORmOKDBuZsnghuGdE=;
-	b=piCgV9QIGSTJTLDIP/F0oTQbxAwezwQmXW57MihIV5RbZfsVjsn+bjnFjiGmlHjZQ6Bg
-	 JLdTn518Kep3saf1ojs0nH9PNzFWao/7nJSNX/pYmfCSWLLBV+MWJqDXERN7yhHf83bkG
-	 GCfw7pEWCMftwhRBUQqJaRoUmoFBmyxHukPkeLrLapNWc4yOA4RRqSdsPAXEUVMAgwZPs
-	 6+qEBXLOfxf2PxVVdQtk5eEryUa6zEZyoBVdPkSClmxOyRJjKUUbGdydPtsW8V706nJ+a
-	 69ApxxHoD3p3v21ZcKRn6rqIfjuymq/Av87tjqV/1G7XtXE9YImVPim+fgov1sq7Zdw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=A/GoqlU5Dhe6Scw2zsY7tN/37TRylAONWcwPd7WAJUo=;
+	b=taGQ5Pb2eKOYc1YpGGZ78e4jSRanu3B0mA3CkFjKlx/Xgkq0cFpFzUoPpvS2WcIn9tZk
+	 nSMyjJ8vrxLInGjyVhAkvmyO4KAeCttt6uLgAgVEb8YmTJNTOZLf8Jp0DEtC6SiU2ZzYm
+	 gBOVMcpJT6OYEh4JsKpjO+lgbP9OfiP1Kpb+6gvcgHKz30lkZ0Lrw3+GLTrjRrXMilAZf
+	 X6CxF4lrc9gqIWDPuiDsHHMKgIQ3f4lseWMxqtPROf47NKt/ABscPEw07VFSvt1Alfgil
+	 iHXFBOEDaYXyfMHMWcFDHkDotnhhaDOEKrssNAq32V7Hgmn6vPLuKXtQz2I5xcdjBBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MjfxYNTy;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OyLMz7Dz;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5869D606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 10:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5869D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564F5606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 11:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 564F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MjfxYNTy
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566eb60272so281110566b.1
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 02:22:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OyLMz7Dz
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso14649815e9.1
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:51:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798021358; x=1798626158; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f6ap+84bwEdnqQWDsceaO4zUFoORmOKDBuZsnghuGdE=;
-        b=MjfxYNTyykQY9ubovpXjQMOMn5M+rMndXI5bFpCgDvAi3g7sLkK9vE6l+sDlw5f7VD
-         Yd3HcTAM9fPajyzqxcARMGNpoQ4rue0l/PCR9tFJ9fGFbXl9hXP7PizY1yekS2uhOZvz
-         Jt8wN61DoHlUoNtog5iDYeKJp6EiU8Y1uGG93i0fBcUAkqbyyMf82jRBMmIfXqvrJwVH
-         Q08fmScDDxh6FY7nNas8DnBS836rA9JnT/KlfG/wgxqds5gfQhEZBEGgPCNRoDPv1dL+
-         B3p4wvvSy3ViiOEkaYS31Dgkp/G5qhsZyH1HbEUaWjnslZcQEfQvwlguP+3RZk/UKA05
-         hhwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021358; x=1798626158;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798026670; x=1798631470; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f6ap+84bwEdnqQWDsceaO4zUFoORmOKDBuZsnghuGdE=;
-        b=jLuUKlV0Ow+tVVvaVWs2KfiAim2wIY05kwUk2L+ZTXpUKCsOP6fniZ5YqkIYElavwk
-         nLly/TZc3jcZ6GSafmGbHqLzfKEtOuz2XpzJ/pgD7Obn61iC4XB95/jlXa6hxs1ExVPh
-         1dXcd2YGCQI7xygr0mGTPAGWs/+zKjGYGk6vVI9L6g5f9Dnf3bsO6oBB8QMbvcJQOLLs
-         ilML+jfYFgdP24z4JC7+FlGqngdMLHgZIQjOmSAGsBoHgofDH078ZD9C0e888tiBkrpE
-         yU04XNWdDaly9flJUr+GyUaqUMs260M6CbpqD5DWYxRtCzNlud/3juLtYzFFcyczgRSY
-         Vt5g==
-X-Gm-Message-State: AB4q+uFRVWwAL1/NdY+CknqVS+sKta/g+c9yQUhNHq4ERLNXJpItb8TG
-	O5c6+0eUyMgUib6JbTqlX58c5oPkCIfN1mGPeAsdaQLXEMecmA1WLdb8vrj8vS53yO4=
-X-Gm-Gg: AZFdTZcJpjN/w3Xp19kGm/FUxC1NbYDZpvH7fSnortOW31VqpQekVEUXDTnYCpU9IL0
-	ygeoev/CB5ge7sRWnZA87NizriWLvzf3zzEVcNGEWtc+ZKGa315lxpEFNaJBKdFI8vMVIBARG0O
-	r7wVNa3FBvQ3N9xzFYTuw24l3PClm7wv7MDjgdv/1SDUGICerRhl9KjP3Ssb+2BDszgZfqrk8wQ
-	nAZskKLMtESyN4GboC8O6Z4W8Iz3Crf0XnqQ66UIvKenoIQgf3Bh5Ln1PVJuk7b15+i5vZTZCN9
-	3vt4a+yBWKGiqJWH5hmEmaeRCf1CPGdtdOADWSJU/ACSxPAMcHmvJmxPpipmA3l5fm3itvB6Xa5
-	DK+B+D9fhUr1rBDnitVQdd4rf26cAb25CERkqAHOjGOHXm2GWiCW5E9Ywgmphr9WQKF7m7mxivd
-	MSoqz1AzhOjdkRxt37nsUgcA/wdrfD04joknaXQCD5pyq133+Ge59k50LIplwVGEhreFlkPnMat
-	6btZvnIVQdOFwX3jcvHOo/cjNaOGTECM0E97Dg6BYKTc9veJpTKvSvRnsMrAe8i5P1XJXosuRLo
-	sUfq33vbxhMZMSXw59WGFdI8O3CjedHu/3IZQh4Y4zs=
-X-Received: by 2002:a17:907:85a0:b0:c50:6bfa:3235 with SMTP id a640c23a62f3a-c59ea82dbb0mr412816866b.45.1798021357583;
-        Wed, 23 Dec 2026 02:22:37 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b2d0sm10016391b3a.15.2026.12.23.02.22.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:22:36 -0800 (PST)
-Message-ID: <14d79e72-c1c2-4b24-9840-7a8321b118d2@suse.com>
-Date: Wed, 23 Dec 2026 20:52:30 +1030
+        bh=A/GoqlU5Dhe6Scw2zsY7tN/37TRylAONWcwPd7WAJUo=;
+        b=OyLMz7DzG1hPnnVluJMfa/nIAU5YQM/Al7shKXFRJDjHB98YdL++GiEJ4Nd/+FmgOE
+         pmvAWMLKtf14XOfqrbRZ8mGOE6zih5zkJfFN+DctCA5b5La8Bjctul36C7R62dIeLNfF
+         7SBa3sAuLwBMO2tFLATxzH1dm/4M5GBNayJpwwFMiK78ZtkKVpCV41VTBy/GDLrEAe9s
+         bOAuL7ITh1ZIbdObwjPI8XmxB6kyjfajL3+xNsL2Ki1jKkJrSLJyOUTgSLBMGWTkfS9l
+         6BToe0wmz2Nr/6qPac+6bg378/2ekTqzMNitUOVQc21aOmhg4CewIbKkekf28R1VBE4H
+         xEQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798026670; x=1798631470;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A/GoqlU5Dhe6Scw2zsY7tN/37TRylAONWcwPd7WAJUo=;
+        b=NCqTNgVwuXTUYm6lKjSoUAM0JigVpK/6Ljiymo7s3r3wGIdWq4eClp3+fvne6g+X0W
+         YxVKMgx5Vgj14qMSI5BfxOa1wkwrAGlO0otp67G8JRF5jc+4z3CqCt5FOaSfKS7uekvG
+         c6lsBw6VFd0N8iSvTJKW8O7KCoa4Ug+krGwht3VUjqkG20mOr3VXAX/bJSay4oYoAIr8
+         4lBFwaHRLIxGFQK2FKZgLtYLo4264CQRO2tAEQvMFwSb8+hFr75g7GIYVddFM6EEAcQd
+         XIW/YLRQSkW6Cva8kPm9xuP3cHtgMkfVSTSBlZCISuhtgVlAD13jMQFDxrG5VJ0HdlYA
+         1kMg==
+X-Gm-Message-State: AB4q+uF7lP2ROw35izsVRrNefiVQF/nocO3l/fHpf42TJCYPo/s6/OOV
+	0xoKBJOJPlwn1fSChrOTwxEd2lM882yQ8/K0pRVrcpolJr6QrxOJ7Z+NFVg3hquR
+X-Gm-Gg: AZFdTZedDWh3otoYppsdVZ6fAmm5rdom6m61Yyr3gdHvLvYGkJn8mb3DpBlJOxrpt+7
+	HpVcJIUCdfkeA9TWLCtsCkir7iBUmTOBkZaWaXJBeiNrPPR6drkeRCAMQvMvw7QjSMiT+pxhveK
+	1jsfYqX76zrJpJ6OO6ASSgsW6qXNtI4hvxxB/09lBcb5S7UquQTgD+/AbqerK7wbeFOMiiIk/SA
+	JhyE4il9Fg3Cp9kf+KD92QeWXuTLQPUJ1sIhYr1rvXrZrpqDe1UK5pG4pLlu6u//KxZUmSRoR9q
+	COhH8wYRZybPlc+yS5oqt5m4CC8KvAFjgbGTRq/aiUtbggcZqJG3U8sLsYIm85QGcKW4+C+nCHk
+	MdBDvosmVg3oy5h7tvObt5AggJBbim3/asDKlK3454C/fm3Y5wY0w34oHk5lHRm/a1B1ry3ad1K
+	IE4t2S4MBz8nkEVB3D3SkTXUObaYFJSZj6N2mom6CxzWo5V/VZuc4J/X11N0zKEaoPZhq3WR3Tv
+	4V8yxNGWUoUrTKOxazEwdxv566AI+fbwVH5Xtr87Fpkt9JfddLQpF0QnglTlb/4bwkp00lCxnQe
+	3K6gUXFnDmpVu+t0VUAN35/8Ik6ic0RgjaI29kGElD/gNGbPkG4qp2YZ8VXBuK1H3I6LQv0Pjwb
+	DBCM3TCmMDeCQC2dxHVOpVB71YEsax9vs/xkxrKMgzw==
+X-Received: by 2002:a05:600c:620c:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdcf8e49ffmr108368215e9.30.1798026669466;
+        Wed, 23 Dec 2026 03:51:09 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm244000665e9.1.2026.12.23.03.51.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:51:09 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>
+Subject: Re: [syzbot] [btrfs?] WARNING in __add_block_group_free_space
+Date: Wed, 23 Dec 2026 12:51:08 +0100
+Message-ID: <20261223115108.625524-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261220152139.129510-1-ngocthang2710.1999@gmail.com>
+References: <6a791c94.01d0871a.3a0d52.009a.GAE@google.com> <20261220152139.129510-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -90,173 +97,73 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH fstests v2] btrfs: test replacing two missing devices of a
- RAID6
-To: Christoph Berliner <caberliner@gmail.com>, fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, Zorro Lang <zlang@kernel.org>,
- Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>
-References: <20261223110000.365003-1-caberliner@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261223110000.365003-1-caberliner@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+> The -ENOSPC comes from find_free_extent() skipping block groups of the
+> old profile while a SINGLE -> RAID0 conversion is stuck on a full
+> device, although they still have free space. Testing a last-resort
+> fallback to block groups of the same type with at least the same
+> redundancy.
 
+Your patch also fixes a data loss after an incomplete RAID1 -> RAID5
+conversion.
 
-在 2026/12/23 20:49, Christoph Berliner 写道:
-> Remove two devices of a RAID6 with NODATASUM data, replace them one after
-> the other and verify the data.
-> 
-> On an unfixed kernel the first replace also writes the content of the other
-> missing device to the target. This is fixed by the following kernel patch:
-> 
->    btrfs: scrub: do not mix up missing devices during replace
-> 
-> Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+The free space in the old RAID1 block groups is still counted as
+available, so buffered writes succeed, but cow_file_range() then fails with
+-ENOSPC. That releases the reservation again, so writes keep succeeding.
+Apart from dmesg, only fsync() or syncfs() reports the error.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+With the script below on a recent for-next, all 2000 writes of 1M succeed,
+but only the 570 files that fit into RAID5 are good after a remount. With
+your patch the 394M free in RAID1 are used too, write() returns -ENOSPC
+after 964 files, and all of them are good.
+
+It doesn't help for RAID1 -> RAID6 (4 devices), as RAID1 only tolerates one
+failure.
+
+The block groups are skipped since commit 2a28468e525f ("btrfs:
+extent-tree: Make sure we only allocate extents from block groups with the
+same type"), which was a fix for a fuzzed image.
+
+Do you plan to send this as a regular patch? I have a test case for fstests
+that I can send with it.
 
 Thanks,
-Qu
+Christoph
 
-> ---
-> Changelog:
-> v2:
-> - Replace the awk script by a simple grep like in btrfs/237, and compare all
->    data chunks
-> 
-> v1: https://lore.kernel.org/fstests/20261223090000.365001-1-caberliner@gmail.com/
-> 
->   tests/btrfs/365     | 86 +++++++++++++++++++++++++++++++++++++++++++++
->   tests/btrfs/365.out |  2 ++
->   2 files changed, 88 insertions(+)
->   create mode 100755 tests/btrfs/365
->   create mode 100644 tests/btrfs/365.out
-> 
-> diff --git a/tests/btrfs/365 b/tests/btrfs/365
-> new file mode 100755
-> index 00000000..c5912891
-> --- /dev/null
-> +++ b/tests/btrfs/365
-> @@ -0,0 +1,86 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
-> +#
-> +# FS QA Test 365
-> +#
-> +# Test replacing two missing devices of a RAID6 one after the other. Make sure
-> +# that the content of one missing device is not written to the replacement of
-> +# the other one. Use NODATASUM data, as data with checksums would be repaired
-> +# when it is read.
-> +#
-> +# With CONFIG_BTRFS_ASSERT a kernel without the fix crashes.
-> +#
-> +. ./common/preamble
-> +_begin_fstest auto quick replace raid volume
-> +
-> +. ./common/filter
-> +
-> +_require_scratch_nocheck	# checked after each order
-> +_require_scratch_dev_pool 6
-> +_require_scratch_dev_pool_equal_size
-> +_require_btrfs_raid_type raid6
-> +_require_fs_sysfs_feature_attr raid1c34
-> +_require_btrfs_command inspect-internal dump-tree
-> +_require_command "$WIPEFS_PROG" wipefs
-> +
-> +_fixed_by_kernel_commit xxxxxxxxxxxx \
-> +	"btrfs: scrub: do not mix up missing devices during replace"
-> +
-> +devs=( $SCRATCH_DEV_POOL )
-> +_scratch_dev_pool_get 4
-> +
-> +# Print the physical offsets of all data chunks on devid $1.
-> +get_data_physical()
-> +{
-> +	$BTRFS_UTIL_PROG inspect-internal dump-tree -t chunk $SCRATCH_DEV | \
-> +		grep -A 10 "type DATA|RAID6" | \
-> +		grep -Eo "devid $1 offset [[:digit:]]+" | cut -d ' ' -f 4
-> +}
-> +
-> +# $1, $2: devids of the missing devices, in the order they are replaced
-> +workload()
-> +{
-> +	local physical
-> +
-> +	echo "=== Replace devid $1, then devid $2 ===" >> $seqres.full
-> +	_scratch_pool_mkfs -d raid6 -m raid1c3 >> $seqres.full 2>&1 || \
-> +		_fail "mkfs failed"
-> +	_scratch_mount -o nodatasum
-> +	$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 64M" \
-> +		$SCRATCH_MNT/data >> $seqres.full
-> +	sync
-> +	md5sum $SCRATCH_MNT/data > $tmp.md5
-> +	_scratch_unmount
-> +
-> +	# The two devices can only be mixed up if the data chunk has the same
-> +	# physical offset on both of them.
-> +	physical=$(get_data_physical 2)
-> +	[ -n "$physical" ] || _fail "no data chunk found"
-> +	[ "$physical" == "$(get_data_physical 3)" ] || \
-> +		_notrun "data chunk has different offsets on devid 2 and 3"
-> +
-> +	$WIPEFS_PROG -a ${devs[1]} ${devs[2]} >> $seqres.full 2>&1 || \
-> +		_fail "wipefs failed"
-> +	_scratch_mount -o degraded,nodatasum
-> +
-> +	$BTRFS_UTIL_PROG replace start -B -f $1 ${devs[4]} $SCRATCH_MNT \
-> +		>> $seqres.full 2>&1 || _fail "replace of devid $1 failed"
-> +	$BTRFS_UTIL_PROG replace start -B -f $2 ${devs[5]} $SCRATCH_MNT \
-> +		>> $seqres.full 2>&1 || _fail "replace of devid $2 failed"
-> +
-> +	echo 3 > /proc/sys/vm/drop_caches
-> +	md5sum -c --quiet $tmp.md5 || _fail "wrong data after replacing devid $1 and $2"
-> +	_scratch_unmount
-> +	_check_scratch_fs
-> +}
-> +
-> +# Only one of these orders hits the problem, it depends on the order of the
-> +# stripes in the chunk.
-> +workload 2 3
-> +workload 3 2
-> +
-> +_scratch_dev_pool_put
-> +
-> +echo "Silence is golden"
-> +_exit 0
-> diff --git a/tests/btrfs/365.out b/tests/btrfs/365.out
-> new file mode 100644
-> index 00000000..70cc2c64
-> --- /dev/null
-> +++ b/tests/btrfs/365.out
-> @@ -0,0 +1,2 @@
-> +QA output created by 365
-> +Silence is golden
+#!/bin/bash
+# Needs root, run it in an empty directory with 3G of free space.
+mnt=$(mktemp -d)
+for i in 1 2 3; do
+      truncate -s 1G img$i
+      dev[$i]=$(losetup -f --show img$i)
+done
+dd if=/dev/urandom of=data bs=1M count=1 status=none
 
+mkfs.btrfs -q -f -d raid1 -m raid1 ${dev[@]}
+mount ${dev[1]} $mnt
+for i in {1..800}; do cp data $mnt/old$i; done
+rm $mnt/old*[02468]
+sync
+
+# Convert only one chunk, like a conversion that stopped halfway.
+btrfs balance start -f -dconvert=raid5,limit=1 $mnt
+
+for ((new = 0; new < 2000; new++)); do
+      cp data $mnt/new$new || break
+done
+sync -f $mnt; echo "syncfs returned $?"
+btrfs filesystem df $mnt
+
+umount $mnt
+mount ${dev[1]} $mnt
+bad=0
+for ((i = 0; i < new; i++)); do
+      cmp -s data $mnt/new$i || ((bad++))
+done
+echo "$new files written, $bad of them are bad"
+
+umount $mnt
+losetup -d ${dev[@]}
+rm img[1-3] data
+rmdir $mnt

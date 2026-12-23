@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997962;
-	b=AjP0qWZGrEm6MhHtFmfpWmY7HNd/IydYiQ0CwJaIvnNW+RzwBusL+gpnCeuC02DLKoUK
-	 V8wQBDqyiM+24ydqOCLNLhjRd91kyq1qJ/LQymfDEhg9Qg1zMps9TpViI2P56pFWVZh5O
-	 iL21uHUe/upzGXMrgC4MJoePOQhPBGRWm4QD6xQ2hPcM3Fj9ZxmCQAQ8O0k+xJu4DfLph
-	 OFb83rF+9CK5CVKoIvSPAqWejYc7SjQsl4zpVF71upDmLQl1ND91LZnqKBWay/OOBHVn7
-	 H33oyLiP/jxHxDiyqINUhiPBZwRzoSftvdvsl9HKr0IY50Ylh5xKAmBbgnSfcXHRa1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997962;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=fNMEhacPc9GtQfDYsuo+Kvfy9vdpSd2VYJ09khn7AfY=;
-	b=LLve2BqADxXbZ6ib/UJT7gion2DRQFYTbvCrgWAnHCIHMFJd7uBpIlf/bfVWYUIkQWhj
-	 dPS5XkmpLtONgcE9m2nDtTwxPwspOMx4kHWpnZGplfE8Byt4/mXnJObEU/atm1+fot33Q
-	 UkSHech4O04HUPju63ixYEvwa+GFADzF18bWjozd5BKp2sOukzyndquhXoqAFRXZnh1sT
-	 vkGpItmCMoZiXJAMrhOwzgwfDsDVIyBbSRr3DR/BuRXPK36PB9e7PtqxYJ/q9zgCBhKHt
-	 s1IWhrRz1edPFeEfXXruPbOB/JhHD+eqg+chWAM1j7He2QuYjmfTf9BTX+/G77yEgkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cDJIlRx9;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cDJIlRx9;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798003150;
+	b=MpsefPm+/2aP2dLK5QzShK6rTx2BPV+V7zY1USF47XY61LDRwaRkso9ug37hIVBu2aAJ
+	 88SYbDJesZ8yHhXG4NE2m1EIsC6e74aLPHuiVVwWmNJnA8C5DJlIISDy1Nm9adphAa7yS
+	 Zu6JP49uVUi9+P6Tcqrs2OZ4NSBAju5+sJCTfy4izejon00O8BdiG/W83GPtujAkRHv2p
+	 9z3oxOhgioKjedwWDPu5njin4j2yA5mBiK7KtBLQfTZ3aE8NVcTxJ2Sh0eTCS2PClQpHw
+	 PBX43KYU0CBgn9Q5g25M8fjKy5HwkwVGr/YHQl8fCSYwj/qyfNgbMgbnSaH6QNRuXwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003150;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rPs8aStODKKgqgPP521sn7jvhxnGphlI1bBszUDFgRw=;
+	b=PjSpL7q2eXwCx2yUTRl/+PsZP3Zf2Bp/GEhABB4mKRJ0TIoyRMjEpceR09oTCjTd8jtV
+	 5h7l1NPNvmm1TTI1TxeXds2ygfKrFOJ0tdQteTmcJjZtolIlpAhzEbqu1zx8TnogAXwJQ
+	 l+OPy+DI314fYLQON8n/WUjsSChVVPchAbwhFBlViCqphT4zHviJZHBcklVSbqwJ/zxIH
+	 JG5Q4bDu5XASJfAaZNdCtk7hJcG3o6JECAryTcy6mozL28tSLb3cODfEQj03EJY7En7oe
+	 BdI1b6NhBVb/6RaVPN3WVjWfKPIB+0DfC28keBTcVChh7jkTsjjpSyQKTaCnZy2N3mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xg1fo7uC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.43
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013043.outbound.protection.outlook.com [40.93.196.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C916B606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C916B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EF1606A31A;
+	Wed, 23 Dec 2026 05:19:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0EF1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cDJIlRx9;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cDJIlRx9
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id C2874221CD
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:52:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797997959; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=fNMEhacPc9GtQfDYsuo+Kvfy9vdpSd2VYJ09khn7AfY=;
-	b=cDJIlRx9Q4u+osLrES5PGtVI8UFIgQ40a/O4lcU40w58Y8Ehe/jXAzCJT5V2bHO33g2ZxJ
-	V2XfAkKX9svpBsJizzUTD2vTghpydZn9Ck+suGk4xoPeucTzaNfkzZjpZlXy3+jK2++7V8
-	wgV3BSL8wMlqdULNPp2IguTcu2K3XPg=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=cDJIlRx9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797997959; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=fNMEhacPc9GtQfDYsuo+Kvfy9vdpSd2VYJ09khn7AfY=;
-	b=cDJIlRx9Q4u+osLrES5PGtVI8UFIgQ40a/O4lcU40w58Y8Ehe/jXAzCJT5V2bHO33g2ZxJ
-	V2XfAkKX9svpBsJizzUTD2vTghpydZn9Ck+suGk4xoPeucTzaNfkzZjpZlXy3+jK2++7V8
-	wgV3BSL8wMlqdULNPp2IguTcu2K3XPg=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9DD7213523
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:52:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id BF1BO4VFK2s2XgAAD6G6ig
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 03:52:38 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: reject the mount if multiple replace target devices are scanned
-Date: Wed, 23 Dec 2026 14:22:16 +1030
-Message-ID: <d038bf226ad8a14f1c44764c8b3e86d63bf0398d.1797997901.git.wqu@suse.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xg1fo7uC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eo8g63s7H4/1Px7sYYHCe/k6FfLPhNhc53ij3L+d/X/+ot65QF4V+02xJSAmanEqdHtGmTYg2NBxO6JDJtSTg/932pPQtWu4GAgHvhwC7uDF0Ca9ZQT/x5vZ/h4OgdclhTT3d4Jc57HtFGFlnhTqyqwxV+yillOnFz6S05PUdjn0CprS/f7Acxl0tKf8mag5Ae5K4VQqmb/B0z3xHObcCX7beIsx2m5tavFeP6+lJ3g2qe3m3U5ivty+gUtR6Z0tEnnQWYjpJm10854KnQBD7QijRmqRAFUk7kIBJ+ys/Xt0INw5+m93oYyQ94CbD+nRHVUo6nmt4rZVQ6XXW9pqMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rPs8aStODKKgqgPP521sn7jvhxnGphlI1bBszUDFgRw=;
+ b=cOUT54jItxhVfhxPx1/TKkqmsh9ZbCpye7o4Uyv4Mm+LmIkNUWUGC7V6tNzrsQEXh0yVzS4Cyrb/Lm1fgaAceH+3FNZ1FTPDyS9zCQ/sxM4T1/BkxymtaDUBS24+VqlWqZ/EOP8JVeXvegj87QFO/dSSeL893hjGSE/NULgyl3ykE0M3q++ByzK/VdzY4H85Yk68ywxocQwe4HS3aLf+Gq0xEBcxhVll8rLG6/HaQqBEQbD5/1nMgqT4TSIiaEUZdKIQ3ZtoBeUjTXMXUoW9FeXQiU0+tbtpBfG8/HDNrV+xEiI7mMQeAtadr/cr7oCSnA4DyXTAe7MvBP7mipG6wA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rPs8aStODKKgqgPP521sn7jvhxnGphlI1bBszUDFgRw=;
+ b=xg1fo7uCJDvH6WAp9RxdYVxbn84hfAtwUSGCBiqYcVo+7aJ2G7ZNE4fKdD3ThTu+vGiALWjYcRtueYCKmZOUyRgAiKpHpHdvcOPwnTr0TA31lJnA+Gmz4TcAMXJ7KI45I34cw0z9czFExZ/PxBJ45u5iiPF6DixhS5WzPQmoAQY=
+Received: from BN9PR03CA0440.namprd03.prod.outlook.com (2603:10b6:408:113::25)
+ by CHBPR12MB377964.namprd12.prod.outlook.com (2603:10b6:610:403::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
+ 2026 05:19:06 +0000
+Received: from BN3PEPF00022BC6.namprd05.prod.outlook.com
+ (2603:10b6:408:113:cafe::17) by BN9PR03CA0440.outlook.office365.com
+ (2603:10b6:408:113::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 05:19:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN3PEPF00022BC6.mail.protection.outlook.com (10.167.248.219) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 05:19:05 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 23:19:05 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 21:19:05 -0800
+Received: from [10.85.37.185] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 23:19:00 -0600
+Message-ID: <7ca918e4-e0ae-4410-98eb-982a9c43a3bd@amd.com>
+Date: Wed, 23 Dec 2026 10:48:54 +0530
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,148 +105,152 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: C2874221CD
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_ONE(0.00)[1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.com:dkim];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Spam-Level: 
-X-Spam-Score: -12.01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v3 4/6] sched: Apply rwsem holder boost to the fair
+ load weight
+To: Peng Huang <penghuang@google.com>, Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, Boqun Feng
+	<boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>
+CC: Waiman Long <longman@redhat.com>, Dietmar Eggemann
+	<dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall
+	<bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider
+	<vschneid@redhat.com>, John Stultz <jstultz@google.com>, Suren Baghdasaryan
+	<surenb@google.com>, Christoph Hellwig <hch@infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linux-btrfs@vger.kernel.org>
+References: <20261217170850.3003141-1-penghuang@google.com>
+ <20261217170850.3003141-5-penghuang@google.com>
+Content-Language: en-US
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+In-Reply-To: <20261217170850.3003141-5-penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BC6:EE_|CHBPR12MB377964:EE_
+X-MS-Office365-Filtering-Correlation-Id: 986cf23c-eb6f-4d97-d36b-08df60b443e0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|22082099003|18002099003|261021135927099003|10067099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261009223027099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	pT4s1zeFxUB50OM5D11Y4BVqrHxWl/Amn6/8GBdqwYSinVrF+IBPQQyCueuATy4RdPBrzNCKDdPCK8Qlo8S4UgoDOkzIvhSWQ688AncUew6c5VeSaOq5gsne7rBguG+vSW6u41Fc2d4JHvSZaTpXAS54LBvUkl8YfNkejYaDxX6f7VhCgMPSovzLdlJ2BRWF/Z1QkFr1vBaVgbjp19duzp0kkgQyZQIBFhMNtI1H6w3bbewaK0DN7f0Ro4EYE1qcvlMzCXtS1Ri2/VN1eCtePBT3m9uxd6aMAOvnW4tFytuzWaYuFCQc3kmMmYxCuRs26UyYu0mtyJcWhXN0t4zuv2fSlwtHynKUT8eHNLhyp1MG39v/5wFPIosZ0rzNb/Cds28r6a7HXIOfloD7MvkkaTm+tWaeUZmXxTEPXJxA/xf1ukoxbbqWdwIIrTvFFgnVAXqBaira+hA890ytR8roqYLGIA1oGDBLfnyZiYgKMssYaSfM0Cn9lSBVw18FwTzR2Y6W6m2Y3fJ1ISQ8gBdrFNvJjry1fXoIEDXJCBA5dRwrUhkvcZ0tXuaRLngbRITasfYAfyLwyqWivL9d6t/KXtu3PUeUttBTI/gI4OpANGvJoOt+lfhyZPOLbvJBqDAUfYJ1GD76kahLo9p7rj/MgOh8jaO4QIG61KM5RKVZrDfDE8iZmRegwDOk7+J2DylBvZSupqDYpuPnu570aYvC7A==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(22082099003)(18002099003)(261021135927099003)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZYXtVqEe091J93WoXe65Mi4ITX9i7BkirucFXXk5/sB5G1mWmoQBRX4W2Wl+LzPCvCumHJbBV8kfNUVrqFZobIp/7VLkEQG4gjA98Irnpz/Smwg7TnCT3gD/VkLBMLQaHih1mbu0HhlOsGSiDbIOKVD/dX/Y9Xx38YX1I1P89VTZ3X3JDDwypIv+mmklFqF82IzqFt9zYkN50gWSTq23n/PtVEj3ybEeD7lMuR0oJtdDFyWFTmWv3W1CPLdQ/20PsCNX6RJleGuh9+zmy8GSILu8bIJwvGwOfC5W+P0xBuqtSkEYUw75klVWiW0yXSDJBfg+pNw6KKvviuYxxjrshZ2fhgO0PrO556YpkwbTS88mWYjkEqhLGyplTZ0Z43lsa8IVQ8QFbZTCX/atqsJMvp+spZvvAB1x0kPZEZFTVXAA0Qfk5td444YAE12ZZtwG
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 05:19:05.8655
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 986cf23c-eb6f-4d97-d36b-08df60b443e0
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BC6.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB377964
 
-Unlike regular devices, which has a device item in chunk tree recording
-the device uuid, replace target device never shows up in chunk tree.
+Hello Peng,
 
-This means we never validate the device uuid, and allowing multiple
-replace target devices to show up for the same fs_devices.
-This is a very rare corruption case, currently btrfs allows to mount
-such cursed fs.
+On 12/17/2026 10:38 PM, Peng Huang wrote:
+> +#ifdef CONFIG_RWSEM_SCHED_BOOST
+> +/*
+> + * Recompute fair task @p's load weight from its held rwsems without
+> + * touching p->prio, so rt_mutex PI and syscall priorities stay
+> + * orthogonal.  Callers hold @rq->lock with @p attached to cfs_rq->avg
+> + * and not running elsewhere (see struct rwsem_sched_boost).
+> + */
+> +static bool rwsem_boost_reweight_fair(struct rq *rq, struct task_struct *p)
+> +{
+> +	struct sched_entity *se = &p->se;
+> +	struct cfs_rq *cfs_rq = cfs_rq_of(se);
+> +	struct load_weight lw;
+> +	u8 best_slot;
+> +	int new_boost;
+> +
+> +	lockdep_assert_rq_held(rq);
+> +
+> +	new_boost = rwsem_boost_calc_prio(p, &best_slot);
+> +	if (new_boost == p->rwsem_boost.prio) {
+> +		if (best_slot != p->rwsem_boost.boost_slot)
+> +			WRITE_ONCE(p->rwsem_boost.boost_slot, best_slot);
+> +		return false;
+> +	}
+> +
+> +	/* Sync @se and its cfs_rq PELT before reweight_entity(). */
+> +	update_load_avg(cfs_rq, se, UPDATE_TG);
+> +	WRITE_ONCE(p->rwsem_boost.prio, new_boost);
+> +	WRITE_ONCE(p->rwsem_boost.boost_slot, best_slot);
+> +	calc_load_weight(p, &lw);
+> +
+> +	if (se->on_rq)
+> +		update_curr_fair(rq);
+> +	reweight_entity(cfs_rq, se, lw.weight);
+> +	se->load.inv_weight = lw.inv_weight;
 
-But all other multi-device systems like LVM, will reject to enable LVs
-if there are conflicting VGs or PVs.
+This boosts the task weight here but ...
 
-Here introduce a similar btrfs concept, that if devices assembly failed
-with duplicated devid 0 devices, then refuse to mount the fs completely.
+> +
+> +	if (se->on_rq) {
+> +		struct sched_entity *gse = se;
+> +		struct cfs_rq *gcfs_rq;
+> +		unsigned long weight = NICE_0_LOAD;
+> +		bool has_parent = IS_ENABLED(CONFIG_FAIR_GROUP_SCHED) &&
+> +				  parent_entity(se);
+> +
+> +		for_each_sched_entity(gse, gcfs_rq) {
+> +			if (has_parent) {
+> +				update_load_avg(gcfs_rq, gse, UPDATE_TG);
+> +				update_cfs_group(gse);
+> +			}
+> +			weight = __calc_prop_weight(gcfs_rq, gse, weight);
 
-When such error happened, one has to forget all involved devices, and
-only scan the correct device to continue.
+... if that task is queued on a hierarchy with very low shares, the
+proportional shares will be pretty much the same and ...
 
-Please note that, this only rejects devices with different dev uuid. For
-completely binary clones, it's out of the reach of this patch (aka,
-pre-existing problems).
+> +		}
+> +		reweight_eevdf(&rq->cfs, se, weight, true);
 
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/volumes.c | 36 ++++++++++++++++++++++++++++++++++++
- fs/btrfs/volumes.h |  2 ++
- 2 files changed, 38 insertions(+)
+... this reweight will still keep it very far back in the EEVDF pick.
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 7d630760688a..6e6caf6de8d9 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -779,6 +779,18 @@ static bool should_rename_device(const struct btrfs_device *dev)
- 	return ret;
- }
- 
-+static struct btrfs_device *find_replace_tgtdev(struct btrfs_fs_devices *fs_devices)
-+{
-+	struct btrfs_device *device;
-+
-+	lockdep_assert_held(&fs_devices->device_list_mutex);
-+
-+	list_for_each_entry(device, &fs_devices->devices, dev_list)
-+		if (device->devid == BTRFS_DEV_REPLACE_DEVID)
-+			return device;
-+	return NULL;
-+}
-+
- /*
-  * Add new device to list of registered devices
-  *
-@@ -868,6 +880,22 @@ static noinline struct btrfs_device *device_list_add(const char *path,
- 			return ERR_PTR(-EBUSY);
- 		}
- 
-+		if (devid == BTRFS_DEV_REPLACE_DEVID) {
-+			struct btrfs_device *tgtdev = find_replace_tgtdev(fs_devices);
-+
-+			if (tgtdev && tgtdev->devt != path_devt) {
-+				btrfs_err(NULL,
-+"duplicate replace target device %s (%d:%d), already registered %s (%d:%d), scanned by %s (%d)",
-+					  path, MAJOR(path_devt), MINOR(path_devt),
-+					  btrfs_dev_name(tgtdev),
-+					  MAJOR(tgtdev->devt), MINOR(tgtdev->devt),
-+					  current->comm, task_pid_nr(current));
-+				fs_devices->assembly_failed = true;
-+				mutex_unlock(&fs_devices->device_list_mutex);
-+				return ERR_PTR(-EEXIST);
-+			}
-+		}
-+
- 		nofs_flag = memalloc_nofs_save();
- 		device = btrfs_alloc_device(NULL, &devid,
- 					    disk_super->dev_item.uuid, path);
-@@ -1025,6 +1053,7 @@ static struct btrfs_fs_devices *clone_fs_devices(struct btrfs_fs_devices *orig)
- 		return fs_devices;
- 
- 	fs_devices->total_devices = orig->total_devices;
-+	fs_devices->assembly_failed = orig->assembly_failed;
- 
- 	list_for_each_entry(orig_dev, &orig->devices, dev_list) {
- 		const char *dev_path = NULL;
-@@ -1268,6 +1297,13 @@ static int open_fs_devices(struct btrfs_fs_devices *fs_devices,
- 	s64 __maybe_unused value = 0;
- 	int ret = 0;
- 
-+	if (fs_devices->assembly_failed) {
-+		btrfs_err(NULL,
-+	"fsid %pU failed device assembly, forget its devices and rescan",
-+			  fs_devices->fsid);
-+		return -EUCLEAN;
-+	}
-+
- 	list_for_each_entry_safe(device, tmp_device, &fs_devices->devices,
- 				 dev_list) {
- 		int ret2;
-diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
-index 1ea7d66a8479..ca39476e2f90 100644
---- a/fs/btrfs/volumes.h
-+++ b/fs/btrfs/volumes.h
-@@ -437,6 +437,8 @@ struct btrfs_fs_devices {
- 	bool seeding;
- 	/* The mount needs to use a randomly generated fsid. */
- 	bool temp_fsid;
-+	/* Fatal errors hit during device assembly, mounting the fs must fail. */
-+	bool assembly_failed;
- 	/* Enable/disable the filesystem stats tracking. */
- 	bool collect_fs_stats;
- 
+Consider this hierarchy:
+
+     root
+    /    \
+   A      B
+   |      |
+  T0*     T1
+
+  A, B are two cgroups and T0, T1 are two tasks.
+  *Preempted reader
+
+Now, boosting T0 on A will have no useful effect unless the whole
+hierarchy gets a larger proportion of CPU time. In this case, the
+total cgroup shares of A and B decide how much time T0 and T1 get
+on CPU proportional to each other.
+
+If the total shares (tg->shares) between A and B itself is skewed,
+making T0 more loaded will have no effect right?
+
+This is why proxy execution migrates the task which brings with
+it the full hierarchical proportion and only then does the
+blocked donor boosts the preempted owner.
+
+Your scheme works well if all cgroups have equal weights and
+making the task more loaded will allow cgroups to grab larger
+proportions on local CPU but if you have skewed cgroup shares,
+you are still in a pickle right?
+
+Am I missing something?
+
+> +	}
+> +	return true;
+> +}
+
 -- 
-2.98.0
+Thanks and Regards,
+Prateek
 

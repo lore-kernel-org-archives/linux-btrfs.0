@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.63.252.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032770;
-	b=JES4VYriGYH3lePLF041EuCoF8qJGdd0EBYE6b71TdWN09KRewnkMkDPf0PoCxeojyM7
-	 dObLoJEDB1HlPtm6syKeYuSQWKNII7KuiEYOczUw943g7derIM6yHN7oUjqAgHWONaXLZ
-	 mgFweQKiSggN1nLwgwM1YZf3ng5jpO+jhDWqDj3untJzn3ECNP0QGUor022/3vrLLodR5
-	 V1joQCjMA3homeU8lI6pIgRVBe11/6fSCx11w6a+swWdrd64tkqEJjKjTv4HenWN0JQUV
-	 ir+3Gsgf0v58Ue+HXjsYM8t6o0GXoeItVl5DzYGWxaj38t5Rvkc3wqY1ULnjuFFM5bA==
+	t=1798035887;
+	b=EEnY34bp706M6ZStchS57AvD+duzEDuAZUKiXmvZY+zbyOG0dvq3aQTMv346ADDHo04k
+	 eLhxfNcklwTH7e8oBx32OhY0gZ48glpcyuL1uDFGq+HWaUzHxybBsZ1cfnDoSlkzOBxOf
+	 KbjzPmN3BhIOC0BS6DCc5cUY+WGHykd3yy6ub11+pWJb0Slpz9O1SouS1U1OVs5SxJihR
+	 +HDZw7STClzuaGulxg4D9j2AzqVpo+7jGbS6X0KReoYCMVP6mA8Oamdr8UIBXPmhsB3ay
+	 S4SV2ws7X68TdlJzs5pDp0EDZqNea4c6/q8mUTSU9YIDzCsDt3dMU8C0Kko3KKfbaUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035887;
+	h=DMARC-Filter:DKIM-Signature:Received:To:Reply-To:From:Subject:
+	 Message-ID:Date:User-Agent:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
-	b=yiwdS9DadreS+kkd8y4jmyt/JZ5tTsFXhnqkTg6lRqgptozEIjICejTT1ApS5mSNmgTF
-	 K8qAYjzz6AM5ngtCzwlg++m2UkIeoGS1L98sbnGQJxPlZnQnKe+eAlrsOWoGaW6KYV8NK
-	 KI7SFhCYKbcy31P4KScbVt8bRksDwu4kN53gYkb03yZZJqVeFLqccRnimwEOE9+cybtbB
-	 LiAqVC/gjidoM5uKdZL52Lmt1epuZeujKG5RT+1fFuRcmiEB5GGi/p3DkPYgD52rnG48t
-	 NkadbC31xpFryVT2nImlxXwL9ghO11YnefhRsrrjD5R8EsMyOKQS62tSU5Q6CV+HR1Q==
+	bh=mq21Z420K9FWUPLmJUNIqguF3+ENPLU2KlX7+nP1Z3E=;
+	b=IGO3rxhGbwSFwCnGfjMDJgJgOBt8wt+ndhoubKdVfjN7MnRe8H1JDoyU2FBUsgTdBoy7
+	 AXVEcvkwQJoXVhrZzZEVkTpShLFycUCqSfk76HhwaB0ILT689FLuoU8sLSMYnX1O36wNo
+	 cOZfpW4fVjLZ1Qf4CXx+EmqLBk/cA38kuqFMo+taaVCxF5cIPxt5xnnUZwX+HFU92m/WV
+	 lQ285yBWm3vTozYfcaX3zbPgri8h3fzJDRxmwbafxjrnq6ySm1BFlhxCnhXNo43wTQnq/
+	 PAh/hiWj0R1ojhayIuqNtOdhEaYnWHN/L8hmZWae4BQTb35znULaeppe92zZSwG/DYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wVxBtrp;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dirtcellar.net;
+	spf=pass smtp.mailfrom=dirtcellar.net;
+	dkim=pass header.d=dirtcellar.net header.i=@dirtcellar.net header.a=rsa-sha256 header.s=ds202612 header.b=IcHhNd59;
+	arc=none smtp.remote-ip=194.63.252.55
+Received: from smtp.domeneshop.no (smtp.domeneshop.no [194.63.252.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22704606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 13:32:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22704606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B68606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 14:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dirtcellar.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dirtcellar.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wVxBtrp
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so947252a91.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 05:32:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798032769; x=1798637569; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
-        b=0wVxBtrpGZRr1dRjKZTVrtMePvh3H/VY1OpCqFU6Xj06kgN1CQLVARueONQ8ZEGh6e
-         0HLnduBJdmHbfzQ2svrj6CoFIyuvakBfy4u0cPlxC3uj13cODMZByeRv0x8GVsWYLaAc
-         1bWjq0Sz4v+kNF/2rWi6IZw4hQBOH0sPij3CYWuuOOAQ8Ask6WHguPr6TYgYjZFu7t9k
-         X2Bg0fC4Ukabui/PdLvmGwouOB8o5Ih8PYsI+8tricO1J6lxDLYAKN1ppPgcnxla8AsK
-         WKHv4d7+8UnA+CtoeQV59h7HoYaSlxOiOhASb4dISYmVFmRn4Ld6PlyKBnT68QpnZOqi
-         b1kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032769; x=1798637569;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
-        b=vEwI0vTVNcb5Q+l2OixLVcIdMY0nw+kdiuELcunEweaMb3E4y76rUqNbXBQ6kGHSPk
-         Ni32uvAHrcM9e+jjdRwYxGDahYpyWusZt43R3ps8/IF/rkJDG1OVgy1xnzwUu75T4LR0
-         AEtrIzbT2jFdcY6G4JojRpkjKM6c1AWkuLAMvgwDeYUAU1+xPaaL2v9K1qUmihRdvTdf
-         NNUnisjLtzdI7yhR0yGprbOw0VkyMmG9cBfK1OTcPn7mr6dH4fSVpRIYqqhrbIW9Onz/
-         E2FvvbhEE/kImozZqNc9fP6nJ7UdkbCKTmphcol/eLJKUD40Ea5gPd2pTWp45xUz3mBG
-         gbCw==
-X-Gm-Message-State: AB4q+uGRtz+/YdDKNayp3vnds2ViakE0TxEsmnJcnBqdXJgP/sGnNiiQ
-	hMoLzd2GsfQU1yGx6qfqA/3Rp767ZYPCOSCuswKwtKpctlt3TdGs6ardMgf8GCFD
-X-Gm-Gg: AZFdTZccJOhpcjNvs778OUSnDxDUx19Qe6WKSwH9jJiIt58lCg7bxLHcc2/ALzoHzXJ
-	jLEwzHZxR0tqBVgnH6ZAuwkfXAGLFg+OZ8xbfclpuo94HB0XnVtCH6xUqZGt5mXFq6e6TFSQJd/
-	pYabgxnd/3ddWzToih5eCpGjO5VfC2mQuDaDFRFdPIddRwgvuqHfHqjg41y2qeFqt0A6Yh4rUzM
-	bUnbHcWF9ZcjZ0Er3s2yNPq8yPHLujzDP3tDeKtu49RzoGnOUXdoSRF3BRz+2tvQSVOoOsXJdZA
-	rw9M3OCG+OsIJKwv6V6c+rzA5c442i0eWM/FYZQOk3ht7tIpdrgmTkXSEpLwPMsp3Ue96IO81Pp
-	Rznyn2EHS2hdcE2SSObdmT7Y5VUzYAEzBzH9AnN4thEezLJhxdKUchOQ53dyeuvaiTFZvlfWiko
-	26+A5vaGE3JtzGD7eJ0PUMqUf/x7tLAL1bF62fM3tnttq1EXXAcsQu4RYJf1xltcDF5RPU47zpa
-	oiYzAVMY6A+vPhaX38HMWUiclPvwBTZ5MT+Pe3eDKc6LaAXyanIbBDfPodE0sbRvJyMWlk4CPb1
-	dfznwgvy8b5ix5To1JsNs0DXcrgnWHY0o+AtwY5Sw7y+22dN6g==
-X-Received: by 2002:a17:90b:4b03:b0:3b9:b417:f78c with SMTP id 98e67ed59e1d1-3bbbb7d20fcmr4557786a91.42.1798032769281;
-        Wed, 23 Dec 2026 05:32:49 -0800 (PST)
-Received: from localhost ([117.144.16.170])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm18489094a91.5.2026.12.23.05.32.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:32:48 -0800 (PST)
-From: Teng Liu <27rabbitlt@gmail.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Teng Liu <27rabbitlt@gmail.com>,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Qu Wenruo <wqu@suse.com>
-Subject: [PATCH v2] btrfs: balance: fix single-value limit filter skipping eligible chunks
-Date: Wed, 23 Dec 2026 14:32:44 +0100
-Message-ID: <20261223133245.412104-1-27rabbitlt@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222141609.288577-1-27rabbitlt@gmail.com>
-References: <20261222141609.288577-1-27rabbitlt@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dirtcellar.net header.i=@dirtcellar.net header.a=rsa-sha256 header.s=ds202612 header.b=IcHhNd59
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=dirtcellar.net; s=ds202612; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Date:Message-ID:Subject:From:Reply-To:To:From:Sender:Reply-To:
+	Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:
+	List-Owner:List-Archive; bh=mq21Z420K9FWUPLmJUNIqguF3+ENPLU2KlX7+nP1Z3E=; b=I
+	cHhNd59sO2WZsfYw/pxSPKiajN4gzt1JLfev4sB6k0l6iTc5RhrdwD4hA3LbuoJH774p2TwPlUc5P
+	1D0Yswwhwd6Z7lCfJkcN84vF8a/U8CbOfWfoZvitZ6A7eenrZIeMbhJsB9aHtt5TBIrqiE8O72Rpn
+	SweVE0MYpahtO8I8wzWx/MtY9ZH+1wQ6iU1384pmuNXCHJCI/bnN5TJtNVhgRHY8w2urFZujENgV8
+	JDyGnPBfgLcXIE0o0OcwBmqNsNpeA2jT8Ugk9q0cIE1Ci4nTzG40lfcKEal4Lk5CoNz29acGadA/z
+	rlnId23TmMkbfH1SE5oQD1h8mQa64aB6A==;
+Received: from smtp
+	by smtp.domeneshop.no with esmtpsa (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	id 1xgNGm-00HQZG-PY
+	for linux-btrfs@vger.kernel.org;
+	Wed, 23 Dec 2026 15:24:44 +0100
+To: Btrfs BTRFS <linux-btrfs@vger.kernel.org>
+Reply-To: waxhead@dirtcellar.net
+From: waxhead <waxhead@dirtcellar.net>
+Subject: BTRFS List of grievances 2026
+Message-ID: <71cdb570-2b75-4d92-0233-1310fa0c78a6@dirtcellar.net>
+Date: Wed, 23 Dec 2026 15:24:44 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101
+ Firefox/140.0 SeaMonkey/2.53.25
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -98,136 +69,96 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The btrfs-balance(8) manual documents limit=N as equivalent to
-limit=..N.  With fewer matching chunks than N, the two forms can
-produce different results.
+For those that missed it, I am NOT a BTRFS developer, but a long time 
+(since 2013) BTRFS user (and fan). While "just" an user, I have 
+programmed in C for years, and my specialty is summoning segmentation 
+failures.
 
-An AI assistant identified this mismatch during source review and
-helped draft the fix and reproducer. The reproducer was verified on
-Linux 7.3.9 in QEMU.
+I use BTRFS for nearly everything, and it has been an as good as trouble 
+free experience for me so far, for almost 14 years now (not bad). 
+Nothing is however perfect, and since the Festivus tradition of airing 
+of grievances is upon us, I feel that I should be entitled to unload 
+whatever I can before I loose my train of thought. (see this as a 
+personal wish-list more than anything else).
 
-The balance limit filter supports two forms sharing the same u64:
+(Note - this is more or less a follow up on my 2024 list of grievances, 
+but somewhat smaller this time (it's a Festivus miracle) )
 
-	union {
-		__u64 limit;
-		struct {
-			__u32 limit_min;
-			__u32 limit_max;
-		};
-	};
+1. FS MANAGEMENT:
+=================
+Personally I feel that "everything" should be done as properties to a 
+subvolume, and that mount options should be avoided where possible. For 
+example compress-force is something I believe could be set as a property 
+on the root subvolume (for the entire pool) instead of as a mount option.
 
-with BTRFS_BALANCE_ARGS_LIMIT selecting the single-value form and
-BTRFS_BALANCE_ARGS_LIMIT_RANGE the range form.
+Even compression, scrub, balance/convert, defrag or device add/remove is 
+something I believe should be a property you set on the root subvolume. 
+I.e. set and forget. If the filesystem succeed it could clear the 
+property and set a complete/failure property (which would essentially 
+make everything a background job).
 
-During the second pass of __btrfs_balance(), the limit_min filter is
-applied unconditionally under the assumption that limit_min is 0 unless
-the range form is used.  That assumption is wrong: on little-endian
-machines limit_min aliases the lower 32 bits of limit, which
-should_balance_chunk() decrements for every chunk that passes the other
-filters.
+As far as I know BTRFS was always supposed to support per. subvolume 
+storage profiles etc, so imagine a future where you can add/remove 
+devices to certain subvolumes and/or set weight for using disks assigned 
+to the root subvolume perhaps, or set read policy etc, would it not make 
+sense to do as much as possible by simply setting a flag for either the 
+root subvolume (encompass everything) or a separate subvolume?
 
-For example, with -dlimit=10 and a filesystem having a single eligible
-data chunk:
+2. USE DEVICE ID's EVERYWHERE INSTEAD OF /dev/sdX:
+==================================================
+Actually a near non-issue for me, but I would still like to mention it.
 
-1. The first pass counts one matching chunk;
-2. The original limit is restored before the second pass;
-3. should_balance_chunk() decrements limit from 10 to 9;
-4. Reading limit_min yields 9;
-5. The check count_data < bctl->data.limit_min evaluates 1 < 9;
-6. The chunk is skipped and balance returns success without
-   relocating anything.
+3. THE ABILITY TO SET A LABEL FOR A DEVICE ID:
+==============================================
+I personally would really have loved to be able to set a 
+label/description for device ID's.
+For example ID1 = "Shelf01.r2.c4", "localdiskXYZ"
 
-Run the following as root.  Each limit form gets a fresh filesystem
-containing one data chunk:
+4. DEDUPLICATION SHOULD BE INTEGRATED IN BTRFS:
+===============================================
+It is probably mostly a psychological thing , but the fact that BTRFS 
+does not offer a deduplication tool as part of btrfs progs generally 
+raise the bar for trying to use it.
+I think most BTRFS users are slightly above average concerned about data 
+loss, and using a third party tool may be perfectly safe, but the thing 
+is that it does not "feel" safe. How can I be sure that a third party 
+tool gets properly tested and maintained? It would feel much better if 
+BTRFS had it's own official tool.
+And ref. my idea above of having everything be a propery - imagine how 
+great it would be to simply set "btrfs property set /mnt deduplicate 
+method maxram" or something like that. (Note: I am NOT saying that this 
+is not the job of a configurable daemon running in userspace)
 
-  work=$(mktemp -d)
-  mnt="$work/mnt"
-  mkdir "$mnt"
-  for limit in 10 ..10; do
-      img="$work/data-$limit.img"
-      truncate -s 2G "$img"
-      mkfs.btrfs -q -d single -m dup "$img"
-      mount -t btrfs -o loop "$img" "$mnt"
-      dd if=/dev/zero of="$mnt/file" bs=1M count=1 conv=fsync
-      filters="profiles=single,convert=dup,limit=$limit"
-      btrfs balance start "-d$filters" "$mnt"
-      btrfs filesystem df "$mnt" | grep '^Data,'
-      umount "$mnt"
-      rm "$img"
-  done
-  rmdir "$mnt" "$work"
+5. DEVICE STATS / ERROR REPORTING:
+==================================
+Running btrfs de st -T /mnt is great in theory, but for me completely 
+unusable (and mostly unreadable)
+I don't understand what errors are fixed (=not a concern) and what 
+errors are unfixable (=accumulated corrupted data).
+Nor do I get a list of subvolumes (or files) that may potentially be 
+damaged which would help a lot for verifying against / restoring from 
+backups.
 
-On an affected kernel, limit=10 relocates 0 out of 3 chunks and leaves
-Data, single, while limit=..10 relocates 1 out of 3 chunks and changes
-the data profile to DUP.  Both runs have one eligible data chunk.
+6. ABILITY TO RESERVE SPACE SPACE:
+==================================
+Due to the way BTRFS works, a spare device makes little sense. It would 
+be much better to assign spare space so that if a device fails (or start 
+failiing) data could be replicated on other devices immediately
 
-Use a helper to check limit_min only for range filters, and handle
-data, metadata and system chunks in separate checks.
+7. AUTOREJECT FAILING DEVICES:
+==============================
+Devices with high error count should be rejected or preferably set to a 
+negative usage weight (less willing to use that device).
 
-Fixes: 12907fc79818 ("btrfs: extend balance filter limit to take minimum and maximum")
-Signed-off-by: Teng Liu <27rabbitlt@gmail.com>
----
-Changes in v2:
-- Use a helper and separate checks for data, metadata and system chunks,
-  as suggested by Qu Wenruo.
-- Regenerate the patch from the commit to correct the malformed v1 hunk.
+8. ABILITY TO MERGE/IMPORT EXISTING BTRFS FILESYSTEM AS A SUBVOLUME:
+====================================================================
+Your harddrives will adapt to service us. Resistance is futile.
+In other words, adding existing btrfs harddrive(s) to a pool would have 
+been nice if was possible.
 
- fs/btrfs/volumes.c | 33 +++++++++++++++++++++++----------
- 1 file changed, 23 insertions(+), 10 deletions(-)
-
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 4cd9033320f7..64faa5418532 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -4384,6 +4384,16 @@ static int balance_remap_chunks(struct btrfs_fs_info *fs_info, struct btrfs_path
- 	return ret;
- }
- 
-+static bool chunk_limit_min_filter(const struct btrfs_balance_args *bargs, u32 count)
-+{
-+	/*
-+	 * The single-value limit shares storage with limit_min, so only the
-+	 * range filter has a meaningful minimum.
-+	 */
-+	return (bargs->flags & BTRFS_BALANCE_ARGS_LIMIT_RANGE) &&
-+	       count < bargs->limit_min;
-+}
-+
- static int __btrfs_balance(struct btrfs_fs_info *fs_info)
- {
- 	struct btrfs_balance_control *bctl = fs_info->balance_ctl;
-@@ -4524,16 +4534,19 @@ static int __btrfs_balance(struct btrfs_fs_info *fs_info)
- 			goto loop;
- 		}
- 
--		/*
--		 * Apply limit_min filter, no need to check if the LIMITS
--		 * filter is used, limit_min is 0 by default
--		 */
--		if (((chunk_type & BTRFS_BLOCK_GROUP_DATA) &&
--					count_data < bctl->data.limit_min)
--				|| ((chunk_type & BTRFS_BLOCK_GROUP_METADATA) &&
--					count_meta < bctl->meta.limit_min)
--				|| ((chunk_type & BTRFS_BLOCK_GROUP_SYSTEM) &&
--					count_sys < bctl->sys.limit_min)) {
-+		/* Apply limit_min filter for each type */
-+		if ((chunk_type & BTRFS_BLOCK_GROUP_DATA) &&
-+		    chunk_limit_min_filter(&bctl->data, count_data)) {
-+			mutex_unlock(&fs_info->reclaim_bgs_lock);
-+			goto loop;
-+		}
-+		if ((chunk_type & BTRFS_BLOCK_GROUP_METADATA) &&
-+		    chunk_limit_min_filter(&bctl->meta, count_meta)) {
-+			mutex_unlock(&fs_info->reclaim_bgs_lock);
-+			goto loop;
-+		}
-+		if ((chunk_type & BTRFS_BLOCK_GROUP_SYSTEM) &&
-+		    chunk_limit_min_filter(&bctl->sys, count_sys)) {
- 			mutex_unlock(&fs_info->reclaim_bgs_lock);
- 			goto loop;
- 		}
--- 
-2.56.1
-
+9. EOF:
+=======
+PS! HAPPY FESTIVUS EVERYONE and THANKS FOR ALL THE GREAT WORK ON BTRFS!

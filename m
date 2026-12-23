@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056482;
-	b=JhwO5czR/PT9lWEm12FnJlUu6Q8Eo8frMDhJSUEdcoFf283L58trb9HvYPzxH91J16ZG
-	 zpU/rH4G4RuxEExpRmEum0H9C4DAiXGXA63lRvgur9wsw6Z5UA/ZpW8cbfg18X029olO3
-	 XxkhZMeqpnBwlmUa1wbxnYIlW15so39LoHdt0gPwdiO2LsUMLa48m5I4389MzD0n7SiEB
-	 rhqZuYdZv/biteCnKJfMYJ/uDgqbMKY6Xlso0l9xjfnTvj79et3D6fljrsI3/NhgMiw50
-	 oYh+jgIn3k2uWH+oqmgoT/1w8vj/s5C1wavq0alG+W7eNeuhN+eI/1eGl/yRewHf6Gg==
+	t=1798056483;
+	b=VtUPcc8+DNp6A0LISLKOOZbmNnMXKHas9CaNJmSS/M657v+n9mVl6q1af+PRx9InUilY
+	 Qz1lvgakyUDVCnBQVmWqdB1u44+/1OSj3shOaAjS5CyiljH/YLzHCtoUgA4nkC1AT2wUh
+	 WsU45mzR3W+LB3tEI4cpQXMFDFdUMATf0Lnj2ohjJ1MIlBoVTjLQiyh8B9mtJkcbjeoxn
+	 hSM7VrTEJFdcs+6ICZTBsCnbsysmmQ8pCJ4Kmx9rrq80ijagAerWm6vo4NRkRVtNLcGOt
+	 mF1taDNIKfvVD0RPdYVvNYLFuCuqsmRBiM7zpdQwn2oi/Y0JKlpP6924JTeIjBzOMLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056483;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Tfz4pa61lJweBUBs3SFSWMGGsMFLOczJm2gbJ9+aM0Y=;
-	b=YHgMdrY1f0hXOpVQy7q67HXkNcswnbUPMw9VZWmx0EouJpXhPxhU6IGAmi7G5m7tQU0v
-	 35UcxfCM9caeUHwoLNIomPCiPI34dXWj7lwbLaumgZC87smLQl3QUTA4cMxHy6aq+WzO0
-	 6I8wcVdDWBUjWe7nPZnB5z1ZfcVXkMLn+Gin4vxezz2MyWJ470RgOWhoz4hM7uLQL24ll
-	 PjV3xrnP0yeRmr1zJuUga1Drx4a/uG9v2MDGhPkgTZLLrgb7ScjG7kMKHU3PQ2qYpNI4e
-	 i3t5DPRK73vRhcqsFmzaStypKIwQogcXYrT52HPNgFXAGxvFGmZnh10eL94uE7dMyYA==
+	bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
+	b=5tyvJU/RvK3QdxIYzApX5B4DRLPmqp3Mzb0wnKLXt7Wp4RKV4QSUrgpnoqS9c3CbQpX+
+	 CkR/N6PIVf4Tk77KJQ2LP+P5dvuGXzEsJuvdb90PEPMzHKcTNOpx0eQuNfW1TIh76yjHi
+	 pG0IqpkSY3wpcctFYmE9GqIsFqW2KoS5QVW0qkXdArxl3kahUgAgTAB9EEOJ6LVhk/BaH
+	 kUxKDlCcpuguEmvb4mUfMxAVxmV2KW6UkTXtljVQgtFuDwUKp79R/yBzEK6vozu3aJ4og
+	 UXElUNuP1UlA203puDDccd44tyh8o1voSB+/Z91XpzNppG0vWWLmmGnWkA8EZbUDVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF3bTMfK;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTf4aQh6;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF17D606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 20:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF17D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FFD606A33B
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 20:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19FFD606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF3bTMfK
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f13c94e364so931195f8f.0
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 12:08:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTf4aQh6
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so20752055e9.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 12:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798056480; x=1798661280; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798056481; x=1798661281; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tfz4pa61lJweBUBs3SFSWMGGsMFLOczJm2gbJ9+aM0Y=;
-        b=pF3bTMfKSKo5GSLqqy96b5JdM0krm9pxqqbyPEwLH4wjYSuh/n7Gn+lpFq4go1LyLO
-         +2iaVOUI4oC/+OSKFHE2dgN4susq40FJ0Cz5Z667xTa03zthfPU+kzt6dBFMTlvdcIvE
-         B13xPpRjgbXcANN4QxZPnKM2EKKStHbClkz+g5YjmXpTBxDJA/oWwhJ1W5n0WBtPRL4V
-         KjDi0tMLp3J+Vfesw70XRSRVO4UTdNOMPs6JGuU+JOtUiH2ieetHBgYXV+/zYRLrgGuh
-         6yuDbPkk0GjpVAWt8srUlndLjtrU5+tQNoEkSVW+pWUMYPYbGon9zWeHUUb2kafqLJ4a
-         ZWmw==
+        bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
+        b=fTf4aQh6NDofR+VaniAsaoopWUzPcA7pcCJqEtxLTDHv+rh2LPclXdOyFkC9kYgZxw
+         1txT7X5sf8dx0utOPzP9rCNt2OMSiljPI67UI7cmFKQGlUOOUNoluBu8HiBz15KBusfo
+         PuFguUD0fsqmBDK0mngqN6zJADREFwrAStw5V+tInqc3Xmcb3CdH9kWo+iVTq8lRSSwa
+         +5FwxlW+TvmLVPC/sjXLX/3JDuvQX3CiZzfMZRHbRltqCoqjS+oDNk+t8JBDzaA4xvFd
+         Ky/oIPvisn13V06n++vNjsgVWFrZmA130TRMFxNb+GgbGGMZcPDN+sXAoM0e7IkjLM68
+         5mBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798056480; x=1798661280;
+        d=1e100.net; s=20260707; t=1798056481; x=1798661281;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tfz4pa61lJweBUBs3SFSWMGGsMFLOczJm2gbJ9+aM0Y=;
-        b=t8jLtjNutkcDblERK4wp+CGZMbOmABPTBfcxPDIcjXth5pK8KLonUljnOthkGyM3Ry
-         gf5OrEMDxn0vq6azC890wKXLuEaodqlHU09YZI4iBW6cO50963aaRiGgM7YPIvPq+3FA
-         PnRO6cT8TjLrlrcM3KXqAqmrIHQR8T9YlYyeCrv5tDhw/TgSzzVv8AtMkUnocQbkJYoK
-         nWYsWipM6WchUqRn+2UUs5jbln7fKLtlt/77eT2OnSatOtEvR9u8cXgao5Cbw6QTGMim
-         +rGc63VuTBpt6yWWi0qRtPaBa8fUQ30qPEBPvUGHtZZ6Zi/kFZ1kKRd+zdSSahcDtB11
-         7QMA==
-X-Gm-Message-State: AB4q+uFdGFy3KtwYI9xk+HbSs27ejpXVU5o8j+ORevg3WztsOIwfuM+h
-	QBvXsJO5rGXfhxLOZOdUEyUPAPwtMTRjvNjlBJt2GQwyzuJreuK3pz0JYZm54ZAO
-X-Gm-Gg: AZFdTZce1saio8C3UYXVs6kgDsF6bynGXwMKk3F5uEASgFUoiwzRu0UV92dwzpg+Lvd
-	IuoTkqCojfH1kfmyRFEdIM8BjfmCxNfQnHIoaZcX90WTjNs3ikEHOzuoTGwHyzEKt842Sb1CDXN
-	8qKLnxBh8rvX2N3QkdSsv+3wHzWI6TUB+3AY6/MMUVeOfPibVM/oTIZKSVsQ30lAVs1ehahx3vC
-	bSxq+6WnsZeCnk2li5pZBoafEuVuBZ+BmeE2USeH1h5Wqq9LO06y9HzgN1/iTJGNDRyjlhiG63X
-	r10wEDWLgjyye0sS+BGABtZwbm3iC0amHlgQKSYZXpxif8AQ9t7+8Y3iAF4LXvyGEE3m5/hxnrd
-	9Rot1Xp07jvOSU3sEe+plH+qLL699c4WAwVa5v3DcX6uwS6sfxMDgN+sBTxa4n7hJnbPDEWxcEI
-	1yzVxj09yS2RCD4zYRMLDgx/ZH2O7VXf7rwk3uekJ8Xg5IHg9vECF9hKBcCjUxHY3YtRXJhuS62
-	XA7ruHmVKtTeKEiE2GUjvGthYaWpVHI6AIcUHIthBF4/BleaR25ChGkKkuE+eMMb/gFzOg+lV4d
-	GcYPQt2Q01xsyIBelkBjPdZmt2Q1kJBbu3lhvXadzz20coHGV+VUBwdobWyHqy+/s06u+HoBPfK
-	rrr907Ta5KScY7f9S3ZsV7qEW/Yi8chf3HYiWFeCwHQ==
-X-Received: by 2002:a05:6000:26d2:b0:4f1:4b09:431f with SMTP id ffacd0b85a97d-4f14b094542mr3299510f8f.18.1798056479784;
-        Wed, 23 Dec 2026 12:07:59 -0800 (PST)
+        bh=843WNnv4ZBRU009nyg1cdIVSi8aBF/V9sV7yC7q3nXE=;
+        b=M44+xTAm4/YbiZRf4IyUOhPyzZVAyvEMZDato+9CpqdFnJyRR4itu/xWyRxyaqS88E
+         9wriwKA+mOo3sFx38JA8NpvlKDwaO1EnVzB4q80isupfrsmYhcTVcEKRtO+9dfL7TJ3i
+         YUdYvzOEH56VUOncuqWfaxWv+IUVEUYPbH+krui25G5jeaH7c3xg773iHfLKhphk/c3D
+         Ipm57elH1rjxxhp6FtfLmDa9/NPVbvhH/0iPjN4afpH+AQ9LQJ1DawsouWsZNEgbkuUV
+         f+LUeRE4jeCdMn1CtEUC7aVD+yEjNEObbwRk/NcEDsm9JTltuIuSOzPuRVP/4OJ+Xoj8
+         7Lnw==
+X-Gm-Message-State: AB4q+uEfRSv3hw8rmyhWbfymPbIiS6u+xnvbup+v6OqP/yMLhbXg2EMS
+	FEt5id2+LuAcVFUlipKTCc6ZCz3kQhGj6XYT1emsTUKWzfU3XPFa/dbnTrHZrTbn
+X-Gm-Gg: AZFdTZdIleSX/NEHoFqxTrM+I54MUGHg1UHt9BVGZAZjXCWqsnAPfbQSi+hUPmHA0iB
+	UttsRd9r/PMEEbB8Ec2fyMcoBMuq/AfhSggsvOxSP7IZY2YZ6R6YcSDnx9XBvXOtbYabs5e25ad
+	VnR6F55CAgV5qRCk5LWV4IdcV/kFZUWyke0WuWEiukM5sEFAE8apTcKLJzCV9U5rvwjiwdrTX1J
+	cF+1bPrFtKSXtf1jnJnKSJ77mAnHeljFNsBf1LFcGkF5J71KUEBKlx3xp0bisnrTRxyhxd1QGc+
+	HHuXRvpbdpq3GcgpV5Ye+vbkQqig2KXVZGa0GSFqM2NfdpoPrPpbSR9oSSMwcqTOSjd9l7m/AXe
+	fd3fIm6ibnCz3OnC0gosa1hHDc0Ljw8/jZLaW03zztBIy8o95fLiJzx83m0WzB6Vz1SSvrFdjyW
+	rpEVrVRa/sFxMfElSHv3PRMGdhbY1Xb6Hb6+oqvTw+/oqViEcQ0cuWEZzozA0zczj1RIuXu4M1q
+	jp91drT19HHVJPwBg2WQmB/4i82G/ZsUEUGr364sc6y/s8t7Xqhud9D178MzgwYBZgC1nLyYtco
+	v9hcuxq3rpukZqN0rUcTaYWMr7HeWkXI2+xswBMzR6/pRSRkwlNUCz7nZ4KcCbuqksZnvS9a/J0
+	0d88iwCBOAhZokNUVKC+UWjoAYYanpXrT4AcljzNsCA==
+X-Received: by 2002:a05:600c:46c9:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bdcf8c5864mr111394425e9.33.1798056481326;
+        Wed, 23 Dec 2026 12:08:01 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db0c:3a00:19ea:adf5:4104:6806])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm28390170f8f.58.2026.12.23.12.07.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm398631225e9.0.2026.12.23.12.08.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:07:59 -0800 (PST)
+        Wed, 23 Dec 2026 12:08:01 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Zorro Lang <zlang@kernel.org>,
+	Anand Jain <asj@kernel.org>,
 	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH] btrfs: scrub: only update the replace cursor for a replace
-Date: Wed, 23 Dec 2026 21:07:58 +0100
-Message-ID: <20261223200758.1494579-1-caberliner@gmail.com>
+Subject: [PATCH fstests] btrfs: test a device replace that is started during a scrub
+Date: Wed, 23 Dec 2026 21:08:00 +0100
+Message-ID: <20261223200800.1494604-1-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -97,124 +98,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-scrub_enumerate_chunks() is used for scrub and dev-replace, but it moves
-cursor_left and cursor_right of the replace in both cases.
+Start a slow scrub of one device and then a slow replace of the other one.
+After the scrub is done, interrupt the replace with a remount to read-only,
+and let the next mount resume it. Then read the data back from the new device
+only.
 
-No scrub can be started while a replace is running, but a scrub of another
-device can already be running when the replace starts. For example, a scrub
-of the whole filesystem may already be done with the source device, but not
-with the others. Then the scrub sets the cursor to the offsets of its own
-device.
+On an unfixed kernel the scrub changes the progress of the replace, so the
+resumed replace skips data and metadata that was never copied, and the new
+device can't even be mounted alone. This is fixed by the following kernel
+patch:
 
-If a transaction is committed after that, this cursor is written to the
-replace item. If the scrub was ahead of the replace and the replace is
-interrupted before it moves the cursor again, the resumed replace starts at
-the wrong chunk. It finishes without any error, but the chunks before that
-are missing or incomplete on the new device. Everything can still be read as
-long as the other devices are fine, but these chunks lost their redundancy.
+  btrfs: scrub: only update the replace cursor for a replace
 
-This can be reproduced with the following script:
+The test also needs the following patch, as the interrupted replace could
+skip the rest of a chunk without it:
 
-  #!/bin/bash
-  # Needs root and about 1G of free space in the current directory.
-  mnt=$(mktemp -d)
-  for i in 1 2 3; do
-        truncate -s 6G img$i
-        dev[$i]=$(losetup -f --show img$i)
-  done
+  btrfs: dev-replace: only advance the cursor after a complete chunk
 
-  mkfs.btrfs -q -f -d raid1 -m raid1 ${dev[1]} ${dev[2]}
-  mount ${dev[1]} $mnt
-  dd if=/dev/urandom of=$mnt/data bs=1M count=300 status=none
-  sync
-
-  # Start a slow scrub of device 1, and then a slow replace of device 2.
-  info=/sys/fs/btrfs/$(findmnt -no UUID $mnt)/devinfo
-  # Older btrfs-progs drop --limit too early, so set it here, too.
-  echo 10M > $info/1/scrub_speed_max
-  echo 10M > $info/2/scrub_speed_max
-  btrfs scrub start -B --limit 10M ${dev[1]} &
-  scrub=$!
-  sleep 2
-  btrfs replace start -B -f 2 ${dev[3]} $mnt &
-  sleep 3
-
-  # Let the scrub finish, then commit a transaction and interrupt the replace.
-  echo 0 > $info/1/scrub_speed_max
-  wait $scrub
-  btrfs filesystem sync $mnt
-  btrfs replace status -1 $mnt
-  mount -o remount,ro $mnt
-  wait
-  echo 0 > $info/2/scrub_speed_max
-  umount $mnt
-
-  # Resume the replace, wait for it and check the result.
-  mount ${dev[1]} $mnt
-  btrfs replace status $mnt
-  btrfs scrub start -B $mnt
-
-  umount $mnt
-  losetup -d ${dev[@]}
-  rm img[123]
-  rmdir $mnt
-
-Without the fix, the scrub at the end finds csum errors for 252 of the
-300 MiB of data on the new device, and a bad tree block. Only the first
-48 MiB were copied before the interruption, but the resumed replace skipped
-the rest.
-
-Fix it by updating the cursor only if the chunk is copied for a replace.
-
-Fixes: ff023aac3119 ("Btrfs: add code to scrub to copy read data to another disk")
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
-This applies on top of the following patch, which touches the same lines:
+ tests/btrfs/368     | 136 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/368.out |   2 +
+ 2 files changed, 138 insertions(+)
+ create mode 100755 tests/btrfs/368
+ create mode 100644 tests/btrfs/368.out
 
-https://lore.kernel.org/linux-btrfs/20261223080100.362002-1-caberliner@gmail.com/
-
-That one fixes the cursor after an interrupted chunk. It doesn't help here,
-as the scrub also moves the cursor after its own chunks are complete.
-
- fs/btrfs/scrub.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index e70e5b4be2b..f230f4baaa3 100644
---- a/fs/btrfs/scrub.c
-+++ b/fs/btrfs/scrub.c
-@@ -2933,11 +2933,14 @@ int scrub_enumerate_chunks(struct scrub_ctx *sctx,
- 		}
- 
- 		scrub_pause_off(fs_info);
--		down_write(&dev_replace->rwsem);
--		dev_replace->cursor_right = found_key.offset + dev_extent_len;
--		dev_replace->cursor_left = found_key.offset;
--		dev_replace->item_needs_writeback = true;
--		up_write(&dev_replace->rwsem);
-+		/* A scrub of another device can run at the same time. */
-+		if (sctx->is_dev_replace) {
-+			down_write(&dev_replace->rwsem);
-+			dev_replace->cursor_right = found_key.offset + dev_extent_len;
-+			dev_replace->cursor_left = found_key.offset;
-+			dev_replace->item_needs_writeback = true;
-+			up_write(&dev_replace->rwsem);
-+		}
- 
- 		ret = scrub_chunk(sctx, cache, scrub_dev, found_key.offset,
- 				  dev_extent_len);
-@@ -2950,7 +2953,7 @@ int scrub_enumerate_chunks(struct scrub_ctx *sctx,
- 		 * If the copy got interrupted, keep the cursor at the start of
- 		 * this chunk, so that a resumed replace copies all of it.
- 		 */
--		if (!ret) {
-+		if (!ret && sctx->is_dev_replace) {
- 			down_write(&dev_replace->rwsem);
- 			dev_replace->cursor_left = dev_replace->cursor_right;
- 			dev_replace->item_needs_writeback = true;
-
-base-commit: fbedd949320b4a18845522c7d594abe4f3c7e80f
-prerequisite-patch-id: ebdb10a4e18e478cea77902f4e386b5b61096f97
+diff --git a/tests/btrfs/368 b/tests/btrfs/368
+new file mode 100755
+index 00000000..b8f12458
+--- /dev/null
++++ b/tests/btrfs/368
+@@ -0,0 +1,136 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
++#
++# FS QA Test 368
++#
++# Test that a scrub of one device that is already running when the replace of
++# another device starts doesn't change the progress of the replace. Interrupt
++# the replace after that scrub, resume it at the next mount, and verify the
++# result by reading the data from the new device only.
++#
++. ./common/preamble
++_begin_fstest auto quick raid remount replace scrub volume
++
++_cleanup()
++{
++	cd /
++	if [ -n "$scrub_pid$replace_pid" ]; then
++		echo 0 > $devinfo/1/scrub_speed_max
++		echo 0 > $devinfo/2/scrub_speed_max
++		# Both do nothing if there is nothing to cancel.
++		$BTRFS_UTIL_PROG replace cancel $SCRATCH_MNT &> /dev/null
++		$BTRFS_UTIL_PROG scrub cancel $SCRATCH_MNT &> /dev/null
++		wait $scrub_pid $replace_pid &> /dev/null
++	fi
++	rm -r -f $tmp.*
++}
++
++. ./common/filter
++
++_require_scratch_dev_pool 3
++_require_scratch_dev_pool_equal_size
++# No check of the scratch device, its superblock is wiped in the end.
++_require_scratch_size_nocheck $((4 * 1024 * 1024))
++# No RAID1 for data without the raid-stripe-tree feature on zoned devices.
++_require_non_zoned_device "$SCRATCH_DEV"
++_require_btrfs_command inspect-internal dump-tree
++_require_btrfs_command scrub start --limit
++_require_command "$WIPEFS_PROG" wipefs
++
++# The status of a running scrub needs the progress file.
++if [ -e /var/lib/btrfs ]; then
++	test -w /var/lib/btrfs || _notrun "/var/lib/btrfs is not writable"
++else
++	test -w /var/lib || _notrun "/var/lib/btrfs cannot be created"
++fi
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: scrub: only update the replace cursor for a replace"
++# Without this one the resumed replace could skip the rest of a chunk.
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: dev-replace: only advance the cursor after a complete chunk"
++
++_scratch_dev_pool_get 2
++_spare_dev_get
++dev1=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $1 }')
++dev2=$(echo $SCRATCH_DEV_POOL | $AWK_PROG '{ print $2 }')
++
++_scratch_pool_mkfs "-m raid1 -d raid1" >> $seqres.full 2>&1 || _fail "mkfs failed"
++_scratch_mount
++
++devinfo=/sys/fs/btrfs/$(_btrfs_get_fsid $SCRATCH_MNT)/devinfo
++[ -f $devinfo/1/scrub_speed_max ] || _notrun "kernel can not limit the speed of a scrub"
++
++$XFS_IO_PROG -f -c "pwrite -i /dev/urandom -b 1M 0 200M" $SCRATCH_MNT/data >> $seqres.full
++sync
++md5sum $SCRATCH_MNT/data > $tmp.md5
++
++# A scrub can't be started while a replace is running, so start it first. Both
++# need 20 seconds for the data with this limit.
++echo 10M > $devinfo/2/scrub_speed_max
++# Older btrfs-progs restore the previous limit too early, so set it here, too.
++echo 10M > $devinfo/1/scrub_speed_max
++$BTRFS_UTIL_PROG scrub start -B --limit 10M $dev1 >> $seqres.full 2>&1 &
++scrub_pid=$!
++while kill -0 $scrub_pid 2> /dev/null; do
++	$BTRFS_UTIL_PROG scrub status $dev1 2>&1 | grep -q "running" && break
++	sleep 0.1
++done
++# No trim of the new device, as the scrub could be done before that.
++$BTRFS_UTIL_PROG replace start -B -K -f 2 $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 &
++replace_pid=$!
++# Wait until it started or gave up, it reaches the data soon after that.
++while kill -0 $replace_pid 2> /dev/null; do
++	$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "% done" && break
++	sleep 0.1
++done
++sleep 2
++if ! kill -0 $scrub_pid 2> /dev/null; then
++	wait $scrub_pid || _fail "scrub failed"
++	_notrun "scrub finished before the replace started"
++fi
++if ! kill -0 $replace_pid 2> /dev/null; then
++	wait $replace_pid || _fail "replace failed"
++	_notrun "replace finished before the interruption"
++fi
++
++# Let the scrub finish while the replace is still copying the data, and write
++# the replace item.
++echo 0 > $devinfo/1/scrub_speed_max
++wait $scrub_pid || _fail "scrub failed"
++unset scrub_pid
++$BTRFS_UTIL_PROG filesystem sync $SCRATCH_MNT
++$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT >> $seqres.full
++
++# This stops the replace.
++_scratch_remount ro || _fail "remount failed"
++wait $replace_pid
++unset replace_pid
++$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT > $tmp.status
++cat $tmp.status >> $seqres.full
++grep -q "finished" $tmp.status && _notrun "replace finished before the interruption"
++# The limit survives the unmount and would slow down the resumed replace.
++echo 0 > $devinfo/2/scrub_speed_max
++_scratch_unmount
++$BTRFS_UTIL_PROG inspect-internal dump-tree -t dev $dev1 | \
++	grep -A 5 "DEV_REPLACE" >> $seqres.full
++
++# The mount resumes the replace, the status command waits until it is done.
++_scratch_mount
++$BTRFS_UTIL_PROG replace status $SCRATCH_MNT >> $seqres.full
++$BTRFS_UTIL_PROG replace status -1 $SCRATCH_MNT | grep -q "finished" || \
++	_fail "resumed replace did not finish"
++_scratch_unmount
++
++# Read the data from the new device.
++$WIPEFS_PROG -a $dev1 $dev2 >> $seqres.full 2>&1 || _fail "wipefs failed"
++_mount -o degraded $SPARE_DEV $SCRATCH_MNT >> $seqres.full 2>&1 || \
++	_fail "can not mount the new device alone"
++md5sum -c --quiet $tmp.md5
++
++_spare_dev_put
++_scratch_dev_pool_put
++
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/btrfs/368.out b/tests/btrfs/368.out
+new file mode 100644
+index 00000000..57f74658
+--- /dev/null
++++ b/tests/btrfs/368.out
+@@ -0,0 +1,2 @@
++QA output created by 368
++Silence is golden
 -- 
 2.98.0
 

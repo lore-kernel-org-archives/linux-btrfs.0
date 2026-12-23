@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046235;
-	b=vgfJLSed1OarLJpgItLxziy3cysC19oi3ukok3kHpanGQHWDSOweY+vuO0rAfyTLUjFJ
-	 vAwzNXoSlziwblB0a9v0vTUG3wRRBdViZVu9WaVK0rRuF6Zn91A0SuLzvN/iE1OCY+efU
-	 3T0NxfTxy01OAiujFEA+7O7L+AqoKVW5A5KF2DINptK2p2ZPQNJB5AvUjo/im01EhQVoY
-	 70XAdaL36LUQMSYf4+9TgDKcMiNH5W29wivfw5KNN+TpAsceSd4T7oyTx9xcB+uZJeDpL
-	 6u33oc57qphD1aE/MONTy673ncwvrUlIi/0V0119X8zlq1pmBxZxSjHURT3zOCE2AkQ==
+	t=1798046240;
+	b=gWUKFbIztFTgKbZ8fuDUfskOs3iJ++c2qVR9UAI6ykX21tOITX3jLIX/rgc7PtIf+p/v
+	 Qz3WInONpftCpzOU55q0pEPG9e64QlZPx1DmovDhyZI8eie4Uwc2FscMNrjS/dbs3iIg4
+	 pJq87baQpT29j5RjqMFa6HFAKayf3BO4qllV5gSoYUxjt5Kat7KEi9YWnARNZr3VKEQFt
+	 PzLB/ds4xua2t6S68KZmPrrwLks6RRayFqHTgo+Jv9zSy1F/5Edxr90ECVDB4/NiTGEYl
+	 yNtwzXXxea78+abcdF2a+J5qVJgR3V9s4Kgu/JGh8jQejqR+9UBwlratF9FNErtBb2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046240;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WvhQ7X+T2GqqHarL4SIklFl+cDWa7kYPDomezJaRpFo=;
-	b=eh6cEvXf/CLASnCAsF4O4x+7zCF/0ZaHT7RzhlS9VrePQ+vtW35/r+fFRUroDEpBlVCg
-	 HcyS0J3zt86VA0vWO2qirkTvz/AG2iX0v9QTbPLr8HMwEXoSurTb9hdROU6vdpRVKWqVr
-	 1HDXpOW1d1foTrDgxbs1RfuzibzTR86FXQgrygOV3wxHkIYYaf22d5AqHpLsK9BE8vY6M
-	 6C1uf4B22SpdOpnIZhCV7tMz9QCFjeBf/F8sHMBsSWnmg9139JtZEiWgU2IUik1e/8CEu
-	 G0ccYoOoZzItIF5J0vlTsmEPv0jN+ZOgVId63i/WU3C6TOb3hmOfJvGGd4Q+DmmBQHg==
+	bh=rpXrDQnnmWpGTALm508DpJacVe+tK5HYEAarhE6gTI0=;
+	b=fFaOq5kNA475+2N1GXis+gyIKA+gp80eBnR+ZVhqRYm3c+YOGTtP29bmqMx5Oewz1Mfb
+	 ByjdVQPyZ/d1LDts0nPqgCY4vQP+Nf57Ft8cBm1ML+X6tsXvX5ypk6/2+1k+ROcHRS9xX
+	 z0tsem0rqbwWAM+A3CJG56SBUG0h70SY4KM3r1VoABb0631SQ058G8iLheQTzL0Dkx6kF
+	 tt3SeEbH72gDNyRkzdDgst9XSN/r7+1WZk5E2N5OG8gHGybPjPXxDBQyHlDMy28neJbBN
+	 bk/R5Eacr1fK80Re+09QCyDSgG7hjN+tX6wKFtvWAx2ioXxAO4H3dI1vZBndXiXBbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaAJeeI4;
-	arc=none smtp.remote-ip=74.125.227.199
-Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QRM/MmZZ";
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE575606A31A
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 17:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE575606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BC6606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 17:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BC6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaAJeeI4
-Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce1babedddaso894365a12.1
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 09:17:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRM/MmZZ
+Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f53ed6114dso8826765ad.1
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 09:17:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798046234; x=1798651034; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798046239; x=1798651039; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WvhQ7X+T2GqqHarL4SIklFl+cDWa7kYPDomezJaRpFo=;
-        b=MaAJeeI4S4ktW3K+PMXE/Yhi5At1Unroezg+e3XkebA4uLfCKPXeq+Bj/Wyzw8Z62S
-         8l/6MNqqHjWLgSLcyhB7UWLxMUPtK/OeteOPbrVj6KLWAGf1NhZkN8xvLjvsrWgpFXwr
-         D5Oi9BP9iAPOURu+ksCMYuaVrB/UdNqFI0a7iL/vrMvuFT3z0yXJPyhTJMr6RijlxHul
-         oF7U/ViclX5uheCkGbgnR4UFqp9/3F19TAUrQnwhrKVPtu7lSj22ShlWCXnFiXTs/c7d
-         PyhGYqt8xxwYsx5N4WPBpnNgMlEMogRKnBPHcCpexp2kOzfj1/d5fQ6ScNLf1jDeK3UG
-         k/LA==
+        bh=rpXrDQnnmWpGTALm508DpJacVe+tK5HYEAarhE6gTI0=;
+        b=QRM/MmZZ80NhJHdr3wNxmBBicdOlyQk0Emkwn2YVEW8CUHOCLM3hidg5pdUuQfQ3bW
+         hXbEKnbIAC9OMaTXMFvwxD7I+vzErCjp6MIRoBXbYx17KNZ6VnQT9mhdURaOgRIFDILK
+         z1IMP1R6CGGgzmDAKIEU35ubSmM9+sdZvdneueybaNDM2grIcuzTsysBUxxa6gHDgHY1
+         C5FMCAyEYwPGESBLWBlRGq4jn1ApCSvRk27YPYC19owc7pyG3QcXTNtKPOdq6ig8TUPs
+         xiIUbtR4neS3YcV5Yxv66zVJ8A/kxkoVaudDX9Pwz9wkhhFrnpLinWZRSNVFGDlJM+ub
+         ztQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046234; x=1798651034;
+        d=1e100.net; s=20260707; t=1798046239; x=1798651039;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WvhQ7X+T2GqqHarL4SIklFl+cDWa7kYPDomezJaRpFo=;
-        b=UTEa7zpSbpt/skgsIybKJUv+MjY/SoX4xjs1q0VQ337bu3MVtamkHRW05+AqncgbN1
-         8yxC6PX7burmgqv3r+P7bZq0RHp2zfLMfxSDNSo6o+rkpbep4o79No7Ldap/crY2SZ1O
-         PCQJalppMF9ozRoB7HPY/M/3scOj+ZOo3TG0S8jjpSNXbCBelM5FOyJkXIteDCgCLg7K
-         /xjjBEVFA0Q1EmzPQHlK5AxY+9uqYnQ4+rCVIxc8mR27g5uSfXmoIFoWeuk+DlTyK68o
-         9tegQTd/5NgYphh0WOj8b0GvKIEJWRM15To3w58UVduw9C8NPKsLQlIx1R4ddRFCgeZ/
-         kf9A==
-X-Gm-Message-State: AB4q+uEW8kNEXhQaGJcD4FpHM6jozWWPDWmSsIu8SAYkuvPSqzithC+2
-	HtsA4fRXd4+431HtfLGqG6qPzIUaIr8QYXxa95W70UQvFjY0Hd39dMBf
-X-Gm-Gg: AZFdTZes7LxPqrydjbplpcDPyeRlySwUbfWvfpA8Byn1/N6EEl4aIOALyhrmsPMgbSz
-	Spelt709sLDoJEtfJia/JVi2GB0AQi3hwmjsUSfJtw6cpqI0kRE1NiWCw49hrJKTynsd6KPuzaT
-	7A+l6SGAufEUTTX9S4aUr0q+9CVhEof4KCEHMf71WjyspH5/Ok0xJPQHwyraOojL9V7xOXpVTxk
-	YK9BMLOyRWrN+s0KDmPUicVnsZf4esmc/++rybtOkPMK8/eChIJOFYOsIUJNlsnB1N1R9UUFwx8
-	Z8zfYoqTAd0RPCiH5JnHIViY12jO419UGbmFbXPZz4KRyc676CfiDnT7NiY0hsrCDzFmc3tMQ0F
-	Mr/NXDeU4eurO/XeIhS2qe46RokzBKDz9bt1XdOQNrOTc4lxb8/9b1Plu9r/l+9VZ/qBlkiAQwz
-	xd23X/16j4HoVqqkyzEupx3MnXVm3pZCa+R0CNJmWZRPUzvBflY+GcBh4Y5bonpBfNGUU5zXJqz
-	GmupgIg6Um6T26ZJOQ85h51GygM9DEXfC4HwY3n2jzL/9MA9kjLMa3U2waGr7yKwHxt0+qYoJ1K
-	Vp/Z2YB5vZ/aT6JshH9Kkmn9dRKsbMeKvDhPEaN0uPiT1ITggGhskGrs/izvFitl4EWRA6YNwu7
-	9trK7npxqfvddgNm4+eu3BMh1y5BlgyuNI1hvmS/jJ/k3rpwvV6kU0E8+1qnCMr3WGVPitKt/nK
-	nIjnx0D7/KjkJ09mCQj+0fyOacuqGisEmRLbD9uPut7L3iszizBw==
-X-Received: by 2002:a05:6a00:2e94:b0:8f1:ef04:548f with SMTP id d2e1a72fcca58-8f274df6fe3mr5470580b3a.60.1798046233778;
-        Wed, 23 Dec 2026 09:17:13 -0800 (PST)
+        bh=rpXrDQnnmWpGTALm508DpJacVe+tK5HYEAarhE6gTI0=;
+        b=l0gIJAF3oUlMCFxhw3fKYWvSMx/nkFbLd4jgSgYeZVLvPTFTKkaAzH3bQHKHeQUD8f
+         G8VFW0FPyQhX9wtgw5DDmTWxr2soJji9ezO6rsh9Us+E1FbehcyTfQjhiLw8Rg3gbtQR
+         GCcMcAMrh+ZfYjJQE7LU+xXmK1WQC1arNdGns/4itUAgxEksOZkz7fY6jujEjjzNQWVL
+         mZKTXRmYOXfDPYM8Ty+a1cWhmiWHG6/z7bp4HWt7EiSZmqMrTxq9x3qxZdlf30LhkpgN
+         LsJx8bz5bZzh8UmqYmrziJ2u0ZvCYFGerZEtOEnCNFWTgNmvYFKq+Cz98d55IujQ4xt7
+         S2oA==
+X-Gm-Message-State: AB4q+uH9JQDHfE/J6Wiw5rKXmIvIi6hIQZIgYYdog3Ju249HHlvUlupQ
+	VVyz8R7HFlaQv6N8tX2jDbnzPJN+F62mZFgP4Qb6jLpFhS+KrL0C05Ia
+X-Gm-Gg: AZFdTZdEe8r/3D6YK8OiXVuyDDMKyCAmOPNRfm+EEkXpECMiJmdLz+V+eS9ytuXDLJW
+	P5aOVM7thd+z8ijaUDIBcnr4IHmxkqIEhAzfDUJa3yhY8ebWZxVyksmdxlFERsD/+3PjqQTD2zT
+	SZqMc8DEMvW486spW49U7tiAjnEIX54kUoqmvpOOMcUJoUC8fWD6TuSPs/+JkK0OU7qINFolKRz
+	lrXfsTtlScT1+9ZM8rHR+Iy4jQwOKJMvER48+oELn3BsPJhDp30jT3WTNwJbAu33FdWyqW4jNlm
+	3bkXPx/P+xOz+PAQPfeUwIt8Bu688L8+1PJoI99H3sb+ZU94u1mU/efgJ8H81MyCNWdCvlLpbEP
+	y5554WinC0bbWWBxtFPH0QRb2ZJO0/GlpByO+WxVwZhasljgBqeoGoabi5U3bw7z5JEu5/kJk8Z
+	0v6rwbHiaF4pW2rUtokt9UvUUpgN7Q573XA0b0mddS3yNydM+ovHCyTHRkr36hIFYm9PsOfrYXe
+	PzPOGcqqbJwKw8k+oZK4FrWWp5h5Lv8gBanufXima2Bq9L1eZhjzlD/kUSe5VkM5uuaGmIupz2o
+	D8fQYDuEZR9ekj+rsbtN/87GRtRWZWUQwpvBbYcv3XVWEmQl1pmvSXUqUJn6LU8J7rswAk4w9Tl
+	gGx/BMzcD4sYKJ5WInS1WABc3OSNb7nmFHAVW9QSQJk99lqMGqD/zQ3eNUlnK9rH4rmc8ctUEY/
+	SxYuaHDFotS0OyqUsmYxHNRrPy8lwg
+X-Received: by 2002:a17:903:388c:b0:2f7:645d:d0d8 with SMTP id d9443c01a7336-2f772127758mr48389035ad.28.1798046238778;
+        Wed, 23 Dec 2026 09:17:18 -0800 (PST)
 Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm11502100b3a.38.2026.12.23.09.17.10
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm44260625ad.18.2026.12.23.09.17.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:17:13 -0800 (PST)
+        Wed, 23 Dec 2026 09:17:18 -0800 (PST)
 From: Yifan Deng <cucdylandeng@gmail.com>
 To: David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>,
@@ -84,9 +84,9 @@ To: David Sterba <dsterba@suse.com>,
 	Qu Wenruo <wqu@suse.com>
 Cc: linux-btrfs@vger.kernel.org,
 	aisec@cuc.edu.cn
-Subject: [BUG] btrfs: delayed_refs_rsv.size leak when RO->RW remount fails to enable space_cache=v2
-Date: Thu, 24 Dec 2026 01:17:08 +0800
-Message-Id: <20261223171708.1737658-1-cucdylandeng@gmail.com>
+Subject: [BUG] btrfs: qgroup data reserved space underflow and leak in qgroup_reserve_data() race
+Date: Thu, 24 Dec 2026 01:17:14 +0800
+Message-Id: <20261223171714.1737730-1-cucdylandeng@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -102,196 +102,278 @@ Content-Transfer-Encoding: 8bit
 Hi David, Chris, Filipe, Qu, and linux-btrfs developers,
 
 Using our customized syzkaller-based fuzzer, we found a reproducible
-fs_info->delayed_refs_rsv.size leak triggering
-WARN_ON(fs_info->delayed_refs_rsv.size > 0) in
-btrfs_release_global_block_rsv() (fs/btrfs/block-rsv.c:482), and
-verified it on unmodified mainline Linux 7.4.0-rc6-g07aa4b02beee (Not
-tainted; also observed on linux-next-20261211).
-
-Note that this has a different root cause from the earlier syzbot
-btrfs_release_global_block_rsv report in update_existing_head_ref()
-(csum leaf leak when reallocating a freed extent with a smaller size):
-here delayed_refs_rsv.reserved is 0 and only delayed_refs_rsv.size is
-leaked (exactly half of the delayed ref bytes added during remount).
+race between buffered writes and writeback that triggers both a qgroup
+data reserved space underflow warning in qgroup_rsv_release()
+(fs/btrfs/qgroup.c:100) and a matching qgroup reserved space leak
+warning in close_ctree() (fs/btrfs/disk-io.c:4603), and verified it on
+unmodified mainline Linux 7.4.0-rc6-g07aa4b02beee (zero fault
+injection, Not tainted; also observed on linux-next-20261211).
 
 Root Cause
 ----------
-btrfs_calc_delayed_ref_bytes() (fs/btrfs/delayed-ref.h:309-328) doubles
-the calculated reservation size when btrfs_test_opt(fs_info,
-FREE_SPACE_TREE) is true:
+In qgroup_reserve_data() (fs/btrfs/qgroup.c:4321-4331),
+EXTENT_QGROUP_RESERVED is recorded in inode->io_tree before
+qgroup_reserve() increments qgroup->rsv.values[BTRFS_QGROUP_RSV_DATA]:
 
-    num_bytes = btrfs_calc_insert_metadata_size(fs_info, num_delayed_refs);
-    if (btrfs_test_opt(fs_info, FREE_SPACE_TREE))
-        num_bytes *= 2;
+    ret = btrfs_set_record_extent_bits(&inode->io_tree, start,
+                                       start + len - 1, EXTENT_QGROUP_RESERVED,
+                                       reserved);
+    to_reserve = reserved->bytes_changed - orig_reserved;
+    ...
+    if (ret < 0)
+        goto out;
+    ret = qgroup_reserve(root, to_reserve, true, BTRFS_QGROUP_RSV_DATA);
 
-During an RO->RW remount that enables space_cache=v2 (FREE_SPACE_TREE):
+On the buffered write path, copy_one_range() (fs/btrfs/file.c:1212-1257)
+calls reserve_space() -> btrfs_qgroup_reserve_data() without holding the
+folio lock or the extent lock in inode->io_tree. A concurrent writeback
+(e.g. wb_workfn or sync_file_range(SYNC_FILE_RANGE_WRITE)) can therefore
+race on the same range:
 
-1. btrfs_reconfigure() (fs/btrfs/super.c:1514) calls
-   btrfs_ctx_to_info(fs_info, ctx), setting FREE_SPACE_TREE in
-   fs_info->mount_opt before calling btrfs_remount_rw() (line 1535) ->
-   btrfs_start_pre_rw_mount() (fs/btrfs/disk-io.c:3229) ->
-   btrfs_create_free_space_tree() (fs/btrfs/free-space-tree.c:1170).
-2. Inside btrfs_create_free_space_tree(), btrfs_create_tree() /
-   btrfs_force_cow_block() adds delayed tree refs.
-   btrfs_update_delayed_refs_rsv() (fs/btrfs/delayed-ref.c:88-129)
-   calls btrfs_calc_delayed_ref_bytes(), sees FREE_SPACE_TREE set, and
-   adds 2 * btrfs_calc_insert_metadata_size() per ref to
-   fs_info->delayed_refs_rsv.size.
-3. btrfs_create_free_space_tree() then fails (here -ENOMEM in
-   btrfs_force_cow_block:555; also reproducible via -ENOMEM in
-   btrfs_insert_item() or populate_free_space_tree() at line 1207),
-   calls btrfs_abort_transaction(trans, ret) (line 1189), and returns
-   the error with the aborted transaction's delayed refs still queued.
-4. btrfs_reconfigure() jumps to restore: (fs/btrfs/super.c:1554-1555)
-   and calls btrfs_ctx_to_info(fs_info, &old_ctx), clearing
-   FREE_SPACE_TREE from fs_info->mount_opt.
-5. On unmount, close_ctree() -> btrfs_cleanup_transaction() ->
-   btrfs_cleanup_one_transaction() -> btrfs_destroy_delayed_refs()
-   (fs/btrfs/delayed-ref.c:1304-1328) -> drop_delayed_ref() (line 409)
-   -> btrfs_delayed_refs_rsv_release(fs_info, 1, 0) (line 66-79) calls
-   btrfs_calc_delayed_ref_bytes() again. Because FREE_SPACE_TREE is now
-   cleared, it subtracts only 1 * btrfs_calc_insert_metadata_size()
-   instead of 2x, permanently leaking the remaining half into
-   delayed_refs_rsv.size (e.g., 0x40000 for 16 KiB nodesize per ref)
-   until unmount hits WARN_ON(fs_info->delayed_refs_rsv.size > 0) at
-   fs/btrfs/block-rsv.c:482.
-
-While our minimal reproducer uses failslab to fail inside
-btrfs_create_free_space_tree(), the same leak happens on any real error
-(such as -ENOSPC or I/O error) that aborts the transaction during an
-RO->RW remount enabling space_cache=v2.
+1. Task A (copy_one_range -> qgroup_reserve_data, fs/btrfs/qgroup.c:4321)
+   sets EXTENT_QGROUP_RESERVED for [0, 4095] while
+   qgroup->rsv.values[BTRFS_QGROUP_RSV_DATA] is still 0 (for example,
+   after a prior writeback cleared EXTENT_QGROUP_RESERVED during the
+   unlocked window between reserve_space() and prepare_one_folio(),
+   leaving EXTENT_DELALLOC re-dirtied without EXTENT_QGROUP_RESERVED).
+2. Before Task A reaches qgroup_reserve() (line 4331), Task B runs
+   writeback on the same file: __cow_file_range_inline()
+   (fs/btrfs/inode.c:677) -> btrfs_qgroup_free_data() ->
+   __btrfs_qgroup_release_data() (fs/btrfs/qgroup.c:4457-4469) clears
+   EXTENT_QGROUP_RESERVED (bytes_changed = 4096) and calls
+   btrfs_qgroup_free_refroot() -> qgroup_rsv_release(), hitting:
+       qgroup 5 data reserved space underflow, have 0 to free 4096
+       WARNING: fs/btrfs/qgroup.c:100 at qgroup_rsv_release
+3. Task A then resumes at line 4331 and adds 4096 to
+   qgroup->rsv.values[BTRFS_QGROUP_RSV_DATA] after EXTENT_QGROUP_RESERVED
+   has already been cleared. Those 4096 bytes are never released and
+   trigger on unmount:
+       BTRFS warning (device loop0 state I): qgroup 0/5 has unreleased space, type 0 rsv 4096
+       WARNING: fs/btrfs/disk-io.c:4603 at close_ctree
 
 Suggested Fix Direction
 -----------------------
-Ensure the FREE_SPACE_TREE multiplier used in
-btrfs_update_delayed_refs_rsv() and btrfs_delayed_refs_rsv_release()
-matches for the lifetime of a delayed ref / transaction -- for example:
-- keep the effective delayed-ref sizing flag/multiplier consistent
-  across transaction abort cleanup (e.g., tracking it per transaction or
-  avoiding clearing FREE_SPACE_TREE before aborted-transaction cleanup
-  completes when btrfs_start_pre_rw_mount() fails), or
-- account/subtract the exact byte count stored in delayed_refs_rsv
-  rather than recomputing it from live fs_info->mount_opt.
+Reserve the qgroup quota counter (or serialize setting
+EXTENT_QGROUP_RESERVED and updating qgroup->rsv.values[]) before
+exposing EXTENT_QGROUP_RESERVED to concurrent writeback/release paths.
+For example, if qgroup_reserve() succeeds before setting
+EXTENT_QGROUP_RESERVED (or the state bit update is ordered after the
+reservation / synchronized with writeback), concurrent
+btrfs_qgroup_free_data() will never observe EXTENT_QGROUP_RESERVED
+without the corresponding reservation already accounted in qgroup->rsv.
+In addition, the unlocked window between reserve_space() and
+prepare_one_folio() / lock_and_cleanup_extent() in copy_one_range()
+allows concurrent writeback to clear EXTENT_QGROUP_RESERVED before the
+folio is re-dirtied.
 
-Reproducer (failslab on clean mkfs.btrfs -R ^free-space-tree image)
-------------------------------------------------------------------
-1. Create and attach a 128 MiB btrfs image without free-space-tree:
-       truncate -s 128M /tmp/base_nofst.img
-       mkfs.btrfs -f -R ^free-space-tree /tmp/base_nofst.img
-       losetup -f --show /tmp/base_nofst.img
-2. Compile and run (gcc -O2 -o repro_case41 repro_case41.c):
-       ./repro_case41 /dev/loop0 /mnt/btrfs_case41 30
-   (The exact fail-nth value may vary slightly by kernel config/boot;
-   in our clean 4-vCPU 7.4.0-rc6-g07aa4b02beee boot, fail-nth=30 hits
-   btrfs_release_global_block_rsv() directly as the first warning with
-   Not tainted.)
+Note that on non-CONFIG_BTRFS_DEBUG kernels the underflow WARN_RATELIMIT
+is compiled out, but qgroup_rsv_release() still clamps the counter to 0
+and the subsequent qgroup_reserve() permanently leaks the reserved
+bytes until unmount (or causes premature -EDQUOT errors).
 
-repro_case41.c:
+Reproducer (zero fault injection, hits in ~40-180 ms)
+-----------------------------------------------------
+1. Create and attach a 128 MiB btrfs image:
+       truncate -s 128M /tmp/b42.img
+       mkfs.btrfs -f /tmp/b42.img
+       losetup -f --show /tmp/b42.img
+2. Compile and run (gcc -O2 -pthread -o repro_case42 repro_case42.c):
+       ./repro_case42 /dev/loop0 /mnt/btrfs_case42 15 0 "ssd,flushoncommit"
+
+repro_case42.c:
 ---
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/btrfs.h>
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <unistd.h>
 
-static void write_str(const char *path, const char *val)
+static atomic_bool stop_flag = false;
+static int g_nfiles = 2;
+static int g_fds[8];
+
+static bool kmsg_has_underflow(int kfd)
 {
-	int fd = open(path, O_WRONLY);
-	if (fd < 0) {
-		perror(path);
-		exit(1);
+	char buf[8192];
+	ssize_t n;
+
+	while ((n = read(kfd, buf, sizeof(buf) - 1)) > 0) {
+		buf[n] = '\0';
+		if (strstr(buf, "reserved space underflow"))
+			return true;
 	}
-	if (write(fd, val, strlen(val)) < 0) {
-		perror(path);
-		close(fd);
-		exit(1);
-	}
-	close(fd);
+	return false;
 }
 
-static void setup_failslab(void)
+static void *writer_thread(void *arg)
 {
-	write_str("/sys/kernel/debug/failslab/ignore-gfp-wait", "0");
-	write_str("/sys/kernel/debug/failslab/space", "0");
-	write_str("/sys/kernel/debug/failslab/probability", "0");
-	write_str("/sys/kernel/debug/failslab/interval", "1");
-	write_str("/sys/kernel/debug/failslab/times", "0");
-	write_str("/sys/kernel/debug/failslab/task-filter", "1");
-	write_str("/sys/kernel/debug/failslab/verbose", "0");
+	int id = (int)(uintptr_t)arg;
+	int fd = g_fds[id % g_nfiles];
+	unsigned long iter = 0;
+
+	while (!atomic_load_explicit(&stop_flag, memory_order_relaxed)) {
+		const char *data = (iter & 1) ? "AAAAAAA" : "BBBBBBB";
+		loff_t off = (iter & 1) ? 0 : 7;
+		pwrite(fd, data, 7, off);
+		if ((iter & 0xff) == 0)
+			ftruncate(fd, 7);
+		iter++;
+	}
+	return NULL;
+}
+
+static void *flusher_thread(void *arg)
+{
+	int id = (int)(uintptr_t)arg;
+	int fd = g_fds[id % g_nfiles];
+
+	while (!atomic_load_explicit(&stop_flag, memory_order_relaxed))
+		sync_file_range(fd, 0, 4096, SYNC_FILE_RANGE_WRITE);
+	return NULL;
 }
 
 int main(int argc, char **argv)
 {
 	const char *dev = (argc >= 2) ? argv[1] : "/dev/loop0";
-	const char *mnt = (argc >= 3) ? argv[2] : "/mnt/btrfs_case41";
-	const char *fail_nth = (argc >= 4) ? argv[3] : "30";
-	int ret, saved_errno;
+	const char *mnt = (argc >= 3) ? argv[2] : "/mnt/btrfs_case42";
+	int max_sec = (argc >= 4) ? atoi(argv[3]) : 15;
+	int pre_dirty = (argc >= 5) ? atoi(argv[4]) : 0;
+	const char *opts = (argc >= 6) ? argv[5] : "ssd,flushoncommit";
+	int kfd, mnt_fd;
+	struct btrfs_ioctl_quota_ctl_args qargs = {
+		.cmd = BTRFS_QUOTA_CTL_ENABLE,
+		.status = 0,
+	};
+	pthread_t wt[2], ft[2];
+	bool hit = false;
 
 	mkdir(mnt, 0755);
-	setup_failslab();
-
-	if (mount(dev, mnt, "btrfs", MS_RDONLY, "nospace_cache") != 0) {
-		perror("mount ro");
+	if (mount(dev, mnt, "btrfs", 0, opts) != 0) {
+		perror("mount");
 		return 1;
 	}
 
-	write_str("/proc/self/make-it-fail", "1");
-	write_str("/proc/self/fail-nth", fail_nth);
+	for (int i = 0; i < g_nfiles; i++) {
+		char path[256];
+		snprintf(path, sizeof(path), "%s/f%d", mnt, i);
+		g_fds[i] = open(path, O_RDWR | O_CREAT | O_TRUNC, 0644);
+		if (g_fds[i] < 0) {
+			perror("open file");
+			return 1;
+		}
+		if (pre_dirty)
+			pwrite(g_fds[i], "XXXXXXX", 7, 0);
+	}
 
-	ret = mount(NULL, mnt, NULL, MS_REMOUNT, "rw,space_cache=v2");
-	saved_errno = errno;
+	mnt_fd = open(mnt, O_RDONLY | O_DIRECTORY);
+	if (mnt_fd < 0) {
+		perror("open mnt");
+		return 1;
+	}
+	if (ioctl(mnt_fd, BTRFS_IOC_QUOTA_CTL, &qargs) != 0) {
+		perror("BTRFS_IOC_QUOTA_CTL");
+		close(mnt_fd);
+		return 1;
+	}
+	close(mnt_fd);
 
-	write_str("/proc/self/fail-nth", "0");
-	write_str("/proc/self/make-it-fail", "0");
+	kfd = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
+	if (kfd >= 0)
+		lseek(kfd, 0, SEEK_END);
 
-	printf("fail-nth=%s: remount ret=%d errno=%d (%s)\n",
-	       fail_nth, ret, saved_errno, ret ? strerror(saved_errno) : "OK");
+	for (int i = 0; i < 2; i++) {
+		pthread_create(&wt[i], NULL, writer_thread, (void *)(uintptr_t)i);
+		pthread_create(&ft[i], NULL, flusher_thread, (void *)(uintptr_t)i);
+	}
 
-	if (umount(mnt) != 0) {
+	for (int ms = 0; ms < max_sec * 100; ms++) {
+		usleep(10000);
+		if (kfd >= 0 && kmsg_has_underflow(kfd)) {
+			hit = true;
+			printf("HIT underflow at ~%d ms\n", (ms + 1) * 10);
+			break;
+		}
+	}
+
+	atomic_store(&stop_flag, true);
+	for (int i = 0; i < 2; i++) {
+		pthread_join(wt[i], NULL);
+		pthread_join(ft[i], NULL);
+	}
+	if (kfd >= 0)
+		close(kfd);
+	for (int i = 0; i < g_nfiles; i++)
+		close(g_fds[i]);
+
+	if (umount(mnt) != 0)
 		perror("umount");
-		return 1;
-	}
-	return 0;
+
+	return hit ? 0 : 2;
 }
 ---
 
-Decoded Dmesg (unmodified mainline 7.4.0-rc6-g07aa4b02beee, Not tainted)
-----------------------------------------------------------------------
-[   13.710185] BTRFS: device fsid bbb74e49-3dfe-44d0-a14f-4c2d68040204 devid 1 transid 6 /dev/loop0 (7:0) scanned by repro_case41 (361)
-[   13.716366] BTRFS info (device loop0): first mount of filesystem bbb74e49-3dfe-44d0-a14f-4c2d68040204
-[   13.716389] BTRFS info (device loop0): using crc32c checksum algorithm
-[   13.727086] BTRFS info (device loop0): turning on async discard
-[   13.727967] BTRFS info (device loop0 state M): creating free space tree
-[   13.729195] BTRFS error (device loop0 state MA): Transaction 7 aborted (-ENOMEM)
-[   13.729205] BTRFS: error (device loop0 state MA) in btrfs_force_cow_block:555: errno=-12 Out of memory
-[   13.729242] BTRFS: error (device loop0 state EMA) in btrfs_create_free_space_tree:1189: errno=-12 Out of memory
-[   13.729280] BTRFS warning (device loop0 state EMA): failed to create free space tree: -ENOMEM
-[   13.732939] BTRFS info (device loop0 state EA): last unmount of filesystem bbb74e49-3dfe-44d0-a14f-4c2d68040204
-[   13.735399] ------------[ cut here ]------------
-[   13.735404] WARNING: fs/btrfs/block-rsv.c:482 at btrfs_release_global_block_rsv+0x1fc/0x2c0, CPU#0: repro_case41/361
-[   13.758837] Modules linked in:
-[   13.760043] CPU: 0 UID: 0 PID: 361 Comm: repro_case41 Not tainted 7.4.0-rc6-g07aa4b02beee #12 PREEMPT(full)
-[   13.763522] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   13.766799] RIP: 0010:btrfs_release_global_block_rsv (fs/btrfs/block-rsv.c:482 (discriminator 1))
-[   13.800298] Call Trace:
-[   13.801222]  <TASK>
-[   13.802160]  btrfs_free_block_groups (fs/btrfs/block-group.c:4447)
-[   13.804611]  close_ctree (fs/btrfs/disk-io.c:4652)
-[   13.809610]  generic_shutdown_super (fs/super.c:723)
-[   13.811438]  kill_anon_super (fs/super.c:1315)
-[   13.813414]  btrfs_kill_super (fs/btrfs/super.c:2139)
-[   13.815417]  deactivate_locked_super (fs/super.c:558)
-[   13.816922]  cleanup_mnt (fs/namespace.c:1396)
-[   13.818242]  task_work_run (kernel/task_work.c:233 (discriminator 1))
-[   13.821287]  exit_to_user_mode_loop (kernel/entry/common.c:70 kernel/entry/common.c:101)
-[   13.825351]  do_syscall_64 (arch/x86/entry/syscall_64.c:107)
-[   13.827084]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-[   13.855783]  </TASK>
-[   13.856732] ---[ end trace 0000000000000000 ]---
+Decoded Dmesg (unmodified mainline 7.4.0-rc6-g07aa4b02beee, 4 vCPUs)
+-------------------------------------------------------------------
+[   13.644288] BTRFS info (device loop0): enabling free space tree
+[   13.682281] BTRFS info (device loop0): qgroup scan completed (inconsistency flag cleared)
+[   13.694256] ------------[ cut here ]------------
+[   13.694265] qgroup 5 data reserved space underflow, have 0 to free 4096
+[   13.694269] WARNING: fs/btrfs/qgroup.c:100 at qgroup_rsv_release+0x1d5/0x260, CPU#3: repro_case42/370
+[   13.701417] Modules linked in:
+[   13.702575] CPU: 3 UID: 0 PID: 370 Comm: repro_case42 Not tainted 7.4.0-rc6-g07aa4b02beee #12 PREEMPT(full)
+[   13.706086] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   13.708833] RIP: 0010:qgroup_rsv_release (fs/btrfs/qgroup.c:100 fs/btrfs/qgroup.c:90)
+[   13.735793] Call Trace:
+[   13.736686]  <TASK>
+[   13.740933]  btrfs_qgroup_free_refroot (fs/btrfs/qgroup.c:3755)
+[   13.744122]  __btrfs_qgroup_release_data (fs/btrfs/qgroup.c:4467)
+[   13.750171]  __cow_file_range_inline (fs/btrfs/inode.c:677)
+[   13.752749]  btrfs_run_delalloc_range (fs/btrfs/inode.c:2354 fs/btrfs/inode.c:2410)
+[   13.757583]  writepage_delalloc (fs/btrfs/extent_io.c:1685)
+[   13.765202]  extent_write_cache_pages (fs/btrfs/extent_io.c:2081 fs/btrfs/extent_io.c:2834)
+[   13.777081]  btrfs_writepages (fs/btrfs/extent_io.c:2965)
+[   13.781412]  do_writepages (mm/page-writeback.c:2562)
+[   13.787359]  filemap_writeback (mm/filemap.c:386)
+[   13.794504]  sync_file_range (fs/sync.c:286)
+[   13.795937]  __x64_sys_sync_file_range (fs/sync.c:356 fs/sync.c:362 fs/sync.c:359)
+[   13.797560]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+[   13.798854]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+[   13.822880]  </TASK>
+[   13.823691] ---[ end trace 0000000000000000 ]---
+[   13.838144] BTRFS info (device loop0): last unmount of filesystem 7c4c54da-f072-4553-910a-355002217ba8
+[   13.838558] BTRFS warning (device loop0 state I): qgroup 0/5 has unreleased space, type 0 rsv 4096
+[   13.838586] ------------[ cut here ]------------
+[   13.838588] qgroup reserved space leaked
+[   13.838590] WARNING: fs/btrfs/disk-io.c:4603 at close_ctree+0xa11/0xbd0, CPU#0: repro_case42/351
+[   13.849901] Modules linked in:
+[   13.851176] CPU: 0 UID: 0 PID: 351 Comm: repro_case42 Tainted: G        W           7.4.0-rc6-g07aa4b02beee #12 PREEMPT(full)
+[   13.855085] Tainted: [W]=WARN
+[   13.859295] RIP: 0010:close_ctree (fs/btrfs/disk-io.c:4603 (discriminator 1))
+[   13.890727] Call Trace:
+[   13.891673]  <TASK>
+[   13.900377]  generic_shutdown_super (fs/super.c:723)
+[   13.902141]  kill_anon_super (fs/super.c:1315)
+[   13.903479]  btrfs_kill_super (fs/btrfs/super.c:2139)
+[   13.904860]  deactivate_locked_super (fs/super.c:558)
+[   13.906703]  cleanup_mnt (fs/namespace.c:1396)
+[   13.908073]  task_work_run (kernel/task_work.c:233)
+[   13.911252]  exit_to_user_mode_loop (kernel/entry/common.c:70 kernel/entry/common.c:101)
+[   13.914343]  do_syscall_64 (arch/x86/entry/syscall_64.c:107)
+[   13.915833]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+[   13.940401]  </TASK>
+[   13.941362] ---[ end trace 0000000000000000 ]---
+[   13.942980] BTRFS error (device loop0 state I): qgroup reserved space leaked
 
 Best regards,
 Yifan Deng <cucdylandeng@gmail.com>

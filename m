@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029879;
-	b=W7MseT072U40q3BUuuvFR/cIxiJ+jNmPhf7ZHrg8NMrj2RMF03dne94T0gKFr/R5evXR
-	 s0lxSBVu5A0OPe/iWjNMeiyB6vIT23sJ4Zao3dfsdclpdbwh7rW16mnY7LZCwsaonz7js
-	 k8snBEmQwkP0Apb16CvwIHDz7rl8Lx2/ph/CfBhBZQoU0aVjB4wfiVGcDH7dIk5K4Xf11
-	 QDM3qQ7t7jIycuv7uRJVhixlTeYofLensaJDJHS6Ih5FJngQPnrWnvAOhycJpTIMzADRZ
-	 oouVgsJQSXJpNX673X+Zat0bCy8GvfhvlKaYihmHv1HkZgUwed9Cx3a7SDetiRFB8Xg==
+	t=1798032770;
+	b=JES4VYriGYH3lePLF041EuCoF8qJGdd0EBYE6b71TdWN09KRewnkMkDPf0PoCxeojyM7
+	 dObLoJEDB1HlPtm6syKeYuSQWKNII7KuiEYOczUw943g7derIM6yHN7oUjqAgHWONaXLZ
+	 mgFweQKiSggN1nLwgwM1YZf3ng5jpO+jhDWqDj3untJzn3ECNP0QGUor022/3vrLLodR5
+	 V1joQCjMA3homeU8lI6pIgRVBe11/6fSCx11w6a+swWdrd64tkqEJjKjTv4HenWN0JQUV
+	 ir+3Gsgf0v58Ue+HXjsYM8t6o0GXoeItVl5DzYGWxaj38t5Rvkc3wqY1ULnjuFFM5bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032770;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VZB6wtwqAmRK9k54OCubOa19BcqibvoN3eOE2vbrlQ0=;
-	b=XdlWPVPWvBhguEbDgJpxJaMm658puz5T3rNGHrk3pxRrKm793A5x/pfNPK3zaHWDGC8Y
-	 FCA5cFHg9mQpNkAvt2M0FniSOtnap+FDjYoYq14gXB8VB6GKKwVfhgDZppn9NKelh/omm
-	 KmCS6SIgZm5oEHO7htZKMRHucukguwcFm1oEeyBl+9FF9QpQecRAjt1VjiLB9aeG3xa1h
-	 y+8K/JFsN3wOVt/DeD3PNw0TFjilUeD0GdXiaN2WQhnDDOuaFTT6oT01DSs4Ze5/Pq7EL
-	 zVAKZ3ahK3WCcxKgutznU+UKr7YOuklulD/F3px1HDF8RQ6iTjmXTIiLDntlReBqhSg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
+	b=yiwdS9DadreS+kkd8y4jmyt/JZ5tTsFXhnqkTg6lRqgptozEIjICejTT1ApS5mSNmgTF
+	 K8qAYjzz6AM5ngtCzwlg++m2UkIeoGS1L98sbnGQJxPlZnQnKe+eAlrsOWoGaW6KYV8NK
+	 KI7SFhCYKbcy31P4KScbVt8bRksDwu4kN53gYkb03yZZJqVeFLqccRnimwEOE9+cybtbB
+	 LiAqVC/gjidoM5uKdZL52Lmt1epuZeujKG5RT+1fFuRcmiEB5GGi/p3DkPYgD52rnG48t
+	 NkadbC31xpFryVT2nImlxXwL9ghO11YnefhRsrrjD5R8EsMyOKQS62tSU5Q6CV+HR1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2OxVEXC;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wVxBtrp;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33406606A31F
-	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 12:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33406606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22704606A31A
+	for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 13:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22704606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2OxVEXC
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2205431a12.2
-        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 04:44:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wVxBtrp
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so947252a91.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 23 Dec 2026 05:32:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798029877; x=1798634677; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VZB6wtwqAmRK9k54OCubOa19BcqibvoN3eOE2vbrlQ0=;
-        b=j2OxVEXCYCFppiZHqoBO+9klvaEC1HxNe6KHqizJItrNHVTNmQsE7UVHLfsU8bPrLC
-         HXpOrUaVDJsKZSCVEcmLr+GlvRnEj1VL5/5zhSU9ynFmmp4XZX7r/g6N/cIP6gtAti9B
-         oFahvWXAKnGyMZ0gMcRIUpyFEEtDJtrjeHiae66SdJbv61WeRcVgxR+03sWSuzq4wWtN
-         UIhbyhE4GxPBTH279akLeOVrmxUX09y/VNg1XtKAiwpzj/kgHOnc2geZyNF93AIjrFos
-         7taoHmGRqHLHy/ZZGotT7q2v9joUjwoZkpqIrazugJ7wfpM2D4EK0SVzTAtzUusLcvqz
-         3o6g==
+        d=gmail.com; s=20260707; t=1798032769; x=1798637569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
+        b=0wVxBtrpGZRr1dRjKZTVrtMePvh3H/VY1OpCqFU6Xj06kgN1CQLVARueONQ8ZEGh6e
+         0HLnduBJdmHbfzQ2svrj6CoFIyuvakBfy4u0cPlxC3uj13cODMZByeRv0x8GVsWYLaAc
+         1bWjq0Sz4v+kNF/2rWi6IZw4hQBOH0sPij3CYWuuOOAQ8Ask6WHguPr6TYgYjZFu7t9k
+         X2Bg0fC4Ukabui/PdLvmGwouOB8o5Ih8PYsI+8tricO1J6lxDLYAKN1ppPgcnxla8AsK
+         WKHv4d7+8UnA+CtoeQV59h7HoYaSlxOiOhASb4dISYmVFmRn4Ld6PlyKBnT68QpnZOqi
+         b1kA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798029877; x=1798634677;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VZB6wtwqAmRK9k54OCubOa19BcqibvoN3eOE2vbrlQ0=;
-        b=ymIMidJtXjq8one1T4qSuzAp0JM5vIte2ryhDjgX9jt21KYNIPPWBqqDefeu1Fg/dA
-         xvwckhvPuNrGCSjA5OdTN/Bc1LFEwn5f+k8VKaY7rzBOSCXOF9DPVoMptcV6Ktmw3OkE
-         uZBoVGQhWQfUZVviuVnLB6VPT6eMu3FU0tfpt5qDVSJMxZJbov2G0n4cMy/Q2u/KzIdf
-         6eacxpfY8CrMJiExMszkVN6rsPzHLYTeME8rLI45S/eibob2NMibcg5VRF9iubK9dXNz
-         6tFPRnQqeieSWf26P+lp0YQcNozyqVO1FwJpxeuUCvp1aR8a3E+lwbRAnLGxMKv434z5
-         VvdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMKmdWl/D78ascbzrq2Mpgm8udz1uS1fPJF7+YYeLeEb/vFZgcfi4zGZjtlArs1elV44yMx/VUTEpGow==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHor2QBIri77iyHGqZ+tbv2OATgO54NSE/FBLjOatA6LG3/J1pI
-	Tvh7IxbqR+p3yI8AJIwFQoXzlN54fDLWS34Ok6zabzSA6A5BLkMit2NPr7CwOvTK
-X-Gm-Gg: AZFdTZd3vxy8Tcu1ZW1wsJKyN2u3LsZUS5e5IWUWzwMzkTz6Je1dnVE1GDQwT+JcBuQ
-	Rku/4J5ZGWO/+43Um7ElQc7EycgiwqghF/sS6/TQx5SaHOuTP2lwYkXnvFVjQwwMjsYp6aBMPbJ
-	wPWqlN/174QFHEEazFoaiYFKPpKJyX2BueZeUhCkw+EO76tJkDQwAlTrmFkzHOZJedI22pzAhdV
-	UaOoy3TuO4lB/Krf5a83xXrXG+p30xceGCcQm0joJ32x8DE/M1oplDbgk4CdoJLjPLHe5RUYTd5
-	RfBbZygfrNW4kLbnkPnndlakEsmhRt/fuqh3iHgfzlgCQAnq/60Ml8QttMvy8BgpGriV/JeE72W
-	+eHJ0Ab5PX+bQyYPR6U6qiz0Yb/znkhJLBkDcoMXWg4SWtWHzQhD3x9AX2xktLYO1avh/ctYuVC
-	rsM8vkOdjMRf5oOgqx0MrhNId4yqG7tjfNEAtlxyf/VE9C/eZMo5mskrRKfQ8dHk8Klihy/tM0j
-	TDkm/uMgpytL2tci6s2Pjc9YxGdfeI8lgk+HQj6klp7u/xBE+//w2tDKjmryH0Qb3YEfx6usdaR
-	XWgJMZoIZWH+awluT1QVMGZAzkP3x1IoNCVLsihNHf/zmXM8duqae4p3Bw==
-X-Received: by 2002:a05:6402:190b:b0:6d3:7e3a:36d with SMTP id 4fb4d7f45d1cf-6d37e3a0f36mr2851000a12.27.1798029877427;
-        Wed, 23 Dec 2026 04:44:37 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:799:3a1:9700:808:8e5a:c793:918f])
-        by smtp.googlemail.com with ESMTPSA id 4fb4d7f45d1cf-6ce44824a0csm3570750a12.20.2026.12.23.04.44.36
+        d=1e100.net; s=20260707; t=1798032769; x=1798637569;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x/u2GjAyb2kFC3vVJMhQH7OqamjA5Ue/d7rRT45IXqA=;
+        b=vEwI0vTVNcb5Q+l2OixLVcIdMY0nw+kdiuELcunEweaMb3E4y76rUqNbXBQ6kGHSPk
+         Ni32uvAHrcM9e+jjdRwYxGDahYpyWusZt43R3ps8/IF/rkJDG1OVgy1xnzwUu75T4LR0
+         AEtrIzbT2jFdcY6G4JojRpkjKM6c1AWkuLAMvgwDeYUAU1+xPaaL2v9K1qUmihRdvTdf
+         NNUnisjLtzdI7yhR0yGprbOw0VkyMmG9cBfK1OTcPn7mr6dH4fSVpRIYqqhrbIW9Onz/
+         E2FvvbhEE/kImozZqNc9fP6nJ7UdkbCKTmphcol/eLJKUD40Ea5gPd2pTWp45xUz3mBG
+         gbCw==
+X-Gm-Message-State: AB4q+uGRtz+/YdDKNayp3vnds2ViakE0TxEsmnJcnBqdXJgP/sGnNiiQ
+	hMoLzd2GsfQU1yGx6qfqA/3Rp767ZYPCOSCuswKwtKpctlt3TdGs6ardMgf8GCFD
+X-Gm-Gg: AZFdTZccJOhpcjNvs778OUSnDxDUx19Qe6WKSwH9jJiIt58lCg7bxLHcc2/ALzoHzXJ
+	jLEwzHZxR0tqBVgnH6ZAuwkfXAGLFg+OZ8xbfclpuo94HB0XnVtCH6xUqZGt5mXFq6e6TFSQJd/
+	pYabgxnd/3ddWzToih5eCpGjO5VfC2mQuDaDFRFdPIddRwgvuqHfHqjg41y2qeFqt0A6Yh4rUzM
+	bUnbHcWF9ZcjZ0Er3s2yNPq8yPHLujzDP3tDeKtu49RzoGnOUXdoSRF3BRz+2tvQSVOoOsXJdZA
+	rw9M3OCG+OsIJKwv6V6c+rzA5c442i0eWM/FYZQOk3ht7tIpdrgmTkXSEpLwPMsp3Ue96IO81Pp
+	Rznyn2EHS2hdcE2SSObdmT7Y5VUzYAEzBzH9AnN4thEezLJhxdKUchOQ53dyeuvaiTFZvlfWiko
+	26+A5vaGE3JtzGD7eJ0PUMqUf/x7tLAL1bF62fM3tnttq1EXXAcsQu4RYJf1xltcDF5RPU47zpa
+	oiYzAVMY6A+vPhaX38HMWUiclPvwBTZ5MT+Pe3eDKc6LaAXyanIbBDfPodE0sbRvJyMWlk4CPb1
+	dfznwgvy8b5ix5To1JsNs0DXcrgnWHY0o+AtwY5Sw7y+22dN6g==
+X-Received: by 2002:a17:90b:4b03:b0:3b9:b417:f78c with SMTP id 98e67ed59e1d1-3bbbb7d20fcmr4557786a91.42.1798032769281;
+        Wed, 23 Dec 2026 05:32:49 -0800 (PST)
+Received: from localhost ([117.144.16.170])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm18489094a91.5.2026.12.23.05.32.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:44:36 -0800 (PST)
-Sender: Torstein Eide <torsteine@gmail.com>
-From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Wed, 23 Dec 2026 13:44:23 +0100
-Subject: [PATCH v2 4/4] btrfs: scrub: copy free sectors of raid56 data
- stripes on dev-replace
+        Wed, 23 Dec 2026 05:32:48 -0800 (PST)
+From: Teng Liu <27rabbitlt@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Teng Liu <27rabbitlt@gmail.com>,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Qu Wenruo <wqu@suse.com>
+Subject: [PATCH v2] btrfs: balance: fix single-value limit filter skipping eligible chunks
+Date: Wed, 23 Dec 2026 14:32:44 +0100
+Message-ID: <20261223133245.412104-1-27rabbitlt@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222141609.288577-1-27rabbitlt@gmail.com>
+References: <20261222141609.288577-1-27rabbitlt@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -94,175 +98,136 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-btrfs-raid56-replace-parity-v2-4-d994f401eff9@gmail.com>
-References: <20261223-btrfs-raid56-replace-parity-v2-0-d994f401eff9@gmail.com>
-In-Reply-To: <20261223-btrfs-raid56-replace-parity-v2-0-d994f401eff9@gmail.com>
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
-Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>, 
- linux-btrfs@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798029868; l=6024;
- i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=u9hIa/AHp0dkcBBqY6PTGTukOBGmy7d6IqdCw0wlAEc=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
- +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QHNFSkudtGUcHhzX70xhLr8/k+0TOUcsWBec2rnzleR9IYpIA/XNa7VCwqP1/kyBietjevzO/yz
- rqmeZ9+YMxgQ=
-X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
- fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
+Content-Transfer-Encoding: 8bit
 
-[PROBLEM]
-After a RAID56 dev-replace, P/Q can be wrong. If another device fails
-later, live data is rebuilt wrong.
+The btrfs-balance(8) manual documents limit=N as equivalent to
+limit=..N.  With fewer matching chunks than N, the two forms can
+produce different results.
 
-[CAUSE]
-Dev-replace copies only the sectors that have an extent. P/Q cover all
-sectors of the full stripe, the free ones too.
+An AI assistant identified this mismatch during source review and
+helped draft the fix and reproducer. The reproducer was verified on
+Linux 7.3.9 in QEMU.
 
-[FIX]
-Copy the whole data stripe if any data stripe of its full stripe has an
-extent. Still skip a full stripe without extents, as its P/Q protect no
-data.
+The balance limit filter supports two forms sharing the same u64:
 
-If the first read of a free sector fails, accept a rebuild without an IO
-error, as there is no checksum to verify. Do not write such a sector back
-to the source.
+	union {
+		__u64 limit;
+		struct {
+			__u32 limit_min;
+			__u32 limit_max;
+		};
+	};
 
-The cost is the extra read and write of these free sectors.
+with BTRFS_BALANCE_ARGS_LIMIT selecting the single-value form and
+BTRFS_BALANCE_ARGS_LIMIT_RANGE the range form.
 
-Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
-Reported-by: Christoph Berliner <caberliner@gmail.com>
-Closes: https://lore.kernel.org/r/20261220181209.1017054-1-caberliner@gmail.com/
-Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
+During the second pass of __btrfs_balance(), the limit_min filter is
+applied unconditionally under the assumption that limit_min is 0 unless
+the range form is used.  That assumption is wrong: on little-endian
+machines limit_min aliases the lower 32 bits of limit, which
+should_balance_chunk() decrements for every chunk that passes the other
+filters.
+
+For example, with -dlimit=10 and a filesystem having a single eligible
+data chunk:
+
+1. The first pass counts one matching chunk;
+2. The original limit is restored before the second pass;
+3. should_balance_chunk() decrements limit from 10 to 9;
+4. Reading limit_min yields 9;
+5. The check count_data < bctl->data.limit_min evaluates 1 < 9;
+6. The chunk is skipped and balance returns success without
+   relocating anything.
+
+Run the following as root.  Each limit form gets a fresh filesystem
+containing one data chunk:
+
+  work=$(mktemp -d)
+  mnt="$work/mnt"
+  mkdir "$mnt"
+  for limit in 10 ..10; do
+      img="$work/data-$limit.img"
+      truncate -s 2G "$img"
+      mkfs.btrfs -q -d single -m dup "$img"
+      mount -t btrfs -o loop "$img" "$mnt"
+      dd if=/dev/zero of="$mnt/file" bs=1M count=1 conv=fsync
+      filters="profiles=single,convert=dup,limit=$limit"
+      btrfs balance start "-d$filters" "$mnt"
+      btrfs filesystem df "$mnt" | grep '^Data,'
+      umount "$mnt"
+      rm "$img"
+  done
+  rmdir "$mnt" "$work"
+
+On an affected kernel, limit=10 relocates 0 out of 3 chunks and leaves
+Data, single, while limit=..10 relocates 1 out of 3 chunks and changes
+the data profile to DUP.  Both runs have one eligible data chunk.
+
+Use a helper to check limit_min only for range filters, and handle
+data, metadata and system chunks in separate checks.
+
+Fixes: 12907fc79818 ("btrfs: extend balance filter limit to take minimum and maximum")
+Signed-off-by: Teng Liu <27rabbitlt@gmail.com>
 ---
- fs/btrfs/scrub.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 58 insertions(+), 7 deletions(-)
+Changes in v2:
+- Use a helper and separate checks for data, metadata and system chunks,
+  as suggested by Qu Wenruo.
+- Regenerate the patch from the commit to correct the malformed v1 hunk.
 
-diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index daa4b3a6bf8e..7cc53c081143 100644
---- a/fs/btrfs/scrub.c
-+++ b/fs/btrfs/scrub.c
-@@ -795,14 +795,16 @@ static void scrub_verify_one_sector(struct scrub_stripe *stripe, int sector_nr)
- 
- 	ASSERT(sector_nr >= 0 && sector_nr < stripe->nr_sectors);
- 
--	/* Sector not utilized, skip it. */
--	if (!scrub_bitmap_test_bit_has_extent(stripe, sector_nr))
--		return;
--
- 	/* IO error, no need to check. */
- 	if (scrub_bitmap_test_bit_io_error(stripe, sector_nr))
- 		return;
- 
-+	/* Sector not utilized, a read without IO error is all we can check. */
-+	if (!scrub_bitmap_test_bit_has_extent(stripe, sector_nr)) {
-+		scrub_bitmap_clear_bit_error(stripe, sector_nr);
-+		return;
-+	}
-+
- 	/* Metadata, verify the full tree block. */
- 	if (scrub_bitmap_test_bit_is_metadata(stripe, sector_nr)) {
- 		/*
-@@ -1194,6 +1196,7 @@ static void scrub_stripe_read_repair_worker(struct work_struct *work)
- 	struct scrub_error_records errors = { 0 };
- 	int num_copies = btrfs_num_copies(fs_info, stripe->bg->start,
- 					  stripe->bg->length);
-+	unsigned long has_extent;
- 	unsigned long repaired;
- 	unsigned long error;
- 	int mirror;
-@@ -1263,6 +1266,9 @@ static void scrub_stripe_read_repair_worker(struct work_struct *work)
- 	 */
- 	bitmap_andnot(&repaired, &errors.init_error_bitmap, &error,
- 		      stripe->nr_sectors);
-+	/* Free sectors may be in use by the running transaction. */
-+	has_extent = scrub_bitmap_read_has_extent(stripe);
-+	bitmap_and(&repaired, &repaired, &has_extent, stripe->nr_sectors);
- 	if (!sctx->readonly && !bitmap_empty(&repaired, stripe->nr_sectors)) {
- 		if (btrfs_is_zoned(fs_info)) {
- 			btrfs_repair_one_zone(fs_info, sctx->stripes[0].bg->start);
-@@ -1370,8 +1376,10 @@ static void scrub_write_sectors(struct scrub_ctx *sctx, struct scrub_stripe *str
- 		scrub_stripe_get_io(stripe);
- 
- 	for_each_set_bit(sector_nr, &write_bitmap, stripe->nr_sectors) {
--		/* We should only writeback sectors covered by an extent. */
--		ASSERT(scrub_bitmap_test_bit_has_extent(stripe, sector_nr));
-+		/* Only RAID56 dev-replace writes sectors without an extent. */
-+		ASSERT(scrub_bitmap_test_bit_has_extent(stripe, sector_nr) ||
-+		       (dev_replace &&
-+			(stripe->bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK)));
- 
- 		/* Cannot merge with previous sector, submit the current one. */
- 		if (bbio && sector_nr && !test_bit(sector_nr - 1, &write_bitmap)) {
-@@ -2034,7 +2042,12 @@ static int flush_scrub_stripes(struct scrub_ctx *sctx)
- 
- 			has_extent = scrub_bitmap_read_has_extent(stripe);
- 			error = scrub_bitmap_read_error(stripe);
--			bitmap_andnot(&good, &has_extent, &error, stripe->nr_sectors);
-+			good = has_extent;
-+			/* P/Q also cover the sectors without an extent. */
-+			if (stripe->bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK)
-+				bitmap_set(&good, 0, stripe_length(stripe) >>
-+						     fs_info->sectorsize_bits);
-+			bitmap_andnot(&good, &good, &error, stripe->nr_sectors);
- 			scrub_write_sectors(sctx, stripe, good, true);
- 		}
- 	}
-@@ -2059,6 +2072,40 @@ static void raid56_scrub_wait_endio(struct bio *bio)
- 	complete(bio->bi_private);
+ fs/btrfs/volumes.c | 33 +++++++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 4cd9033320f7..64faa5418532 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -4384,6 +4384,16 @@ static int balance_remap_chunks(struct btrfs_fs_info *fs_info, struct btrfs_path
+ 	return ret;
  }
  
-+/*
-+ * Prepare a RAID56 data stripe without any extent for dev-replace.
-+ *
-+ * P/Q cover all data stripes of the full stripe, so the target needs this one
-+ * too if another data stripe has an extent.
-+ *
-+ * Return 0 if the stripe has to be copied, >0 if the full stripe has no extent
-+ * and <0 for error.
-+ */
-+static int fill_free_raid56_stripe(struct scrub_ctx *sctx,
-+				   struct btrfs_block_group *bg,
-+				   struct btrfs_device *dev, int mirror_num,
-+				   u64 logical, u64 physical,
-+				   struct scrub_stripe *stripe)
++static bool chunk_limit_min_filter(const struct btrfs_balance_args *bargs, u32 count)
 +{
-+	u32 offset;
-+	int ret;
-+
-+	div_u64_rem(logical - bg->start, bg->full_stripe_len, &offset);
-+	ret = find_first_extent_item(btrfs_extent_root(sctx->fs_info, bg->start),
-+				     &sctx->extent_path, logical - offset,
-+				     bg->full_stripe_len);
-+	if (ret)
-+		return ret;
-+
-+	stripe->logical = logical;
-+	stripe->physical = physical;
-+	stripe->dev = dev;
-+	stripe->bg = bg;
-+	stripe->mirror_num = mirror_num;
-+	set_bit(SCRUB_STRIPE_FLAG_INITIALIZED, &stripe->state);
-+	return 0;
++	/*
++	 * The single-value limit shares storage with limit_min, so only the
++	 * range filter has a meaningful minimum.
++	 */
++	return (bargs->flags & BTRFS_BALANCE_ARGS_LIMIT_RANGE) &&
++	       count < bargs->limit_min;
 +}
 +
- static int queue_scrub_stripe(struct scrub_ctx *sctx, struct btrfs_block_group *bg,
- 			      struct btrfs_device *dev, int mirror_num,
- 			      u64 logical, u32 length, u64 physical,
-@@ -2081,6 +2128,10 @@ static int queue_scrub_stripe(struct scrub_ctx *sctx, struct btrfs_block_group *
- 	ret = scrub_find_fill_first_stripe(bg, &sctx->extent_path,
- 					   &sctx->csum_path, dev, physical,
- 					   mirror_num, logical, length, stripe);
-+	if (ret > 0 && sctx->is_dev_replace &&
-+	    (bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK))
-+		ret = fill_free_raid56_stripe(sctx, bg, dev, mirror_num, logical,
-+					      physical, stripe);
- 	/* Either >0 as no more extents or <0 for error. */
- 	if (ret)
- 		return ret;
-
+ static int __btrfs_balance(struct btrfs_fs_info *fs_info)
+ {
+ 	struct btrfs_balance_control *bctl = fs_info->balance_ctl;
+@@ -4524,16 +4534,19 @@ static int __btrfs_balance(struct btrfs_fs_info *fs_info)
+ 			goto loop;
+ 		}
+ 
+-		/*
+-		 * Apply limit_min filter, no need to check if the LIMITS
+-		 * filter is used, limit_min is 0 by default
+-		 */
+-		if (((chunk_type & BTRFS_BLOCK_GROUP_DATA) &&
+-					count_data < bctl->data.limit_min)
+-				|| ((chunk_type & BTRFS_BLOCK_GROUP_METADATA) &&
+-					count_meta < bctl->meta.limit_min)
+-				|| ((chunk_type & BTRFS_BLOCK_GROUP_SYSTEM) &&
+-					count_sys < bctl->sys.limit_min)) {
++		/* Apply limit_min filter for each type */
++		if ((chunk_type & BTRFS_BLOCK_GROUP_DATA) &&
++		    chunk_limit_min_filter(&bctl->data, count_data)) {
++			mutex_unlock(&fs_info->reclaim_bgs_lock);
++			goto loop;
++		}
++		if ((chunk_type & BTRFS_BLOCK_GROUP_METADATA) &&
++		    chunk_limit_min_filter(&bctl->meta, count_meta)) {
++			mutex_unlock(&fs_info->reclaim_bgs_lock);
++			goto loop;
++		}
++		if ((chunk_type & BTRFS_BLOCK_GROUP_SYSTEM) &&
++		    chunk_limit_min_filter(&bctl->sys, count_sys)) {
+ 			mutex_unlock(&fs_info->reclaim_bgs_lock);
+ 			goto loop;
+ 		}
 -- 
-2.53.0
+2.56.1
 

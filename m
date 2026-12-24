@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119924;
-	b=qbfD/FFmVmc6QDMzHqZzd2nXPz/MwRkHaOkk4+hmQ7nLFbXqynYZOIYcSKt6W4lzEhfl
-	 OPADTSggfK2KNUurC4AhcRddcurWG3+5e9gvw7FzmJDnSdbR5uD5wzrl3vL6LLtiyeA7m
-	 MEBiGWoLAbFs69ojZZl+c2e2lUTTjCs6N3kuZM6SFC2PBm5yHQ7w2kHhVMdXjeEbEnZwL
-	 5v3dM2yBq+QKM2iorwsGvC/U4dIoPwyUi5t5M/c0Ct3ev1zo6TC3ePW8dLvWG5xqxZlmt
-	 YFS/H2lhIoVKksf3FQOFxz2Yky1Ec3E6GTeI9eRv4zPZPtsJmNlu6ayC36Mu98L6dVg==
+	t=1798121675;
+	b=FJaVYdNRctKZIPxJ9Vqos8B2vnGo2T5E0xlkH3mR3wMlrcuD4kbh3WfzmDGdt36TwS03
+	 uED5e2h6fjUBj27vIe6mygrlsGP7Hi8cO9VcuDYECFg6+3Q61lcp5PEibtRrPnzyHL/yY
+	 VVpk7eS6guOjh8MCQXbbGu5YWi2KKHpkui2TUaO3btVM2QU4KyqvgU4to8c2pGwHljZLD
+	 ZVyOX/pTceTn4Bc59tP48Kfsh90VV3HF+jy1xyAu1o3ExlWVhdH6MXh53E7pd7LaVxu4Y
+	 Wf29KA4wqf3E1uP+C6yZDAgxgu3P5X2ljxe4J32lfjgn7NbKfvzkwwLRWNQWfN9yLWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119924;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
-	b=D234k/2oCYunhyekosCL4nrpNfNHBrbYkeyVvsOPHRYDaO9nFaYuWbQlJOJQJe71se2P
-	 //vcwDXPphFELtC0bN2EYUTkzT8/I86KlGYHP0gwFBs1SuMapDQy5SprMroZcGmrDxBAz
-	 fGlt6mlO+roRtqOcAmwUxRR/Nq3K7UcwgdEaFAgFqssxidUbXaJesEpBr0DfMnq6bd4+z
-	 xFv/738CmbzsnWVH2R6/XVet/rUzI8On4jUm94f/LQvbn3EjtNSy1pd9H0hCZ6RjfUpy2
-	 NdFls+ACR9JEmv8UYfzr8GECEOz/L+Yb/dD5oaHyPdhv1B1BAoZMtHs0TiYSld3+EhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2CklPJx8UxGLYlQKp+Vp9U2XpkxXhskSmJWTaQXNsU4=;
+	b=JcvYhDxRPNE5vJHJd17/x7E9tP3iVc2+8i0zGU4KHKIG827K1/bYa86jM1DAOIGytBdW
+	 g5rtfmYsx25VEuVV3sj+/rhyGrBiGQNo7JWv1169vHI0Qtv7rXHK/IAhgoUP5EeRV3nq6
+	 d6TLnJ4dIdx7H9uDTJdOB01J5xKa7PsTqgWqEgGO6vVjKLc1DLp4SAzE3d+h9E846S9HE
+	 9q3BRvs5yBtN6bGCSJeGaoINWNNY9Jl7ke2rWAbxdblQbzGzU+ryUorm2heimNDnwSDlN
+	 50lF/AbBmsjTODJY0aLZsK4z6IEyS4yhlNdkQal5UphS+1hkBR+zSiboO8ZejSAXdEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/7oyGnc";
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9625D606A321
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF0F606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 14:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF0F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 232131F000DB
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119924;
-	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QTJlO2KiOgieMc3J0q6XJFdCQPCSklWtTkWtD9K76WCuMEPag35RFywOS6ALbMHuv
-	 t6v9LWMo5gGWywqUd1ImFwAyg0UfB8mq7go2kH2GzH1gLV6WdZsKm3kFKJwV08TdYo
-	 jrD74QfYe/Sk71nk6uDurfGSCBA4R4sIyXYvwTAP1w9c2LRQeGZDJ0bDEhaytQ1VXO
-	 4lvsH0eitMVf5K+ytmWQy/KqGtgLlObOCcteCXVpwmcVpu7UeR2e7iqngfSuQ+G+WX
-	 yMC/9IGRAtKRpJgYsvjdFBBaD7lC756FACZYL0QeWjwHYVGCCAlPMlw2vSitVm3eGr
-	 wtrdGVixhCjsQ==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so1966102e87.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 05:45:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGIMtsRDTkK0MygYzCzOQVOo75ur1J+YmF4PFshvQb0RyM/7UEQQ5WI60XKlAyVFhe+vI40ne+vtbf1Eg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF24v6964+aktlHJJ2fz5IU8NPRMglt+TecmO7QH5MX6WxF7uwm
-	4RYxqQexVx144W2YxX0nJ/pRrr2Oka9jGNQFaunDh/gK3G3rS42rKVkGov14w00er+bOaBBr+Bp
-	c0UtUwEfa5tv7LTVMECz/iUEb8TVfeDY=
-X-Received: by 2002:a05:6512:461c:b0:5c5:cb07:c977 with SMTP id
- 2adb3069b0e04-5c5cb07cbf3mr977699e87.59.1798119922395; Thu, 24 Dec 2026
- 05:45:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/7oyGnc
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce3cb325425so1352884a12.1
+        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 06:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798121674; x=1798726474; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2CklPJx8UxGLYlQKp+Vp9U2XpkxXhskSmJWTaQXNsU4=;
+        b=B/7oyGncy6mXcIFVNOdkSD1fSfnFYoIZ3Tj4yxcf7Yi4NrfRQHnyAn1eXcKw8iLRg6
+         M6D/+FQwkkpjX0J8NBgd64a/R6hR0GNLArUewzanr0qHzEuz3Lchqo8i4WH0JFFhBWmW
+         xFwEBju2C4AVaGfJaZYkUimTr8MgltK4kkdlz2GKujdM1ufFH909yhy+Fqi0EWdZyiuJ
+         5Bc9syvwsE1+hNsm2idDIANe5bRHtc/I/vw7pj3pVaDprNyRk92FU5DlGw3gn5GPI1eX
+         ZXA+ma5BLZEsfBlogkgWJeOnIhEBGt9m4a4vgApymbRHyHo15zhNo3z3U8PJOgcygNxZ
+         Nftg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798121674; x=1798726474;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2CklPJx8UxGLYlQKp+Vp9U2XpkxXhskSmJWTaQXNsU4=;
+        b=T8gE61atJltl7rMJM16Lka75OhReH6znKyKKL2r/hIv1gIBFWhWIlTkx1SZbOaiGhc
+         F1ZNuAoaRGt0uGPsZN3yHsOF8U07zR6elbdF5OiNuQB3m4opQDUsa2z3WwMcJA0EIvyd
+         Yuh9bIQ9DrtM28fAPfT2JXdpJ5wu0PPT26skLO6WQqSXDNQ5Q0hkDVfszWQibS4vT9iW
+         SuPGTFIRjTaGN9EVjf/5v7YQ16lCat78XHY0yU/Co9hXyYevnA3UhC51XJlBxZOiNRY9
+         0eaE7GxHiMud3ZD7mBb+XQsQAlAGF96IcZ7EIBzr4h/0cJhaZstdzmgxCYAJuuov7SdG
+         kW4Q==
+X-Gm-Message-State: AB4q+uEqwbMq008OD/afs3UslOD2ZLqy8ndLAoSMPUvzHrPywERA5Xju
+	FmNd7xdEi7OAQNepnEiO2JkG4+SBZg43kw/b84Su1cexflvvcZGBCAFpyjyr3xsP
+X-Gm-Gg: AZFdTZc9AatVOidrgbdBlDtZ1X1kVFcBREAWUf+F2ndurV7jQeGXx9SufAFJzbKc0Gv
+	6RM6vJ2h6gmX8ktzT+9cG/UEDA6HWW2r1sLcvqqUe1PaWAdC0+TMRjZYgo4n+PiaFEaV/oYN04O
+	wplzm4z52EeiKqsVlwkZXpKEk/kDa0hWyHKam8x4q14vcRbl75l5KCbsZKhWljEmYodtuFrU5wD
+	C7W6CJT3i8zQO41ZhzCaK2KkZsrDx5w1mQv/ORFGbvF2csc+tX2QdNGa9SNfPXwLX0h0dvT2h5R
+	IvcipsoIujCFdhBsONK3rwaLwmg+DHPcJtjX6RW/F/8vhX5wtaOKDDHcHl2u6Ki1iyYBkV2kN65
+	Ls3ZdtLG7CDP7xsvv0bt9txBOp1GDmZhDlDpBUGNodI9Pn6BJ8wB8aySGQSIqxnmXW7avt4yjVa
+	wIQ2i/wXzmUhhfgEZN5wm7Tkot1EHjgz26xkz2DCk5Rs+UtIpSww6ZP40MNOTH5+jL3D4+c1qsv
+	X83TwJaL/6A6qjWb2mP9EKMEwuW6mK2RXZv47nqnZav0mQNeCgBwWw5OPwr635fCX6X8+eaPXow
+	CF9+lImgcFPQ7d82Oy+7grfhmdwcuwl1yxnVmDwpq38IRNh08JH3m6g8IQ==
+X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id 98e67ed59e1d1-3bbbaeb5c2fmr8493001a91.2.1798121673797;
+        Thu, 24 Dec 2026 06:14:33 -0800 (PST)
+Received: from localhost ([154.192.225.20])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3bbe7c50692sm9354646a91.7.2026.12.24.06.14.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:14:33 -0800 (PST)
+From: Umer Saleem <umer.saleem.lke@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Yifan Deng <cucdylandeng@gmail.com>
+Subject: [PATCH] btrfs: fix delayed_refs_rsv size leak on failed rw remount
+Date: Thu, 24 Dec 2026 19:14:27 +0500
+Message-ID: <20261224141427.126433-1-umer.saleem.lke@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -59,323 +93,227 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn> <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
-In-Reply-To: <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Thu, 24 Dec 2026 13:44:46 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7BsSL-ZKMysqprb_0Y9BdjOUJ1rXYfketPm55cY-PC3L5e1QSgwKd98Y
-Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
-Subject: Re: [PATCH v2] btrfs: keep relocation data inode alive with reloc control
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Cc: dsterba@suse.com, mason@kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com, 
-	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 5:14=E2=80=AFAM Haoli Zhang
-<26031212468@stu.xidian.edu.cn> wrote:
->
-> The relocation data inode is used by concurrent COW paths through the
-> reloc_control. On an error path, btrfs_relocate_block_group() can reach
-> cleanup while a COW path still holds a reference to the reloc_control,
-> allowing the inode to be freed while it is still in use.
->
-> Wait for existing reloc_control users to finish before dropping the data
-> inode. Serialize reference drops and completion notification so the last
-> user does not access the reloc_control after waking the owner. Keep
-> relocation active until the synchronous inode cleanup is complete.
->
-> Also protect relocation-root lookups and snapshot preparation with
-> reloc_control references. Grab a relocation root while holding the mappin=
-g
-> lock, and pass the held reloc_control reference to the root-update helper=
-.
-> The transaction-side check only samples whether relocation is active, so
-> mark that lockless pointer read explicitly.
->
-> Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure =
-with concurrent COW")
-> Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dc435d32981ccbda358da
-> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-> ---
->  fs/btrfs/relocation.c  | 103 +++++++++++++++++++++++++++++++++++++------=
------
->  fs/btrfs/transaction.c |   3 +
->  2 files changed, 81 insertions(+), 25 deletions(-)
+When a read-only filesystem is remounted read-write with space_cache=v2,
+btrfs_reconfigure() sets FREE_SPACE_TREE before calling
+btrfs_remount_rw(), which goes on to create the free space tree. If
+creating the tree fails, the transaction is aborted and the remount
+error path restores the old mount options, clearing FREE_SPACE_TREE while
+the aborted transaction's delayed refs are still pending. They are only
+dropped later, during unmount.
 
-This is way too complex for a rather simple problem.
+btrfs_calc_delayed_ref_bytes() doubles the delayed ref reservation size
+while FREE_SPACE_TREE is set. The refs created while building the free
+space tree are accounted at twice the size, but when cleanup drops them
+the option has already been cleared and the release is calculated at the
+single size. The other half stays in delayed_refs_rsv.size and triggers
+the WARN_ON(fs_info->delayed_refs_rsv.size > 0) in
+btrfs_release_global_block_rsv().
 
-AI can be an amazing tool to speed up development, code understanding
-and review, but please, don't just send out the first thing the AI
-gives you.
-Sometimes the output is insanely complex and long, and sometimes it's
-even buggy.
+Save the FREE_SPACE_TREE sizing decision in the transaction's
+delayed_ref_root when the transaction is created, and use that value for
+both reservation and release accounting. Forward-looking reservations
+still go through btrfs_calc_delayed_ref_bytes() using the current mount
+option.
 
-Here is a much simpler approach that does the job:
+Fixes: c18e3235646a ("btrfs: reserve extra space for the free space tree")
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/20261223171708.1737658-1-cucdylandeng@gmail.com/
+Signed-off-by: Umer Saleem <umer.saleem.lke@gmail.com>
+---
+ fs/btrfs/delayed-ref.c | 25 +++++++++++++++++--------
+ fs/btrfs/delayed-ref.h | 36 ++++++++++++++++++++++++++++--------
+ fs/btrfs/extent-tree.c |  8 +++++---
+ fs/btrfs/transaction.c |  2 ++
+ 4 files changed, 52 insertions(+), 19 deletions(-)
 
-https://lore.kernel.org/linux-btrfs/5b6203ae928b15112a0ed761bfd94e0e7756678=
-0.1798118977.git.fdmanana@suse.com/
+diff --git a/fs/btrfs/delayed-ref.c b/fs/btrfs/delayed-ref.c
+index 8bc1929237f7..359301b16c20 100644
+--- a/fs/btrfs/delayed-ref.c
++++ b/fs/btrfs/delayed-ref.c
+@@ -56,20 +56,24 @@ bool btrfs_check_space_for_delayed_refs(struct btrfs_fs_info *fs_info)
+ /*
+  * Release a ref head's reservation.
+  *
+- * @fs_info:  the filesystem
+- * @nr_refs:  number of delayed refs to drop
+- * @nr_csums: number of csum items to drop
++ * @fs_info:      the filesystem
++ * @delayed_refs: the delayed refs root of the transaction
++ * @nr_refs:      number of delayed refs to drop
++ * @nr_csums:     number of csum items to drop
+  *
+  * Drops the delayed ref head's count from the delayed refs rsv and free any
+  * excess reservation we had.
+  */
+-void btrfs_delayed_refs_rsv_release(struct btrfs_fs_info *fs_info, int nr_refs, int nr_csums)
++void btrfs_delayed_refs_rsv_release(struct btrfs_fs_info *fs_info,
++				    struct btrfs_delayed_ref_root *delayed_refs,
++				    int nr_refs, int nr_csums)
+ {
+ 	struct btrfs_block_rsv *block_rsv = &fs_info->delayed_refs_rsv;
+ 	u64 num_bytes;
+ 	u64 released;
+ 
+-	num_bytes = btrfs_calc_delayed_ref_bytes(fs_info, nr_refs);
++	num_bytes = __btrfs_calc_delayed_ref_bytes(fs_info, nr_refs,
++						   delayed_refs->free_space_tree_sizing);
+ 	num_bytes += btrfs_calc_delayed_ref_csum_bytes(fs_info, nr_csums);
+ 
+ 	released = btrfs_block_rsv_release(fs_info, block_rsv, num_bytes, NULL);
+@@ -90,13 +94,17 @@ void btrfs_update_delayed_refs_rsv(struct btrfs_trans_handle *trans)
+ 	struct btrfs_fs_info *fs_info = trans->fs_info;
+ 	struct btrfs_block_rsv *delayed_rsv = &fs_info->delayed_refs_rsv;
+ 	struct btrfs_block_rsv *local_rsv = &trans->delayed_rsv;
++	struct btrfs_delayed_ref_root *delayed_refs;
+ 	u64 num_bytes;
+ 	u64 reserved_bytes;
+ 
+ 	if (btrfs_is_testing(fs_info))
+ 		return;
+ 
+-	num_bytes = btrfs_calc_delayed_ref_bytes(fs_info, trans->delayed_ref_updates);
++	delayed_refs = &trans->transaction->delayed_refs;
++	num_bytes = __btrfs_calc_delayed_ref_bytes(fs_info,
++						   trans->delayed_ref_updates,
++						   delayed_refs->free_space_tree_sizing);
+ 	num_bytes += btrfs_calc_delayed_ref_csum_bytes(fs_info,
+ 						       trans->delayed_ref_csum_deletions);
+ 
+@@ -406,7 +414,7 @@ static inline void drop_delayed_ref(struct btrfs_fs_info *fs_info,
+ 	if (!list_empty(&ref->add_list))
+ 		list_del(&ref->add_list);
+ 	btrfs_put_delayed_ref(ref);
+-	btrfs_delayed_refs_rsv_release(fs_info, 1, 0);
++	btrfs_delayed_refs_rsv_release(fs_info, delayed_refs, 1, 0);
+ }
+ 
+ static bool merge_ref(struct btrfs_fs_info *fs_info,
+@@ -742,7 +750,8 @@ static noinline void update_existing_head_ref(struct btrfs_trans_handle *trans,
+ 
+ 		if (existing->total_ref_mod >= 0 && old_ref_mod < 0) {
+ 			delayed_refs->pending_csums -= existing->num_bytes;
+-			btrfs_delayed_refs_rsv_release(fs_info, 0, csum_leaves);
++			btrfs_delayed_refs_rsv_release(fs_info, delayed_refs, 0,
++						       csum_leaves);
+ 		}
+ 		if (existing->total_ref_mod < 0 && old_ref_mod >= 0) {
+ 			delayed_refs->pending_csums += existing->num_bytes;
+diff --git a/fs/btrfs/delayed-ref.h b/fs/btrfs/delayed-ref.h
+index 5ce940532144..dda7526834fa 100644
+--- a/fs/btrfs/delayed-ref.h
++++ b/fs/btrfs/delayed-ref.h
+@@ -256,6 +256,15 @@ struct btrfs_delayed_ref_root {
+ 	 * the snapshot in new_root/old_roots or it will get calculated twice
+ 	 */
+ 	u64 qgroup_to_skip;
++
++	/*
++	 * Whether delayed ref reservations for this transaction use the
++	 * FREE_SPACE_TREE multiplier. Set once when the transaction is created
++	 * and never modified, so reservation and release accounting stay
++	 * symmetric even if the mount option changes before delayed refs are
++	 * dropped.
++	 */
++	bool free_space_tree_sizing;
+ };
+ 
+ enum btrfs_ref_type {
+@@ -306,27 +315,36 @@ extern struct kmem_cache *btrfs_delayed_extent_op_cachep;
+ int __init btrfs_delayed_ref_init(void);
+ void __cold btrfs_delayed_ref_exit(void);
+ 
+-static inline u64 btrfs_calc_delayed_ref_bytes(const struct btrfs_fs_info *fs_info,
+-					       int num_delayed_refs)
++static inline u64 __btrfs_calc_delayed_ref_bytes(const struct btrfs_fs_info *fs_info,
++						 int num_delayed_refs,
++						 bool free_space_tree)
+ {
+ 	u64 num_bytes;
+ 
+ 	num_bytes = btrfs_calc_insert_metadata_size(fs_info, num_delayed_refs);
+ 
+ 	/*
+-	 * We have to check the mount option here because we could be enabling
+-	 * the free space tree for the first time and don't have the compat_ro
+-	 * option set yet.
+-	 *
+ 	 * We need extra reservations if we have the free space tree because
+ 	 * we'll have to modify that tree as well.
+ 	 */
+-	if (btrfs_test_opt(fs_info, FREE_SPACE_TREE))
++	if (free_space_tree)
+ 		num_bytes *= 2;
+ 
+ 	return num_bytes;
+ }
+ 
++static inline u64 btrfs_calc_delayed_ref_bytes(const struct btrfs_fs_info *fs_info,
++					       int num_delayed_refs)
++{
++	/*
++	 * We have to check the mount option here because we could be enabling
++	 * the free space tree for the first time and don't have the compat_ro
++	 * option set yet.
++	 */
++	return __btrfs_calc_delayed_ref_bytes(fs_info, num_delayed_refs,
++					      btrfs_test_opt(fs_info, FREE_SPACE_TREE));
++}
++
+ static inline u64 btrfs_calc_delayed_ref_csum_bytes(const struct btrfs_fs_info *fs_info,
+ 						    int num_csum_items)
+ {
+@@ -408,7 +426,9 @@ struct btrfs_delayed_ref_node *btrfs_select_delayed_ref(struct btrfs_delayed_ref
+ 
+ int btrfs_check_delayed_seq(struct btrfs_fs_info *fs_info, u64 seq);
+ 
+-void btrfs_delayed_refs_rsv_release(struct btrfs_fs_info *fs_info, int nr_refs, int nr_csums);
++void btrfs_delayed_refs_rsv_release(struct btrfs_fs_info *fs_info,
++				    struct btrfs_delayed_ref_root *delayed_refs,
++				    int nr_refs, int nr_csums);
+ void btrfs_update_delayed_refs_rsv(struct btrfs_trans_handle *trans);
+ void btrfs_inc_delayed_refs_rsv_bg_inserts(struct btrfs_fs_info *fs_info);
+ void btrfs_dec_delayed_refs_rsv_bg_inserts(struct btrfs_fs_info *fs_info);
+diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
+index 517078a89a29..6df488a28aee 100644
+--- a/fs/btrfs/extent-tree.c
++++ b/fs/btrfs/extent-tree.c
+@@ -1921,7 +1921,7 @@ u64 btrfs_cleanup_ref_head_accounting(struct btrfs_fs_info *fs_info,
+ 		spin_unlock(&delayed_refs->lock);
+ 		nr_csums = btrfs_csum_bytes_to_leaves(fs_info, head->num_bytes);
+ 
+-		btrfs_delayed_refs_rsv_release(fs_info, 0, nr_csums);
++		btrfs_delayed_refs_rsv_release(fs_info, delayed_refs, 0, nr_csums);
+ 
+ 		ret = btrfs_calc_delayed_ref_csum_bytes(fs_info, nr_csums);
+ 	}
+@@ -2057,8 +2057,10 @@ static int btrfs_run_delayed_refs_for_head(struct btrfs_trans_handle *trans,
+ 
+ 		ret = run_one_delayed_ref(trans, locked_ref, ref, extent_op,
+ 					  must_insert_reserved);
+-		btrfs_delayed_refs_rsv_release(fs_info, 1, 0);
+-		*bytes_released += btrfs_calc_delayed_ref_bytes(fs_info, 1);
++		btrfs_delayed_refs_rsv_release(fs_info, delayed_refs, 1, 0);
++		*bytes_released +=
++			__btrfs_calc_delayed_ref_bytes(fs_info, 1,
++						       delayed_refs->free_space_tree_sizing);
+ 
+ 		btrfs_free_delayed_extent_op(extent_op);
+ 		if (ret) {
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index df3a3c78e681..821545cf8885 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -381,6 +381,8 @@ static noinline int join_transaction(struct btrfs_fs_info *fs_info,
+ 	cur_trans->start_time = ktime_get_seconds();
+ 
+ 	memset(&cur_trans->delayed_refs, 0, sizeof(cur_trans->delayed_refs));
++	cur_trans->delayed_refs.free_space_tree_sizing =
++		btrfs_test_opt(fs_info, FREE_SPACE_TREE);
+ 
+ 	xa_init(&cur_trans->delayed_refs.head_refs);
+ 	xa_init(&cur_trans->delayed_refs.dirty_extents);
+-- 
+2.47.3
 
-In the future, also please base the patch on the for-next branch in
-github, as Sashiko was not able to figure out what branch it applies
-to:
-
-https://sashiko.dev/#/patchset/20261224051348.169473-1-26031212468%40stu.xi=
-dian.edu.cn
-
-Thanks.
-
->
-> Changes in v2:
-> - Replace the refcount wait with a lock and completion handshake.
-> - Protect remaining relocation-control lookups and acquire relocation-roo=
-t
->   references while holding the mapping lock.
-> - Mark the transaction-side lockless relocation-state sample explicitly.
->
-> diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-> index 630a7ad..bd6a40b 100644
-> --- a/fs/btrfs/relocation.c
-> +++ b/fs/btrfs/relocation.c
-> @@ -7,9 +7,11 @@
->  #include <linux/pagemap.h>
->  #include <linux/writeback.h>
->  #include <linux/blkdev.h>
-> +#include <linux/completion.h>
->  #include <linux/rbtree.h>
->  #include <linux/slab.h>
->  #include <linux/error-injection.h>
-> +#include <linux/spinlock.h>
->  #include "ctree.h"
->  #include "disk-io.h"
->  #include "transaction.h"
-> @@ -180,6 +182,10 @@ struct reloc_control {
->         bool found_file_extent;
->
->         refcount_t refs;
-> +       /* Serializes ref drops with the users_done notification. */
-> +       spinlock_t refs_lock;
-> +       struct completion users_done;
-> +       bool wait_for_users;
->  };
->
->  static struct reloc_control *get_reloc_control(struct btrfs_fs_info *fs_=
-info)
-> @@ -211,23 +217,53 @@ static noinline_for_stack void free_reloc_roots(str=
-uct list_head *list)
->
->  static void put_reloc_control(struct reloc_control *rc)
->  {
-> -       if (refcount_dec_and_test(&rc->refs)) {
-> -               struct mapping_node *node, *tmp;
-> +       struct mapping_node *node, *tmp;
-> +       unsigned long flags;
-> +       bool free_rc;
-> +
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       free_rc =3D refcount_dec_and_test(&rc->refs);
-> +       if (!free_rc && rc->wait_for_users &&
-> +           refcount_read(&rc->refs) =3D=3D 1)
-> +               complete(&rc->users_done);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
-> +
-> +       if (!free_rc)
-> +               return;
->
-> -               if (rc->extent_root)
-> -                       ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D r=
-c);
-> +       if (rc->extent_root)
-> +               ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D rc);
->
-> -               free_reloc_roots(&rc->reloc_roots);
-> -               rbtree_postorder_for_each_entry_safe(node, tmp,
-> -                                                    &rc->reloc_root_tree=
-.rb_root,
-> -                                                    rb_node)
-> -                       kfree(node);
-> +       free_reloc_roots(&rc->reloc_roots);
-> +       rbtree_postorder_for_each_entry_safe(node, tmp,
-> +                                            &rc->reloc_root_tree.rb_root=
-,
-> +                                            rb_node)
-> +               kfree(node);
->
-> -               if (rc->block_group)
-> -                       btrfs_put_block_group(rc->block_group);
-> +       if (rc->block_group)
-> +               btrfs_put_block_group(rc->block_group);
->
-> -               kfree(rc);
-> -       }
-> +       kfree(rc);
-> +}
-> +
-> +static void wait_reloc_control_users(struct reloc_control *rc)
-> +{
-> +       unsigned long flags;
-> +
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       rc->wait_for_users =3D true;
-> +       if (refcount_read(&rc->refs) =3D=3D 1)
-> +               complete(&rc->users_done);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
-> +
-> +       wait_for_completion(&rc->users_done);
-> +
-> +       /*
-> +        * The final user completes users_done while holding refs_lock. R=
-eacquire
-> +        * it to ensure that user has finished accessing @rc.
-> +        */
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
->  }
->
->  /* Helper to delete the 'address of tree root -> reloc tree' mapping. */
-> @@ -399,20 +435,24 @@ bool btrfs_should_ignore_reloc_root(const struct bt=
-rfs_root *root)
->   */
->  struct btrfs_root *find_reloc_root(struct btrfs_fs_info *fs_info, u64 by=
-tenr)
->  {
-> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
-> +       struct reloc_control *rc =3D get_reloc_control(fs_info);
->         struct rb_node *rb_node;
->         struct mapping_node *node;
->         struct btrfs_root *root =3D NULL;
->
-> -       ASSERT(rc);
-> +       if (!rc)
-> +               return NULL;
-> +
->         spin_lock(&rc->reloc_root_tree.lock);
->         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root, bytenr=
-);
->         if (rb_node) {
->                 node =3D rb_entry(rb_node, struct mapping_node, rb_node);
-> -               root =3D node->data;
-> +               root =3D btrfs_grab_root(node->data);
->         }
->         spin_unlock(&rc->reloc_root_tree.lock);
-> -       return btrfs_grab_root(root);
-> +       put_reloc_control(rc);
-> +
-> +       return root;
->  }
->
->  /*
-> @@ -601,12 +641,12 @@ static int __add_reloc_root(struct btrfs_root *root=
-, struct reloc_control *rc)
->   * helper to update the 'address of tree root -> reloc tree'
->   * mapping
->   */
-> -static int __update_reloc_root(struct btrfs_root *root)
-> +static int __update_reloc_root(struct reloc_control *rc,
-> +                              struct btrfs_root *root)
->  {
->         struct btrfs_fs_info *fs_info =3D root->fs_info;
->         struct rb_node *rb_node;
->         struct mapping_node *node =3D NULL;
-> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
->
->         spin_lock(&rc->reloc_root_tree.lock);
->         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root,
-> @@ -849,7 +889,8 @@ int btrfs_update_reloc_root(struct btrfs_trans_handle=
- *trans,
->         }
->
->         if (reloc_root->commit_root !=3D reloc_root->node) {
-> -               __update_reloc_root(reloc_root);
-> +               if (rc)
-> +                       __update_reloc_root(rc, reloc_root);
->                 btrfs_set_root_node(root_item, reloc_root->node);
->                 free_extent_buffer(reloc_root->commit_root);
->                 reloc_root->commit_root =3D btrfs_root_node(reloc_root);
-> @@ -3947,6 +3988,8 @@ static struct reloc_control *alloc_reloc_control(st=
-ruct btrfs_fs_info *fs_info)
->         btrfs_backref_init_cache(fs_info, &rc->backref_cache, true);
->         rc->reloc_root_tree.rb_root =3D RB_ROOT;
->         spin_lock_init(&rc->reloc_root_tree.lock);
-> +       spin_lock_init(&rc->refs_lock);
-> +       init_completion(&rc->users_done);
->         btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE=
-_RELOC_BLOCKS);
->         refcount_set(&rc->refs, 1);
->
-> @@ -5561,8 +5604,15 @@ int btrfs_relocate_block_group(struct btrfs_fs_inf=
-o *fs_info, u64 group_start,
->  out:
->         if (ret && bg_is_ro)
->                 btrfs_dec_block_group_ro(rc->block_group);
-> -       if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
-> +       if (rc->data_inode) {
-> +               /*
-> +                * The reloc_control is no longer published. Wait for exi=
-sting
-> +                * users to finish before dropping the inode used by COW =
-paths.
-> +                */
-> +               wait_reloc_control_users(rc);
->                 iput(rc->data_inode);
-> +               rc->data_inode =3D NULL;
-> +       }
->         btrfs_free_path(path);
->         reloc_chunk_end(fs_info);
->  out_put_rc:
-> @@ -5927,13 +5977,16 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pendin=
-g_snapshot *pending,
->                               u64 *bytes_to_reserve)
->  {
->         struct btrfs_root *root =3D pending->root;
-> -       struct reloc_control *rc =3D root->fs_info->reloc_ctl;
-> +       struct reloc_control *rc =3D get_reloc_control(root->fs_info);
->
-> -       if (!rc || !have_reloc_root(root))
-> +       if (!rc)
->                 return;
->
-> +       if (!have_reloc_root(root))
-> +               goto out;
-> +
->         if (!rc->merge_reloc_tree)
-> -               return;
-> +               goto out;
->
->         root =3D root->reloc_root;
->         BUG_ON(btrfs_root_refs(&root->root_item) =3D=3D 0);
-> @@ -5948,6 +6001,8 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pending_=
-snapshot *pending,
->          * reserve extra space.
->          */
->         *bytes_to_reserve +=3D rc->nodes_relocated;
-> +out:
-> +       put_reloc_control(rc);
->  }
->
->  /*
-> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-> --- a/fs/btrfs/transaction.c
-> +++ b/fs/btrfs/transaction.c
-> @@ -605,7 +605,8 @@ static inline bool need_reserve_reloc_root(struct btr=
-fs_root *root)
->         struct btrfs_fs_info *fs_info =3D root->fs_info;
->
-> -       if (!fs_info->reloc_ctl ||
-> +       /* This only tests whether relocation is active; it does not dere=
-ference it. */
-> +       if (!data_race(READ_ONCE(fs_info->reloc_ctl)) ||
->             !test_bit(BTRFS_ROOT_SHAREABLE, &root->state) ||
->             btrfs_root_id(root) =3D=3D BTRFS_TREE_RELOC_OBJECTID ||
->             root->reloc_root)
->                 return false;
->
->

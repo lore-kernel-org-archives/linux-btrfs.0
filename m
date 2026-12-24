@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106874;
-	b=KvHPVNl0B+eZa7RaSleAUl3etO0xm7+hNIu56cqxDlXXUPY8PobsHUphyX2NkLG5re++
-	 ZNpp9Kn3ej3EtzZDzs3e9LQVrv/7yhXtoSCnSTxm6kTvq02BoJ28kXnxrPfWw5Rr2Kv6Y
-	 7hp6net4g5UEihW0f2ul8a7JbwjcYBe6CbNmWRFfuWkd5yyZd/B7C5fUVViKSOIE4eaEh
-	 HdDvEs/QJl2WWeYAnpOqGaUrcJCVOJ8b0qgVZfEC1y81BkNB+Py/Mq9TPHbRLLcUlPDET
-	 WhPDDhmhNh2iiO71XuJDWGZJ//a1iHDvj9tDMmjmBmBE/l+Il4tjAHFU1sxNTlEYyKQ==
+	t=1798113280;
+	b=BLNXXSSZ53grt1TNXf1F9hjTzw2CqNp1Eprl/d80rDYz9c6T7tIpH5Ulx9EQfmWOscdT
+	 9KeZXXpqOxJpsNbVvggyvCB0yjTu1Do5vX0N30ct5i7oRfcAGYgKg6HkP8lGx1RRi40WY
+	 16mGDYJmpzJfonBcwnyngRFNer5LdnNbLjww/iytTjYVAuDMOyxvatp4X57a7f1R/R09C
+	 +1ch1kNQpcTCq6VfL7iql/dgEqYPqXE4IwaNoH/crsbEBjOm/cNk6e9IoL7iPozP8SbH3
+	 +oUNnLwd8377C3/ftqSgZNMXVrYloRI3bZhB88X2dj9BVO6pQK34hPR9SyUv76/HZNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qXEuSuHqgzi4aTcCIfXRleF6Cts8DcJEx6Nwy25Ksco=;
-	b=04p3t3+woIqCydERjL2c1Dqu5OqiY8mP9p39gpLlJITHwj/wqBlM3iLAh4TQKfqM0Bzv
-	 swrbalHj8XvuZeNdSWq+Fry9dFp7rFSEV1GENSbwgQZ+IbBRmnn8RJri5/Vhp7oNJEEKB
-	 EnFn4Ehl5AAsD78aDsHjlWWCfvHHQDLDGhkhv21fwTjMFeSF8epTzf12vIstvEe3+NTkk
-	 K1lIDJyxBwqq3EsVH9oP6RNxsOfZ6Ziyz5PI2xRpm/R4SSREP5X2kb9T+BpgPm/OlT6nC
-	 qNziYYM7iyS8IaRIEl0d5e/+xERX6QfILIRmIEmcRyVGoecNJwWw05PyGGfotgcX2tg==
+	bh=xv8aHx4S7TDbKU3jcnak7iJK8uuGtqGT0JEv+MCtzKQ=;
+	b=Ozm/Fb82PIEKxxnnl8zfM3YxHsZzYx7MIMSB5ESagnCtJgBrwgfRZ22iEIbitAQL/yGq
+	 W6XmhzGJAlCuHN92Rx2s8gP88Eb0u5VTSAYYYpXxHww7ySX76NU0mMVRQPjhmBbU/m0b8
+	 9sX0vyefBuxj3UN4VDRghltdIAr/yFrdyOS7W72A2weVjkjuJ1H3yfHl1vQD/YBW4l693
+	 0/6JVtKDmd85K7MioXgqyCJxTqthmBH/9BDrq7I4jjXserwPU2XWMx8l27RLg4rJL4cBk
+	 xl7fM2q8gIiDL6CArS9eKuxzv4p+Qb7N43yd8bAF8HZ39AAyjLxwrUMzPyFAIzUAYZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3l0qxeg;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxqDkvEh;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77507606A338
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 10:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77507606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E403606A322
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 11:54:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E403606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3l0qxeg
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so21210635e9.2
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 02:07:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxqDkvEh
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so20617755e9.2
+        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 03:54:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798106873; x=1798711673; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798113278; x=1798718078; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qXEuSuHqgzi4aTcCIfXRleF6Cts8DcJEx6Nwy25Ksco=;
-        b=U3l0qxegFXryXDXAG9YPu6vLLagxtxSzR8T924V6yeE3W+e6D52MncO8/6UANkBf97
-         Sea3QOTLFhUD9V3vDve4nZVu5HQk9cMWbh7TI3XH/QbENKv8/6CTJQxaW5gtdbCMix/Q
-         j6vglBknnCuCWUhmyYrp+JgZ8HxeBukPw3m0G7aYFqAq/jW2wRVlENAr6QrasNoPnmxq
-         IH8jSimZNmZjot5+ZqRj3fSmn5U6cPvjHORKr2zYdLd4QJMj2vfoOUOHlGaY/Yi2h3gL
-         AKsqRLuKKUjGbFUSiyR9oHOTJtQnaBcUKUWM7g0O1r+wefMuUdjtRdBNJVc+sh29GjiY
-         9q5w==
+        bh=xv8aHx4S7TDbKU3jcnak7iJK8uuGtqGT0JEv+MCtzKQ=;
+        b=bxqDkvEhRFi3NcS/xJjJgMb5/oh1M332cLLRECKHBWOMCNswBRHA839R+VCZph7NMP
+         28GRaOdHy2YYsu0bguHJlBhGDZSqQbcdK3lUE6ctbUv6+Qr1jPeT81qbQFjLUsdV7OqV
+         f6dfGVJ0P5f5i8kJtIf/cpe3nGoBQScSAuzyXe6moJuDR9VLQE9vr5MKzkrS3tGBRxah
+         5Sz5qSRmo1rLJ6yb65rrMiNYO9dMaqizWPGEV3x2SgETCurIK1PvJtHG4CiFiYuIUdu0
+         rkJgWe0Rsxi1FSKmpCoxedN4Mb5HxjCDzfZoJMcqiRegKhvoer6xkpxr27BK6Kk0/cSa
+         +5Hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106873; x=1798711673;
+        d=1e100.net; s=20260707; t=1798113278; x=1798718078;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qXEuSuHqgzi4aTcCIfXRleF6Cts8DcJEx6Nwy25Ksco=;
-        b=DUwcgn0WFmit0oSqCE9tyfdANNJdrmZ7DY2xTG3i69EGl3YrZ08x8Ra1+Ex1dWw5eP
-         Utad2Jr20ZOq+3WiUuz+Qj/iqdz1i5ZXrYKPhM5VEkXJ4+y1ExYW/CNqe+ngACpJVUCi
-         ZUS1EPYYcOdvM+eLgNucR/thrWVJEby/ld+Qtj4/2O50XcAtGFIOQsOWJM5RWQ1l1/7O
-         tMRK1yZ9+YNXmU3Fz46jULhXxcusnI6cIxDjzpTjnvmbdGiFj0GvMGn+2UGG1fmjaqk9
-         taVFr4p7mFiU7CxrJXJx6nMHLYIrZXGTZce2V0SEbwlW+E1fhQvnRKz9cfNYTQwGJfKW
-         H/6Q==
-X-Gm-Message-State: AB4q+uG8EZRCAWV58Ey7/5Xd9rqS+XsSSBPsfVc61fA50Bnz7PwlYEl+
-	IiMTo7LrvXhNbGHxAxVEKv+b0gYV1Rz49nHZUsiGH+7fsJwYWBH+Adp4
-X-Gm-Gg: AZFdTZe89fHhJFvB085lxvbmNRApp7SS/bsxwGgOQJ6Y4E03AdpFYiRj/ELt4GO3+Y9
-	5f5y4c3okkXHdhisuM6Y1ECR4IK1KNXu+tOQsnJ/oJFj8LBQpA/1AbDH9AdqmC9RFQrwQTfxIzx
-	p9QudJi2rW0hCL0gceIfhb51syXd0wuW5WeZ941B7xQXXxyd9+Gdg/vKnF651Po0ANIHQB+cmAg
-	Lgysqj2sUTeZoKQCuOwGVc/GAFSpQc2EpE+7kUOWmCiqcNKfnJdG/eF2TA9059n6/vY0w4NEPz6
-	j2u8pSRoZ8KjfrqeFzkDNatGr0gdJkGJ0R+eApk8rk4hEtpbwQrSrceW+Zekj1ziLMkZtHY0evy
-	/mlH1Nks/A96Cv+plfCiiztEqlJWwHf7ctl+z8fBMmV+MxxBODn0INl1uCOEdBH+rqrYybbJzSM
-	2wxyvGTMPoHo+J8k+N4DtcNkDschqkPsMnzKytZqWCIzjvHTw2BwyK8YPen14ebh3O09+4fknMl
-	y4pCzCp4LZHXHJIP/cl70SeaLHKBcFIZVHw6REOA2wN5B+hhupXHZpgZOfkDRDXceq5fIHqCw8Z
-	6qhQSJSAUQ61qJSXNtc/LqKUrSuEYcRXu7wipEcBMQal/wN9eQOGO/3Uf4KTNcAl07EzBuPbOZr
-	9mbIQKu+RIjXQds6pHL6/r4HHwU+ZgJM3TWPrgWVfdA==
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr154880535e9.29.1798106872788;
-        Thu, 24 Dec 2026 02:07:52 -0800 (PST)
+        bh=xv8aHx4S7TDbKU3jcnak7iJK8uuGtqGT0JEv+MCtzKQ=;
+        b=wp9sIY6CP+Y7diGWA/j9FJWpB0ft0/AQW9LHQUWiZHYTR6E+iNJQ2cTgBMePVnogK5
+         BnG0bDHIrldiWH5m3Ph/aI63MjYSL6EnFpm58dzZgPtAb94kUDD/bRd2NjxmTOsflf3W
+         ZGXv9U8RO+kXIoWf2d+V4UR7hOVwbs/Y/ylTgzGv22XoZ7IT6d7lA0kNWfehDsjq+UNH
+         RdjHru6w3U+L5yssUKgtb5mae6rG56oy420QNTRUmRrNjEXpOk4DqRJj7pumndfTKQHq
+         zwtD5ySg4XFAudsPbVCcN111qKyIeUDRYhA8XZ6sVDRLHGXmd3OXCVKliwwIrkRK4VHL
+         NpCw==
+X-Gm-Message-State: AB4q+uG2kX6XN+sl+UUlCYftGFc9gqcBg728Bs9/rZ2+xffaQx4vDUqp
+	Hh9gwBgA0mcGTIw0iLWUn8qhSSDKJWNo55IZY3j1WVRABKRofItbJjcqVedmVh7s
+X-Gm-Gg: AZFdTZd1iYIQS5DYCrFR/pRDkXZ73m6BXCxHn2egijjTYl8qDu/YZPhGdsPLPvqCTj6
+	dFSCB3J/3hdBW4LoLD4Y/EAtJNLhSNi+QxyP4BerpvY7XzRQFmpqzxd1t0Hyfmefy22dAdB+l8l
+	Q3oDeQ02+mRYPM1MMCEbCKVRNVrJQlOxoN0BRSntltivSuJGhzDWt4EHSV7Pix33reSC8vS8kk0
+	RCPPcLApWFXMPyd81OwhvWo85/lF0OlQ2ywidjASFGopFbSDv/wyqK+5e2UX/3ldLHgHQTwl2Yk
+	/RZ9tpWsNKaE0iOiPgDo3XyTtiJIaIZ9uP1DPilnSP32yax9Rw6CnZWukmWogyuynN6BSnN3N2G
+	jZ/jelCbBGgN5Wfa30zbtKWacrEows3DqtE6DpV/Xe8gxDLy4lGBf0b6yfANQCGPVO0JeJZvGpK
+	ajAd4hHYGnf6yhrNvA3GEXAGAdF1Jh+sNNd5wRiHAWsp29xCJkK4lv4rDYuyKLookI7vAtqG9lZ
+	okWhNlnlGZHVjvqgy6mGEOQ6bbvOXUlBd6GI6q1T9wq8lZNOk2qFBM60wKfaDABFKf6cyIICHvL
+	k4pTXK1IpSJCDcwG+EyRZfiKfbCw+FDKoRRa37ZvK9wfegaqr/EvG35pAPKqo4MU4aS0/hnbEEG
+	IVCbwlkomIfoHMGzfrIlh/Sa4YjnJa18kkGJLvomNpA==
+X-Received: by 2002:a05:600c:37c9:b0:4bd:c36a:5583 with SMTP id 5b1f17b1804b1-4bdcf8c0f59mr144193235e9.15.1798113278206;
+        Thu, 24 Dec 2026 03:54:38 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db19:9600:ee97:63eb:5889:7703])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm374226815e9.1.2026.12.24.02.07.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm118344025e9.4.2026.12.24.03.54.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:07:52 -0800 (PST)
+        Thu, 24 Dec 2026 03:54:37 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
 To: fstests@vger.kernel.org
 Cc: linux-btrfs@vger.kernel.org,
@@ -85,12 +85,12 @@ Cc: linux-btrfs@vger.kernel.org,
 	Zorro Lang <zlang@kernel.org>,
 	Anand Jain <asj@kernel.org>,
 	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH fstests 2/2] btrfs: test degraded RAID5 read with a bad block on another device
-Date: Thu, 24 Dec 2026 11:07:50 +0100
-Message-ID: <20261224100750.564578-3-caberliner@gmail.com>
+Subject: [PATCH fstests v2 1/2] btrfs: test read repair with a different bad block on each mirror
+Date: Thu, 24 Dec 2026 12:54:35 +0100
+Message-ID: <20261224115436.876387-2-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261224100750.564578-1-caberliner@gmail.com>
-References: <20261224100750.564578-1-caberliner@gmail.com>
+In-Reply-To: <20261224115436.876387-1-caberliner@gmail.com>
+References: <20261224115436.876387-1-caberliner@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -102,122 +102,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove the device with the first 64K of a file, and make one block of the
-parity unreadable. Then read these 64K block by block with direct IO.
+Read two blocks of a RAID1 file with one direct read. The first block is
+unreadable on one device, and the second block on the other one.
 
-Only the block that needs the unreadable one can not be rebuilt. But on an
-unfixed kernel all blocks of the data stripe fail with -EIO, as the rebuild
-always reads the full stripe, and one bad sector fails the whole 64K read
-from that device. This is fixed by the following kernel patch:
+On an unfixed kernel the read fails with -EIO, although there is a good
+copy of each block. The bad block fails the whole read on the first
+mirror, and the repair then never tries that mirror again for the other
+block. This is fixed by the following kernel patch:
 
-  btrfs: raid56: only rebuild the vertical stripes covered by the read
+  btrfs: retry the failed mirror for each block in the read repair
 
-Link: https://lore.kernel.org/linux-btrfs/20261224100735.564359-3-caberliner@gmail.com/
+Link: https://lore.kernel.org/linux-btrfs/20261224100735.564359-4-caberliner@gmail.com/
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
- tests/btrfs/370     | 83 +++++++++++++++++++++++++++++++++++++++++++++
- tests/btrfs/370.out |  2 ++
- 2 files changed, 85 insertions(+)
- create mode 100755 tests/btrfs/370
- create mode 100644 tests/btrfs/370.out
+ tests/btrfs/369     | 99 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/369.out |  2 +
+ 2 files changed, 101 insertions(+)
+ create mode 100755 tests/btrfs/369
+ create mode 100644 tests/btrfs/369.out
 
-diff --git a/tests/btrfs/370 b/tests/btrfs/370
+diff --git a/tests/btrfs/369 b/tests/btrfs/369
 new file mode 100755
-index 00000000..06a634a4
+index 00000000..7ad44dba
 --- /dev/null
-+++ b/tests/btrfs/370
-@@ -0,0 +1,83 @@
++++ b/tests/btrfs/369
+@@ -0,0 +1,99 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
 +#
-+# FS QA Test 370
++# FS QA Test 369
 +#
-+# Read from a RAID5 with a missing device, and with one unreadable block on
-+# another device. Only the block that needs the unreadable one for the rebuild
-+# can fail, all others in the same data stripe have to be readable.
++# Read two blocks of a RAID1 file with one read. The first block is unreadable
++# on one device and the second block on the other one, so no mirror can serve
++# the whole read, but there is still a good copy of each block.
 +#
 +. ./common/preamble
 +_begin_fstest auto quick raid read_repair
 +
++dust1=dust-test.$seq.1
++dust2=dust-test.$seq.2
++
 +_cleanup()
 +{
 +	cd /
-+	_cleanup_dust
++	_unmount $SCRATCH_MNT &> /dev/null
++	_dmsetup_remove $dust1
++	_dmsetup_remove $dust2
++	# The devices are still registered with the removed dust devices.
++	_btrfs_rescan_devices
 +	rm -r -f $tmp.*
 +}
 +
 +. ./common/filter
-+. ./common/dmdust
 +
-+_require_scratch_dev_pool 3
-+_require_btrfs_raid_type raid5
++_require_scratch_dev_pool 2
 +_require_dm_target dust
 +_require_odirect
-+# The test needs the blocks next to each other on disk.
++# The test needs the two blocks next to each other on disk.
 +_require_no_compress
++# No RAID1 for data without the raid-stripe-tree feature on zoned devices.
++_require_non_zoned_device "$SCRATCH_DEV"
 +_require_command "$BTRFS_MAP_LOGICAL_PROG" btrfs-map-logical
 +_require_btrfs_forget_or_module_loadable
-+_require_command "$WIPEFS_PROG" wipefs
 +
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"btrfs: raid56: only rebuild the vertical stripes covered by the read"
++	"btrfs: retry the failed mirror for each block in the read repair"
 +
-+_scratch_dev_pool_get 3
-+_scratch_pool_mkfs -d raid5 -m raid1 >> $seqres.full 2>&1 || _fail "mkfs failed"
++# Create the dust device $1 on top of $2, with an unreadable block at $3.
++create_dust()
++{
++	local size=$(blockdev --getsz $2)
++	local sector_size=$(blockdev --getss $2)
++
++	_dmsetup_create $1 --table "0 $size dust $2 0 $sector_size" || \
++		_fail "failed to create dust device"
++	$DMSETUP_PROG message $1 0 addbadblock $(($3 / sector_size))
++	$DMSETUP_PROG message $1 0 enable
++}
++
++_scratch_dev_pool_get 2
++_scratch_pool_mkfs -d raid1 -m raid1 >> $seqres.full 2>&1 || _fail "mkfs failed"
 +_scratch_mount $(_btrfs_no_v1_cache_opt)
 +
++# Write both blocks with one direct write to get one extent.
 +blksz=$(_get_block_size $SCRATCH_MNT)
-+stripe_len=65536
-+[ $blksz -lt $stripe_len ] || _notrun "needs more than one block per stripe"
-+
-+# Write one full stripe with different data in each block. Only the first data
-+# stripe is read later.
-+seq 1 30000 | head -c 128k > $tmp.data
-+$XFS_IO_PROG -f -d -c "pwrite -i $tmp.data -b 128k 0 128k" \
++size=$((2 * blksz))
++$XFS_IO_PROG -f -c "pwrite -S 0xaa 0 $blksz" -c "pwrite -S 0xbb $blksz $blksz" \
++	$tmp.data >> $seqres.full
++$XFS_IO_PROG -f -d -c "pwrite -i $tmp.data -b $size 0 $size" \
 +	$SCRATCH_MNT/foobar >> $seqres.full
 +sync
-+logical=$(_btrfs_get_first_logical $SCRATCH_MNT/foobar)
 +
-+# Mirror 1 is the data, mirror 2 is the parity.
-+data_dev=$(_btrfs_get_device_path $logical 1)
-+parity_dev=$(_btrfs_get_device_path $logical 2)
-+physical=$(_btrfs_get_physical $logical 2)
++logical=$(_btrfs_get_first_logical $SCRATCH_MNT/foobar)
++dev1=$(_btrfs_get_device_path $logical 1)
++dev2=$(_btrfs_get_device_path $logical 2)
++physical1=$(_btrfs_get_physical $logical 1)
++physical2=$(_btrfs_get_physical $logical 2)
 +_scratch_unmount
 +
-+# Remove the data, and make the second block of the parity unreadable.
-+$WIPEFS_PROG -a $data_dev >> $seqres.full 2>&1
-+SCRATCH_DEV=$parity_dev _init_dust
-+$DMSETUP_PROG message $DUST_NAME 0 addbadblock $(((physical + blksz) / 512))
-+$DMSETUP_PROG message $DUST_NAME 0 enable
++create_dust $dust1 $dev1 $physical1
++create_dust $dust2 $dev2 $((physical2 + blksz))
 +_btrfs_forget_or_module_reload
-+_btrfs_rescan_devices
-+_mount_dust -o degraded,ro || _fail "mount failed"
++_mount $(_common_dev_mount_options) -o device=/dev/mapper/$dust2 \
++	/dev/mapper/$dust1 $SCRATCH_MNT || _fail "mount failed"
 +
-+# Direct IO, to read each block on its own.
-+for ((off = 0; off < stripe_len; off += blksz)); do
-+	$XFS_IO_PROG -c "pread -q -v $off $blksz" $tmp.data > $tmp.expected
-+	$XFS_IO_PROG -r -d -c "pread -q -v -b $blksz $off $blksz" \
-+		$SCRATCH_MNT/foobar > $tmp.read 2>> $seqres.full
-+	if [ ! -s $tmp.read ]; then
-+		echo "cannot read block $((off / blksz))"
-+	elif ! cmp -s $tmp.expected $tmp.read; then
-+		echo "wrong data in block $((off / blksz))"
-+	fi
-+done
++# Direct IO, as a buffered read would try the blocks again one by one.
++$XFS_IO_PROG -c "pread -q -v 0 $size" $tmp.data > $tmp.expected
++$XFS_IO_PROG -d -c "pread -q -v -b $size 0 $size" $SCRATCH_MNT/foobar \
++	> $tmp.read
++cmp $tmp.expected $tmp.read
 +
-+_unmount_dust
++# Make sure that the read did hit both bad blocks.
++$BTRFS_UTIL_PROG device stats $SCRATCH_MNT > $tmp.stats
++cat $tmp.stats >> $seqres.full
++[ $(grep -c "read_io_errs *[1-9]" $tmp.stats) -eq 2 ] || \
++	echo "no read error on at least one device"
++
++_unmount $SCRATCH_MNT
++_dmsetup_remove $dust1
++_dmsetup_remove $dust2
 +_scratch_dev_pool_put
 +
++echo "Silence is golden"
 +_exit 0
-diff --git a/tests/btrfs/370.out b/tests/btrfs/370.out
+diff --git a/tests/btrfs/369.out b/tests/btrfs/369.out
 new file mode 100644
-index 00000000..a7a1593e
+index 00000000..65fd0b64
 --- /dev/null
-+++ b/tests/btrfs/370.out
++++ b/tests/btrfs/369.out
 @@ -0,0 +1,2 @@
-+QA output created by 370
-+cannot read block 1
++QA output created by 369
++Silence is golden
 -- 
 2.98.0
 

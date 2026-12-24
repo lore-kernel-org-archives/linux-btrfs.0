@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798106859;
-	b=m1E3Ljg5SULLtFJtjaDqI1M9UfurWh7f8CxxvE0L19eNFewC4u9tGzXWAbOEZhaQ6/T7
-	 mSfxR+9e0wNsRDol5U3mBpQqSrBdpLtSMfk9wXBgkJQffMMwpDV/hr2Ogx40Pw+IQ6zRH
-	 GFeIZIjY0Rl6BY2F8wqkTrZ+aypFKg8f/nhI4g+EasH2x5osSbI0vf5qv/gpJe33fh+Tt
-	 8YAjLaiJK6uMDKPJPquSneX71FFXhrIb5SkrE2naqymsCvDyQ7+tpJGt17g0dQZGp3JkM
-	 ubdFwikogvKEL1nAorl5zocBRTtVMxsrzwzGS7BFXlH1hJnSPJkjPsE1ze8ipCDg1Ew==
+	b=sU0mZxk5DL9BfLF1RyBj4eaAzWf0tF1CqtGtWAxFmgs6caFydP3y7IGtsXHd+RMJOVO9
+	 obtbB+0h+BlO5cFHYtDYB8qcgrtmvBjcoDRnNkLvFioxScDw/tGb6yQ2YZ1m/F9OZrQdT
+	 kEwxsXYkCX6JON3Zs2UR63aJ7l/sAzsKc//0fYDVovQNlHSM5WthyPmz6ATKQaCA1/xB+
+	 ewUld8x8fAHstaU+7ax9FhJiyhQrW0CgJBP6J5GT3+koKzeMRxLesz/rNrn6RqbkNPElB
+	 U54nnfXhF1lcGNjTwLWO99lpyjEBF55HRwCfQv92PGk7pTQ8k8PPnqHdT47hRVbS7ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798106859;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=khlxQikxQ/sxP5Rj418bw5fmA7ZwDJIeYSS/7MjTlPA=;
-	b=gJIxiYSFD0FDbKTOJ1PSRzXHGOOYTvls0xDYrOAOPyFhrMcxOg40lmXS2hMI5rz9LeuJ
-	 dlJVF1FqAkh4VbW1+p0iLLkBvKz2LUWYuqdxjiYLVWpZZUAxzEHmzh+JBflajKVGWUlLo
-	 LzyUO0fTsVIk6WaZzKi0H9CLhAR4UDIJlHRQ5ST53gJAD+WKnsJPMB6GcvCuCpkFVIh9z
-	 gAzC2Ev/zhJg1V1PyW26TKMxk2dC7GwGF7iFKcLp8s3jdeHA58xLys0pZAU+jNG4K+JPm
-	 00VPBqU5w0CjfT8tFLHtlyW7FJHsq/4FilmJsDOjj470ZrI2TB8WyKEOzdxeAeyA7LA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QIvNJopQOlGEt8W7bvlGaYHVhRZgPa/cBfkolvDN4DA=;
+	b=Lm/wt4xUe3uZFYyMsnqjQmyso+VWnT62KgwI15FL8pwbmTt7XjMICVNxoug5FyQwHYWf
+	 DoaYBG7BT8h+CNLpq2GAjOfE+5O/Z4v/1dbKV78OWMb9lanxrELmBV6hzr0oVhZ9o6q3W
+	 RK+qRKp1maXmkZMWXW2NyA3icjVRMWdUPA4yhK1Xr6u6aYKH0YCOXt3BICJjTTffS2ilw
+	 wvQAW+aDAjH3Un74Q+d1sCWnEJUJW6CbghihNhbM4vA4eSEF1pFHKhejQKjEvhJDZB/Aw
+	 9iTBkv7wP11pHQhDmOWzgb470mdaH7Xtc84WIMyTzyIGiXgBsklXHpZLZUGxADyVp+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzpppVpj;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHPpm4Q;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD91606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 10:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD91606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A923606A31F
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 10:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A923606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzpppVpj
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so25928035e9.2
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 02:07:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHPpm4Q
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so18730785e9.3
+        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 02:07:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798106857; x=1798711657; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=khlxQikxQ/sxP5Rj418bw5fmA7ZwDJIeYSS/7MjTlPA=;
-        b=vzpppVpjufjz1ltg5YZQjBfmR2IMKsT656xLRX73gYgtnCAFdPwoc+ts4mJ5rv+qv9
-         AI8SUBc2qc2sJNZy2D8hyqlhaCPnN2YRtF39L0NmVFxbwLGumXOiVtt925r8hVZVkG1y
-         ffMDLcuc6S0lGx4w9PjdXzmY+ITSKIh3CDdS27CH9wdW/uLy+chq87/qz6Sjbd83QNKC
-         r4mfKR3Ojs273/rpcbnfO+zM4LlCSKUi7bgT7edR6hjNtQZt9lcmh6iPtYso4B20w9+d
-         rhs0t+VNswLqkqHXHj+qVCLf13ye2PnsUk7fG9RdAj+ahJBf+3FO/eZKswqJypImBiug
-         kQmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106857; x=1798711657;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798106858; x=1798711658; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=khlxQikxQ/sxP5Rj418bw5fmA7ZwDJIeYSS/7MjTlPA=;
-        b=PAeSaFdgpQwFf7NnEpWErwI1niC/nLFwF4fR/86L6xclhYBVlgdCziKpIlO7/gZWsk
-         uqwFJyqYgRPfYWWNRLVx/HNwG/cSA24//MjuCQUzQHh0iqKPDVQgW8hEpQK6h4w/fYiz
-         SpbvpilR6CE1rjjBtgnn6Qr9rAVZ13DLqbvQ00Um/hrKpw5K60+JWa435kY/fAO/e4Kp
-         ToirZjS1EvB/q6Fz2yzO8q6Jt6X46VLn+fqQzrAfvYeGdt78x7xf1T2UjkYwdFK0XkoQ
-         vyf0IfSXPttHThsR1JLlVrk/41h0Kq/n9fYRI4zijwBQqUuzSMiWXczfDfFkLRqPVZz5
-         WDDw==
-X-Gm-Message-State: AB4q+uG39/XfYviP0mppQp2ArMt2GG+98dQG7LVC5X+vQukuRpbhYvSh
-	ubYohvRypIg4ywJ83rLYvMQ81sUHCci25jDYLUPomgfsVOqKKW/f9ZopFbUZSLKA
-X-Gm-Gg: AZFdTZdeyeI+o9J7KlXho8Su5aOnoic8byMEKVlvhe8yax4fNU7AHgypGOtMAhISVDV
-	mS3oS3/jduDUSz7jDmfgG/NfsuT1J/vjfTyReFVDzxGs5OYOjfw+1yJblgALY+DxHSeYWhJV+Cw
-	VnO2HUrjVBWVZrxNr4W7R3bTn6MYOJGCg6DZw/dCviPSCzl+gek6qRUJz04L4eoyUz1ugEp5ufC
-	Mjznglsn8sEB8NpzWZPdkz+Fxy+uZNNE+gz61IIS9VqMP3f54PKhrSmGMCiNvI6bJRXR3oTfjWB
-	3jToSLjRGODaEuxgVbrw7LfzCbXBCh/aCGj6zscx+68A28BBORjZp72300yeStWKMX3pnvWAM8W
-	vJ0Odc8lD6giiMWS8O6W9ySYit16OIQ7xw9KZx1O9vfKdazaM1poDdnnkOhZbddlrhu+aX7bz+n
-	eu8upPS66QdfOntRaXW+rATJ/3+MnR68nLjPvQmP10xfcveQxb0OsEB/keeMxTAHU99W+7MTuOv
-	R7SyCFJBOXKAqqy/u+n/OG4HIjIKOMln8JMZ7YGjTvkwQKmefEC+E6pmbH0oZancbHcQ9NZXFzw
-	2OQIdfn0TOTJGbfs0zFyB9JYNufs9uVPnMDmcTD2CafIhZkp/G8i5KQCLQjgxIiCLdNqbyWxkx1
-	lGsvkQqz4fjy9tXzVQf0pdR34zeyuWanQ4Zih+7IL/w==
-X-Received: by 2002:a05:600c:1989:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdcf8aae73mr133665675e9.14.1798106857266;
+        bh=QIvNJopQOlGEt8W7bvlGaYHVhRZgPa/cBfkolvDN4DA=;
+        b=emHPpm4Q3kA2dkCqih0ik7E4fqPWOiVh0EXhbOLV4VJHOufJ5FGSMx2aPPsbY1wsSH
+         7liVe3xSnktNh2fAwiHSi+4NgXrreM1lsppvmUb0TDqhNDlZEMV5Br5R1sbYy3IARiPn
+         Fy5/POOwZrq6Zv2i3UkkDBAusjaTJme97NGtzIgD6oxaQEi4Fq+3FqHBZC0VJPWbQWce
+         NuSzqILrCwmcyrNMTjhoEPKGxQtX7fAKZFvXldMBSwwG3aexrX7U1guhH1vzHyYpOwvl
+         mL4InSM1sb57VzN1pu+tQx9KZfyTv2DKspm5YwRWz+/99GmIkZPeUkK/WNCE0MHn0+4L
+         Wjyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798106858; x=1798711658;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QIvNJopQOlGEt8W7bvlGaYHVhRZgPa/cBfkolvDN4DA=;
+        b=sMDAtxhI2Dq1rIoCqhFTOg7MUoLWK4YW4MVo8477SC03cgO8XTT6hpY//ilELVDBaD
+         mczwwBdxlSwxyz9vU78emYKVL8RRMtLYEZp+y5B/7Irndivs5UUa0+yfujUzQ1Gbir6D
+         WAsxcmgokw6b/dO8hKIqUAG7v9KJM9YxYTJNDWX8bhiHYAcqG5NYkfoLhOCkojuqt813
+         L3xrMAOkZ335NmtxuXZeYaudSEhqFLOz71PklIbomzPHl3c7c7rIZf4HwQgGiZbo9yzD
+         Pz/xE6oDD5afKWvqvL2v18tjnzuoFdDHWkFYSl6nwGKJbiIe7sAuqIhWhTJ+C0OdDRqv
+         9A1Q==
+X-Gm-Message-State: AB4q+uGKYaVVwCG+gvY582mCBIZ138ZgnVLO520Lq01QI9gUz8QrbScN
+	GSwfyVTGu62YgUW/Ps2QkX0Ddz+kVGDLn94vXpjAOFzqsfot4y6qMclNf3jHxU4W
+X-Gm-Gg: AZFdTZf7qgFy94RGx8FPQgbZA3y/mR+kA/VI8Km09PVOEf4Uxph/dyFg2MOyloHzaC+
+	b7BukTMxpDQ9Lm3nf5qunCyHi63P09kMA6pEiL+My3htKM+LOFTqwBUlvyyh5n5flk7dfS94XZ6
+	Awb4dtgGoxRaySW8fgI7Z3jR5f/tHj6+47OZCNOuQqvXrF7ZHJ+mVEQEp9th22YuVQV2rjp70ve
+	KOCNgs0JjT+9jaI6qbAe3OSmKq72Yi78j+471iNP/ipjjllpg6MJuBZwIOQNCx/iXVr3Ljn5Qjl
+	S4rd82V0te9+aFiDvWqt57oVnGyDPmWHTcPKMxTekDn8tB1L+d+VsewB+K/dP8fYBgwyNe/jF1S
+	vr1d8VufHI4gzwHcUUAXR7GA6DVp2l9F0ICvI0dURGhGdLXW+/PmKZ032LdcHCgnanGsKWZ4qiS
+	sJWZpwU5B2WzfAqYTYGEclCwA78LQqhVKCJniG598UOzqBVOl+hjOIGJG4vFV85l79QDvLtiGqd
+	Zb8pooOPGa48kw3q/7gxHJ9FHwJ5L2pvuBL2O/0/mRDvYPuOGD3qMuJzyv7HwQxaj5MFKyP5C0R
+	rk6kd2CREBxd6Z0p5Sb1hTueCZU3eEDcc9DjJT6CqvTGJczmg/NG+w4JSzSUYB0MdOrCie0nGcS
+	gQYi/z2PlFPkXvQGGQEHU0i8NTMOIr5tqSVPaKsAU0g==
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr124691025e9.3.1798106857858;
         Thu, 24 Dec 2026 02:07:37 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db19:9600:ee97:63eb:5889:7703])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm459496055e9.3.2026.12.24.02.07.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm459496055e9.3.2026.12.24.02.07.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:07:36 -0800 (PST)
+        Thu, 24 Dec 2026 02:07:37 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
 To: linux-btrfs@vger.kernel.org
 Cc: Qu Wenruo <wqu@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>
-Subject: [PATCH v3 0/4] btrfs: raid56: read less for rebuilds
-Date: Thu, 24 Dec 2026 11:07:31 +0100
-Message-ID: <20261224100735.564359-1-caberliner@gmail.com>
+Subject: [PATCH v3 1/4] btrfs: raid56: do not repair data reads in rmw_workers
+Date: Thu, 24 Dec 2026 11:07:32 +0100
+Message-ID: <20261224100735.564359-2-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261224100735.564359-1-caberliner@gmail.com>
+References: <20261224100735.564359-1-caberliner@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -96,131 +100,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a raid5/6 data read fails, the repair code asks for each block on its
-own, and each of these single block requests reads the whole full stripe
-from the remaining devices.
+btrfs_raid56_end_io() runs in a worker of rmw_workers and calls
+btrfs_check_read_bio() there. If the rebuilt data is bad, the repair code
+submits a read of the next mirror, and btrfs_lookup_bio_sums() may have to
+read a csum tree block for it.
 
-Patch 1 fixes a hang of data reads if a csum tree block needs a rebuild too.
-Patch 2 only reads the vertical stripes that are needed, as suggested by Qu.
-Patch 3 lets the read repair also retry the mirror that failed first.
-Patch 4 rebuilds reads from a missing device in one go. After patch 2 this
-does not save any data, but a lot of read requests.
+If that tree block needs a rebuild too, the rebuild is queued to
+rmw_workers. When all of these workers are waiting for such a tree block,
+it never runs and the reads hang.
 
-Reading 512M in 4 large files and 52M in 2000 small files, 3 old hard disks
-(ATA, 4G to 153G) passed through to a VM, data raid5, metadata raid1c3,
-first device missing, median of 3 or 4 runs:
+This can happen with raid6 data and raid5/6 metadata, as mirror 3 is tried
+after the first rebuild. I can reproduce it with one device missing, bad
+data on another one and the page cache dropped in a loop.
 
-                         base   patch 1+2   patch 1-4
-  large files, read     5802M        683M        683M
-               I/Os     90060       90206        7450
-               time      677s        408s         59s
-  small files, read      581M         69M         69M
-               I/Os     10222       10342        3284
-               time       78s         14s         11s
+With raid5 data there is no other mirror left, but the last patch of this
+series starts with a rebuild and would add that case.
 
-With the third device missing the large files take 344s, 260s and 27s.
-With all devices present they take 29s with all three kernels. The last
-column was measured with v2, the path without read errors is the same.
+Fix it by handing over the finished read to endio_workers, like
+btrfs_simple_end_io() does for all other profiles.
 
-For raid6 with 4 devices and one missing, reading 400M in large files
-(virtual disks, so without times):
+Fixes: 7609afac6775 ("btrfs: handle checksum validation and repair at the storage layer")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+---
+ fs/btrfs/bio.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-                         base   patch 1+2   patch 1-4
-  read                  5100M        600M        600M
-  I/Os                  78600       79300        6300
-
-Unreadable 4K blocks when reading a 24M file (buffered, 6144 blocks), 0 to 2
-unreadable sectors per full stripe (dm-dust), mean of 3 runs and of each
-device missing:
-
-                                 base   patch 1+2   patch 1-4
-  raid5, all devices present      229         149           0
-  raid5, one missing             1271         248         248
-  raid6, one missing              449         203           0
-
-With a missing raid5 device, a second bad block in the same vertical stripe
-is lost, 171 blocks on average. Direct 4K reads fail for exactly these
-blocks. Buffered reads also fail for some blocks next to them.
-
-With raid1 and raid10 and a different unreadable block on each copy, 383 of
-384 direct 64K reads fail without patch 3 and none with it.
-
-No new failures in the fstests groups raid, replace, scrub and read_repair
-(77 tests, one run each). btrfs/282 fails with and without this series.
-New tests for patch 2 and 3 are sent separately.
-
-The amount of data can be checked with this script. It shows 4533 MiB for
-the base and 533 MiB with patch 2:
-
-#!/bin/bash
-# Read a 400M file from a raid5 with one missing device and show how much is
-# read from the remaining devices. Needs root and about 1G of free space in
-# $TMPDIR (default /tmp). Only uses its own loop devices.
-set -e
-dir=$(mktemp -d)
-mkdir $dir/mnt
-cleanup() {
-	umount $dir/mnt 2>/dev/null || true
-	for d in $dev1 $dev2 $dev3; do losetup -d $d 2>/dev/null || true; done
-	rm -rf --one-file-system $dir
-}
-trap cleanup EXIT
-
-truncate -s 1G $dir/1 $dir/2 $dir/3
-dev1=$(losetup -f --show $dir/1)
-dev2=$(losetup -f --show $dir/2)
-dev3=$(losetup -f --show $dir/3)
-mkfs.btrfs -q -f -d raid5 -m raid1c3 $dev1 $dev2 $dev3
-mount $dev1 $dir/mnt
-dd if=/dev/urandom of=$dir/mnt/file bs=1M count=400 status=none
-umount $dir/mnt
-
-# Remove the first device
-losetup -d $dev1
-dev1=
-btrfs device scan --forget
-btrfs device scan $dev2 $dev3 >/dev/null
-mount -o degraded,ro $dev2 $dir/mnt
-
-sectors_read() {
-	awk -v a=${dev2#/dev/} -v b=${dev3#/dev/} \
-		'$3 == a || $3 == b { s += $6 } END { print s }' /proc/diskstats
-}
-before=$(sectors_read)
-cat $dir/mnt/file >/dev/null
-after=$(sectors_read)
-echo "file: 400 MiB, read from devices: $(((after - before) / 2048)) MiB"
-
-Changes since v2:
-- patch 1, 2: add Reviewed-by, no other changes
-- patch 3: new
-- patch 4 (was 3): report the real mirror number
-- patch 4: skip the reads of copy_remapped_data_io()
-- patch 4: update the commit message, it saves read requests
-
-Changes since v1:
-- new patches 1 and 2
-- patch 4: only for data block groups, not for reads redirected by the
-  remap tree
-- patch 4: also check BTRFS_DEV_STATE_MISSING
-
-v2: https://lore.kernel.org/linux-btrfs/20261223201201.1496716-1-caberliner@gmail.com/
-v1: https://lore.kernel.org/linux-btrfs/20261222102239.289467-1-caberliner@gmail.com/
-
-Christoph Berliner (4):
-  btrfs: raid56: do not repair data reads in rmw_workers
-  btrfs: raid56: only rebuild the vertical stripes covered by the read
-  btrfs: retry the failed mirror for each block in the read repair
-  btrfs: raid56: rebuild reads from a missing device in one go
-
- fs/btrfs/bio.c     | 36 +++++++++++++++++++++++++++++-------
- fs/btrfs/raid56.c  | 25 +++++++++++++++----------
- fs/btrfs/volumes.c | 42 ++++++++++++++++++++++++++++++++++++++++++
- fs/btrfs/volumes.h |  2 ++
- 4 files changed, 88 insertions(+), 17 deletions(-)
-
-
-base-commit: fbedd949320b4a18845522c7d594abe4f3c7e80f
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index c715c452ab9..456ece68ef7 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -396,18 +396,27 @@ static void btrfs_raid56_end_io(struct bio *bio)
+ {
+ 	struct btrfs_io_context *bioc = bio->bi_private;
+ 	struct btrfs_bio *bbio = btrfs_bio(bio);
++	struct btrfs_fs_info *fs_info = bioc->fs_info;
+ 
+ 	/* RAID56 endio is always handled in workqueue. */
+ 	ASSERT(in_task());
+ 
+-	btrfs_bio_counter_dec(bioc->fs_info);
++	btrfs_bio_counter_dec(fs_info);
+ 	bbio->mirror_num = bioc->mirror_num;
+-	if (bio_op(bio) == REQ_OP_READ && is_data_inode(bbio->inode))
+-		btrfs_check_read_bio(bbio, NULL);
+-	else
+-		btrfs_bio_end_io(bbio, bbio->bio.bi_status);
+-
+ 	btrfs_put_bioc(bioc);
++
++	if (bio_op(bio) == REQ_OP_READ && is_data_inode(bbio->inode)) {
++		/*
++		 * We are in a worker of rmw_workers. A repair may have to read
++		 * metadata for the checksum lookup, and that may need a rebuild
++		 * by another of these workers. Do not wait for that here.
++		 */
++		bio->bi_private = NULL;
++		INIT_WORK(&bbio->end_io_work, simple_end_io_work);
++		queue_work(btrfs_end_io_wq(fs_info, bio), &bbio->end_io_work);
++		return;
++	}
++	btrfs_bio_end_io(bbio, bbio->bio.bi_status);
+ }
+ 
+ static void orig_write_end_io_work(struct work_struct *work)
 -- 
 2.98.0
 

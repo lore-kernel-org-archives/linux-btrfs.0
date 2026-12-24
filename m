@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119212;
-	b=CLzzUHT1reYr+pc6ar+CncSJWykE9HlCeurEbX+shR94RuWBMPPUzeQgn0xqhaiBroLK
-	 NAt0MtUu5pwBehL7D22fdmf+VqXaqpe7ym21STHspKCZZ/0vOQgdqvzurJ4GQusN7mBO/
-	 B+d1xED7O2okGx2uwTFpc0e9rx5L6DKSpULAkbBii8lieKimbVmhlzuptFFe/hHeV7Clr
-	 KoJ44q5lXGQ+t9HhTi2XeRFMjHbz99cYHD+DZ3ZiLD7Lvj0qNMsM9vO7QSVK6bR8zOk1c
-	 afb8Z5G9ijm1zMKLSgUxLvBSPcY/VVfyTtdiwQKGTypMmx3L/4PZhAQkS3NmCcG4gRw==
+	t=1798119924;
+	b=qbfD/FFmVmc6QDMzHqZzd2nXPz/MwRkHaOkk4+hmQ7nLFbXqynYZOIYcSKt6W4lzEhfl
+	 OPADTSggfK2KNUurC4AhcRddcurWG3+5e9gvw7FzmJDnSdbR5uD5wzrl3vL6LLtiyeA7m
+	 MEBiGWoLAbFs69ojZZl+c2e2lUTTjCs6N3kuZM6SFC2PBm5yHQ7w2kHhVMdXjeEbEnZwL
+	 5v3dM2yBq+QKM2iorwsGvC/U4dIoPwyUi5t5M/c0Ct3ev1zo6TC3ePW8dLvWG5xqxZlmt
+	 YFS/H2lhIoVKksf3FQOFxz2Yky1Ec3E6GTeI9eRv4zPZPtsJmNlu6ayC36Mu98L6dVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wX39rNNY8AGOC9Trl4G/v6hqP+Rp38EAiI6ZaAsxtko=;
-	b=yPBBach0M1k1Nnmq4UNqdRct7VKouzjdr4fnWS7H8GIWqsUInBzXhzWV8xsgTvAu6J2z
-	 +7reh/sKfGNb729hmO59uJiUtkFBUqTYtAnsMjkdESgGsZvAOfVxZiqUYpSJKhf9wqlbn
-	 pSkLUjve457W8eeSDzO/QlPlWrM0P+d/kiBCg884vv0vB/r1MWIDX2ikZgChX3Aw7pYQA
-	 /fIIXo43VRnciOLewyD5pg693NarPFe3enN8uMtsq41IuCon50N3J2dRiviVNGrpBYYau
-	 wgVJr/WYVDF7nIASF4vHlriSF6/kNFfmI6eDivLQ380bsnkSfqEIePO0hGppcIje0Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119924;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
+	b=D234k/2oCYunhyekosCL4nrpNfNHBrbYkeyVvsOPHRYDaO9nFaYuWbQlJOJQJe71se2P
+	 //vcwDXPphFELtC0bN2EYUTkzT8/I86KlGYHP0gwFBs1SuMapDQy5SprMroZcGmrDxBAz
+	 fGlt6mlO+roRtqOcAmwUxRR/Nq3K7UcwgdEaFAgFqssxidUbXaJesEpBr0DfMnq6bd4+z
+	 xFv/738CmbzsnWVH2R6/XVet/rUzI8On4jUm94f/LQvbn3EjtNSy1pd9H0hCZ6RjfUpy2
+	 NdFls+ACR9JEmv8UYfzr8GECEOz/L+Yb/dD5oaHyPdhv1B1BAoZMtHs0TiYSld3+EhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ilwjc9k0;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7AA606A324
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA7AA606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9625D606A321
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ilwjc9k0
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525b413cceso473776966b.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 05:33:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119210; x=1798724010; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wX39rNNY8AGOC9Trl4G/v6hqP+Rp38EAiI6ZaAsxtko=;
-        b=Ilwjc9k0fGNOAWbvCBWzO0TVB0exj9GhXnKb+neijHP28x79coatTsQUjtPZ/6lzec
-         O2ZERKImemtJcFplvA+ajwHuUPbml5L3FmpL637dzzYwL4iBLIS07PXYh3ghpCd5exkm
-         SAHkNbgZadoWD3xZOV2vKgxv3U5CHYljogAYwv8OIVL/rr/c+p62x5FcvkWfYAcmm6VX
-         OjI0UVortvsQYP36M9+DEgf+WQouqDKM27YmB7hY7m5wPpCJbnpQYypkfGwL+8RYVRhT
-         TDHVl5zgFgt20cWfPv7EIzpmnarsBKd2AsXXRHYvi0x9UI1JJOpDX5cZm9cqovJzrd8d
-         hrhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119210; x=1798724010;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wX39rNNY8AGOC9Trl4G/v6hqP+Rp38EAiI6ZaAsxtko=;
-        b=X+dsJywl3zxOfXsMFiXtAY+FQYtmwa1RqPxh6cHn94/GiyvlumrYFYQWGfhS94VRia
-         DxPDC00csZCKnQrZ9fRqFXqFfDeDvJbw71E7t2e31H9+4Erx1kbUr6FfCQ+Ba5PcMmsQ
-         8hczjtqlsKqV8cTZvnYVsxSp8vdrlxCvCh2AN5ifxAOxxQ+NIqh5S4Bymh8BbODBIRSy
-         HWl2ElbIkS4MgHKHi9kBebsO77Icqaj5d6kR/W93pCUvHpZ8KmdrMIl+K9BpX1W5EzyW
-         nqQslpQSFkrymfpMCBH7iEFP9yH54RoXHhEyO6SNsVh6+PC5OBd/DenpzNnzbcaWBKHZ
-         oPJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFduhaBHB4yYu0700lN5lhuoashzAv1V7fjCGAC0XLqtp4/iFtl2njNi/Ao9QC1sbIL+cAM3PqLTAVS6Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsgiZ4XlPZ2at9y1v/1vbH/tSS8qsP+oSCt1z332BgmjiY0zS6
-	qVZpGMqFJ27CiiHzSOI8NjeZVo4KlH//spiowmzE6ELyZOtoqgXd0W6zqRgFTvJDtik=
-X-Gm-Gg: AZFdTZfxTJOZ835ZZuWxOMuQQkCtxlEXxudD+cVFiiA4usT9Ta0wWp1dhtysCE3bLye
-	IYxYeUiUCV58wawUjtBiNCMwQkOw98ET2ffPx9wuU1/99dzAr9TNLHjO4MSUNysXsGY5/gK6pi1
-	zYp8nra4aryMkZx545LhsqCbi4eH0p6T2EunPTHL7ng1FMO/LSNVLm4FxYe4MsogYePIQNubUpj
-	mIoszued4mMKrkD/pOLgPe06EyJ3QugcjetJgMiSsesknDPdsd6j2eTN0QXtPfuGjFNPGyocA4+
-	I9GCQrvKv6qokz1PV2WCGdVL3l/PTCIpwXaOST/2L1996mvagS790z/H5SKDRx+00PwZ6LQiM75
-	8Dl1qiPOJHDL1Rx62o2iCLznmQLmecIIMlpupDL9uxkpmBhYhaoDoZOESBQ+oemEsxwrmMFm0pN
-	vLAyp3XKSlXdmbrTwRF+3OP0YjgGHkgNr7Wg7D2CThY21KWGbpnPxSjYTnC2CABFVXuzmWS7Y/0
-	CjrbXMJ4KN11QAYvv90E/fDAyYsL4JNvWYjouHfxP93KMqCo7P9BA9mmbdeqyBG+w6mNeynuZ62
-	DaUzY5lmMMPJlH0bPfqiiAT8Pckqyj0tQs8E4i9LWT0PpHeDW2isooaLvXM=
-X-Received: by 2002:a17:906:c10b:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c59ea80ccafmr571188466b.28.1798119210185;
-        Thu, 24 Dec 2026 05:33:30 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:799:3a1:9700:2307:de8e:a814:88ab])
-        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a5f292csm442500566b.31.2026.12.24.05.33.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:33:29 -0800 (PST)
-Sender: Torstein Eide <torsteine@gmail.com>
-From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Thu, 24 Dec 2026 14:33:22 +0100
-Subject: [PATCH v3 5/5] btrfs: scrub: copy free sectors of raid56 data
- stripes on dev-replace
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 232131F000DB
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798119924;
+	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QTJlO2KiOgieMc3J0q6XJFdCQPCSklWtTkWtD9K76WCuMEPag35RFywOS6ALbMHuv
+	 t6v9LWMo5gGWywqUd1ImFwAyg0UfB8mq7go2kH2GzH1gLV6WdZsKm3kFKJwV08TdYo
+	 jrD74QfYe/Sk71nk6uDurfGSCBA4R4sIyXYvwTAP1w9c2LRQeGZDJ0bDEhaytQ1VXO
+	 4lvsH0eitMVf5K+ytmWQy/KqGtgLlObOCcteCXVpwmcVpu7UeR2e7iqngfSuQ+G+WX
+	 yMC/9IGRAtKRpJgYsvjdFBBaD7lC756FACZYL0QeWjwHYVGCCAlPMlw2vSitVm3eGr
+	 wtrdGVixhCjsQ==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so1966102e87.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 05:45:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGIMtsRDTkK0MygYzCzOQVOo75ur1J+YmF4PFshvQb0RyM/7UEQQ5WI60XKlAyVFhe+vI40ne+vtbf1Eg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF24v6964+aktlHJJ2fz5IU8NPRMglt+TecmO7QH5MX6WxF7uwm
+	4RYxqQexVx144W2YxX0nJ/pRrr2Oka9jGNQFaunDh/gK3G3rS42rKVkGov14w00er+bOaBBr+Bp
+	c0UtUwEfa5tv7LTVMECz/iUEb8TVfeDY=
+X-Received: by 2002:a05:6512:461c:b0:5c5:cb07:c977 with SMTP id
+ 2adb3069b0e04-5c5cb07cbf3mr977699e87.59.1798119922395; Thu, 24 Dec 2026
+ 05:45:22 -0800 (PST)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -94,198 +59,323 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-btrfs-raid56-replace-parity-v3-5-0eb557702f85@gmail.com>
-References: <20261224-btrfs-raid56-replace-parity-v3-0-0eb557702f85@gmail.com>
-In-Reply-To: <20261224-btrfs-raid56-replace-parity-v3-0-0eb557702f85@gmail.com>
-To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
-Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>, 
- linux-btrfs@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798119200; l=6995;
- i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=O1AZsdrEUKPq3OS3/o56OxnslC1OwBFCKzqtWyuHuNg=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
- +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QFzC5YdFZfnALRmTsdPRosqObOFsZD2BMSIlgv49ho1qxH3uoX1PCFY2FAKrOC0Srcz0rX7YFP0
- VIHq+GlN2xwQ=
-X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
- fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
+References: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn> <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
+In-Reply-To: <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Thu, 24 Dec 2026 13:44:46 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7BsSL-ZKMysqprb_0Y9BdjOUJ1rXYfketPm55cY-PC3L5e1QSgwKd98Y
+Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
+Subject: Re: [PATCH v2] btrfs: keep relocation data inode alive with reloc control
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Cc: dsterba@suse.com, mason@kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com, 
+	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-[PROBLEM]
-After a RAID56 dev-replace, P/Q can be wrong. If another device fails
-later, live data is rebuilt wrong.
+On Thu, Dec 24, 2026 at 5:14=E2=80=AFAM Haoli Zhang
+<26031212468@stu.xidian.edu.cn> wrote:
+>
+> The relocation data inode is used by concurrent COW paths through the
+> reloc_control. On an error path, btrfs_relocate_block_group() can reach
+> cleanup while a COW path still holds a reference to the reloc_control,
+> allowing the inode to be freed while it is still in use.
+>
+> Wait for existing reloc_control users to finish before dropping the data
+> inode. Serialize reference drops and completion notification so the last
+> user does not access the reloc_control after waking the owner. Keep
+> relocation active until the synchronous inode cleanup is complete.
+>
+> Also protect relocation-root lookups and snapshot preparation with
+> reloc_control references. Grab a relocation root while holding the mappin=
+g
+> lock, and pass the held reloc_control reference to the root-update helper=
+.
+> The transaction-side check only samples whether relocation is active, so
+> mark that lockless pointer read explicitly.
+>
+> Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure =
+with concurrent COW")
+> Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dc435d32981ccbda358da
+> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+> ---
+>  fs/btrfs/relocation.c  | 103 +++++++++++++++++++++++++++++++++++++------=
+-----
+>  fs/btrfs/transaction.c |   3 +
+>  2 files changed, 81 insertions(+), 25 deletions(-)
 
-[CAUSE]
-Dev-replace copies only the sectors that have an extent. P/Q cover all
-sectors of the full stripe, the free ones too.
+This is way too complex for a rather simple problem.
 
-[FIX]
-Copy the whole data stripe if any data stripe of its full stripe has an
-extent. Still skip a full stripe without extents, as its P/Q protect no
-data.
+AI can be an amazing tool to speed up development, code understanding
+and review, but please, don't just send out the first thing the AI
+gives you.
+Sometimes the output is insanely complex and long, and sometimes it's
+even buggy.
 
-If the first read of a free sector fails, accept a rebuild without an IO
-error, as there is no checksum to verify. Do not write such a sector back
-to the source.
+Here is a much simpler approach that does the job:
 
-If a free sector cannot be read or rebuilt, warn and continue. All live
-data is still copied, but P/Q can be wrong for that sector.
+https://lore.kernel.org/linux-btrfs/5b6203ae928b15112a0ed761bfd94e0e7756678=
+0.1798118977.git.fdmanana@suse.com/
 
-The cost is the extra read and write of these free sectors.
+In the future, also please base the patch on the for-next branch in
+github, as Sashiko was not able to figure out what branch it applies
+to:
 
-Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
-Reported-by: Christoph Berliner <caberliner@gmail.com>
-Closes: https://lore.kernel.org/r/20261220181209.1017054-1-caberliner@gmail.com/
-Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
----
- fs/btrfs/scrub.c | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 71 insertions(+), 7 deletions(-)
+https://sashiko.dev/#/patchset/20261224051348.169473-1-26031212468%40stu.xi=
+dian.edu.cn
 
-diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index daa4b3a6bf8e..d6448393f038 100644
---- a/fs/btrfs/scrub.c
-+++ b/fs/btrfs/scrub.c
-@@ -795,14 +795,16 @@ static void scrub_verify_one_sector(struct scrub_stripe *stripe, int sector_nr)
- 
- 	ASSERT(sector_nr >= 0 && sector_nr < stripe->nr_sectors);
- 
--	/* Sector not utilized, skip it. */
--	if (!scrub_bitmap_test_bit_has_extent(stripe, sector_nr))
--		return;
--
- 	/* IO error, no need to check. */
- 	if (scrub_bitmap_test_bit_io_error(stripe, sector_nr))
- 		return;
- 
-+	/* Sector not utilized, a read without IO error is all we can check. */
-+	if (!scrub_bitmap_test_bit_has_extent(stripe, sector_nr)) {
-+		scrub_bitmap_clear_bit_error(stripe, sector_nr);
-+		return;
-+	}
-+
- 	/* Metadata, verify the full tree block. */
- 	if (scrub_bitmap_test_bit_is_metadata(stripe, sector_nr)) {
- 		/*
-@@ -1194,6 +1196,7 @@ static void scrub_stripe_read_repair_worker(struct work_struct *work)
- 	struct scrub_error_records errors = { 0 };
- 	int num_copies = btrfs_num_copies(fs_info, stripe->bg->start,
- 					  stripe->bg->length);
-+	unsigned long has_extent;
- 	unsigned long repaired;
- 	unsigned long error;
- 	int mirror;
-@@ -1263,6 +1266,9 @@ static void scrub_stripe_read_repair_worker(struct work_struct *work)
- 	 */
- 	bitmap_andnot(&repaired, &errors.init_error_bitmap, &error,
- 		      stripe->nr_sectors);
-+	/* Free sectors may be in use by the running transaction. */
-+	has_extent = scrub_bitmap_read_has_extent(stripe);
-+	bitmap_and(&repaired, &repaired, &has_extent, stripe->nr_sectors);
- 	if (!sctx->readonly && !bitmap_empty(&repaired, stripe->nr_sectors)) {
- 		if (btrfs_is_zoned(fs_info)) {
- 			btrfs_repair_one_zone(fs_info, sctx->stripes[0].bg->start);
-@@ -1370,8 +1376,10 @@ static void scrub_write_sectors(struct scrub_ctx *sctx, struct scrub_stripe *str
- 		scrub_stripe_get_io(stripe);
- 
- 	for_each_set_bit(sector_nr, &write_bitmap, stripe->nr_sectors) {
--		/* We should only writeback sectors covered by an extent. */
--		ASSERT(scrub_bitmap_test_bit_has_extent(stripe, sector_nr));
-+		/* Only RAID56 dev-replace writes sectors without an extent. */
-+		ASSERT(scrub_bitmap_test_bit_has_extent(stripe, sector_nr) ||
-+		       (dev_replace &&
-+			(stripe->bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK)));
- 
- 		/* Cannot merge with previous sector, submit the current one. */
- 		if (bbio && sector_nr && !test_bit(sector_nr - 1, &write_bitmap)) {
-@@ -2025,6 +2033,7 @@ static int flush_scrub_stripes(struct scrub_ctx *sctx)
- 		}
- 		for (int i = 0; i < nr_stripes; i++) {
- 			unsigned long good;
-+			unsigned long skipped;
- 			unsigned long has_extent;
- 			unsigned long error;
- 
-@@ -2034,7 +2043,20 @@ static int flush_scrub_stripes(struct scrub_ctx *sctx)
- 
- 			has_extent = scrub_bitmap_read_has_extent(stripe);
- 			error = scrub_bitmap_read_error(stripe);
--			bitmap_andnot(&good, &has_extent, &error, stripe->nr_sectors);
-+			good = has_extent;
-+			/* P/Q also cover the sectors without an extent. */
-+			if (stripe->bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK)
-+				bitmap_set(&good, 0, stripe_length(stripe) >>
-+						     fs_info->sectorsize_bits);
-+			/* Errors in extents are already reported. */
-+			bitmap_andnot(&skipped, &good, &has_extent, stripe->nr_sectors);
-+			bitmap_and(&skipped, &skipped, &error, stripe->nr_sectors);
-+			if (unlikely(!bitmap_empty(&skipped, stripe->nr_sectors)))
-+				btrfs_warn_rl(fs_info,
-+					      "scrub: cannot read free sectors %*pbl of stripe %llu, P/Q may be wrong on the replace target",
-+					      stripe->nr_sectors, &skipped,
-+					      stripe->logical);
-+			bitmap_andnot(&good, &good, &error, stripe->nr_sectors);
- 			scrub_write_sectors(sctx, stripe, good, true);
- 		}
- 	}
-@@ -2059,6 +2081,44 @@ static void raid56_scrub_wait_endio(struct bio *bio)
- 	complete(bio->bi_private);
- }
- 
-+/*
-+ * Prepare a RAID56 data stripe without any extent for dev-replace.
-+ *
-+ * P/Q cover all data stripes of the full stripe, so the target needs this one
-+ * too if another data stripe has an extent.
-+ *
-+ * Return 0 if the stripe has to be copied, >0 if the full stripe has no extent
-+ * and <0 for error.
-+ */
-+static int fill_free_raid56_stripe(struct scrub_ctx *sctx,
-+				   struct btrfs_block_group *bg,
-+				   struct btrfs_device *dev, int mirror_num,
-+				   u64 logical, u64 physical,
-+				   struct scrub_stripe *stripe)
-+{
-+	u32 offset;
-+	int ret;
-+
-+	/* The last full stripe of an unaligned chunk can be incomplete. */
-+	if (logical >= btrfs_block_group_end(bg))
-+		return 1;
-+
-+	div_u64_rem(logical - bg->start, bg->full_stripe_len, &offset);
-+	ret = find_first_extent_item(btrfs_extent_root(sctx->fs_info, bg->start),
-+				     &sctx->extent_path, logical - offset,
-+				     bg->full_stripe_len);
-+	if (ret)
-+		return ret;
-+
-+	stripe->logical = logical;
-+	stripe->physical = physical;
-+	stripe->dev = dev;
-+	stripe->bg = bg;
-+	stripe->mirror_num = mirror_num;
-+	set_bit(SCRUB_STRIPE_FLAG_INITIALIZED, &stripe->state);
-+	return 0;
-+}
-+
- static int queue_scrub_stripe(struct scrub_ctx *sctx, struct btrfs_block_group *bg,
- 			      struct btrfs_device *dev, int mirror_num,
- 			      u64 logical, u32 length, u64 physical,
-@@ -2081,6 +2141,10 @@ static int queue_scrub_stripe(struct scrub_ctx *sctx, struct btrfs_block_group *
- 	ret = scrub_find_fill_first_stripe(bg, &sctx->extent_path,
- 					   &sctx->csum_path, dev, physical,
- 					   mirror_num, logical, length, stripe);
-+	if (ret > 0 && sctx->is_dev_replace &&
-+	    (bg->flags & BTRFS_BLOCK_GROUP_RAID56_MASK))
-+		ret = fill_free_raid56_stripe(sctx, bg, dev, mirror_num, logical,
-+					      physical, stripe);
- 	/* Either >0 as no more extents or <0 for error. */
- 	if (ret)
- 		return ret;
+Thanks.
 
--- 
-2.53.0
-
+>
+> Changes in v2:
+> - Replace the refcount wait with a lock and completion handshake.
+> - Protect remaining relocation-control lookups and acquire relocation-roo=
+t
+>   references while holding the mapping lock.
+> - Mark the transaction-side lockless relocation-state sample explicitly.
+>
+> diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+> index 630a7ad..bd6a40b 100644
+> --- a/fs/btrfs/relocation.c
+> +++ b/fs/btrfs/relocation.c
+> @@ -7,9 +7,11 @@
+>  #include <linux/pagemap.h>
+>  #include <linux/writeback.h>
+>  #include <linux/blkdev.h>
+> +#include <linux/completion.h>
+>  #include <linux/rbtree.h>
+>  #include <linux/slab.h>
+>  #include <linux/error-injection.h>
+> +#include <linux/spinlock.h>
+>  #include "ctree.h"
+>  #include "disk-io.h"
+>  #include "transaction.h"
+> @@ -180,6 +182,10 @@ struct reloc_control {
+>         bool found_file_extent;
+>
+>         refcount_t refs;
+> +       /* Serializes ref drops with the users_done notification. */
+> +       spinlock_t refs_lock;
+> +       struct completion users_done;
+> +       bool wait_for_users;
+>  };
+>
+>  static struct reloc_control *get_reloc_control(struct btrfs_fs_info *fs_=
+info)
+> @@ -211,23 +217,53 @@ static noinline_for_stack void free_reloc_roots(str=
+uct list_head *list)
+>
+>  static void put_reloc_control(struct reloc_control *rc)
+>  {
+> -       if (refcount_dec_and_test(&rc->refs)) {
+> -               struct mapping_node *node, *tmp;
+> +       struct mapping_node *node, *tmp;
+> +       unsigned long flags;
+> +       bool free_rc;
+> +
+> +       spin_lock_irqsave(&rc->refs_lock, flags);
+> +       free_rc =3D refcount_dec_and_test(&rc->refs);
+> +       if (!free_rc && rc->wait_for_users &&
+> +           refcount_read(&rc->refs) =3D=3D 1)
+> +               complete(&rc->users_done);
+> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
+> +
+> +       if (!free_rc)
+> +               return;
+>
+> -               if (rc->extent_root)
+> -                       ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D r=
+c);
+> +       if (rc->extent_root)
+> +               ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D rc);
+>
+> -               free_reloc_roots(&rc->reloc_roots);
+> -               rbtree_postorder_for_each_entry_safe(node, tmp,
+> -                                                    &rc->reloc_root_tree=
+.rb_root,
+> -                                                    rb_node)
+> -                       kfree(node);
+> +       free_reloc_roots(&rc->reloc_roots);
+> +       rbtree_postorder_for_each_entry_safe(node, tmp,
+> +                                            &rc->reloc_root_tree.rb_root=
+,
+> +                                            rb_node)
+> +               kfree(node);
+>
+> -               if (rc->block_group)
+> -                       btrfs_put_block_group(rc->block_group);
+> +       if (rc->block_group)
+> +               btrfs_put_block_group(rc->block_group);
+>
+> -               kfree(rc);
+> -       }
+> +       kfree(rc);
+> +}
+> +
+> +static void wait_reloc_control_users(struct reloc_control *rc)
+> +{
+> +       unsigned long flags;
+> +
+> +       spin_lock_irqsave(&rc->refs_lock, flags);
+> +       rc->wait_for_users =3D true;
+> +       if (refcount_read(&rc->refs) =3D=3D 1)
+> +               complete(&rc->users_done);
+> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
+> +
+> +       wait_for_completion(&rc->users_done);
+> +
+> +       /*
+> +        * The final user completes users_done while holding refs_lock. R=
+eacquire
+> +        * it to ensure that user has finished accessing @rc.
+> +        */
+> +       spin_lock_irqsave(&rc->refs_lock, flags);
+> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
+>  }
+>
+>  /* Helper to delete the 'address of tree root -> reloc tree' mapping. */
+> @@ -399,20 +435,24 @@ bool btrfs_should_ignore_reloc_root(const struct bt=
+rfs_root *root)
+>   */
+>  struct btrfs_root *find_reloc_root(struct btrfs_fs_info *fs_info, u64 by=
+tenr)
+>  {
+> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
+> +       struct reloc_control *rc =3D get_reloc_control(fs_info);
+>         struct rb_node *rb_node;
+>         struct mapping_node *node;
+>         struct btrfs_root *root =3D NULL;
+>
+> -       ASSERT(rc);
+> +       if (!rc)
+> +               return NULL;
+> +
+>         spin_lock(&rc->reloc_root_tree.lock);
+>         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root, bytenr=
+);
+>         if (rb_node) {
+>                 node =3D rb_entry(rb_node, struct mapping_node, rb_node);
+> -               root =3D node->data;
+> +               root =3D btrfs_grab_root(node->data);
+>         }
+>         spin_unlock(&rc->reloc_root_tree.lock);
+> -       return btrfs_grab_root(root);
+> +       put_reloc_control(rc);
+> +
+> +       return root;
+>  }
+>
+>  /*
+> @@ -601,12 +641,12 @@ static int __add_reloc_root(struct btrfs_root *root=
+, struct reloc_control *rc)
+>   * helper to update the 'address of tree root -> reloc tree'
+>   * mapping
+>   */
+> -static int __update_reloc_root(struct btrfs_root *root)
+> +static int __update_reloc_root(struct reloc_control *rc,
+> +                              struct btrfs_root *root)
+>  {
+>         struct btrfs_fs_info *fs_info =3D root->fs_info;
+>         struct rb_node *rb_node;
+>         struct mapping_node *node =3D NULL;
+> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
+>
+>         spin_lock(&rc->reloc_root_tree.lock);
+>         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root,
+> @@ -849,7 +889,8 @@ int btrfs_update_reloc_root(struct btrfs_trans_handle=
+ *trans,
+>         }
+>
+>         if (reloc_root->commit_root !=3D reloc_root->node) {
+> -               __update_reloc_root(reloc_root);
+> +               if (rc)
+> +                       __update_reloc_root(rc, reloc_root);
+>                 btrfs_set_root_node(root_item, reloc_root->node);
+>                 free_extent_buffer(reloc_root->commit_root);
+>                 reloc_root->commit_root =3D btrfs_root_node(reloc_root);
+> @@ -3947,6 +3988,8 @@ static struct reloc_control *alloc_reloc_control(st=
+ruct btrfs_fs_info *fs_info)
+>         btrfs_backref_init_cache(fs_info, &rc->backref_cache, true);
+>         rc->reloc_root_tree.rb_root =3D RB_ROOT;
+>         spin_lock_init(&rc->reloc_root_tree.lock);
+> +       spin_lock_init(&rc->refs_lock);
+> +       init_completion(&rc->users_done);
+>         btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE=
+_RELOC_BLOCKS);
+>         refcount_set(&rc->refs, 1);
+>
+> @@ -5561,8 +5604,15 @@ int btrfs_relocate_block_group(struct btrfs_fs_inf=
+o *fs_info, u64 group_start,
+>  out:
+>         if (ret && bg_is_ro)
+>                 btrfs_dec_block_group_ro(rc->block_group);
+> -       if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
+> +       if (rc->data_inode) {
+> +               /*
+> +                * The reloc_control is no longer published. Wait for exi=
+sting
+> +                * users to finish before dropping the inode used by COW =
+paths.
+> +                */
+> +               wait_reloc_control_users(rc);
+>                 iput(rc->data_inode);
+> +               rc->data_inode =3D NULL;
+> +       }
+>         btrfs_free_path(path);
+>         reloc_chunk_end(fs_info);
+>  out_put_rc:
+> @@ -5927,13 +5977,16 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pendin=
+g_snapshot *pending,
+>                               u64 *bytes_to_reserve)
+>  {
+>         struct btrfs_root *root =3D pending->root;
+> -       struct reloc_control *rc =3D root->fs_info->reloc_ctl;
+> +       struct reloc_control *rc =3D get_reloc_control(root->fs_info);
+>
+> -       if (!rc || !have_reloc_root(root))
+> +       if (!rc)
+>                 return;
+>
+> +       if (!have_reloc_root(root))
+> +               goto out;
+> +
+>         if (!rc->merge_reloc_tree)
+> -               return;
+> +               goto out;
+>
+>         root =3D root->reloc_root;
+>         BUG_ON(btrfs_root_refs(&root->root_item) =3D=3D 0);
+> @@ -5948,6 +6001,8 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pending_=
+snapshot *pending,
+>          * reserve extra space.
+>          */
+>         *bytes_to_reserve +=3D rc->nodes_relocated;
+> +out:
+> +       put_reloc_control(rc);
+>  }
+>
+>  /*
+> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+> --- a/fs/btrfs/transaction.c
+> +++ b/fs/btrfs/transaction.c
+> @@ -605,7 +605,8 @@ static inline bool need_reserve_reloc_root(struct btr=
+fs_root *root)
+>         struct btrfs_fs_info *fs_info =3D root->fs_info;
+>
+> -       if (!fs_info->reloc_ctl ||
+> +       /* This only tests whether relocation is active; it does not dere=
+ference it. */
+> +       if (!data_race(READ_ONCE(fs_info->reloc_ctl)) ||
+>             !test_bit(BTRFS_ROOT_SHAREABLE, &root->state) ||
+>             btrfs_root_id(root) =3D=3D BTRFS_TREE_RELOC_OBJECTID ||
+>             root->reloc_root)
+>                 return false;
+>
+>

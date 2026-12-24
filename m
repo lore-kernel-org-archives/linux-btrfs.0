@@ -1,52 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119055;
-	b=gzXdK/TMyptKXTZbI1Ur7lqStYJxUbC3GmC+z6DV6oYPiW44cuvn1VpNWI8cNNds6GMb
-	 mdNTpjgyJNFje9FYA335MWsrCAm7leTorao58x4QCkMihmCg+oHvQsrmj/13CXElJVo2I
-	 9MyBLLlV+eOPSmK8e+M6OXx4vhUwls/QPnd0BC2Gv6vSYoR2F39NxGthXdWa8WjFGqaPv
-	 5UXiN3KiESBzOcFu4N+lycH1xyyvwSOrKISkfnHKpBfJB+fA6YvhBmC81YdvO7FdDQP19
-	 qAqTtGzu9EMXZbi3cCNktaK9By2wVoIFS9l5CO1iYiznuhuRBteB5Syef5xcqXL1GrQ==
+	t=1798119205;
+	b=vcwI3np3oKRpgqjRLmgNIR0sXooMN36OH+zOAv3TqXTYIIiaxEG9vDAdkjhaLue7HL07
+	 RiP95Io7K/swUlrjJQrK6Q7UkWQp6a4QFPDJRdrNYV2dog6yGIdPpVSG2m2nFGUeLQsil
+	 sFACPXYjY677AEKSN2x2bGe9WBPBDbmK3ys+hZsWPsoO2du+kF46urMAhu3jTUd4oMfGK
+	 vL4oejAyWWjc6F48GngcubtcNBlFEvO83D44fcBLR0tHhMZ+e9cJ6xkn7NxBaHvMHD/Jb
+	 qGhyqylmJMDXToxEA5qpd1LNsxYGp9u/TB5mMcx2gS7gyg2/6Sre7eir7GJ+xEpc1rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119055;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rJDs69Xbde8xlrHZ1Bk3IeSvTnj/nusSJOUgiF6wbsg=;
-	b=EKpA8SF2Yz1S6BeJcb1SLt6jNUJQaCvyUMmjgLCpZdieNQMWHX8czwRT+OcZzkkMDccQ
-	 8vXzyxvZ5o3WCIGkeTmjI3rcCkXVihZhGxB2ujasI4E081Q1RoD28IVi/B6l1/xsB6xTN
-	 0bgGutWZ9oLIuhHrxycGUwZ5ufIKWljXnFLwpLVBHA4eFszH+FmTUbvlKc0hd9oEJL4oN
-	 +FDiVObkynLS1Qn7GPj8zEMELkhhxiQ/vAJEnzo+RW+QjjszP4fKpCx/JGYhe+OVsTw3C
-	 XTFJLcbNLZb/pVVF2B7tkVKHY8CnkwQXx9xGCGp3EhzFvY+TnV4RAseHj+jk2f83wfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=xfvP+mCgOr3ABDye4DP0V7PRTCtLVT80o3e9Mkt6tjQ=;
+	b=vWHCBIiiAMBbY4jTg9oTYIhkacDgRBAAJ0vohYXIlZR2qLSaJ4kFNo+NXWsuaSRN9sDK
+	 +x7GQ7W9CNlMXp+H7WTPaMzTAmS1hBbmjhQAl0Zpmb7l4TQXtna0NegwK62EdFPhTeGAY
+	 y53y8QSIUHTIjCGYfWBTGvQAYd3a2xuuSN/o16Wq+ZlseUAbTRDTs6TV9qPy12ngjYsIm
+	 LhyxB+U1jZpZeE7SVbZGR9n95wYda+yt4bCI1RpzIDiFqrxRN2yJTkleVzBNXCsfwV9Jp
+	 /FreYjuyLCtqjAdZPWpyqTMClBcN4xYy0m0I9QfKHJYfs9GsM9i8pFrrMpen8s4a5Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gxDZ3/Un";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN0E0vII;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4927606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE537606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:33:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE537606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxDZ3/Un
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0141F000D9
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 13:30:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119055;
-	bh=rJDs69Xbde8xlrHZ1Bk3IeSvTnj/nusSJOUgiF6wbsg=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=gxDZ3/UniDU+UUHEvdIQwWn4jwEhsiebw678/a1T0K3mkhiWj/fZba7uaM5eTafpE
-	 +8osvbQS4L04FGNUBFWJWFZO9EJ0Xz30yomqJBhl+5WGuBb6QujmjsSnJPxkT1TewH
-	 r9fsEnUwpXkvKNgeNSqvAZZkNuKbXXblgOnw+9I6sGlyTOwXq61vgtsnXs4v/52LS/
-	 3VxCgfLgGeB8yZJHGvWLgz85lZDSvuN+396OLn1dW+doIg45Rkp45fDBzsBoeblTNG
-	 48iu3JpZsmLGTRyqaAVMG9tc52ijId3nWDdNIGSvyPIQj1gYeGiO9/aKj3eRiVTPp0
-	 5rpVBF2Nv/ADg==
-From: fdmanana@kernel.org
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH v2] btrfs: fix use-after-free on data reloc inode after finishing relocation
-Date: Thu, 24 Dec 2026 13:30:52 +0000
-Message-ID: <5b6203ae928b15112a0ed761bfd94e0e77566780.1798118977.git.fdmanana@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <e741f0c0627ae3f24975477c341523d2884109de.1798117742.git.fdmanana@suse.com>
-References: <e741f0c0627ae3f24975477c341523d2884109de.1798117742.git.fdmanana@suse.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN0E0vII
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c566b9e2899so456700066b.0
+        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 05:33:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798119203; x=1798724003; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xfvP+mCgOr3ABDye4DP0V7PRTCtLVT80o3e9Mkt6tjQ=;
+        b=zN0E0vIIpwv4XawB60EyNRPOSHvbJgk9PRiH033bII/6yScVurpsp6ha1G2x1BeEqx
+         nZTxjjivbQVwQfnjoH74q/39lSMjo8i5CrcinSGC2jh03NBOeDA/05F+7KD+AxjRF2rc
+         oAnAqra8MZ0MupseXCy8AtZufLzI8IpfhN8s2W2VAmVwaTCwzvQKDXVtRza6gbegqgdq
+         WZqivkN03dg9FaloxSH3EKEz1iCvhnW9fOCvPV8fdnbL7JZA1OVgC4TU7cCqdcqk05jP
+         +K4EbmFVgt1fwkmGzfyEG1aObNgmY3wkYIaJDSvqQuoO225UgRaYFl3kXqS/E33VzjIh
+         cINA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798119203; x=1798724003;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:sender:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xfvP+mCgOr3ABDye4DP0V7PRTCtLVT80o3e9Mkt6tjQ=;
+        b=y+7niRBpVJ/tU6fb44Ol338HTCrjEJZJVe+sA5Ru+OzqA9LXzS/KqneFSnFmDa4DtW
+         qMF9unUduY0kstMR41fMRASiGD3s+XqZT/vX3blCuMHwuwdrfsBuD3IBXAEd8Bo1/QlI
+         0fXhftO+M4JjaliMzf7hxeKjV4ZjKgDWdVCWfPHdoutLmKjFfL3wShcPnFIhWj1XHDh2
+         4/tOT0c9tCUwGXym7/MxwKI9z6Ix2hUJj9r/q7WNIyK4zIM5rPhvgyWCbxqWFIk4nVG8
+         OkzTlcPsfPnfgo63AcvlaTM7QSQWtafS3JZcHChwNy74s900dn55JqX8h6nstsY9n2Hm
+         5Q7g==
+X-Forwarded-Encrypted: i=1; AL+hErErckk3TjSKRcMeE8onNoeTLHbzRx9Wjyv7GwB9/Atv2NBKKvq7yP70DIRnSMef2z2T+aP9E66GMPXLwA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVJFMzx/O7GWRL0Jw9HAGSnOsWQPxiPytA8AlZCiJEwFV+xRn1
+	Xv1tMiSlVP92K1bl3C8LLdyotk8kHFahpSYOiYP00bH/XgQGTDH37qrk
+X-Gm-Gg: AZFdTZd0Y86Tvp6kkhShe9CggC1LiWrmYlaECwMdDITvwaFM6wnvkxCqGExEctzjx0x
+	yPJyzqMdg8ZTwkKwtElC+c5aKYFy3IFmceZCi/Bw9sFH1d6CEDLL05/ncfL8v+oL4iJ8oNOVlbg
+	ssDvYVyYOYjmIkzEFilkPYOwoOk1Z0j0Imn/J/4mxK0QegVDvkonfQzeV/a8MHeT4zNGBsuWQ7f
+	ejsYYQsi2JA6rxrp6L3wF1EhI4Dmoa1wla25sn9tKEfkgI0QeatzoqI2sZHxSKwmoCw/cbctAi1
+	1T23ImtkW/QPm71miEcDeYn5XTtJUeXlkfX8jH4DwwxPsC8k1GLIIfkh7s+MTaCC6EB7MPLIMOs
+	TRBAwvpHL7fOTn9lzv1eQVi7IbJ3yxBaQV34pnZn61hLtUA+1gjlvF+grghdyJg4+bLpIT7igzm
+	trdnflVQCgHMpX0Y3m0KcuB4CHnLsyYe8R/yEhTdGOX8ZMvLp0Ncd/Bn8vA6h4g0D1+alP6lfPP
+	jJXGfA7xGoJj0G88DQs9OOs3tLgNgXq01AsWGa5+92UcOmsHKTN2Bhl29lRQ6po7NTVchOIpUrB
+	5l4Bn6KCxicsx+yYWw4WIaUSFUEN/eXhdYQK9XCL2fuDlh1RvsdwuqCeUyMoWolqq3Ug4ZkIZx2
+	DYYxB
+X-Received: by 2002:a17:907:d40e:b0:c46:7645:861 with SMTP id a640c23a62f3a-c59ea5ff553mr606580466b.7.1798119203015;
+        Thu, 24 Dec 2026 05:33:23 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:799:3a1:9700:2307:de8e:a814:88ab])
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a5f292csm442500566b.31.2026.12.24.05.33.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:33:21 -0800 (PST)
+Sender: Torstein Eide <torsteine@gmail.com>
+From: Torstein Eide <torsteine+linux@gmail.com>
+Subject: [PATCH v3 0/5] btrfs: keep raid56 P/Q correct on the dev-replace
+ target
+Date: Thu, 24 Dec 2026 14:33:17 +0100
+Message-Id: <20261224-btrfs-raid56-replace-parity-v3-0-0eb557702f85@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -56,328 +95,174 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OvW7DMAwE4FcJNJetJP8gztT3KDqQMhWzSGyDU
+ o0Egd+9lrtkKjre4fDhHiaxCidzOjyM8iJJpnEL1cvBhAHHM4P0Wzbe+tZ574CyxgSK0jctKM8
+ XDAwzquQ72JrpSHjEpolmE2blKLdd//j8zembvjjkQpYFYWIgxTEMpdrxtzgpjHzLZTBIypPe9
+ 3+LK9D/riwOHHRNWxE5itba9/MV5fIapqspVxb/bFV/Wx4s9F1Xx9o6jrF7ttZ1/QF8xMK5RQE
+ AAA==
+X-Change-ID: 20261221-btrfs-raid56-replace-parity-04eb8ba8a55f
+To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>, 
+ linux-btrfs@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798119200; l=6103;
+ i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
+ bh=4udGFYaRB72jdIyT7Y4M9QXs0EBbDz3k2qIrR7r/ArM=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
+ +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QINc5NVAQAjn/VAKSqXq6V6VUXWnIOu5I44ebzxaJzviUcwAbgC1Nhg03zKOcwFeONi9MpLKy2i
+ 7rNv8oUORHAo=
+X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
+ fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
-From: Filipe Manana <fdmanana@suse.com>
+Problem
+=======
 
-Commit ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure
-with concurrent COW") added reference counting to struct reloc_control so
-that concurrent COW paths (such as btrfs_reloc_cow_block()) can safely use
-it after fs_info->reloc_ctl is unset. However, rc->data_inode is not tied
-to rc->refs: btrfs_relocate_block_group() calls iput(rc->data_inode)
-unconditionally before put_reloc_control(rc) without waiting for existing
-references on rc to be dropped.
+After a RAID5/6 dev-replace, P/Q can be wrong for the new device. If
+another device fails later, files are lost. This happens in two cases:
 
-When a transaction aborts or an early error occurs during relocation,
-btrfs_commit_current_transaction() (or prepare_to_relocate()) can return
-while a concurrent btrfs-endio-write worker is still inside
-btrfs_reloc_cow_block() -> replace_file_extents() -> get_new_location().
-btrfs_relocate_block_group() then calls iput(rc->data_inode), evicting and
-RCU-freeing the orphan data relocation inode while get_new_location()
-still dereferences BTRFS_I(reloc_inode)->root, triggering a use-after-free.
+- Free sectors are not copied, but P/Q cover them (patch 5). Christoph
+  reported this.
+- A write during the replace sends only its new sectors to the target
+  (patch 1). v1 did not fix this.
 
-We cannot call iput(rc->data_inode) directly from put_reloc_control(),
-since put_reloc_control() can be called from contexts holding extent
-buffer locks and transaction handles (such as btrfs_reloc_cow_block()),
-where evicting an orphan inode would deadlock. Instead, add a completion
-to struct reloc_control that is signaled when put_reloc_control() drops
-the final reference, and move the teardown (including iput(rc->data_inode)
-and kfree(rc)) into a new destroy_reloc_control() helper called after
-put_reloc_control() in the two contexts that create a reloc_control
-structure: btrfs_relocate_block_group() and btrfs_recover_relocation().
-The teardown waits on the completion, after these two contexts removed
-the reloc_control structure from fs_info->reloc_ctl (by calling
-unset_reloc_control()) and the last reference was dropped.
+Patch order
+===========
 
-Syzbot reported this with the following traces from KASAN:
+Patches 3 and 4 must come before patch 5. Without the extra commit in
+patch 3, the copy of free sectors could overwrite new data. The cost is one
+more transaction commit for each RAID56 block group. Patch 4 fixes a wrong
+full stripe length. With that length, patch 5 would skip free sectors after
+a balance converts to RAID56.
 
-  BUG: KASAN: slab-use-after-free in get_new_location fs/btrfs/relocation.c:873 [inline]
-  BUG: KASAN: slab-use-after-free in replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
-  Read of size 8 at addr ffff8880471210a0 by task kworker/u4:0/13
+The races in patches 2 and 3 come from reading the code. They were
+not seen in a test.
 
-  CPU: 0 UID: 0 PID: 13 Comm: kworker/u4:0 Not tainted syzkaller #0 PREEMPT(full)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Workqueue: btrfs-endio-write btrfs_work_helper
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
-   print_address_description+0x55/0x1e0 mm/kasan/report.c:378
-   print_report+0x58/0x70 mm/kasan/report.c:482
-   kasan_report+0x117/0x150 mm/kasan/report.c:595
-   get_new_location fs/btrfs/relocation.c:873 [inline]
-   replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
-   btrfs_reloc_cow_block+0x504/0xe00 fs/btrfs/relocation.c:5914
-   btrfs_force_cow_block+0x9ea/0x1bf0 fs/btrfs/ctree.c:529
-   btrfs_cow_block+0x3f1/0xaf0 fs/btrfs/ctree.c:696
-   btrfs_search_slot+0xd6b/0x2d20 fs/btrfs/ctree.c:-1
-   btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
-   btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
-   insert_reserved_file_extent fs/btrfs/inode.c:3068 [inline]
-   insert_ordered_extent_file_extent fs/btrfs/inode.c:3168 [inline]
-   btrfs_finish_one_ordered+0x123b/0x2530 fs/btrfs/inode.c:3291
-   btrfs_work_helper+0x3a2/0xc50 fs/btrfs/async-thread.c:312
-   process_one_work kernel/workqueue.c:3512 [inline]
-   process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
-   worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
-   kthread+0x38b/0x480 kernel/kthread.c:436
-   ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-   ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-   </TASK>
+Known limit with "replace -r"
+=============================
 
-  Allocated by task 5355:
-   kasan_save_stack mm/kasan/common.c:57 [inline]
-   kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
-   unpoison_slab_object mm/kasan/common.c:354 [inline]
-   __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
-   kasan_slab_alloc include/linux/kasan.h:257 [inline]
-   slab_post_alloc_hook mm/slub.c:4720 [inline]
-   slab_alloc_node mm/slub.c:5033 [inline]
-   kmem_cache_alloc_lru_noprof+0x29e/0x5f0 mm/slub.c:5066
-   btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
-   alloc_inode+0x6a/0x1b0 fs/inode.c:338
-   iget5_locked_rcu+0x17f/0x220 fs/inode.c:1449
-   btrfs_iget_locked fs/btrfs/inode.c:5901 [inline]
-   btrfs_iget+0x12e/0x340 fs/btrfs/inode.c:5943
-   create_reloc_inode+0x455/0x790 fs/btrfs/relocation.c:3870
-   btrfs_relocate_block_group+0x44d/0xaf0 fs/btrfs/relocation.c:5523
-   btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
-   __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
-   btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
-   btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
-   vfs_ioctl fs/ioctl.c:52 [inline]
-   __do_sys_ioctl fs/ioctl.c:598 [inline]
-   __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
-   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-   do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+"replace -r" can give the target other content than the source, because it
+rebuilds from P/Q. Without a csum, a sub-stripe write cannot tell which one
+is good. Patch 1 sends the source content, as the new P/Q is calculated
+from it. If the source has silent corruption, this overwrites a good copy
+on the target. Christoph saw the same without "-r", after a write error of
+the source. With "replace -r", for-next keeps the good copy if no device
+is missing, so this series makes that case worse.
 
-  Freed by task 13:
-   kasan_save_stack mm/kasan/common.c:57 [inline]
-   kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
-   kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
-   poison_slab_object mm/kasan/common.c:267 [inline]
-   __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
-   kasan_slab_free include/linux/kasan.h:239 [inline]
-   slab_free_hook mm/slub.c:2780 [inline]
-   slab_free mm/slub.c:6637 [inline]
-   kmem_cache_free+0x184/0x660 mm/slub.c:6764
-   rcu_do_batch kernel/rcu/tree.c:2650 [inline]
-   rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2919
-   handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
-   __do_softirq kernel/softirq.c:703 [inline]
-   invoke_softirq kernel/softirq.c:542 [inline]
-   __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
-   irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
-   instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
-   sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+To keep the target content is not safe either. If the source has old bytes
+in preallocated sectors, P/Q does not match the target. New writes to the
+same full stripe are then lost if another device fails.
 
-  Last potentially related work creation:
-   kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
-   __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
-   __call_rcu_common kernel/rcu/tree.c:3287 [inline]
-   call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
-   destroy_inode fs/inode.c:392 [inline]
-   evict+0xa27/0xc20 fs/inode.c:853
-   btrfs_relocate_block_group+0x7b2/0xaf0 fs/btrfs/relocation.c:5564
-   btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
-   __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
-   btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
-   btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
-   vfs_ioctl fs/ioctl.c:52 [inline]
-   __do_sys_ioctl fs/ioctl.c:598 [inline]
-   __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
-   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-   do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Possible next step
+==================
 
-  The buggy address belongs to the object at ffff8880471210a0
-   which belongs to the cache btrfs_inode of size 2000
-  The buggy address is located 0 bytes inside of
-   freed 2000-byte region [ffff8880471210a0, ffff888047121870)
+A better fix may be to write no new blocks to the source during
+"replace -r": make its RAID56 block groups read-only until the replace
+ends, and allocate new chunks on the other devices. P/Q then stay
+unchanged, also if the replace is canceled. The cost is free space: on an
+almost full filesystem, writes then fail with ENOSPC, unless some block
+groups are made writable again. That can be a later series. Is this the
+right direction?
 
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880471263c0 pfn:0x47120
-  head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-  memcg:ffff888047127cb1
-  flags: 0x4fff00000000240(workingset|head|node=1|zone=1|lastcpupid=0x7ff)
-  page_type: f5(slab)
-  raw: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
-  raw: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
-  head: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cdb88
-  head: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127cb1
-  head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-  head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-  page dumped because: kasan: bad access detected
-  page_owner tracks the page as allocated
-  page last allocated via order 3, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5355, tgid 5354 (syz.0.0), ts 87468169214
-   set_page_owner include/linux/page_owner.h:33 [inline]
-   post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
-   prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
-   get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
-   __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
-   alloc_slab_page mm/slub.c:3384 [inline]
-   allocate_slab+0x7d/0x5e0 mm/slub.c:3499
-   new_slab mm/slub.c:3550 [inline]
-   refill_objects+0x2d5/0x350 mm/slub.c:7554
-   refill_sheaf mm/slub.c:2917 [inline]
-   __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
-   alloc_from_pcs mm/slub.c:4887 [inline]
-   slab_alloc_node mm/slub.c:5021 [inline]
-   kmem_cache_alloc_lru_noprof+0x37e/0x5f0 mm/slub.c:5066
-   btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
-   alloc_inode+0x6a/0x1b0 fs/inode.c:338
-   new_inode+0x1f/0x170 fs/inode.c:1192
-   btrfs_init_btree_inode fs/btrfs/disk-io.c:2003 [inline]
-   open_ctree+0x5e3/0x4140 fs/btrfs/disk-io.c:3462
-   btrfs_fill_super fs/btrfs/super.c:971 [inline]
-   btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
-   btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
-   btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
-   vfs_get_tree+0x92/0x2a0 fs/super.c:1881
-   fc_mount fs/namespace.c:1282 [inline]
-   do_new_mount_fc fs/namespace.c:3941 [inline]
-   do_new_mount+0x325/0xb00 fs/namespace.c:4017
-   do_mount fs/namespace.c:4381 [inline]
-   __do_sys_mount fs/namespace.c:4608 [inline]
-   __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
-  page_owner free stack trace missing
+Testing
+=======
 
-  Memory state around the buggy address:
-   ffff888047120f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-   ffff888047121000: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-  >ffff888047121080: fc fc fc fc fa fb fb fb fb fb fb fb fb fb fb fb
-                               ^
-   ffff888047121100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-   ffff888047121180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+Tested in a VM, raid5 on 3 devices and raid6 on 4. The test:
 
-Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/linux-btrfs/6b29e5fb.7cdf59f4.3936dd.0001.GAE@google.com/
-Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+1. Write files, and delete three of every four.
+2. Replace devid 1 with a device full of random bytes. At the same time,
+   preallocate 1 MiB files and write every second 64 KiB of them.
+3. Compare P/Q with the data on the disks.
+4. In a separate run, read all files with other devices missing.
+
+Full stripes with wrong P/Q:
+
+              before         after
+  raid5       339 of 3771    0 of 5091
+  raid6       252 of 3205    0 of 4704
+
+Files with wrong content when other devices are missing after the replace:
+
+              before         after
+  raid5       1 of 321       0
+  raid6       30 of 247      0
+
+"Before" is for-next at 67ba1c63e68b. The load is random, so the totals
+differ. The P/Q test ran five times with this series, always with 0 wrong
+stripes. The other numbers are from one run.
+
+A balance from single to RAID5 before the replace gave 4 of 216 wrong
+stripes with v2, and 0 of 218 with this version.
+
+If a free sector cannot be read or rebuilt, the replace warns and continues.
+P/Q can then be wrong for that sector.
+
+Christoph sent two fstests for this series. Both fail on for-next and pass
+with this series, three runs each:
+https://lore.kernel.org/fstests/20261224115438.876450-1-caberliner@gmail.com/
+
+I sent five more, for RAID6, "replace -r" and a source with read errors:
+https://lore.kernel.org/fstests/20261224-btrfs-raid56-replace-tests-v1-0-297c2ded347d@gmail.com/
+
+373-376 fail on for-next and pass with this series, three runs each. 377
+passes on for-next and fails with this series. It is the known limit with
+"replace -r" from above.
+
+Replace tests with a missing source, bad sectors, power cuts, cancel and a
+failing source pass. The fstests replace and scrub groups pass, except
+btrfs/282, which also fails without this series in this VM.
+
+One test still fails, with and without this series: if the target fails
+during the replace, a later scrub corrects one error.
+
+Credits
+=======
+
+Patches 1-3 are from Christoph, split from one patch. Patch 5 is the v1
+patch with fixes.
+
 ---
+Changes in v3:
+- Add patch 4: fix the full stripe length after a convert (Sashiko).
+- Patch 2: reschedule while the rbio cache is dropped (Sashiko).
+- Patch 5: stop at the end of an unaligned chunk (Sashiko). The v2 fix
+  for this was not complete.
+- Patch 5: warn about free sectors which cannot be read (Sashiko).
+- Describe the limit with "replace -r" (Christoph).
+- Link to v2: https://patch.msgid.link/20261223-btrfs-raid56-replace-parity-v2-0-d994f401eff9@gmail.com
 
-V2: Updated stale comment in merge_reloc_roots() (pointed by Sashiko).
+Changes in v2:
+- Add patches 1-3 from Christoph: writes during a replace.
+- Commit before the copy, so new data is not overwritten (Sashiko).
+- Clear the error of a free sector after a good rebuild (Sashiko).
+- Do not write past the end of an unaligned chunk (Sashiko).
+- Reuse queue_scrub_stripe(), which also keeps cond_resched().
+- Rebase on btrfs for-next, 67ba1c63e68b.
+- Link to v1: https://patch.msgid.link/20261221-btrfs-raid56-replace-parity-v1-1-9563bb1bf000@gmail.com
 
- fs/btrfs/relocation.c | 47 ++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 16 deletions(-)
+---
+Christoph Berliner (3):
+      btrfs: raid56: write all data sectors to the dev-replace target
+      btrfs: dev-replace: drain bios and drop the rbio cache at the switch
+      btrfs: scrub: commit before dev-replace copies a raid56 block group
 
-diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-index 4f8deaeab321..466402801814 100644
---- a/fs/btrfs/relocation.c
-+++ b/fs/btrfs/relocation.c
-@@ -180,6 +180,7 @@ struct reloc_control {
- 	bool found_file_extent;
- 
- 	refcount_t refs;
-+	struct completion reloc_done;
- };
- 
- static struct reloc_control *get_reloc_control(struct btrfs_fs_info *fs_info)
-@@ -212,22 +213,32 @@ static noinline_for_stack void free_reloc_roots(struct list_head *list)
- static void put_reloc_control(struct reloc_control *rc)
- {
- 	if (refcount_dec_and_test(&rc->refs)) {
--		struct mapping_node *node, *tmp;
--
- 		if (rc->extent_root)
- 			ASSERT(rc->extent_root->fs_info->reloc_ctl != rc);
-+		complete(&rc->reloc_done);
-+	}
-+}
-+
-+static void destroy_reloc_control(struct reloc_control *rc)
-+{
-+	struct mapping_node *node, *tmp;
-+
-+	wait_for_completion(&rc->reloc_done);
-+	ASSERT(refcount_read(&rc->refs) == 0);
- 
--		free_reloc_roots(&rc->reloc_roots);
--		rbtree_postorder_for_each_entry_safe(node, tmp,
--						     &rc->reloc_root_tree.rb_root,
--						     rb_node)
--			kfree(node);
-+	free_reloc_roots(&rc->reloc_roots);
-+	rbtree_postorder_for_each_entry_safe(node, tmp,
-+					     &rc->reloc_root_tree.rb_root,
-+					     rb_node)
-+		kfree(node);
- 
--		if (rc->block_group)
--			btrfs_put_block_group(rc->block_group);
-+	if (rc->block_group)
-+		btrfs_put_block_group(rc->block_group);
- 
--		kfree(rc);
--	}
-+	if (rc->data_inode)
-+		iput(rc->data_inode);
-+
-+	kfree(rc);
- }
- 
- /* Helper to delete the 'address of tree root -> reloc tree' mapping. */
-@@ -2033,7 +2044,7 @@ static noinline_for_stack int merge_reloc_roots(struct reloc_control *rc)
- 	 * do the reloc_dirty_list afterwards.  Meanwhile the root->reloc_root
- 	 * will be cleaned up on unmount.
- 	 *
--	 * The remaining nodes will be cleaned up by put_reloc_control().
-+	 * The remaining nodes will be cleaned up by destroy_reloc_control().
- 	 */
- 	return ret;
- }
-@@ -3958,6 +3969,7 @@ static struct reloc_control *alloc_reloc_control(struct btrfs_fs_info *fs_info)
- 	spin_lock_init(&rc->reloc_root_tree.lock);
- 	btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE_RELOC_BLOCKS);
- 	refcount_set(&rc->refs, 1);
-+	init_completion(&rc->reloc_done);
- 
- 	return rc;
- }
-@@ -5504,7 +5516,7 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
- 	}
- 
- 	rc->extent_root = extent_root;
--	/* Block group ref now owned by rc, put_reloc_control() will drop it. */
-+	/* Block group ref now owned by rc, destroy_reloc_control() will drop it. */
- 	rc->block_group = bg;
- 
- 	ret = reloc_chunk_start(fs_info);
-@@ -5580,12 +5592,14 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
- 		clear_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->runtime_flags);
- 	if (ret && bg_is_ro)
- 		btrfs_dec_block_group_ro(rc->block_group);
--	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
--		iput(rc->data_inode);
- 	btrfs_free_path(path);
-+	put_reloc_control(rc);
-+	destroy_reloc_control(rc);
- 	reloc_chunk_end(fs_info);
-+	return ret;
- out_put_rc:
- 	put_reloc_control(rc);
-+	destroy_reloc_control(rc);
- 	return ret;
- }
- 
-@@ -5723,7 +5737,7 @@ int btrfs_recover_relocation(struct btrfs_fs_info *fs_info)
- 	if (unlikely(!rc->extent_root)) {
- 		btrfs_err(fs_info, "missing extent root for extent at bytenr 0");
- 		ret = -EUCLEAN;
--		goto out;
-+		goto out_end;
- 	}
- 
- 	ret = reloc_chunk_start(fs_info);
-@@ -5800,6 +5814,7 @@ int btrfs_recover_relocation(struct btrfs_fs_info *fs_info)
- 	reloc_chunk_end(fs_info);
- out_end:
- 	put_reloc_control(rc);
-+	destroy_reloc_control(rc);
- out:
- 	free_reloc_roots(&reloc_roots);
- 
--- 
-2.53.0
+Torstein Eide (2):
+      btrfs: fix full stripe length of the first new raid56 block group
+      btrfs: scrub: copy free sectors of raid56 data stripes on dev-replace
+
+ fs/btrfs/dev-replace.c | 17 +++++++--
+ fs/btrfs/raid56.c      | 15 ++++----
+ fs/btrfs/raid56.h      |  1 +
+ fs/btrfs/scrub.c       | 98 ++++++++++++++++++++++++++++++++++++++++++++------
+ fs/btrfs/volumes.c     |  3 --
+ 5 files changed, 110 insertions(+), 24 deletions(-)
+---
+base-commit: 67ba1c63e68b43b5644fa5cd1050c645952dbc9f
+change-id: 20261221-btrfs-raid56-replace-parity-04eb8ba8a55f
+
+Best regards,
+--  
+Torstein Eide <torsteine+linux@gmail.com>
 

@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151545;
-	b=NrjfJmWIQgtOeILjvfxI6HgQVZ7hDbQfYj+9K6dYDxt5U9UqhdF5aLg2Bstw5ht7TAZJ
-	 9uRaigbMcArjPuk/TlM/XMNpohoJcbIgx9Tr5lC0YFKcYeEmr7nR5DJErVcZdUilDRuae
-	 3hgjt7KY+3jQc3hVal59QzxGWbh6Zc0bVMQXCy1SMp6BV+vLwTDQkPfUouxRan1rEosd6
-	 +SI6O/8UlthLRSAxBP/kvDiB6d3PoV/n8xa4e15WS6enXyEVP5Fg9zebkIHyIasBPRK2g
-	 kkRhmEvckkTZ5FDsDYiNXVgeM7Q/o1GEXvx/ults2lD1YeE95T6r8bzFS27u/nJiEiw==
+	t=1798154195;
+	b=SbP7MU1UccWD7OmZJrRQBqJYiO9oGx0p7BGmPFwF5qk50TshduTCNzZCWXfFyKkD5xVM
+	 IJCWhT70Iq1QOoeQY1ABRwUPToFUpgIMZMIzP3eODGdHVn1EMzUE7zz7BIEsHuREWSU3J
+	 Em4+NLYVPveTRzfu4IN96f9VOEDkFWd0zFveeWuwAgRORPLde1zmeye3NHabvsQhFGgPa
+	 QnI0hMLnqV02pbC3z/CPQLYVNZWSeRxCRSy+QY3aFFedQo6GHVHQ12+GB92YzcbTMuv6u
+	 qDtC6xzLZYGmFfCTYZkmT6xT1XjBRV3ugXR3F2Ju0F6jYNPuEdqRnaKdVwW8NL20tGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154195;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
 	 UI-OutboundReport;
-	bh=CP3g6diOstTU4MBYzQDBSs4duneA/mNELEu5+KKfe4M=;
-	b=FgkhCBLnOG0PfSOpSVyDA5NgJl2brIuA3zCpa0v7I3eCGrFTv9gaXaWIBAwuEjNnQhep
-	 aT4W7idtpYuD2y7GZRe8zZR6K7kMFV6uKswKTW22pxfUFJWWi47UU5HFTybho8KfgByve
-	 gY1oHlX/gdqOImsoIuMt5QznxmubNE6tQUl84IxwX3GAy1kVwdlRmZ0Cxpwkc5kUeZXPa
-	 F1JwGCfGVerKGu5pckROp577w+rdqeEY5sz2hJkjauabDkRlnMCq5wV27ATv3wNJcQ+7Q
-	 KbI57h85DDusUPydzsuIb5aq+CDUOrpQXzxS7XmgC8et+GE8QyyafHuFauVWi/TeH6g==
+	bh=EtHuasw2MgHL6naGvECePGfkn7235B4dtoQG1+BBSx4=;
+	b=ReOXM/h/PtMv2HXfe0+i1B/AdmxRIqDrTb7q0OwKIcgwX0d9mgrjEwaK2zYyPRmhcRbr
+	 eeNhNA19/uvk2xtwkE5m8t5Wm6+DBor0n6/mugMXWnYTi3EV7HUQv/uwYwYFN8YUL/Lq8
+	 J9WYfZ+tWlGIjKmbx3h08bHksmrjYolY/zS8rtj/unZaZkMUIJ7G5ss1U46VXrCKVoeig
+	 eaGxsseJONd+ZuIUBFJjbIAba9ssCfGHZCwiuOhRRVPflS+yyPIMzhuatBpZuBcQ8lB1z
+	 PXqb5aj14hdgjyyHqn43F/N1Y6E4nxpde3yuO9vBiCRscU7luaL1Q78tjWyXo5ofaXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.com;
 	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=oN+L6gid;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b="mThvbP/E";
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3E1606A31A
-	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 22:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3E1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5C2606A31A
+	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 23:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5C2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=oN+L6gid
-DKIM2-Signature:  i=1; m=1; t=1798151542;
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=mThvbP/E
+DKIM2-Signature:  i=1; m=1; t=1798154192;
  mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
  rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
  d=gmx.com;
- s=s31663417:rsa-sha256:hBRCuP+Pgxhkp6JGx90alzU8pB7P
-   Jdm+MJIKh3hW5B2DzzuIoN1C6yKul0ikiViJm2n/6xtkCRgGEwuS5PeOcCMc7I2Tm87cUoAQgwM
-   8jmrLVPsW99U6SdCGlbfWBznGI0rbvAtgRq3lVL31qNZoUosYA0O32RoLXlZJMq0f3kzv9YGAVp
-   qif4nGiybi7LB71QTiPlv+qnVr1CJb1A4Loc8YJEMqHpQgeeAtCVXDgT4icAAv8waQt9TfySUjQ
-   j2Nahs5ok16UAvR2PyvwsqMnkJYDOm3GSAJY9hV+GRWlDVqFLMxj7tEd7HcvKPr072E6FPQzTXj
-   b6RUzCtQyhRyBA==;
+ s=s31663417:rsa-sha256:iy8hpkpTs/8gGBfDOvzLw6HJHHtx
+   7v/3iKxmzE4hk85utMnwebwywyuUYooDVk6me8Nm58JsQKpoVNZSyeN3ivlVVPTb1t5zxjalLbR
+   l1AI+Hf8JKqO6RknNrWNvk2201fnR/1NYds7HmiDajf1X+hg1/fQBse0nnGLdOzHQZiVx5ta6pV
+   Tx+lfUe62wWiIqFvgQIVM1sai5VrXs3BNqQxZeqtQWZ+M9fhFKAWcsEnNMGNzK0NYpTk8+TVvWy
+   VKFjyUMrGcfnjhJ5sD1T8BaWdRQTSZY/rFcX+66S61YXX/Y86zkVi/cbx2RDdqALKSUDb6EnJH7
+   tZYTbOGcfRNBKA==;
 Message-Instance:  m=1;
  h=sha256:
-   sKCPvYkBsZMCm62E2gwQMT8HLKuLE0rtQs1yihoWGA0=:
-   9YHHfBnsGx8F2Np/jy8K7c4gDLHc6hp0p3/LashFHQE=,
+   bbW3xX5Xo2wKRRoP2UrFHUAzMcJPRjW5v/7HjG44qsg=:
+   m9/L4eDpx5U7mjI4B3t8/nxDG7bKA/aKC29XFEmZfZo=,
   sha512:
-   ZMoOeFZFOhtwOQP/eZGp/PHxMesPjmhSfs/iqzQIXoBsMPPTiC2JYnKe38xaxcPnsmgFq2udo8OVevc5BeEHnQ==:
-   1bWbJnE5P2mHoDP0bq4awDNKzzC+rGJp4MCHquvNV3V5cgZqeSvznix36MFxaOlKKiaopzhc/MIdVR7vm8rl8Q==;
+   ax5Zfq3EBGcm9V9RokUB72hl+mcSeDhPhbORcZ7mmRtoKc/amuHcCvr3iJTd4OsDuRVgZZCp0utpDhc5AD9T6A==:
+   X4lSVfgrGXRQbTsRKn815EVOBBG2lsn7ZIOM/tsf6earrDMQPozqKFabFEMWgUbta/dF6vKowDayBuk2Wg8KhQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1798151537; x=1798756337; i=quwenruo.btrfs@gmx.com;
-	bh=CP3g6diOstTU4MBYzQDBSs4duneA/mNELEu5+KKfe4M=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	s=s31663417; t=1798154191; x=1798758991; i=quwenruo.btrfs@gmx.com;
+	bh=EtHuasw2MgHL6naGvECePGfkn7235B4dtoQG1+BBSx4=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=oN+L6gid8Gz8TDUPIRQUNmPbE4Wft5g5mjzafm4oJIbYtgepPjfnu38fGrresk+A
-	 p8GpHaxogeO9XAfzWH7/UpbpBd1mXpt2lgY1uNf3uX/CcTWhmePPxcuwjFd/5mFOG
-	 J2oL5ctfdgEVDwQOfjGIYsq8bzrE1qlfaTif9wadp94o9tKXG1jSSpbmhBR0Z4BZj
-	 M0hq3RNAoL5ABGcnOhAWetliYjFacFvnAyZHLmnw4c0XMvT7nndurbWJBsbyGziac
-	 PYvqYfOaZNbMdFHrXsEGCqy7NCFO0eAcZW/KEecAk1Ch+4bjXbB9ayv7xkwlWWl91
-	 ep6nVwxPBwCXIeB2Ow==
+	b=mThvbP/EasPRGU9twP3TlfZS4m+bJPNNplySilkOd4W4oTIaOgtCeBc5biWWPMkO
+	 RvxylFdTb/vtFF/Ywm1BBfe2yqm082ln9/xNr0YSsANsssg8jWdNYefmSd5MKjixO
+	 Mb+c0ms5c5Mq75KLiFLAW1qekPhwBEhWjFEsXBouLJSu9Zwqp82JpP8dkAFDpOdqQ
+	 fFJq45zk8MOf35S90/CgAJxiwNcPNulIFlvejgznKjJvQm1IdGrjobdjLVRQzi0Fi
+	 QKugMSJq4OhytpJrc/iT73YzjNdx+rseCg/wvkbEodAivHM0SD3VJQjnzht0v402M
+	 j+z1aOKSx79z65WD7g==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.184]) with ESMTPSA (Nemesis) id 1MRmfo-1xo6bC3pe6-00K7Ww; Thu, 24
- Dec 2026 23:32:17 +0100
-Message-ID: <9ce49683-c655-4985-83f7-0a5297497e31@gmx.com>
-Date: Fri, 25 Dec 2026 09:02:14 +1030
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.184]) with ESMTPSA (Nemesis) id 1MNt0M-1y0lPi041A-00MyMa; Fri, 25
+ Dec 2026 00:16:30 +0100
+Message-ID: <57188518-01c0-45b0-998c-7922e62c54db@gmx.com>
+Date: Fri, 25 Dec 2026 09:46:27 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -82,11 +82,14 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: fix use-after-free on data reloc inode after
- finishing relocation
-To: fdmanana@kernel.org, linux-btrfs@vger.kernel.org
-References: <e741f0c0627ae3f24975477c341523d2884109de.1798117742.git.fdmanana@suse.com>
- <5b6203ae928b15112a0ed761bfd94e0e77566780.1798118977.git.fdmanana@suse.com>
+Subject: Re: [PATCH v3 1/5] btrfs: raid56: write all data sectors to the
+ dev-replace target
+To: Torstein Eide <torsteine+linux@gmail.com>, David Sterba
+ <dsterba@suse.com>, Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>,
+ linux-btrfs@vger.kernel.org
+References: <20261224-btrfs-raid56-replace-parity-v3-0-0eb557702f85@gmail.com>
+ <20261224-btrfs-raid56-replace-parity-v3-1-0eb557702f85@gmail.com>
 Content-Language: en-US
 From: Qu Wenruo <quwenruo.btrfs@gmx.com>
 Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
@@ -113,488 +116,240 @@ Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
  ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
  9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
  3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <5b6203ae928b15112a0ed761bfd94e0e77566780.1798118977.git.fdmanana@suse.com>
+In-Reply-To: <20261224-btrfs-raid56-replace-parity-v3-1-0eb557702f85@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:L8kb539G0THcviuBymt6YWl2Bysq9VlJBdHpqSzFhgk5XMRsSPE
- wxowCD53tQ4yxu0q/iYomcNxKe7wRQqlQLkYznvlsI23Sm1Ey9fQGK5THT+wG39svsWuslU
- tVgzWHofFhFJmCOsmIYmg6gacjM1tYcc9XFFRI2gXmroDB3SZR2ypxY4yNX/2rkjAxGVOWl
- vhEgVglMPpyLchs6ao0pg==
+X-Provags-ID: V03:K1:B586yDtLBxWR3HU2Cn2W2bKjbjQOy37MtrJN7PBHcg6DFwUNHWG
+ jBiFHUrt5NQRcygNOyDvAHXl7EpK2v2xMSyIV8v6DF/z3cQ8OdxiA/68hxK9Xfp+g7bCHYa
+ bS6zgXrX/K8Rww0jrP0ypFv/RSlyUIH9rTo+mcyv5mss5MSjy9RD2BqIqcvxqlrItkhsX9U
+ BWMM9cWz+v+DpL5ob9PWg==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Z6r5VDEF3TM=;mKso15k0+yswZ5R49B/eJO0YC3g
- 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
- 24VH3e
+UI-OutboundReport: notjunk:1;M01:P0:NAFNpU/LV3w=;O53J3beo5AagQNLwdC4ryDVaNat
+ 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
+ NSeCk9
 
 
 
-=E5=9C=A8 2026/12/25 00:00, fdmanana@kernel.org =E5=86=99=E9=81=93:
-> From: Filipe Manana <fdmanana@suse.com>
+=E5=9C=A8 2026/12/25 00:03, Torstein Eide =E5=86=99=E9=81=93:
+> From: Christoph Berliner <caberliner@gmail.com>
 >=20
-> Commit ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure
-> with concurrent COW") added reference counting to struct reloc_control s=
-o
-> that concurrent COW paths (such as btrfs_reloc_cow_block()) can safely u=
-se
-> it after fs_info->reloc_ctl is unset. However, rc->data_inode is not tie=
-d
-> to rc->refs: btrfs_relocate_block_group() calls iput(rc->data_inode)
-> unconditionally before put_reloc_control(rc) without waiting for existin=
+> [PROBLEM]
+> Files written during a RAID56 dev-replace can be lost if another device
+> fails later.
+
+To be honest, this is a little too simple.
+
+Better put a minimal reproducible script.
+
+>=20
+> [CAUSE]
+> A sub-stripe write calculates P/Q from all data sectors of the vertical
+> stripe, but sends only the new sectors to the target device:
+>=20
+>    replace: skip a full stripe without extents
+>    write:   P =3D new data ^ old content of the source
+>    target:  never gets that old content, so P does not match
+
+This can be explained by an ASCII chart better:
+
+All unrelated sectors are skipped.
+
+                           sector 0
+
+    data stripe 0   devA   0xff   <- replace source
+    data stripe 1   devB   0xff
+    parity          devC   0x00
+
+    replace target  devT   0x00    <- replace target
+
+Where sector 0 of the vertical stripe is not covered by any extent.
+The content 0xff are just some garbage left from previous extent, which=20
+is now freed.
+
+Then a write happens to stripe 1 sector 0:
+
+    data stripe 0   devA   0xff
+    data stripe 1   devB   0x5d (new write)
+    parity          devC   0xa4 (updated parity)
+
+    replace target  devT   0x00 <- No update as no write to stripe 0
+                                   sector 0
+
+After replace:
+
+    data stripe 0   devA   0x00
+    data stripe 1   devB   0x5d
+    parity          devC   0xa4
+
+Now Parity no longer matches.
+
+Then the device of data stripe 1 is missing, rebuilding:
+
+    data stripe 0   devA   0x00
+    data stripe 1   devB   0xa4 (rebuild from data stripe 0 and P)
+    parity          devC   0xa4
+
+Which is not the correct value.
+
+>=20
+> [FIX]
+> Send all data sectors that P/Q cover to the target. The RMW already has
+> them in memory.
+>=20
+> The RMW cannot verify metadata or NODATASUM data. If the source has wron=
 g
-> references on rc to be dropped.
->=20
-> When a transaction aborts or an early error occurs during relocation,
-> btrfs_commit_current_transaction() (or prepare_to_relocate()) can return
-> while a concurrent btrfs-endio-write worker is still inside
-> btrfs_reloc_cow_block() -> replace_file_extents() -> get_new_location().
-> btrfs_relocate_block_group() then calls iput(rc->data_inode), evicting a=
-nd
-> RCU-freeing the orphan data relocation inode while get_new_location()
-> still dereferences BTRFS_I(reloc_inode)->root, triggering a use-after-fr=
-ee.
->=20
-> We cannot call iput(rc->data_inode) directly from put_reloc_control(),
-> since put_reloc_control() can be called from contexts holding extent
-> buffer locks and transaction handles (such as btrfs_reloc_cow_block()),
-> where evicting an orphan inode would deadlock. Instead, add a completion
-> to struct reloc_control that is signaled when put_reloc_control() drops
-> the final reference, and move the teardown (including iput(rc->data_inod=
-e)
-> and kfree(rc)) into a new destroy_reloc_control() helper called after
-> put_reloc_control() in the two contexts that create a reloc_control
-> structure: btrfs_relocate_block_group() and btrfs_recover_relocation().
-> The teardown waits on the completion, after these two contexts removed
-> the reloc_control structure from fs_info->reloc_ctl (by calling
-> unset_reloc_control()) and the last reference was dropped.
->=20
-> Syzbot reported this with the following traces from KASAN:
->=20
->    BUG: KASAN: slab-use-after-free in get_new_location fs/btrfs/relocati=
-on.c:873 [inline]
->    BUG: KASAN: slab-use-after-free in replace_file_extents+0x871/0x15e0 =
-fs/btrfs/relocation.c:1019
->    Read of size 8 at addr ffff8880471210a0 by task kworker/u4:0/13
->=20
->    CPU: 0 UID: 0 PID: 13 Comm: kworker/u4:0 Not tainted syzkaller #0 PRE=
-EMPT(full)
->    Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debia=
-n-1.16.3-2 04/01/2014
->    Workqueue: btrfs-endio-write btrfs_work_helper
->    Call Trace:
->     <TASK>
->     dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
->     print_address_description+0x55/0x1e0 mm/kasan/report.c:378
->     print_report+0x58/0x70 mm/kasan/report.c:482
->     kasan_report+0x117/0x150 mm/kasan/report.c:595
->     get_new_location fs/btrfs/relocation.c:873 [inline]
->     replace_file_extents+0x871/0x15e0 fs/btrfs/relocation.c:1019
->     btrfs_reloc_cow_block+0x504/0xe00 fs/btrfs/relocation.c:5914
->     btrfs_force_cow_block+0x9ea/0x1bf0 fs/btrfs/ctree.c:529
->     btrfs_cow_block+0x3f1/0xaf0 fs/btrfs/ctree.c:696
->     btrfs_search_slot+0xd6b/0x2d20 fs/btrfs/ctree.c:-1
->     btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
->     btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
->     insert_reserved_file_extent fs/btrfs/inode.c:3068 [inline]
->     insert_ordered_extent_file_extent fs/btrfs/inode.c:3168 [inline]
->     btrfs_finish_one_ordered+0x123b/0x2530 fs/btrfs/inode.c:3291
->     btrfs_work_helper+0x3a2/0xc50 fs/btrfs/async-thread.c:312
->     process_one_work kernel/workqueue.c:3512 [inline]
->     process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
->     worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
->     kthread+0x38b/0x480 kernel/kthread.c:436
->     ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
->     ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
->     </TASK>
->=20
->    Allocated by task 5355:
->     kasan_save_stack mm/kasan/common.c:57 [inline]
->     kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
->     unpoison_slab_object mm/kasan/common.c:354 [inline]
->     __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
->     kasan_slab_alloc include/linux/kasan.h:257 [inline]
->     slab_post_alloc_hook mm/slub.c:4720 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_lru_noprof+0x29e/0x5f0 mm/slub.c:5066
->     btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
->     alloc_inode+0x6a/0x1b0 fs/inode.c:338
->     iget5_locked_rcu+0x17f/0x220 fs/inode.c:1449
->     btrfs_iget_locked fs/btrfs/inode.c:5901 [inline]
->     btrfs_iget+0x12e/0x340 fs/btrfs/inode.c:5943
->     create_reloc_inode+0x455/0x790 fs/btrfs/relocation.c:3870
->     btrfs_relocate_block_group+0x44d/0xaf0 fs/btrfs/relocation.c:5523
->     btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
->     __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
->     btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
->     btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
->     vfs_ioctl fs/ioctl.c:52 [inline]
->     __do_sys_ioctl fs/ioctl.c:598 [inline]
->     __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
->     do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->     do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
->     entry_SYSCALL_64_after_hwframe+0x77/0x7f
->=20
->    Freed by task 13:
->     kasan_save_stack mm/kasan/common.c:57 [inline]
->     kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
->     kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
->     poison_slab_object mm/kasan/common.c:267 [inline]
->     __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
->     kasan_slab_free include/linux/kasan.h:239 [inline]
->     slab_free_hook mm/slub.c:2780 [inline]
->     slab_free mm/slub.c:6637 [inline]
->     kmem_cache_free+0x184/0x660 mm/slub.c:6764
->     rcu_do_batch kernel/rcu/tree.c:2650 [inline]
->     rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2919
->     handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
->     __do_softirq kernel/softirq.c:703 [inline]
->     invoke_softirq kernel/softirq.c:542 [inline]
->     __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
->     irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
->     instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [=
-inline]
->     sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:10=
-62
->     asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idten=
-try.h:674
->=20
->    Last potentially related work creation:
->     kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
->     __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
->     __call_rcu_common kernel/rcu/tree.c:3287 [inline]
->     call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
->     destroy_inode fs/inode.c:392 [inline]
->     evict+0xa27/0xc20 fs/inode.c:853
->     btrfs_relocate_block_group+0x7b2/0xaf0 fs/btrfs/relocation.c:5564
->     btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
->     __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
->     btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
->     btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
->     vfs_ioctl fs/ioctl.c:52 [inline]
->     __do_sys_ioctl fs/ioctl.c:598 [inline]
->     __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
->     do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->     do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
->     entry_SYSCALL_64_after_hwframe+0x77/0x7f
->=20
->    The buggy address belongs to the object at ffff8880471210a0
->     which belongs to the cache btrfs_inode of size 2000
->    The buggy address is located 0 bytes inside of
->     freed 2000-byte region [ffff8880471210a0, ffff888047121870)
->=20
->    The buggy address belongs to the physical page:
->    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880=
-471263c0 pfn:0x47120
->    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount=
-:0
->    memcg:ffff888047127cb1
->    flags: 0x4fff00000000240(workingset|head|node=3D1|zone=3D1|lastcpupid=
-=3D0x7ff)
->    page_type: f5(slab)
->    raw: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416cd=
-b88
->    raw: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff888047127=
-cb1
->    head: 04fff00000000240 ffff8880416c4a00 ffff8880416cdb88 ffff8880416c=
-db88
->    head: ffff8880471263c0 00000002000f000c 00000000f5000000 ffff88804712=
-7cb1
->    head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffff=
-ffff
->    head: ffffffffffffffff 0000000000000000 00000000ffffffff 000000000000=
-0008
->    page dumped because: kasan: bad access detected
->    page_owner tracks the page as allocated
->    page last allocated via order 3, migratetype Reclaimable, gfp_mask 0x=
-d20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP=
-_COMP|__GFP_NOMEMALLOC), pid 5355, tgid 5354 (syz.0.0), ts 87468169214
->     set_page_owner include/linux/page_owner.h:33 [inline]
->     post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
->     prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
->     get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
->     __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
->     alloc_slab_page mm/slub.c:3384 [inline]
->     allocate_slab+0x7d/0x5e0 mm/slub.c:3499
->     new_slab mm/slub.c:3550 [inline]
->     refill_objects+0x2d5/0x350 mm/slub.c:7554
->     refill_sheaf mm/slub.c:2917 [inline]
->     __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
->     alloc_from_pcs mm/slub.c:4887 [inline]
->     slab_alloc_node mm/slub.c:5021 [inline]
->     kmem_cache_alloc_lru_noprof+0x37e/0x5f0 mm/slub.c:5066
->     btrfs_alloc_inode+0x58/0x370 fs/btrfs/inode.c:8028
->     alloc_inode+0x6a/0x1b0 fs/inode.c:338
->     new_inode+0x1f/0x170 fs/inode.c:1192
->     btrfs_init_btree_inode fs/btrfs/disk-io.c:2003 [inline]
->     open_ctree+0x5e3/0x4140 fs/btrfs/disk-io.c:3462
->     btrfs_fill_super fs/btrfs/super.c:971 [inline]
->     btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
->     btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
->     btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
->     vfs_get_tree+0x92/0x2a0 fs/super.c:1881
->     fc_mount fs/namespace.c:1282 [inline]
->     do_new_mount_fc fs/namespace.c:3941 [inline]
->     do_new_mount+0x325/0xb00 fs/namespace.c:4017
->     do_mount fs/namespace.c:4381 [inline]
->     __do_sys_mount fs/namespace.c:4608 [inline]
->     __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
->    page_owner free stack trace missing
->=20
->    Memory state around the buggy address:
->     ffff888047120f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->     ffff888047121000: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->    >ffff888047121080: fc fc fc fc fa fb fb fb fb fb fb fb fb fb fb fb
->                                 ^
->     ffff888047121100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->     ffff888047121180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->=20
-> Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-> Link: https://lore.kernel.org/linux-btrfs/6b29e5fb.7cdf59f4.3936dd.0001.=
-GAE@google.com/
-> Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure=
- with concurrent COW")
-> Signed-off-by: Filipe Manana <fdmanana@suse.com>
+> or stale content there, a sub-stripe write to another data stripe also
+> sends it to the target, and can overwrite a good copy.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+One should not use RAID56 for metadata in the first place, especially=20
+when we already have RAID1C3/4 for extra tolerances.
+And we have no way to address NODATASUM data anyway.
+
+So I think your later counter argument to sashiko is correct.
+
+The low priority complaint can be addressed in your next update though,=20
+it's not a big change and can skip unnecessary spinlock as we know there=
+=20
+should be no bio covering P/Q stripes.
 
 Thanks,
 Qu
 
+>=20
+> Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
+> Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+> [ Torstein: split from one patch, one lookup for data and P/Q, new commi=
+t message ]
+> Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
 > ---
+>   fs/btrfs/raid56.c | 12 +++++-------
+>   1 file changed, 5 insertions(+), 7 deletions(-)
 >=20
-> V2: Updated stale comment in merge_reloc_roots() (pointed by Sashiko).
+> diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
+> index 60f270c3a339..2d8874a5e879 100644
+> --- a/fs/btrfs/raid56.c
+> +++ b/fs/btrfs/raid56.c
+> @@ -1448,13 +1448,11 @@ static int rmw_assemble_write_bios(struct btrfs_=
+raid_bio *rbio,
+>   		if (!test_bit(sectornr, &rbio->dbitmap))
+>   			continue;
+>  =20
+> -		if (stripe < rbio->nr_data) {
+> -			paddrs =3D sector_paddrs_in_rbio(rbio, stripe, sectornr, 1);
+> -			if (paddrs =3D=3D NULL)
+> -				continue;
+> -		} else {
+> -			paddrs =3D rbio_stripe_paddrs(rbio, stripe, sectornr);
+> -		}
+> +		/*
+> +		 * P/Q cover all data sectors of the vertical stripe, so the
+> +		 * target needs this one even if we got no bio for it.
+> +		 */
+> +		paddrs =3D sector_paddrs_in_rbio(rbio, stripe, sectornr, 0);
+>  =20
+>   		ret =3D rbio_add_io_paddrs(rbio, bio_list, paddrs,
+>   					 rbio->real_stripes,
 >=20
->   fs/btrfs/relocation.c | 47 ++++++++++++++++++++++++++++---------------
->   1 file changed, 31 insertions(+), 16 deletions(-)
->=20
-> diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-> index 4f8deaeab321..466402801814 100644
-> --- a/fs/btrfs/relocation.c
-> +++ b/fs/btrfs/relocation.c
-> @@ -180,6 +180,7 @@ struct reloc_control {
->   	bool found_file_extent;
->  =20
->   	refcount_t refs;
-> +	struct completion reloc_done;
->   };
->  =20
->   static struct reloc_control *get_reloc_control(struct btrfs_fs_info *f=
-s_info)
-> @@ -212,22 +213,32 @@ static noinline_for_stack void free_reloc_roots(st=
-ruct list_head *list)
->   static void put_reloc_control(struct reloc_control *rc)
->   {
->   	if (refcount_dec_and_test(&rc->refs)) {
-> -		struct mapping_node *node, *tmp;
-> -
->   		if (rc->extent_root)
->   			ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D rc);
-> +		complete(&rc->reloc_done);
-> +	}
-> +}
-> +
-> +static void destroy_reloc_control(struct reloc_control *rc)
-> +{
-> +	struct mapping_node *node, *tmp;
-> +
-> +	wait_for_completion(&rc->reloc_done);
-> +	ASSERT(refcount_read(&rc->refs) =3D=3D 0);
->  =20
-> -		free_reloc_roots(&rc->reloc_roots);
-> -		rbtree_postorder_for_each_entry_safe(node, tmp,
-> -						     &rc->reloc_root_tree.rb_root,
-> -						     rb_node)
-> -			kfree(node);
-> +	free_reloc_roots(&rc->reloc_roots);
-> +	rbtree_postorder_for_each_entry_safe(node, tmp,
-> +					     &rc->reloc_root_tree.rb_root,
-> +					     rb_node)
-> +		kfree(node);
->  =20
-> -		if (rc->block_group)
-> -			btrfs_put_block_group(rc->block_group);
-> +	if (rc->block_group)
-> +		btrfs_put_block_group(rc->block_group);
->  =20
-> -		kfree(rc);
-> -	}
-> +	if (rc->data_inode)
-> +		iput(rc->data_inode);
-> +
-> +	kfree(rc);
->   }
->  =20
->   /* Helper to delete the 'address of tree root -> reloc tree' mapping. =
-*/
-> @@ -2033,7 +2044,7 @@ static noinline_for_stack int merge_reloc_roots(st=
-ruct reloc_control *rc)
->   	 * do the reloc_dirty_list afterwards.  Meanwhile the root->reloc_roo=
-t
->   	 * will be cleaned up on unmount.
->   	 *
-> -	 * The remaining nodes will be cleaned up by put_reloc_control().
-> +	 * The remaining nodes will be cleaned up by destroy_reloc_control().
->   	 */
->   	return ret;
->   }
-> @@ -3958,6 +3969,7 @@ static struct reloc_control *alloc_reloc_control(s=
-truct btrfs_fs_info *fs_info)
->   	spin_lock_init(&rc->reloc_root_tree.lock);
->   	btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE_REL=
-OC_BLOCKS);
->   	refcount_set(&rc->refs, 1);
-> +	init_completion(&rc->reloc_done);
->  =20
->   	return rc;
->   }
-> @@ -5504,7 +5516,7 @@ int btrfs_relocate_block_group(struct btrfs_fs_inf=
-o *fs_info, u64 group_start,
->   	}
->  =20
->   	rc->extent_root =3D extent_root;
-> -	/* Block group ref now owned by rc, put_reloc_control() will drop it. =
-*/
-> +	/* Block group ref now owned by rc, destroy_reloc_control() will drop =
-it. */
->   	rc->block_group =3D bg;
->  =20
->   	ret =3D reloc_chunk_start(fs_info);
-> @@ -5580,12 +5592,14 @@ int btrfs_relocate_block_group(struct btrfs_fs_i=
-nfo *fs_info, u64 group_start,
->   		clear_bit(BLOCK_GROUP_FLAG_RELOCATING, &rc->block_group->runtime_fla=
-gs);
->   	if (ret && bg_is_ro)
->   		btrfs_dec_block_group_ro(rc->block_group);
-> -	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
-> -		iput(rc->data_inode);
->   	btrfs_free_path(path);
-> +	put_reloc_control(rc);
-> +	destroy_reloc_control(rc);
->   	reloc_chunk_end(fs_info);
-> +	return ret;
->   out_put_rc:
->   	put_reloc_control(rc);
-> +	destroy_reloc_control(rc);
->   	return ret;
->   }
->  =20
-> @@ -5723,7 +5737,7 @@ int btrfs_recover_relocation(struct btrfs_fs_info =
-*fs_info)
->   	if (unlikely(!rc->extent_root)) {
->   		btrfs_err(fs_info, "missing extent root for extent at bytenr 0");
->   		ret =3D -EUCLEAN;
-> -		goto out;
-> +		goto out_end;
->   	}
->  =20
->   	ret =3D reloc_chunk_start(fs_info);
-> @@ -5800,6 +5814,7 @@ int btrfs_recover_relocation(struct btrfs_fs_info =
-*fs_info)
->   	reloc_chunk_end(fs_info);
->   out_end:
->   	put_reloc_control(rc);
-> +	destroy_reloc_control(rc);
->   out:
->   	free_reloc_roots(&reloc_roots);
->  =20
 

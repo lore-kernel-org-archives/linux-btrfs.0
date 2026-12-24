@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106860;
-	b=bezOVLcH9qHntBrYJ+xT1X8cWyutCoJUZMKLDleG10o4cqeO17Cpfiw3NCKz8Rja/AJ4
-	 34P9+R/RWhu1d1wi6yjcH7ONfn0Xyl6QRNYR3dGbMzBdwWeivME6uhR/hbdh2FwSFNoxb
-	 PMKEcm9kjUIpOTrxMQvYuiRib6/ZqkmhF24PqLKRonFev8GVtF/tSFO3Wa513+FPNa6EV
-	 ZniQ/46DMG31KKAydUVYmvAGAi5SA/zVlXVf9zoRsP9Hd+K74kxf//yVpnYxYJA22975o
-	 n1hWy2BepR4agHvYYmRBFpcny1hGlxJ42/8pK4Xtr0K5dsymOK6zcCXc3CWnT61ijAQ==
+	t=1798106861;
+	b=4AfSPjwf84Epv0NJi9GylkJM8whHJ7F6PbM9e3Kry5AfX5qUe0Da5pHjObqxyijTL2og
+	 CpNbEL2ekpBPBFlQBDeilD2WoplytOIw+KE70W6aeTlO4oAIRGybEPGLW3L/XYaF4VySH
+	 hTUs1sV4atK843PHkb74uKrr0DtjGHN5U5VIZ/HvlqCGvb25Y37Y2I8QHDKm+uMdTeIAW
+	 QN418/JKWo/TEHfXNS2acKk9nmhsR+bRNqwK3exfugly7o7+6UeXKuUWMYkZiQnjJXYn+
+	 g3POr2ZXlsDfjp33Mykaemu7P4SRVPZ72ZT54luhsNVKtAsclZaNHZ+1EhmLQ0MNgcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hrG8ANtvHCGxt1iEjG8aUX7y9QSxotiTvmG3bhatk9U=;
-	b=h9JqziIiYp+b2X+ti+chJnvuvzpEkBWhUF/SfaZcVbyHIrEVzpalVRauVKjSd5MNR73u
-	 kmDCGfSf4OGt6tQL25l6GakFrg+n7qDlU2kMPUHtARPbbz3QLQSuAaflpa51/3LjDiES3
-	 jTJDSuv3kF+7C2U5aZhYRF7nmKzzYwtKoscYqu9Y64a3tbWmnrj4hry6+LvLYS4n2cweh
-	 6FXuLMKSuKjZwjqbIfSqsJQdzFGZmRrSC9pSR5cp9KabvF+PHEGmtH0jxAAdl2HPiTxrE
-	 Ja2nvmVIkg/zP90IbxFGiBBLqYWLC4fzdhljHUM17+vi1a7ll9UwYIMu1P36y6AyUoQ==
+	bh=n0son6K+QakvI3tG3mTbRjicRdUj+DCXLjQ+52+yC6A=;
+	b=gYziUA6W+iW+krephWGSHb/3KGff6JihtMoUbovGKyxTQitoyL/4v2JS4W2LYLX8cuGi
+	 Rjc3g9/BbYEgVr+Qp+yE5uCUQcwgYlHqR0cSk04stYvJxgcToO8GY4l1ZUlSflP8G6rRQ
+	 TCaWTXEGW8OLImdTK9Yr+lK+92nSC1Oc2rp3I0TWoAjHb0w0Zv/NW3Pnsp4QpV04XPLYm
+	 CRIqp3ttcllIlPzzr/jXTapxyLyW+IgD0wxLaV8ZUP5SVlwAen0313aRl4jyc1xxa27Ho
+	 lw4jsAZjwb5YrjjZj/qxivLNClC9w6VazQa8Cyh4QyKjvJwIZeuoPOiE1y4epc1OXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0KZg6Zd;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiKIT21J;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9B5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD58F606A33A
 	for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 10:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9B5606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD58F606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0KZg6Zd
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso22296965e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiKIT21J
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so19897355e9.2
         for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 02:07:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798106859; x=1798711659; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hrG8ANtvHCGxt1iEjG8aUX7y9QSxotiTvmG3bhatk9U=;
-        b=Z0KZg6ZdcoC4Ap5Hb9o+Z6cYXtXEli0EbFvP6SQafFX8qi/y2B7j3uKxt0VO/4ycFw
-         7tdJH5Uerybj6f2BkB+PuMdC1XZl0rnLkzrbxe647yifPDR/q9Jxtx8PucTLcs5hF8iX
-         cXT4Hx9V3gv7H/bCWTBcMecqZtwBg4asvymHNuPyy+XGZBjw/arbBXacZoMMLt4AY6oK
-         kTboNV55i3CvISoA1omkIMq2XgVYRCee1xz5GW0RrjyygmKUmU/+VBiF2CVFC83jdxFK
-         d0zWZ1/PYgIukkMVnwoFjJtV28CzGjzBQVjVMZpIMhwhlCm871ZPWXK0YnGQF4TLUmNw
-         vc8Q==
+        bh=n0son6K+QakvI3tG3mTbRjicRdUj+DCXLjQ+52+yC6A=;
+        b=tiKIT21JBetr39zaVCaUqjorFmXbqYvCEWESCSjmNfdbMeQUpvGlh75OJELrm+wPDY
+         Gl0QJ3YJb2V2yG6/rVtGqqZ6LlAF1VefnrOxhpdRQgBk7xjKWOcQuLpmCyuIlG+3DOZa
+         i/Ze5bAEZ9jNPw/CSyn023LxQVWHLu4q2qJYkupFzkyr5dCZ2SzQ53Ywwp6m0o0LxQru
+         zoWPQXU3RvIBLQ+IhWu32Eeif6dgnURtexWXDt4pRJuejo1UADygEQp4PiRJ9onDY0Zg
+         q83ujiH3O44Hi3iG4PSCPhRYfmZOalFPcTMwcPSGNxD5fqmyeKPQCDB4+HFzmjw2FFNm
+         AIgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798106859; x=1798711659;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hrG8ANtvHCGxt1iEjG8aUX7y9QSxotiTvmG3bhatk9U=;
-        b=RGFsCPxBjTQGToOJZcER5sHeTgijNgKq5dZFP3V4+GoyfKfkGJMtMvnJqk0VZg6W7a
-         TJwkOupcoRlBiajizh/e2rs6hL7UW1PyosFMXPvY867H+zKrF8ckZf+I05swuEkcdGET
-         QJgAkYUY4kddV8/E3F/zw6wv1KDahKqaUdnmRzGIBdcpqbn7PWk4jKoac4s8Gbos9C82
-         /3RgMeH7GQ2rM3gs9rRbLvUCW3RpyOwL5oDrwQDEvJnDtXrEzLrJabbP3K4///s3CkiB
-         a+J74ye4iEwiIy00qOZRZrMI1bOua7/Iv/c+YxkOMrRj98Mi3GNzbTBG5tB5OfoXl9BH
-         s8wA==
-X-Gm-Message-State: AB4q+uFYras/0Jh5dxgOTeVMO7rY6pxAWQPCpq9qOkgFVf5uu1FrW4+S
-	3hVfbNI7ODxQRrMJRMY2B6E7r1/KZMZ0HP44yqQnmoZ6W8uXxHeGqp1/rUPykdQW
-X-Gm-Gg: AZFdTZeV6btLuKUoHFTkYOMwf/BHrFnvlJwWLB/gF7DnDzU2LwsPLBJJEOhY2XSGidm
-	ghEwODWer52z7NhlFVzkgBl63FlxhzxncaCZ44QBUfJ2j7INUGmU1wjJtofs7LIH2W6ym/U9LC8
-	3v6k1akwYXMch5naFy4WPnLq+3qWqwJ6SHihNttWuaPIySLCe9MMyb2gK1vhCX7z2H9WE88ZYD4
-	x7GPgw2wFuCTGV2Um7qklaFhiDK6iFMs9y6CtEYR8HqdTsI/lVpdMSICNuzrcW655kYhNLYWseW
-	hRZFnVZoH2PaJfkbmfqlse+PYaOePwWetIXd5gkeb67od9WyGH39ykLEbSyyAlaayRITCLydKEZ
-	nC+5EbzCAnmRIVoGZABbZHq77QnCn8JgtPry4A4gubLPYnI2rCuw0bOiZ5LuSMCc0lGVUo70rJC
-	ef3z6inCxuRYsZ6MHdC5lMJYNh2MyTaj0NVwikRZUTaFi2A4Fxxvnzd16HfS3dKdovEKDPOqNte
-	XkFbCMFBdldM6ZT4aPh3IvBHb5dH5y+aShcUwFcSLjvFU5j5kcYHDva4X6z8vuL5A8xJWr1V6Rv
-	2U3eUYGuYiyYcOLKhrhg0p7lPIO0lwUwm9gKUO9YDvXSluY5zvnSJpAeY3jx2EsLCwspBIuPcMY
-	JD6nAYupxnOr5YZ5JP/zWr2YOTkhQh67XUAlM6p4ZpSpvGy9r0NpBukgH+lGz/Bk=
-X-Received: by 2002:a05:600c:34cd:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdcf8e348amr156215275e9.27.1798106858601;
-        Thu, 24 Dec 2026 02:07:38 -0800 (PST)
+        bh=n0son6K+QakvI3tG3mTbRjicRdUj+DCXLjQ+52+yC6A=;
+        b=2BT/MprPAMUcb44RgJDIQXpu1AkMb1UmCd07g2laSo5ofdxe0wNuMWQd76nNvISL05
+         4xVlsoD0aBH4V6mORbaKk0A8KkVgqjyua25dovaK7yr6ktTXpJfhaK9kBRAF7LUh/IvV
+         n2mDFOhZGHOMTvFgWO3Ps5NgxUniXcpcI5pFffJ218gXFNsElvDlDHHDEtSFOm/vmSZa
+         bAUFkKqJknQtdpuAkrEYlpVyDNypVGOEQ7Kwkzs7xEVGkVxTmRrmImjgwE2pkZVT6bwL
+         pUq46M/wD8yWZ+1s0xCE4I00W2P2QTEf1GROvzHRGcRhDJ4uflXNjjg5KS6aN4GNnseR
+         AtNQ==
+X-Gm-Message-State: AB4q+uHcyGuGNCQujr6qttROW96WvjcZcxhS4h63NXd2oQE5OK9adbTf
+	FGkXFIfWnhe67dYiV0ELCM+nTTgN0kqx9u4Q+1ASHBvI7ln3MLjYjpK7BRjJPtsH
+X-Gm-Gg: AZFdTZf9M6T0gA4Xnq4bEzToJuy5UrIAOCFSIwAs5iglCyE+JHqpDzBuwqJKLh6V/9m
+	Hk6d558flrIENcTCquPV/Ah+FEe/1NFhxr5aw/pWQjDjjTiE6srElZ3WeNUfy+q+B3WTkBox4rs
+	BmviuZFdRa2NAHxp2HZSl84wKCEB+jjcRn9/u923jLCNjaPj85AU7tyfyk3Qs9DnZ/5r4U/F2SU
+	BdK01TfeudOhwm7pqEYZJ6OMzuqKqHibHkwmQjwHZvVjPU2BSGLH+ZWPX+3hIQ4Sjjkq/AdrTcN
+	4tfdIM/GOaSc2KjhSPucyvQdewbs0fypTWMbIduc/+bhmkg1NDyJfMziMX0ntXFHpIYl9GP4bh+
+	/VjyEJCkWCLjiO/tPOYODT2VzK5jVOUObjf2e6WUtHQUxhOKbUhtJeINheFw7JGDeqUBG/7dW+X
+	cf4fi8Yv5KqQlqpjZlToo7JL4qAF0jhYcyTSdVpqjlvh0e6r153O1m2EWgqPqe+GnwYjNTinEss
+	p+5wEa/pi1oy8IUgoQcDjbqWLNJCVJBz6IljF3TK4rqHwH1LGnsWOqwpCqp9CplMh90bXww+LXA
+	AsN9bAmA/3SWPj+1g1SOrh5+Nakm/ADiB92Z+l6IN7SbnPv7IAs7N00bNjAsVhr/oZVdPB7b6U/
+	SM7wd6CamE+hmhLW+ItjTTx713YnZsd/MpQndDlSrzA==
+X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr147117735e9.12.1798106859178;
+        Thu, 24 Dec 2026 02:07:39 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db19:9600:ee97:63eb:5889:7703])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm459496055e9.3.2026.12.24.02.07.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm459496055e9.3.2026.12.24.02.07.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 24 Dec 2026 02:07:38 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
@@ -83,9 +83,9 @@ To: linux-btrfs@vger.kernel.org
 Cc: Qu Wenruo <wqu@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Chris Mason <mason@kernel.org>
-Subject: [PATCH v3 2/4] btrfs: raid56: only rebuild the vertical stripes covered by the read
-Date: Thu, 24 Dec 2026 11:07:33 +0100
-Message-ID: <20261224100735.564359-3-caberliner@gmail.com>
+Subject: [PATCH v3 3/4] btrfs: retry the failed mirror for each block in the read repair
+Date: Thu, 24 Dec 2026 11:07:34 +0100
+Message-ID: <20261224100735.564359-4-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261224100735.564359-1-caberliner@gmail.com>
 References: <20261224100735.564359-1-caberliner@gmail.com>
@@ -100,90 +100,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a raid5/6 data read fails, btrfs_check_read_bio() calls
-repair_one_sector() for each block. Each of these single block reads runs
-recover_rbio(), which always reads the full stripe from all remaining
-devices, although only one vertical stripe is needed.
+If a data read fails, btrfs_check_read_bio() calls repair_one_sector() for
+each bad block, and btrfs_end_repair_bio() then tries all mirrors except
+the one used for the original bio.
 
-For one 64K data stripe with 4K blocks on a 3 device raid5 this means:
+But a single unreadable sector fails the original bio as a whole, so that
+mirror can still be good for all the other blocks. If one of them is bad
+on the remaining mirrors, the read returns -EIO although a good copy
+exists.
 
-  before: 16 * (2 * 64K) = 2M
-  after:  16 * (2 * 4K)  = 128K
+E.g. with raid1 and a 64K read, block 0 unreadable on the first device and
+block 1 unreadable on the second one:
 
-So for a 400M file with one third of it on a missing device:
+  mirror 1, 64K:      fails
+  mirror 2, block 0:  good
+  mirror 2, block 1:  fails, no mirror left
 
-  before: 267M + 133M * 32 = 4533M
-  after:  267M + 133M * 2  =  533M
+Fix it by trying the failed mirror last, so each mirror is tried once per
+block. If the failed mirror turns out to be good for the block, nothing is
+written back although the other mirrors are bad. They are repaired when
+they are read first, or by scrub.
 
-The 64K are also read by one bio per device. If that bio fails because of
-a single unreadable sector, rbio_update_error_bitmap() marks all vertical
-stripes of that device as bad. So on raid5 with a missing device one
-unreadable sector makes up to 64K unreadable, not just the block that can
-not be rebuilt.
+scrub_stripe_read_repair_worker() also includes the failed mirror when it
+goes through all mirrors sector by sector.
 
-Fix it by only reading and rebuilding the vertical stripes set in
-rbio->dbitmap, which rbio_add_bio() already sets for the range of the bio.
+The cost is one more read attempt for each block that is bad on all
+mirrors, which can also count as one more error in the device statistics.
 
-RMW does not change, it still recovers all vertical stripes.
-
-Data without checksum can not be verified after the rebuild, just like
-before. But if P/Q is stale, a read that so far got -EIO only because of
-an unreadable sector in another vertical stripe now returns the wrongly
-rebuilt block, the same as without that unreadable sector.
-
-Suggested-by: Qu Wenruo <wqu@suse.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
- fs/btrfs/raid56.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ fs/btrfs/bio.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
-index 60f270c3a33..bc7315ce13e 100644
---- a/fs/btrfs/raid56.c
-+++ b/fs/btrfs/raid56.c
-@@ -1987,10 +1987,11 @@ static int recover_vertical(struct btrfs_raid_bio *rbio, int sector_nr,
- 	int ret = 0;
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index 456ece68ef7..fc1887c2f97 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -198,17 +198,28 @@ static void btrfs_end_repair_bio(struct btrfs_bio *repair_bbio,
+ 		bio_reset(&repair_bbio->bio, NULL, REQ_OP_READ);
+ 		repair_bbio->bio.bi_iter = repair_bbio->saved_iter;
  
- 	/*
--	 * Now we just use bitmap to mark the horizontal stripes in
--	 * which we have data when doing parity scrub.
-+	 * For parity scrub the bitmap marks the vertical stripes in which we
-+	 * have data.  For rebuilding a read it marks the ones covered by the
-+	 * bio, the others were not read from disk.
- 	 */
--	if (rbio->operation == BTRFS_RBIO_PARITY_SCRUB &&
-+	if (rbio->operation != BTRFS_RBIO_WRITE &&
- 	    !test_bit(sector_nr, &rbio->dbitmap))
- 		return 0;
+-		mirror = next_repair_mirror(fbio, mirror);
++		/*
++		 * The mirror that failed for the original bio is tried last,
++		 * as it may still be good for this block.
++		 */
+ 		if (mirror == fbio->bbio->mirror_num) {
+ 			btrfs_debug(fs_info, "no mirror left");
+ 			fbio->bbio->bio.bi_status = BLK_STS_IOERR;
+ 			goto done;
+ 		}
++		mirror = next_repair_mirror(fbio, mirror);
  
-@@ -2088,12 +2089,12 @@ static void recover_rbio(struct btrfs_raid_bio *rbio)
- 	index_rbio_pages(rbio);
+ 		btrfs_submit_bbio(repair_bbio, mirror);
+ 		return;
+ 	}
  
- 	/*
--	 * Read everything that hasn't failed. However this time we will
--	 * not trust any cached sector.
-+	 * Read everything that hasn't failed in the vertical stripes covered
-+	 * by the bio.  However this time we will not trust any cached sector.
- 	 * As we may read out some stale data but higher layer is not reading
- 	 * that stale part.
- 	 *
--	 * So here we always re-read everything in recovery path.
-+	 * So here we always re-read these vertical stripes in recovery path.
- 	 */
- 	for (total_sector_nr = 0; total_sector_nr < rbio->nr_sectors;
- 	     total_sector_nr++) {
-@@ -2101,6 +2102,10 @@ static void recover_rbio(struct btrfs_raid_bio *rbio)
- 		int sectornr = total_sector_nr % rbio->stripe_nsectors;
- 		phys_addr_t *paddrs;
- 
-+		/* Nobody is interested in this vertical stripe. */
-+		if (!test_bit(sectornr, &rbio->dbitmap))
-+			continue;
++	/*
++	 * The original mirror is good for this block. The other mirrors are
++	 * bad, but leave them to scrub.
++	 */
++	if (mirror == fbio->bbio->mirror_num)
++		goto done;
 +
- 		/*
- 		 * Skip the range which has error.  It can be a range which is
- 		 * marked error (for csum mismatch), or it can be a missing
+ 	do {
+ 		mirror = prev_repair_mirror(fbio, mirror);
+ 		btrfs_repair_bbio_failure(repair_bbio, &repair_bbio->saved_iter,
 -- 
 2.98.0
 

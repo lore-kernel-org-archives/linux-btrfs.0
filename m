@@ -1,96 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185357;
-	b=L3ds9HwZ90K72LcJzoHKis3D2zG68cEtE/UBu3hH7XZk514RvhxAXGZG9eQHsgr6UCVE
-	 ew2wuJpQlwldrwqaFnB5c1KStvyK7eGVIIWeGptMRdL+CB9wdo2rtuivheY+fzw8EW6TY
-	 YnLdKct9ULpYlsTnUohtyi4C/1U7x5s+p0gZsmgR5EUxcI8YexOYxHKCWIDD/itAMkWCD
-	 UMM5bQOM2WK2ytZZFKJnlJf5Zxy4etMl0QTm/ddNCm8jvVs1Hx8TxEy5yqnvOru1tyKcm
-	 DOUfzUQGgNYx+ZbrVH+y4ZG8kC7F73cp6wz5UEdtOXX/u9FS1dpXuDHLi2Yu7BCsX+Q==
+	t=1798186551;
+	b=lR6s+8FXHNJr44x+MEsT1HwidytwGJnXXkRQ3uhMemaloH+j1uJC8dCFx7y5+nXAHBpv
+	 y+QSnn/fJfXVpuOGKN1Zpc4c11hsToBgadwAIRPExgG/O6euYK0eaboFufa1e/IpwzOXi
+	 RUYpkWUdz4ktno81hahjKKvc/WxaqzBmWIPG5Zr/HGWg+UqnZPXB/M4zQEfUs0tW7OoKF
+	 iA11YjX3VPuXC48a/EU3rssqayuBD1jui0OCqJIF9D7mmTdIZb7jRCaNku3OHZbze6mI/
+	 VfE99J41F4M2g7qCfOZn/6OMniByqzweGIhi8TEDgDbQnztXp8XjYX/3N2g4xiNLRNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z9brW/m2IkmMQUeWmsQiaYSGgsdLhFhriP9fj2y1j+M=;
-	b=y20FrWtkKXtMLFmSNSevGT/phEYY+uLFmj35NknLWCQkg1KtAR/1h9n+hsiA3ZzCb3sZ
-	 10El5zB8CsYzKx76k19ttGSfLn/xktCEwT+UVf/J+xpIQSNJS7CX6asrnOdQO7rcvluBa
-	 JgzFzFjo/As/U6MvyUnfkfcf5E8QcfF1b96zFJvKjYJcCQ3PGhDRjOKcOpPSJoY2bPEuG
-	 dOrpMarye6AeOkTgacNLZRj9kfb+AubQ6RxhjFbKRXilm6j+WvC58bpwtFGLXvecul8vJ
-	 TDNdxKC+ZLANX7NCXtqoUvOg/gE0Nm/tiCAFqlNxHrs94L+btppjxWtmlq1dMsSzF+Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2/n7Klg88y8nLvlYLdKMFUG5yOA7OrEavvBmhfE/VVI=;
+	b=XD6Ver00sGsTU/j3ZULNJiqFQ40kS5eYYXwQ7LR3aLnycX0//daEh3p3dEh5qaTUxkO/
+	 CjHfL2g1ELH+Q2wuu+wOMrA3luHb1t9E1dU4+ff2YqdZE0U3vMEVdxrCvyeiiHyBIwDbb
+	 Ip6bMpt1H6W/cPZT1DCBkS7CJRPZ4a2KX/BL9jMNRoxaLvq2GUDPgD8Brpea/fmT+t5a5
+	 dDozOZM+TJeuMiXULecHSIWazBlvwB0t9hktmmS2YDkQhNOZxOyb4E+j0xiavbqNppDPw
+	 jeNqypDITGBJTP63nzY8o5dDlZsUd10rLjgJZSXXyqTI2CSzWr1CkXBGLq5Ra1+uoBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpGCDiFH;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fff+TGry;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55965606A31A
-	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 07:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55965606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C48E606A31A
+	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 08:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C48E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpGCDiFH
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso488884eec.0
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 23:55:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fff+TGry
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so30990485e9.3
+        for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 00:15:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798185356; x=1798790156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z9brW/m2IkmMQUeWmsQiaYSGgsdLhFhriP9fj2y1j+M=;
-        b=BpGCDiFHFwddCaxZIzXe3HUgI3HHUP5ssXcCgmWmfFoiOsZgsJTt2Pm9uDyHkyqL9W
-         KR7vHm1z9RXwo2dx0eL4vNyIWMYztzIajMzzVNrJh4GM2IHjiLbFCdbJ+VDxwFSr7f+Q
-         Nx7DhJtpTg1QVJM7BjVuziRDfw4R2LU1aQiG32gqaTiQd7UmOa3Lf9s2Bfz/DRGTbzzv
-         53LnC4jy+ilnWQppRySNkdDtkZcagZMyrC4iFAq9CXL+vjJLn/qgr5vsq2wEfuJKeZum
-         4P9GbIF+CE69JcEX15AF2rSwNxp8DmBbvbnMhoGAhZsy2e9pswoEIfIhcqKEwdyu7Q5Y
-         f8Xg==
+        d=gmail.com; s=20260707; t=1798186549; x=1798791349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2/n7Klg88y8nLvlYLdKMFUG5yOA7OrEavvBmhfE/VVI=;
+        b=Fff+TGryqH9DyjgAT6HXgIMN2L2FvmCbgwcLycfCaW75DW55hzPzepB9TyFfZa2AwV
+         ukXCdHU4EN/0X3p9G0RREU7tiJnDg5yevfZ1g6Ly6w/Sfi0PGcBuCT/t6lkAgTXtijjU
+         qg8+LYweU/NN/I8+e++nMooQ7oMq2wWgYokKfEU9BOdKg3N45+b7JPSy0qxdlqmqTxS6
+         rk6rtDiQKY5d753AMvDqrnIgpXVY7O6sQA/hGpdh0veMNtxS7UIEUbhfJLSYVYi8jyMX
+         5n+6qJNeVlFXVWMZIrmXCGdEIeinQhVMItAKWIqkGwONMTpKGd0TCIuTwSI4gxR8pCS2
+         K7kQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798185356; x=1798790156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z9brW/m2IkmMQUeWmsQiaYSGgsdLhFhriP9fj2y1j+M=;
-        b=0gEbZJ8cjgQ/DiZvxLnKXGFwBkiD3hKukXfsSbdKniaK9eqc4HHd95LgYiVKb3NjAc
-         Lb087IvQKYICzwOg5qAqmNiKoCBXxGNEePF10yH6Vs3uObSCiark8FAHb2cF0u6IK3bG
-         vnzVnN0tl/VO/yU4PW9+xy4JJvpmBYsJX0Ob49VDkUNmfvxc4zRfNHmLWcTDTa1BDLPJ
-         +Fsb0D2N3NueiosDiKEOMzV339NJB6fA55caLCaOBOmrl2C7i4yn6FSjUyhw7+f0o55k
-         LfNrTwGHi6Grf8rUeiPgmgKqtgLSZCVUCPvvuaKuhSQ9qboBn66M9xyy/Qrv1b5StZ/+
-         WIIw==
-X-Forwarded-Encrypted: i=1; AL+hErFaYU801eK2FZRxwV/06Nkf3GOMlqeANM/f6Nyh2//Al4ojWmJH72wauw4oFHyZfE/p2C5WLauM1/6AZQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0Xa2kX1GKVkvOpjVx1oHrJxaXkE+N+2ikpbW8NF6gpbY19I7L
-	hN8CoigVgLbnOs44+GlIOcfkcL9lR+3z2qlXAGE+pDwsMzbSVapVClq4
-X-Gm-Gg: AZFdTZdWTpDqdtqSvw4rpOuFXGZlz7lAdhXx69bfYu4gZcecv/FJYDtApJnm+KHiCc3
-	tFK4/X2BDsMp+PlpzjZTsu1KC+8ZQIBgyj0iHNPzcVBtedP6AfF6vB/zNJVpkSX6s+OBWKirwOe
-	QNxxg08UUW/4gyLoXCnkNAMY0jvNnuANgGBXHEn7vlk5TPLKmfDcv6IYTeY0vWDBvh1c0SaE8/f
-	NYVTMMS9y5nFjk1pIFWMq3M/Qp5fcK0DMStwRSrDySzZmxp6OQWeMymy04BJwKKAWBqW3TYi5MY
-	/agv5fz4+BUig6QDMFdiYf43e2oflknPHy4AvGJ7alT2BhCACRIvcZVZY/Hnb/PrX7DC5P92waA
-	Ejb0hk9U82rFtUziJaQLkzHX3jpWhRqzy6K6pKxghz74dah4Q7R71ffCJIjMMKJOdGy37hxdWRp
-	JSSoskmiUfAo5ezd+yGjITc+pb/BPgHqjNlo8gECra16FEfIl90BVkr9t1fKGIvEvDskZSAJ/PO
-	4pok2wzb5Il7BG50gDfUJ9ixQnRxfrq2+uBWf1p+KsO/vuKAg4IdSJBwa6C0TCD1J+pNAalEMVi
-	pQNYenUk+ghKETR0HFu9Aip0PApFRIBvPWcEeCaL/s/1JimPT7WU0jJ77i8Q/zE0bJYLhZycyR3
-	FJuOFKKmvCpf3lSYgo7ukEf159h8l2wULRsLdB9iB
-X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr16940772eec.9.1798185356382;
-        Thu, 24 Dec 2026 23:55:56 -0800 (PST)
-Received: from Soun.skbroadband ([211.176.214.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm34129641eec.3.2026.12.24.23.55.54
+        d=1e100.net; s=20260707; t=1798186549; x=1798791349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2/n7Klg88y8nLvlYLdKMFUG5yOA7OrEavvBmhfE/VVI=;
+        b=qWhR2lV7ZujRvooN0iNHZPFJeloDt3fajyAuGP4m3fVCCdapPvjwxKjZQZLIBkUZkx
+         6XMkUz8nGZjm7VyQKSmhFuNfyg8fFcz0buogz1qPAvWI67QfnrPZkFBBPtngCv/J5yaS
+         32eGgbVy/pdJMt/Cg4ymfRbmmGoyXTtZ/IHHzIYr1a0Y3y3l9AZN0iHSp4+w1OiJglyZ
+         PMNogyc9YQOsgqF2S6wZ53bv9RPhCjA27W2gBITyVXaJDmBnNmzS9pbssOPh+k6k491G
+         1im/hMaQ8dccQ7FIGO1vf2V8EkxatC1zbCmoseYtGHRJPozzXk5V5Gp1XH6Kb17JtPso
+         tmzA==
+X-Gm-Message-State: AB4q+uHgv1MOCRRb7QSoZ6BPsY1hD7jOtc4nrBCGBREJWk+77ykycy8l
+	sOPAh1CrLl4lcp8YKDZxjJhPjffs34k8nmAVgFzPphz5OJbmfZOlXfkSE/yF3AKO
+X-Gm-Gg: AZFdTZeNXgzyraJmLxqsqCgTWw9TTFjn/sKNbNGj8CzK4Ud+SJQTQgVSbbD9FqLJ3zR
+	CNhIuYhZPwEaj50g4MYldQf3zV8LpFwbG+p0rCdgr0TSrw80I4bQp5b/5HFZpFYznKAOeBtRL9p
+	a1FBJHnwKXBgC4Wl+xXa4aHhJo1de7gOl5wDZfH8hiytF4cBJL7G3sD78zavOjgGjMx6QROKa+c
+	HVhrgieyPgRyB75p2e5WD6DmdCzPOQ3tP0jxILPmizfGQ2tuYgbilisbyBO0AoJIae2b/f2u8U0
+	IN88zKuc2izS9GkyOjfVw60lgQR9HOzyd3kcGevAkJlb8sdg16BrFuKIkkzVKy2FVCRRLN3QNpe
+	GrHkV9ICqSvRQzvqKDSHQqebsdZ5FPlgNfUE9qta5R3r4IhRgddWaXuoBLNpKUDdzYK0zpNjEKF
+	v/9hJh4plZY4ALn5L7UAOLUlfKo3O7l9dzRyeHN8iux1SuXyeklBqPd3LpC20bhnDA/dn5zMxdG
+	7pNgLvUC+PTHgXQ1V53Q7dfodUaBF5g4sSPwLekADVX+NAxE/r3dJhoe5m7tJDzvUWhVIy3Zjhp
+	M5zEXpdRNvU2FO/hi9im0E8dsGLomZEHI9qzyilkZIPJyNXCUeI5bhS/eeBTQsIRUdBBfaYIeFQ
+	6uRH/KCimDpAJVRqdYo+qDz6zGdhl+RXwR3vDninKAg==
+X-Received: by 2002:a05:600c:8286:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bdcf8e6505mr182434775e9.33.1798186548700;
+        Fri, 25 Dec 2026 00:15:48 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db27:1200:9ca3:21a8:6f8d:2bec])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm298552475e9.13.2026.12.25.00.15.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:55:56 -0800 (PST)
-From: Kyungjae Lee <holyting07@gmail.com>
-To: dsterba@suse.com,
-	mason@kernel.org
-Cc: fdmanana@suse.com,
-	boris@bur.io,
-	linux-btrfs@vger.kernel.org
-Subject: [PATCH 2/2] btrfs: serialize the writepage fixup worker with reflinks
-Date: Fri, 25 Dec 2026 16:55:49 +0900
-Message-ID: <20261225075549.2029691-2-holyting07@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225075549.2029691-1-holyting07@gmail.com>
-References: <20261225075549.2029691-1-holyting07@gmail.com>
+        Fri, 25 Dec 2026 00:15:48 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
+Subject: [PATCH] Revert "btrfs: handle free space tree rebuild in multiple transactions"
+Date: Fri, 25 Dec 2026 09:15:47 +0100
+Message-ID: <20261225081547.329734-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -102,193 +97,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btrfs_clone() copies a file extent item of the source inode into a buffer,
-releases the path, and adds a reference to the extent only after it has
-started a transaction.  The file extent items in the source range must not
-change in between.  To ensure that, the caller keeps writers out with the
-VFS lock and the i_mmap_lock, and it has flushed delalloc and waited for
-the ordered extents in the source range.
+This reverts commit 882af9f13e830c0a4ef696bb72cd5998a5067a93.
 
-The writepage fixup worker can still change them.  It takes neither of the
-two locks, so if a folio got dirty without a space reservation, the worker
-may set delalloc in the source range while btrfs_clone() is running.  When
-the folio is then written, the old extent is dropped.  If the delayed ref
-for this has been run before btrfs_clone() gets its transaction handle,
-btrfs_clone() adds a reference to an extent that doesn't exist anymore:
+With that commit btrfs_rebuild_free_space_tree() can end its transaction
+handle between two block groups. The transaction kthread can then commit
+the transaction in the middle of the rebuild.
 
-  BTRFS error (device vdc): extent item not found for insert, bytenr 18350080 num_bytes 524288 parent 0 root_objectid 5 owner 3262 offset 0
-  BTRFS error (device vdc): failed to run delayed ref for logical 18350080 num_bytes 524288 type 178 action 1 ref_mod 1: -117
-  BTRFS error (device vdc state A): Transaction 9 aborted (-EUCLEAN)
+BTRFS_FS_CREATING_FREE_SPACE_TREE is set during the whole rebuild, and
+btrfs_run_delayed_refs() returns 0 without running anything while it is
+set. So such a commit writes the new tree blocks and the super block, but
+not the matching updates of the extent tree. New tree blocks have no
+extent item, and freed ones still have theirs.
 
-Commit d8b552424210 ("Btrfs: fix race between reflink/dedupe and
-relocation") fixed the same race with replace_file_extents() by locking the
-source range.  This lock also kept the worker out.  Commit 5d6f0e9890ed
-("btrfs: stop locking the source extent range during reflink") removed it,
-and made replace_file_extents() take the i_mmap_lock instead, but not the
-worker.
+This needs a rebuild that is still running when the kthread commits, e.g.
+a mount with clear_cache on a large or slow filesystem. The mount can then
+fail like this, and btrfs check finds errors in the extent tree:
 
-Take the i_mmap_lock in shared mode in the worker, too, but don't wait for
-it.  The workqueue is ordered, so one waiting work would block the fixups
-of all other files.  The folio keeps its fixup state, and the next
-writeback queues it again.
+  WARNING: fs/btrfs/transaction.c:174 at btrfs_put_transaction+0x158/0x1c0
+  BTRFS error (device dm-0 state A): Transaction 11 aborted (-EUCLEAN)
+  BTRFS: error (device dm-0 state A) in __btrfs_free_extent:3419: errno=-117 Filesystem corrupted
+  BTRFS warning (device dm-0 state EA): failed to rebuild free space tree: -ENOENT
 
-Such folios of the locked files now can't be written until the lock is
-released.  So a task that holds it must not wait until there are fewer
-dirty pages.  Only start writeback in btrfs_replace_file_extents() and
-btrfs_punch_hole(), and throttle reflink and dedupe after the locks have
-been released.
+That commit also relies on FREE_SPACE_TREE_VALID not being set during the
+rebuild. But with clear_cache the flag is still set from before, so after
+an interrupted rebuild the next mount would use an incomplete tree.
 
-An AI assistant was used to find the bug and to write the fix.
+Go back to one transaction for the whole rebuild, so that no commit can
+finish before the rebuild is done. The blocked task warning for the
+transaction kthread can come back on filesystems with a lot of block
+groups, but that is better than a damaged extent tree.
 
-Fixes: 5d6f0e9890ed ("btrfs: stop locking the source extent range during reflink")
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+Reported-by: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
+Link: https://lore.kernel.org/linux-btrfs/axPTpBvTjVRtBXoP@hungrycats.org/
+Fixes: 882af9f13e83 ("btrfs: handle free space tree rebuild in multiple transactions")
+CC: stable@vger.kernel.org # 6.14+
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
-Tested on mainline in VMs with a reproducer that I'll send to the
-maintainers privately.  Without the patches, it hits the race after a few
-attempts.  With them, 200 attempts don't hit it, also with lockdep.
+This is a plain revert. The BLOCK_GROUP_FLAG_FREE_SPACE_ADDED check and its
+comment were added later for the split rebuild. I left them alone to keep
+this easy to backport.
 
-This doesn't fix the same race with the merge of reloc trees, which Zygo
-Blaxell described in [1].  replace_path() doesn't take the i_mmap_lock.
+Sashiko pointed out that the mount may fail with -EEXIST if the rebuild
+itself allocates a metadata chunk. From reading the code this can already
+happen without the revert, but the revert may make it more likely. I could
+not trigger it in a test.
 
-Patch 1/6 of "btrfs: fix truncates that fail at the qgroup limit" [2] waits
-for the fixup worker with the i_mmap_lock held, until the folio isn't dirty
-anymore.  With this patch, the worker does nothing then, and the loop there
-doesn't end.  It could use btrfs_fixup_range() from patch 1 instead.
+Zygo suggested this revert as the lower risk fix for stable. Keeping
+multiple transactions would need a bigger change, which could be done
+later on top.
 
-reflink.c needs a small change for 7.4.y.  6.18.y needs different patches,
-the worker looks different there.
+The fstest is sent separately.
 
-[1] https://lore.kernel.org/linux-btrfs/aw0dHePYufjzt2-_@hungrycats.org/
-[2] https://lore.kernel.org/linux-btrfs/20261222-btrfs-truncate-qgroup-v8-1-a7a07963701b@proton.me/
+ fs/btrfs/free-space-tree.c | 8 --------
+ 1 file changed, 8 deletions(-)
 
- fs/btrfs/disk-io.c | 19 +++++++++++++++++++
- fs/btrfs/disk-io.h |  1 +
- fs/btrfs/file.c    |  4 ++--
- fs/btrfs/inode.c   | 14 +++++++++++++-
- fs/btrfs/reflink.c |  6 ++----
- 5 files changed, 37 insertions(+), 7 deletions(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 1940789b38..caf3871e57 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4709,6 +4709,25 @@ void btrfs_btree_balance_dirty(struct btrfs_fs_info *fs_info)
- 	__btrfs_btree_balance_dirty(fs_info, 1);
- }
- 
-+/*
-+ * For callers that hold an i_mmap_lock. Folios that were dirtied without a space
-+ * reservation can't be written while it's held, so don't wait here until there
-+ * are fewer dirty pages.
-+ */
-+void btrfs_btree_balance_dirty_async(struct btrfs_fs_info *fs_info)
-+{
-+	if (current->flags & PF_MEMALLOC)
-+		return;
-+
-+	btrfs_balance_delayed_items(fs_info);
-+
-+	if (__percpu_counter_compare(&fs_info->dirty_metadata_bytes,
-+				     BTRFS_DIRTY_METADATA_THRESH,
-+				     fs_info->dirty_metadata_batch) > 0)
-+		balance_dirty_pages_ratelimited_flags(fs_info->btree_inode->i_mapping,
-+						      BDP_ASYNC);
-+}
-+
- void btrfs_btree_balance_dirty_nodelay(struct btrfs_fs_info *fs_info)
- {
- 	__btrfs_btree_balance_dirty(fs_info, 0);
-diff --git a/fs/btrfs/disk-io.h b/fs/btrfs/disk-io.h
-index f17abaf5d1..201801ac56 100644
---- a/fs/btrfs/disk-io.h
-+++ b/fs/btrfs/disk-io.h
-@@ -83,6 +83,7 @@ struct btrfs_root *btrfs_extent_root(struct btrfs_fs_info *fs_info, u64 bytenr);
- 
- void btrfs_free_fs_info(struct btrfs_fs_info *fs_info);
- void btrfs_btree_balance_dirty(struct btrfs_fs_info *fs_info);
-+void btrfs_btree_balance_dirty_async(struct btrfs_fs_info *fs_info);
- void btrfs_btree_balance_dirty_nodelay(struct btrfs_fs_info *fs_info);
- void btrfs_drop_and_free_fs_root(struct btrfs_fs_info *fs_info,
- 				 struct btrfs_root *root);
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index c9f8a942f1..1c94fe00c9 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -2582,7 +2582,7 @@ int btrfs_replace_file_extents(struct btrfs_inode *inode,
+diff --git a/fs/btrfs/free-space-tree.c b/fs/btrfs/free-space-tree.c
+index 1b5e3d5e8fe..169c6e9849e 100644
+--- a/fs/btrfs/free-space-tree.c
++++ b/fs/btrfs/free-space-tree.c
+@@ -1374,14 +1374,6 @@ int btrfs_rebuild_free_space_tree(struct btrfs_fs_info *fs_info)
+ 			goto out_clear;
  		}
- 
- 		btrfs_end_transaction(trans);
--		btrfs_btree_balance_dirty(fs_info);
-+		btrfs_btree_balance_dirty_async(fs_info);
- 
- 		trans = btrfs_start_transaction(root, rsv_count);
- 		if (IS_ERR(trans)) {
-@@ -2821,7 +2821,7 @@ static int btrfs_punch_hole(struct file *file, loff_t offset, loff_t len)
- 	else
- 		updated_inode = true;
- 	btrfs_end_transaction(trans);
--	btrfs_btree_balance_dirty(fs_info);
-+	btrfs_btree_balance_dirty_async(fs_info);
- out:
- 	btrfs_unlock_extent(&BTRFS_I(inode)->io_tree, lockstart, lockend,
- 			    &cached_state);
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index b5abc13b61..db84feddcf 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -2989,7 +2989,19 @@ static void btrfs_writepage_fixup_worker(struct work_struct *work)
- 		container_of(work, struct btrfs_writepage_fixup, work);
- 	struct btrfs_inode *inode = fixup->inode;
- 
--	btrfs_fixup_folio(inode, fixup->folio);
-+	/*
-+	 * Take mmap lock to serialize with reflinks. After waiting for the
-+	 * ordered extents in the source range, they rely on the file extent
-+	 * items there not to change until they added a reference to the extents.
-+	 *
-+	 * Don't wait for it. The queue is ordered, and other tasks can depend on
-+	 * the work behind this one. The folio keeps its fixup state, so the next
-+	 * writeback queues it again.
-+	 */
-+	if (down_read_trylock(&inode->i_mmap_lock)) {
-+		btrfs_fixup_folio(inode, fixup->folio);
-+		up_read(&inode->i_mmap_lock);
-+	}
- 	folio_put(fixup->folio);
- 	kfree(fixup);
- 	btrfs_add_delayed_iput(inode);
-diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
-index 62f0f10192..aedfe4cc43 100644
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@ -738,8 +738,6 @@ static int btrfs_extent_same_range(struct btrfs_inode *src, u64 loff, u64 len,
- 
- 	ret = btrfs_clone_range(src, dst, loff, len, ALIGN(len, bs), dst_loff, true);
- 
--	btrfs_btree_balance_dirty(fs_info);
--
- 	return ret;
- }
- 
-@@ -855,8 +853,6 @@ static noinline int btrfs_clone_files(struct file *file, struct file *file_src,
- 	if (ret < 0)
- 		return ret;
- 
--	btrfs_btree_balance_dirty(fs_info);
--
- 	return 0;
- }
- 
-@@ -1044,6 +1040,8 @@ loff_t btrfs_remap_file_range(struct file *src_file, loff_t off,
- 		}
+ next:
+-		if (btrfs_should_end_transaction(trans)) {
+-			btrfs_end_transaction(trans);
+-			trans = btrfs_start_transaction(free_space_root, 1);
+-			if (IS_ERR(trans)) {
+-				ret = PTR_ERR(trans);
+-				goto out_clear;
+-			}
+-		}
+ 		node = rb_next(node);
  	}
  
-+	btrfs_btree_balance_dirty(src_inode->root->fs_info);
-+
- 	/*
- 	 * If either the source or the destination file was opened with O_SYNC,
- 	 * O_DSYNC or has the S_SYNC attribute, fsync both the destination and
+
+base-commit: 754436863abe146dd852b2fa22f12df71b07a09a
 -- 
-2.43.0
+2.98.0
 

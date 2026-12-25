@@ -1,90 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175356;
-	b=TygiujqUSmOZ4StTW+aHzyGPecSPMBF0DAlA353MJdoACNyUt3aCrA86hkBqEQuofXkb
-	 p7MFCJ+vRu5ZmtYA6HP/DAdz1WZJWW+s+PNuv930N4KvvXGAZqSO2IkNH5SPN6Tc/lwv8
-	 rVE5FirpQU2BRTmHYlQEWZ5gcxDhqa0tr0NTgBmyEx5UWxwIW2tC9V3UkYhIIs+nl7xxl
-	 2vdj3ckktpOopD11rgpEtdBC9NAmB/4vQ0D/HzFtJDFWp71pz1zgdu9qA0XPMOBRXLusu
-	 v9ozabAA9DgpTCIZ/h9KGzOVUzxbBcXJJ1B3/s6GkX4wwrjNGumGKSAmI314DZKB1pA==
+	t=1798176490;
+	b=k1nVj9scI7o64//VNws3AyfhN4HKbfv8+oo9fOjyQH3aBc4Vz3sW17pbU3Hj4aORCIhs
+	 vNiX7TM8+aWRQ97ZeTfuUV9e7ieLNkMR82UIcWBzqOPxf1l6zEc1MkZOFj/mZw9b0pCyt
+	 0AXj49DMAkkTlGTDfomP/1YIg2muG6u2AaNB15nWIEgrbZcEHDAjHYClrtTw1I/Y6/9p+
+	 8mzvTxWhaB4/uhrSsDzMfKzKZRI9W8dTLxJQBpVlcjYU1QK+qGeE4kGw4fuY8jsClxpwc
+	 3SZ0JARp464BqT4KxX11YKe2LhvY2lkTqjh+ErzGC+xYzuvHfJj3x8iq6p9dBaloIug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175356;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lNSwFu4zme8KqbGEg/DIeOWLs2HUS9IkuUOrr+X36Ak=;
-	b=tX4cDQgHcq3rVpuUDIj7pZcmhiEJC6CQjzqDsjFaEMFH52atIntLDGpnDpp1sxesic8R
-	 G7tq6/ufn83KmVlhE6PYOZCC9U7MRtrbzM1znGhdP7pk6gYxagkBq+lM+OoXx6vMHtnEk
-	 Pbzqzk1RW7EbmbAsNFoLg7z46uVDyRcSEuEE55+nevmQG1xcFiVqNEv+zt2EJrdHrYp7p
-	 TBLZPQQKKepRjwDbEfY8IxAF1Ntml3WGui3wswYgsqx+WOCu+p1TF0gJg/Dvhh9CqwSvy
-	 dDiFxffuU//UG1CkTBZ2BQRh2+BBCdv5uvQnPJc/dVl+AAa0WevxyrKFjMpxQ5p9RYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176490;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=ubHIneStLV28PQjaCun2bXP42E1wqu/Wbfhsdig1t+U=;
+	b=cPHC9onjl48Gi2Iey1U5lCZGpYmAglRlS06rmVn565ko7Jw3pKdepZOOOlzXoa3Le2Hj
+	 HWCANDE47lFGj7kKqXlP8cb6mFb9d1SHltMFM7YmpW9njIr9cUpiT1w2V123kEqHpI7ov
+	 T2EkcA9hmIpRfbq3rgvTsxFqiFsVTWvbV/Ds1WT7vylzdkiv9lyjh9bi+xX9CxkYDv9on
+	 3ZmgDWvZm6pJtRrIVeKq373E2Zjd8Op+IKZEAmRgljorl2c7N5/C9KdQLBuiFTNLo55i4
+	 qLsU/gWnB6GYugV/1nYNdHDQwwYtkKTvUZmlwI1vtXR6J1RCZBEAboC0s2lgEumBNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFgYQoE;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=md0Ef49g;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=md0Ef49g;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C530606A31A
-	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 05:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C530606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9389D606A31F
+	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 05:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9389D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFgYQoE
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c598afac7ebso441945166b.1
-        for <linux-btrfs@vger.kernel.org>; Thu, 24 Dec 2026 21:09:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798175355; x=1798780155; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lNSwFu4zme8KqbGEg/DIeOWLs2HUS9IkuUOrr+X36Ak=;
-        b=VIFgYQoEZTLsHujnw5lXi8l2/E4k93+RJxMN0bnrbc1KLYNLC0cyAkboFMZ626zqgd
-         ZCRM4ey7Z1PSItYRulWO1sKip0Od6TExmMXSuvV83TIE+nyfGlyZwAoasB2mfAYQAYaN
-         J2FJfjtkfoOO4swpmePsDlY7e6DibJz2GiI/91GF9ortZbjR5CUasTn/2QiwhdDEoHKA
-         pO9AqBWm/X8HG+TJfwnc0q3MWk84A/uPBemANcc3/JvANsZU6L5a4qVfFHxdREzX/6So
-         2q8JyMuOi3/2x0y7df3j47zYsQUGJEoNhpp2Q4lczdbbdrIRGOxwMfSMvZ+4za2u4gCq
-         fLcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798175355; x=1798780155;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:sender:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lNSwFu4zme8KqbGEg/DIeOWLs2HUS9IkuUOrr+X36Ak=;
-        b=wOVrz8x39BdpX9vniXUC0WSgnEUY3PyKV/v50EjVLuVReoQJX0kMBaXoDF/fMkmlvt
-         VeoQLzqXubLL6fF2MawUWk7JAD+6kPapDuTNy7a3Rvp4gATmuQMFChcKkL3PTeHAj6MU
-         R9sMmw4HJeQifB4ok+q9XsCMSi/2ZfPI7bI87hY+CoxtAOz1pH558tNL9bacGlMeNOYo
-         uLRhHbGyQEVLWE4KZ6C3IiD5wlU8+S9+BVssPZVIj1wOzymsZsj0wgawCOxiO29p0wtb
-         9TZLhP+1LKWlKdeqadsjeu2NrSV4956/Yr0I/m+EKtWe4FH5M3wiSqpJn1Vu6k+WI6he
-         gNdQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/1l3GPq6Xv5ukqoDTM95eNnGBZ/eZ40enHeR4SIILH/yi1g0jQQnkbiouH+34ZB+bqjUIOcTF8oBSqw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuDL9KUtZRZFUd66a5GgTb1R4DGleaE0a1L7CulIaAN1r5Pfxj
-	paJAb+Xkv/3qGmz62aO3wIO62rjXz8IdgTYs1auFvZCt2ALQOygev05U
-X-Gm-Gg: AZFdTZfoq0leUgQc8pMfxVZzEsIUxdZcqlrWjZx/AjlxmX0vCz4pefBRCyWPc6sRzMq
-	qFYjfGYXpsSKN9a14LOsxJ7jdpYwXHFjAs2sDOMx13W7wsjCu4oBqTvY+fs5jrWWGGPwIbdoZrF
-	49lT+NngPicDdVmchmHsjHzZxbgOqek6dhkN6zlrhEtM+00vzCwSCq6FYsyFBjzuVgi8yPy2CTu
-	jJP6AeE6elZCyxkidG6bKH3NP6jaWZiARxPahOZFi8AWk5zseAKFA/ZkHypIVjAX9lkfmbNExr3
-	3dfsLUjVvoqmu0UTiucY8XB1EY/UcSyinReea0/3vWOgNrfCkCDXSyeZqDakdz6Bui6oIxJ4nQJ
-	gBMvhLiiZfWVMKBDo5+P7ozmUVHKJavv3tfqKWEwlRN3vOt4MNiRtC0KGgzsbw3qJ5U6SvWidBJ
-	B4mTyBMVhSOATEQXw4SCsR7CcPgAGWSFB1HisQHygw9Ii0aoVKy9UoHTTVA9YhGDix84F76rrUC
-	WBbsRzGZDTYsDTaONzOgH3VBRMlbol/r6Kv9tQjr/STp7DCnnFj6hx9z7PMXCyWmBRJ+uEbJ2KJ
-	mx+mcIZ7L3GuNmuTk1dy5PJQYfXYX3KUfu0Zlw0buJ5F7LXORCcNL8/LnsXeEWwUYmxOqJTPCFq
-	8inOpIbHU/gmlOc1mdmoqiN2GBwrkdl2NOA==
-X-Received: by 2002:a17:907:72d0:b0:c59:9ce4:d701 with SMTP id a640c23a62f3a-c59ea961098mr549250266b.49.1798175354367;
-        Thu, 24 Dec 2026 21:09:14 -0800 (PST)
-Received: from [10.6.0.3] (17.51-174-230.customer.lyse.net. [51.174.230.17])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2916sm503600466b.34.2026.12.24.21.09.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 21:09:12 -0800 (PST)
-Sender: Torstein Eide <torsteine@gmail.com>
-Message-ID: <ae7192a5-e717-4b57-8700-9267c8f3790d@gmail.com>
-Date: Fri, 25 Dec 2026 06:09:10 +0100
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=md0Ef49g;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=md0Ef49g
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 85EB0222B0
+	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 05:28:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798176487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ubHIneStLV28PQjaCun2bXP42E1wqu/Wbfhsdig1t+U=;
+	b=md0Ef49gvhfD/hLf8YAQ++zm48NZYacUqVIWrKzD4aC1Qh+M6xNFeJc2XoLV0gx1G8N4eb
+	/XeR0ZbE7EJS75yqLe+ytsYC/SLkYP3HcGk0aW0L2Y/kNZOjcN3sgiVvbGQL4uJp0/vNAm
+	tSBRZ+Tc3i9O1ZnP9VRFuyuifuGK51k=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=md0Ef49g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798176487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ubHIneStLV28PQjaCun2bXP42E1wqu/Wbfhsdig1t+U=;
+	b=md0Ef49gvhfD/hLf8YAQ++zm48NZYacUqVIWrKzD4aC1Qh+M6xNFeJc2XoLV0gx1G8N4eb
+	/XeR0ZbE7EJS75yqLe+ytsYC/SLkYP3HcGk0aW0L2Y/kNZOjcN3sgiVvbGQL4uJp0/vNAm
+	tSBRZ+Tc3i9O1ZnP9VRFuyuifuGK51k=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 38371134EB
+	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 05:28:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id xrdcM+P+LWsCPwAAD6G6ig:T2
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 05:28:05 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH v3 1/2] btrfs: pass the scanned device's devt into device_list_add()
+Date: Fri, 25 Dec 2026 15:57:44 +1030
+Message-ID: <23e8d0a0488a55432c53cd0454f6451290f3fb58.1798176362.git.wqu@suse.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <cover.1798176362.git.wqu@suse.com>
+References: <cover.1798176362.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -94,214 +91,102 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: torsteine+linux@gmail.com
-Subject: Re: [PATCH v3 2/5] btrfs: dev-replace: drain bios and drop the rbio
- cache at the switch
-To: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Cc: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>,
- Christoph Berliner <caberliner@gmail.com>, linux-btrfs@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261224-btrfs-raid56-replace-parity-v3-0-0eb557702f85@gmail.com>
- <20261224-btrfs-raid56-replace-parity-v3-2-0eb557702f85@gmail.com>
- <19419b07-74cd-4434-b86d-ea1208938c32@gmx.com>
-Content-Language: en-US
-From: Torstein Eide <torsteine+linux@gmail.com>
-In-Reply-To: <19419b07-74cd-4434-b86d-ea1208938c32@gmx.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 85EB0222B0
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.com:dkim];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+]
+X-Spam-Level: 
+X-Spam-Score: -12.01
 
-Den 25.12.2026 00:42, skrev Qu Wenruo:
-> 
-> 
-> 在 2026/12/25 00:03, Torstein Eide 写道:
->> From: Christoph Berliner <caberliner@gmail.com>
->>
->> [PROBLEM]
->> At the end of a RAID56 dev-replace, a write can use old content of the
->> source device. P/Q then do not match the target.
->>
->> This comes from reading the code. It was not seen in a test.
-> 
-> Then I think you should not use [BUG][CAUSE][FIX] sections.
-> 
-> Leave that for a complex bug or something you can hit with a simple 
-> reproducer.
-> 
->>
->> [CAUSE]
->> Content of the source can outlive the switch to the target:
->>
->> - A write that was mapped before the switch can run after a newer write.
-> 
-> I think this one is real.
-> 
->> - Cached rbios have the content of the source, also for sectors that were
->>    not copied.
-> 
-> But I didn't see this problematic.
+btrfs_scan_one_device() opens the block device by path, reads the super
+block from it and gets the devt from the opened bdev.
 
-> Let's forget RAID56 metadata in the first place, it's highly discouraged 
-> in the first place.
-> 
-> Then it's only NODATASUM can be problematic. For data covered by 
-> datasum, the cache should be good.
+But device_list_add() resolves the path again through lookup_bdev().
+If the path is changed to point to a different block device between the
+two, the super block and the devt used by device_list_add() come from
+different devices, and the devt checks inside device_list_add() are
+done against the wrong device.
 
-In my testing, a new file with csums is also lost without the cache clear:
-the read fails with EIO, and on my v4 branch if only the 
-btrfs_clear_rbio_cache() call is removed. With the call the file is good.
+device_list_add() has only one caller, so just pass the devt of the
+opened bdev into it, and remove the lookup_bdev() call.
 
-The stale data in the cache is from a deleted file, so there is no csum 
-to check it with.
+Fixes: 4889bc05a96e ("btrfs: add device major-minor info in the struct btrfs_device")
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+ fs/btrfs/volumes.c | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Values are from the script below. Stripe 1 is on the replaced device:
-
-                           disk    rbio cache
-     data stripe 0   devA  0xff    0xff    <- both files deleted, so
-     data stripe 1   devB  0xff    0xff    <- replace skips this full stripe
-     parity          devC  0x00
-
-After the replace, write 0x5d to data stripe 0. The RMW takes data
-stripe 1 from the cache:
-
-     data stripe 0   devA  0x5d    0x5d
-     data stripe 1   devT  0x00    0xff    <- devT never got 0xff
-     parity          devC  0xa2            <- 0x5d ^ 0xff, should be 0x5d
-
-Then devA is missing, rebuilding:
-
-     data stripe 0   devA  0xa2            <- 0xa2 ^ 0x00, csum error
-
-   #!/bin/bash
-   # $1-$3: RAID5, $4: replace target, all blank
-   wr() { xfs_io -f -c "pwrite -q -S $2 0 $3" -c fsync /mnt/$1; }
-
-   mkfs.btrfs -q -f -d raid5 -m raid1 $1 $2 $3
-   mount $1 /mnt
-   wr keep 0x11 128k		# fill one full stripe
-   wr old0 0xff 64k		# data stripe 0, on $1
-   wr old1 0xff 64k		# data stripe 1, on $2
-   sync
-   rm /mnt/old*
-   sync
-   btrfs replace start -B $2 $4 /mnt
-   wr new 0x5d 64k		# data stripe 0
-   umount /mnt
-   wipefs -q -a $1
-   btrfs device scan --forget
-   btrfs device scan > /dev/null
-   mount -o degraded,ro $4 /mnt
-   od -t x1 /mnt/new
-
-So I would keep it.
-
-Torstein
-> 
-> Thanks,
-> Qu
-> 
->>
->> [FIX]
->> Wait for all bios before the switch, and drop the rbio cache after it.
->>
->> Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
->> Signed-off-by: Christoph Berliner <caberliner@gmail.com>
->> [ Torstein: split from one patch, dropped a NULL check, new commit 
->> message ]
->> Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
->> ---
->>   fs/btrfs/dev-replace.c | 17 +++++++++++++++--
->>   fs/btrfs/raid56.c      |  3 ++-
->>   fs/btrfs/raid56.h      |  1 +
->>   3 files changed, 18 insertions(+), 3 deletions(-)
->>
->> diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
->> index 0a69d279a02a..500a27b5de87 100644
->> --- a/fs/btrfs/dev-replace.c
->> +++ b/fs/btrfs/dev-replace.c
->> @@ -21,6 +21,7 @@
->>   #include "block-group.h"
->>   #include "fs.h"
->>   #include "accessors.h"
->> +#include "raid56.h"
->>   #include "scrub.h"
->>   /*
->> @@ -914,6 +915,14 @@ static int btrfs_dev_replace_finishing(struct 
->> btrfs_fs_info *fs_info,
->>           }
->>       }
->> +    /*
->> +     * Drain all bios before switching to the target device. Otherwise a
->> +     * RAID56 write mapped before the switch could run after a write 
->> mapped
->> +     * after it, read old data from the source device, and write that 
->> data
->> +     * to the target device.
->> +     */
->> +    btrfs_rm_dev_replace_blocked(fs_info);
->> +
->>       down_write(&dev_replace->rwsem);
->>       dev_replace->replace_state =
->>           scrub_ret ? BTRFS_IOCTL_DEV_REPLACE_STATE_CANCELED
->> @@ -945,7 +954,6 @@ static int btrfs_dev_replace_finishing(struct 
->> btrfs_fs_info *fs_info,
->>           up_write(&dev_replace->rwsem);
->>           mutex_unlock(&fs_info->chunk_mutex);
->>           mutex_unlock(&fs_devices->device_list_mutex);
->> -        btrfs_rm_dev_replace_blocked(fs_info);
->>           if (tgt_device)
->>               btrfs_destroy_dev_replace_tgtdev(tgt_device, true);
->>           /* The source stays a member; re-allow freezing it. */
->> @@ -981,7 +989,12 @@ static int btrfs_dev_replace_finishing(struct 
->> btrfs_fs_info *fs_info,
->>       dev_replace->replace_task = NULL;
->>       up_write(&dev_replace->rwsem);
->> -    btrfs_rm_dev_replace_blocked(fs_info);
->> +
->> +    /*
->> +     * The cached RAID56 stripes have the content of the source 
->> device, also
->> +     * for the sectors which were not copied.
->> +     */
->> +    btrfs_clear_rbio_cache(fs_info);
-> 
-> Thus I think the rbio cache clearing can be a little overkilled here.
-> 
->>       btrfs_rm_dev_replace_remove_srcdev(src_device);
->> diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
->> index 2d8874a5e879..1ecf859b45d0 100644
->> --- a/fs/btrfs/raid56.c
->> +++ b/fs/btrfs/raid56.c
->> @@ -467,7 +467,7 @@ static void remove_rbio_from_cache(struct 
->> btrfs_raid_bio *rbio)
->>   /*
->>    * remove everything in the cache
->>    */
->> -static void btrfs_clear_rbio_cache(struct btrfs_fs_info *info)
->> +void btrfs_clear_rbio_cache(struct btrfs_fs_info *info)
->>   {
->>       struct btrfs_stripe_hash_table *table;
->>       struct btrfs_raid_bio *rbio;
->> @@ -479,6 +479,7 @@ static void btrfs_clear_rbio_cache(struct 
->> btrfs_fs_info *info)
->>           rbio = list_first_entry(&table->stripe_cache,
->>                       struct btrfs_raid_bio, stripe_cache);
->>           __remove_rbio_from_cache(rbio);
->> +        cond_resched_lock(&table->cache_lock);
->>       }
->>       spin_unlock(&table->cache_lock);
->>   }
->> diff --git a/fs/btrfs/raid56.h b/fs/btrfs/raid56.h
->> index c86ffd655360..2509344bd123 100644
->> --- a/fs/btrfs/raid56.h
->> +++ b/fs/btrfs/raid56.h
->> @@ -282,6 +282,7 @@ void raid56_parity_cache_data_folios(struct 
->> btrfs_raid_bio *rbio,
->>                        void *vaddr, u64 data_logical);
->>   int btrfs_alloc_stripe_hash_table(struct btrfs_fs_info *info);
->> +void btrfs_clear_rbio_cache(struct btrfs_fs_info *info);
->>   void btrfs_free_stripe_hash_table(struct btrfs_fs_info *info);
->>   #endif
->>
-> 
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 8918143f5800..559f67b0808b 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -788,15 +788,13 @@ static bool should_rename_device(const struct btrfs_device *dev)
+  */
+ static noinline struct btrfs_device *device_list_add(const char *path,
+ 			   struct btrfs_super_block *disk_super,
+-			   bool *new_device_added)
++			   dev_t path_devt, bool *new_device_added)
+ {
+ 	struct btrfs_device *device;
+ 	struct btrfs_fs_devices *fs_devices = NULL;
+ 	const char *name;
+ 	u64 found_transid = btrfs_super_generation(disk_super);
+ 	u64 devid = btrfs_stack_device_id(&disk_super->dev_item);
+-	dev_t path_devt;
+-	int ret;
+ 	bool same_fsid_diff_dev = false;
+ 	bool has_metadata_uuid = (btrfs_super_incompat_flags(disk_super) &
+ 		BTRFS_FEATURE_INCOMPAT_METADATA_UUID);
+@@ -808,13 +806,6 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+ 		return ERR_PTR(-EAGAIN);
+ 	}
+ 
+-	ret = lookup_bdev(path, &path_devt);
+-	if (ret) {
+-		btrfs_err(NULL, "failed to lookup block device for path %s: %d",
+-			  path, ret);
+-		return ERR_PTR(ret);
+-	}
+-
+ 	fs_devices = find_fsid_by_device(disk_super, path_devt, &same_fsid_diff_dev);
+ 
+ 	if (!fs_devices) {
+@@ -1518,7 +1509,7 @@ struct btrfs_device *btrfs_scan_one_device(const char *path,
+ 		goto free_disk_super;
+ 	}
+ 
+-	device = device_list_add(path, disk_super, &new_device_added);
++	device = device_list_add(path, disk_super, devt, &new_device_added);
+ 	if (!IS_ERR(device) && new_device_added)
+ 		btrfs_free_stale_devices(device->devt, device);
+ 
+-- 
+2.98.0
 

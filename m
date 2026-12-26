@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798244650;
-	b=lUiqqesZSRYQP2whd6R22Lxfv1QbdjHERe5F1gXFAubiFt8M4WQMsZYduUy2ZYct5kc5
-	 bhpn7cpNN29avGYJjekI0x4wBzuu101RrH22DkQ4m/uCTq+D5mjgTl+APDzGWp3Jqr91M
-	 6LRQk5Wf8mELjwRh+cthG9Dr/CwfgmNgxHyxpq3k5lh44zaWmAgVfIjzLnIwGB0RW04sb
-	 y2JVtEYZGxRxU+zhAU/rlvSc6CgGnO034+mHuo8f4Crtnt2qGO3fH/E6GHTWqW52yTozo
-	 LvK5IicGiSnK+XsG4ZZ6o3jVieSQArmAoHPtoO9pZ0dj57fU6bm98dIU+IkOg6H9/Sw==
+	b=PkNzc0WezmYWfqm5YiJXPgBCt+FRwOGtCDjQbYOCVWwsQQpQbLX9uZKBoCBqeu4z0REH
+	 xruJIka4MSp3GLBekKIhh1aAk45qhGXxYMSQa83HHzjyIxJipi3dpyNQlr+O4yLoFuVxC
+	 600fdFQLs4N9vyxn5h3/75grtdqv/hJdvTGvFJH7qa/2HndJQCEEF7VAJe3Ojmb5fkTry
+	 bUMT/wfJvjHCJCpMprI5L3ZjAEtnhWNuR9/vodBzRDRx+jcjoqyv9rAnub6I+Dsfc15hN
+	 4TcKQefAmxGNtfqqZupbVDwhGtyC7TP/wAxSRfLC3+HwKe563wdKM9HRLM3NM3KF7TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798244650;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LWswkTuyi2dDzrhUBbuhUurM5mwYoNjFYzz9ojcAySU=;
-	b=jGeK1dlmfZ3LCAFu4zjlod/8BCXyrGXq5yn+gk3hLHH0AUl/l4Xwa3zc9IrOTLDnphFZ
-	 iWGn04QnZ+1W/5yK7f9bJqWgGY/oqucfmFGn8un7UI4jaIuB/AIQLeju8IqE1LArw0HU8
-	 kwm3ryfZEF/nnBILVM4oCoeopJHwa/l6r/K5bvWx+/rcKQRyWHgTUPPk9jsCjf+3+pkbJ
-	 Ni/q71ZRKROetuy2QGjW6oupOWiV0vwfdm9IYhoYALN4hL8SCDSwsKi2VJDPUQqEERTHN
-	 NIqkY2ynbFPjUEfAdwdBI2HA1gMFXkHnhPHNIkSL/FwOZjXCXcMUGHqVFR1H0oVKQYQ==
+	bh=Llzojpi3ZTy0qVjyuL6OCagso/8oJm6Zkc8p3ktT538=;
+	b=RIIWOG8bgpgll3PxrHpvd5YEXTTn2C+L/xL4zKa4v/Myrj+DxQ3eooahVP7py/OHvLS6
+	 00YU9b3PJektRzoEbfXjFNp/d45qktjKqfBHvuP35ZH6ZAxPlmeAo2CijH5ocACwKCHr1
+	 TfDIjkMsp7KWMerJu/TEVCMa3JFltQL1oaGw15QJBDPki4VGZ8BAT2m5e+AFJ95uKvDWK
+	 NOyMPlYl7K2iUY0zWMtO0JRr211mbGOIyWSodAWNjkeOYsiKjWVyRI0Bogy5dVmnWzQE7
+	 rNtGHvjNfBM5Y/G+tBqpDFOG8FeuPb22+sPNZYZ7wGkSosLfI8z9TykPYA3AfWVvOJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Op2U8zxV;
-	arc=none smtp.remote-ip=209.85.167.177
-Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTA8lszV;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA452606A322
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 00:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA452606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92176606A32C
+	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 00:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92176606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Op2U8zxV
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4b28d7c729fso2046100b6e.0
-        for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 16:24:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTA8lszV
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86672d0af34so1721036a34.3
+        for <linux-btrfs@vger.kernel.org>; Fri, 25 Dec 2026 16:24:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798244649; x=1798849449; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LWswkTuyi2dDzrhUBbuhUurM5mwYoNjFYzz9ojcAySU=;
-        b=Op2U8zxVTqxlFFKU6LlXZr8KCg7xQZ7NKD2LmINA3zSqYRPGfvYJgRZPim6gRhQP+Z
-         n6TFXCxSLEZFJbA+Tg7jgdyv2M8d5FR8rlekeRKo8lBLDnNwQnhkXPVXW5fBnqFo06hD
-         pjqQpRzecpHcWYgfG2riM5GqBKrmnrGCU7Wa/1tuaN2+NToGyHVWs0dfZmn5g271k07G
-         uRgkuH7z0qAnA1LNx+yhj902mI2KJy+I6zNtjeNBOd2hbs338u6wBuHcufXi51pOPnAB
-         da2kYLuN92YM0l0tBwjAMy4klHpF+MSFLOJSnOFDNrczzE9IUQ6LLsA23JYgUGmixD7y
-         NkRQ==
+        bh=Llzojpi3ZTy0qVjyuL6OCagso/8oJm6Zkc8p3ktT538=;
+        b=kTA8lszVbdVXXh/+tyRv5B15F/z/0HoO4uGjoplqESVhEswHy4/YBPDot0JpxyM8N4
+         GPc9W3y1PY27jnkRgI7HJvdYYivderimOIMhSOXqlipMYAKvAMW631Wcyi+ZHWB6cR1A
+         44x1DVzBxyHBLvW7lUXN3juL/ezsd9k6pMmnQi0VpsayTx9a6o7ezOB5lkS2ETcyPHFa
+         PIKvmuuFEZ3GGBf+a4UHHEdYlA3N1AQbQg6CqcxS88578eITDo+DN530nngsSLj+1sP+
+         zQ4NY78Ex8f4KEQgwvjyldRuafeSJtVEbwhwg8bAcnJ6m+BNQxIwzTi0nGvWLix0+41z
+         OQ8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798244649; x=1798849449;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LWswkTuyi2dDzrhUBbuhUurM5mwYoNjFYzz9ojcAySU=;
-        b=cGJQCW4C4UEhPM543hE5u+AC5zcMLKTGT3uxTEIY2nRXDu2fwSH9NlfXnuKZSf7RSm
-         KIlyedQnrtumPr1z3dFlviN7thV+ePFK2sV5jNNDzltbn+WWDC8Z9LwrYaIM0ZsAuIP7
-         qLPLzo0888lxZ2ajE6YBhw4e8XZRyFYYdyKHQV3672b5Jf5PEYdc6G2Jc6oaGvvOhFJk
-         hBtE7lUn7It2iIZkPLuaBIVubo7OHzktGXc/bbI10yJFFUCxd0gyY0m92ymtA500BmCl
-         +s5Qhuhm7Rw+qkoNJ9rZGQslfaDOGdP4JoF5zhObTE12WLqEE/xpi99400RmpQQUlW7r
-         FzZw==
-X-Gm-Message-State: AB4q+uE4erhP8DPTvrtdjXEfeeW4ttBAvOUyGmTewxvJpNTmwsEijrfP
-	n2FFJp6A9pwJShgn7XWJt1g0e391BIF9r/XkIxhbH8RsxmtBUionXZe7
-X-Gm-Gg: AZFdTZecOrahMBmf7LWmnZSN/JsPEkStdxHjXJZGoE3RW5ayWckcTTt9I+azWHjmpfX
-	uHj+zBR6ug/Vg7aIHp07bRY/w3DTsSQVwXNVXZ3pe58z2nrYv68SJBQpvu+D6S0nsdMLBMDnTTQ
-	Ng7HDDEeNrlHEqsj5L4ekyOH7WW2sKVRDgWCea8ou5VnSufULhUB4FQOWPq0gWS45Nl445Y15xX
-	FX0EzK/yd5FJ+A0t4+FJ2Ek5TinOCRj4xEd8gDcGB3MRANrxYbFreKdETbSdzOp0X/Fj3EE0I55
-	JBsYbgY0ACkXfu4KVDSbvrLpDOkUEO+nfNcpIDFW9UVb+OFhp1fFwmkNzKhjVacdJfBvGLoRnJF
-	MHg24u29sdJvFBBnGWt/UpTf8wRs+WPdut4jJvnTi49h2tgqsn43SnkQrAzSoKf04ZRjNo1dMAZ
-	bkkQtSvI3GfIIHCIELxkimAKiHGOoTB0MTIn1gp5hVHajxe/VZ7CReH/qMH+04SHwV6s/K2G192
-	zkMtoJZwz5lXybQb+p4Hl3NOTxeNiyqa+Crg+8v5i7FpBD2/KklxhZGOCWPhm7iatzGRlOTjzg3
-	8H7pror6Cqixz/ejGiGdPKDiG3rEQpzLAItWBzLzXa49aKh0Km389mcRJPK6If8DT9Yfvs+QCe+
-	tq36pvxbDjKgYKClz/WIZgl616XhmPoYeH+X35QOZxwm8MobDnYUPzeB8Bqyv5nnq/Pm0tgRDaS
-	qe9zwCC7gupeR+xrrzYoDhnszfdrdb9kKEJZJLY2CB
-X-Received: by 2002:a05:6808:2f18:b0:54f:c850:fa53 with SMTP id 5614622812f47-5899d7afa7emr11541599b6e.17.1798244648592;
-        Fri, 25 Dec 2026 16:24:08 -0800 (PST)
+        bh=Llzojpi3ZTy0qVjyuL6OCagso/8oJm6Zkc8p3ktT538=;
+        b=Afkkaj1TRKnhETjOaYe0DeqN/jgj3BjZoIJJ+kkyAw8+H/sn1Gcc4avE82xeT0ncHV
+         OSPW092FZMQS96j1tDRefW+lUvD+CjluSg5hsHTQXvwxEZwv8G3ubzwNG2Iv5EZ7WG23
+         2JWyXhcwBRmqHd434YtQ0zVOFDM+Fq7XnGu/P7bKNJp5oLwZ86TA6PUCBuEs/tR8lMRV
+         +wXX7IDM0crpfPxba5ygXI95bylbW8RPJLMLEZGLtEM1ZJJmf/JEdF0lIQ6IXLMgHN6z
+         0/3BkdOSZIpRqqMMdOrun1ZO5u2FUPMUqRIBAV3BIuVs7ctttNoJg6HxrKqF0C9FYtRA
+         j1bw==
+X-Gm-Message-State: AB4q+uHuge17KjSiRZmZR+rC8iVvgjM359yYuNCOzQ274bUGafoDUaBe
+	K7kaiktpJyY1xM07tIq3L84uau7oYjF4K75rMPlXVy2vSFwC3k6BstMa
+X-Gm-Gg: AZFdTZfakIwUKD0cINQhexGeJN9/KWQeKBkuvn75fNuIhzTGQXARKaStGFr30nXCfzD
+	jlXqFvNdmIY8fzmm6rBf0cQ3e0yC23jbaBi7syItD8btrFkZIeSUs/zDjKRmDCk+3jQSSL7sEjK
+	wMECYR/4El5UYX4CJm0a/s8SVV5Gw72aymfWOzKO/UMsg3ku3hjOJ9uDGuP3d8qi6JAxUbUhlaz
+	QeSHE9TMcoUo7ByAao1FZx1MU3s4dNHrs43DhNreoCd2H6RCgPq+cpq/Tt8qCVb6YC3p9ycxrhX
+	Bc4s/zIB1H4nj2BFcgpaxNkgBZr6fSTBPftl1mg/2lYfAllblw0SyLrvsVyqcw5Ptfkj1umcnHs
+	0l2+gpizSap836nFF52lMGwCt8RqCfZpfCkxHseSeWbyYqErHrhnbc3fGtpBPj7VlGRMbzo9uRD
+	pMwNYwBFSz/KDnhE3ET1I6ksBq66jjrbyqC0ZvZ0z6THsi7mg1E0UFJViQAWhU/aqgc16mpPne2
+	cMQDaR9wZnR/u64vO38KO7jd4Mt7xRJuRWuJz7utL76iCD3wZnyUPFxkN/eBzb2LYEa0Xozq9cc
+	0ObxSW6RUW2DkH+E6LY0qX9lLdcAxeyfd0zOIKwdPoy+XxrbXDOA8NnyTLqAlLntl7VFyKXJF04
+	F3PR8MkxczA43DBrtUzDDPQ0uHOoVjqQGHzbcPrwJq7pTz13oB4eQnjSfxEDyf9rTu+ON8130Mc
+	CRwxRprv7PSwwes3tSeDQ=
+X-Received: by 2002:a05:6808:4f06:b0:57e:b7c8:b14 with SMTP id 5614622812f47-5899d9d0fe8mr12120423b6e.34.1798244649370;
+        Fri, 25 Dec 2026 16:24:09 -0800 (PST)
 Received: from starforge.tail297c8a.ts.net ([2601:801:180:e310::8e34])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm8967754b6e.7.2026.12.25.16.24.07
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm8967754b6e.7.2026.12.25.16.24.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:24:08 -0800 (PST)
+        Fri, 25 Dec 2026 16:24:09 -0800 (PST)
 From: "Randall P. Embry" <rpembry@gmail.com>
 To: dsterba@suse.com
 Cc: linux-btrfs@vger.kernel.org,
 	mason@kernel.org,
 	brauner@kernel.org
-Subject: [RFC PATCH 1/2] btrfs: avoid copying contiguous names before dir_emit()
-Date: Fri, 25 Dec 2026 19:24:05 -0500
-Message-ID: <20261226002406.24-2-rpembry@gmail.com>
+Subject: [RFC PATCH 2/2] btrfs: tests: check extent buffer reads at a folio boundary
+Date: Fri, 25 Dec 2026 19:24:06 -0500
+Message-ID: <20261226002406.24-3-rpembry@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226002406.24-1-rpembry@gmail.com>
 References: <20261226002406.24-1-rpembry@gmail.com>
@@ -101,117 +101,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit d369f5dbc83c ("btrfs: don't buffer directory entries for actors
-that don't sleep") lets btrfs_real_readdir() call an atomic actor with
-the path held. It still copies each name into the per-file buffer
-before the actor copies it again into the directory record.
+Exercise read_extent_buffer_view() in the existing extent buffer
+memory tests. Check that a range ending exactly at the boundary
+returns a direct pointer and the expected bytes.
 
-Pass a pointer to the name in the leaf if the extent buffer has a
-linear address or the name fits in one folio. Otherwise copy the name
-into the existing buffer. Keep the range check and use the existing
-folio helpers to account for subpage offsets.
+When the dummy buffer has multiple folios, shift the start by one
+byte. Check that the caller gets the expected bytes in its scratch
+buffer when the extent buffer has no linear address.
 
-The path keeps the leaf stable until dir_emit() returns. The actor
-consumes a length-delimited, possibly unaligned name synchronously.
-Actors that can sleep still get buffered entries after path release.
-
-On an x86-64 KVM guest with 4 KiB pages and 16 KiB nodes, repeated
-getdents64() scans with a 32 KiB buffer used 9.5% less CPU time per
-record on 10,000 mixed names and 7.5% less on 100,000 short names.
-These are median changes across ten alternating boot pairs per case.
-Recursive find and ls on the kernel tree changed by less than 1%.
-
-Hermes with OpenAI identified the extra copy and drafted the change.
-OpenAI Codex refined the patch and ran follow-up tests on x86-64
-and arm64.
+OpenAI Codex wrote the test and exercised it on x86-64 and arm64.
 Signed-off-by: Randall P. Embry <rpembry@gmail.com>
 ---
- fs/btrfs/extent_io.c | 35 +++++++++++++++++++++++++++++++++++
- fs/btrfs/extent_io.h |  2 ++
- fs/btrfs/inode.c     |  9 +++++----
- 3 files changed, 42 insertions(+), 4 deletions(-)
+ fs/btrfs/tests/extent-io-tests.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index 47b7d80b880e..0809015210bb 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -4495,6 +4495,41 @@ void read_extent_buffer(const struct extent_buffer *eb, void *dstv,
- 	}
+diff --git a/fs/btrfs/tests/extent-io-tests.c b/fs/btrfs/tests/extent-io-tests.c
+index cd045778400d..77ea5351606d 100644
+--- a/fs/btrfs/tests/extent-io-tests.c
++++ b/fs/btrfs/tests/extent-io-tests.c
+@@ -712,6 +712,32 @@ static void init_eb_and_memory(struct extent_buffer *eb, void *memory)
+ 	write_extent_buffer(eb, memory, 0, eb->len);
  }
  
-+/**
-+ * read_extent_buffer_view - access a range without copying if contiguous
-+ * @eb:    extent buffer containing the range
-+ * @dst:   scratch space of at least @len bytes
-+ * @start: byte offset within @eb
-+ * @len:   number of bytes to read
-+ *
-+ * Return a pointer into the extent buffer or copy the range into @dst
-+ * and return @dst. The pointer may be unaligned. The caller must keep
-+ * the extent buffer and its contents stable until done with the data.
-+ */
-+const void *read_extent_buffer_view(const struct extent_buffer *eb, void *dst,
-+				    unsigned long start, unsigned long len)
++static int test_eb_read_view(const struct extent_buffer *eb, const void *memory)
 +{
-+	size_t offset;
++	u8 buf[32];
++	unsigned long start = min(eb->len, eb->folio_size) - sizeof(buf);
++	const void *view;
 +
-+	if (check_eb_range(eb, start, len)) {
-+		memset(dst, 0, len);
-+		return dst;
++	/* A range ending exactly at the boundary needs no copy. */
++	view = read_extent_buffer_view(eb, buf, start, sizeof(buf));
++	if (view == buf || memcmp(view, memory + start, sizeof(buf))) {
++		test_err("failed to read a range ending at the boundary");
++		return -EUCLEAN;
 +	}
 +
-+	if (eb->addr)
-+		return eb->addr + start;
++	if (eb->len <= eb->folio_size)
++		return 0;
 +
-+	offset = get_eb_offset_in_folio(eb, start);
-+	if (len && len <= eb->folio_size - offset) {
-+		unsigned long i = get_eb_folio_index(eb, start);
-+
-+		return folio_address(eb->folios[i]) + offset;
++	/* Shift by one byte to span two folios of the dummy buffer. */
++	start++;
++	view = read_extent_buffer_view(eb, buf, start, sizeof(buf));
++	if ((!eb->addr && view != buf) || memcmp(view, memory + start, sizeof(buf))) {
++		test_err("failed to read a range spanning two folios");
++		return -EUCLEAN;
 +	}
-+
-+	read_extent_buffer(eb, dst, start, len);
-+	return dst;
++	return 0;
 +}
 +
- int read_extent_buffer_to_user_nofault(const struct extent_buffer *eb,
- 				       void __user *dstv,
- 				       unsigned long start, unsigned long len)
-diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
-index c55b37cb24b7..0de0568c3e95 100644
---- a/fs/btrfs/extent_io.h
-+++ b/fs/btrfs/extent_io.h
-@@ -364,6 +364,8 @@ int memcmp_extent_buffer(const struct extent_buffer *eb, const void *ptrv,
- void read_extent_buffer(const struct extent_buffer *eb, void *dst,
- 			unsigned long start,
- 			unsigned long len);
-+const void *read_extent_buffer_view(const struct extent_buffer *eb, void *dst,
-+				    unsigned long start, unsigned long len);
- int read_extent_buffer_to_user_nofault(const struct extent_buffer *eb,
- 				       void __user *dst, unsigned long start,
- 				       unsigned long len);
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 9e3dea620e0c..cd158ccdcff2 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -6375,13 +6375,14 @@ static int btrfs_real_readdir(struct file *file, struct dir_context *ctx)
- 		name_len = btrfs_dir_name_len(leaf, di);
- 		/* An actor that doesn't sleep is fine with the path held. */
- 		if (ctx->atomic) {
--			name_ptr = private->filldir_buf;
--			read_extent_buffer(leaf, name_ptr,
--					   (unsigned long)(di + 1), name_len);
-+			const char *name;
+ static int test_eb_mem_ops(u32 sectorsize, u32 nodesize)
+ {
+ 	struct btrfs_fs_info *fs_info;
+@@ -746,6 +772,10 @@ static int test_eb_mem_ops(u32 sectorsize, u32 nodesize)
+ 	if (ret < 0)
+ 		goto out;
+ 
++	ret = test_eb_read_view(eb, memory);
++	if (ret < 0)
++		goto out;
 +
-+			name = read_extent_buffer_view(leaf, private->filldir_buf,
-+						       (unsigned long)(di + 1), name_len);
- 			ftype = btrfs_dir_flags_to_ftype(btrfs_dir_flags(leaf, di));
- 			btrfs_dir_item_key_to_cpu(leaf, di, &location);
- 			ctx->pos = found_key.offset;
--			if (!dir_emit(ctx, name_ptr, name_len, location.objectid,
-+			if (!dir_emit(ctx, name, name_len, location.objectid,
- 				      fs_ftype_to_dtype(ftype))) {
- 				btrfs_release_path(path);
- 				goto nopos;
-
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+ 	memcpy(memory, memory + 16, 16);
+ 	memcpy_extent_buffer(eb, 0, 16, 16);
+ 	ret = verify_eb_and_memory(eb, memory, "same page non-overlapping memcpy 1");

@@ -1,80 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278140;
-	b=dicjop5JBMu+fS41/+Mye1lJ4LCF8sLkxlZvDDY/DN7KLrauAc7+LYwmRM/fxmSTv5D0
-	 xgTvq0mMZOCKFT5iNl31ypi18tN5y9NRt71SeQgpzHOitGR8PglJNpIIgnovWhCdIaT0n
-	 B+rtwuTLvklv0pq5Cfh8GQe8pi2NKZ7H8PSWc/hjEwmX8D1IoX0DPjkZV+FG6oK33d3Jl
-	 GJVVbLrU6nBKp/4Nh6Z9Larp0zYtu8P4rn+LIP/JJUV4B6dr+gghr4PMAqssEsjR7wTGW
-	 pTqwfKCMx8aq+TNB5prT3g4/giaCSyASht0cGtjS12ALf9fY511ETOYKfNeqsPGRF0A==
+	t=1798281887;
+	b=fKY1VoptOlAxn1ID2hZqNw5W8+vbBrF2dGMkMFryprvkingBjLBiPcFy8JO9qa6vZNHv
+	 DOkvgHcd1DM9T91sVrvV6O+ftafARZPxyWQ8nJtuwsYcKPMGgYVg2zvl818Q3D62SVzfw
+	 WADyohssQo3Tnnsdh6qKLrjH8PUSOyV4fbCWhRMQPmRa+73CRnsGE4Xjpd+IIYELdAmLn
+	 ocoANEcCrrF3Di3cIHc1AYjROhrH7ovGMy+aHzn3QIl2op5DjEBNuYZdoOmM56tw+4vdO
+	 yfT8gd5Yp+DR8cTzQ57ZolAQ+pwVsb7kVnWbKaulraYjFybg2dl0+3F6q56pTeteYJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278140;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
-	 X-Spam-Level;
-	bh=M3p91IObJAykqUpWLa4CwuMSZ9dA0XzM9L02aVYCDaE=;
-	b=oBwdlzNsQpLGwjLiGnthuqeE2GT/DECMg6QhUceCBxso5ZRoDaNg8hacoMu+9pk+3Ax/
-	 U347LpeNqmpjdZiyAt+JrJNBS8+qUqEWvrk5wRTt0hhJMv5r6sU8UmXs/J3IXd9dEj5Ea
-	 j77jbx3SsOhARV6/mU4uTGGAaXM9SAvOYHZNvi7l9jL50zw7T0rXTbQVR+NGmzxtTeh7d
-	 +fR2oFE1BweLdKvE8fNcgViHDd3xXoYTTde4wonDzSMdrnRAgFcDs+ofW0eI9GbCO0vGW
-	 NXnpJWsRNanCgsouhT0yipKtl2IqMhAZWNPfyqw3hzQVHvM5P995O19URJN7xb2uGzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j002UWrTvDSw9So1GBlo39uu1sG5QHEgUO4II/qmDpc=;
+	b=Fvh64neAqCMlp1+D/9l/VcJBBCwkQWzulABq59ljs3XcyQAIVnCP0E9euy1YGWSzReLI
+	 eUNhFb4xAnQmbQ0wVpvlWr0XAI6UQKXyTzswfysJh5PdrZlgSn3tI9YU+5BawbHoQnAk3
+	 /q1S7rf+vqd+STE/CE8WQfeeFmEdDi6zPbvO5ZvUvpXkqac8OpH4Hte+inoYe1NWxc0z9
+	 kwPnIk+hxNWslPBcXsMYejVthJYORN4Wt56h7HgtU2Mt/VH3IQXU9aalpDGIQpZaNxkbN
+	 1jwM6kQQLuLrWqe3NFzd7qEK3WURX4FDdmUSuNvAAStGvJp+3qV3IY7TzNAZufCp9xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WgjwUrxc;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WgjwUrxc;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fzmzs/yl";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE79C606A31A
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 09:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE79C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C46606A31A
+	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 10:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C46606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WgjwUrxc;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=WgjwUrxc
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0029A1F7E0
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 09:42:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798278132; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=M3p91IObJAykqUpWLa4CwuMSZ9dA0XzM9L02aVYCDaE=;
-	b=WgjwUrxcLNOrfCBK6nfHst6yGRzXiBUUCXybMP6f5lU4aaEYlW8dER5LHBsNYwxeesZYrf
-	zvtrhXxx2hc3vp+XIWqe5b9VhnXqWA9zaZBTQ+tcER1l6vHnaZ55DmJ70R3LxpBGnDFaWT
-	a2diBQvjxwMPSKWl3S/KmkDjUoR7Ve8=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798278132; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=M3p91IObJAykqUpWLa4CwuMSZ9dA0XzM9L02aVYCDaE=;
-	b=WgjwUrxcLNOrfCBK6nfHst6yGRzXiBUUCXybMP6f5lU4aaEYlW8dER5LHBsNYwxeesZYrf
-	zvtrhXxx2hc3vp+XIWqe5b9VhnXqWA9zaZBTQ+tcER1l6vHnaZ55DmJ70R3LxpBGnDFaWT
-	a2diBQvjxwMPSKWl3S/KmkDjUoR7Ve8=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DFAF8132D3
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 09:42:10 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3wDGDvKLL2sNNgAAD6G6ig
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 09:42:10 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: reject fs-verity for bs > ps cases
-Date: Sat, 26 Dec 2026 20:11:52 +1030
-Message-ID: <0857afcbfe7593298397399bbf92d2e9c23b3312.1798278104.git.wqu@suse.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fzmzs/yl
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd84544573so27576915e9.0
+        for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 02:44:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798281886; x=1798886686; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j002UWrTvDSw9So1GBlo39uu1sG5QHEgUO4II/qmDpc=;
+        b=Fzmzs/ylBnJtRuo6omqmLJLw1kLDVKSBUUQaOUnWB3vrtuvBDazcezfPP64U7cad0n
+         /F2ecNtEOW8KMZ+x/GY+Tnbt+XNlPQSe2yApWPCOM5TxIqzLJLqn/ZAJuwoZ3Eo867Gp
+         yIQXS3VqVALf8KIAKvCWqlKOFdwgNqqhy0dlbxaIfWoKoekwhbb/xr5GZb6A6JyeWbli
+         I41zD1Gdvk7C8523jAmjh8j84S8UB08NXYfAUjbIo+FmbCw477SWM3E1y12X32ZQjynu
+         GvzdN+zi9B6OnRcyjqQr/vvIFny6Pz2oEsSiEXkx3mgd2Kf10YFpzxaG82uZDOD1aR6l
+         sqkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798281886; x=1798886686;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j002UWrTvDSw9So1GBlo39uu1sG5QHEgUO4II/qmDpc=;
+        b=Uq0ms+dromNge4mV7vr2prXgwsGqyL2AL7grfd6C2AZqsGLNRWh8eF86fRwWPs++Ll
+         Xlss6LeEyMy9EMElhNfKDfCHjLzDjhOwKSB5ygXbljD1+UFp+Z8mO6a2KirzJIJ7WkFQ
+         yRlCMcnPydK0rKkfgod+BVmef/ympSeK2CDirpiiRmL0HLp+ZCk9CauE0dB/Ul/NtliY
+         ZO7FnGrtGGW+m0OqQxs15BsQ3zgIzJ8ChLkh6vlM+2e6K1SoRCX/hsxcrlbsPxWnI5bb
+         KYFP4ErMRdc/KLd58PkmpJJpsvfao6qJpIthTwpHm9F2+48sZOsAO+CnQelkB1QxCYUQ
+         CHFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFuM4iFS2AMscMkIdYL0SAv1OVUh7us+1/IsudweHHg/rUjmPIitR+3JdO7xmSiP8snTn2BgJYbhTbt6g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5xDJweHEcwrGJyKvK5/f7ZjvKaRRLTyLgtKRf64RASwcXiE6v
+	+A+41kHLjfhDnA+YDufX5S9dllYUo9N13Ny0Hf+tOE1A4L1lv0BOIS3MqGIfvg==
+X-Gm-Gg: AZFdTZfkDQBfHNXjm6Ihvf1+GrellCfjp7o8o/eUyKcOBFKrAFs9z5+6vWY966bT1LO
+	XyH/semYmXkbzPfUTvEIzHsW143jNIX09OjZQwSnTIXTr/jytxSHFVmvnx2mFTcbWrnPhWRKSRc
+	yLh0XLElmgT68OQsMK4xRFfs9lis6Mi0ZvOHEyr3iZBCfzUeCdYji72us/eiHluQzIm0V9h9MMC
+	Q64bwTmE5ADpQnmKvppjdTiOk/7TZ2PzS5vAXS7Eh7x6q9ysqp2pbkLj2DZis0b/1RFc9k4QON2
+	D0ov4nrz4vRxJQq8fR67iYmW2iShr1SDdY0yM/uL8sDtDikN5SUKdehLTxnxeMFghnQLVXvoHe9
+	FO0jrt8LNdsKigUscqITOnizwsOxQ7v2zKDKSeNVfiSsDda4e3hG3J/rAvj2EkBF2K9KTbzvDJt
+	EcP3fmlK2WgI3uZL8W3lP5sYCqTym4aqSYnkSg4Ia6VXmrn+i9z/NS1i9o07QMClj7vlRedTEaU
+	Vwj1WLGRSKbxp/epP1Gada4ANysHM8wJdTQoajAQ7EEmvfpbKdtjvjRKQmIQe1cdlfHCTcGK+b9
+	4q9HwaC7Fs86MNvKnKc8OxidzCPdEZYtGd4Jb/4BzIH5pbqTYYk+6sD52n2oFtw0+to3Y6k4BIX
+	j0DJT2pNJuRYMmRwtcVKufLTWuusWWniEAyaUL/6/Z908jecE+VfTEEpbhXa5O0w=
+X-Received: by 2002:a05:600d:f:b0:4bd:d5cd:bebc with SMTP id 5b1f17b1804b1-4bdd5cdbed0mr142461355e9.14.1798281885434;
+        Sat, 26 Dec 2026 02:44:45 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db35:e900:eab3:9fca:8314:a338])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm385656595e9.2.2026.12.26.02.44.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 02:44:45 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: Umer Saleem <umer.saleem.lke@gmail.com>
+Cc: Qu Wenruo <wqu@suse.com>,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [PATCH 2/3] btrfs: scrub: do not rebuild healthy data stripes for replace -r
+Date: Sat, 26 Dec 2026 11:44:44 +0100
+Message-ID: <20261226104444.269805-1-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <6e8fd5585a12260e1f0bbb73b7b2eb66@gmail.com>
+References: <6e8fd5585a12260e1f0bbb73b7b2eb66@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -85,150 +99,140 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
 
-[BUG]
-With 16K block size and 4K page size, test case btrfs/277 crashes
-reliably:
+Hi Umer,
 
- BTRFS warning (device dm-4): support for block size 16384 with page size 4096 is experimental, some features may be missing
- BTRFS info (device dm-4): setting nodatasum
- BTRFS info (device dm-4): turning on async discard
- BTRFS info (device dm-4): enabling free space tree
- page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x7f2ca3747 pfn:0x13e55a
- memcg:ffff8e54802e24c0
- flags: 0x17ffffc0000001(locked|node=0|zone=2|lastcpupid=0x1fffff)
- page dumped because: VM_BUG_ON_FOLIO(folio_order(folio) < mapping_min_folio_order(mapping))
- ------------[ cut here ]------------
- kernel BUG at mm/filemap.c:858!
- Workqueue: btrfs-endio simple_end_io_work [btrfs]
- RIP: 0010:__filemap_add_folio+0x544/0x5d0
- PKRU: 55555554
- Call Trace:
-  <TASK>
-  filemap_add_folio+0xea/0x210
-  btrfs_read_merkle_tree_page+0xc8/0x340 [btrfs d16ac1364b2bc777ed626460795298373ced2c58]
-  fsverity_verify_pending_blocks+0x1d6/0x920
-  fsverity_add_data_blocks+0xc8/0x100
-  fsverity_verify_blocks+0x71/0x140
-  end_folio_read+0xcd/0x1e0 [btrfs d16ac1364b2bc777ed626460795298373ced2c58]
-  end_bbio_data_read+0x256/0x3f0 [btrfs d16ac1364b2bc777ed626460795298373ced2c58]
-  simple_end_io_work+0x6a0/0x7f0 [btrfs d16ac1364b2bc777ed626460795298373ced2c58]
-  process_scheduled_works+0x210/0x480
-  worker_thread+0x1f7/0x2f0
-  kthread+0x104/0x130
-  ret_from_fork+0xd9/0x250
-  ret_from_fork_asm+0x11/0x20
-  </TASK>
+thanks for the offer, that would be great. The patch is below. It goes on
+top of patch 2/3 on for-next, without 1/3.
 
-[CAUSE]
-Btrfs stores the Merkle tree data after the aligned EOF of the target
-inode.
-That means the Merkle tree data and inode share the same filemap cache.
+I could reproduce it on normal (not zoned) devices in a VM, with raid1 and
+raid10 and garbage on the source device. Without the patch, data without a
+checksum was wrong on the new device in 6 of 6 runs. With the patch
+nothing was read from the source device, and all data was correct.
 
-Furthermore, for bs > ps cases, every data inode has minimal folio set
-to match the block size (order 2 required for 16K blocksize and 4K page
-size).
+One thing it does not change: if the other mirror is bad, the errors are
+still counted for the source device, and the bad mirror is not repaired.
+The new device gets good data. It is the same without the stripe tree
+today.
 
- btrfs_read_merkle_tree_page()
- |- folio = __filemap_get_folio();
- |  This is the first time reading the Merkle tree, so there is no
- |  existing cache. @folio is an error pointer.
- |
- |- folio = filemap_alloc_folio(order = 0);
- |  We allocated an order 0 (page sized)
- |
- |- filemap_add_folio(folio)
-    |- __filemap_add_folio()
-       |- VM_BUG_ON_FOLIO(folio_order() < mapping_min_folio_order())
-          Adding the order 0 folio into the mapping with order 2
-	  requirement triggering the above VM_BUG_ON_FOLIO()
+br
+Christoph
 
-[FIX]
-We can not easily just alloc a folio matching the minimal folio order,
-as the fsverity code, out of btrfs, still doesn't support large folio
-for the Merkle tree yet.
+Reproducer:
 
-Reject fs-verity for bs > ps cases for now:
+  #!/bin/bash
+  # usage: replace-r-rst.sh <dev1> <dev2> <dev3>    ALL DATA ON THE DEVICES IS LOST
+  # Needs CONFIG_BTRFS_EXPERIMENTAL=y and btrfs-progs with --enable-experimental.
+  dev1=$1 dev2=$2 dev3=$3 mnt=$(mktemp -d)
+  [ -b "$dev3" ] || { echo "usage: $0 <dev1> <dev2> <dev3>"; exit 1; }
 
-- btrfs_begin_enable_verity() returns -EOPNOTSUPP
-  So no new verity file can be created.
+  mkfs.btrfs -q -f -O raid-stripe-tree -d raid1 -m raid1 $dev1 $dev2 || exit 1
+  mount -o nodatasum $dev1 $mnt || exit 1
+  head -c 100M /dev/urandom > $mnt/file
+  sync
+  good=$(md5sum < $mnt/file)
+  umount $mnt
 
-- btrfs_get_verity_descriptor() returns -EOPNOTSUPP
-  So existing verity files (e.g. created on a system with a larger ps)
-  can not be opened, as fsverity_file_open() reads the descriptor
-  before any Merkle tree page.
-  This also makes send fail on such files, which is acceptable.
+  # Overwrite all data chunks on dev1 with garbage
+  btrfs inspect-internal dump-tree -t chunk $dev1 |
+  	awk '/ type /{len = $2; data = / type DATA/}
+  	     data && /stripe [0-9]+ devid 1 offset/{print $6, len}' |
+  	while read off len; do
+  		dd if=/dev/urandom of=$dev1 bs=1M seek=$off count=$len \
+  			oflag=seek_bytes iflag=count_bytes conv=notrunc status=none
+  	done
 
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+  mount $dev2 $mnt || exit 1
+  btrfs replace start -B -f -r 1 $dev3 $mnt || exit 1
+  umount $mnt
+
+  # Only use the new device
+  btrfs device scan --forget
+  mount -o degraded,ro $dev3 $mnt || exit 1
+  if [ "$(md5sum < $mnt/file)" = "$good" ]; then
+  	echo "OK: the new device has good data"
+  else
+  	echo "BAD: garbage was copied from the source device"
+  fi
+  umount $mnt; rmdir $mnt
+
+-- >8 --
+Subject: [PATCH] btrfs: scrub: avoid the source device for replace -r with the
+ stripe tree
+
+"btrfs replace start -r" should only read from the source device if there
+is no other good copy. scrub_submit_initial_read() does this by starting
+with the next mirror, but block groups using the raid stripe tree return
+before that. scrub_submit_extent_sector_read() then always reads from the
+source device.
+
+For data without a checksum nobody notices if the source device returns
+garbage. It is copied to the target device, although the other mirror is
+good. Data with a checksum is read again from the other mirror.
+
+Fix it by choosing the mirror before checking for the stripe tree, and
+passing it to scrub_submit_extent_sector_read(). If the source device is
+missing, this also avoids a failed read for each stripe.
+
+Fixes: 9acaa64187f9 ("btrfs: scrub: implement raid stripe tree support")
+Reported-by: Umer Saleem <umer.saleem.lke@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/53e2c2dedb3db2a8dd4f4e2d05cd5976@gmail.com/
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
- fs/btrfs/verity.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/btrfs/scrub.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
-index 36e74b71334e..2c65b02a8be6 100644
---- a/fs/btrfs/verity.c
-+++ b/fs/btrfs/verity.c
-@@ -67,6 +67,16 @@
+diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
+index 50126a10ecf..56399e60753 100644
+--- a/fs/btrfs/scrub.c
++++ b/fs/btrfs/scrub.c
+@@ -1825,14 +1825,13 @@ static u32 stripe_length(const struct scrub_stripe *stripe)
+ 		   stripe->bg->start + stripe->bg->length - stripe->logical);
+ }
  
- #define MERKLE_START_ALIGN			65536
+-static void scrub_submit_extent_sector_read(struct scrub_stripe *stripe)
++static void scrub_submit_extent_sector_read(struct scrub_stripe *stripe, int mirror)
+ {
+ 	struct btrfs_fs_info *fs_info = stripe->bg->fs_info;
+ 	struct btrfs_bio *bbio = NULL;
+ 	unsigned int nr_sectors = stripe_length(stripe) >> fs_info->sectorsize_bits;
+ 	const unsigned long has_extent = scrub_bitmap_read_has_extent(stripe);
+ 	u64 stripe_len = stripe->stripe_len;
+-	int mirror = stripe->mirror_num;
+ 	int i;
  
-+/*
-+ * The fsverity core requires the Merkle tree pages to be order 0 (it uses the
-+ * per-page PG_checked flag), but for bs > ps the page cache of the inode can
-+ * only hold large folios.
-+ */
-+static bool btrfs_verity_supported(const struct btrfs_fs_info *fs_info)
-+{
-+	return fs_info->sectorsize <= PAGE_SIZE;
-+}
+ 	/* The extra ref is dropped after all bios are submitted. */
+@@ -1939,8 +1938,15 @@ static void scrub_submit_initial_read(struct scrub_ctx *sctx,
+ 	ASSERT(stripe->mirror_num > 0);
+ 	ASSERT(test_bit(SCRUB_STRIPE_FLAG_INITIALIZED, &stripe->state));
+ 
++	if (scrub_should_avoid_dev(sctx, stripe->dev)) {
++		int num_copies = btrfs_num_copies(fs_info, stripe->bg->start,
++						  stripe->bg->length);
 +
- /*
-  * Compute the logical file offset where we cache the Merkle tree.
-  *
-@@ -608,6 +618,9 @@ static int btrfs_begin_enable_verity(struct file *filp)
- 	if (IS_ENCRYPTED(&inode->vfs_inode))
- 		return -EOPNOTSUPP;
- 
-+	if (!btrfs_verity_supported(inode->root->fs_info))
-+		return -EOPNOTSUPP;
++		mirror = calc_next_mirror(mirror, num_copies);
++	}
 +
- 	if (test_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags))
- 		return -EBUSY;
+ 	if (btrfs_need_stripe_tree_update(fs_info, stripe->bg->flags)) {
+-		scrub_submit_extent_sector_read(stripe);
++		scrub_submit_extent_sector_read(stripe, mirror);
+ 		return;
+ 	}
  
-@@ -691,6 +704,9 @@ int btrfs_get_verity_descriptor(struct inode *inode, void *buf, size_t buf_size)
- 	int ret = 0;
- 	struct btrfs_verity_descriptor_item item;
+@@ -1950,13 +1956,6 @@ static void scrub_submit_initial_read(struct scrub_ctx *sctx,
+ 	for (unsigned int cur = 0; cur < nr_sectors; cur++)
+ 		scrub_bio_add_sector(bbio, stripe, cur);
+ 	scrub_stripe_get_io(stripe);
+-
+-	if (scrub_should_avoid_dev(sctx, stripe->dev)) {
+-		int num_copies = btrfs_num_copies(fs_info, stripe->bg->start,
+-						  stripe->bg->length);
+-
+-		mirror = calc_next_mirror(mirror, num_copies);
+-	}
+ 	btrfs_submit_bbio(bbio, mirror);
+ }
  
-+	if (!btrfs_verity_supported(inode_to_fs_info(inode)))
-+		return -EOPNOTSUPP;
-+
- 	memset(&item, 0, sizeof(item));
- 	ret = read_key_bytes(BTRFS_I(inode), BTRFS_VERITY_DESC_ITEM_KEY, 0,
- 			     (char *)&item, sizeof(item));
 -- 
 2.98.0
 

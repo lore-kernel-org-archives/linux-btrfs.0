@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798339358;
-	b=pIKYatiuJrNI49LvAkys3mYJdZwvo3fjbtA0NDFqw4JRYARVVvvo+PwIZbGT3FO1ASH8
-	 lHOoN9xeYnI14YqG9TSvoNOX7XmPgmZiFhrKbNYQ+2towPlKWkiC60RGMiYFnxQuc5LrZ
-	 m8C62jb7E9xscZEPs3QACrDBHJ6r/x4PdQ5r2l259ik+tTHNeiw9+8ZBLFMnVxXVKa8bQ
-	 VEEX2Rj2xQu14rFKWZKk72RtGVE6BF00aqgTvjw9CiQxNukYxkMI7YT5HH/bAXyopdPtW
-	 nwTHr9eBkpWP8xClXFy25TKRreOlYEAteCNXRXzdj/TKsoe+PeIWkvKPCd0oUzHRfPA==
+	t=1798356056;
+	b=CsfgjXrA+sNpbUgy1LNx6e3lz0UO2kFCP2xrWQLQMjyr0EaH/qCQJ4CMdPHDLBGTS6I4
+	 958f603WZYzs5pdgBnPak3aNapELgzkPS6BWPuP+dc/lVp6EauAI7ljZkqRIBMSspG+tH
+	 0l6ZzHxNtIFOMh3KnLONgwvZCqU2VMqE2OOOBox++XoizmyGbe/dR6aD3Qdf5oTwW/RXi
+	 HZ9sqLmXRIqfGXTUjQY/14Z6pbgT7Me0uLr4njsxWRY82yxH8UQeTF1tjeef2Qp+3fVPK
+	 9TA2ynMetCwZK+xdR+MP+8nhC2TbWMI7rvOc7kpeeCaSdh8Q9cZkulfaGA8YpSV7PbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798339358;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=G0Qea8o9AnBrPXS1A+92DDGwrRAwAAKGNAOVvehLUvM=;
-	b=4jfl9kzcuTSjPCylhdFKxGVs0oW72B6I6rOUt7s2cUNEOQAOl+yOppwUSqf+Zzd4sK4x
-	 RuR9npijQ6sQgN9UXlGlKxh+d2aJD5Qy5m4MofOq6lRm+s+IHBIkYeFfKmLqPTcGjdyC4
-	 yrx5xN2qo6YIpmhuj2pCU5UikS/IgQ+rkS13hlAg5Mmgtogz84f5u/aNwRqS/TnNrhEqg
-	 eXGlfn2QBr6JNQT0Wi0t1iLNvxTn9yH+N49elqKzV+35IDV+PMQTHeZFrD7rYXAu6/792
-	 wj+IgzulDMFOsTumfsgATbW1OJnWsFE8sFYcgMYd3y4DweI2AH/bMP049daTlqOOUKQ==
+	bh=f9e6PgT1+yqaj+fEjA4VnhiIwB7Ek72nAEdf8c1OJDA=;
+	b=SabOPwucXoaoKlSp5DMLjJdM7r3Yc5ZpBrJMSuHg8abVS+Nyyxfh4Fdu8GFdjX8muhir
+	 OmbfsQxHYJ2ysNcJ4nKrjY1PmGI68OS/tnzWlD4FMCYya1m6GhNybj8X0KEpb4rGD/W6N
+	 HiNvcKGaFsAFe7hiGs1UlM1jlow4Q3QOdBFwC5RNB0akjyq+3ZgBdYS/M9oQYnPyhuPI+
+	 BOD0tOX8wdz9C1jnz+lNVvhJZXMCMMmTZpSlVy631hm17U1jsVbwTknGjsEpag8MApBE7
+	 cmGGQPRWRf7P6y92H3ia7kDN1qEo2RFUxBz12VuR77/e6S8N1L3aG/Iv8V/sAaQ7w1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=utXRwQPP;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fQa2tKV/";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219CC606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 02:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43301606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 07:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43301606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=utXRwQPP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798339354; x=1798598554;
-	bh=G0Qea8o9AnBrPXS1A+92DDGwrRAwAAKGNAOVvehLUvM=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=utXRwQPPr63rCvGo8yB5uGyucJ9b5+jY3ebf7e8WqOXy5CM33awe1p4HGfhhhiN3o
-	 jhbtJvzH/HtLlF+kCsD3o2QiETXfshY2U/gNTXSXQTXQMdmYDGigM5FslAzTdtVEOn
-	 3OspWJM5+fHAcyxBQS0ULh4gmm77WE2sIZ96RWvIyPJPK8SEFaLGgkOGmOflWSPNvi
-	 g3JPB8x++EXMR3p7PLbFeB2piCF6M3C59SwqGDugIj8rMHYQM9C+1w7rLtPOf4AFJ2
-	 aKTZc4zTFcITzazMObnwmDrQ+GLWuydw1O4xODEFhRCnIOyK3Ba044JnI/FYKL6eMS
-	 p0kwzuEcx9rBA==
-X-Pm-Submission-Id: 4jxkK35Z0Tz2Scpg
-From: Miroslav Cimerman <mc@raidlab.org>
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>,
-	Zhang Boyang <zhangboyang.id@gmail.com>,
-	linux-btrfs@vger.kernel.org
-Subject: [PATCH] btrfs: fix lost fsync data after a failed superblock write
-Date: Sun, 27 Dec 2026 02:41:06 +0000
-Message-ID: <20261227024106.2931963-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQa2tKV/
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so1501716f8f.1
+        for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 23:20:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798356054; x=1798960854; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f9e6PgT1+yqaj+fEjA4VnhiIwB7Ek72nAEdf8c1OJDA=;
+        b=fQa2tKV/f6Gq/DZalBGQ4riqFrUXMUw+Czf5g3i2sauvdZFXPejpxP23n2+6PaMa4h
+         obkVixC8JbA9Opb1H9coRSU5UPQri/xK8Xb9bTyh5dwSr7AkD+9Zx5K/WQtiLRDiEeZE
+         oQiP7xj4sqF4KV8DCijDBlQzGadJqLcFiu68ZFMIOQiNtVfv2CxIxiOKr8qjpF/hu1QI
+         6Q82lBOQq8JYPqJ4Wwcvc6CtdOoDd8Kipr0eTtIrgzims4O0p4ZwiZoZTixMQUhXE4e5
+         MokhV2h3xPxM/7QAs0H3yHYTZsihXNZMIGAql/ypG33LMbBPcUVHpouCPil+IkXCwLGO
+         cuRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798356054; x=1798960854;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f9e6PgT1+yqaj+fEjA4VnhiIwB7Ek72nAEdf8c1OJDA=;
+        b=hoNpft4PBAd7LiMYvPkbY8V6pEdM23wC1iokYC7aOiS0dmLLexZwjIBDVEEIggfWes
+         3qNo0qCZsh1Y79Ve87PBJJv67uIRf+YodPltYi7MuB2zCa4bdChenpOvSE2lQ+am1HDB
+         Vktri2PcVl7xKv+yAWnskClGPLgkYbFfNB04LH/nA/7cWCrpsnLD6ctip/TobafFgU1K
+         QCJJ/+KAKgCT5ZE+Dft0ejqj1p2JE0B6OecwTy30rLf4eHNPIFMSP/yOB3fep86TlET4
+         FtbAnmsdXG3TEaYHYhZgCNjny7eFOW+hlFzq82S6TWeVPcqjQRLW9SOkJLZzY3U/7L3N
+         aVog==
+X-Gm-Message-State: AB4q+uH9M1VgrUSvSICZOdI8VyqhiRBaEywGVh3mcZ1EWZQ1yf7B4nHm
+	lPrXQZby55vLgZKQrtdSapfqzDNYn65alMVcaDZhEyjQ9Ocf2usy11WMUENIzA==
+X-Gm-Gg: AZFdTZerj+DBwLI6kwQdatD2S6kXdJ9ragVbgSW1XXO4LE/RfMY8BSCeg+q/r7YmIZc
+	FdnBESclGBvh0bhDrWsYpml2i8FbSf3db7t4mwNrNXrvCErwcULaIBnfrGVRMl/Ntboboe0yZO1
+	HD98wvc0VZTExyG8es+/bc6rVysSuGUrqUGjAo918gyzPCjlPsOTajV7pthVNo1OkqzcbbOIW1x
+	kofjyn6kuiwjeAoPUlPvruCw18AKKaMWJXBY9AJFYRLDIb3hVDVrBVR2ENYLjyKGB5ukeLKtzu8
+	kNa5VQ7384GbID5elfuolXwTvEin578kqvvEOv+ojtHqcNpfRkUOUyhgq4Nf65IwBULntRMwluf
+	x6uJbfKZD5pFXG05MAcnKa6iMDwum+WjS6kcThMXXrLXBwLN2F7C2stIL7Tvpqj2pvoWs0vWnDq
+	XdZgS8CTiDlnG6n36pEWY6ZqUvyYhpQt1dP4pF7/TM/lijADgin9QRc2e4UOXhmZ+XujxBXrGHI
+	NaAL9B1pJa69eMmhYfYTfA6tu6zEosq4Mq2+ajqOvNpY8nK3RJd1VdXjW5rMZXsaTVcgm8qZ9Ml
+	fGBBHnBP5Qzxlb3QZ67kDfoqgWw7jIgem0ezQfF52Liy3HODDTTA1B6hEzt7G1adM+W7jZlRwG8
+	ZBpXbfgiPI/GFgOdClwWP4PbENN1PRGRymJ0Y4WL2Mw==
+X-Received: by 2002:a05:6000:3cf:b0:4f1:497b:82f7 with SMTP id ffacd0b85a97d-4f1497b87admr18585889f8f.33.1798356054436;
+        Sat, 26 Dec 2026 23:20:54 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm55703224f8f.53.2026.12.26.23.20.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 23:20:53 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <wqu@suse.com>,
+	Umer Saleem <umer.saleem.lke@gmail.com>
+Subject: [PATCH v2 0/3] btrfs: scrub: do not write bad data or parity
+Date: Sun, 27 Dec 2026 08:20:49 +0100
+Message-ID: <20261227072052.170154-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,97 +95,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An fsync writes the new log root to the superblocks of all devices. It
-succeeds even if the superblock write fails on one of two devices. The
-generation in the superblocks stays the same.
+Moin moin,
 
-The device with the failed write then has an old superblock with the
-same generation. If the next mount after a power failure uses it, the
-log is not replayed, and the fsynced data is lost.
+these are three small scrub fixes:
 
-Write a new generation with a commit if a superblock write fails during
-an fsync. With the newer generation present the old superblock is not
-used.
+Patch 1: "btrfs replace start -r" can write a wrong P, because it rebuilds
+         healthy data stripes from the device it should avoid.
+Patch 2: with the raid stripe tree, -r always reads from the source device.
+Patch 3: a read-only scrub writes P/Q.
 
-Fixes: e02119d5a7b4 ("Btrfs: Add a write ahead tree log to optimize synchronous operations")
-Reported-by: Zhang Boyang <zhangboyang.id@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/20260605102607.23786-1-zhangboyang.id@gmail.com/
-Link: https://lore.kernel.org/linux-btrfs/20260714161044.7330-1-zhangboyang.id@gmail.com/
-CC: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-Hit with FuzzyRAID, a fault injection tester for RAID.
+The v1 cover letter said that the first -r patch only matters for sectors
+without a checksum. That was wrong. Data with a checksum can be lost too, if
+other data stripes of the same full stripe are partly free. The reproducer
+now shows this case.
 
-Reproducer. It prints "old" without the patch and "new" with it:
+Based on for-next.
 
-  modprobe null_blk nr_devices=0
-  cd /sys/kernel/config/nullb
-  for d in n0 n1; do
-    mkdir $d; echo 1 > $d/memory_backed; echo 512 > $d/size
-    echo 1 > $d/power
-  done
-  S=$(blockdev --getsz /dev/n0)
-  dmsetup create a --table "0 $S linear /dev/n0 0"
-  mkfs.btrfs -q -d raid1 -m raid1 /dev/mapper/a /dev/n1
-  mount -o device=/dev/n1 /dev/mapper/a /mnt
-  echo old > /mnt/foo; sync
-  echo new > /mnt/foo
+Changes in v2:
+- Drop "btrfs: scrub: do not overwrite good sectors without a checksum"
+  (suggested by Qu)
+- Patch 1: only read dev_replace->srcdev once, when the scrub starts, and
+  not without the lock for every stripe (found by Sashiko)
+- Patch 1: use a reproducer with checksums, and mention free sectors
+- Patch 2: new, reported by Umer, included as requested by Qu
+- Patch 3: no change, as discussed with Qu
 
-  # writes to the superblock of n0 fail
-  printf "0 128 linear /dev/n0 0\n128 8 error\n136 $((S - 136)) linear /dev/n0 136\n" | dmsetup load a
-  dmsetup suspend --nolockfs a; dmsetup resume a
-  sync /mnt/foo && echo "fsync succeeded"
+v1: https://lore.kernel.org/linux-btrfs/20261225170154.784839-1-caberliner@gmail.com/
 
-  # power failure
-  echo 0 > n0/power; echo 0 > n1/power
-  umount /mnt; dmsetup remove a
-  echo 1 > n0/power; echo 1 > n1/power
-  mount -o device=/dev/n1 /dev/n0 /mnt
-  cat /mnt/foo
+Christoph Berliner (3):
+  btrfs: scrub: do not rebuild healthy data stripes for replace -r
+  btrfs: scrub: avoid the source device for replace -r with the stripe
+    tree
+  btrfs: scrub: do not write P/Q in a read-only scrub
 
-If one device keeps failing its superblock writes, every fsync now
-commits the transaction, which is slower
+ fs/btrfs/raid56.c | 11 +++++++++-
+ fs/btrfs/raid56.h |  3 ++-
+ fs/btrfs/scrub.c  | 53 +++++++++++++++++++++++++++++++----------------
+ 3 files changed, 47 insertions(+), 20 deletions(-)
 
-I used an LLM for help with this patch.
-
- fs/btrfs/disk-io.c  | 7 +++++++
- fs/btrfs/tree-log.c | 3 ++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 20302219fa4e..88be5bf37f64 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4294,6 +4294,13 @@ int write_all_supers(struct btrfs_trans_handle *trans)
- 		btrfs_err(fs_info, "%d errors while writing supers", total_errors);
- 		return -EIO;
- 	}
-+	/*
-+	 * A log sync doesn't change the generation, so the next mount could use
-+	 * a device that has the old log root.
-+	 */
-+	if (unlikely(total_errors) &&
-+	    trans->transaction->state < TRANS_STATE_UNBLOCKED)
-+		return BTRFS_LOG_FORCE_COMMIT;
- 	return 0;
- }
- 
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 5841ed538022..48e924c479b3 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -3566,7 +3566,8 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
- 	if (unlikely(ret)) {
- 		trace_btrfs_sync_log_exit(trans, root, ctx, ret);
- 		btrfs_set_log_full_commit(trans);
--		btrfs_abort_transaction(trans, ret);
-+		if (ret != BTRFS_LOG_FORCE_COMMIT)
-+			btrfs_abort_transaction(trans, ret);
- 		goto out_wake_log_root;
- 	}
- 
 
 base-commit: 754436863abe146dd852b2fa22f12df71b07a09a
 -- 
-2.53.0
+2.98.0
 

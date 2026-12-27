@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390141;
-	b=Wy7ERdYVtxRiLgXl1MZNS+XAmNaSLEHXRCU94FBegHCoIuA+Asd6pZYEFEfzloyo5tti
-	 gInyOKftGBDJ+RvHzDT65pzgoemafklSz2s2lDc5npN816+wqjHKEkpLQboy4Igx4/4+O
-	 1OwLAbK82ToNaiX3RqioedGXXTN4u3WTJFcdAnXRsp5qBfZeohHdOau9ulE4Sl9IO9odR
-	 A26C4y6m9lAhUByoLa+YKwIcgVzAEBhqXU7xNOVaUddAwwv/XGUcliV7qnuEXkciuAD06
-	 JkPZeE1z27UPCrjsj459r23dEekecK4AavJiAgV0dbJ9Z0+2Tk4AlD1V8fAOsLpMtTw==
+	t=1798390145;
+	b=tnFnNA5o2CqBXBt35SA4larcCUsjhv7ZBycfSVEKfywurXHOyjJReL8dhiYrzYMkHvWQ
+	 nTpxnV5aFDUcUxoFFyiu1p5GXNP9fZk7pwCzZ5NjSkmXdH47DDl+7mK2bioRIz0FyPwXC
+	 4/fJ2mrqta9hqfLeX67tqNMTBR8H9aPUuggLq5gK5055i9ZLJ+N7vaKRQHXyoHZ/c5iSH
+	 JIKm9M6ktVHhJthigj33gIrGKs1l/ww4iC1vZBMmRDG5Eg4GmLUj9PWwfBs8LVX++Jkan
+	 Gq/ZBiQcTLmq5mcncNOSVCvIueBXbJ8pJ+hJoxXrfMn9T9x99cCt+Ps8Uy8vtR1hj+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8xavnu2zSZKUjfdYRbW/wiAt4xV37sKhwOjOOISsGgY=;
-	b=ldXOdqonZRcG0HVUDWlauzjth6o31WyTPa2CqNhmL3BYMj6lifS4tp2xVcwn1SWcZMYn
-	 0BwyxYqocAmgEzL3xAxVM81JOBPvOJ2/8k4tbLShlVb4Q8UkIa84UpbrahyxkjyKVwAzh
-	 7ViiLmgrrk6q1L441AobZjf0p3bzBvFAt68mBMocu1noCdEFFERWJ6xCQscNPedduUOil
-	 EtT/S2ZpMPF2omp0tBgBhGot43d6WqCP3dtJyROMd2B5xVcN6/RCl9VTgOZveogULn3TY
-	 xsTZaS+Vfr+3wImXTWyW7rLxFgemyzhJQY7zP7qO19OAJ4seFPgXi7A8nBx/Pyqjr8g==
+	bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
+	b=K9Uz+gm7peocE4Gi/8SG2seqb20PAp1TQentyODzd+iX78FxKMQrDds+A43sS02jqpYX
+	 Wi/d1mpsqWQDgVPm31ZyxiXOD7uEYj8TG10IkPGaXYZ88Zgfu5ZFW5p7NpCBcMIQvav11
+	 AaRZUOBxI0g/nQpDV7anQvRGm1ih28xtTRQ2Dp7+SPeRrlE+LhEczPthHqoQv1FzmulGT
+	 R+cV1Slm1CGaP1Ea+Pf4NuSR7aXnNpP5C4Q7hGFPzZ3aVdsR/J6LCHXn2EzdSFtQnDhvM
+	 1pikqA9QPj2p8HkfEoNLhZQ56syCJ54fcsVuk8TOVEfD8B8P+LUW66TFrZIhgYqz9LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHWRZ5lC;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqSTOQsU;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEB3606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 16:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAEB3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D9606A31F
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 16:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43D9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHWRZ5lC
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c530a7692bcso533349866b.2
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 08:49:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqSTOQsU
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598e3634b5so792964466b.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 08:49:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390139; x=1798994939; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390143; x=1798994943; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8xavnu2zSZKUjfdYRbW/wiAt4xV37sKhwOjOOISsGgY=;
-        b=tHWRZ5lCeZ9qzImgsmrJWAx/QIzvHVJe1IczxXQoHUFE4smAr57SrclRtu26ew2vQ/
-         QHWefPGvn4L/bLf6w4cOEOrcw5Ztx+HUGSENyUjD0Vr3HA28VSjw8RxUZXsMxYNIXogf
-         iMrPIpgyh9zNnN4ZJ2uLrVHZ4oqpO8lJ7ZdxIiB1uhQEl2jsSuYvSh9Kc6C35ZJ1fbXz
-         joT+IhfWDmRY00i18kVk4bcGH12pono7fLTA/awuOoWpVdR0P/t0yAGkKUTATeNJVBa9
-         WO9HgSLpLog+vZBsKbdsu+xggr7XymWcmjn2kqNtyAof+206erJElW/knjftvU9kv5xB
-         n7mA==
+        bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
+        b=FqSTOQsUYHuS3un7Ou38j4e/AsOFLT3fZOB5Cxb5h6PavJutJQsX+LfouX5M+qg7ai
+         S5CCifLFQZHlto5wUrbDO0AVhv1xZY1oSn+qE0RuGv7I2CtNSTcqIGd1SqyYwkVpE4ja
+         sXxEVWEAzGKDbCNYMAak5Vof+1fxFYpd7ITItH1JhfUs34/zzD1YNfip9jO3TznA9Cbn
+         tl3S1O35otltV8yKrTCvgIsW5T9gCx/+7wxRSeZ/rW87Q91dhvqcBFJ5oaA3tqu3YDuL
+         jifdGa7Mml5nwc9aAw21DPvBzKkCoNstTAf1ppogeQdcKiAYyfFffHyVTBtviZYo7nYi
+         E75w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390139; x=1798994939;
+        d=1e100.net; s=20260707; t=1798390143; x=1798994943;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8xavnu2zSZKUjfdYRbW/wiAt4xV37sKhwOjOOISsGgY=;
-        b=FHGN12XKH/7DRa9dOeUKHcRdMvg5FMgCyzhsO/EQd1ve0kN+YYlaCAXcdR4wzhBPQu
-         Qy2EdozPJNKgMWf8jqcKTNDaje3h/9HIGul8Ursqe8NlU611+edJdUHw+mHq91q/z0zR
-         F2K4XfQ9jUhDAPJlIX6LrAw0puB5hqXKC/Z+bM9bJMuYv94W7DBRKvmbWePOACLk/Lwi
-         I0aeKPWdZPkDcZqjV6TmJK/7++/3xD3V7AfXXJo/fBrNaKesqVYPR8KhscMOyNwg3hLg
-         znJMnp35i+Idkk7ZI7BPdl7olE0mS3gNtdKK1icNcOqoEgZ+gC4oTF8RDYDpZTKBorUr
-         bsqw==
-X-Forwarded-Encrypted: i=1; AL+hErF4z25q/uTOYFYtvRcbnQWm5ufEOoR4V1ln8/6KD4S+40t0F0plDkpdVDIP5921F0bO0fYStiWbA04Xww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRCMQu+pJUMmD8UEDGVPEG3ClIzAQd8axxGDvADQmXdQZ6c4N2
-	o+KTap4X2DMauyYm/wMT1PaahNVdg6fxpK3miXJYxS1Mfffn6dlqEPDz
-X-Gm-Gg: AZFdTZcN+Cquzi0JztRNb+heDEIt1wXoXxiNjXqxG0ghRqJRRNNeQLUn4rj2I3oKIao
-	sxN97Anm0v8N6T0TbQadqycUUBlukykgj61FOhzjo7NiyUxxZrFD/CeP7Y0gvQN7ygJq+XjRPpL
-	ssVeb3vLItjDRPekzgyZf8KWb+kKq55SxgovOL+SS5ab9nhVuJu6AGm+TpACh1DTCXwBauSK0x1
-	kb1sWYFAyJIbtEQtPMGd7tiiUlzIvt8huwdnb5coVCRKjfDqd8GwbNCJ3btX7/IrRXoxa5GqKO3
-	u1XxYXA63Bb61+bQMIQOePn3WuDVVPMzYrFp4+v8NbEr/9oN6pEzn3mODGJ6QXa0wfCZgCbVVUY
-	UUro/IEI8Cw4RIHnVv7ZM5iaXtxsNcunHqGv0LE/uEJ8LClkU2nX2T9h812iTtTqh8KhJGnwq+N
-	E+9w4VFkHJNt9K6yj3PDVrAkRJHvk4U3LoyPy6L1oVgRxcJweeV8cEv4y1a1HQbwntxrc2lDCcL
-	q9qtK0urGwXO93vQXVbWa6vKDqdFzldgrjP5EBIaXokkUCKuspu+EuAsst6M+rDrVqEiBrPSM9w
-	SAmmECS6RSwOcu+Eeg2orvwceE4wUyjGDG8NRCgDpoLKaYN9a6C7J6lzOuunBV623SgTkzPfyMR
-	YT/jm
-X-Received: by 2002:a17:907:da4:b0:c59:bdf2:c5d3 with SMTP id a640c23a62f3a-c59ea94435fmr988104566b.43.1798390138887;
-        Sun, 27 Dec 2026 08:48:58 -0800 (PST)
+        bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
+        b=p/KNJ3pdEAB4KZYJySe2xE4ql6OQg/J5HXtAOZEyLDh/ANL/V41g6Dc/rEIG8/W5r+
+         zXO6B4jaOWlAjeRB+zc5Z61eYIwzwyFFk980CzHQKqKf/vP2c+YZ/z5T8+nGio/Qk+fB
+         XjYLBgRwl7IZIMrt18WtaT9eK46hH43qvaE3XwVPJd5B3Lwmz3LIYAu++jZOO6THFK75
+         sztDznalLfKM54NIOYMc+2RAiD5e39Qm4Q/fOoZsxjkhifp2Lo3VQDXy/0EinxzoiSMA
+         ChjDhgdbsZtVBqP28uhq+IJCZHUwSliSCJCiHma02mseuiUrusGF4VSsIBt8mYGYliTk
+         bxRw==
+X-Forwarded-Encrypted: i=1; AL+hErF0kYwZtyN4DIIDLjM0Cph2o5THrF4oWjQLqHeSHTJspa4n6mLBtGxORQCGGmqXwQUHyhIz+etyuXLlSg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGclkXP+Qg2B9DdjOn18Ub+iCROVmecj7xGQmyvVQVNwqXwl+EF
+	eTFMnBC2aLB41R11xhJPWjli/sfIv5mqsHKzzZyZv2aWtcB+IXbr9la0gHzmw1q84WE=
+X-Gm-Gg: AZFdTZf9Bm9bpmsi0B99zE0vNcfcwHXkfq8farXOmuQ72MVoJR8y7pCSZrJmb1aEEIj
+	PqECvyJfoqql/0HUFEyOt7q/9T5iHjpmr7PG7eRBxIlqwjbZ+FdcnlgpcXMtwJon01gSRpKLNkc
+	9Gguy0J489sOHrxrvQq9ZrL7kEOxIEmezrWHdUAzpHxz8FeUSopOX1YTuUmaiEQBN0fo64VOCKM
+	/p7qrawoHJfjZT5gCd1Byk5gN5t9GGtwAh+bXzIGI49befgRlCLbMAUzqbQs0C+5WdUy+HTRhzt
+	vKjI5dP7G5PqJuPJ2jDD+X4YODF4UjRBlemjD94pt7u/VdwWA9bcLa2pg9BnHhvp1dVp6V0LygV
+	12CxwXDdcbrBeL9iDXjHszvYNpM4hreB4s0vq8lx++dPkeY/ohjPOBHMe2yGrxpVQN6YDFRKSRp
+	xzTsSVStr2DdAholcLy8fdTxJQOmAdBs/dr037UDYFwtFrYquq8pkEuk32QzIQwhodMa5ZT77MT
+	chazP25dwi8xMgkMlUHDTbCJezEOyBWaPI8yMMC7DFMRBCmJaBFsCWXn2VGKkvmpdwhhsCvuESl
+	GIjyYyY6FUEBMP9SAPpxVcOp4sTBFYcXwd4sWrQfCGHKDKNEDS7ltOCjznmx
+X-Received: by 2002:a17:906:4fc7:b0:c59:9595:c848 with SMTP id a640c23a62f3a-c59ea7f883cmr1115179866b.17.1798390142915;
+        Sun, 27 Dec 2026 08:49:02 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:799:3a1:9700:ead0:13d8:8ba9:8075])
-        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a6376e8sm708071366b.58.2026.12.27.08.48.56
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a6376e8sm708071366b.58.2026.12.27.08.48.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:48:56 -0800 (PST)
+        Sun, 27 Dec 2026 08:49:00 -0800 (PST)
 Sender: Torstein Eide <torsteine@gmail.com>
 From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Sun, 27 Dec 2026 17:48:40 +0100
-Subject: [PATCH v4 1/7] btrfs: fix full stripe length of the first new
- raid56 block group
+Date: Sun, 27 Dec 2026 17:48:41 +0100
+Subject: [PATCH v4 2/7] btrfs: raid56: write all data sectors to the
+ dev-replace target
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -97,71 +96,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-btrfs-raid56-replace-parity-v4-1-223b14e5e1eb@gmail.com>
+Message-Id: <20261227-btrfs-raid56-replace-parity-v4-2-223b14e5e1eb@gmail.com>
 References: <20261227-btrfs-raid56-replace-parity-v4-0-223b14e5e1eb@gmail.com>
 In-Reply-To: <20261227-btrfs-raid56-replace-parity-v4-0-223b14e5e1eb@gmail.com>
 To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
 Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>, 
  linux-btrfs@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798390133; l=1829;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798390133; l=3189;
  i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=YbBWzTNgMDedBSgUCqe/ktctcJxV9BS0ZJPrW6a9Duk=;
+ bh=p/dUVOEnHHsp46D9+6iyFP+a4ELLVMw9IrPYw+h+euU=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
  +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QPsQvGG6dnbmi1rX12f/HhWCnYhxeGGI/xXnXcszSqWhsMxTOuQW0dFhwC+bRAF0Xp9SnUwDLEB
- zDB7ololMOQk=
+ QEozJYEemy1A7DR9r0cKL7C1vkAjxJbOxqSVIbrrBQCoYDpOYK5+UQ0oq3xGcnwPY798LyBCHID
+ tdVMr8BoBug4=
 X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
  fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
-The first RAID56 block group of a filesystem gets a wrong full_stripe_len,
-for example when a balance converts the data to RAID5. The value stays
-wrong until the next mount.
+From: Christoph Berliner <caberliner@gmail.com>
 
-create_chunk() sets the RAID56 incompat bit after it makes the block group.
-But btrfs_full_stripe_len() returns the sector size if the bit is not set:
+A file written during a RAID56 dev-replace can be lost if another device
+fails later.
 
-  create_chunk()
-  |-btrfs_make_block_group()
-  | \-btrfs_create_block_group()
-  |   \-btrfs_full_stripe_len()
-  |     No RAID56 bit yet, returns the sector size.
-  |
-  \-check_raid56_incompat_flag()
-    Sets the RAID56 bit.
+A sub-stripe write calculates P/Q from all data sectors of the vertical
+stripe, but writes only the new sectors to the target. A sector without
+an extent still has old data on the source, and replace does not copy it.
 
-So far only the allocator uses full_stripe_len, to align allocations to
-full stripes. A later patch also uses it to find the extents of a full
-stripe, and would skip sectors which dev-replace has to copy.
+For example, data stripe 1 is on the replaced device, and both data
+stripes have 0xff from deleted files. Then 0x5d is written to data
+stripe 0 during the replace:
 
-Do not check the bit. The only caller runs once for each block group, and
-the chunk map is already there.
+                         before   after
+  data stripe 0   devA   0xff     0x5d   <- new write
+  data stripe 1   devB   0xff     0xff   <- replace source
+  parity          devC   0x00     0xa2   <- 0x5d ^ 0xff
+  replace target  devT   0x00     0x00   <- never gets 0xff
 
-Setting the bit earlier is not safe. The removal of the last old RAID56
-block group could clear it again, before the new block group is in the list
-that clear_incompat_bg_bits() checks.
+After the replace devA is missing, rebuild:
 
-Fixes: b036f47996c5 ("btrfs: quit early if the fs has no RAID56 support for raid56 related checks")
+  data stripe 0   devA   0xa2            <- 0xa2 ^ 0x00, csum error
+  data stripe 1   devT   0x00
+  parity          devC   0xa2
+
+The last command of this script fails with EIO:
+
+  #!/bin/bash
+  # $1-$3: RAID5, $4: replace target, all blank
+  wr() { xfs_io -f -c "pwrite -q -S $2 0 $3" -c fsync /mnt/$1; }
+
+  mkfs.btrfs -q -f -d raid5 -m raid1 $1 $2 $3
+  mount $1 /mnt
+  wr keep 0x11 128k               # fill one full stripe
+  wr old0 0xff 64k                # data stripe 0, on $1
+  wr old1 0xff 64k                # data stripe 1, on $2
+  xfs_io -f -c "falloc 0 4g" /mnt/big     # keeps the replace busy
+  sync
+  rm /mnt/old*
+  sync
+  btrfs replace start -B $2 $4 /mnt &
+  sleep 1
+  wr new 0x5d 64k                 # data stripe 0
+  wait
+  umount /mnt
+  wipefs -q -a $1
+  btrfs device scan --forget
+  btrfs device scan > /dev/null
+  mount -o degraded,ro $4 /mnt
+  od -t x1 /mnt/new
+
+Send all data sectors that P/Q cover to the target. The RMW already has
+them in memory.
+
+The RMW cannot verify metadata or NODATASUM data. If the source has wrong
+or stale content there, for example after a failed write, a sub-stripe
+write to another data stripe also sends it to the target, and can
+overwrite a good copy.
+
+Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/btrfs/volumes.c | 3 ---
- 1 file changed, 3 deletions(-)
+ fs/btrfs/raid56.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 8918143f5800..e9ca048c3986 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -6618,9 +6618,6 @@ unsigned long btrfs_full_stripe_len(struct btrfs_fs_info *fs_info,
- 	struct btrfs_chunk_map *map;
- 	unsigned long len = fs_info->sectorsize;
+diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
+index d32731d2e434..9c4e935c362a 100644
+--- a/fs/btrfs/raid56.c
++++ b/fs/btrfs/raid56.c
+@@ -1451,13 +1451,14 @@ static int rmw_assemble_write_bios(struct btrfs_raid_bio *rbio,
+ 		if (!test_bit(sectornr, &rbio->dbitmap))
+ 			continue;
  
--	if (!btrfs_fs_incompat(fs_info, RAID56))
--		return len;
--
- 	map = btrfs_get_chunk_map(fs_info, logical, len);
+-		if (stripe < rbio->nr_data) {
+-			paddrs = sector_paddrs_in_rbio(rbio, stripe, sectornr, 1);
+-			if (paddrs == NULL)
+-				continue;
+-		} else {
++		/*
++		 * P/Q cover all data sectors of the vertical stripe, so the
++		 * target needs this one even if we got no bio for it.
++		 */
++		if (stripe < rbio->nr_data)
++			paddrs = sector_paddrs_in_rbio(rbio, stripe, sectornr, 0);
++		else
+ 			paddrs = rbio_stripe_paddrs(rbio, stripe, sectornr);
+-		}
  
- 	if (!WARN_ON(IS_ERR(map))) {
+ 		ret = rbio_add_io_paddrs(rbio, bio_list, paddrs,
+ 					 rbio->real_stripes,
 
 -- 
 2.53.0

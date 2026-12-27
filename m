@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798396454;
-	b=aLRHavIljkVbJXanLq9Q2mzElvTUdFG/E0P8cZ7WpsPMyf4PhqzNfi3ewxZZWTWfOR4S
-	 H5LQDuN8Y53HS0KIx6a2jWbDDlpdpBpP48ZP5p1sxKZz4GmxTsr3OYrIYZqMVX9JLRxKx
-	 Hv0AQfq2++WMq0H+cmXCgROPtyUo6rtr3p2OTir4p1jpoxUHjE+9VqsRuqFJmD987Q2fE
-	 ALTjJJAINi69uOMMzMld/Dua769iAklfpNC+cJLty0OWwrHNiC776wW+SNH/QShHcF1vi
-	 elZC7i+Kon55C86nnBM9C1VEff6oEQAD0eBqftA6rd2IQ5QTmNlqXvz7BA4f0aseGjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798396454;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798398701;
+	b=coxzseK2SZkOmGUwRdyt3JusG+i1Q94Ps3eDk5CGF4QHCzYAO0EtinjKX/gUSR3zUVDX
+	 xKEoWm5/ncQK4xy+TSfMZjvxpm6h/Kc+FuHZT6+XU1hexNvlmdkS0CsSzfIi/Sv87pYVn
+	 aQpcTLYOfSeHmis/RYTy481KEyCrL+iQ+ppJ8ia/qGviHh5g/Dr5npiWHbFSOnQx8u14d
+	 Yv3OrFcxdoEX0L04O4L3HzJQ9qVokca7UGU3UkX5FUgDfxL9sZBiX/Jwim1aWGjcpi+Nu
+	 5EQtAnvdDS65jRAhbROJwwA1SJz3zs15Qm7Hq2bxGONbIju5Yz/+lIM46xNtJsMPhPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398701;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ldZci/7/TYDWi71YvIoMU6c9b3X3LwC/AGhWdxEWWNM=;
-	b=he/tFz+d562r49vg/OSl3leEPKp+Pyl1ZfhA64/iLEecySeFNigM9IiZWOljqqYsXJpX
-	 7V431fzETx8CmDwo1GOWMpzMxZ17tgx0NXJKkr95GoJdHdSKh8EjqDycaR5sGHEcgYNTl
-	 Bg56EYc7ayrRs9OP362D0TCISv9pYqLCM6teqEEKeaDbI41+tELULAodNmHs1kaCXG4hW
-	 ZRkcdyqWYf8vka2NR2CjsypkJe8tKRN3sYe8JTI6GNH/Tet6Df+cWdXLvSuuHG6/oeimo
-	 jQCbYEKWu56lyJvy5Q0TIWSr9FVcGgLfBAarpcV1trMzQ6bOYSNYmYE/1TbDSIveatA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1pi2V+niWHHX3hB60T5HPz44lhLRIwRdqIfkmt+M0Pw=;
+	b=DYw7zBuwitrvGGp/CKllsbJTT3apMlHC29iYgFXDgs91WZcmAtP0LS2JkTTV9uRAmvv0
+	 zPIWG3H9K5l/EHTqWc1eOYBfN+luwViMtT+IEwmuelOzeyyboYJ3mPmd/6KaUnti1Ufkx
+	 1cBX9zPBcr2md8+LZJDo0/CrrHJtAqTZ/uPbBaOhJ+znPLGsC9UYzP16qWSdT7ASmaSCC
+	 HCppjMEigiUgjMQRlmiwmOazSjwKydaIWksbE65miH6HnATdWxO9gLIvifd5hpg7m52Ep
+	 i6bKhmGOogi/99TmF5BL2Vrir0juZGZwomkrcb1TCz+vUc1VEk8PHMAv8+z3vR78WQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QlQqUxe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Th0SepQK;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479CE606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 18:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 479CE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E63606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 19:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E63606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QlQqUxe
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-68264140deeso116301d50.3
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 10:34:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798396453; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TmluDPIdfnhpNNp/eav+OEarbDTCsA6BwgWrCySaMKDp2DBQiyFVgwLey7b5mNDwMH
-         X4WWttrhfv1EArb1RfZPgcWKAVQ/y6s3Ew/vlQqtAkbPyns8jfVwgkPnaJLT7FWMHEwH
-         omqOWl+F5gpaiCish/78pmsmviF/+YeFerOgvZYYtK6Ul8kJdiRiBne4b2VtT3Vs7FRm
-         G1bdtkERyXJng0K5aQgRYFZIKyDhisYTzypIE2rNNby0VcggDzNveWO5LmUFJ+nKYHVS
-         DzCvwp2o+pV1nxkxU8S1psJoOBHDPztO56NC4gkOFFnucRJR3h25JWY+StmsHqxIJTDW
-         acnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=ldZci/7/TYDWi71YvIoMU6c9b3X3LwC/AGhWdxEWWNM=;
-        fh=IOI3BSFtc4S+mY5yRaEOyEQVEbaexZFmwOG7FNW1hpE=;
-        b=qtTZn2SqsDHXFaPLtC0iqSf68P84AVM5WVpx16bOJqIgZdBIqfPcSIOpIbPfTvrEDk
-         wTX7EKnZ8RnbbyoWwhyc/1EmPeUJ8Or6NJNJe5kmFA4LnNXdCUrhF3H2CYiQeEN7pRqv
-         AWSNgTGPzs4ANB1d0nEPTzuQHVIGJ5Ime57hOOqPD4l+9FEZIwctcEM/Zwth3PFFHfTb
-         NE3uH3ecQewmEaCn+XoajLWPBAI8Fu1pkixMZt93BDw/qD7tdO686HcGJ5LX6vMmuCg9
-         AX+SX4hnSImYPZm1mKpEUJ0PAKLh5mbyaDRkMIQj0x5+AdXqc1d4X/OBGS6Syl24Mowi
-         sj3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Th0SepQK
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso39856305e9.0
+        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 11:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798396453; x=1799001253; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ldZci/7/TYDWi71YvIoMU6c9b3X3LwC/AGhWdxEWWNM=;
-        b=0QlQqUxej6H61MUyT/IeDydCItRxuwDFyKeX2L3TT9wFwU20eeJcaiCZUKj3x3it3z
-         Gckj4cIEA8knWksTYONP2qOrkX+R0UU3nVG+4ml4x3EjjdDhZOypqXwxk4YG3qZ6sgIe
-         v2M+OxMJKegMMNB9Zoy7+5wx523FlQYJF+AJYkOpKdEHf6Va5y3/9rvyuYT7htCCA5Er
-         lfKcg4rgRhzK4gyxDMK0YumPg/N7l3h3/lGoBg0PUwL6SQF1NoTYNgwNC5bLy8R3sKQ2
-         Uw+xrYimvr/7wubaQoVbN8RGY8y1yBa6e+d0BCy3oIo1DVyZiZbgfGTnTCRgu0jswPmC
-         /CpA==
+        d=gmail.com; s=20260707; t=1798398699; x=1799003499; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1pi2V+niWHHX3hB60T5HPz44lhLRIwRdqIfkmt+M0Pw=;
+        b=Th0SepQKBBOE7plG9tLdpEHvAfwqRaB21bSBCSc4OZjQwt9N2qaVAauiZXQA55KsMT
+         324aQl1YiKSr5+xP45b8eyEAKm6Ptj+lq2Za/WBwyItUl4ECHQc0cm97qKWhYvtWTM0o
+         HtlXojVHfpljKupZUPF7mE9xcZfyJ0RJA75+K7kiwgyxsdmqb3bHw76we9XLUSu7i2zX
+         U3bzPrN6B7qOY6kN2wM3x8lR9hZ5kRLkWetoGhSKHJk/MG2zskBnjYJm9XvaAGK2yaUs
+         ASEVeEiTm30kSVruF/rx3OHLPzejoGjdVCP6Sw/02HfbzqVvBnDTScJsFcWYEF3EKylV
+         8uig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798396453; x=1799001253;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ldZci/7/TYDWi71YvIoMU6c9b3X3LwC/AGhWdxEWWNM=;
-        b=14HB9Fj2Nu7CNmr2gTWHy3bUgHIVATU+gjVwqTa7skadW98xotz+zl/TTdZZnQP0zy
-         WW1FguM+YoKpYbx/9ryQt/PuvjM5PgxhCY5l0RjR/irr4tqEl3y3hC2ueLRT12/kkbI+
-         pz91/Fc4fOeQp8YVUGRkI0ypfstdMMmyjSvXKLGd9/bg7xHJM+tFBMl0+GF5ehnr8TEt
-         v8dMordW9kasu+sF66ABqQj44AJE/XXkZNcll5Ps4ILejHpGM3GMcC8jn9P/XNQnACVP
-         sz5NHURMdp1zn6OebxCOAXRm0Lt3yWh66WHQHqwXv1Du4B4O+z5BMk660UV+txZuJ+Wz
-         5kXw==
-X-Gm-Message-State: AB4q+uE9uhwdGKHXsEdTKt7tz9/yaEWqnWMFwrxgNxzqnem4uakV1l1v
-	rEDOjKcojwsmARXg4Nq3YyS5PIdm2PmC7qsr+AC/uRqLTv1FHUPheqosjL8ed34PrMlvT5NpFtS
-	gZfXvu8UvUfW4GnZvvRRA7/QsW49p2bswjrZqntM=
-X-Gm-Gg: AZFdTZeR5xoKIReXBVKzS7BPEhnaVxy5xDEBWkw2aPdzlkFZk6eeKWDUr1xM+Bym7J8
-	SAFO48XhiIAKjFKab0YN9ikZmcBYl5rAhHmABFI55DRBxLO2y/UtpwMfTd1MeNmmLdQfYvq+t+N
-	JrCNd+wk4HP405QmxddJAgmLcKJ2UF58oSE4MlWITVE+oNZzFdkqYioBZ8R2gU921mgiNtnfUsq
-	WBnNptdrvTFH9GeKGz6bPeb6tUMkeM8XiwEjlyKwojgHEOF1xzqTTwCMg2ZdKSw0M3DW7mYhxEf
-	RMHliq82KCoPOqxQ/An8Q9oRVeXCmRt6bLO5cTqY32RHowFYh0AJb7dyQPkjjqsXzpvFTODe/uy
-	zXuXnSadm+gMRG34Fz/dnHUABjsTz1Vx+W9LM7cHMvj3iQj8oHtD01JJ/j954kU9xXZSRy8GweB
-	U8DWMG/7GoznZczkP4pWjrwiVXdgo=
-X-Received: by 2002:a53:d015:0:b0:67b:f249:5b16 with SMTP id
- 956f58d0204a3-6820eb60aa8mr4834577d50.55.1798396453179; Sun, 27 Dec 2026
- 10:34:13 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 27 Dec 2026 10:34:12 -0800
+        d=1e100.net; s=20260707; t=1798398699; x=1799003499;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1pi2V+niWHHX3hB60T5HPz44lhLRIwRdqIfkmt+M0Pw=;
+        b=bUEQ85+lYk8WFx6vyYZIu15AxNHq9smNaF03lXbrwuIRj4UbwZWYTv5Ajvy1wcky/n
+         dHB/7y1raHy/YXeMFTepqlGNpONvIhbVz1SKtdNgEU02QbPjmbNjdXNf9eQcxY7Dstvh
+         Ud/hQFlchWA356lUnvBqnM5ufpy4YyfJHiFi11nYN8xgQwVo9pOSFLVoTTnZ4isSMUnX
+         rueS5XoiFC0SEK31lkhyb2KI+gP0IvABiIro42WJBrF0adkMf8Kh9l3XbZ1TvX8T24Nc
+         D2+iv/+qUlU18nJ5eIA9Iq8jfAfhuzhcDLrB/IiT5nqLYvo6CHed8GkFn7XHHbCslNj/
+         1Gng==
+X-Gm-Message-State: AB4q+uEslIB8iRwEXsHFJ0KYeKDnIiyZ/N+d63gK/f0d1Igxw95R9q02
+	bDnQXvP1vboKJ+TnhEY2hFNguCIErqcREVInJbA+4tVKx11Dxtrzdwtx9PeNShXB
+X-Gm-Gg: AZFdTZdwCObA5NtlxR2KzK0YJCEQQD7bsQs0Y5fMV813Rf0JuRwsIel6EwNMTKGjimo
+	MjXdEB9dS8Cufpqyhwrpz9shjN46FtYg5XwB+P7S2r9YuOoXZGLUz+GaJgO/dJcwQt8jDR2KEiz
+	cYFzyWusfWLDgAnav+yvnjziobRCk+8ModfNjP/VcybmCzWaakukscyRplU1xG67hysatkqWW46
+	hKDPKUbPDMCdGMVuACtvbNEAj6GF/Oiu4cVMze4zTx0c6SXHV3bgziDn0WG3vedGePtsRzjpCg+
+	be0cScncKzJzOLMqwVOfzcEhWCRUTF7pOZYZMPLbVvBKCVjZ04EuT1PzGjw/uPeEyrqwo3x5dXH
+	EPgOSqSDqANvNTrqcsErNlF6W6BvNTuJ7mN7QdWOJRAmZdlQSpdS/gx49Wvbzm8ZTfx+fBMtKHK
+	z4ByWoiVke1hdpFIEUQtPkL6c+ywPPyj+41NnIC7ci7XH0SNJnZ3afviRxlzD4tNIFS0YaGrqk0
+	TDqqhSSMq3lknahKi/tdSjj7abREMZKv3V4uh00PZjvJMSwhs7n35Wm0vnt2rjEiSFkNW9v2XUT
+	PW4/Js07mhu6BEFPaEmyiVLPekvh9zGKnBCh5nAjzlAGbA4lL+CLab7LFnufTOSP8dkAXBRD6Ib
+	J2xayPeY94Yki6IyGZ7bztxP5di3BEuLdrYccnXnB/w==
+X-Received: by 2002:a05:600c:a305:b0:4bf:3357:2ee0 with SMTP id 5b1f17b1804b1-4bf3357305dmr29743075e9.10.1798398698800;
+        Sun, 27 Dec 2026 11:11:38 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm40067248f8f.34.2026.12.27.11.11.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 11:11:38 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Qu Wenruo <wqu@suse.com>
+Subject: [PATCH] btrfs: reset cached bitmap state when rebuilding the free space tree
+Date: Sun, 27 Dec 2026 20:11:37 +0100
+Message-ID: <20261227191137.1745167-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -105,62 +94,65 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Kiat Siong Ng <kiatsiong.ng@gmail.com>
-X-Google-Nh-Sender: AW_J_Uof4ZgZO5YPELbT5kgbkykUj45PP4m9EZ5LonhHqXqpuJA11LePRGfPt2JBYPY5-Dz1AsJ9W8PzPltmYSKEE5qikG89nHSKD0x82bRZYAalOpyMFIfkZ4aO8smki0OXCst82PKoaVqJiyWiSydOK9-DAWS3qMeKx98nFXq2KY2BEkpqqq8yXeRblVkgm8-BOYD1c_IMGKe98EiY1iAiILvsM-nYPX6CcdI-9mvfncLwvXah-oBX7cbIs75JYzkBB-Q7Wg
-Date: Sun, 27 Dec 2026 10:34:12 -0800
-X-Gm-Features: Aa3M54pQiGKTnr2Czv40fCP6z_eGwZU-EZ7OJDRLNQMbmNUnVALniNIIbGxgXDM
-Message-ID: <nh-0d25fd97-8314-43f3-b948-7c36ae454b69@google.com>
-Subject: Btrfs ENOSPC recovery deadlock despite 102 GiB free
-To: linux-btrfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Btrfs maintainers
+When the free space tree is rebuilt, clear_free_space_tree() deletes all
+items and populate_free_space_tree() adds a new free space info item
+without the BTRFS_FREE_SPACE_USING_BITMAPS flag and without any bitmap
+items. But using_free_space_bitmaps_cached stays set. If the block group
+used bitmaps before, using_bitmaps() still returns true and
+modify_free_space_bitmap() treats the 8 byte info item as a bitmap that
+covers the whole block group.
 
-I encountered a case where Btrfs on a 2 TB NVMe development machine
-became read-only and could not be mounted read-write, although df
-reported around 102 GiB available.
+With CONFIG_BTRFS_ASSERT this triggers the assertion on the key type in
+free_space_modify_bits(). Without it, the bits are written over the info
+item. The rebuild then either fails and aborts the transaction, or it
+accesses memory beyond the end of the leaf and crashes.
 
-Environment:
-- Kernel 7.3.6-17-omarchy, btrfs-progs 7.3
-- Single NVMe, encrypted with LUKS, Btrfs data SINGLE, metadata DUP
-- Rust/Cargo builds, multiple reflinked benchmark targets
+The state is cached when the rebuild runs on a remount from read-only to
+read-write with clear_cache, or on a mount with clear_cache that replayed
+a log tree before. For example:
 
-At the failure point:
-- Device size 1.82 TiB, unallocated 1 MiB
-- Metadata 23.04/23.50 GiB used (98%)
-- Global reserve 469.38/512 MiB used
-- No Btrfs device I/O, checksum or generation errors recorded
+  mkfs.btrfs -f $dev
+  mount $dev $mnt
+  for ((i = 0; i < 4000; i++)); do
+          head -c 4096 /dev/zero > $mnt/$i
+  done
+  sync
+  rm $mnt/*[02468]
+  sync
+  mount -o remount,ro $mnt
+  mount -o remount,rw,clear_cache,space_cache=v2 $dev $mnt
 
-The kernel refused a writable remount following ENOSPC. On reboot, a
-previously interrupted data balance (usage=3D60, limit=3D4) was resumed,
-followed by a transaction abort. A new mount with skip_balance still
-failed during orphan cleanup: =E2=80=9Ccould not allocate space for delete=
-=E2=80=9D
-and =E2=80=9CNo space left on device=E2=80=9D. A read-only mount using
-rescue=3Dnologreplay succeeded.
+Fix it by resetting using_free_space_bitmaps_cached in
+populate_free_space_tree(), so that using_bitmaps() reads the new info
+item.
 
-We were able to reproduce and recover writable access in an isolated
-copy-on-write VM using a read-only backing device. Offline growing the
-virtual filesystem by 32 GiB allowed a writable mount, cancellation of
-the paused balance, removal of stale build artifacts and limited data
-balancing. The filesystem then shrank back to its original capacity
-and both root/home mounted normally with successful read/write probes.
-The full consistency check is still pending; the original disk has not
-been modified by these experiments.
+Reported-by: syzbot+2b448e5301f0d29f3d39@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/linux-btrfs/691b2afb.a70a0220.f6df1.000f.GAE@google.com/
+Fixes: 2abd9e1c58d4 ("btrfs: cache if we are using free space bitmaps for a block group")
+CC: stable@vger.kernel.org # 6.17+
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+---
+ fs/btrfs/free-space-tree.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-My concern is that, by the time the filesystem becomes read-only, it
-is too late for users to free space through ordinary deletion.
-Protecting integrity by forcing read-only makes sense after a failed
-transaction, but could Btrfs reserve enough metadata/workspace to
-prevent this situation, reject ordinary writes earlier, and still
-allow cleanup? Ordinary free-space reporting also does not tell the
-user that metadata allocation is approaching this state.
+diff --git a/fs/btrfs/free-space-tree.c b/fs/btrfs/free-space-tree.c
+index 1b5e3d5e8fe..16eba4a7ef8 100644
+--- a/fs/btrfs/free-space-tree.c
++++ b/fs/btrfs/free-space-tree.c
+@@ -1093,6 +1093,9 @@ static int populate_free_space_tree(struct btrfs_trans_handle *trans,
+ 
+ 	mutex_lock(&block_group->free_space_lock);
+ 
++	/* The block group may have used bitmaps before the tree was cleared. */
++	block_group->using_free_space_bitmaps_cached = false;
++
+ 	/*
+ 	 * Iterate through all of the extent and metadata items in this block
+ 	 * group, adding the free space between them and the free space at the
 
-Related reports: https://github.com/btrfs/btrfs-todo/issues/10 and
-https://lore-kernel.gnuweeb.org/linux-btrfs/cb72893a-34b2-4937-aabe-4d88921=
-c140d@gmail.com/T/
+base-commit: 754436863abe146dd852b2fa22f12df71b07a09a
+-- 
+2.98.0
 
-Thanks for looking into this.
-
-Kiat

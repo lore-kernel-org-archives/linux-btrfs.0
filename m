@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798367943;
-	b=wYqKi4BjN06GWyjBY3mOvqOuVtxBm/O+HXupUghKkIhq39ICP6Cd8QXFmKw45hPxvCsM
-	 O/u5EpATrNjUPG7USHXFWdvl5rOwmzzv4Kvso6iLArUiIFxxLfijM3iEWlquavAMa8A9C
-	 oe4IscIDvkC7sU3XW052jGktdc0hKBC087rIdK5dLn3oPp3KsWRGMqYTL7DjUBr0btz9g
-	 tTgNpF3NXnjDohLcvu5rb9pEVBD96GF4hVCTZuIiBhbWagQmeIn2txNhmhxpmNY+G07Yi
-	 w8GPJiwEOoTpmeYJj6OCt4HPlJPV2WLJVJ1wwNnhaCfdnCYf5nYO9cYXdOEtccda+Cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367943;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798370290;
+	b=dP+IPzcvxw3qBSMkLVql6K3fzFt1ZLhO/ekRV4B1bpUr2ZYmtC7l1g+6wbLJtaOL4WGp
+	 HZ2GzwzKYgwQkvsJtVlIKdIkV0PnBF+r9zJIl5/Wv3FNRs43yfhNs91gp0rnq+h64lcJz
+	 dD/eAAPrlcsG4f/57u/YbZc8ZH4Tej6BL02MZkZe9tnQqob9CkAztqWuB+GbVirqtGcPO
+	 sI8mVaVe5C0b4T6d9BvfluOm1jIC8fsTPFFTseT03rsbqfWTtfQ9AvXOj0ydYt8ZVHSGF
+	 yuX91j9QvL7cHRJl1JoJOs2COsBw3/KLsDK3wNG0/O7DNypPGX+UvpKcvw3TDQv5BIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Zs9SCOposWeHkTbZRBWpIGf2HqAxuiW79q9wqIHoPo=;
-	b=x91LWOQhjHIgMI90SR8hl7gyH89R2A0FnsdhOv4Wjh9Iqh62ktMMKslBl76CB9CVUy2S
-	 zXazpwm/qRBUiC/QWXIQHdhDWYFSIimmqtsCIc6ZF1I8sZsJ3aifFqrVsQozXoamtCRBm
-	 K/+bRkH4uPv+yluxjnH7HTrgVBmYggMl1VuvRhHg6yaT/phn5eD/xfgR+4+xl7fG5nIIc
-	 qfLjDq0hGOZP4S2KZSQvULJCmJ0iiurTXn5DvrXnFHSyIM50VYfvE6sjHykr7I98CP2sx
-	 g0Bqnra8rdrtPWWbdHWVSbTKxXh6S7GXf0NSt7mTZX4A19p+2JdsPMrLQvKY6Ao8S1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RJ/kMVMUQrLNfPju60Ynn2xh1plP5KFyt9SuaZaM4BQ=;
+	b=2alhu6K60/m2lOggWsIEj4s0gpih1rzJnKTBmBAEbngMHgVDvyP0l0cE1jqldvjhEcEO
+	 /F5saGhXHt3Q8UJv3qg2xutl34x51YcnjM17V/ATPUxawGpLywC6oWEYJ2Iet+GlNSefy
+	 4sK8/okUy2Id2ubYIyPAgF4PvfYgcpxGySzIgmL9kdWKQjSyG8tMrZnswdsTwldIMdfY4
+	 YIER6ggSMchvzphV+lv9npg0oVTly8kJ0/TEuU/LnopwxVRZdNo7x0jvqHmrwX9ATjZrl
+	 KZzZFe4mF/SUc17aDJBRsZZ9RfMfLM4ABpt97p9RMkNN3iqa8mUXThQ/EU7IoGiVavw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuWBC0R1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJBtXgiU;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042A0606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 10:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042A0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02990606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 11:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02990606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuWBC0R1
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c525b413cceso744013966b.1
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 02:39:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798367941; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X1fN/mpbXRwWW7UppZJnjLk5Zz5yPk6d8JSizyoFabszNfOr/IO8iQovbY2wAekPxj
-         fYCczohLj4LXTcAj3p4S6J2ng6MoAyqUIfu16stqGk2GpuzpbBNYVHeXIoBVkTpdV3eG
-         v0YnkC2UCcT+EWWeXu0Mpk2qp6xMwFAlKpRXWRwx0zLEGfZzitjWcuxPKZ1TD4mwohD+
-         hn9TWnOSS6iX5SC0LwKjvtleDdjEqCIdzeNCMfUnWSQlYq5oLpkdVUDIC8jr4HjizBVo
-         E/qbtZjjynt+6UPRhRs9IM6X4IyFSnKXV87W2U5rNNIaWu7ww5Mi8ddInUqUB3QCgYLw
-         7Hhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Zs9SCOposWeHkTbZRBWpIGf2HqAxuiW79q9wqIHoPo=;
-        fh=hS/axWw+D6QAuWJMGk49u9F7eQfemWDdvBrq6EnoMWM=;
-        b=ppeQeqC0xdJuwMELNMtia1ab919SEmifNmU8zk5frNf9KWPxmWYpG3EbhNLtwK3ssO
-         M6mcllyrYUapYpf6tdoS2ia41Qn6M8fOhD895SMhVj4eWVIkTh+Yao5MIQukEUyM3bAS
-         Tul1kGF/APsv8uPhu9KWDYZgUX/49u5d00pSYBlMeu6n1dhKHHFKpFR28F7NvgW9XluL
-         U70LW7iHwcTqj6Wxb+nLjwIAycEIReJwLnkgtskkog3eStoYlGEUwJhKAQgGy7N+3psx
-         /YPL3+p3od17+iyDAZxR2TR3PPjU1brr9z1BnugRcRROGkwFvmsl6ZREY1Wy8QHSm47b
-         smXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJBtXgiU
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso28609245e9.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 03:18:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798367941; x=1798972741; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Zs9SCOposWeHkTbZRBWpIGf2HqAxuiW79q9wqIHoPo=;
-        b=AuWBC0R1TBcWF4pTdMS3jh0iA+/iZi1h5cagxc1RQoJaZi4spKh0gN2w13VoyMNLDV
-         jm1vB8wjeKmRuEtY0Z8iB/B++L028QsIfci45f3OkKO+IkDu5+pl9xd3AaqKrbR943A3
-         qQJA4D6RrxRBD+BfFqpE4QP3m6hNnsO6V5z9exgNpxUz6msPSuxwultSb1sJ7pH0/fP+
-         rl7poGFGY+jI3yGRPwkSFi26wdFurvAM4JuBp9oFYaxSfcwuHsSFoWdKyPmnS3f2Nu06
-         yNQYKAorycUFzcksiBtnS/pa6xNLVe7dlu3Yy8CFPjtF7a8eGxPt1wVcOmscVGwesJUV
-         oxCA==
+        d=gmail.com; s=20260707; t=1798370288; x=1798975088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJ/kMVMUQrLNfPju60Ynn2xh1plP5KFyt9SuaZaM4BQ=;
+        b=EJBtXgiUTZ3zXWjhaUc8ypxa8iT2VjjezK5vekrpxCqymtwPQaHZBykp0l67qH+LX6
+         6EIYukIGHhLwPGG53uigmoayorDd3Tin1HkK2/d1szbKz3aQUXg4gjrkwSM5+AjoDMR1
+         vxknZJhYnTabPW4UnFLv4UdNT6ZeJoz69p5hJKLOp7GKVyZFGB7AUnnVSxSsFBeWOueP
+         sa4z5mIMfvXmWvOGpTF/0+Qm435T3YDqqkEkomDoPK7UfnruyI4g4Pwx6+0v4Y1/Gwlj
+         jOivLoFSzq1St9ZHE6/VcLbSVINk+hC2DJUKUgQscUduejAYyx65S7kLWICxSdNpYECg
+         pikA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798367941; x=1798972741;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Zs9SCOposWeHkTbZRBWpIGf2HqAxuiW79q9wqIHoPo=;
-        b=sOrGZ7IV3DIqAhnlXyPPo3fqo2yFPIdsaVtdAC1ub7V2qYG+iEcqi1gn8din91NxNn
-         aRc10D6ikdhWa935UlPMkccSkHI5rng6O/+IzBgjvy3J5aqmvNyTRe38AwdyWKdvPQgT
-         Tvae2FAMPuJmyhY1NtbKeEQdMI/BBBkdTYqX1U41+Dglcj7yEBOGr+3BEEVP2jTxanM/
-         /8rFI8Sot3vYDWBGcmMymDhU/6PzHE8smBAjVUIErl49lCzxPDp1ifQDLRvRUYhAKwWc
-         CHYB/+pzeqfSyMLXarl5y3k8aWXP15pGSTc55AYUg9OoLrrVtFdGO7t45E7HDcsGNwox
-         OXzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLQslG1WyKPVJC7ElINn7n7fWRKyi7M1op7qrB50BBQ6tKhSmVS2NdB7X27fwcfNa91lPiURE1VVX44Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmgdRV30VhqoP6YAHqwLtnUEjnpf5mb/6Jwx440jdPsTACp3kc
-	Bj6QlyO1iQJz0UUeL3z8d82BICHyWGQM9QXFRCc7vx8/Z4PcDJRKYWoj1IcriPxK7m6BGPrE1Ai
-	usmgbcl8tupKfQjWpQhO8EZamDeDq9Vw=
-X-Gm-Gg: AZFdTZc+GHt6h5+DKbjmBulfUimaOw2aX40+SCoW4f87+AFIAc7QX+aUOP+8tg2vhe6
-	kSKZJrEddHCX1h2+mU4dwOytKyigbfCR2sRL2zYlGE1QmjZoTo4O/Yuq+XaH4soAJxt8h0cz/FA
-	ANhiM4n9jFg/0Xd9ZtckMX2rU7/VeqpJZt1fWb8NqX+hk8ulHmxysWcS7s8T3KPILIIlDD+my2a
-	c3RvrEMFEnCV/yElTdecU0pqIGoekZslj+7lZq8d6b4PQFs2KLQjT9GqGs3yx7dIBQPxGsWHN0t
-	SAdIX7vPbWK8fVbtx2IbM3xz28xXzKw4yiegODjR25LcH2QfdbiaU2wmDEex8JHrknzhpDbkByt
-	+EoQlkbtUZQm0iYdk0Amv96wiSoO3udf8E5Onozt80o7zz7uWe+XOWHRHpw==
-X-Received: by 2002:a17:907:659f:b0:c55:6b54:5ed8 with SMTP id
- a640c23a62f3a-c59ea7be6bbmr968105666b.12.1798367941034; Sun, 27 Dec 2026
- 02:39:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798370288; x=1798975088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RJ/kMVMUQrLNfPju60Ynn2xh1plP5KFyt9SuaZaM4BQ=;
+        b=qtMo5QuQK1Q08yvPORr4QeAjlINso6FHJbNg77eN6XvnmOTPxzyht/64yk7eKMBSZD
+         yXP7bTdxvu793dRdEZbfURPCGLcrVpJQ16sO0zDVrH0WYJ/7MAuFMPKu3H4pJmAprq6w
+         ExAI8ox4hmGqY+l0kMofC7+hh3hyCeTmIAHj+zDcHcUOe3w532Brd7Y5mhb2DPP2gJXs
+         1RdWBNjUCAURPgBxb/U0lihBlz42LnHj3pKzHlHwGLlIGjEr8ONN30FrgCP4s9z7Jnq7
+         vRNNiqNE6qcGH5v437AcQigSwja32de6n6K0qKEjcebwTDcY8GYKXnKpVNLVH6Aepb3W
+         LaTQ==
+X-Gm-Message-State: AB4q+uFNMVxSKaCKzrXOFDoV78IoddWj1DdQk3iTcwVB/HbAVR6BZRHx
+	3Cn61zKVgx521KeBuPQgrXjhVnL/NGr4Zbd7RwuzAJGbDXF2lV9GmK1pNlGaBA==
+X-Gm-Gg: AZFdTZeomizDmJlk+mzfAT2WU1mVuG9hgk4mYKZ4dxvift6Js/OaFQwXtewoP2USKHI
+	/F5/yIlsJM1AAwS9uJoBAMb9kUQCMlP1oIIQRw8aTSnLCwDmxNUn+iDWKPVRKlWAbil/EVz+nEo
+	oaUwYTOpFzA8BY6rr2p78Yfhk5yjFFpbJjHPvdUr0nQg+j3Bt934hpJetYPiObR1FHsdRZNsm0L
+	OS8yq1gBafzy2Az9ccEDpn5n+6asicX6ygYYhMFSu9af0SGJf9MgnylUZ7q5QemZMrnOxpcxTZK
+	SOtdUE47hkz7aV8+xYtXS86ni4YEfn9jMPzqlofubpHSRFBmNysVxYjmDhd7mikyguyLWYarXuX
+	+zZB+DsXA16Rp/xOthyQKxbX6lYpDz0B38BZQF7uZhmAxas/LElFAknYN5/okY3oxMd1bKRYzKX
+	Fv0TtGe3RaCAveLpqCbP44snuDFdCHPj5eLd4Mam59h+M6IDz604Hzl87XRJxwRi9pvagLnAtR5
+	4IuBPVFLceCG/4kO+NLxVeOmjyRzac9BhjOfZ2pNNgm3jr09wen/aofRwQkK6RGvMSJsyNyX20R
+	oCFQqdNvf4Vuwuc12IyVQY+PA2+VaK81RrX/7kF1XLGdPdZkb++bhXIh0PFz4vXheXxa/cps3zD
+	ThITXvHTpJ5h7Dj62mfQAJ0tALx1IhruFpvUC/Hvotw==
+X-Received: by 2002:a05:600c:3b99:b0:4bc:2433:520c with SMTP id 5b1f17b1804b1-4bdcf8dc7f9mr220368025e9.25.1798370288166;
+        Sun, 27 Dec 2026 03:18:08 -0800 (PST)
+Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm56758642f8f.53.2026.12.27.03.18.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 03:18:07 -0800 (PST)
+From: Christoph Berliner <caberliner@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <wqu@suse.com>
+Subject: [PATCH v2] btrfs: update available space after replacing a missing device
+Date: Sun, 27 Dec 2026 12:18:06 +0100
+Message-ID: <20261227111806.527788-1-caberliner@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -104,192 +92,101 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224064209.321099-1-mizo@atmark-techno.com>
- <20261225010157.404767-1-mizo@atmark-techno.com> <20261225010157.404767-4-mizo@atmark-techno.com>
- <9383fd74-5adc-4c6e-98f2-63a3c26a9856@suse.com> <CAC928HZdR7xCwqp3S8tgttG=DG=5MPHcHZA8W=WFf0C2e5E1AQ@mail.gmail.com>
- <706dba14-cd73-4488-8950-13055f9e90fb@suse.com>
-In-Reply-To: <706dba14-cd73-4488-8950-13055f9e90fb@suse.com>
-From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
-Date: Sun, 27 Dec 2026 11:38:49 +0100
-X-Gm-Features: Aa3M54q1gN1CufXDx2O_5UOz8dZFhSwpwWD4CbWJFfj9aZxkcDwLAE0PVshdsIM
-Message-ID: <CAC928HYe530z3kW2Oq6sw9SLQJtBcUBmOPKtEvBmSchQPBmdUQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] fs: btrfs: limit the total number of symlinks per
- path lookup
-To: Qu Wenruo <wqu@suse.com>
-Cc: Daisuke Mizobuchi <mizo@atmark-techno.com>, u-boot@lists.u-boot-project.org, 
-	kabel@kernel.org, trini@konsulko.com, linux-btrfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Il giorno sab 26 dic 2026 alle ore 21:42 Qu Wenruo  ha scritto:
-> =E5=9C=A8 2026/12/26 21:26, Massimo Pegorer =E5=86=99=E9=81=93:
-> > Hi,
-> >
-> > Il giorno ven 25 dic 2026 alle ore 02:17 Qu Wenruo ha scritto:
-> >> =E5=9C=A8 2026/12/25 11:31, Daisuke Mizobuchi =E5=86=99=E9=81=93:
-> >>> U-Boot can resolve a path that Linux rejects with ELOOP when several
-> >>> path components are symlinks. btrfs_lookup_path() passes the remainin=
-g
-> >>> limit by value, so each component can use the full allowance again
-> >>> once the previous recursive lookup returns.
-> >>>
-> >>> Share a single counter across all components and recursive calls in
-> >>> each lookup. Decrement it for every symlink followed. This matches
-> >>> how Linux applies MAXSYMLINKS and bounds the work spent following
-> >>> symlinks even when the recursion stays shallow.
-> >>>
-> >>> Suggested-by: Qu Wenruo <wqu@suse.com>
-> >>> Signed-off-by: Daisuke Mizobuchi <mizo@atmark-techno.com>
-> >>> ---
-> >>> Changes in v2:
-> >>> - New patch to count symlinks across all path components.
-> >>>
-> >>>    fs/btrfs/inode.c | 35 ++++++++++++++++++++++-------------
-> >>>    1 file changed, 22 insertions(+), 13 deletions(-)
-> >>>
-> >>> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> >>> index e08c51a534d..345f442dec4 100644
-> >>> --- a/fs/btrfs/inode.c
-> >>> +++ b/fs/btrfs/inode.c
-> >>> @@ -236,14 +236,9 @@ out:
-> >>>        return ret;
-> >>>    }
-> >>>
-> >>> -/*
-> >>> - * Resolve a full path @filename. The start point is @ino of @root.
-> >>> - *
-> >>> - * The result will be filled into @root_ret, @ino_ret and @type_ret.
-> >>> - */
-> >>> -int btrfs_lookup_path(struct btrfs_root *root, u64 ino, const char *=
-filename,
-> >>> -                     struct btrfs_root **root_ret, u64 *ino_ret,
-> >>> -                     u8 *type_ret, int symlink_limit)
-> >>> +static int __btrfs_lookup_path(struct btrfs_root *root, u64 ino,
-> >>> +                            const char *filename, struct btrfs_root =
-**root_ret,
-> >>> +                            u64 *ino_ret, u8 *type_ret, int *symlink=
-_limit)
-> >>>    {
-> >>>        struct btrfs_fs_info *fs_info =3D root->fs_info;
-> >>>        struct btrfs_root *next_root;
-> >>> @@ -300,12 +295,12 @@ int btrfs_lookup_path(struct btrfs_root *root, =
-u64 ino, const char *filename,
-> >>>                                return PTR_ERR(next_root);
-> >>>                        root =3D next_root;
-> >>>                        ino =3D btrfs_root_dirid(&root->root_item);
-> >>> -             } else if (type =3D=3D BTRFS_FT_SYMLINK && symlink_limi=
-t >=3D 0) {
-> >>> +             } else if (type =3D=3D BTRFS_FT_SYMLINK && *symlink_lim=
-it >=3D 0) {
-> >>>                        /* Child inode is a symlink */
-> >>>
-> >>>                        char *target;
-> >>>
-> >>> -                     if (symlink_limit =3D=3D 0) {
-> >>> +                     if (*symlink_limit =3D=3D 0) {
-> >>>                                error("%s: Too much symlinks!", __func=
-__);
-> >>>                                return -EMLINK;
-> >>>                        }
-> >>> @@ -319,9 +314,10 @@ int btrfs_lookup_path(struct btrfs_root *root, u=
-64 ino, const char *filename,
-> >>>                        }
-> >>>                        target[ret] =3D '\0';
-> >>>
-> >>> -                     ret =3D btrfs_lookup_path(root, ino, target, &n=
-ext_root,
-> >>> -                                             &next_ino, &next_type,
-> >>> -                                             symlink_limit - 1);
-> >>> +                     (*symlink_limit)--;
-> >>> +                     ret =3D __btrfs_lookup_path(root, ino, target, =
-&next_root,
-> >>> +                                               &next_ino, &next_type=
-,
-> >>> +                                               symlink_limit);
-> >>>                        free(target);
-> >>>                        if (ret < 0)
-> >>>                                return ret;
-> >>> @@ -349,6 +345,19 @@ next:
-> >>>        return ret;
-> >>>    }
-> >>>
-> >>> +/*
-> >>> + * Resolve a full path @filename. The start point is @ino of @root.
-> >>> + *
-> >>> + * The result will be filled into @root_ret, @ino_ret and @type_ret.
-> >>> + */
-> >>> +int btrfs_lookup_path(struct btrfs_root *root, u64 ino, const char *=
-filename,
-> >>> +                   struct btrfs_root **root_ret, u64 *ino_ret,
-> >>> +                   u8 *type_ret, int symlink_limit)
-> >>
-> >> I think you don't need such wrapper, as there are only 5 callers, and
-> >> only 4 of them are real initiators.
-> >
-> > The effective initiator is the first non-recursive call to btrfs_lookup=
-_path(),
-> > and considering that all non-recursive calls to btrfs_lookup_path() use=
- the same
-> > constant values for the second (ino) and seventh (symlink_limit) argume=
-nts, I
-> > would drop them from the btrfs_lookup_path() prototype and move them to=
- the
-> > wrapper, thereby keeping it instead. Something like:
-> >
-> > int btrfs_lookup_path(struct btrfs_root *root, const char *filename,
-> >          struct btrfs_root **root_ret, u64 *ino_ret, u8 *type_ret)
-> > {
-> >          int symlink_limit =3D 40;
-> >          return __btrfs_lookup_path(root, BTRFS_FIRST_FREE_OBJECTID,
-> >                  filename, root_ret, ino_ret, type_ret, &symlink_limit)=
-;
-> > }
-> >
-> > This makes the interface tighter but tailored to current use cases. If =
-new ones
-> > arise, it can be expanded as needed later on. What do you think?
->
-> There is already v2 moving the symlink_limit declared in the callers.
->
-> And v2 is already reviewed.
+btrfs_update_per_profile_avail() only counts writable devices, so a missing
+device is left out. When it has been replaced,
+btrfs_dev_replace_finishing() adds the new device to the alloc list, but
+does not update the values. They stay too small until the next update, e.g.
+when a chunk is allocated.
 
-You missed one: the latest and reviewed one is v3. Anyway, got it, my fault=
- for
-not replying to the latest version. BTW, 3 versions in less than 24 hours s=
-eem
-a little excessive. And in the end, answering a "What do you think?" questi=
-on
-does not necessarily mean dropping a reviewed tag or a patch, whatever the
-answer is.
+The next replace can then fail with -ENOSPC, although there is enough
+unallocated space:
 
-Regards,
-Massimo
+  BTRFS warning (device loop0): scrub: failed setting block group ro: -28
 
->
-> Thanks,
-> Qu
-> >
-> > Regards,
-> > Massimo
-> >
-> >>
-> >> You can modify those callers to use a local @symlink_limit, and pass t=
-he
-> >> address into the newer btrfs_lookup_path().
-> >>
-> >> Otherwise looks good to me.
-> >>
-> >> Thanks,
-> >> Qu
-> >>
-> >>> +{
-> >>> +     return __btrfs_lookup_path(root, ino, filename, root_ret, ino_r=
-et,
-> >>> +                                type_ret, &symlink_limit);
-> >>> +}
-> >>> +
-> >>>    /*
-> >>>     * Read out inline extent.
-> >>>     *
-> >>
->
+btrfs_inc_block_group_ro() needs btrfs_can_overcommit() to set the only
+system block group read-only, as btrfs_chunk_alloc() never allocates a
+system chunk.
+
+This script loses and replaces one device of a RAID1, and then replaces
+another one:
+
+  mkfs.btrfs -f -b 300M -d raid1 -m raid1 $dev1 $dev2
+  mount $dev1 $mnt
+  btrfs filesystem resize 2:max $mnt
+  btrfs device add -f $dev3 $mnt
+  umount $mnt
+
+  wipefs -a $dev3
+  btrfs device scan --forget
+  btrfs device scan $dev2
+  mount -o degraded $dev1 $mnt
+  btrfs replace start -B -f 3 $dev3 $mnt
+  btrfs replace start -B -f 2 $dev4 $mnt
+
+With devices of 3G, only 195M of dev1 can be used for RAID1 while dev3 is
+missing. calc_available_free_space() subtracts 10% of the writable space,
+337M, so nothing is left for overcommit. This is still the case after dev3
+was replaced, although dev2 and dev3 now have almost 3G unallocated each.
+
+The full flag of the space infos is not cleared either. If the filesystem
+ran out of space while the device was missing, writes still fail with
+-ENOSPC after the replace, until something else clears the flag, e.g. a new
+mount.
+
+Fix both when the replace has finished, like btrfs_init_new_device() and
+btrfs_grow_device() already do. This is only needed if the source device
+was missing. A regular replace does not add any writable space, as the new
+device takes over the size and the used bytes of the old one.
+
+Fixes: c84053d9f7f7 ("btrfs: update per-profile available estimation")
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+---
+total_rw_bytes and free_chunk_space do not include the new device either,
+until the filesystem is mounted again. That is older, and not changed here.
+
+Changes in v2:
+- Only do it after replacing a missing device, as requested by Qu
+- Check for !BTRFS_DEV_STATE_WRITEABLE, as a missing device that re-appears
+  by a scan is not marked as missing any more, but is still not writeable
+- My reply to v1 was wrong about seed devices, replacing one is rejected
+  with -EINVAL
+
+v1: https://lore.kernel.org/linux-btrfs/20261227074114.245323-1-caberliner@gmail.com/
+
+ fs/btrfs/dev-replace.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
+index 0a69d279a02..870b51c7152 100644
+--- a/fs/btrfs/dev-replace.c
++++ b/fs/btrfs/dev-replace.c
+@@ -22,6 +22,7 @@
+ #include "fs.h"
+ #include "accessors.h"
+ #include "scrub.h"
++#include "space-info.h"
+ 
+ /*
+  * Device replace overview
+@@ -993,6 +994,16 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 	 */
+ 	atomic_inc(&tgt_device->dev_stats_ccnt);
+ 
++	/*
++	 * A missing source device was not writeable, so its unallocated space
++	 * was not available. Now it is, on the new device. Replacing a
++	 * writeable device does not change the available space.
++	 */
++	if (!test_bit(BTRFS_DEV_STATE_WRITEABLE, &src_device->dev_state)) {
++		btrfs_clear_space_info_full(fs_info);
++		btrfs_update_per_profile_avail(fs_info);
++	}
++
+ 	/*
+ 	 * this is again a consistent state where no dev_replace procedure
+ 	 * is running, the target device is part of the filesystem, the
+-- 
+2.98.0
+

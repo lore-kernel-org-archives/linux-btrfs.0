@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376510;
-	b=rlyGeADUomZ2Szou/bjySzIpMRoQiE1P4X30182J0MLP2jOYdbN0rcOCMKQBdGt+0WiY
-	 7sc1HBaglr0LfTsLmqV4yrja9cmLTCXhszGc3ulqxSSyu8/4oD5jiB0qGAJ7t0dpZ0GIx
-	 aPi5X5VUs563QaheD99S0JC17F5hPyBYInELYgxv3kqzWwfFc9gzGbWcnucUVXOJy0mN6
-	 DQ2tCVb90gWSjDiKdrNK4Oa3SApH1m5HIuBZ9Z3XMahP9JEKTzX0/uZgyWKLpGQranN33
-	 lGBnc3ahoT9omO2w0U1Xg5wzJaIqVirDtIj7I5++3DVws8Bjh9/tLSQM2kkzBubuFMg==
+	t=1798382559;
+	b=O3wTwT9+MT30zUHrQBm85oADNd5LWvrK+tt55o/gXACGy6sBIDUBW7Z+TJZ4ieJ9Fbi0
+	 gwYaNuNcacu0M7ZdqSDAQ+J/ueLbHb5P8PG+mH/brJc3Z6ZoeWHPnMf69CikjYGLvtPvX
+	 p94tRYNWtBZfasZOMMN9APEYlr3Tpd85aOxdbW67jw02eoEl6Y1hXyfdcMGYCgM8zKLsd
+	 dUiBWnr0rRseJduw2vLbHA1Mn+oJ+eFxiTSo3dykeRzY7CsgTDA+i0KG29nZXj4/Pyfqc
+	 i3jouufxqia0u1C1TvuS3P5hnit486ZiNrbOQqls0aQ07MrwdL53FVSiwJdKV61/28Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xXkEHNg7PQbal4KAQg3rt3H2cd25DwiJguetwOZs1nc=;
-	b=3PmIy223GO5KyWMeLmL3pOtetzSjRNWa1hVFgThdZO2G40yWuMFXF05Zw5+vAGkrsK0W
-	 yIoLyqFY1IUDdm0ZqfKdtQBz3Qw8NNKxR0eDK/75eMwigk903kaIJRyAfT71DMtxWzfev
-	 6Tl3ZEsWjQ0hKnz8ezyJrHcPDBMMASHVTVpcyU6rgxozteObSosZ39CcK9qhOCCtTvByg
-	 SWR6qaJkQlh3SUDDIPedQpkUXN4mU/CpKq55LSiHRz/5xIGcPFvZpqm32LuXgg9yWOgpW
-	 x/8THv9I5PtJq3Yoo2okm3LMuVHTPX2a0KfOD+8eBQaCVqKiGyZDlzAf5i6O9w+tokA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382559;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=E0XO64mfyECgl9rfX/c5ilou75CsgiuU1lrJ1HUkIDU=;
+	b=NesBJkAE1NW1ZBU5ZgGtrfs3+1soiuyHmsz9PVVhPuF7dxh+XMEpo1mCf0f/FZeFlnbK
+	 6ifZ+1Eu0Idckj6KZ6RFXWtKlQutg9+xUJIy74Aeodm02EawesuZUzUUN0uBHelEFYJGJ
+	 E2T8QTrYzmnSb+lAt2QTgbDRNSzayKePHEV/Ab650qvvAk7WwRx1OyAY8219xwzh+/Q5h
+	 pWcwiYq/mu4PGpQOqj9KWpvHZ1jVSrQah6CYNOso6SqcD78cidQjC7+s2b0JLXfa+r/zH
+	 pBRhTCwFDS+XAROqO2m0CfjC76JeEoef2MNGPkcpFS65xyFDVuPo+wTYjg4xZYHK+3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TiSCEdKH;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=lempert.fismus@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AnmAZtGy;
+	arc=none smtp.remote-ip=212.227.15.3
+Received: from mout.web.de (mout.web.de [212.227.15.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27B606A31F
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 13:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C27B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFAE606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 14:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCFAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TiSCEdKH
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f7376b1b29so41300145ad.1
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 05:01:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798376509; x=1798981309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xXkEHNg7PQbal4KAQg3rt3H2cd25DwiJguetwOZs1nc=;
-        b=TiSCEdKH8IO87QU/1sHYadZuiUeVEhHsEKrHrKqBdK2fV2gS+AFylpwlXuF43OnJ7N
-         smyGNjfdDEqWE0/IBGqgheGYiLO9QuFt4hA3Fl1owFuSsPi8av+6uZfLCHQn/VmHJs9n
-         7gpg1Es6LlgaBTbT7wGI8BYwZsZ4p33q+50kiObcn8fEoPndwTZSa026vKR+tFv+Civm
-         sQgZGTTkCw1Cp3tJu+EGEO5YRJZf3x1KH5aXHkLNfK4cOipH+vCk7vRelTjSVTnNMxls
-         jEuo12ceZwYsYw9jM0emdir3M0D0akaVRWxEY3vn3vYQcKWBQju0dOvU2as8bXxFnT+D
-         6yCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798376509; x=1798981309;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xXkEHNg7PQbal4KAQg3rt3H2cd25DwiJguetwOZs1nc=;
-        b=z2az8LyzKEJhHxXA672Vj8REug1CINDn6P63N/VhEWuuwL4shfMAxTIeghjyMiCYcs
-         Wea0t0gXY+W3UJpVDF/n7/rkf1mx7IAfmkaqKPmNGegh+1l+Ml8fXeLy3uszQnKY9hAJ
-         1aumUlaZyl5aBJeExFwwzTUAUnZIb53FucsHr7N18rcgann01BJeQetZvwr8s/GXiTou
-         L5S77FRklzoAMigannpvRA06iTo8QUGFnUtX1mW83P0TTrOaGew0+3Xpj+eRHntHRn7F
-         pIhQDTyNG+VZbid3nscXBz4Me/Ko0H8w88h7jAGZGEF4unlIW0jHQKyjDlutM++k1Mxz
-         dFoQ==
-X-Gm-Message-State: AB4q+uGDu8m5kD9JxnoXERoE/T+kopfKK27tDy/uFy6gMp7X/hf3HVa6
-	Z3pQobZ43hPDm+2FQE4V6eRfnfozz78vQQM8tAcSIfTPY85oMgdoajE7GmU4SjpY1+Z9Sg==
-X-Gm-Gg: AZFdTZfHvarcPMC3p5T24yBKidh6218si5SHmEL7evTAbOOqlY+UUmVapp4v+2vU3E0
-	6lpIs7jFScTNpBoagNbs7vMfN8FgrNzdmUaHG2F+4RNb24wbpLpq41MUbqlOc+g8PNnMPxe5wMq
-	qHuhyhg49feXqw9UttsHrGfv81EwxtJc02h6+kMCJcu0gw9mHQAz8+cKLugcOLfGCqQ5b1I3Mw9
-	tN5G0iGW44QOKclp4BGG9Fj9LgmgyCsJ+i7jhnhR7VuvoYATDt6TDbdmoEpfsqOQfBl5zxUmO/2
-	p86nFFCNK1bSbamdLVenPPm0KD/vhRjBPYREcDjvB0Vy+h+XPDlfYpHKOFHLCvHHNTGCbHqw8YB
-	3AGHtNPs0dKOOieY9czT3JLoX7ZovHuCYu/R7qNfuAodUiT3Ugoi9rhLZGH4BQZdRTWEoRF49HB
-	hElWpcezbZj08DpBm2NkL1tL/BigAgEQ+7qPQerTl98BfQspK9WfHvrhSp9Z1+3MseOH0i8lLNi
-	3Uk+b0YKJ0R0E9XA+OuV5hwA88mWyZ+BiV3k6G2BSsEClwjB+6sUkBTCCR8Gs21N/T+1lD89MXS
-	rwhoLEp/boyvQZjbEXjtuR/Sc6HPT7rBuDLu51ewcj0TQZ5C7zqpXq2RJ83Sfz4ZhGwVHhlLBDG
-	Q2rev7qB45Wj94bdLJfPVwjT+ISLtbjlyxEXXOHIEUfDpA5nJqJ75tyV96v3Y+7OchEXZMtf3IG
-	wY/mPUp2tAFkRXyvsGl00PzLvGW//F
-X-Received: by 2002:a17:903:22c1:b0:2f5:4c9b:7041 with SMTP id d9443c01a7336-2f77238d778mr163329395ad.50.1798376508294;
-        Sun, 27 Dec 2026 05:01:48 -0800 (PST)
-Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm163719185ad.52.2026.12.27.05.01.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:01:47 -0800 (PST)
-From: Yifan Deng <cucdylandeng@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>
-Cc: linux-btrfs@vger.kernel.org,
-	aisec@cuc.edu.cn
-Subject: [BUG] btrfs: do_trimming() races with btrfs_relocate_block_group(), triggering WARN_ON(rc->block_group->reserved > 0)
-Date: Sun, 27 Dec 2026 21:01:42 +0800
-Message-Id: <20261227130142.1151202-1-cucdylandeng@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=lempert.fismus@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AnmAZtGy
+DKIM2-Signature:  i=1; m=1; t=1798382556;
+ mf=PGxlbXBlcnQuZmlzbXVzQHdlYi5kZT4=;
+ rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:HM02tYuTExxmwkLVxEgrFPD9UEcj
+   EpVVAwAJkinxo0vcdXoxlvuC8Q4990mNAYXSsDnbn2uoqoaJ0FRHdaq5kSoN7LEWjYhc8lKu2D5
+   6vpV7DsXYAM509m3jW6v7keB/1pD7+gXB4vCCoz+TQZ8Lz7OK53JgO+JLpDj984HmNNZSNNEd43
+   JzgU8FKQxK0Nbzco+8zBEuZGq6RG8VDn0kkXp8IhHf6dOT/FbjFstokDj/fGVb/iIO7yysvsxxO
+   KT1MOqfwVcHtXoGJwYDmCeO2TSwL2B4xU625OQIrVqHFZ/7/bzrcHd2n0QCE8WPWWOkqmmvIpZa
+   GIANaqZ+pLan1Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   D8JVTtHPzNqLba14PC5UApd/jR3/9gWvek9jKx35PP4=:
+   BO5gc9I4X5piYcDB2FGk8yROn/RpLeSRTMx6fw0XyNE=,
+  sha512:
+   XUB3CxwMwG5A/YZa0gkc20HhVaRtPZ2Rse3BRAeq0lwMgJNG38CaWTJnvCRJrumy5+7VNhzUVHmc/gtKcbhLmA==:
+   yNIbvF6ISkOaiheUL5lp+tnF9IKgrEIK+Iu/Pe1v0ApC+OKtR4CMExeHKAxKZXZdPMLIkVBwQ9YzeZndubLLEw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798382556; x=1798987356; i=lempert.fismus@web.de;
+	bh=E0XO64mfyECgl9rfX/c5ilou75CsgiuU1lrJ1HUkIDU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=AnmAZtGynAy+uWZp6wWRqst3GOj6rECTC8iCDwpkGIO9R4PjJ4tF69a7RCV2Wdfk
+	 QcecSPswLmxOH/EhUsE5w6SfjFzyNwqxaSRtL1ofSdp+o6fiCfckebfPpdmufCjVf
+	 c/QZ3G/upBU3tNuTWKJswgv2PLC4uWgacu/HKMmxslfwYyHgBLraGkg9cG63+oS48
+	 ijT8Dx9yML0ivtLzIZDDsf2LS0sgRTCKvxgYUyWFydok4sLqjnv2zsADGzQhDed2b
+	 FrGnSkzQg7stUg8UVig5whcaKxrVj+4IpGb5tAGLhYCT/xd0vD4x32EyaA1JAAFkD
+	 p3nQicTUiH2rs5eH6g==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb006
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MCXVX-1xZGcJ0xPf-009UU1 for
+ <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 15:42:36 +0100
+Message-ID: <375286d6-8732-42bd-aa92-13061a3d21d9@web.de>
+Date: Sun, 27 Dec 2026 15:42:34 +0100
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -97,314 +79,201 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-btrfs@vger.kernel.org
+From: Finn <lempert.fismus@web.de>
+Subject: [Feature request] btrfs: raid1: partial resync of a returning device
+ based on generation
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:uvRKD3p8vaNegtMPKPe6tLtJENKcQp2E3GRqkMPh+zybAt4CMDX
+ tb+Q9/p65+e+pmQRRs5XE2jD5P7B0WHqkSrXwW8tYEIXrp28krIF/DLIoFy1MgkKmMjlZF3
+ c5ZfUHeYN798VTPwnnpyMgKlhYiLFSvfKnlRguZ8oWZdS8F+PI0pTOWHLZDxgBhUi9U960G
+ Aw/Uo6LA/sO2X4jEWiQWA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:/xg+dGL6AeI=;0kFtjgl7KnsBMHREiUbj8jxH0Od
+ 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
+ 44m26hv5I5hBrtBJJBlac=
 
-Hi David, Chris, Filipe, Qu, and btrfs developers,
+Hi,
 
-Using our customized syzkaller-based fuzzer, we found a reproducible
-race between free-space trimming (do_trimming()) and block group
-relocation (btrfs_relocate_block_group() / do_nonremap_reloc()),
-triggering WARN_ON(rc->block_group->reserved > 0) at
-fs/btrfs/relocation.c:5426. We verified it on unmodified mainline Linux
-7.4.0-rc6-g07aa4b02beee (clean image, zero fault injection, Not tainted;
-also observed on linux-next-20261211 at fs/btrfs/relocation.c:5440 under
-discard=async).
+I am a btrfs user, not a kernel developer. This is a feature request, not
+a patch.
 
-Root Cause
-----------
-do_trimming() (fs/btrfs/free-space-cache.c:2391-2446) is called by both
-FITRIM (btrfs_trim_fs() -> btrfs_trim_block_group() at
-fs/btrfs/extent-tree.c:6904) and async discard (btrfs_discard_workfn()
--> btrfs_trim_block_group_bitmaps() / btrfs_trim_block_group_extents()
-at fs/btrfs/discard.c:566, 580). It reserves the free range while
-checking block_group->ro, drops all locks, and sleeps in
-btrfs_discard_extent():
+Use case
+--------
 
-    spin_lock(&space_info->lock);
-    spin_lock(&block_group->lock);
-    bg_ro = block_group->ro;
-    if (!bg_ro) {
-        block_group->reserved += reserved_bytes;
-        spin_unlock(&block_group->lock);
-        space_info->bytes_reserved += reserved_bytes;
-    } else {
-        spin_unlock(&block_group->lock);
-    }
-    spin_unlock(&space_info->lock);
+I would like a btrfs raid1 to behave like mdadm with a bitmap: when a disk
+that already belonged to the array comes back, it is simply re-added and
+only the changes it missed are copied. If little has changed, that should
+take minutes, not a pass over all data on the disk.
 
-    ret = btrfs_discard_extent(fs_info, start, bytes, &trimmed, false);
+My setup: two 2 TB disks attached via USB, on top of device mapper, with
+raid1 for data and metadata and 1.07 TiB used. Debian 13, kernel
+6.12.122, btrfs-progs 6.14.
 
-However, do_trimming() does not hold space_info->groups_sem and does not
-increment block_group->reservations. Concurrently:
+After one disk had dropped out and come back, I ran a scrub:
 
-1. btrfs_relocate_block_group() (fs/btrfs/relocation.c:5500-5558) marks
-   the block group read-only via btrfs_inc_block_group_ro(bg, true).
-2. It calls btrfs_wait_block_group_reservations()
-   (fs/btrfs/block-group.c:418-441, which only waits on
-   space_info->groups_sem and bg->reservations),
-   btrfs_wait_nocow_writers(), and btrfs_wait_ordered_roots() -- none
-   of which wait for an in-flight do_trimming() call.
-3. For an empty data block group (rc->extents_found == 0),
-   do_nonremap_reloc() exits immediately while do_trimming() is still
-   inside btrfs_discard_extent() with block_group->reserved > 0, and
-   hits WARN_ON(rc->block_group->reserved > 0) at
-   fs/btrfs/relocation.c:5426.
-4. do_nonremap_reloc() still returns 0, so btrfs_relocate_chunk() can
-   proceed toward removing the chunk while discard I/O is still in
-   flight on that block group (and btrfs_put_block_group() later risks
-   WARN_ON(cache->reserved > 0) at fs/btrfs/block-group.c:200).
+     Duration:         2:40:47
+     Total to scrub:   2.14TiB
+     Error summary:    super=3 verify=404 csum=461
+       Corrected:      865
+       Uncorrectable:  0
 
-Note that btrfs_trim_block_group() freezes the block group via
-btrfs_freeze_block_group(), which prevents btrfs_delete_unused_bgs()
-from removing it, yet btrfs_relocate_block_group() does not wait for
-in-flight trimming. In our reproducer, FITRIM and BTRFS_IOC_BALANCE_V2
-collide on empty data block groups, and the warning triggers directly
-on a clean mkfs.btrfs image with zero fault injection.
+So everything was repaired, which is great. But if these errors are
+counted per 4 KiB block, 2.14 TiB were read to fix less than 4 MiB.
 
-Suggested Fix Direction
------------------------
-Synchronize do_trimming() with btrfs_relocate_block_group(): for
-example, take a read lock on space_info->groups_sem (or increment a
-dedicated in-flight trim/reservation counter on the block group) while
-checking block_group->ro and adding to block_group->reserved in
-do_trimming(), release it only after btrfs_discard_extent() completes
-and block_group->reserved is decremented, and wait for it in
-btrfs_relocate_block_group() after btrfs_inc_block_group_ro().
+When one raid1 device disappears for a short time and then comes back,
+only a small part of its data is stale. md raid1 with a write-intent
+bitmap resyncs just that part after a re-add. With btrfs, the way I know
+to bring the device up to date is a scrub, which reads all allocated
+extents on it.
 
-Reproducer (zero fault injection, clean image)
-----------------------------------------------
-1. Create a clean 1 GiB single-metadata btrfs image on tmpfs so
-   btrfs_commit_transaction() completes quickly while FALLOC_FL_PUNCH_HOLE
-   discard spans tens of milliseconds:
-   mkdir -p /mnt/ram /mnt/btrfs_c53
-   mount -t tmpfs -o size=2G tmpfs /mnt/ram
-   truncate -s 1G /mnt/ram/btrfs.img
-   mkfs.btrfs -f -m single /mnt/ram/btrfs.img
-   losetup /dev/loop0 /mnt/ram/btrfs.img
-   mount -o nodiscard /dev/loop0 /mnt/btrfs_c53
+Idea
+----
 
-2. Compile and run as root (triggers on round 12 in ~20s on a 4-vCPU VM):
-   gcc -O2 -Wall -static -pthread -o repro_btrfs_reloc_trim_reserved repro_btrfs_reloc_trim_reserved.c
-   ./repro_btrfs_reloc_trim_reserved /mnt/btrfs_c53 30 300 0 16
+Extent items already record a generation. If the last generation known to
+be complete on the returning device is G, could scrub have a mode that
+only processes extents which may have changed since G?
 
-repro_btrfs_reloc_trim_reserved.c:
----
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/btrfs.h>
-#include <linux/fs.h>
-#include <pthread.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/stat.h>
-#include <time.h>
-#include <unistd.h>
+For example, a "minimum generation" argument for scrub, with everything
+older being skipped. This might avoid the runtime cost and the on-disk
+format change of a write-intent bitmap.
 
-static int g_mnt_fd = -1;
-static int g_delay_us = 0;
-static int g_keep_4k = 0;
-static uint64_t g_trim_start = 0;
-static int g_trim_ret = 0, g_trim_err = 0;
-static int g_bal_ret = 0, g_bal_err = 0;
-static long g_trim_ms = 0, g_bal_ms = 0;
-static pthread_barrier_t g_barrier;
+A real write-intent bitmap would be just as welcome. It could also cover
+NODATACOW data. What matters to me is the fast resync, not how it is done.
 
-static long now_ms(void)
-{
-	struct timespec ts;
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
-}
+Known problems
+--------------
 
-static int read_tainted(void)
-{
-	char buf[32] = {0};
-	int fd = open("/proc/sys/kernel/tainted", O_RDONLY);
-	if (fd < 0)
-		return 0;
-	if (read(fd, buf, sizeof(buf) - 1) <= 0) {
-		close(fd);
-		return 0;
-	}
-	close(fd);
-	return atoi(buf);
-}
+- NODATACOW overwrites and writes into preallocated extents do not update
+   the generation of the extent item. For the latter, the generation of
+   the csum tree leaves might help. Data without csums would have to be
+   copied unconditionally from the good mirror, because scrub cannot tell
+   that it is stale.
 
-static void *trim_worker(void *arg)
-{
-	struct fstrim_range range = {
-		.start = g_trim_start,
-		.len = UINT64_MAX,
-		.minlen = 0,
-	};
-	long t0;
-	(void)arg;
+- G must be saved before the first commit after the device returns, as
+   that commit updates its superblock.
 
-	pthread_barrier_wait(&g_barrier);
-	if (g_delay_us < 0)
-		usleep((useconds_t)(-g_delay_us));
-	t0 = now_ms();
-	g_trim_ret = ioctl(g_mnt_fd, FITRIM, &range);
-	g_trim_err = g_trim_ret < 0 ? errno : 0;
-	g_trim_ms = now_ms() - t0;
-	return NULL;
-}
+- It cannot solve split brain, or the ambiguous generation case discussed
+   in July 2026 in "[BUG] two raid consistency bugs". It would only be
+   valid if the device was simply absent and never written separately.
 
-static void *bal_worker(void *arg)
-{
-	struct btrfs_ioctl_balance_args args;
-	long t0;
-	(void)arg;
+- Chunks allocated while mounted degraded may still need a balance.
 
-	memset(&args, 0, sizeof(args));
-	args.flags = BTRFS_BALANCE_DATA;
-	args.data.flags = BTRFS_BALANCE_ARGS_USAGE_RANGE;
-	args.data.usage_min = 0;
-	args.data.usage_max = g_keep_4k ? 10 : 1;
+Questions
+---------
 
-	pthread_barrier_wait(&g_barrier);
-	if (g_delay_us > 0)
-		usleep((useconds_t)g_delay_us);
-	t0 = now_ms();
-	g_bal_ret = ioctl(g_mnt_fd, BTRFS_IOC_BALANCE_V2, &args);
-	g_bal_err = g_bal_ret < 0 ? errno : 0;
-	g_bal_ms = now_ms() - t0;
-	return NULL;
-}
+1. Is a generation based partial scrub sound in principle, or is there a
+    case that rules it out?
+2. Would this be preferred over extending the write-intent bitmap that
+    was proposed for RAID56 in 2022 [1]?
+3. Is somebody already working on this, or would it make sense to track
+    it as a project idea?
 
-int main(int argc, char **argv)
-{
-	const char *mnt;
-	int rounds = 30;
-	int fill_mb = 300;
-	char big_path[256], keep_path[256];
-	char *buf;
-	int r, i, fd, init_tainted, cur_tainted;
+I cannot write or review the kernel code myself, but I can describe my
+setup in more detail and test patches on non-critical data.
 
-	if (argc < 2) {
-		fprintf(stderr,
-			"Usage: %s <btrfs_mount_dir> [rounds] [fill_mb] [keep_4k] [trim_start_mb]\n",
-			argv[0]);
-		return 1;
-	}
-	mnt = argv[1];
-	if (argc >= 3)
-		rounds = atoi(argv[2]);
-	if (argc >= 4)
-		fill_mb = atoi(argv[3]);
-	if (argc >= 5)
-		g_keep_4k = atoi(argv[4]);
-	if (argc >= 6)
-		g_trim_start = (uint64_t)strtoull(argv[5], NULL, 0) * 1024ULL * 1024ULL;
+[1] https://lore.kernel.org/all/cover.1658726692.git.wqu@suse.com/
 
-	init_tainted = read_tainted();
-	g_mnt_fd = open(mnt, O_RDONLY | O_DIRECTORY);
-	if (g_mnt_fd < 0) {
-		perror("open mount dir");
-		return 1;
-	}
-
-	buf = malloc(1024 * 1024);
-	if (!buf) {
-		perror("malloc");
-		return 1;
-	}
-	memset(buf, 0x42, 1024 * 1024);
-
-	snprintf(big_path, sizeof(big_path), "%s/big", mnt);
-	snprintf(keep_path, sizeof(keep_path), "%s/keep", mnt);
-
-	for (r = 0; r < rounds; r++) {
-		static const int delays[] = {
-			-500, -1000, -1500, -2000, -2500,
-			-3000, -3500, -4000, -5000, -6000,
-			0, 500, 1000, 1500, 2000
-		};
-		pthread_t t_trim, t_bal;
-
-		if (g_keep_4k) {
-			fd = open(keep_path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
-			if (fd >= 0) {
-				if (write(fd, buf, 4096) < 0)
-					perror("write keep");
-				fsync(fd);
-				close(fd);
-			}
-		} else {
-			unlink(keep_path);
-		}
-
-		fd = open(big_path, O_CREAT | O_WRONLY | O_TRUNC, 0644);
-		if (fd < 0) {
-			perror("open big");
-			break;
-		}
-		for (i = 0; i < fill_mb; i++) {
-			if (write(fd, buf, 1024 * 1024) < 0)
-				break;
-		}
-		fsync(fd);
-		close(fd);
-
-		unlink(big_path);
-		syncfs(g_mnt_fd);
-
-		g_delay_us = delays[r % (int)(sizeof(delays) / sizeof(delays[0]))];
-		pthread_barrier_init(&g_barrier, NULL, 2);
-		pthread_create(&t_trim, NULL, trim_worker, NULL);
-		pthread_create(&t_bal, NULL, bal_worker, NULL);
-		pthread_join(t_trim, NULL);
-		pthread_join(t_bal, NULL);
-		pthread_barrier_destroy(&g_barrier);
-
-		cur_tainted = read_tainted();
-		printf("round=%d delay_us=%d trim_ret=%d(%d) trim_ms=%ld bal_ret=%d(%d) bal_ms=%ld tainted=%d\n",
-		       r, g_delay_us, g_trim_ret, g_trim_err, g_trim_ms,
-		       g_bal_ret, g_bal_err, g_bal_ms, cur_tainted);
-		fflush(stdout);
-
-		if (cur_tainted != init_tainted) {
-			printf("HIT on round %d! tainted=%d\n", r, cur_tainted);
-			break;
-		}
-	}
-
-	free(buf);
-	close(g_mnt_fd);
-	return 0;
-}
----
-
-Decoded Dmesg (unmodified mainline 7.4.0-rc6-g07aa4b02beee, Not tainted)
------------------------------------------------------------------------
-[ 1024.221046] BTRFS info (device loop0): balance: start -dusage=0..1
-[ 1024.221797] BTRFS info (device loop0): relocating block group 7420772352 flags data
-[ 1024.245758] BTRFS info (device loop0): relocating block group 7303331840 flags data
-[ 1024.248467] ------------[ cut here ]------------
-[ 1024.248474] WARNING: fs/btrfs/relocation.c:5426 at btrfs_relocate_block_group+0x307b/0x4ce0, CPU#0: repro_btrfs_rel/1548
-[ 1024.256587] Modules linked in:
-[ 1024.257764] CPU: 0 UID: 0 PID: 1548 Comm: repro_btrfs_rel Not tainted 7.4.0-rc6-g07aa4b02beee #12 PREEMPT(full)
-[ 1024.260779] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[ 1024.263114] RIP: 0010:btrfs_relocate_block_group (fs/btrfs/relocation.c:5426 fs/btrfs/relocation.c:5557)
-[ 1024.289613] Call Trace:
-[ 1024.290469]  <TASK>
-[ 1024.313821]  btrfs_relocate_chunk (fs/btrfs/volumes.c:3771)
-[ 1024.315748]  btrfs_balance (fs/btrfs/volumes.c:4710 fs/btrfs/volumes.c:5097)
-[ 1024.327941]  btrfs_ioctl (fs/btrfs/ioctl.c:3512 fs/btrfs/ioctl.c:5640)
-[ 1024.354840]  __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:598 fs/ioctl.c:584 fs/ioctl.c:584)
-[ 1024.356493]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-[ 1024.358033]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-[ 1024.388775] ---[ end trace 0000000000000000 ]---
-[ 1024.390813] BTRFS info (device loop0): relocating block group 7185891328 flags data
-[ 1024.393379] BTRFS info (device loop0): relocating block group 7068450816 flags data
-[ 1024.396052] BTRFS info (device loop0): relocating block group 6951010304 flags data
-[ 1024.398860] BTRFS info (device loop0): balance: ended with status: 0
-
-Best regards,
-Yifan Deng <cucdylandeng@gmail.com>
-Research Center for AISecurity, CUC (CyberUniCorn Team)
-School of Computer and Cyber Sciences, Communication University of China
+Thanks,
+Finn

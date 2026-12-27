@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798357277;
-	b=cVu2vlZRw+v5AQV6Ce2oQdi3nTaxNnpRBEVjXENipJsWMwx/qw3jv0/NEdcBtPkEDd36
-	 gPbSLHsB8vTnRvgU80MhGePdp9XMSn/epuRQ0qcqOnBZogVUzYgiP4M4ozOdIk3cpx7Jb
-	 8C5pmI09E3lbuxjbzvnSDxhKP+/vA9V3Za4SvADUfxlnLjFcZJVnwPXJoZ/mK8Cyu91wU
-	 inuaT7+40v2Ttbs23ZrGMSnquDcy0hqkBGxAhHsxjnuIaT7765AESxvaoQgAn0jqP4OM/
-	 EQ5oZyE/ZC/6PodDPYY683aN2Csd89PL5yWNqPpU2Yz+0S3oMEpHy4r3XT5PW6uTKxw==
+	t=1798357279;
+	b=bBORBHvLmkwNWOPADKNz73YMFkeKRLBGexwiWEQSQTn5IpZwZsl+rqC0Ue8naOzYaIB8
+	 XT+BQJx0jYqlQi11X7ScVurJ7sIom+CbKspXtVvpYDGKSl5MGLbEBgTEPTtAODQNm1ecH
+	 p6ZhvZyXcFbfhVmxJFtpLFkH/TyIjPksMb9/OAofRkw4ooQT0do0VWqWzjd2vBIxKpFdH
+	 wChQ+ncaSZ1CR8jZaxg2J7lz4boGmyM6eZXQJWmFViLtzsxbG+Oeke1Hxd7wt2QCwAob1
+	 iX0lkn4QPKFaVWNfmWoGSGBztkO0B4k5kfsHYd8v8gFz1B7G16gKaqcoWje9arCAI1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pxedhW8YOtM22Z365elyPbkcpcntoE9+mpUSbGavBpc=;
-	b=UKYx0t7tzR4GQX9RvyIvGvLLVD48ke3nPHtRMw9Jz/7l/uQj+Uw6hQr40a2upBuoEEnF
-	 qVq2kFjrnHtCv5/EnZ3ixe5ugptbT7A027fMUTafFVFUi/5JjlD2m9CHKE050mUKMmL74
-	 87rdXxLjI+9zxz8lf9jvSFmAjxsvItrE+M6GHBgkEp7OmGyaJQDF/unhilgOeDuR0ruIz
-	 uJEJCQfJ4DqdbGToc5+I5qK3mdyCgM4IDh2iifybkS51kb9CdSuPkWI5SRXlgS9+LbYwQ
-	 mRM3h46y+3bsb5e28TNgSWt9OvkHAi2Sy2xBpUlfnBgHj+h/mgzgL2Qm2x7S6yG0/uA==
+	bh=dUpV2sNNHbAzaez/QoO3XNCFga5iwrl2Odw+VANNjLA=;
+	b=V5ISJSm7hSl5z7Y8x3Qb5t4x/pkSipkU1C145WxG+fKGQ7TDBfLpKYoZgn11pfa9uNqx
+	 CEcYqylUyTCkXRoz+o4H7UlwbfCqT1t79J1nYe+azJYEJaz0Ol0BrRndeKf11NQ1OcqDM
+	 a+KQyvfKnZz/9aeCnXAREIN1D2AX28Dv7hjQNorVXD4g48VykPNxn+SpbBJRLasFbNwEe
+	 me6myVeUl5KE7hwwE/svNJx6kZGMKoeFj8leyqnrNBx7C6sYI/9uhyqvbkMWHcXNJjghV
+	 D1+yrbgAOxlzgCF6xu0s0j7EJjbA2Ms6k/M9ZO/h73t3ze9fKoibNiZzk5H0zEvewVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dg+ghyJU;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PdFQPn2/";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33910606A31A
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 07:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33910606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D192A606A327
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 07:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D192A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dg+ghyJU
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so30224125e9.3
-        for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 23:41:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdFQPn2/
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so30641195e9.0
+        for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 23:41:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798357276; x=1798962076; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798357277; x=1798962077; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pxedhW8YOtM22Z365elyPbkcpcntoE9+mpUSbGavBpc=;
-        b=Dg+ghyJUe7DZ6LuXawwwsEUZWINO5Ll33MobGIpRQzkeW0oYVG0B1o432CcT2uKipu
-         9dKCSHrhGlf1GMszwV7c4nWw8GLLMioHbAH/lR5VIY7iBhTtTDaP/Rh34X7urTL2Uveu
-         7VfTBgK/mLpXDYaeA71z0rxGaXG0BemGoRj/lUhWI2DUOnliyCu4UcXIQuh71AnpdCUQ
-         OajxWskx8501y9p9eE8AYcZgY39w3V8Sv6l5SPhUqad/Vm2oPYsL77HuParMrp+S0u5t
-         xWpxFcG4w3Y2MOeByPn+hya4mG7AsrvvqedRPoIyFrLIJKpKehKr0P4gnB+28OIk2Per
-         KZkA==
+        bh=dUpV2sNNHbAzaez/QoO3XNCFga5iwrl2Odw+VANNjLA=;
+        b=PdFQPn2/S9VlPJbSTRj5QKUxgD639TkmtcSGhILJFEo0hx5uD6E4s2tJRlbN4tDE7M
+         IWDMfqaY695oAsAWHr4IL2Xvo9Fojy1jgxrL18lYzbf7dMD8qj2D67GKyGMombW2vkyf
+         WCWTkeKd8aotqDlX/mQCszx9WHDLI5lrmEKb9H/4Ko9YsZG7R+Nz65wD1RZ6olkUtEW7
+         sujtqDFNg24wGZYnb6zWq0w6gEsKgtnmkrxQRdo9wPAj57to1t4BnHBAns6N6HO0okBe
+         L67wh+31OLNZO2c62fs3/7vIr0QR3gA9lAbkD7w/8h9d/geHd3qPtevO8XUmuNgfQq79
+         Qs5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798357276; x=1798962076;
+        d=1e100.net; s=20260707; t=1798357277; x=1798962077;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pxedhW8YOtM22Z365elyPbkcpcntoE9+mpUSbGavBpc=;
-        b=fkb9WVOIObOs3hNtiLz2fwx+pCMZ7mmEZA448MX7Cx/M9Tlf6DJxENisOMlZG3O/0j
-         DT2Xi8X98FvL2+DpDwi3N+x6JeGL50fP39WdeO+SVARZnQPz0qponvLIsBS2IKTsQnvq
-         py0WEHrfBqKF0gtzaTLit06FC85QCXsk1Un0SmHE+rrWzJqK6JrHZy4sG2FOR7bEYFBh
-         TUE/YgWFP9Muw4qONnjIotr4nvnZgiQCBUh9Tk2VDgNGL/CW3g4oR1RpRpffZ1yQY+7u
-         6Aimq5KbOh4gMX58+gI4NVAdeJstUl+aBr0B9WEeD3kC10tKHMyREHQbZMDFwaAOp7V2
-         aexA==
-X-Gm-Message-State: AB4q+uGY9yzqSl9Te5U3dYc7n+MoKWpZoA12/trl6AUBdBKHk17igSVI
-	sdVTlzj9x2ZtY5LVvX5BOPgl4fZBHRCxTrubj900ShG7ZsI4jcoanNrjTB68VA==
-X-Gm-Gg: AZFdTZfI4/vJ9OtWmRTtJ9yZYSzuo/OO8rs7LoWGQiiy86qAv9UMvTN5UvsoNfHAcJa
-	ZMvXV1JdRTMI+yB1J4pkxsZqyaqQrprRZGIjR3PQq2mAOyGXRCBusU4V6K2y/CqwDiFWNw26N/x
-	78VfhFdXBrCF5UjUXie4PWaiKY2tqucjbjrFK/97eGuCEGXrbsshdWF5MeA3hqWY3jtjP8La3v8
-	+manh4ARjUc9Ffsjb8o94xIQxAM54/yMb8BkEgUGxAcU7igm0aAiXo0vvP4nXyPD9Crq1zTNNGz
-	MDsKPZEANyRw7863wsbKxFGh1ryXwHdW1ADkX9km+Lz6zYYTM2fIuTJh/29vbkt2KISDKWocfLs
-	RiydF065JQJD+WFvVeYdNI+SDcsTVIeG4hTMBJjCOmynW61Uer5JCX4JweqNye9kiceG4HXXu5s
-	KwYJilJRmwngTdTYEuPZqU0eZp2XfQOV0eSbuszGlQ9HAt1lzbydgbIR6bbphC4dLx8Rs94fHxG
-	3K9m5gDMTEP/MTSU8DED7Hr84al9AZ8iAr+u7A61qPVgTc4X6gRhgy4e5v279N0DPpFOaVhkuRf
-	Iq38J5nM/WzFReDQwOJLdD79cs3bVSi1FNNoOMuB6zCX+n8gm3XD9QjV5QODSfCLn05Kie1X3mI
-	nERm7jh4jgcYXnzj7hIhU1Dcj7vzlL0z+3u0jq8X8iWo=
-X-Received: by 2002:a05:600c:4e91:b0:4bd:a2ff:c0c6 with SMTP id 5b1f17b1804b1-4bdcf8bfc73mr242884985e9.32.1798357275552;
-        Sat, 26 Dec 2026 23:41:15 -0800 (PST)
+        bh=dUpV2sNNHbAzaez/QoO3XNCFga5iwrl2Odw+VANNjLA=;
+        b=abMCGayZEkLBpqmjXbjKYtn5KqRY9sA6kwARrwLREhWF02qxJhCUjHMlpI73Yyt8wb
+         JshQAonqUdnChAEk/QOZUXt2TenyYd+udrpywFK5/BjJ21fQAD0zwrmrp+FwTogNcs53
+         5b+N8LxGJy/DYUhAcjySm8BDorvdsPEbkXiBmAjzz+pKOrSFjQqxbiZ7XSjnWYoUPy7k
+         w9YXfobJwssTV38zgesLcp9fEYNmyOqi1niRjj37FiwaIYeWG6qqCiG4ZjnFFsG3ZQDN
+         iT50o6l5dx6WlZ/eOkZ0OmHmAxYjMyAJ8dwMJuvmcMbsuuThu3HCxkaJ6tmd7AiOzEru
+         T2Cw==
+X-Gm-Message-State: AB4q+uHJB8E5lbGnwkYL77qqNez5bbvUNLICK+V4bLoqD+jU7VmnPHfN
+	8NHgbeeUC0M9L42Avj66CiD5cO4NjV2XJK/74uO+gq0eutBen4zedxnM
+X-Gm-Gg: AZFdTZcIrfjkNQpamnknaTUAFme8hLQh2kzA+MllbmafddXBVHKLwp7XXL3SF/RbyG8
+	l5HQEPUEesFwqI+74dCUdPGutkQlI9XoTY4+kpw02LRepf/UiNwQXJy03VwpUCfEJTqW6eEfUsT
+	gv1q0x1zenD96Wsd59xORVFCIszvFjtvRYEwAQmcL+Tj9hnwXq3vLocB89FWdCZEB7WeAglAbRt
+	yoQTDLXtQPp6t6VYn9FV+eproy/Ikg2pRI5mdEVEplkUY7AMJPfJk+QR9WhyHAbnXDLtGLzrRtp
+	iRfMDesMVe9c9M+dg6ilMEaJXXiLBn7vgIwYl/dbJ3ZrQoT0FvcAnPwqESL3bI5FdC+Nai8j9Uq
+	/8VqT2SxxxQhswp/ibw7gc895jFPHLtbE0CvEcb94wvrCyIHZgyqefQNEjltqrgkTxN7bXXCGEx
+	r8gn57pK3f4ymKkdm4reDz652Z3I7tDaAu32moL1i2cAECYwUC2oST/QhhxnkjiylXcssarfIOa
+	JO0e9m4zgN1+CJZsZkS+qJLEy/QRHlrkCbJkjoCaximoXq8Hh4FSmtkcnWCpxVL0m1McX5ktWD1
+	+eAssldArPhTxorznWPS7x4ZSxxQTcUBrbLCRyeXJato1syHDrJEEaehBcbhO2ok4hCSkWH5lku
+	7szKns3wqgOezOlr6lcDgmGgI55ETey47jcUBPVLNbw==
+X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id 5b1f17b1804b1-4bdcf85bd9cmr279573985e9.2.1798357277141;
+        Sat, 26 Dec 2026 23:41:17 -0800 (PST)
 Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm223675705e9.0.2026.12.26.23.41.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm492272915e9.2.2026.12.26.23.41.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 23:41:15 -0800 (PST)
+        Sat, 26 Dec 2026 23:41:16 -0800 (PST)
 From: Christoph Berliner <caberliner@gmail.com>
-To: linux-btrfs@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>
-Subject: [PATCH] btrfs: update available space after replacing a missing device
-Date: Sun, 27 Dec 2026 08:41:14 +0100
-Message-ID: <20261227074114.245323-1-caberliner@gmail.com>
+To: fstests@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org,
+	Qu Wenruo <wqu@suse.com>,
+	Zorro Lang <zlang@kernel.org>,
+	Anand Jain <asj@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>
+Subject: [PATCH fstests] btrfs: test the available space after a missing device was replaced
+Date: Sun, 27 Dec 2026 08:41:15 +0100
+Message-ID: <20261227074115.245350-1-caberliner@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
@@ -94,81 +98,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btrfs_update_per_profile_avail() only counts writable devices, so a missing
-device is left out. When it has been replaced,
-btrfs_dev_replace_finishing() adds the new device to the alloc list, but
-does not update the values. They stay too small until the next update, e.g.
-when a chunk is allocated.
+Replace a missing device of a RAID1, and then a second device without
+unmounting. On an unfixed kernel the second replace fails with -ENOSPC, as
+the space of the first new device is not taken into account.
 
-The next replace can then fail with -ENOSPC, although there is enough
-unallocated space:
+Also fill the filesystem before the missing device is replaced, and check
+that new data can be written after it.
 
-  BTRFS warning (device loop0): scrub: failed setting block group ro: -28
-
-btrfs_inc_block_group_ro() needs btrfs_can_overcommit() to set the only
-system block group read-only, as btrfs_chunk_alloc() never allocates a
-system chunk.
-
-This script loses and replaces one device of a RAID1, and then replaces
-another one:
-
-  mkfs.btrfs -f -b 300M -d raid1 -m raid1 $dev1 $dev2
-  mount $dev1 $mnt
-  btrfs filesystem resize 2:max $mnt
-  btrfs device add -f $dev3 $mnt
-  umount $mnt
-
-  wipefs -a $dev3
-  btrfs device scan --forget
-  btrfs device scan $dev2
-  mount -o degraded $dev1 $mnt
-  btrfs replace start -B -f 3 $dev3 $mnt
-  btrfs replace start -B -f 2 $dev4 $mnt
-
-With devices of 3G, only 195M of dev1 can be used for RAID1 while dev3 is
-missing. calc_available_free_space() subtracts 10% of the writable space,
-337M, so nothing is left for overcommit. This is still the case after dev3
-was replaced, although dev2 and dev3 now have almost 3G unallocated each.
-
-The full flag of the space infos is not cleared either. If the filesystem
-ran out of space while the device was missing, writes still fail with
--ENOSPC after the replace, until something else clears the flag, e.g. a new
-mount.
-
-Fix both when the replace has finished, like btrfs_init_new_device() and
-btrfs_grow_device() already do.
-
-Fixes: c84053d9f7f7 ("btrfs: update per-profile available estimation")
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 ---
-total_rw_bytes and free_chunk_space do not include the new device either,
-until the filesystem is mounted again. That is older, and not changed here.
+ tests/btrfs/405     | 83 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/btrfs/405.out |  2 ++
+ 2 files changed, 85 insertions(+)
+ create mode 100755 tests/btrfs/405
+ create mode 100644 tests/btrfs/405.out
 
- fs/btrfs/dev-replace.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 0a69d279a02..0a679510591 100644
---- a/fs/btrfs/dev-replace.c
-+++ b/fs/btrfs/dev-replace.c
-@@ -22,6 +22,7 @@
- #include "fs.h"
- #include "accessors.h"
- #include "scrub.h"
-+#include "space-info.h"
- 
- /*
-  * Device replace overview
-@@ -993,6 +994,9 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
- 	 */
- 	atomic_inc(&tgt_device->dev_stats_ccnt);
- 
-+	btrfs_clear_space_info_full(fs_info);
-+	btrfs_update_per_profile_avail(fs_info);
+diff --git a/tests/btrfs/405 b/tests/btrfs/405
+new file mode 100755
+index 00000000..bf60958c
+--- /dev/null
++++ b/tests/btrfs/405
+@@ -0,0 +1,83 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christoph Berliner.  All Rights Reserved.
++#
++# FS QA Test 405
++#
++# Replace a missing device of a RAID1, and then replace another device without
++# unmounting. The second replace must be able to use the unallocated space of
++# the first new device. The same goes for new data, if the filesystem was full
++# before the missing device was replaced.
++#
++. ./common/preamble
++_begin_fstest auto quick raid replace volume enospc
 +
- 	/*
- 	 * this is again a consistent state where no dev_replace procedure
- 	 * is running, the target device is part of the filesystem, the
++_cleanup()
++{
++	cd /
++	_scratch_unmount &> /dev/null
++	_btrfs_rescan_devices
++	rm -r -f $tmp.*
++}
++
++. ./common/filter
++
++_require_scratch_dev_pool 4
++_require_scratch_dev_pool_equal_size
++_require_scratch_size $((3 * 1024 * 1024))
++_require_non_zoned_device "$SCRATCH_DEV"	# the test needs a size of 300M
++_require_btrfs_forget_or_module_loadable
++_require_command "$WIPEFS_PROG" wipefs
++_require_xfs_io_command "falloc"
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"btrfs: update available space after replacing a missing device"
++
++_scratch_dev_pool_get 4
++devs=( $SCRATCH_DEV_POOL )
++
++# Create a RAID1, lose its third device and replace it.
++# The system chunk is on the first two devices. The first one stays small, so
++# there is not much space for RAID1 chunks while the third one is missing.
++# $1: "fill" to use all of that space before the replace
++replace_missing()
++{
++	# The layout depends on these options, so ignore MKFS_OPTIONS.
++	$MKFS_BTRFS_PROG -f -b 300M -d raid1 -m raid1 ${devs[0]} ${devs[1]} \
++		>> $seqres.full 2>&1 || _fail "mkfs failed"
++	_scratch_mount
++	_btrfs filesystem resize 2:max $SCRATCH_MNT
++	_btrfs device add -f ${devs[2]} $SCRATCH_MNT
++	_scratch_unmount
++
++	$WIPEFS_PROG -a ${devs[2]} >> $seqres.full
++	_btrfs_forget_or_module_reload
++	_btrfs device scan ${devs[1]}
++	_scratch_mount -o degraded
++
++	if [ "$1" == "fill" ]; then
++		for ((i = 0; i < 100; i++)); do
++			$XFS_IO_PROG -f -c "falloc 0 8M" $SCRATCH_MNT/old$i \
++				>> $seqres.full 2>&1 || break
++		done
++		[ $i -lt 100 ] || _fail "the filesystem is not full"
++	fi
++
++	_btrfs replace start -B -f 3 ${devs[2]} $SCRATCH_MNT
++	$BTRFS_UTIL_PROG filesystem usage -T $SCRATCH_MNT >> $seqres.full
++}
++
++replace_missing
++$BTRFS_UTIL_PROG replace start -B -f 2 ${devs[3]} $SCRATCH_MNT \
++	>> $seqres.full 2>&1 || echo "second replace failed"
++_scratch_unmount
++_check_scratch_fs
++
++replace_missing fill
++$XFS_IO_PROG -f -c "falloc 0 100M" $SCRATCH_MNT/new >> $seqres.full 2>&1 || \
++	echo "no space after the replace"
++_scratch_unmount
++_scratch_dev_pool_put
++
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/btrfs/405.out b/tests/btrfs/405.out
+new file mode 100644
+index 00000000..bae761d2
+--- /dev/null
++++ b/tests/btrfs/405.out
+@@ -0,0 +1,2 @@
++QA output created by 405
++Silence is golden
 -- 
 2.98.0
 

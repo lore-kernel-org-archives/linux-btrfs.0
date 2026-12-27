@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390145;
-	b=tnFnNA5o2CqBXBt35SA4larcCUsjhv7ZBycfSVEKfywurXHOyjJReL8dhiYrzYMkHvWQ
-	 nTpxnV5aFDUcUxoFFyiu1p5GXNP9fZk7pwCzZ5NjSkmXdH47DDl+7mK2bioRIz0FyPwXC
-	 4/fJ2mrqta9hqfLeX67tqNMTBR8H9aPUuggLq5gK5055i9ZLJ+N7vaKRQHXyoHZ/c5iSH
-	 JIKm9M6ktVHhJthigj33gIrGKs1l/ww4iC1vZBMmRDG5Eg4GmLUj9PWwfBs8LVX++Jkan
-	 Gq/ZBiQcTLmq5mcncNOSVCvIueBXbJ8pJ+hJoxXrfMn9T9x99cCt+Ps8Uy8vtR1hj+w==
+	t=1798390146;
+	b=ZZtgjCDEMEn+YJBUsy67jf6N0f09Ai9Kv7yX0GjfrPhxqtYSsxKyqdyl/XYyN2zpJQ4p
+	 7Vs6gkcjI+OJzLX2rqq/OR2hdamo4L5VtCrH54QJxDSmDauY85fgyhO0Tyks8FWUM/L1M
+	 RXD9GJ6eQpC808K8S5HWB0LbMtbZ+X0MPNFbn8Cmu/vScCwPUsqGsgNzbf+XN4JfujpkT
+	 ng+N/SqNI8xRcLpwiVmoGQyIoJs3tsJyKwhcW6gb6g74d6bDA5/fNj9aYM8LenHRt3pLv
+	 etZ5FaCNEVcrQgXTC6yhh+Gb+zagZ2ovBVAch0KGcyMK7A9ZeDA3KE6SS34UhTw3EAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
-	b=K9Uz+gm7peocE4Gi/8SG2seqb20PAp1TQentyODzd+iX78FxKMQrDds+A43sS02jqpYX
-	 Wi/d1mpsqWQDgVPm31ZyxiXOD7uEYj8TG10IkPGaXYZ88Zgfu5ZFW5p7NpCBcMIQvav11
-	 AaRZUOBxI0g/nQpDV7anQvRGm1ih28xtTRQ2Dp7+SPeRrlE+LhEczPthHqoQv1FzmulGT
-	 R+cV1Slm1CGaP1Ea+Pf4NuSR7aXnNpP5C4Q7hGFPzZ3aVdsR/J6LCHXn2EzdSFtQnDhvM
-	 1pikqA9QPj2p8HkfEoNLhZQ56syCJ54fcsVuk8TOVEfD8B8P+LUW66TFrZIhgYqz9LA==
+	bh=lYzhEzmOiSAZ9m2AhME6h2h2llaJfyF2NzqftIrFNdw=;
+	b=gemM0iA70jibzmyyYqW7+ZJD8urNPqkEi85TtMAv6afLHsA1PcObNLtvFeOzf0GReMoN
+	 UQQVrnevT+u4rKOlJ5AUvCP4mMs3MgWlY0orSgfvWbEzU8E388A5YZ4HteDCR6aDgmV1v
+	 5TEHMxDVZx7h2Z3fzIc09apUhaJSC0FFgT1HVa9jKp7Em+4Df6WN512JmG8fZu4XE5Cfd
+	 UijM6l1nORbhR7rfKt0f9vF0oIdNWaYbIKHfFYkUf4F0axl9qebKtBxnrnQ3xco/Tp8jZ
+	 5UP3E6jDhDIaTlUVURHDiQomzyEa1DnTwrvHxkuQtkGhjHFUf4XGzhtP82L8WtyUnNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqSTOQsU;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Egfwgs3+;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D9606A31F
-	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 16:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43D9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B88606A31F
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 16:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B88606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqSTOQsU
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598e3634b5so792964466b.1
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 08:49:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Egfwgs3+
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c59da68672dso726157166b.3
+        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 08:49:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390143; x=1798994943; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390145; x=1798994945; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
-        b=FqSTOQsUYHuS3un7Ou38j4e/AsOFLT3fZOB5Cxb5h6PavJutJQsX+LfouX5M+qg7ai
-         S5CCifLFQZHlto5wUrbDO0AVhv1xZY1oSn+qE0RuGv7I2CtNSTcqIGd1SqyYwkVpE4ja
-         sXxEVWEAzGKDbCNYMAak5Vof+1fxFYpd7ITItH1JhfUs34/zzD1YNfip9jO3TznA9Cbn
-         tl3S1O35otltV8yKrTCvgIsW5T9gCx/+7wxRSeZ/rW87Q91dhvqcBFJ5oaA3tqu3YDuL
-         jifdGa7Mml5nwc9aAw21DPvBzKkCoNstTAf1ppogeQdcKiAYyfFffHyVTBtviZYo7nYi
-         E75w==
+        bh=lYzhEzmOiSAZ9m2AhME6h2h2llaJfyF2NzqftIrFNdw=;
+        b=Egfwgs3+ca31Ax4QU31l+vE8FOokM/SgYjFsqzGEA+jiDAzaefbTwnl5JDD9DwmneY
+         2KAPYqilQ3XKnyPPQALN3ccK/tT6Wu/BP2D9qIK8NKBwLgvs2xFRMWwSuG4XdylmZlMs
+         Kq19+2TMefstkS0MVc55nMYXEp4jI4IU7bE1Fl3mQiQrkVIyeVo3VvhxIuHbAzVqEmUg
+         Ne2fRyRpI7dfdJhFgOeUZBoByurG/YW28cbudhUjBzTS1YLv7lKoTkzVygmtRGP5qqk3
+         EpMG4rx6SIBdUlAciFcNT1A5HEpzbE3JZfcqAvcwK9BEGKDUvf5oSN2mzPsl8Qn23f3b
+         XjCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390143; x=1798994943;
+        d=1e100.net; s=20260707; t=1798390145; x=1798994945;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KlnuImtKr6VA5H4GLm+pNLekXko1+cZ83eD6FuI7J0g=;
-        b=p/KNJ3pdEAB4KZYJySe2xE4ql6OQg/J5HXtAOZEyLDh/ANL/V41g6Dc/rEIG8/W5r+
-         zXO6B4jaOWlAjeRB+zc5Z61eYIwzwyFFk980CzHQKqKf/vP2c+YZ/z5T8+nGio/Qk+fB
-         XjYLBgRwl7IZIMrt18WtaT9eK46hH43qvaE3XwVPJd5B3Lwmz3LIYAu++jZOO6THFK75
-         sztDznalLfKM54NIOYMc+2RAiD5e39Qm4Q/fOoZsxjkhifp2Lo3VQDXy/0EinxzoiSMA
-         ChjDhgdbsZtVBqP28uhq+IJCZHUwSliSCJCiHma02mseuiUrusGF4VSsIBt8mYGYliTk
-         bxRw==
-X-Forwarded-Encrypted: i=1; AL+hErF0kYwZtyN4DIIDLjM0Cph2o5THrF4oWjQLqHeSHTJspa4n6mLBtGxORQCGGmqXwQUHyhIz+etyuXLlSg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGclkXP+Qg2B9DdjOn18Ub+iCROVmecj7xGQmyvVQVNwqXwl+EF
-	eTFMnBC2aLB41R11xhJPWjli/sfIv5mqsHKzzZyZv2aWtcB+IXbr9la0gHzmw1q84WE=
-X-Gm-Gg: AZFdTZf9Bm9bpmsi0B99zE0vNcfcwHXkfq8farXOmuQ72MVoJR8y7pCSZrJmb1aEEIj
-	PqECvyJfoqql/0HUFEyOt7q/9T5iHjpmr7PG7eRBxIlqwjbZ+FdcnlgpcXMtwJon01gSRpKLNkc
-	9Gguy0J489sOHrxrvQq9ZrL7kEOxIEmezrWHdUAzpHxz8FeUSopOX1YTuUmaiEQBN0fo64VOCKM
-	/p7qrawoHJfjZT5gCd1Byk5gN5t9GGtwAh+bXzIGI49befgRlCLbMAUzqbQs0C+5WdUy+HTRhzt
-	vKjI5dP7G5PqJuPJ2jDD+X4YODF4UjRBlemjD94pt7u/VdwWA9bcLa2pg9BnHhvp1dVp6V0LygV
-	12CxwXDdcbrBeL9iDXjHszvYNpM4hreB4s0vq8lx++dPkeY/ohjPOBHMe2yGrxpVQN6YDFRKSRp
-	xzTsSVStr2DdAholcLy8fdTxJQOmAdBs/dr037UDYFwtFrYquq8pkEuk32QzIQwhodMa5ZT77MT
-	chazP25dwi8xMgkMlUHDTbCJezEOyBWaPI8yMMC7DFMRBCmJaBFsCWXn2VGKkvmpdwhhsCvuESl
-	GIjyYyY6FUEBMP9SAPpxVcOp4sTBFYcXwd4sWrQfCGHKDKNEDS7ltOCjznmx
-X-Received: by 2002:a17:906:4fc7:b0:c59:9595:c848 with SMTP id a640c23a62f3a-c59ea7f883cmr1115179866b.17.1798390142915;
-        Sun, 27 Dec 2026 08:49:02 -0800 (PST)
+        bh=lYzhEzmOiSAZ9m2AhME6h2h2llaJfyF2NzqftIrFNdw=;
+        b=sbe3UNMUmvx1sCaes4F3TgtwFpR+V9ldCJNcupzEfOMgqydWc4XOC2BTK1yVmQdT1L
+         cqKbSkXDcAunck1H9yegt3suZhclQmAngjvbuLrcn3ONne9xkdLeL0sldCbdEKJrJ3QT
+         yyMjMciGFsahdp6NruUtROECJRM7FN32hI33obyOTjo+jxXgsVlgho617KgLZlxnWlLZ
+         RAEUMfEfWBmgT84Cyfitj9RdQGFQ6rI8tyT9jWEi8Qm54sOiS7VbxoRgRcf9bU0Akpo/
+         741M6g1d7qUYpGKTZf4Z3/xKfkopmLOpEx5+dT5OYDb1FykITzdLbExaGbtMMrK2i0CW
+         JESA==
+X-Forwarded-Encrypted: i=1; AL+hErEQi/mHxLqu8XEPcbsX+GgbTVkiGV5xKVK0YCQs8CoqSwWP821PEs881MJLPOGiNBIr/0flJhP4fxCSMg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOBDcIvIL1Aa0oUxjBMIOItAOy0XBls36rofuDgzHHjysLXoSr
+	FLrDBOmojar8bETcU8IyLAyS+0AdjkyJ6Yf6FfJrqG0UAIZtEeyXPlq/gEE4fTNdoWY=
+X-Gm-Gg: AZFdTZdB1FtWVjH8ynh2NhB8XyMvv8TKN5t5gj41Bkq/oxRS6HNDcoM/MH6wxhj/EuZ
+	/+QQN1omK4riLyJHOEUZLtdb09diFjrhHHQME3UKoaYqZmmDPyoiVHPYAPS4JsL8tlqnaXVgO+L
+	pnZ/p4gcvMiva3p5pqweEzY1IrCPKspzEgv8AlMM0HQi5INzTYgLi7Sz2lgGPPU8RqDwHvkSyb+
+	O6xO733aSGbL9RUifYh2+lfeA7+vMcevlTjAWkOvSfDVNVsxMS1e0e64G+2W/wl8Dt/eFSNrfzP
+	bSP6bhoEX/Yz/W7F9zNXuzQa57dRGypjZgg/0pXHMjkTYGAS9fbavzh6hNun57nfsJiKQGt3zKp
+	6H0GL8239Kcif1oqCo7IQBAd3SICYsAK8onwuSdJvbiJio5LLTZS5nw5xftrM0X7OGoFQqXFnXG
+	gLoW2hZIGbFRGC8w/zgGeEwNphDuz6m5wl5nz5bL8S3D4oi7T277kSLGzu9lZbBEq1yVKMX15qc
+	LOG//R17dtvCGmvKZ5JQjPxDOHd5VDceJxWXzRVUp4XQaLyb84vOLUtAQxitsebwvCoS6If0n6A
+	C6yKFewGPNern3Rl52ER/5aoqdHhzs4sytVPnOHiymQ6BFjLZm5o1xhD8Cc=
+X-Received: by 2002:a17:907:2d08:b0:c4c:c997:8711 with SMTP id a640c23a62f3a-c59ea931b0emr1045329866b.38.1798390144877;
+        Sun, 27 Dec 2026 08:49:04 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:799:3a1:9700:ead0:13d8:8ba9:8075])
-        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a6376e8sm708071366b.58.2026.12.27.08.48.59
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c599a6376e8sm708071366b.58.2026.12.27.08.49.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:49:00 -0800 (PST)
+        Sun, 27 Dec 2026 08:49:04 -0800 (PST)
 Sender: Torstein Eide <torsteine@gmail.com>
 From: Torstein Eide <torsteine+linux@gmail.com>
-Date: Sun, 27 Dec 2026 17:48:41 +0100
-Subject: [PATCH v4 2/7] btrfs: raid56: write all data sectors to the
- dev-replace target
+Date: Sun, 27 Dec 2026 17:48:42 +0100
+Subject: [PATCH v4 3/7] btrfs: dev-replace: drain bios and drop the rbio
+ cache at the switch
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -96,47 +96,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-btrfs-raid56-replace-parity-v4-2-223b14e5e1eb@gmail.com>
+Message-Id: <20261227-btrfs-raid56-replace-parity-v4-3-223b14e5e1eb@gmail.com>
 References: <20261227-btrfs-raid56-replace-parity-v4-0-223b14e5e1eb@gmail.com>
 In-Reply-To: <20261227-btrfs-raid56-replace-parity-v4-0-223b14e5e1eb@gmail.com>
 To: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
 Cc: Qu Wenruo <wqu@suse.com>, Christoph Berliner <caberliner@gmail.com>, 
  linux-btrfs@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798390133; l=3189;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798390133; l=5236;
  i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=p/dUVOEnHHsp46D9+6iyFP+a4ELLVMw9IrPYw+h+euU=;
+ bh=Jk8piwr4uYWXSK9zPzc+pdQb2OcXBvWp2Vwlq+9f+tQ=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
  +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QEozJYEemy1A7DR9r0cKL7C1vkAjxJbOxqSVIbrrBQCoYDpOYK5+UQ0oq3xGcnwPY798LyBCHID
- tdVMr8BoBug4=
+ QACWeX9g3ykJ6YeHvhstQ2YkchX5gm8XObIlOyzif1kMfLU2zLybP8sGNItWBxFjoXjLthi5hmG
+ HkR8r79UizwQ=
 X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
  fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
 From: Christoph Berliner <caberliner@gmail.com>
 
-A file written during a RAID56 dev-replace can be lost if another device
-fails later.
+A file written after a RAID56 dev-replace can be lost if another device
+fails later, because old content of the source is still in use after the
+switch to the target.
 
-A sub-stripe write calculates P/Q from all data sectors of the vertical
-stripe, but writes only the new sectors to the target. A sector without
-an extent still has old data on the source, and replace does not copy it.
+The rbio cache has the content of the source, also for sectors without an
+extent, which replace does not copy. A later sub-stripe write calculates
+P/Q from it.
 
-For example, data stripe 1 is on the replaced device, and both data
-stripes have 0xff from deleted files. Then 0x5d is written to data
-stripe 0 during the replace:
+For example, data stripe 1 is on the replaced device. Both files in the
+full stripe are deleted, so replace skips it:
 
-                         before   after
-  data stripe 0   devA   0xff     0x5d   <- new write
-  data stripe 1   devB   0xff     0xff   <- replace source
-  parity          devC   0x00     0xa2   <- 0x5d ^ 0xff
-  replace target  devT   0x00     0x00   <- never gets 0xff
+                         disk    rbio cache
+  data stripe 0   devA   0xff    0xff
+  data stripe 1   devB   0xff    0xff
+  parity          devC   0x00
 
-After the replace devA is missing, rebuild:
+After the replace, write 0x5d to data stripe 0:
 
-  data stripe 0   devA   0xa2            <- 0xa2 ^ 0x00, csum error
-  data stripe 1   devT   0x00
-  parity          devC   0xa2
+  data stripe 0   devA   0x5d    0x5d
+  data stripe 1   devT   0x00    0xff   <- devT never got 0xff
+  parity          devC   0xa2           <- 0x5d ^ 0xff, should be 0x5d
+
+Then devA is missing, rebuild:
+
+  data stripe 0   devA   0xa2           <- 0xa2 ^ 0x00, csum error
 
 The last command of this script fails with EIO:
 
@@ -149,14 +152,11 @@ The last command of this script fails with EIO:
   wr keep 0x11 128k               # fill one full stripe
   wr old0 0xff 64k                # data stripe 0, on $1
   wr old1 0xff 64k                # data stripe 1, on $2
-  xfs_io -f -c "falloc 0 4g" /mnt/big     # keeps the replace busy
   sync
   rm /mnt/old*
   sync
-  btrfs replace start -B $2 $4 /mnt &
-  sleep 1
-  wr new 0x5d 64k                 # data stripe 0
-  wait
+  btrfs replace start -B $2 $4 /mnt
+  wr new 0x5d 64k         # data stripe 0
   umount /mnt
   wipefs -q -a $1
   btrfs device scan --forget
@@ -164,46 +164,104 @@ The last command of this script fails with EIO:
   mount -o degraded,ro $4 /mnt
   od -t x1 /mnt/new
 
-Send all data sectors that P/Q cover to the target. The RMW already has
-them in memory.
+Drop the rbio cache after the switch.
 
-The RMW cannot verify metadata or NODATASUM data. If the source has wrong
-or stale content there, for example after a failed write, a sub-stripe
-write to another data stripe also sends it to the target, and can
-overwrite a good copy.
+A write that was mapped before the switch has a similar problem. It can
+run after a newer write, read old data from the source, and write that
+data to the target. Wait for all bios before the switch, not after it.
+This part comes from reading the code.
 
 Fixes: 5d3edd8f44aa ("Btrfs, replace: enable dev-replace for raid56")
 Signed-off-by: Christoph Berliner <caberliner@gmail.com>
 Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
 ---
- fs/btrfs/raid56.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ fs/btrfs/dev-replace.c | 17 +++++++++++++++--
+ fs/btrfs/raid56.c      |  3 ++-
+ fs/btrfs/raid56.h      |  1 +
+ 3 files changed, 18 insertions(+), 3 deletions(-)
 
+diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
+index 0a69d279a02a..500a27b5de87 100644
+--- a/fs/btrfs/dev-replace.c
++++ b/fs/btrfs/dev-replace.c
+@@ -21,6 +21,7 @@
+ #include "block-group.h"
+ #include "fs.h"
+ #include "accessors.h"
++#include "raid56.h"
+ #include "scrub.h"
+ 
+ /*
+@@ -914,6 +915,14 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 		}
+ 	}
+ 
++	/*
++	 * Drain all bios before switching to the target device. Otherwise a
++	 * RAID56 write mapped before the switch could run after a write mapped
++	 * after it, read old data from the source device, and write that data
++	 * to the target device.
++	 */
++	btrfs_rm_dev_replace_blocked(fs_info);
++
+ 	down_write(&dev_replace->rwsem);
+ 	dev_replace->replace_state =
+ 		scrub_ret ? BTRFS_IOCTL_DEV_REPLACE_STATE_CANCELED
+@@ -945,7 +954,6 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 		up_write(&dev_replace->rwsem);
+ 		mutex_unlock(&fs_info->chunk_mutex);
+ 		mutex_unlock(&fs_devices->device_list_mutex);
+-		btrfs_rm_dev_replace_blocked(fs_info);
+ 		if (tgt_device)
+ 			btrfs_destroy_dev_replace_tgtdev(tgt_device, true);
+ 		/* The source stays a member; re-allow freezing it. */
+@@ -981,7 +989,12 @@ static int btrfs_dev_replace_finishing(struct btrfs_fs_info *fs_info,
+ 
+ 	dev_replace->replace_task = NULL;
+ 	up_write(&dev_replace->rwsem);
+-	btrfs_rm_dev_replace_blocked(fs_info);
++
++	/*
++	 * The cached RAID56 stripes have the content of the source device, also
++	 * for the sectors which were not copied.
++	 */
++	btrfs_clear_rbio_cache(fs_info);
+ 
+ 	btrfs_rm_dev_replace_remove_srcdev(src_device);
+ 
 diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
-index d32731d2e434..9c4e935c362a 100644
+index 9c4e935c362a..109b1b39ec2a 100644
 --- a/fs/btrfs/raid56.c
 +++ b/fs/btrfs/raid56.c
-@@ -1451,13 +1451,14 @@ static int rmw_assemble_write_bios(struct btrfs_raid_bio *rbio,
- 		if (!test_bit(sectornr, &rbio->dbitmap))
- 			continue;
+@@ -470,7 +470,7 @@ static void remove_rbio_from_cache(struct btrfs_raid_bio *rbio)
+ /*
+  * remove everything in the cache
+  */
+-static void btrfs_clear_rbio_cache(struct btrfs_fs_info *info)
++void btrfs_clear_rbio_cache(struct btrfs_fs_info *info)
+ {
+ 	struct btrfs_stripe_hash_table *table;
+ 	struct btrfs_raid_bio *rbio;
+@@ -482,6 +482,7 @@ static void btrfs_clear_rbio_cache(struct btrfs_fs_info *info)
+ 		rbio = list_first_entry(&table->stripe_cache,
+ 					struct btrfs_raid_bio, stripe_cache);
+ 		__remove_rbio_from_cache(rbio);
++		cond_resched_lock(&table->cache_lock);
+ 	}
+ 	spin_unlock(&table->cache_lock);
+ }
+diff --git a/fs/btrfs/raid56.h b/fs/btrfs/raid56.h
+index 54dd34581873..61113745bd8f 100644
+--- a/fs/btrfs/raid56.h
++++ b/fs/btrfs/raid56.h
+@@ -283,6 +283,7 @@ void raid56_parity_cache_data_folios(struct btrfs_raid_bio *rbio,
+ 				     void *vaddr, u64 data_logical);
  
--		if (stripe < rbio->nr_data) {
--			paddrs = sector_paddrs_in_rbio(rbio, stripe, sectornr, 1);
--			if (paddrs == NULL)
--				continue;
--		} else {
-+		/*
-+		 * P/Q cover all data sectors of the vertical stripe, so the
-+		 * target needs this one even if we got no bio for it.
-+		 */
-+		if (stripe < rbio->nr_data)
-+			paddrs = sector_paddrs_in_rbio(rbio, stripe, sectornr, 0);
-+		else
- 			paddrs = rbio_stripe_paddrs(rbio, stripe, sectornr);
--		}
+ int btrfs_alloc_stripe_hash_table(struct btrfs_fs_info *info);
++void btrfs_clear_rbio_cache(struct btrfs_fs_info *info);
+ void btrfs_free_stripe_hash_table(struct btrfs_fs_info *info);
  
- 		ret = rbio_add_io_paddrs(rbio, bio_list, paddrs,
- 					 rbio->real_stripes,
+ #endif
 
 -- 
 2.53.0

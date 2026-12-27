@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798321094;
-	b=5ZsSK3POg0cqssn49o/7DQ3RTKsaqDDRhlTyZYEqi9ujA54KEg3mgoY82XtKeS/+oWmx
-	 DYdhp5tbb6wgw1YUSt0J5rM7Yhr8izroAD9IGMOFLf+JAg4qigluXBk9JYFlOtVaSz8d4
-	 CwjTNp8/OWHoOpbO40Yu85KBCTQc01w7zVbuw+UIG4ES0y0A8yMNZlgL2GRIgrZGjSi6r
-	 ykmecQG0V2BVNd4fQpOh9d2TRrhGuOrPd91nNL5SqLOa1yIbqSM9JVggwwGjst2AGWDkK
-	 D6ib1oiv+Cwr7S31Gd+9vzivXzthyOw9iqm776ED4IRfJXjDzLG2Merf7AoBqF/wcOA==
+	t=1798336288;
+	b=t35aE2qyQI4wlKpfxkE431fEJB78+gfNvaMiraGzUOoqulUtEqVOFDRJkYPBoLg4Ccf6
+	 063qnp7xJSw15Ol//rqUC7Q/LbcHaG0zH7Z+hRCITcaD+0EJEn5nYEwTxc5I4HcbplIW6
+	 YRy5XlGhmtrLfQYjF6xhrXkaMymK8EB8tte4qQTiWdcpd05Mmt4VCl9lQFUFK8oNUnj8P
+	 n/Rf7YiRhUPPlOG9eG+ktAXA9DEc9tqcCcONN0RDW2UKnZO3YqsBiSDR39elQs1R8FadS
+	 +VPZ1BZHJtMNMpEU5WFxO25zXb6vZABSJfDmMzAofi68a6lixpb6r717UBxBZUKZMkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798321094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798336288;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=a5xKP6YH+GCsi9ICVzPNqpiwXP47Jv5oncnGY+Byc/s=;
-	b=UpqKXc24iKnFsgvs9gGxVXeXsVXMTY55OZMHc/Z3YjnS8Y1yKsf9zz6JW0b2+qlVWKYr
-	 DKQl2IC6Lt68maEsBdL4p71rnahUpBCoDQrtZg1fEY7ymmaIcUO5ZKbU4rKzs5VFEruZk
-	 9LsAdwT2rit7lZjJP7kTPag/FZri+Kgt4mrdDzFJjeMXedLi61A4MMV+I3F8ocmnen50h
-	 dF3PXZQeDx6vPgLZBYXUCF+8FekryhivInDLvEILtKMjdTQk/PAWgHMbJ24b0hhvwSdRZ
-	 hZMXgqmaifJdfvAVH8txGE6SZTRIkWzYC80qOgvcQkRZ9HxP7kkhyfIHgXWO0NtBQ+A==
+	 X-UI-Sender-Class:Received:Content-Type:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:Cc:From:Subject:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=OGwhSXoXFHd2zIEalHM1cJAF6mc6X4C+o/aoUjzD+Xw=;
+	b=xRdCjRyXqkPjFPpmDxTe7wKk0sg+nAGXhIK9IlUJoP4EY90LxvTsOsmHpXps12otxZWG
+	 UAnJa4zvC9JODnEMRMsYGj9nG3HR6kOBFd/JxlgOEXT4JbbDzjPyhiBdXkeh3tm3D2jfp
+	 PSTvcAYL0urSJxVOMGO77pGjCeX9exmswUASTWh373FRxjnGPUq1KSRfkMDpXicR/HZoS
+	 7LMoP3KTpd1axwvtMzP+WvsQGYMosUWvz+lMutOFQFQ+X8rObkljkeaI/Db9UPFuQjhsr
+	 tD/VJbTyoy1XJWI4aAcAWizfvxzwtSfUY9PvC6804Vnpyl6uNzEfQEUFksgQOmzEPaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.com;
-	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=VY2mbMOn;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=lempert.fismus@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gmre12sM;
+	arc=none smtp.remote-ip=217.72.192.78
+Received: from mout.web.de (mout.web.de [217.72.192.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3369606A31A
-	for <linux-btrfs@vger.kernel.org>; Sat, 26 Dec 2026 21:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3369606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEAB606A31A
+	for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 01:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=VY2mbMOn
-DKIM2-Signature:  i=1; m=1; t=1798321090;
- mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=lempert.fismus@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gmre12sM
+DKIM2-Signature:  i=1; m=1; t=1798336284;
+ mf=PGxlbXBlcnQuZmlzbXVzQHdlYi5kZT4=;
  rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.com;
- s=s31663417:rsa-sha256:d9QdwjKBfhaDIeSXCl1xqP8iGOnX
-   B5/Mf6+YEPuOwzzr8nDLXyrsMLyvxx7x8ZCOPx27q64sSjLQsW7GbT0Q9bUthh3bkSHvo0g9OqB
-   +njBl4hCmveOdZFw9a7bG1Sya13Qa/PHzHtJZPQB6Iphvle830ZGuPnBg2gIkOprMdI14EEiQMd
-   XwmJaE0FilgqAQoATA5tEgj2JngPXNGyBQVppo7aPpg3Ip/xTZqC3RUPOLwc/f1Ayqj6iEonbTm
-   QAJOJbpo7QX2/2m3Cgee22wB2dc2YMCU0Aa+DKyCZzt6UW6ctWZNAG7lTcgMZ8kzcu54oolnAUo
-   dd93R3DGH7PYXA==;
+ d=web.de;
+ s=s29768273:rsa-sha256:L//Ifdc4VtJeqn3TZH4BYxZYoQBj
+   1y+yVExMFwgC0bdy1u9N06NLXrwVE8gVDOMd8vJysa6pfIwjX6I1RdfnYzOK4wQ0LqliclNB9q2
+   eIyT48DXDXizlTvvLcp0gCFvOr7I2I9Flg4nfgnMiNIGzIxCBX11AoqzdWowu2819wuYvMOT4Bh
+   eFGet2+SHd20+IyDmPA2Rdu5EruNO2CGPO2VAnlkHMVPZqG/N+3ncyY54rZPXECmI+tans/9/t5
+   ozJF2CriN31hcY+eu2BhBKm582JuJmjsGEWQujau+5XJ5Jqnr2nNNrHfStdjWo90THQi3/Kri0Z
+   XTomtrtkyPJLFg==;
 Message-Instance:  m=1;
  h=sha256:
-   ptzjNWHQBmlk/IacwWbCLWeUnaTIERn12EdS3dOsmFo=:
-   PQHT/O9XPRZy1PfNLgY0FNEUrh0ffAzl4Sd28o2T0Q8=,
+   ZAM4mH4nTWV4/FODpL8STdPmezNjHDZkLqtnRnSuXEw=:
+   z7vnCtpJcOllaIFkFAeH3+Ug6cNbVXsTzTqzoPTUlv0=,
   sha512:
-   Z7tAV7NJY/W+7N/QINi4ysYrlY2Wt/rb/e/n5kF/aWfP5FD+a/wl7tA6VG5VoTTmn8VTEJTSb+0njQ9BaijD0Q==:
-   +k27W45wrk4W6IJ2Vf27tkoKWvttcmXzprs4c+hAOk6NTYRT10YkD6Am9G677kSbK+PduDZ9wfZ7IjW2yvE4sw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1798321090; x=1798925890; i=quwenruo.btrfs@gmx.com;
-	bh=a5xKP6YH+GCsi9ICVzPNqpiwXP47Jv5oncnGY+Byc/s=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=VY2mbMOngKSqVsvsGFuhV7aZjScpQ9BfIdLgS3REbyd3jlDAOtcZwR5IjRIK15xr
-	 Nk6/kTO3w9C4+jH2RX3XnMzXX8L1FL+jVkZNzezVbvcZd6CxSpoV4HroyOp6URZl1
-	 Jvns10jw0NUpuFJZQc7CyVrOhVzhneCGvwUjqPF0wahte6ha2F+lM8LmplHbFaWVJ
-	 nR3oWqTEyQwI1QohyylBXyiEQNkYEBKkrqbst6hENDQNtZpNdmiBV/TBjIsm4I9Yq
-	 IQgFp0q1LYgGPz9li4Vf2jA7SPFgJOUntROU+B6p/ufn9oyj3bAQQhUzQ2fZ9L5DE
-	 i/hNANedtVKBeewPAg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.184]) with ESMTPSA (Nemesis) id 1MwQT9-1yZx2K3HIz-00ufYZ; Sat, 26
- Dec 2026 22:38:10 +0100
-Message-ID: <08eb7dc2-8ab8-4451-8c4a-3903862488c6@gmx.com>
-Date: Sun, 27 Dec 2026 08:08:06 +1030
+   vMht8WbHtzjmrVRsvKv70ca8UAaAcdiHuxWtjYKhZUgQCL2e7/CGbJFw5nxdqsaswdNk12Qz/mvrRnyOxSRpCg==:
+   GvoazJBR35DzcX5vdeGbNSaFVKBMl9f223ltcPxl2h1ik3iHpDXYbWDKurHiums6xeAWJEkWf9N9bl0jYBAX8g==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798336284; x=1798941084; i=lempert.fismus@web.de;
+	bh=OGwhSXoXFHd2zIEalHM1cJAF6mc6X4C+o/aoUjzD+Xw=;
+	h=X-UI-Sender-Class:Content-Type:Message-ID:Date:MIME-Version:To:
+	 Cc:From:Subject:cc:content-transfer-encoding:content-type:date:
+	 from:message-id:mime-version:reply-to:subject:to;
+	b=Gmre12sMHt97LjLeQXvmIZkr+rEIC7ZmK9e6Bb4PmeGV7UOAomstKPckzPoz1OMc
+	 WcgtN9T6uLAniOUWsSDIJ3ukKdKwgPhe4+4fWUIR+rF/C08W0tco7plaD7jnBs9r2
+	 DOVpA97GtMuFmfWXYvVViugf6utRiTrFdSFZ1xrR4urLmtNCX2t+wwB4xTMF0OyqY
+	 oP+flRilb/eDy9cGz8SQkTATX+/kIT0D/HhTxsoShN/tOEEJ+EqjTs2YHeHwK4UXZ
+	 NTpPHpo+FRdaBbEeBVNUJpXYEbgXmuu/cYXHsz/CYFVuUf5BPbed1icmStDcdDgVo
+	 LIHmTRHe24WYqaALGA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MkElP-1yAbNy3oWv-00munO; Sun, 27
+ Dec 2026 02:51:24 +0100
+Content-Type: multipart/mixed; boundary="------------52j8QTBRLyzG0tjL3wokRlQ0"
+Message-ID: <e3c559d4-a490-43f7-a032-a862d0c92e23@web.de>
+Date: Sun, 27 Dec 2026 02:51:23 +0100
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -82,308 +80,267 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: fix qgroup reserved space underflow race
-To: Umer Saleem <umer.saleem.lke@gmail.com>, linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Yifan Deng <cucdylandeng@gmail.com>
-References: <20261225103929.364881-1-umer.saleem.lke@gmail.com>
 Content-Language: en-US
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <20261225103929.364881-1-umer.saleem.lke@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:0e7MncV+DgAmRk+W124PedbVvJXFo8GOnH3HCbkcyMkKhu3m+j/
- vzfH7rZImx7BBPyBuOFtO1AXrJB0PHWQ8Q1oqxMPk3TQMobNyfI9C76xT8eoh03rXJn2l8H
- cbWHtG1tuKaCM4C8gjGFiWV1JHMNMKSg5ZosA/EqgPDjVEbxmD/iLX2D3T4cc5AjnGrCyJg
- XIfZC0gZQw0zeF/3qp7LA==
+To: linux-btrfs@vger.kernel.org
+Cc: zhangboyang.id@gmail.com
+From: lempert.fismus@web.de
+Subject: Re: [RFC PATCH] btrfs: [draft] fix raid1 fsync durability loss when
+ one mirror temporarily offline followed by an unclean unmount
+X-Provags-ID: V03:K1:4kVK5hph4UrYh0GWS9WM1uZJUi4e61n+uQN1shuz7L8QdmW0jh2
+ llGQlI+mT3Ranj3Jr8euOywpeJYU3v0Y/HejOFyxWpXhk+fF04e5PQbLIdxmOYkt3/fXU1X
+ lDQBmpP3oaeXydvnucubHbMJok5XsRedmBiHdVAV5hIUGCNEpBI8IfHDIV5B+mUYwMBu760
+ mPM2EG3GCmy0LHNpm+zbA==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bdurzX5Sc2g=;QqYUCCA37AfltgkNig6Bjgh1UPT
- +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
+UI-OutboundReport: notjunk:1;M01:P0:dmDSM/lXDT4=;mNinHtDW2uhnv8+Glkb56H/8Uum
+ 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
+ cQEt+JN3cyYa7buJKY+tpd0yll8Q==
 
+This is a multi-part message in MIME format.
+--------------52j8QTBRLyzG0tjL3wokRlQ0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Thread:
+https://lore.kernel.org/linux-btrfs/20260605102607.23786-1-zhangboyang.id@gmail.com/
 
-=E5=9C=A8 2026/12/25 21:09, Umer Saleem =E5=86=99=E9=81=93:
-> qgroup_reserve_data() sets EXTENT_QGROUP_RESERVED on the range before
-> it adds the newly reserved bytes to the qgroup reserved counter. The
-> paths that free reserved space clear the bits before subtracting the
-> bytes from the counter.
->=20
-> A buffered write reserves space in copy_one_range() before it locks
-> the folio and the extent. Writeback of an earlier write on the same
-> range can finish in between, clear the bits and free the reservation;
-> the write then dirties the folio with no reservation. The next write
-> sets the bits again, and writeback that completes the range before
-> the counter update clears them and frees bytes that were never added.
-> On CONFIG_BTRFS_DEBUG kernels this triggers the qgroup data reserved
-> space underflow warning, and the reservation stays leaked until
-> unmount reports "qgroup reserved space leaked".
->=20
-> Use a per-inode mutex, qgroup_rsv_lock, around the bit update and the
-> reserved counter update in qgroup_reserve_data(),
-> qgroup_free_reserved_data() and __btrfs_qgroup_release_data().
-> try_flush_qgroup() is still called without the lock.
->=20
-> The unlocked window in copy_one_range() between reserving space and
-> dirtying the folio is a separate issue, left for a follow-up.
->=20
-> Fixes: 524725537023 ("btrfs: qgroup: Introduce btrfs_qgroup_reserve_data=
- function")
-> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Link: https://lore.kernel.org/linux-btrfs/20261223171714.1737730-1-cucdy=
-landeng@gmail.com/
-> Signed-off-by: Umer Saleem <umer.saleem.lke@gmail.com>
+Hi,
 
-Please check the sashiko review, both points look valid to me, and the=20
-concurrency one doesn't seem to be easy to resolve:
+I hit this independently and can reproduce it with only one of the
+two devices failing.
 
-https://sashiko.dev/#/patchset/20261225103929.364881-1-umer.saleem.lke%40g=
-mail.com
+Disclosure: the analysis and the reproducer were prepared with an AI
+tool (Claude). The results below are from its runs; I have not run
+them myself.
 
-> ---
->   fs/btrfs/btrfs_inode.h |  3 +++
->   fs/btrfs/inode.c       |  1 +
->   fs/btrfs/qgroup.c      | 19 ++++++++++++++-----
->   3 files changed, 18 insertions(+), 5 deletions(-)
->=20
-> diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-> index 289d29a25915..dc20e39f9487 100644
-> --- a/fs/btrfs/btrfs_inode.h
-> +++ b/fs/btrfs/btrfs_inode.h
-> @@ -176,6 +176,9 @@ struct btrfs_inode {
->   	/* held while logging the inode in tree-log.c */
->   	struct mutex log_mutex;
->  =20
-> +	/* serializes qgroup reserved space accounting with extent bits */
-> +	struct mutex qgroup_rsv_lock;
-> +
->   	/*
->   	 * Counters to keep track of the number of extent item's we may use d=
-ue
->   	 * to delalloc and such.  outstanding_extents is the number of extent
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 9f75a0bef4e4..fd08437e4340 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -8122,6 +8122,7 @@ struct inode *btrfs_alloc_inode(struct super_block=
- *sb)
->   	ei->file_extent_tree =3D NULL;
->  =20
->   	mutex_init(&ei->log_mutex);
-> +	mutex_init(&ei->qgroup_rsv_lock);
->   	spin_lock_init(&ei->ordered_tree_lock);
->   	ei->ordered_tree =3D RB_ROOT;
->   	ei->ordered_tree_last =3D NULL;
-> diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-> index ab382f41957f..bf143008dfc8 100644
-> --- a/fs/btrfs/qgroup.c
-> +++ b/fs/btrfs/qgroup.c
-> @@ -4182,6 +4182,7 @@ btrfs_qgroup_rescan_resume(struct btrfs_fs_info *f=
-s_info)
->   #define rbtree_iterate_from_safe(node, next, start)				\
->          for (node =3D start; node && ({ next =3D rb_next(node); 1;}); n=
-ode =3D next)
->  =20
-> +/* Caller must hold @inode->qgroup_rsv_lock. */
->   static int qgroup_unreserve_range(struct btrfs_inode *inode,
->   				  struct extent_changeset *reserved, u64 start,
->   				  u64 len)
-> @@ -4326,6 +4327,7 @@ static int qgroup_reserve_data(struct btrfs_inode =
-*inode,
->   			return -ENOMEM;
->   	}
->   	reserved =3D *reserved_ret;
-> +	mutex_lock(&inode->qgroup_rsv_lock);
->   	/* Record already reserved space */
->   	orig_reserved =3D reserved->bytes_changed;
->   	ret =3D btrfs_set_record_extent_bits(&inode->io_tree, start,
-> @@ -4336,16 +4338,19 @@ static int qgroup_reserve_data(struct btrfs_inod=
-e *inode,
->   	to_reserve =3D reserved->bytes_changed - orig_reserved;
->   	trace_btrfs_qgroup_reserve_data(&inode->vfs_inode, start, len,
->   					to_reserve, QGROUP_RESERVE);
-> -	if (ret < 0)
-> +	if (ret < 0) {
-> +		mutex_unlock(&inode->qgroup_rsv_lock);
->   		goto out;
-> +	}
->   	ret =3D qgroup_reserve(root, to_reserve, true, BTRFS_QGROUP_RSV_DATA)=
-;
->   	if (ret < 0)
-> -		goto cleanup;
-> +		qgroup_unreserve_range(inode, reserved, start, len);
-> +	mutex_unlock(&inode->qgroup_rsv_lock);
-> +	if (ret < 0)
-> +		goto out;
->  =20
-> -	return ret;
-> +	return 0;
->  =20
-> -cleanup:
-> -	qgroup_unreserve_range(inode, reserved, start, len);
->   out:
->   	if (new_reserved) {
->   		extent_changeset_free(reserved);
-> @@ -4398,6 +4403,7 @@ static int qgroup_free_reserved_data(struct btrfs_=
-inode *inode,
->   	int ret;
->  =20
->   	extent_changeset_init_bytes_only(&changeset);
-> +	mutex_lock(&inode->qgroup_rsv_lock);
->  =20
->   	ULIST_ITER_INIT(&uiter);
->   	while ((unode =3D ulist_next(&reserved->range_changed, &uiter))) {
-> @@ -4441,6 +4447,7 @@ static int qgroup_free_reserved_data(struct btrfs_=
-inode *inode,
->   		*freed_ret =3D freed;
->   	ret =3D 0;
->   out:
-> +	mutex_unlock(&inode->qgroup_rsv_lock);
->   	extent_changeset_release(&changeset);
->   	return ret;
->   }
-> @@ -4464,6 +4471,7 @@ static int __btrfs_qgroup_release_data(struct btrf=
-s_inode *inode,
->   	if (free && reserved)
->   		return qgroup_free_reserved_data(inode, reserved, start, len, releas=
-ed);
->   	extent_changeset_init_bytes_only(&changeset);
-> +	mutex_lock(&inode->qgroup_rsv_lock);
->   	ret =3D btrfs_clear_record_extent_bits(&inode->io_tree, start, start =
-+ len - 1,
->   					     EXTENT_QGROUP_RESERVED, &changeset);
->   	if (ret < 0)
-> @@ -4480,6 +4488,7 @@ static int __btrfs_qgroup_release_data(struct btrf=
-s_inode *inode,
->   	if (released)
->   		*released =3D changeset.bytes_changed;
->   out:
-> +	mutex_unlock(&inode->qgroup_rsv_lock);
->   	extent_changeset_release(&changeset);
->   	return ret;
->   }
+Setup: raid1 data and metadata on two devices. devid 1 starts
+returning EIO on writes and flushes, devid 2 stays fine. A file is
+written and fsync'ed; fsync returns 0. Power is cut before the next
+transaction commit. devid 1 works again at the next boot. (The power
+cut is simulated by copying the two images at that moment.)
 
+Result: both superblocks have the same generation, only devid 2 has
+the new log_root. devid 1 is chosen, the fsync'ed file does not
+exist. No error is reported at mount.
+
+   devid 1: generation 7, log_root 30720000
+   devid 2: generation 7, log_root 30769152
+
+Kernel 6.18.44 (a virtual machine kernel build), btrfs-progs 6.6.3:
+   - devid 1 failing: file lost in 20 of 20 runs
+   - devid 2 failing: file present
+   - devid 2 alone, mounted degraded: file present
+   - power cut after a commit (commit=30, 40 s later): file present
+   - mount -o notreelog: file present (one run)
+Seen first with 6.12.122 (Debian) with USB disks in QEMU, in 8 of
+about 2400 runs of a test that pulls both disks.
+
+ From reading the code, open_fs_devices() and write_all_supers()
+behave the same in current master and for-next: fsync tolerates
+num_devices - 1 superblock write errors, and the device with the
+highest generation wins, the lowest devid on a tie.
+
+The reproducer is attached (loop devices on a small FUSE file system
+that can be told to fail; needs python3-fusepy; run as root:
+./case.sh a).
+
+Is a fix for this wanted, for example requiring the log superblock on
+all present devices and falling back to a transaction commit
+otherwise? I can test patches.
+--------------52j8QTBRLyzG0tjL3wokRlQ0
+Content-Type: text/x-shellscript; charset=UTF-8; name="case.sh"
+Content-Disposition: attachment; filename="case.sh"
+Content-Transfer-Encoding: base64
+
+IyEvYmluL2Jhc2gKIyBPbmUgZnN5bmMgd2hpbGUgb25lIGRpc2sgb2YgYSBidHJmcyByYWlk
+MSByZWZ1c2VzIHdyaXRlcywgdGhlbiB0aGUgcG93ZXIgaXMgY3V0LgojIHVzYWdlOiBjYXNl
+LnNoIERJU0stVEhBVC1GQUlMUyhhfGIpIFtXT1JLRElSXQpzZXQgLWV1CmJhZD0kMSBoZXJl
+PSQoZGlybmFtZSAiJChyZWFkbGluayAtZiAiJDAiKSIpIFc9JHsyOi0vdG1wL3Y0NjR9Cm1r
+ZGlyIC1wICRXOyBjZCAkVzsgcm0gLXJmIHN0b3JlIGN1dDsgbWtkaXIgLXAgc3RvcmUgY3V0
+IGZ1c2UgbW50CnRydW5jYXRlIC1zIDYwME0gc3RvcmUvYS5pbWcgc3RvcmUvYi5pbWcKL3Vz
+ci9iaW4vcHl0aG9uMyAkaGVyZS9mYWlsZnMucHkgJFcvc3RvcmUgJFcvZnVzZSA+JFcvZnVz
+ZS5sb2cgMj4mMSAmIGZzPSQhCmZvciBfIGluICQoc2VxIDUwKTsgZG8gWyAtZSBmdXNlL2Eu
+aW1nIF0gJiYgYnJlYWs7IHNsZWVwIC4xOyBkb25lCkE9JChsb3NldHVwIC1mIC0tc2hvdyBm
+dXNlL2EuaW1nKTsgQj0kKGxvc2V0dXAgLWYgLS1zaG93IGZ1c2UvYi5pbWcpCm1rZnMuYnRy
+ZnMgLXEgLWYgLWQgcmFpZDEgLW0gcmFpZDEgJEEgJEIKYnRyZnMgZGV2aWNlIHNjYW4gJEEg
+JEIgPi9kZXYvbnVsbAptb3VudCAtbyAke09QVFM6LWNvbW1pdD0zMDB9ICRBIG1udApkZCBp
+Zj0vZGV2L3VyYW5kb20gb2Y9bW50L2JlZm9yZSBicz00ayBjb3VudD0xIGNvbnY9ZnN5bmMg
+c3RhdHVzPW5vbmU7IHN5bmMgLWYgbW50CmRkIGlmPS9kZXYvdXJhbmRvbSBvZj1tbnQvYm90
+aCBicz00ayBjb3VudD0xIGNvbnY9ZnN5bmMgc3RhdHVzPW5vbmUKdG91Y2ggc3RvcmUvZmFp
+bC0kYmFkCmlmIGRkIGlmPS9kZXYvdXJhbmRvbSBvZj1tbnQvbGFzdCBicz00ayBjb3VudD0x
+IGNvbnY9ZnN5bmMgc3RhdHVzPW5vbmU7IHRoZW4gZWNobyAiZnN5bmMgb2YgJ2xhc3QnOiBz
+dWNjZWVkZWQiOyBlbHNlIGVjaG8gImZzeW5jIG9mICdsYXN0JzogZmFpbGVkIjsgZmkKc3Vt
+PSQobWQ1c3VtIDxtbnQvbGFzdCk7IHNsZWVwICR7V0FJVDotMH0KY3AgLS1zcGFyc2U9YWx3
+YXlzIHN0b3JlL2EuaW1nIHN0b3JlL2IuaW1nIGN1dC8gICAgICAgICAgIyB0aGUgcG93ZXIg
+Y3V0CnJtIHN0b3JlL2ZhaWwtJGJhZAp1bW91bnQgbW50OyBsb3NldHVwIC1kICRBICRCOyBi
+dHJmcyBkZXZpY2Ugc2NhbiAtLWZvcmdldDsgZnVzZXJtb3VudDMgLXUgZnVzZTsgd2FpdCAk
+ZnMgfHwgdHJ1ZQpmb3IgZCBpbiBhIGI7IGRvIGJ0cmZzIGluc3BlY3QtaW50ZXJuYWwgZHVt
+cC1zdXBlciBjdXQvJGQuaW1nIHwgYXdrIC12IGQ9JGQgJyQxPT0iZ2VuZXJhdGlvbiJ7Zz0k
+Mn0gJDE9PSJsb2dfcm9vdCJ7bD0kMn0gRU5Ee3ByaW50ICIgIGRpc2sgIiBkICI6IGdlbmVy
+YXRpb24gIiBnICIsIGxvZ19yb290ICIgbH0nOyBkb25lCnRyeSgpIHsgICMgJDEgbGFiZWws
+ICQyIG1vdW50IG9wdGlvbnMsICQzLi4gaW1hZ2VzIGluIHRoZSBvcmRlciBvZiB0aGUgc2Nh
+bgogIGxvY2FsIGxhYmVsPSQxIG9wdD0kMiBkZXZzPSgpIGk7IHNoaWZ0IDIKICBybSAtcmYg
+dHJ5OyBta2RpciB0cnk7IGZvciBpIGluICIkQCI7IGRvIGNwIC0tc3BhcnNlPWFsd2F5cyBj
+dXQvJGkuaW1nIHRyeS87IGRldnMrPSgiJChsb3NldHVwIC1mIC0tc2hvdyB0cnkvJGkuaW1n
+KSIpOyBkb25lCiAgZm9yIGkgaW4gIiR7ZGV2c1tAXX0iOyBkbyBidHJmcyBkZXZpY2Ugc2Nh
+biAiJGkiID4vZGV2L251bGw7IGRvbmUKICBpZiBtb3VudCAtbyAiJG9wdCIgIiR7ZGV2c1sw
+XX0iIG1udDsgdGhlbgogICAgaWYgWyAiJChtZDVzdW0gPG1udC9sYXN0IDI+L2Rldi9udWxs
+KSIgPSAiJHN1bSIgXTsgdGhlbiByPXRoZXJlOyBlbHNlIHI9TE9TVDsgZmkKICAgIGVjaG8g
+IiAgJGxhYmVsOiAnbGFzdCcgaXMgJHIgKCdib3RoJyAkKFsgLWUgbW50L2JvdGggXSAmJiBl
+Y2hvIHRoZXJlIHx8IGVjaG8gTE9TVCkpIjsgdW1vdW50IG1udAogIGVsc2UgZWNobyAiICAk
+bGFiZWw6IGNhbm5vdCBiZSBtb3VudGVkIjsgZmkKICBsb3NldHVwIC1kICIke2RldnNbQF19
+IjsgYnRyZnMgZGV2aWNlIHNjYW4gLS1mb3JnZXQKfQp0cnkgImJvdGggZGlza3MsIGEgc2Nh
+bm5lZCBmaXJzdCIgcncgYSBiCnRyeSAiYm90aCBkaXNrcywgYiBzY2FubmVkIGZpcnN0IiBy
+dyBiIGEKZ29vZD0kKFsgJGJhZCA9IGEgXSAmJiBlY2hvIGIgfHwgZWNobyBhKQp0cnkgImRp
+c2sgJGdvb2QgYWxvbmUgKGRlZ3JhZGVkKSIgZGVncmFkZWQscm8gJGdvb2QKIyBUaGUgd2F5
+IGJhY2s6IGRpc2sgYiBmaXJzdCBhbG9uZSBhbmQgd3JpdGFibGUsIHRoZW4gYm90aC4Kcm0g
+LXJmIHRyeTsgbWtkaXIgdHJ5OyBjcCAtLXNwYXJzZT1hbHdheXMgY3V0L2EuaW1nIGN1dC9i
+LmltZyB0cnkvCkw9JChsb3NldHVwIC1mIC0tc2hvdyB0cnkvYi5pbWcpOyBtb3VudCAtbyBk
+ZWdyYWRlZCAkTCBtbnQgJiYgdW1vdW50IG1udDsgbG9zZXR1cCAtZCAkTDsgYnRyZnMgZGV2
+aWNlIHNjYW4gLS1mb3JnZXQKWD0kKGxvc2V0dXAgLWYgLS1zaG93IHRyeS9hLmltZyk7IFk9
+JChsb3NldHVwIC1mIC0tc2hvdyB0cnkvYi5pbWcpOyBidHJmcyBkZXZpY2Ugc2NhbiAkWCAk
+WSA+L2Rldi9udWxsCm1vdW50ICRYIG1udAppZiBbICIkKG1kNXN1bSA8bW50L2xhc3QgMj4v
+ZGV2L251bGwpIiA9ICIkc3VtIiBdOyB0aGVuIGVjaG8gIiAgYWZ0ZXIgYiBhbG9uZSBydywg
+dGhlbiBib3RoOiAnbGFzdCcgaXMgdGhlcmUiOyBlbHNlIGVjaG8gIiAgYWZ0ZXIgYiBhbG9u
+ZSBydywgdGhlbiBib3RoOiAnbGFzdCcgaXMgTE9TVCI7IGZpCmJ0cmZzIHNjcnViIHN0YXJ0
+IC1CZHEgbW50IHx8IHRydWU7IGJ0cmZzIGRldmljZSBzdGF0cyBtbnQgfCBncmVwIC12ICcg
+MCQnIHx8IGVjaG8gIiAgY291bnRlcnMgMCIKYnRyZnMgZmlsZXN5c3RlbSBkZiBtbnQgfCBn
+cmVwIC1pIHNpbmdsZSB8fCBlY2hvICIgIG5vIHNpbmdsZSBjaHVua3MiCnVtb3VudCBtbnQ7
+IGxvc2V0dXAgLWQgJFggJFk7IGJ0cmZzIGRldmljZSBzY2FuIC0tZm9yZ2V0Ckw9JChsb3Nl
+dHVwIC1mIC0tc2hvdyB0cnkvYS5pbWcpOyBtb3VudCAtbyBkZWdyYWRlZCxybyAkTCBtbnQ7
+IFsgIiQobWQ1c3VtIDxtbnQvbGFzdCAyPi9kZXYvbnVsbCkiID0gIiRzdW0iIF0gJiYgZWNo
+byAiICBkaXNrIGEgYWxvbmUgYWZ0ZXIgdGhlIHNjcnViOiB0aGVyZSIgfHwgZWNobyAiICBk
+aXNrIGEgYWxvbmUgYWZ0ZXIgdGhlIHNjcnViOiBMT1NUIjsgdW1vdW50IG1udDsgbG9zZXR1
+cCAtZCAkTDsgYnRyZnMgZGV2aWNlIHNjYW4gLS1mb3JnZXQK
+--------------52j8QTBRLyzG0tjL3wokRlQ0
+Content-Type: text/x-python; charset=UTF-8; name="failfs.py"
+Content-Disposition: attachment; filename="failfs.py"
+Content-Transfer-Encoding: base64
+
+IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJhLmltZyBhbmQgYi5pbWcgYXMgdGhleSBhcmUg
+aW4gU1RPUkU7IHdoaWxlIFNUT1JFL2ZhaWwtYSAoLWIpIGV4aXN0cywgaXRzIHdyaXRlcyBm
+YWlsLiIiIgppbXBvcnQgZXJybm8sIG9zLCBzeXMKZnJvbSBmdXNlcHkgaW1wb3J0IEZVU0Us
+IEZ1c2VPU0Vycm9yLCBPcGVyYXRpb25zCgpjbGFzcyBGYWlsKE9wZXJhdGlvbnMpOgogICAg
+ZGVmIF9faW5pdF9fKHNlbGYsIHN0b3JlKToKICAgICAgICBzZWxmLnN0b3JlID0gc3RvcmUK
+ICAgIGRlZiByZWFsKHNlbGYsIHBhdGgpOgogICAgICAgIHJldHVybiBvcy5wYXRoLmpvaW4o
+c2VsZi5zdG9yZSwgcGF0aC5sc3RyaXAoIi8iKSkKICAgIGRlZiBicm9rZW4oc2VsZiwgcGF0
+aCk6CiAgICAgICAgaWYgb3MucGF0aC5leGlzdHMob3MucGF0aC5qb2luKHNlbGYuc3RvcmUs
+ICJmYWlsLSIgKyBwYXRoLmxzdHJpcCgiLyIpWzBdKSk6CiAgICAgICAgICAgIHJhaXNlIEZ1
+c2VPU0Vycm9yKGVycm5vLkVJTykKICAgIGRlZiBnZXRhdHRyKHNlbGYsIHBhdGgsIGZoPU5v
+bmUpOgogICAgICAgIHN0ID0gb3MubHN0YXQoc2VsZi5yZWFsKHBhdGgpKQogICAgICAgIHJl
+dHVybiB7azogZ2V0YXR0cihzdCwgaykgZm9yIGsgaW4gKCJzdF9tb2RlIiwgInN0X25saW5r
+IiwgInN0X3NpemUiLCAic3RfdWlkIiwgInN0X2dpZCIpfQogICAgZGVmIHJlYWRkaXIoc2Vs
+ZiwgcGF0aCwgZmgpOgogICAgICAgIHJldHVybiBbIi4iLCAiLi4iLCAiYS5pbWciLCAiYi5p
+bWciXQogICAgZGVmIG9wZW4oc2VsZiwgcGF0aCwgZmxhZ3MpOgogICAgICAgIHJldHVybiBv
+cy5vcGVuKHNlbGYucmVhbChwYXRoKSwgZmxhZ3MgJiB+b3MuT19ESVJFQ1QpCiAgICBkZWYg
+cmVhZChzZWxmLCBwYXRoLCBzaXplLCBvZmZzZXQsIGZoKToKICAgICAgICByZXR1cm4gb3Mu
+cHJlYWQoZmgsIHNpemUsIG9mZnNldCkKICAgIGRlZiB3cml0ZShzZWxmLCBwYXRoLCBkYXRh
+LCBvZmZzZXQsIGZoKToKICAgICAgICBzZWxmLmJyb2tlbihwYXRoKQogICAgICAgIHJldHVy
+biBvcy5wd3JpdGUoZmgsIGRhdGEsIG9mZnNldCkKICAgIGRlZiBmc3luYyhzZWxmLCBwYXRo
+LCBkYXRhc3luYywgZmgpOgogICAgICAgIHNlbGYuYnJva2VuKHBhdGgpCiAgICAgICAgcmV0
+dXJuIDAKICAgIGRlZiByZWxlYXNlKHNlbGYsIHBhdGgsIGZoKToKICAgICAgICBvcy5jbG9z
+ZShmaCkKCkZVU0UoRmFpbChzeXMuYXJndlsxXSksIHN5cy5hcmd2WzJdLCBmb3JlZ3JvdW5k
+PVRydWUpCg==
+
+--------------52j8QTBRLyzG0tjL3wokRlQ0--

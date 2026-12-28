@@ -1,87 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427870;
-	b=Y1h7MZa8TmVvbhm/RWDPSRWZNw/TWvdwLG0sE4TlQSwpNdql8adBmkZCa445icMOA5sb
-	 TLWYYQM+t7DB273u8bUlZxkNmLYSsJJJgq5CKhseTd8L7S+fdZTfm5NWB7SVIajwxlPzJ
-	 OgCGjT+lFawOp695q+5Vk96c3ZMmoWNza3NwxDiXUFWHdV9AVlUgwDH9Y65Snhc2OcU3F
-	 Bj0QgDUdn4DeahqWJB2nJo9fVYk4IL/Nb1VAnV1tkDAC1nr/Xj5LlR4f/5sayjIU85d/Z
-	 lcXmprjdgX6pUf1ioVLioBzyUXk6ngIQmWDT0jT3F9tWWqIRvOuxIAWBsEu2TMy5bVg==
+	t=1798427880;
+	b=rOt8daIaW5pCTtA6gNNUTHkfeNo4+GWfOBK16go6P6ZG8oWScnTb8bguhj3o1tyG5Tz5
+	 fhUnLk7gYVNGSku2mLarAjqxXbGSo7MLQKJaLKb6dXowu1WBzEgyeXEEgFJOZOCnM8cpn
+	 gi2gqi0m6qf8VA3Se0PSEL/xH2NuQT2ml6+5PLd1un8sAFH35dRBUJJzJuvbAV7ajG9iB
+	 J1nmT6gRGm5PR80QTa/zNe81kBoEk8Lii60Tf8MEoewbywG+9P/b37Gi2g1JWMKuNVK7h
+	 d7lakPtB3WoqG3YMCHwgvc5fzbNNs514uCNHAwZGmLatf6Gb6+zwkyYhF7u7jQ2zR1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427880;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=EHhKkRrxl6u7/kXzCxmENS9ihhsiFSORYEY03NDW/WY=;
-	b=kCLpGJi2dz0AVMFbDLEbAINnMEDmn4RHjrFeWCuZ/bJrTYAKOcwbIDZ98eXX0PQVo57o
-	 DCpQKr6yW5OCE/eb2FGguM0aST2bCqwqxEgMrpSMch4KO/dWMr+rNmm5lfP+LupPoyz4l
-	 jU8t3gYsmFlV1cBMH6R/XKEkFsGfFeLPYcnYNaod04XeessxCYBGwdd7aTDl0wMSWt5aT
-	 /pqaTp0RSlZmNQv+D+DMmsfkm7aHm4e6HqmyqMhYopk/KxdvN/rwpEC7C7BhqPHHXTCQO
-	 N2G9AwmvdBsr9oYk6gbHEVkaNwh3zWr2ivdekwagBlp+nLxV17LDFGpvjNGa8BOzA3Q==
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
+	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=HdZWXZnLHwrM4qDC7j06wUwqtzVkqiyoIZ6331WGXkc=;
+	b=Umphk31iTfgtbcXs4cOOxfihQoJ71kU9QqgYZqTKoxnV29kRtA87759gMk9TvcfjswC9
+	 jtPPXVdIxiMbNEwOmMA/FQgEZ8ui1Bq/OwHCVHD3tO8kSltCykH5ei/fqRgQt+Iy8AKkA
+	 w1b6V0/OvBzEgcUfBmtElah9ZGAYZdB0LeFe7gu720spE1WeM4a7T85VT0U2blgvVYLN/
+	 mkbCCP8tjZjIV44Au9BmUV/3p5zCXYP2Vw53dDA/thAlF9khR9MdjR0qlHT2NYfa9RbUY
+	 Rj2QOhhQAP0Ap5d2wkCSCu+3gVHHcomD5MF95nt2LjQ17X8ToYoTrBzF6U7i5zpOM+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RlKEkL4e;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RlKEkL4e;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=a0ExS+fC;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=a0ExS+fC;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F360606A685
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F360606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC805606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC805606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RlKEkL4e;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=RlKEkL4e
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=a0ExS+fC;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=a0ExS+fC
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 597771F7C5
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:48 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0720F1F7DD
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798427868; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EHhKkRrxl6u7/kXzCxmENS9ihhsiFSORYEY03NDW/WY=;
-	b=RlKEkL4elCNPCoLujShMpKq5cTJ37hr714E9NZZJhswtun/6dfYSvCxHru+oxuWRmExb0a
-	K5GkNSAV3FBHkzHU0RaGOud9CZCdgFFPkt0ir5+TEsX7jhN3yZsTzx5NSGBux0hJ1VHGVs
-	I2dZGuUGWjMSSeQNboY/0QW5UTkOD70=
+	t=1798427878; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=HdZWXZnLHwrM4qDC7j06wUwqtzVkqiyoIZ6331WGXkc=;
+	b=a0ExS+fCfP6yJGcWGQXfgj1AY4NK0u0P5KlAgndCtRhpoxgFp5rdeypMDcTsghZTa7e49r
+	O8m0LRt6d4w511EtntN6hwxT77YN3pRO7v4Idf3hgBhZ6uLm5jP5Fc/Qbw3x7fTj9oYXS2
+	InMH9bJUmS1dHyiyPJwOZBziM/1hXpE=
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=RlKEkL4e
+	dkim=pass header.d=suse.com header.s=susede1 header.b=a0ExS+fC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798427868; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EHhKkRrxl6u7/kXzCxmENS9ihhsiFSORYEY03NDW/WY=;
-	b=RlKEkL4elCNPCoLujShMpKq5cTJ37hr714E9NZZJhswtun/6dfYSvCxHru+oxuWRmExb0a
-	K5GkNSAV3FBHkzHU0RaGOud9CZCdgFFPkt0ir5+TEsX7jhN3yZsTzx5NSGBux0hJ1VHGVs
-	I2dZGuUGWjMSSeQNboY/0QW5UTkOD70=
+	t=1798427878; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=HdZWXZnLHwrM4qDC7j06wUwqtzVkqiyoIZ6331WGXkc=;
+	b=a0ExS+fCfP6yJGcWGQXfgj1AY4NK0u0P5KlAgndCtRhpoxgFp5rdeypMDcTsghZTa7e49r
+	O8m0LRt6d4w511EtntN6hwxT77YN3pRO7v4Idf3hgBhZ6uLm5jP5Fc/Qbw3x7fTj9oYXS2
+	InMH9bJUmS1dHyiyPJwOZBziM/1hXpE=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 51B891344F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:46 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F2E8D1344F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:56 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id wDUXD9fUMWs7dAAAD6G6ig:T3
+	id ayn6E+TUMWtEdAAAD6G6ig
 	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:46 +0000
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:17:56 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 2/2] btrfs-progs: add experimental csum_unit incompat feature and mkfs support
-Date: Mon, 28 Dec 2026 13:47:25 +1030
-Message-ID: <42dfa9ba6304269f95cdf24796e991d7eda2f81a.1798426948.git.wqu@suse.com>
+Subject: [PATCH 0/2] btrfs: introduce csum_unit feature, preparing for RAID56 VSL
+Date: Mon, 28 Dec 2026 13:47:32 +1030
+Message-ID: <cover.1798425537.git.wqu@suse.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <cover.1798426948.git.wqu@suse.com>
-References: <cover.1798426948.git.wqu@suse.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,7 +85,7 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 597771F7C5
+X-Rspamd-Queue-Id: 0720F1F7DD
 X-Rspamd-Action: no action
 X-Spam-Flag: NO
 X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
@@ -126,316 +119,99 @@ X-Spamd-Result: default: False [-12.01 / 50.00];
 X-Spam-Level: 
 X-Spam-Score: -12.01
 
-Add the on-disk super block csum_unit field, incompat feature flag,
-validation, dump-super printing, and mkfs support for the experimental
-csum_unit feature:
+This series introduces a new feature, csum_unit, which allows the fs to
+do data checksum validation in smaller granularity than sectorsize.
 
-- UAPI and accessors: add __le32 csum_unit to struct btrfs_super_block,
-  btrfs_super_csum_unit() stack accessors, BTRFS_FEATURE_INCOMPAT_CSUM_UNIT
-  (gated by EXPERIMENTAL), and BTRFS_FS_INFO_FLAG_CSUM_UNIT.
-- Super block validation and open (disk-io.c, rescue-chunk-recover.c):
-  when CSUM_UNIT is set, validate csum_unit is a power of 2 in
-  [4K, sectorsize) and initialize fs_info->csum_unit from the super block.
-- Print and features (print-tree.c, fsfeatures.c): print CSUM_UNIT flag
-  and csum_unit field in dump-super, register csum-unit feature.
-- mkfs (mkfs/main.c, mkfs/common.c, mkfs/common.h): add experimental
-  --csum-unit SIZE option (and -O csum-unit defaulting to 4K), reject
-  use with -r/--rootdir for now.
----
- cmds/rescue-chunk-recover.c     |  5 ++++-
- common/fsfeatures.c             |  9 +++++++++
- kernel-shared/accessors.h       |  2 ++
- kernel-shared/ctree.h           |  3 ++-
- kernel-shared/disk-io.c         | 16 +++++++++++++++-
- kernel-shared/print-tree.c      |  3 +++
- kernel-shared/uapi/btrfs.h      |  6 +++++-
- kernel-shared/uapi/btrfs_tree.h |  3 ++-
- mkfs/common.c                   |  2 ++
- mkfs/common.h                   |  1 +
- mkfs/main.c                     | 31 +++++++++++++++++++++++++++++++
- 11 files changed, 76 insertions(+), 5 deletions(-)
+E.g. with sectorsize 16K, and csum_unit 4K, buffered/direct IOs are
+done in 16K unit, but if there is some corruption during read, the
+repair is done in 4K unit other than 16K.
 
-diff --git a/cmds/rescue-chunk-recover.c b/cmds/rescue-chunk-recover.c
-index 4be5a5d19d8b..04d14d4e7568 100644
---- a/cmds/rescue-chunk-recover.c
-+++ b/cmds/rescue-chunk-recover.c
-@@ -1486,7 +1486,10 @@ open_ctree_with_broken_chunk(struct recover_control *rc)
- 	fs_info->sectorsize = btrfs_super_sectorsize(disk_super);
- 	fs_info->nodesize = btrfs_super_nodesize(disk_super);
- 	fs_info->stripesize = btrfs_super_stripesize(disk_super);
--	fs_info->csum_unit = fs_info->sectorsize;
-+	if (btrfs_fs_incompat(fs_info, CSUM_UNIT))
-+		fs_info->csum_unit = btrfs_super_csum_unit(disk_super);
-+	else
-+		fs_info->csum_unit = fs_info->sectorsize;
- 
- 	ret = btrfs_check_fs_compatibility(disk_super, OPEN_CTREE_WRITES);
- 	if (ret)
-diff --git a/common/fsfeatures.c b/common/fsfeatures.c
-index e0045fd114dd..2039f4721f10 100644
---- a/common/fsfeatures.c
-+++ b/common/fsfeatures.c
-@@ -259,6 +259,15 @@ static const struct btrfs_feature mkfs_features[] = {
- 		VERSION_NULL(default),
- 		.desc		= "remap tree (logical-to-logical block address mapping layer)"
- 	},
-+	{
-+		.name		= "csum-unit",
-+		.incompat_flag	= BTRFS_FEATURE_INCOMPAT_CSUM_UNIT,
-+		.sysfs_name	= "csum_unit",
-+		VERSION_TO_STRING2(compat, 7,4),
-+		VERSION_NULL(safe),
-+		VERSION_NULL(default),
-+		.desc		= "data checksum unit smaller than sectorsize"
-+	},
- #endif
- 	/* Keep this one last */
- 	{
-diff --git a/kernel-shared/accessors.h b/kernel-shared/accessors.h
-index 23d7fd4a622b..29ede4ddfdc4 100644
---- a/kernel-shared/accessors.h
-+++ b/kernel-shared/accessors.h
-@@ -960,6 +960,8 @@ BTRFS_SETGET_STACK_FUNCS(super_remap_root_generation, struct btrfs_super_block,
- 			 remap_root_generation, 64);
- BTRFS_SETGET_STACK_FUNCS(super_remap_root_level, struct btrfs_super_block,
- 			 remap_root_level, 8);
-+BTRFS_SETGET_STACK_FUNCS(super_csum_unit, struct btrfs_super_block,
-+			 csum_unit, 32);
- 
- /* struct btrfs_file_extent_item */
- BTRFS_SETGET_STACK_FUNCS(stack_file_extent_type, struct btrfs_file_extent_item,
-diff --git a/kernel-shared/ctree.h b/kernel-shared/ctree.h
-index 1ee2c2b114cb..9df962bcc754 100644
---- a/kernel-shared/ctree.h
-+++ b/kernel-shared/ctree.h
-@@ -100,7 +100,8 @@ static inline u32 __BTRFS_LEAF_DATA_SIZE(u32 nodesize)
- 	 BTRFS_FEATURE_INCOMPAT_EXTENT_TREE_V2 |	\
- 	 BTRFS_FEATURE_INCOMPAT_RAID_STRIPE_TREE |	\
- 	 BTRFS_FEATURE_INCOMPAT_ENCRYPT |		\
--	 BTRFS_FEATURE_INCOMPAT_REMAP_TREE)
-+	 BTRFS_FEATURE_INCOMPAT_REMAP_TREE |		\
-+	 BTRFS_FEATURE_INCOMPAT_CSUM_UNIT)
- #else
- #define BTRFS_FEATURE_INCOMPAT_SUPP			\
- 	(BTRFS_FEATURE_INCOMPAT_SUPP_STABLE)
-diff --git a/kernel-shared/disk-io.c b/kernel-shared/disk-io.c
-index 6b01fe5f7f03..ddf0d539c274 100644
---- a/kernel-shared/disk-io.c
-+++ b/kernel-shared/disk-io.c
-@@ -1694,7 +1694,10 @@ static struct btrfs_fs_info *__open_ctree_fd(int fp, struct open_ctree_args *oca
- 	fs_info->sectorsize = btrfs_super_sectorsize(disk_super);
- 	fs_info->nodesize = btrfs_super_nodesize(disk_super);
- 	fs_info->stripesize = btrfs_super_stripesize(disk_super);
--	fs_info->csum_unit = fs_info->sectorsize;
-+	if (btrfs_fs_incompat(fs_info, CSUM_UNIT))
-+		fs_info->csum_unit = btrfs_super_csum_unit(disk_super);
-+	else
-+		fs_info->csum_unit = fs_info->sectorsize;
- 	fs_info->csum_type = btrfs_super_csum_type(disk_super);
- 	fs_info->csum_size = btrfs_super_csum_size(disk_super);
- 
-@@ -1937,6 +1940,17 @@ int btrfs_check_super(struct btrfs_super_block *sb, unsigned sbflags)
- 		error("invalid sectorsize: %u", btrfs_super_sectorsize(sb));
- 		goto error_out;
- 	}
-+	if (btrfs_super_incompat_flags(sb) & BTRFS_FEATURE_INCOMPAT_CSUM_UNIT) {
-+		const u32 csum_unit = btrfs_super_csum_unit(sb);
-+
-+		if (!is_power_of_2(csum_unit) ||
-+		    csum_unit < SZ_4K ||
-+		    csum_unit >= btrfs_super_sectorsize(sb)) {
-+			error("invalid csum_unit %u for sectorsize %u",
-+			      csum_unit, btrfs_super_sectorsize(sb));
-+			goto error_out;
-+		}
-+	}
- 	if (btrfs_super_total_bytes(sb) == 0) {
- 		error("invalid total_bytes 0");
- 		goto error_out;
-diff --git a/kernel-shared/print-tree.c b/kernel-shared/print-tree.c
-index 69107ee5105a..d9c55c77c20b 100644
---- a/kernel-shared/print-tree.c
-+++ b/kernel-shared/print-tree.c
-@@ -1972,6 +1972,7 @@ static struct readable_flag_entry incompat_flags_array[] = {
- 	DEF_INCOMPAT_FLAG_ENTRY(RAID_STRIPE_TREE),
- 	DEF_INCOMPAT_FLAG_ENTRY(SIMPLE_QUOTA),
- 	DEF_INCOMPAT_FLAG_ENTRY(REMAP_TREE),
-+	DEF_INCOMPAT_FLAG_ENTRY(CSUM_UNIT),
- };
- static const int incompat_flags_num = ARRAY_SIZE(incompat_flags_array);
- 
-@@ -2282,6 +2283,8 @@ void btrfs_print_superblock(struct btrfs_super_block *sb, int full)
- 	printf("total_bytes\t\t%llu\n", btrfs_super_total_bytes(sb));
- 	printf("bytes_used\t\t%llu\n", btrfs_super_bytes_used(sb));
- 	printf("sectorsize\t\t%u\n", btrfs_super_sectorsize(sb));
-+	if (btrfs_super_incompat_flags(sb) & BTRFS_FEATURE_INCOMPAT_CSUM_UNIT)
-+		printf("csum_unit\t\t%u\n", btrfs_super_csum_unit(sb));
- 	printf("nodesize\t\t%u\n", btrfs_super_nodesize(sb));
- 	printf("leafsize (deprecated)\t%u\n",
- 	       le32_to_cpu(sb->__unused_leafsize));
-diff --git a/kernel-shared/uapi/btrfs.h b/kernel-shared/uapi/btrfs.h
-index 7144f3ba07b9..3017916b2c04 100644
---- a/kernel-shared/uapi/btrfs.h
-+++ b/kernel-shared/uapi/btrfs.h
-@@ -295,6 +295,8 @@ _static_assert(sizeof(struct btrfs_ioctl_dev_info_args) == 4096);
- #define BTRFS_FS_INFO_FLAG_GENERATION			(1U << 1)
- /* Request information about filesystem metadata UUID */
- #define BTRFS_FS_INFO_FLAG_METADATA_UUID		(1U << 2)
-+/* Request information about filesystem csum unit size */
-+#define BTRFS_FS_INFO_FLAG_CSUM_UNIT			(1U << 3)
- 
- struct btrfs_ioctl_fs_info_args {
- 	__u64 max_id;				/* out */
-@@ -309,7 +311,8 @@ struct btrfs_ioctl_fs_info_args {
- 	__u64 flags;				/* in/out */
- 	__u64 generation;			/* out */
- 	__u8 metadata_uuid[BTRFS_FSID_SIZE];	/* out */
--	__u8 reserved[944];			/* pad to 1k */
-+	__u32 csum_unit;			/* out */
-+	__u8 reserved[940];			/* pad to 1k */
- };
- _static_assert(sizeof(struct btrfs_ioctl_fs_info_args) == 1024);
- 
-@@ -362,6 +365,7 @@ _static_assert(sizeof(struct btrfs_ioctl_fs_info_args) == 1024);
- #define BTRFS_FEATURE_INCOMPAT_ENCRYPT		(1ULL << 15)
- #define BTRFS_FEATURE_INCOMPAT_SIMPLE_QUOTA	(1ULL << 16)
- #define BTRFS_FEATURE_INCOMPAT_REMAP_TREE	(1ULL << 17)
-+#define BTRFS_FEATURE_INCOMPAT_CSUM_UNIT	(1ULL << 18)
- 
- struct btrfs_ioctl_feature_flags {
- 	__u64 compat_flags;
-diff --git a/kernel-shared/uapi/btrfs_tree.h b/kernel-shared/uapi/btrfs_tree.h
-index b4532237d996..b6986fc5c18b 100644
---- a/kernel-shared/uapi/btrfs_tree.h
-+++ b/kernel-shared/uapi/btrfs_tree.h
-@@ -726,9 +726,10 @@ struct btrfs_super_block {
- 	__le64 remap_root;
- 	__le64 remap_root_generation;
- 	__u8 remap_root_level;
-+	__le32 csum_unit;
- 
- 	/* Future expansion */
--	__u8 reserved[199];
-+	__u8 reserved[195];
- 	__u8 sys_chunk_array[BTRFS_SYSTEM_CHUNK_ARRAY_SIZE];
- 	struct btrfs_root_backup super_roots[BTRFS_NUM_BACKUP_ROOTS];
- 
-diff --git a/mkfs/common.c b/mkfs/common.c
-index 8ff038a0c09f..4632a0a5ae5e 100644
---- a/mkfs/common.c
-+++ b/mkfs/common.c
-@@ -502,6 +502,8 @@ int make_btrfs(int fd, struct btrfs_mkfs_config *cfg)
- 	if (free_space_tree)
- 		btrfs_set_super_cache_generation(&super, 0);
- 	btrfs_set_super_compat_ro_flags(&super, cfg->features.compat_ro_flags);
-+	if (cfg->csum_unit)
-+		btrfs_set_super_csum_unit(&super, cfg->csum_unit);
- 
- 	if (extent_tree_v2)
- 		btrfs_set_super_nr_global_roots(&super, 1);
-diff --git a/mkfs/common.h b/mkfs/common.h
-index d08a5fd87203..832432d643b6 100644
---- a/mkfs/common.h
-+++ b/mkfs/common.h
-@@ -78,6 +78,7 @@ struct btrfs_mkfs_config {
- 	u32 nodesize;
- 	u32 sectorsize;
- 	u32 stripesize;
-+	u32 csum_unit;
- 	u32 leaf_data_size;
- 	struct btrfs_mkfs_features features;
- 	/* Size of the filesystem in bytes */
-diff --git a/mkfs/main.c b/mkfs/main.c
-index 49b009967494..937e0ee6c8e8 100644
---- a/mkfs/main.c
-+++ b/mkfs/main.c
-@@ -457,6 +457,7 @@ static const char * const mkfs_usage[] = {
- 	OPTLINE("-s, --sectorsize SIZE", "data block size (default 4K, may not be mountable by current kernel if CPU page size is different)"),
- #if EXPERIMENTAL
- 	OPTLINE("","experimental: 2K (needs experimental subpage support for 2K on x86_64)"),
-+	OPTLINE("--csum-unit SIZE", "experimental: data checksum unit size smaller than sectorsize"),
- #endif
- 	OPTLINE("-O, --features LIST", "comma separated list of filesystem features (use '-O list-all' to list features)"),
- 	OPTLINE("-L, --label LABEL", "set the filesystem label (maximum length 255)"),
-@@ -1534,6 +1535,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- 	bool nodesize_forced = false;
- 	u32 sectorsize = 0;
- 	u32 stripesize = 4096;
-+	u32 csum_unit = 0;
- 	u64 metadata_profile = 0;
- 	bool metadata_profile_set = false;
- 	u64 data_profile = 0;
-@@ -1567,6 +1569,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- 			GETOPT_VAL_INODE_FLAGS,
- 			GETOPT_VAL_COMPRESS,
- 			GETOPT_VAL_REFLINK,
-+			GETOPT_VAL_CSUM_UNIT,
- 		};
- 		static const struct option long_options[] = {
- 			{ "byte-count", required_argument, NULL, 'b' },
-@@ -1600,6 +1603,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- #if EXPERIMENTAL
- 			{ "param", required_argument, NULL, GETOPT_VAL_PARAM },
- 			{ "num-global-roots", required_argument, NULL, GETOPT_VAL_GLOBAL_ROOTS },
-+			{ "csum-unit", required_argument, NULL, GETOPT_VAL_CSUM_UNIT },
- #endif
- 			{ "help", no_argument, NULL, GETOPT_VAL_HELP },
- 			{ NULL, 0, NULL, 0}
-@@ -1774,6 +1778,9 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- 			case GETOPT_VAL_REFLINK:
- 				do_reflink = true;
- 				break;
-+			case GETOPT_VAL_CSUM_UNIT:
-+				csum_unit = arg_strtou64_with_suffix(optarg);
-+				break;
- 			case GETOPT_VAL_HELP:
- 			default:
- 				usage(&mkfs_cmd, c != GETOPT_VAL_HELP);
-@@ -2024,6 +2031,27 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- 		features.compat_ro_flags &= ~BTRFS_FEATURE_COMPAT_RO_BLOCK_GROUP_TREE;
- 	}
- 
-+	if ((features.incompat_flags & BTRFS_FEATURE_INCOMPAT_CSUM_UNIT) &&
-+	    !csum_unit)
-+		csum_unit = SZ_4K;
-+
-+	if (csum_unit) {
-+		if (source_dir) {
-+			error("the option --csum-unit and -r are incompatible for now");
-+			ret = 1;
-+			goto error;
-+		}
-+		if (!is_power_of_2(csum_unit) ||
-+		    csum_unit < SZ_4K ||
-+		    csum_unit >= sectorsize) {
-+			error("invalid csum unit %u, expect power of 2 in range [%u, %u)",
-+			      csum_unit, (u32)SZ_4K, sectorsize);
-+			ret = 1;
-+			goto error;
-+		}
-+		features.incompat_flags |= BTRFS_FEATURE_INCOMPAT_CSUM_UNIT;
-+	}
-+
- 	if (opt_zoned) {
- 		const int blkid_version =  blkid_get_library_version(NULL, NULL);
- 
-@@ -2259,6 +2287,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
- 	mkfs_cfg.nodesize = nodesize;
- 	mkfs_cfg.sectorsize = sectorsize;
- 	mkfs_cfg.stripesize = stripesize;
-+	mkfs_cfg.csum_unit = csum_unit;
- 	mkfs_cfg.features = features;
- 	mkfs_cfg.csum_type = csum_type;
- 	mkfs_cfg.leaf_data_size = __BTRFS_LEAF_DATA_SIZE(nodesize);
-@@ -2559,6 +2588,8 @@ raid_groups:
- 		printf("Node size:          %u\n", nodesize);
- 		printf("Sector size:        %u\t(CPU page size: %lu)\n",
- 		       sectorsize, sysconf(_SC_PAGESIZE));
-+		if (csum_unit)
-+			printf("Csum unit:          %u\n", csum_unit);
- 		printf("Filesystem size:    %s\n",
- 			pretty_size(btrfs_super_total_bytes(fs_info->super_copy)));
- 		printf("Block group profiles:\n");
+With csum_unit feature enabled, there are some obvious draw backs:
+
+- One must use larger block size
+  Meanwhile ps > bs support is still experimental, and has known
+  problems (mentioned below for the fstests result).
+
+  So currently the best way to test it is with larger page size.
+
+- Larger write amplification
+  Since the IO size is much larger.
+
+- More metadata usage for data checksum
+  For the above 16K sectorsize, 4K csum_unit case, the data checksum
+  size is 4x compared to plain 16K sectorsize.
+
+All those draw backs are for the incoming RAID56 VSL, to address the
+write hole and all kinds of RAID56 problems related to mixing different
+csum status in a vertical stripe.
+
+This is a new approach than previous data_size feature, this version
+has less modification to the existing code.
+Previously we need to change all sectorsize users except data csum, to
+use the new data_size, which causes more LoC than this approach.
+
+And to make testing easier, this csum_unit feature is separate from the
+future RAID56 VSL feature, so one can immediately test this series.
+
+For fstests, there are some known failures mostly related to bs > ps
+support, all using 16K secetorsize 4K csum unit size:
+
+- x86_64 4K page size
+  * bs > ps support for btrfs send, same failure without csum_unit
+    btrfs/007
+    btrfs/025
+    btrfs/189
+    btrfs/281
+    btrfs/284
+    btrfs/319
+    btrfs/322
+
+  * Test case passing `-s 4K`, failing the new `--csum-unit 4K` option
+    btrfs/192
+    btrfs/304
+    btrfs/305
+    btrfs/306
+    btrfs/321
+
+  * Test case not supporting smaller csum granularity
+    btrfs/267
+    btrfs/215
+    btrfs/304
+    btrfs/305
+    btrfs/306
+    btrfs/308
+
+- arm64 64K page size
+  * Test case passing `-s 4K`, failing the new `--csum-unit 4K` option
+    btrfs/192
+    btrfs/304
+    btrfs/305
+    btrfs/306
+    btrfs/321
+
+Qu Wenruo (2):
+  btrfs: introduce csum_unit for data checksum granularity
+  btrfs: add experimental csum_unit incompat feature
+
+ fs/btrfs/accessors.h            |   2 +
+ fs/btrfs/bio.c                  |  74 +++++++++++++--------
+ fs/btrfs/btrfs_inode.h          |   4 +-
+ fs/btrfs/direct-io.c            |   2 +-
+ fs/btrfs/disk-io.c              |  20 ++++++
+ fs/btrfs/file-item.c            | 112 +++++++++++++++++---------------
+ fs/btrfs/fs.h                   |   7 +-
+ fs/btrfs/inode.c                |  54 +++++++--------
+ fs/btrfs/ioctl.c                |  17 +++--
+ fs/btrfs/print-tree.c           |   2 +-
+ fs/btrfs/raid56.c               |  94 +++++++++++++--------------
+ fs/btrfs/scrub.c                |  94 +++++++++++++--------------
+ fs/btrfs/sysfs.c                |  14 ++++
+ fs/btrfs/tests/btrfs-tests.c    |   2 +
+ fs/btrfs/tree-checker.c         |   8 +--
+ include/uapi/linux/btrfs.h      |  17 ++++-
+ include/uapi/linux/btrfs_tree.h |   3 +-
+ 17 files changed, 310 insertions(+), 216 deletions(-)
+
 -- 
 2.98.0
 

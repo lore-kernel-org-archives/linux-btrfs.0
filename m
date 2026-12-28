@@ -1,48 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469728;
-	b=o4w07lpPiOhfIj2/8qShTMxgIev2DswIt6q8mGRtsjIUZ0F96aASjZjNZeYis+HGauHY
-	 Bh4EaVFXrSsl7DPCQ4Bk1fI8VGhW45vzsmR1ZJfZi5JecGSHv9wU38uAaF0bUeb8F67wv
-	 Z5RE2ggqgXuO92AjRfQidxaFtXZv6/Fv+7scMWMW7cX/w2PIDEFBIe3IlfIf4qC+WnS9q
-	 igJfvKWnpimPg1O0o6cHt1mmFUIt2a65zCE2BkF/RPZnBhT1GDNdqVk2ARr+hwRLJTIft
-	 lVOOIq0L7PSNj34kFmWQWER58n5i6k96FjiQZVEqabjYAOP6h6s2fNBS7RAxZsjkTtw==
+	t=1798474593;
+	b=e7eMshi45B+AlF0Yvzh1Uvw90nyEIHz5RpvxWRkqcKa7p+5imepSok33Q1/8/1RAJlPW
+	 HEYZFOrXuzkaGKUKvAHzKUHigkNUkDOWbFNquO6poUO2yRqUZLD3WFZD7Nk/bXvI8iqYh
+	 74Yl069pr02I5pEg/K6mdAlZ9BkcTwlc6IqXkCHDc9PYHn+auW8wdUzeaP+9vjaHtWz14
+	 B8VCSuQgYMrNqQBStbbmTVNBhaF5cQdnbYDE5SSdnv5VKNMq05w8B+SNEwNUBV1N3C9ok
+	 UZ03ylKFEJFo/VaK55bm+KOyXMSMk4aP5leSebc91wRSFQ8vFgWvTBY4jIU8aIPFxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469728;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aDGHttNCbE1ZbxnGjbpYIxuz+zOJoN8mntAtNjhuVwU=;
-	b=H0L7I80R76IsIox0YvjxVNErkOwHsyQ5UlpDcoZ7TRjhlkz99w4QnhYwXjld0UX1nMCf
-	 bxO8ma9ihSfAoiYVxDK/Bi/DprPT1cJuGnw0+SDOfjY1hd+OffA45knpvsYsYPsF9PK7C
-	 M9qj3QzG+59XIMJRZuDkiKv2N3SyI71R6b/HcW8oqTvI6DdejhmilKgM2iU8e+mbp9zBS
-	 7zDhPgLff4je6kHZShctUbp0pWfNC3hQMMNj4f+p9360d8w0YVdC7AAEEm2bmwinGji4A
-	 SXXM2qi5smS4tcuyuOPsV7V3F4S3WYxkcsaapH8IrKyJUWwHp9oRFQVTdIIzuykpgGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cu2EQCi1QKPn4kiPqwX8PPL49TEx1zn+fYTGHbqjeeg=;
+	b=fwK94/lVMsbZCegpGYyVaTM39KUScjKWUZ1XsoeRpkcax3CqotWpAG1KTIlN0Jic3p70
+	 fSoPFIvqO1xMa4qqCjDoll1Jc1gkzftTKHqSo0Bypf+ISCehE/+iOg48xWGA4EKlR9yGb
+	 yz73mV+/9a8C+ClKOM0rN611QxE4tYxwMUpM9JYf9OseZVsfwAS8F71RTua9/O1H5iWH9
+	 db/fUgAJWfRwsgi0DDVs40YdcEMchKJi0cnw86kSgpujCwgKBZZXSWoDjRjIeMQ0e1D96
+	 1jtar1VPGrkok1MEURbKyXIudy4gliRQ2YZXAy8wwBx8fE/fU9HAn+H05H+x1gpQEaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouvCQTgs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dVrCPaqN;
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167B5606A69D;
-	Mon, 28 Dec 2026 14:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A232606A68C
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 16:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A232606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouvCQTgs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929301F00AEA;
-	Mon, 28 Dec 2026 14:55:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469727;
-	bh=aDGHttNCbE1ZbxnGjbpYIxuz+zOJoN8mntAtNjhuVwU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ouvCQTgsXcAssrke2JxT55+64yetPO8dovsgsnWhDi+nadU781MJW/Vs3f6cwGXrt
-	 LIfCHQPM+75yZBdi78gYecWoLYWqov31EJJrNRfDCKKYXuzQ/fJoFAg4ySaeK/iDrN
-	 uRiOecHB6uzkkolMsjD1n4iRf+Ty0ohSlndI44cUCfakOqO1iXnJSujFnec28yP9gI
-	 AIBsw6T7BSRElnbGz2y6olXwSBgcZUvx6yUg8O/hpqVYBKwu1lX20XjYGyaz9RDcmi
-	 QHfwis7RiEgyVE4gyHdLgOLX3Vwbt9+szD2Bc7YQM9lHiCirBjL5HE3G50VabHq1U0
-	 qpIipkPIgJyKg==
-From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:55 +0800
-Subject: [PATCH v4 19/19] fstests: verify f_fsid for cloned filesystems
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dVrCPaqN
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-52fcd0a00efso178199fac.1
+        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 08:16:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798474592; x=1799079392; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cu2EQCi1QKPn4kiPqwX8PPL49TEx1zn+fYTGHbqjeeg=;
+        b=dVrCPaqNqh0amtwq+TudOHwQk+23Oy7cVMM+7DprQbgMsUueDpWKaT2NG3scajoTCK
+         nGkYDukxWhTFS//Da8/CVlP+E2SFW8aMIjsp9uh7RntMs27pVLr/YPo8yOSg9OBxI3z5
+         r4jBT+1tMmaq5VYkMvbjSpyO+MVv0LGJg+It5m3/sXu3LakFCV+cWzpVGAPGh3p/xsFd
+         ETQ+6s7itjqne/4hX5BSEde922I3UpahH4f1PVYIjKJg3WfX0yj2AScgDWYyU5qDkJQT
+         tz2Kk5UuroKwvktloLGc/O4ahNVlEpI1wQLyq6b5sOzB/QIet5UzHaxA/+pwoXz0RR7A
+         Agyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798474592; x=1799079392;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cu2EQCi1QKPn4kiPqwX8PPL49TEx1zn+fYTGHbqjeeg=;
+        b=olWzcoUDDImYzOVquDvnf6DUKLOkRscEe5fX1f5nmgjNK12XrketBeyzubc+6qkPf2
+         8NPPeuaTFttEAptWQSvbKxKsM4ZBSjDzgkpDDGU3rSI+Ev3FhieBc+UEOFmfaGRiIixf
+         4g31O5A/VJ5GNhR4ArbYyJsm3ge3HMw9kZYYjibES66fXfqKLIkz9sOBxoFac+JEsfqE
+         wvVpfMaOhpLjY/F/x/WXmERCwZA6DPMgl5hnWLn/LgC+o4oqbKZoLy1iyHDsPiLw5ytT
+         uvQLIBUFdHiDO2oSs3PAm7MRGG03xnoID+iRqjYuUpbOjLsskbZQNMDUoe5w35sErvCG
+         sW8A==
+X-Gm-Message-State: AB4q+uHAyKI0hOPLH1xZLzGo1Nx2AukY1U1g1pJLyGqZmghta9ahd+9C
+	LP1+0EfckDZ7hv077ZhcmR5pi7ZUI5dQD/r6KTM1tFN8IH+rdE0wrg7LucjCuSjeLS5Edg==
+X-Gm-Gg: AZFdTZdtFqQgF9cgYb43pJ1Z33cO7hTQZxniaYKXyhB8UaZpfpDl+cXvwn58mNtlH4p
+	cfzSTGW4aOCtLtf4SymJpo5NfseyyATK0rP71dPsSW2wT5fmuuS54ZYeRY0s129Q0wK1dNeFK3D
+	cJ5UdvNSFH9SP4nudXtEAvhXV18pwLnG6nPNsTWbxPTqo3p2s46l3Vmc40TOTOsTlnPXMr9ez12
+	Pzdinim1x3HLUmccbVcqoarivFRDbOyi/BwvhffpsdjXxnuW8vxaAMAomFlSeiy87oa4wht0Z7M
+	PQrFZBYLtrZhca8a51H3XvtUOhkfSp/TrF21VWqcGceOtdL0pTIGEG20FXN7F3tyl3Me0fFrjC3
+	QVufa5xcFo9yMXeOqscWfmtLqTVbk7ZOIeS2wNL4+q4dfRcwftF7Lq2Z0pv26w6i/BgnckqCRY9
+	zhk1BPxE8MscrT3zbLP5RLp+E0JWUPrGzJnSTMHxYHBZHmUvxzNvjhOoNwTJy0DKey3LZe9WG9n
+	RkB2mz0uq7ZQFEGVphPFk92aODHXgekwI2awX6FPhdqtB/Wg0owkXJfrgz5WZPJGkM2SvITvssK
+	y3pYxJ+dph6fVzpHuO8qaTi88eZ6IeQgL5FIZH9GAhJxu9h/X7kEzl08zVSrQFgv7P5guWl3CPi
+	0XQEf6mgrH91PNw==
+X-Received: by 2002:a05:6871:530c:b0:518:c8e:dd3d with SMTP id 586e51a60fabf-51a781deb1bmr16919256fac.22.1798474591993;
+        Mon, 28 Dec 2026 08:16:31 -0800 (PST)
+Received: from linux (static-198-54-128-124.cust.tzulo.com. [198.54.128.124])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5294c4dc7e2sm6040372fac.4.2026.12.28.08.16.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:16:31 -0800 (PST)
+Sender: George Gaidarov <gdgaidarov@gmail.com>
+From: George Gaidarov <gdgaidarov+lkml@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: dsterba@suse.com,
+	mason@kernel.org,
+	wqu@suse.com,
+	johannes.thumshirn@wdc.com,
+	fdmanana@suse.com,
+	gality369@gmail.com,
+	stable@vger.kernel.org,
+	George Gaidarov <gdgaidarov+lkml@gmail.com>
+Subject: [PATCH v2 1/2] btrfs: reloc: unlink orphan reloc roots before dropping them
+Date: Mon, 28 Dec 2026 16:15:02 +0000
+Message-ID: <20261228161503.3697222-1-gdgaidarov+lkml@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -52,153 +102,69 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-19-91121a707594@kernel.org>
-References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
-In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
-To: fstests@vger.kernel.org
-Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org, 
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
- linux-xfs@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4402; i=asj@kernel.org;
- h=from:subject:message-id; bh=cT2wZsmPeUNGjLWC6bwjaVoH8uSfK+pvEAjgdD46Dxw=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKqymrOZKf+Z310vnifka/ZdS3bc98swSlC9k3fWKL
- /s+o1uuo5SFQYyLQVZMkWXuR+P4dz0zGq3OT7wBM4eVCWQIAxenAExk+XyG/8Wb5m6Q8D5nUJ5d
- 0aJ9ellKSNjR7+WWZV4M265IzGML4WP4H1+z75d/zrmVLi/2pM38/5RxvcKefxG9Vi+FXN7G9+9
- 6wgsA
-X-Developer-Key: i=asj@kernel.org; a=openpgp;
- fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
+Content-Transfer-Encoding: 8bit
 
-Verify that the cloned filesystem provides an f_fsid that is persistent
-across mount cycles, yet unique from the original filesystem's f_fsid.
+From: ZhengYuan Huang <gality369@gmail.com>
 
-Reviewed-by: Zorro Lang <zlang@kernel.org>
-Signed-off-by: Anand Jain <asj@kernel.org>
+When a mount finishes an interrupted relocation, clean_dirty_subvols()
+drops the orphan reloc roots without removing them from
+rc->dirty_subvol_roots. btrfs_drop_snapshot() frees the root, and the
+list_del_init() of the next entry then writes to the freed memory. On btrfs
+for-next of 2026-12-28:
+
+  BUG: KASAN: slab-use-after-free in clean_dirty_subvols+0x395/0x410
+  Write of size 8 at addr ffff88810acd0810 by task mount/223
+   clean_dirty_subvols+0x395/0x410
+   btrfs_recover_relocation+0xf6c/0x13e0
+   btrfs_start_pre_rw_mount+0x828/0xe00
+   open_ctree+0x4899/0x4d1c
+  Freed by task 223:
+   kfree+0x1dd/0x5b0
+   btrfs_drop_snapshot+0x18cd/0x20e0
+   clean_dirty_subvols+0x269/0x410
+   btrfs_recover_relocation+0xf6c/0x13e0
+
+A power failure during a metadata balance is enough to trigger this, if a
+transaction was committed when only some of the reloc trees were merged.
+
+Remove orphan reloc roots from the list before dropping them, as is
+already done for subvolume roots.
+
+Fixes: 30d40577e322 ("btrfs: reloc: Also queue orphan reloc tree for cleanup to avoid BUG_ON()")
+Link: https://lore.kernel.org/linux-btrfs/20260310075447.2088205-1-gality369@gmail.com/
+CC: stable@vger.kernel.org # 5.10+
+Signed-off-by: ZhengYuan Huang <gality369@gmail.com>
+[ Reword the commit message, add a new KASAN report. ]
+Signed-off-by: George Gaidarov <gdgaidarov+lkml@gmail.com>
 ---
- tests/generic/908     | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/908.out |   2 +
- 2 files changed, 105 insertions(+)
+v2:
+- Reworded the commit message and added the call traces, as asked by Qu.
+  ZhengYuan agreed that I send it and keep him as the author.
+- No change of the code.
+- Tested on RAID1, on copies of the disks taken during balances: 19 of 19
+  copies with an orphan before a merged root gave KASAN or SLUB reports
+  before, 0 of 13 after.
+- Tested on for-next of 2026-12-28: 5 of 5 mounts of such a copy gave KASAN
+  reports before, 0 of 5 after.
+- v1: https://lore.kernel.org/linux-btrfs/20260310075447.2088205-1-gality369@gmail.com/
 
-diff --git a/tests/generic/908 b/tests/generic/908
-new file mode 100644
-index 000000000000..cbbf11288cdc
---- /dev/null
-+++ b/tests/generic/908
-@@ -0,0 +1,103 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-+#
-+# FS QA Test No. 908
-+# Check that the cloned filesystem provides an f_fsid that is persistent
-+# across mount cycles if the block device maj:min remains unchanged.
-+#
-+# Currently, there are three different approaches for deriving statfs f_fsid:
-+#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-+#   - Ext4: f_fsid is a hash of the uuid only.
-+#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-+#            and a hash of the uuid and dev_t for cloned filesystems.
-+#            Mount order determines which is identified as the original
-+#            versus the cloned filesystem.
-+#
-+# For Btrfs and Ext4, use external tools to update the uuid
-+# and ensure a unique/consistent f_fsid for cloned filesystems.
-+
-+. ./common/preamble
-+
-+_begin_fstest auto quick mount tempfsid
-+
-+_require_test
-+_require_loop
-+
-+_fixed_by_fs_commit btrfs df84f6c77377 \
-+        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-+_fixed_by_fs_commit btrfs c2a74ed0494c \
-+        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-+_fixed_by_fs_commit btrfs 72de4807ba84 \
-+        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-+
-+_cleanup()
-+{
-+	cd /
-+	_unmount $mnt1 $mnt2 2>/dev/null
-+	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-+	rm -rf $TEST_DIR/$seq 2>/dev/null
-+	rm -r -f $tmp.*
-+}
-+
-+rm -rf $TEST_DIR/$seq 2>/dev/null
-+mkdir -p $TEST_DIR/$seq
-+# Setup base loop device and its clone
-+devs=()
-+_create_cloned_loop_devs devs
-+mnt1=$TEST_DIR/$seq/mnt1
-+mnt2=$TEST_DIR/$seq/mnt2
-+mkdir -p $mnt1
-+mkdir -p $mnt2
-+
-+# Mount both filesystems simultaneously using mandatory clone mount options
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+
-+# Capture baseline filesystem IDs for comparison
-+fsid_scratch=$(stat -f -c "%i" $mnt1)
-+fsid_clone=$(stat -f -c "%i" $mnt2)
-+
-+# Verify that the fsids remain stable after a mount cycle, even when the
-+# mount order is reversed.
-+_unmount $mnt1
-+_unmount $mnt2
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+
-+# Compare post mount-cycle values against the baseline
-+fsid_mnt1=$(stat -f -c "%i" $mnt1)
-+fsid_mnt2=$(stat -f -c "%i" $mnt2)
-+
-+case "$FSTYP" in
-+btrfs)
-+	# First-mounted btrfs device gets a consistent UUID-based f_fsid;
-+	# subsequent mounts get a dev_t-based f_fsid.
-+	[[ "$fsid_mnt2" == "$fsid_scratch" ]] || \
-+		_fail "Original filesystem f_fsid is inconsistent"
-+	;;
-+ext4)
-+	# f_fsid is always derived from the UUID for both the original
-+	# and cloned devices, they all same.
-+	[[ "$fsid_mnt1" == "$fsid_scratch" && \
-+	"$fsid_mnt2" == "$fsid_clone" && \
-+	"$fsid_mnt1" == "$fsid_mnt2" ]] || \
-+		_fail "f_fsid is inconsistent"
-+	;;
-+xfs|f2fs)
-+	# The f_fsid remains the same (UUID and devt based) regardless of the
-+	# mount order.
-+	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-+		_fail "Scratch filesystem f_fsid is inconsistent"
-+	[[ "$fsid_mnt2" != "$fsid_clone" ]] && \
-+		_fail "Cloned filesystem f_fsid is inconsistent"
-+	;;
-+esac
-+
-+echo Silence is golden
-+
-+_exit 0
-diff --git a/tests/generic/908.out b/tests/generic/908.out
-new file mode 100644
-index 000000000000..e07ef7c28d50
---- /dev/null
-+++ b/tests/generic/908.out
-@@ -0,0 +1,2 @@
-+QA output created by 908
-+Silence is golden
+ fs/btrfs/relocation.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index 4f8deaeab321b..3f5dc3bac0a24 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -1595,7 +1595,8 @@ static int clean_dirty_subvols(struct reloc_control *rc)
+ 			}
+ 			btrfs_put_root(root);
+ 		} else {
+-			/* Orphan reloc tree, just clean it up */
++			/* Orphan reloc tree, unlink it first and clean it up */
++			list_del_init(&root->reloc_dirty_list);
+ 			ret2 = btrfs_drop_snapshot(root, false, true);
+ 			if (ret2 < 0) {
+ 				btrfs_put_root(root);
 -- 
-2.43.0
+2.56.1
 

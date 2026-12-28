@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427884;
-	b=fSBb9E14MzmETFL58fsrMVIDCtC+najMYF++UjsKtCQq7DwYhLel4dGOnA/uEr+wyH/W
-	 1JlMqSbuYh/gpGtTEwvjpLgaN4ejT6FLWV+m5Ic89bXAMaGJX/Hh5tgvOxe06dosukwDv
-	 UxWmmglenwnNQHaz9nw3ZHtP6+V3jbprNIcT0pNHNL5mPYVaPDYjtfbZnxgm6D3ZzE/4h
-	 EI7s2NqIxHHnwBqagYVVqynvxiRnnAjSU0cHDipxayTosCuQIF95n+ebG2gXNjFOm+R2G
-	 uLVJSmTbx1ktbWQdqFN4vBuE5rbNNPc+qPQis0TSRIyTSQ3YzSS6++p5ZwoWZDp8RfQ==
+	t=1798434957;
+	b=b5yFBwifk8gqz6KcT4UYe5/Z0AQUTncW9jVW4iwuz0qFdJy4frNGz/dja4DsdDRef+sO
+	 oVvdizf0gfPw5HtbN+wkqNmRMCeOSuiwKgeILnJIdme0L86ltEQhKXRjo7kxjhXxggGcm
+	 7wdJ//GkZaEcVe5vZc/r7F99O8O/pQ1bfNx4Z3vTYuqhCDdhyAB5h799mOp3gkBbn7sVg
+	 RWr82PWsCwyCXYBLd4SeE/tFsUPSyBRa3k4Kr9vfQoX9ZVRJyepzqN2iJ9k3OERAkB97C
+	 iD3omaHPDuTVp/3c5TkDLYByEe1QBVVbV85YdmGBBUNU0PT03OPvjOY4tMrCLRS0z6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427884;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=7lhEAzx/gdwqEnl+drpTIJDogkYl8JdUeJ3PG3BgZ5Q=;
-	b=pSAqoo95p4YweYzWB9wub/aL82fl5R9Mt17RzZv4sTx52L8ku4Wwz53YBGcHZJEir92E
-	 UhH0Y0Az1Wp/b/MWS/I9Ad6fLiQm3nuVezqfwbe9T7iMFuFB6ihPWHbAK2T4Rs/S/3MWL
-	 9yBgDKLIdanLjN5M/xzHEbXTZlEq90t6mhwIpHm1QySRRLtGfRB2RaIjCqR6qBNxF+yzr
-	 1GXTNvcLlOZa/E4IcaCXkjn3VbEXXFRuTQRzcxnHO4EIa5UDRxp3yXgkizGOo8RlSnxd+
-	 IQzBe/wYZk0++iylVeFHlh8a4k/FREu8aoZlrXHRRAAY0XjQB5KTItSHPDwRHGjCWGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 Subject:To:Cc:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=+mz/y18GtR4DkotqsHXZ36bzuFnbrUecIHXEfhmDCuU=;
+	b=ftMTchstbpcZuzxAzeB/C0E9Sv8D0S6B2ZX6Xqu+xk38ECVdyF+nT/dJJpwk2vY/jQtF
+	 8UrZgRF62KnkOpn16z5vxsNto+Ht8YI4bJ3aCJXIYY66DDd0EPwRq1W9T4nTK1bWQS8dR
+	 JK7nhPghg9szNxnV89RkkTWUUnuOsF6T8L4JcvPrKhXHpyJwlUnck9s1vQpEErQh2fXL/
+	 2gw1yKCQGVC5lMgLsEfAmVrDyRgI2WkKgWVVzgXeeYdeOScLXZnR+ElQCCWkQ/IP4fA48
+	 QvKHGyAHHm+Hh/ll92QK05jTPn384DdW1Xdcdf8qnzePSgwVgOfSy6Yd6SwV4DTZ3dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qFyAba3b;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qFyAba3b;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9LElnJx;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1C8606A682
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D1C8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4163B606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 05:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4163B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qFyAba3b;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qFyAba3b
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 9D4BF1F7DD
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:18:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798427881; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7lhEAzx/gdwqEnl+drpTIJDogkYl8JdUeJ3PG3BgZ5Q=;
-	b=qFyAba3bxoB1cHQAt26zWcrNY0Igt1pcIIIdjznsdnmQJRRYC8Oi3BHe5BTB2kzyinSw0q
-	fJTVw386UB6eiUTjsvZQQzCRtZIlp06EfcRyjyHvD5ntsCfpSVEjRqoSnbpMd17bHSf+fZ
-	7V76qnUOmBrFNlO6E5GnyXJwgCL0NLU=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798427881; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7lhEAzx/gdwqEnl+drpTIJDogkYl8JdUeJ3PG3BgZ5Q=;
-	b=qFyAba3bxoB1cHQAt26zWcrNY0Igt1pcIIIdjznsdnmQJRRYC8Oi3BHe5BTB2kzyinSw0q
-	fJTVw386UB6eiUTjsvZQQzCRtZIlp06EfcRyjyHvD5ntsCfpSVEjRqoSnbpMd17bHSf+fZ
-	7V76qnUOmBrFNlO6E5GnyXJwgCL0NLU=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9D9191344F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:18:00 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ayn6E+TUMWtEdAAAD6G6ig:T3
-	(envelope-from <wqu@suse.com>)
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 03:18:00 +0000
-From: Qu Wenruo <wqu@suse.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9LElnJx
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so2012936b3a.1
+        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 21:15:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798434956; x=1799039756; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:cc:to:subject:from
+         :message-id:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+mz/y18GtR4DkotqsHXZ36bzuFnbrUecIHXEfhmDCuU=;
+        b=q9LElnJxFuFvdTNpCuykBvDN+iLitxo+hYYqAyq3rtgRsLuK4cHrX/sEAX3IdBGo3r
+         LixTNMhKydjQjsVEOYiAFHZt6MaJL4QD6sjobBb8+GBZSf+bsZw+ly5fQKSP8mb7QCep
+         NdIH2HM9dHWj7rzqK2cVdlPTuwM4najRR6z9uB3HBDhinBSg9DPp/TS7o3R9Oaral3zx
+         5ZFusE7Cvpba3VQLd+CdryIRI8qIrfygT6+EY1HJctDozVGH+DZIFsuyEkY5Dvg9pawb
+         wPCHC2aVgi/eD7OhDEcDRbM/+QLHknEWCZHZrk+iiU1SszSbzGu9Vhrq0RI2nTPLnw2H
+         EFXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798434956; x=1799039756;
+        h=content-type:mime-version:references:in-reply-to:cc:to:subject:from
+         :message-id:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+mz/y18GtR4DkotqsHXZ36bzuFnbrUecIHXEfhmDCuU=;
+        b=bnFQz5nPYt2dswcpFbcQs0KpTSQCKUhBQJPcLhNXE841i29BWxCjZZPsKTdIdBMv8U
+         6z+5RKgHbDzXmgb3Fhsi5g0Bd09FkcDbezYWOp0Cu3cTSEr+wvC5FXhCiwKkBJxiWh5P
+         F7H4SDWIIg+POORzB0vbaJZfzemLmq/6qEcEkXKRdZJxGZnjCqJmGMMGqoALmsNnoyda
+         FiqNgZ6CBONaWZe1TLlhYyja3tZokDa3Y0mn5tbF7lMdeS1HurRqsJ0o0bv86+STit0M
+         qbeAHcRJTImQ0hV/VNcbKcnShFRjZL9Yym4Xs4OepKIsOy++HJYs3pWTXzogVFusU1Ut
+         Yalg==
+X-Gm-Message-State: AB4q+uFyNesQBKy0Pdo45z4MsTx58FHLEtelKgHcCd6WG8/4NgkWOhdZ
+	YMqaCzHMmigOXeMCyZaQr63B5CmmlOl/25v78hNonJcQQ/+XdhivjI5Z5gZsoiDR
+X-Gm-Gg: AZFdTZclkNxtcoGVdqI/tuTSHt2BI9OPOcgabvexzi1NdPTFpShA+eLmeEBhXdSd3jK
+	WxFopCmr0tcusqaNDRtqmlBiP+4Emv+kvreyMtw7XHbMER/xuHTobGtvP9ditbfPIaHhX02/8yY
+	5Bz6bpP3YYZp4484JjkSSo1gbpmcQhHeJUdrHK9d+HFhQ/0Tn4dmjT2gn7yeDI3RU8ZCk3U4HkL
+	zxwFMK0w9fn92to4jf2CSJGzI5GQ5nRlM0EAYyoAkdVitzY/Ij2+ZA1LZ1n12tr8YzdFXkKkxxb
+	sUHuYRImY9OBXFLSy2zRJ0Bz8ehQo+IbkSKcchq3sMTgwqVpZJr0+tWi9OKQrFUYCzHF54BIB1n
+	g1TIyE7CdcQnnj47JX65zF0KJDDBfhADdKLYOG3yRlgD7xjDHBwBADkoQXZQP8Ya9OLu964gDnZ
+	eBmholAGXZPkajoG3rnabWloj0NTBbU2ByNF9fQYQOwLtttdFE8WFpcAT4anRvG1zyUVb84M+PO
+	0IR12wNIOX/f3jheKbCTGX1P1TaZFhMDAzEX55/V6MrAlTIVUTbjlTyfPogm/eBP6NE+/t0jttW
+	Cw/OAHRLXW6jNFqaoR7HzyplGLH6rgmDf6ZAbLm6qYg42jYRmfGFodZ1jA==
+X-Received: by 2002:a17:90a:c88c:b0:3bb:8c11:c7d0 with SMTP id 98e67ed59e1d1-3bbbaed31ccmr14639124a91.3.1798434956372;
+        Sun, 27 Dec 2026 21:15:56 -0800 (PST)
+Received: from localhost ([154.192.225.20])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3bc7d6f20afsm5614556a91.6.2026.12.27.21.15.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 21:15:55 -0800 (PST)
+Date: Mon, 28 Dec 2026 10:15:49 +0500
+Message-ID: <bb7ae7f5356ba02077114203c441abc7@gmail.com>
+From: Umer Saleem <umer.saleem.lke@gmail.com>
+Subject: Re: [PATCH v2] btrfs: fix qgroup reserved space underflow race
 To: linux-btrfs@vger.kernel.org
-Subject: [PATCH 2/2] btrfs: add experimental csum_unit incompat feature
-Date: Mon, 28 Dec 2026 13:47:34 +1030
-Message-ID: <6bf67b246282b5b99321651bff3a3b68034fe5ae.1798425538.git.wqu@suse.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <cover.1798425537.git.wqu@suse.com>
-References: <cover.1798425537.git.wqu@suse.com>
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+	Yifan Deng <cucdylandeng@gmail.com>
+In-Reply-To: <20261227161843.23146-1-umer.saleem.lke@gmail.com>
+References: <20261227161843.23146-1-umer.saleem.lke@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -90,282 +94,16 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
+Content-Type: text/plain; charset=utf-8
 
-Add the on-disk super block field and incompat feature flag to allow
-data checksums at a smaller granularity (csum_unit) than sectorsize,
-utilizing the fs_info::csum_unit preparation from the previous commit.
+Hi,
 
-Some extra points to notice:
+Please drop this patch; I am withdrawing it. Sashiko found a critical
+issue in the new missing-bytes scan (a softlockup on huge fallocate
+ranges) and other regressions. v1 is obsolete as well. I will send a
+corrected version if I revisit this.
 
-- BTRFS_IOC_GET_CSUMS will require a dedicated new flag for csum_unit
-  feature
+Review: https://sashiko.dev/#/patchset/20261227161843.23146-1-umer.saleem.lke%40gmail.com
 
-  This is to avoid user space to doing incorrect assumption on the csum
-  unit (now differ from sectorsize).
-
-  So user space tools relying on this ioctl will need updates.
-
-- BTRFS_IOC_FS_INFO ioctl support
-  A new flag BTRFS_FS_INFO_FLAG_CSUM_INFO to query if the fs has csum
-  unit feature set, and report the value.
-
-- New sysfs entries
-  Including a new feature entry and per-fs csum_unit file.
-
-- Csum unit validation
-  Csum unit must be smaller than sectorsize.
-  Csum unit larger than sectorsize makes no sense, meanwhile csum unit
-  matching sectorsize means there is no need to enable this feature in
-  the first place.
-
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
- fs/btrfs/accessors.h            |  2 ++
- fs/btrfs/disk-io.c              | 20 ++++++++++++++++++--
- fs/btrfs/fs.h                   |  3 ++-
- fs/btrfs/ioctl.c                | 10 +++++++++-
- fs/btrfs/sysfs.c                | 14 ++++++++++++++
- include/uapi/linux/btrfs.h      | 17 +++++++++++++++--
- include/uapi/linux/btrfs_tree.h |  3 ++-
- 7 files changed, 62 insertions(+), 7 deletions(-)
-
-diff --git a/fs/btrfs/accessors.h b/fs/btrfs/accessors.h
-index 4f35c46bf1a1..363576bc833a 100644
---- a/fs/btrfs/accessors.h
-+++ b/fs/btrfs/accessors.h
-@@ -889,6 +889,8 @@ BTRFS_SETGET_STACK_FUNCS(super_remap_root_generation, struct btrfs_super_block,
- 			 remap_root_generation, 64);
- BTRFS_SETGET_STACK_FUNCS(super_remap_root_level, struct btrfs_super_block,
- 			 remap_root_level, 8);
-+BTRFS_SETGET_STACK_FUNCS(super_csum_unit, struct btrfs_super_block,
-+			 csum_unit, 32);
- 
- /* struct btrfs_file_extent_item */
- BTRFS_SETGET_STACK_FUNCS(stack_file_extent_type, struct btrfs_file_extent_item,
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index e2234f1e4621..9466e5a96703 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -2537,6 +2537,19 @@ int btrfs_validate_super(const struct btrfs_fs_info *fs_info,
- 		return -EINVAL;
- 	}
- 
-+	if (btrfs_super_incompat_flags(sb) & BTRFS_FEATURE_INCOMPAT_CSUM_UNIT) {
-+		const u32 csum_unit = btrfs_super_csum_unit(sb);
-+
-+		if (unlikely(!is_power_of_2(csum_unit) ||
-+			     csum_unit < BTRFS_MIN_BLOCKSIZE ||
-+			     csum_unit >= sectorsize)) {
-+			btrfs_err(fs_info,
-+				  "invalid csum_unit %u for sectorsize %u",
-+				  csum_unit, sectorsize);
-+			return -EINVAL;
-+		}
-+	}
-+
- 	/* Root alignment check */
- 	if (unlikely(!IS_ALIGNED(btrfs_super_root(sb), sectorsize))) {
- 		btrfs_err(fs_info, "tree_root block unaligned: %llu",
-@@ -3536,8 +3549,11 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
- 	fs_info->nodesize_bits = ilog2(nodesize);
- 	fs_info->sectorsize = sectorsize;
- 	fs_info->sectorsize_bits = ilog2(sectorsize);
--	fs_info->csum_unit = sectorsize;
--	fs_info->csum_unit_bits = ilog2(sectorsize);
-+	if (btrfs_fs_incompat(fs_info, CSUM_UNIT))
-+		fs_info->csum_unit = btrfs_super_csum_unit(disk_super);
-+	else
-+		fs_info->csum_unit = sectorsize;
-+	fs_info->csum_unit_bits = ilog2(fs_info->csum_unit);
- 	fs_info->block_min_order = ilog2(round_up(sectorsize, PAGE_SIZE) >> PAGE_SHIFT);
- 	/*
- 	 * For HIGHMEM, a large folio cannot be mapped in one go, breaking a lot
-diff --git a/fs/btrfs/fs.h b/fs/btrfs/fs.h
-index 2be634a63c77..a5b201f30fbe 100644
---- a/fs/btrfs/fs.h
-+++ b/fs/btrfs/fs.h
-@@ -327,7 +327,8 @@ enum {
- 	(BTRFS_FEATURE_INCOMPAT_SUPP_STABLE |	\
- 	 BTRFS_FEATURE_INCOMPAT_RAID_STRIPE_TREE | \
- 	 BTRFS_FEATURE_INCOMPAT_EXTENT_TREE_V2 | \
--	 BTRFS_FEATURE_INCOMPAT_REMAP_TREE)
-+	 BTRFS_FEATURE_INCOMPAT_REMAP_TREE |	\
-+	 BTRFS_FEATURE_INCOMPAT_CSUM_UNIT)
- 
- #else
- 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 1a5c404b5794..124e4f8250ce 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -2818,6 +2818,11 @@ static long btrfs_ioctl_fs_info(const struct btrfs_fs_info *fs_info,
- 		fi_args->flags |= BTRFS_FS_INFO_FLAG_METADATA_UUID;
- 	}
- 
-+	if (flags_in & BTRFS_FS_INFO_FLAG_CSUM_UNIT) {
-+		fi_args->csum_unit = fs_info->csum_unit;
-+		fi_args->flags |= BTRFS_FS_INFO_FLAG_CSUM_UNIT;
-+	}
-+
- 	if (copy_to_user(arg, fi_args, sizeof(*fi_args)))
- 		return -EFAULT;
- 
-@@ -5371,8 +5376,11 @@ static int btrfs_ioctl_get_csums(struct file *file, void __user *argp)
- 		return -EINVAL;
- 	if (args.offset + args.length < args.offset)
- 		return -EOVERFLOW;
--	if (args.flags != 0)
-+	if (args.flags & ~BTRFS_GET_CSUMS_FLAG_CSUM_UNIT)
- 		return -EINVAL;
-+	if (btrfs_fs_incompat(fs_info, CSUM_UNIT) &&
-+	    !(args.flags & BTRFS_GET_CSUMS_FLAG_CSUM_UNIT))
-+		return -EOPNOTSUPP;
- 	if (args.buf_size < sizeof(struct btrfs_ioctl_get_csums_entry))
- 		return -EINVAL;
- 
-diff --git a/fs/btrfs/sysfs.c b/fs/btrfs/sysfs.c
-index 6903eb6b37a4..f8cd30b6730c 100644
---- a/fs/btrfs/sysfs.c
-+++ b/fs/btrfs/sysfs.c
-@@ -188,6 +188,8 @@ BTRFS_FEAT_ATTR_INCOMPAT(extent_tree_v2, EXTENT_TREE_V2);
- BTRFS_FEAT_ATTR_INCOMPAT(raid_stripe_tree, RAID_STRIPE_TREE);
- /* Remove once support for remap tree is feature complete. */
- BTRFS_FEAT_ATTR_INCOMPAT(remap_tree, REMAP_TREE);
-+/* Remove once support for csum unit is feature complete. */
-+BTRFS_FEAT_ATTR_INCOMPAT(csum_unit, CSUM_UNIT);
- #endif
- #ifdef CONFIG_FS_VERITY
- BTRFS_FEAT_ATTR_COMPAT_RO(verity, VERITY);
-@@ -221,6 +223,7 @@ static struct attribute *btrfs_supported_feature_attrs[] = {
- 	BTRFS_FEAT_ATTR_PTR(extent_tree_v2),
- 	BTRFS_FEAT_ATTR_PTR(raid_stripe_tree),
- 	BTRFS_FEAT_ATTR_PTR(remap_tree),
-+	BTRFS_FEAT_ATTR_PTR(csum_unit),
- #endif
- #ifdef CONFIG_FS_VERITY
- 	BTRFS_FEAT_ATTR_PTR(verity),
-@@ -1030,6 +1033,16 @@ static ssize_t btrfs_sectorsize_show(struct kobject *kobj,
- 
- BTRFS_ATTR(, sectorsize, btrfs_sectorsize_show);
- 
-+static ssize_t btrfs_csum_unit_show(struct kobject *kobj,
-+				    struct kobj_attribute *a, char *buf)
-+{
-+	struct btrfs_fs_info *fs_info = to_fs_info(kobj);
-+
-+	return sysfs_emit(buf, "%u\n", fs_info->csum_unit);
-+}
-+
-+BTRFS_ATTR(, csum_unit, btrfs_csum_unit_show);
-+
- static ssize_t btrfs_commit_stats_show(struct kobject *kobj,
- 				       struct kobj_attribute *a, char *buf)
- {
-@@ -1440,6 +1453,7 @@ static const struct attribute *btrfs_attrs[] = {
- 	 */
- 	BTRFS_ATTR_PTR(, nodesize),
- 	BTRFS_ATTR_PTR(, sectorsize),
-+	BTRFS_ATTR_PTR(, csum_unit),
- 	BTRFS_ATTR_PTR(, clone_alignment),
- 	BTRFS_ATTR_PTR(, quota_override),
- 	BTRFS_ATTR_PTR(, metadata_uuid),
-diff --git a/include/uapi/linux/btrfs.h b/include/uapi/linux/btrfs.h
-index b6f196bfa600..d84bfd931544 100644
---- a/include/uapi/linux/btrfs.h
-+++ b/include/uapi/linux/btrfs.h
-@@ -272,6 +272,8 @@ struct btrfs_ioctl_dev_info_args {
- #define BTRFS_FS_INFO_FLAG_GENERATION			(1 << 1)
- /* Request information about filesystem metadata UUID */
- #define BTRFS_FS_INFO_FLAG_METADATA_UUID		(1 << 2)
-+/* Request information about filesystem csum unit size */
-+#define BTRFS_FS_INFO_FLAG_CSUM_UNIT			(1 << 3)
- 
- struct btrfs_ioctl_fs_info_args {
- 	__u64 max_id;				/* out */
-@@ -286,7 +288,8 @@ struct btrfs_ioctl_fs_info_args {
- 	__u64 flags;				/* in/out */
- 	__u64 generation;			/* out */
- 	__u8 metadata_uuid[BTRFS_FSID_SIZE];	/* out */
--	__u8 reserved[944];			/* pad to 1k */
-+	__u32 csum_unit;			/* out */
-+	__u8 reserved[940];			/* pad to 1k */
- };
- 
- /*
-@@ -338,6 +341,13 @@ struct btrfs_ioctl_fs_info_args {
- #define BTRFS_FEATURE_INCOMPAT_SIMPLE_QUOTA	(1ULL << 16)
- #define BTRFS_FEATURE_INCOMPAT_REMAP_TREE	(1ULL << 17)
- 
-+/*
-+ * Data checksums are computed at a smaller granularity (csum_unit) than
-+ * sectorsize.  The csum_unit size is stored in the super block and must be a
-+ * power of 2 in [BTRFS_MIN_BLOCKSIZE, sectorsize).
-+ */
-+#define BTRFS_FEATURE_INCOMPAT_CSUM_UNIT	(1ULL << 18)
-+
- struct btrfs_ioctl_feature_flags {
- 	__u64 compat_flags;
- 	__u64 compat_ro_flags;
-@@ -1129,6 +1139,9 @@ struct btrfs_ioctl_get_csums_entry {
- 	__u32 reserved;
- };
- 
-+/* Input flags for struct btrfs_ioctl_get_csums_args::flags. */
-+#define BTRFS_GET_CSUMS_FLAG_CSUM_UNIT			(1ULL << 0)
-+
- struct btrfs_ioctl_get_csums_args {
- 	/* In/out: file offset in bytes. */
- 	__u64 offset;
-@@ -1136,7 +1149,7 @@ struct btrfs_ioctl_get_csums_args {
- 	__u64 length;
- 	/* In/out: buffer capacity / bytes written. */
- 	__u64 buf_size;
--	/* In: flags, must be 0 for now. */
-+	/* In: flags, see BTRFS_GET_CSUMS_FLAG_*. */
- 	__u64 flags;
- 	/* Out: entries of type btrfs_ioctl_get_csums_entry + csum data */
- 	__u8 buf[];
-diff --git a/include/uapi/linux/btrfs_tree.h b/include/uapi/linux/btrfs_tree.h
-index 28229a19ee24..b14cd06e02a4 100644
---- a/include/uapi/linux/btrfs_tree.h
-+++ b/include/uapi/linux/btrfs_tree.h
-@@ -724,9 +724,10 @@ struct btrfs_super_block {
- 	__le64 remap_root;
- 	__le64 remap_root_generation;
- 	__u8 remap_root_level;
-+	__le32 csum_unit;
- 
- 	/* Future expansion */
--	__u8 reserved[199];
-+	__u8 reserved[195];
- 	__u8 sys_chunk_array[BTRFS_SYSTEM_CHUNK_ARRAY_SIZE];
- 	struct btrfs_root_backup super_roots[BTRFS_NUM_BACKUP_ROOTS];
- 
--- 
-2.98.0
-
+Thanks,
+Umer

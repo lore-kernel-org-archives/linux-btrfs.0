@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798491950;
-	b=EVIRu8GYtH9KbR8qtXqq8rXXRCiLlzI0fXm+PBSVPuYx03jjXWX/9ekE0uYH0TDycCQT
-	 5Fxx7ATrLq1AYv4Rai1EL6/BBN9VOqnDH19I3VbSZygmi2dcZftLpwotfRqr2WtGeqlBM
-	 jyT1iitI+tbC9t3wWDo41rN5ZmriSaarnZm/Xtytnwy+CDsK0k+6d0blaKU46vJ+vxw6S
-	 kcia9xyJORDFLGeF2YpUj3K/7tpiUfq68orulB7nGoZv/RnPRt9dGpZiOAURdvrU9keQQ
-	 uQNZ3Hi+UtgOi7VYgTacT83BHLo+srKjHPGhiiRGsh57mjnSW7XHQ3qniikioZ9aywg==
+	t=1798491994;
+	b=rnxk9oWsQIv2wM9iUOWS1fELXMvJSxlRbbcmq3FCh/rOFvg9WSGb4Z021qEn86y6nCHf
+	 zIgeAtrZWlw/GzY14f+sR/eufdD/89kz6FEncPGxumFd0lCpiKAGmwH5CSF5xDQjvu562
+	 dXKS+Jz0x4I4Nvls+QKYO6C6AesTWLBwceRm4gcfloIeAcJK0+LaV9TPWMlbDKvznfR2s
+	 czPmapLYHH7/I6p0cyFvqcrUUTM331P2+xSkozNdx/MO/ElFXPsDpDilGOPXWcqRMsxa2
+	 TEqhsZvkWMTyp1FnwH3UD8ClD0BFM8b0NvajXfW8peDwvY1gyYh5dp8FXgFMnzpAh0g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=loJfYCsHJPrsOI/eDFFIE7Elh8u4hGcCJST/63Xz32Q=;
-	b=FKnSN+JXTsu/wPDDEBTqwlQGpOLIaeKuucjED4DgOJETH1Y2lLhGetZbYTpHIXE8ygIq
-	 HJEgZnufoXxR4Q69tJcWMTQQaRFcH8+jtg9lFgUGO3URXYBqTRWhG5M7D03n9LEt1T2ps
-	 jyOqal4UKIuZTJHcSDSToH/G/hlZWgf1LowZEkycJT0or0ub12WQuP5XNotAJbdibykNe
-	 feFHxJrKRoslYH3Ln3yG8FGsNoDG/tAMsElkcZasyXSKpKVUixnLE9JHtzEngM4zhtX5m
-	 Fe7nYeUrAxlekXd2k1VOW1cLybnQQTmzAX9Xq6wgYFm89EUzc5pYoRrJU+L6Ptr6jLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491994;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
+	b=0yX10QQdavcGG4auQd+/+D9IM/Wqrr+bw1h0cbvL/V+CWilEedQeWky7SQt/zyxly0rN
+	 0IXI0iiXizzwcGyzRk7WZEkfG85zkPKTXCUViLikPZDk7wZbDqMVW+o35m+2euZKDuEtD
+	 6kdln84PxOi5XwTmeBs1Pu3z4dZM0O0rx6BsK2SzISEFV+jVoc+QW9fQpYOiPOge0tRE6
+	 Xtfe752zu7TfHW+AaaaUxqU5mwHBCKVK5YuRQHX8Nl+EDkvpTiHDFMTbC94bvh4nHSq5r
+	 xmwFxt07BAyLxeQWXkGy/WgO2wXd96W/wZp5EFdUAxoBjMHHqDJPIB/sAzMnZ3pLCWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=am18S58M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj056y1W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF310606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 21:06:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj056y1W
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798491994;
+	b=c6M1YGu2fgd2SqaDBsa7WTFNCJyNObKAsth0ZB/J7HdzX9fbdjiEaA3Ht7ND3S02GSw0
+	 6ungeskPi52OQ2T/EG2p4/OP5weudw+NtPiLPA2nQZYF/qSayqVa8Rv68wIz46aVCGeix
+	 81FYZ+r1hVjDw+O1GhVQyuZyDdvjsLBYbGNP5hk6cOa4qj1bHtutQuMExdonOCf+fq1Mb
+	 fBTQd1luS9CGOJM2MJ5Gwvf1s0YRGX/wxz9NAe2jAdG0LAYzWI/ADPRKvdWblf9N9Ct2n
+	 ybjosvFkfHzwrQhvw7p7NFuLeN/JpLBgA/CVA34inFG+eGBbOBDf7vUasohPC4iO4NA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798491994;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
+	b=aL7yQR6ZZgPq8pJZOK4UusclYnETTX3Ce/+rf+ZbArhu9NWBY/lug1+1LMpIMMhEySPI
+	 azYjeqoC90hWXKonczWALvgGMWC65qCp7SFf9pN/Tbz+3+yE82EfE8+p+e7Iz884Agsxz
+	 cKTgbEg6fzYARdSGkI4haa7WenXP+QXrh4X9ajKdfaXE7Wn4oK/Euop9BPMStvO57JUw5
+	 JfGqBZMUG4hQdRD1rhILbMRd0wWyo+vd6kCOkA1jklacvxP5G/0OXOUX5di0aKnbr54f2
+	 vDnCzrGzNhZZqmZuCge190DOgimbYAop5Sw7lmiF2rr3dr/ElINtwFD/2FTWsx/8vBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF503606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 21:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF503606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=am18S58M
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f1c65634c3so1996813e0c.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 13:05:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798491948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=myOsVDyODP5K/394q5hYsTjzPDfjPFoppO7CBIZdyLK/okhDitqnRX6+4A2kP27omG
-         B1zw25VYEzB9AgAk8RE25EMC6nZNWfH5W+jlGh4alN8ycsElQjBzUeVQ1cZf2Oyc5Oz1
-         aHXVcKqQWZQBNokUaMd/0g92oy5l9909wRmY4Y0rTK9+gq45gEx5D2tdepgdPB9EC7zK
-         Yx6DKQcy4+pW35lE3GRet7Ap/vL4jrnMywnqgEFy6V8SXMxLeWnbn6m4bc+j8/9OiM0R
-         odaBiPbWMx5JEvZs8JDOGKEvqM9eeBJxnvRofr96JjdagD8lJFTBG1eEHoFrk3PWZWTs
-         xUOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=loJfYCsHJPrsOI/eDFFIE7Elh8u4hGcCJST/63Xz32Q=;
-        fh=tCN+0L/LW7NuIY/Xtzp++lrPeZwhyr8T+idOOomUWQk=;
-        b=OZLKEcfcAgS5H76EE0ZGajHKi7UbQxvvy0SEu9hD7V96ayomWLi1jmUh3SMDh6Qnxj
-         slpaGLkC5CVFHpOujs36x9SKZ8S5cEmbwFkFfCHd4xbhO7SfKe5wF3J9IRilzYC4YGdE
-         f1UX6KqHVvruS4rEO9x4hjJKY9f6KG28Kdf01HRzbB+x326HsSXn86Ovg3nNLmDG9Kan
-         SEfNG0W0iWd2+ozYymY2PgXTV4p5xdZwvSxWMZFtJ3bWdSNpnjkDv50F2XBW9JYspIkL
-         iBVdZeW5vQHsx3CQu/XqEQX7SrFw2a6x5R33V0ePIfsqLTYXkG2sbFJTLrqayTBgQrUS
-         C95g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491948; x=1799096748; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=loJfYCsHJPrsOI/eDFFIE7Elh8u4hGcCJST/63Xz32Q=;
-        b=am18S58M3hV9JiwQ/XpCuUgCWd3B+1cGLR7bppSuwrxPw6j0E5CTkU0AgE0rbDahx6
-         0Dohx7nJCEaE85tywIb4Eo5z9QA4pFa0fLo5dRpIrORzawdxQKnEfd3Wx5X1H7FVsp4R
-         nEXv/eG+oJaa2nJ99dJ7n0ChdTTZy9CBalhLlUwWRMFhcLNRscc7YfGVo0pl9jkmiVxv
-         4rhSca8jkbaZH65GURPyPDLiDQTt99yQj4qFl5CrWsiwoFeilHOpYqm7D9aqVMjR6AEi
-         hHqjpWP3FIt7mFJpqme/0TtzTHBq2MyR7DGaJ1IYA/BdvciO7clIoN7fFGKE2S0VWxEH
-         NTFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491948; x=1799096748;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=loJfYCsHJPrsOI/eDFFIE7Elh8u4hGcCJST/63Xz32Q=;
-        b=LBV5L5SZsFp7dr1HcP3A2kUHpBEFfdk2YKdJcjbhnK5MSQLgEQGxWtQJiIy9CZBGgD
-         E33W6XcaPSsFf81W7JCyRgA5WUjohlwEY2xiw6eqR9DJXvsVRnvN5c9Hnq3YMMx4gCU6
-         NFREyGB20YZJ8n5ZYAWMgkvxEz0FlP3qR2eC41B2EYIFufblzx31X8ffqNcYyKTflPo+
-         z43i+Z0/mDZGmouCjYEnDN06VOn98rZFpAw31EWd2/vuduhlFm1MM6L0f3Hs6LWVaabU
-         UhZibmvlg+RBh/CMnZTKazMSQ/jSuasmXp2KOpOK8K17BAUNIWHsqtrgxpxwQiYdGeY1
-         Ljbw==
-X-Forwarded-Encrypted: i=1; AL+hErGD5LpqbVvOgx960ceYKCOw/+AbGmMXnPrJf3xQN+n3Unamjqa7CFWQTt+GxRbn47N9Dw872roZpA3xHw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJg5b1jmWAbwSfUfKyPZdnv62rGrvdkoPs0Uurj5wvHbe5EE0j
-	dkA61PnLijul03sIBPw+6+djkwytNROtE6Ugc4uk4eMIcfMiSB/mIkk0gkl9CIo3i94GoPiBTI0
-	OQiRZpWHcU9Q3pNy2Rm33zuQ3A8tnmuAha8Mk
-X-Gm-Gg: AZFdTZeZGPoSFeleytx5Wq98a48NP4a7XZ85BdvAZkYaFe5Dxz9BS1qUxLar1Njn9jD
-	/UdbVbVBDH6Kr4n9qbWojx4qsMmllIrn9cb0JsVctwur+fwu2EFm+0syqrfCVkqyf0YavsFRSiF
-	zDe5TuTw90RgC7/IFkWPhOuSNJ6ULO4IUhWv7OIDTy4k8iPQqiPMw9FlMF4IYJTvbf3SdsoEitM
-	WbAmTgCNLXOQnGflY9GfDRdcFnVT+zbG5sTo28OCb0L4SM7GZazwE5gkcIqxIunsnt9kxfVM1/p
-	DJZw1/k9NZogae2Cf9OvnjbPCzUixQBSi5E24jgR6XDpecfDuZIwd5+wO17jlJ7CX5/hZRGTczu
-	a73tOSRDejbJBnETOEfP47V5qnDlmH1AcqDE6uYfJV+W+J/EzTuLYc4cyN01KNBSK/fVgwAadUI
-	y0dFoNZfCkG1EWUks+cS4jN/qs49H4di9hXq96sX9sTLVgQBnYx3yowK/V1UdBQzO3bYtDhhQpN
-	yNj4BvY8LDKC/rLHMmWSZdQo+nLje821QtkwvapbdZLejc=
-X-Received: by 2002:a05:6123:2c7:b0:5ea:e196:272d with SMTP id
- 71dfb90a1353d-5f1f4b88eebmr5539104e0c.6.1798491948465; Mon, 28 Dec 2026
- 13:05:48 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 21:05:48 +0000
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 22:05:38 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id CD11C1F000D9;
+	Mon, 28 Dec 2026 21:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491994;
+	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Qj056y1WlA0g4WnsmPx7ro5REsQ+z3GaLTlYF156/DzuDQGgOglxWIBQZrFlftGPz
+	 Ep4GD49cC7YzsHAWOd7ZKkIh/7lSRB4xKIhNl15Ts8zr3iUuPynMBjpmv0UqBgpf9Y
+	 CIM4CcGt/xCreXq2L7JTlS1ocuRUFVH34JSUzMjK979cTLhWzq1WYXAYCDRLqjXW62
+	 kiT+LmK+rs2IVnwAh8CPlvKczmxEAJ7UiQo+mXEtz8kaE/3kpFh3ywziWzMRXqgI10
+	 f/fPINdh+saunz+/gpAia5yv8XCS/7sc6HXxhpn2wynVqBW2JT4aLaBUGZwS6JBCuq
+	 sJgObz64Rue0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5AFB858485;
+	Mon, 28 Dec 2026 21:06:33 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Subject: [PATCH v3 0/4] btrfs: speed up defrag of files with many extents
+Date: Mon, 28 Dec 2026 22:06:25 +0100
+Message-Id: <20261228-perf-btrfs-defrag-series-v3-0-3e1332ffd9fa@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -109,31 +83,88 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 22:05:31 +0100
-In-Reply-To: <b50a32fd-801c-44d8-8e8b-c7ffc506ab81@suse.com>
-References: <20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com>
- <20261221-perf-btrfs-defrag-series-v2-3-af971d47c46c@gmail.com> <b50a32fd-801c-44d8-8e8b-c7ffc506ab81@suse.com>
-From: Peder Bergan <peder.bergan@gmail.com>
-Date: Mon, 28 Dec 2026 21:05:48 +0000
-X-Gm-Features: Aa3M54qioX1JgTWjggP8azjAz3g4tOUnujsQYXQZBpYkPDBI1svrzR57U7uAuPM
-Message-ID: <CAKHwh-Etsuk_2EsvjZNR16Sitq3s67a1snHUzx4D9=OiYXAcqQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/4] btrfs: defrag: skip readahead until the first page
- cache gap
-To: Qu Wenruo <wqu@suse.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFHPMmsC/33Oyw7CIBAF0F8xrB0tiJK68j+MCx5Di+krUInG9
+ N8F66IudHknd07ukwT0DgM5rp7EY3TB9V0Ku/WK6Fp2FYIzKRNWsANltIQBvQU1ehvAoPWyglk
+ AywUrGRacG0XS++DRuvubPl/mHG7qinrMXm4oGRCUl52u82nsfZSNCdsvPZdyuXYhFR7voZFm9
+ LOJFb83RQoFKKuE2qPQ5R5PVStds9F9S/KmyJYQ/QOxBElbCmq40Pygl9A0TS+H0TEySAEAAA=
+ =
+X-Change-ID: 20261219-perf-btrfs-defrag-series-f47292e044db
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>, Qu Wenruo <wqu@suse.com>, 
+ linux-btrfs@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798491992; l=2495;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=+Jjheqx1UHt5hzN7V7CLYxJ2s05CGlgulaE60S8y8Q8=;
+ b=ZDcrWAFZ6LkOZxIUtOqcS7rVJh5qkgRnkD2x2qTJJHuyhsWSqlKZ0KkHLvRGret1S++/WXHz1
+ zi05vEIcBncA7wev7uuop2phINyvtUbC9igg0MRSMenPx5KQfPkXVTU
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
 
-Thanks for pointing me to Sashiko. I reproduced the problem with
-successive 256 KiB ranges on a cold 32 MiB file. In v2, readahead
-from one command made the next range look cached. Only 13 of 128
-commands reached page_cache_sync_ra().
+The first two patches avoid repeated extent lookups when selecting
+defrag targets. Patch 3 skips overlapping readahead windows on
+cached data. Patch 4 checks for ordered extents once per target
+when all its folios are ready.
 
-In v3 I only check the cache for user requests starting at offset
-zero with readahead enabled. All 128 requests now reach
-page_cache_sync_ra(), both with the file kept open and with a fresh
-open for each range. Defragging the cached file in one go still
-calls it just once.
+In v2, readahead from one defrag ioctl could make the next range
+look cached. With a 4 MiB readahead limit on a cold 32 MiB file,
+only 13 of 128 successive 256 KiB requests reached page_cache_sync_ra().
+In v3 all 128 did, as before patch 3. A single whole-file ioctl on
+the cached file still triggered just one readahead call and no
+block requests.
 
-Thanks,
-Peder
+I timed whole-file defrag in v2, excluding fsync. The table shows
+the geometric mean of 12 per-boot medians for each extent size.
+
+                        Before patch 3    After patch 3
+  Cached,  4 KiB             2.58 ms          1.69 ms
+  Cached, 64 KiB             1.98 ms          1.06 ms
+  Cold,    4 KiB            21.65 ms         21.30 ms
+  Cold,   64 KiB             9.24 ms          9.40 ms
+
+---
+Changes in v3:
+- Separate inline extent conversion from target extension in patch 1.
+- Move the extent map comment to the lookup in patch 2.
+- Skip the cache probe for nonzero offsets and disabled readahead
+  in patch 3.
+- Link to v2: https://patch.msgid.link/20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com
+
+Changes in v2:
+- Restore the early jump for compression in patch 1 and adapt the
+  lookahead in patch 2 to the revised control flow.
+- Use filemap_get_folio() in patch 3 and include timings against
+  its parent.
+- Explain the effect of large folios in patch 4 and include lookup
+  counts for folios from 4 KiB to 2 MiB.
+- Repeat the benchmarks on the revised series.
+
+Thanks to Qu Wenruo for the review and the large folio test case.
+
+Link to v1: https://patch.msgid.link/20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com
+
+---
+Peder Bergan (4):
+      btrfs: defrag: skip the next extent lookup when extending a target
+      btrfs: defrag: reuse the extent map from the lookahead
+      btrfs: defrag: skip readahead until the first page cache gap
+      btrfs: defrag: check ordered extents once for ready folios
+
+ fs/btrfs/defrag.c | 231 ++++++++++++++++++++++++++++++++++--------------------
+ 1 file changed, 147 insertions(+), 84 deletions(-)
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261219-perf-btrfs-defrag-series-f47292e044db
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+

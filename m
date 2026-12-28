@@ -1,87 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447595;
-	b=oZZvfMzvIOIewI7a4n1sDocXchjIJbJvlsDkcRBr4Mkjq36LCzgOlmeaOTxIfnEAXh/s
-	 bAgUYVweFD9vQQgpwX0mi6eNC+UcxLANHoBXccDNvjT7mcKUynRJE5G4Zl8Um3wvrWUhQ
-	 MnVsBQBq6h8w08s6WDVGaHjWF4H65BmQptFrkyVvE4o5VFsepGu5exxu1034fBafxTq+8
-	 zmGQ00UwnNutm/uVn35rcxVIB4bey5K8D4lpk/7/IpOmfxv+guyr3fSf1jZBdoTJYQlUP
-	 UlMMvG67R1ilIUCQgllQ6krqlX4lfBfpnDnI0HpC8vB4yFC2xm7TmLDH4dGQH/GIRPw==
+	t=1798448585;
+	b=1NNL/0J1+cjGMLKFY8HnRtGUQs5lk2pp+VgbEPICoBiaE/vFHrTj4x6KGH6Eb+qlExzw
+	 O5IF5QUWuXJNRiiX7NFKq3Wk7e3tniWt9SPgs4jSG/9uys1nmRhaFEgVUNO6V5CRtgENb
+	 vej0etAGo5KjSggNxeghHCthxoTRXy7Nd+nUegK0Y1gZ9cwFKb7/51gK+XLC3bXSzH/PO
+	 cbWguZwMMnlGZSaZQ+OWTIBlL23/g23KMGy0x3hhHHlUIhVDTfWpSWZ7rpJVintXrg38X
+	 SDDlOXa8NihTXkhdDIKzpR+XEQcgWjqs3TvIEJhOZgyjkLLLt6W+MKuYcBCtKD1wj+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447595;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OUyV48BTCB6KcVZVc/BFAC7d53lvcpUfSBKoX0GBa5Q=;
-	b=g2CXfmCVjKbnJm9v5RLbea0DpFJJWJGpLfHuVQYgx7XqS2vh2jk7mpNMktug+A235dKz
-	 oF6B5jMXo5XN60EVd3BsMuOsPH6VRw6WDTx7046G2wQ1Ogv9f6AYfuxUm7QdNM53IrCap
-	 4H8a4ofF6dvMZZ5wtSccNnEj85SlM4dmysvnJqLLU6ALxQ/URgAhdIV4HAsRxTmNiApAh
-	 3agCET9yq6E0e0S5DJjE3S2NvSsvnc5rqmk9JKTtcnkTmP3RS1zP6k2V031fz4T7DxbId
-	 bGUVK4n6gW4EKcHBGYj79MNUlvqPROlgHyhQgt2tnAxPuinvB8NfaZ8JfKDPY0A4Q1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448585;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=K4WFzRvmgemLkXt5QsAnBoulcTJEnDfH9fkrw4bMnvo=;
+	b=NQnn2OVQSf1DA3YLiE4u2J+afPrnPQWLOLc9TriVxysBr/uTaxHn5G4KSFKcxJ8eAQax
+	 Z1v6C81msGpjbRee3Flt80izPKxLpO0KRMgO5p+Ygo0XC8rL5pbwbCf6FZSD5QeLhyZbh
+	 aPqArBZZ6MaUAvPOEIIPetNnJUFniVcdJl47liFxuqSvDlCv7d3OgxFiowusDHvWTDfCs
+	 OZKHHp3b5nPIYYSl4Zx011Mj/j33Esgiof57MeW6K+mlcLbxIVBhrN/G518ebVbiW2XnG
+	 EdBvQiPa2a9jRSpE0bNZooYKINmYEPhf9+SEd3kQpMfTTwtfQchw5isGuTaN4p3GDXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HmkiIfhA;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QO+fxiuX;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Lyr6FXmO;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D16606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 08:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D16606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834CC606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834CC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HmkiIfhA
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so47368255e9.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 00:46:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798447594; x=1799052394; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OUyV48BTCB6KcVZVc/BFAC7d53lvcpUfSBKoX0GBa5Q=;
-        b=HmkiIfhA7+PszlecIRbkjUrLdTjk1HvjDZ9byPgWjBt++nmWB8pb+1U2CPGGQ2iQms
-         ebWLN2/QTI7Xq1vWORN3rDAX5mWsHxQOODM8a8n89ToWvdLJo1YVjIL6A/gMzIpOJHCt
-         fp7P9K1jXgCfrj0O7KnK1a5URG6VSGmOKxxwjpyR/fjFRwkiqEf8ZV7jbGxrEVxWICne
-         PaxJUahZZTAIBMNpbppZssBR/iutqlsi7Z2bRfD7gTAXDQjH0Co+FOSZpjkE5gi7Mwmn
-         iQuK/gA5dS8/0hIoT1GGSwor8IjVhakfBQucaMEt0bbANdni8ty/QRyAvLjE3+VimZMO
-         elZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447594; x=1799052394;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OUyV48BTCB6KcVZVc/BFAC7d53lvcpUfSBKoX0GBa5Q=;
-        b=E4z2dnZ2Gj6k4DITupZYDtqmjPpgithwxbl7E6RhfeRgA9HcB2n1/UnMdN22QzNcMU
-         xyjjVa8qrvLJzMxD5dgLBMj9FVm8+MZLi2kxkRhwQsCb9PQBvo4gAeLCa1JsWQCkrDRt
-         BPlvukdsArtd6bGfzSx0WOWYZw51glrQDflcyTHTz+ANZfrInlSbCpGW3huIrjGPdxTp
-         avIlO5qR70AVm9U/JFIv25iZgCvEFaDMcUyiN0w7mr76SQCbgIzitSZyj8JPu/wv9Wkg
-         kaYV9o3izlZjmlAyPVsuhI7cXOjCNStJYcn1Ighn30+nDwFdOhHvYBKxcoof/F51bf5b
-         dnLg==
-X-Gm-Message-State: AB4q+uF4yr+PiT6+OQwCXxrHWUvSpGd3QOcAOeCXuq6FIBKhkQeAmEYl
-	oF/06DAxd7fBEwg7Lrzp0UtcdhZlWwoecQnOxTCA3tD0ZzLOIfDAlYKU2+FBl/fzP1HBo3jXEtj
-	tv4xi4iBb1w==
-X-Gm-Gg: AZFdTZcpPgNPSYnNtlNeV82oc4sO3G//gRv+Vp2MqBsrPel5nCuS+dY5MJjen0JCVGT
-	9L6dNY9vz8kyfanhzKKSx2mhbHWXwLp0XOSgfoOv2Avy81i5uq+BbYzJM1Vhifd0C32C6bvkUZY
-	0ZmxMJorrte3gpeTjGg3biwiwKk52nL/8AYX/PAaqWxhcM55ZHklxQDgztPYwAjBHFiUtqyAXBe
-	Qhk36v1oTRw7b/5QbqFXc681Bew3L/nkzbwPolHLEXoMphRKM17xNChzQFSnnov8AZuMYk6Rt9w
-	qOCKlMwEYS0j6L1TzLf8GzUp/YKva53zLwxHYdxKyPyjTLhb9tws8ZymvwOpEZSDPOwSkKT1Xh1
-	7lnW/p8CG1U0nVJ6iLE9gfqdV63ZC3bCwt2LhPMTcMS3nnkgx3nYLV0rDXskIfL2Hp0c1quf0pS
-	wb4e57MLFUEsIjJrACnnvl3pcveOpPqrS28cWqFZD/9k7k2RFqlJVZt7SXfkvs2vuEJ9XWLgJRB
-	D5HAvsWM2qZXaGZscxJPp6sT4MHvicaoZZqx2WKFW6KZu9IbaawfWhonH2z0s54lViqPWYzUJG2
-	ic+6zS0Ly8T+l/c29v8bCLMHC1y/lCeiWea2RPKnSnQ=
-X-Received: by 2002:a05:600c:3e0e:b0:4bd:d23e:5aa3 with SMTP id 5b1f17b1804b1-4bdd23e5ed3mr290355705e9.15.1798447593679;
-        Mon, 28 Dec 2026 00:46:33 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm87332678c88.10.2026.12.28.00.46.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 00:46:32 -0800 (PST)
-Message-ID: <140f5c92-fb47-42bd-a288-05a703d7d9ca@suse.com>
-Date: Mon, 28 Dec 2026 19:16:28 +1030
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=QO+fxiuX;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Lyr6FXmO
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 30DB81FDD5
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:03:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798448582; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=K4WFzRvmgemLkXt5QsAnBoulcTJEnDfH9fkrw4bMnvo=;
+	b=QO+fxiuXOt8P6tZtbVZI1fosPsJIu3sd8207FuJk1YHbOGqDXQkLk2vz4vTF+SFc9xviAj
+	K9A4XaTUnzpiAmwkJl8Mbvt0aDX0++Zg3o6heGtjSFgGNlHSxeb6KStJgEFGmPJQzyuQG/
+	6ZGqAnwXPRhH7xPOgg8lDELyxquOCV8=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798448581; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=K4WFzRvmgemLkXt5QsAnBoulcTJEnDfH9fkrw4bMnvo=;
+	b=Lyr6FXmOQhr3Pdg/yHW02vai6Pi106knvfpKrMso+0AdxLUZqwlorZPWBHrCKlNkOiUUO5
+	SeUJeQ3UPp2j1EFCiUL5AS7dG2aAGENXh98iCGMOtFnlFEK282xfsldnaN40VZSzt+hnG1
+	8mDvnZ7qPoiuhAF3fm4mIha3xfSTwco=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 22075132EA
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:02:59 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 4/NJHMMlMmuJJgAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:02:59 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org
+Subject: [PATCH] btrfs: send: do not zero the page cache
+Date: Mon, 28 Dec 2026 19:32:41 +1030
+Message-ID: <ed2a78974140cbf33dd7730981efe0bea27ee79d.1798448548.git.wqu@suse.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -91,87 +84,180 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: About future RAID56 + replace/scrub patches
-To: Christoph Berliner <caberliner@gmail.com>,
- Torstein Eide <torsteine+linux@gmail.com>
-Cc: linux-btrfs@vger.kernel.org
-References: <1e70c733-ba0d-4051-b8ab-fd6d28419c24@gmail.com>
- <20261228083536.376545-1-caberliner@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261228083536.376545-1-caberliner@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-btrfs@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
+[FSTESTS FAILURE]
+If running btrfs with bs > ps, e.g. 16K sectorsize and 4K page size,
+several test cases have a random chance to fail:
 
+  FSTYP         -- btrfs
+  PLATFORM      -- Linux/x86_64 btrfs-vm 7.4.0-rc7-custom+ #161 SMP PREEMPT_DYNAMIC Mon Dec 28 18:22:02 ACDT 2026
+  MKFS_OPTIONS  -- -K -s 16k /dev/mapper/test-scratch1
+  MOUNT_OPTIONS -- /dev/mapper/test-scratch1 /mnt/scratch
 
-在 2026/12/28 19:05, Christoph Berliner 写道:
-> Hi Torstein, hi Qu,
-> 
-> sending 1, 4 and 7 separately sounds good to me.
-> 
-> I also have a prototype for the write hole, and the COW part is the same
-> idea: no new data in a full stripe that has live data. It has 12 patches with
-> about 2000 lines, and does not change the on-disk format. NOCOW and prealloc
-> writes are simply done as COW on RAID56, so there is no journal, but the
-> advantages of NOCOW are lost.
+  btrfs/007    2s ... [failed, exit status 1]- output mismatch
+      --- ~/xfstests/tests/btrfs/007.out	2022-05-11 11:25:30.729999998 +0930
+      +++ ~/xfstests/results//btrfs/007.out.bad	2026-12-28 18:23:43.021584962 +1030
+      @@ -1,3 +1,4 @@
+       QA output created by 007
+       *** test send / receive
+      -*** done
+      +failed: '~/xfstests/src/fssum -r /mnt/test/btrfs-test-007/base.fssum /mnt/scratch/base'
+      ...
+  Ran: btrfs/007
+  Failures: btrfs/007
+  Failed 1 of 1 tests
 
-Just no, my mental health is already damaged by the amount of your patches.
+And btrfs/025 fails reliably:
 
-I will just give up. And I believe Johannes won't be happy with this either.
+ btrfs/025    0s ... - output mismatch
+     --- ~/xfstests/tests/btrfs/025.out	2022-05-11 11:25:30.733333330 +0930
+     +++ ~/xfstests/results//btrfs/025.out.bad	2026-12-28 19:09:36.137656287 +1030
+     @@ -1,6 +1,6 @@
+      QA output created by 025
+      129b8eaee8d3c2bcad49bec596591cb3  SCRATCH_MNT/foo
+     -42b6369eae2a8725c1aacc0440e597aa  SCRATCH_MNT/mysnap1/foo
+     +bc4754890728db9bdaee27c41e51fecd  SCRATCH_MNT/mysnap1/foo
+      129b8eaee8d3c2bcad49bec596591cb3  SCRATCH_MNT/mysnap2/foo
+      42b6369eae2a8725c1aacc0440e597aa  SCRATCH_MNT/mysnap1/foo
+      129b8eaee8d3c2bcad49bec596591cb3  SCRATCH_MNT/mysnap2/foo
+     ...
 
-Just give human some room to breath.
+[CAUSE]
+Send will drop the page cache populated by itself, as there is very
+little chance the range will be utilized. It uses
+truncate_inode_pages_range() to drop the cache.
 
-> 
-> I could post it as an RFC when my tests are done. Qu, I understand that the
-> current RAID56 stays discouraged and that this will probably not be merged,
-> so it would only be for reference.
-> 
-> But RST and VSL have no release date yet, and until then there are existing
-> filesystems with RAID56. I think it is good to have the patches in public:
+For send_extent_data(), we only check if the @end is page aligned, then
+call truncate_inode_pages_range().
+But for bs > ps cases, the page aligned range may not be aligned to
+block size, so it will zero out the unaligned range inside the folio.
 
-No. I don't think so.
+Those zeroed ranges will stay uptodate, and will be returned to the user
+space, leading to the above fssum data mismatch of btrfs/007.
 
-> 
-> - for users who want to apply them to their own or an older kernel
-> - to keep the data safe until it is moved to a new filesystem, no matter
->    which format that will be
-> 
-> Torstein, maybe your journal can go on top of it, for users who need real
-> NOCOW? Then we do not have two versions of the same thing.
-> 
-> Would that be fine for you both?
+The same problem can happen on close_current_inode(), where the end
+range is only rounded up to PAGE_SIZE, causing the failure of btrfs/025.
 
-I won't participate in any future discussion anymore.
+[FIX]
+Use invalidate_mapping_pages() instead of truncate_inode_pages_range(),
+which never touches the content of the page cache, so it's way safer
+than truncate_inode_pages_range().
 
-This is the worst holiday season I have been. Just spare me.
+And replace the page size alignment with the minimal folio size
+alignment.
 
-> 
-> Thanks,
-> Christoph
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+This doesn't need a fixes tag, as this only affects bs > ps cases, which
+is still an experimental feature, not worth backporting.
+---
+ fs/btrfs/send.c | 38 ++++++++++++++++++++------------------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
+index 768d135c2f8c..7a2af2e8b1f5 100644
+--- a/fs/btrfs/send.c
++++ b/fs/btrfs/send.c
+@@ -5602,6 +5602,7 @@ static int send_extent_data(struct send_ctx *sctx, struct btrfs_path *path,
+ 			    const u64 offset, const u64 len)
+ {
+ 	const u64 end = offset + len;
++	const u32 min_folio_size = btrfs_min_folio_size(sctx->send_root->fs_info);
+ 	struct extent_buffer *leaf = path->nodes[0];
+ 	struct btrfs_file_extent_item *ei;
+ 	u64 read_size = max_send_read_size(sctx);
+@@ -5667,7 +5668,7 @@ static int send_extent_data(struct send_ctx *sctx, struct btrfs_path *path,
+ 		 * extent as well.
+ 		 */
+ 		sctx->clean_page_cache = (sctx->cur_inode->i_mapping->nrpages == 0);
+-		sctx->page_cache_clear_start = round_down(offset, PAGE_SIZE);
++		sctx->page_cache_clear_start = round_down(offset, min_folio_size);
+ 	}
+ 
+ 	while (sent < len) {
+@@ -5680,13 +5681,10 @@ static int send_extent_data(struct send_ctx *sctx, struct btrfs_path *path,
+ 		sent += size;
+ 	}
+ 
+-	if (sctx->clean_page_cache && PAGE_ALIGNED(end)) {
++	if (sctx->clean_page_cache && IS_ALIGNED(end, min_folio_size)) {
+ 		/*
+-		 * Always operate only on ranges that are a multiple of the page
+-		 * size. This is not only to prevent zeroing parts of a page in
+-		 * the case of subpage sector size, but also to guarantee we evict
+-		 * pages, as passing a range that is smaller than page size does
+-		 * not evict the respective page (only zeroes part of its content).
++		 * Use invalidate_mapping_pages() to avoid modifying the content
++		 * of the page cache.
+ 		 *
+ 		 * Always start from the end offset of the last range cleared.
+ 		 * This is because the readahead code may (and very often does)
+@@ -5699,14 +5697,14 @@ static int send_extent_data(struct send_ctx *sctx, struct btrfs_path *path,
+ 		 * may also trigger reads for pages of extent B. If we are doing
+ 		 * an incremental send and extent B has not changed between the
+ 		 * parent and send snapshots, some or all of its pages may end
+-		 * up being read and placed in the page cache. So when truncating
+-		 * the page cache we always start from the end offset of the
+-		 * previously processed extent up to the end of the current
+-		 * extent.
++		 * up being read and placed in the page cache. So when
++		 * invalidating the page cache we always start from the end
++		 * offset of the previously processed extent up to the end of
++		 * the current extent.
+ 		 */
+-		truncate_inode_pages_range(&sctx->cur_inode->i_data,
+-					   sctx->page_cache_clear_start,
+-					   end - 1);
++		invalidate_mapping_pages(sctx->cur_inode->i_mapping,
++					 sctx->page_cache_clear_start >> PAGE_SHIFT,
++					 (end - 1) >> PAGE_SHIFT);
+ 		sctx->page_cache_clear_start = end;
+ 	}
+ 
+@@ -6792,10 +6790,14 @@ static void close_current_inode(struct send_ctx *sctx)
+ 	 * because they haven't changed but we may have read some of their pages
+ 	 * through readahead, see the comments at send_extent_data().
+ 	 */
+-	if (sctx->clean_page_cache && sctx->page_cache_clear_start < i_size)
+-		truncate_inode_pages_range(&sctx->cur_inode->i_data,
+-					   sctx->page_cache_clear_start,
+-					   round_up(i_size, PAGE_SIZE) - 1);
++	if (sctx->clean_page_cache && sctx->page_cache_clear_start < i_size) {
++		const u32 min_folio_size =
++			btrfs_min_folio_size(inode_to_fs_info(sctx->cur_inode));
++
++		invalidate_mapping_pages(sctx->cur_inode->i_mapping,
++			sctx->page_cache_clear_start >> PAGE_SHIFT,
++			(round_up(i_size, min_folio_size) - 1) >> PAGE_SHIFT);
++	}
+ 
+ 	iput(sctx->cur_inode);
+ 	sctx->cur_inode = NULL;
+-- 
+2.98.0
 

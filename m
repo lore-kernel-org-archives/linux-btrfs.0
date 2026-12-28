@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485894;
-	b=GmPgMgDZFqXEWpC2T36FkVQKUjFlt/rkr4G2/nWvoCWgB2Z8dFt+a7PubFBDiVWtwSNx
-	 2gseYrBHR6edIrWVzTVepdUvUqsLogujWprq1Kv6s8JqKPaD5rE1WRFj1PWAvyCRKALF5
-	 kojvhTWQc34zekegetVNNRDhGX4fbWhMktNlDvOEM84jDeCQ0X4acVDGhx6bi9WBSku6V
-	 mOmiLGaq5GJKGyFbbSPejv0Qa4qWPJMh06mNkdMSMsNqxe/mk1vs3EO05hTa1p/eydh6g
-	 j45fPDWl90yvt2YMCzhWK8QlFhx4+mbivNwSjNVAFzeYF+bFH3qyMRfWzeAKaf4/acw==
+	t=1798485899;
+	b=jS/khY22UkhPAzLl+iGO8ecR7Ss7E1WKCTAt5lDPAo8G/+3NLewN+/b4+K/puK7YTZC/
+	 d2s7WFBoc9j7m+XoaWVrPkiBkAPfpjoUGYKRAVM1orL286vpphvR/nqYAiGLCiejupXSO
+	 8jEX4pCP8aKZMCrarNSD8hqmc38sck7YZtvR7AJzhKnHkX3I8pL0cs4NE0rsWr9biAnhW
+	 8x21EZ32I40gGWgH6S91fedkCJMaQ0yTE0nhkNJXuMGbHlJYnTYk1risxKKcXXboKNqjv
+	 3/FKzLkJD1R6TGeJK9QgWss1Iat1MQIH4DXZjT8MaoNVigXMTN29YGIoYtxknyWB0zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/Z6rVbA7P1JHHhWqbtsGPm7nGxnSldOkleNuIXRlDng=;
-	b=JGzEW5pI4PdOwyY5rjQJVTWLx8MrntpQ367ZTU2wYsy4F4Hs/dxLXqmBunlWWDEnJPoQ
-	 ATRLPSL2mHu/737Tow9XNenkgKPJ0Wugfe+JIQ+KwuF05L/W16plZ/f1sFf30fvTRxjVp
-	 UD33VWV9eCg6/YVtiPuO5ZYb8i2A2DwKosyIQd6ks6Xj6K2cEwUf7fwPx+05P4zocy4QM
-	 xJwktFLhZGPkYPh+c2ZylVrIV42widYG+qCh6PvItp4n5SuqS7jEWbZI5t+r5V6cri6H6
-	 Bt5PksFPpbV3xLGyI6prkddhTYmS9acnFDlp1dk5fORb+n/cjLOKZyBtZ813vTKvH4A==
+	bh=buhpnIIVi8nwsHM1ePfHcmxLdcr5x78rZRH5oEwKh4A=;
+	b=vM3cITCiwIrdsI7lOCoJNEW5cGVSxi4tSA++kRu37J9gB/xi7OR20/+5l4YrmcibhwBJ
+	 pe0gWWImK5HgkCkvaTLnVdYT4+R/qufXOMLxCGEXeq86iMEZP0VdU+5AgYs+Thipw6KU8
+	 FLyx+1Owr5rrv+xL3Nq2Ft39AvVILGyh1tUCeWUaDHpF7P7PcZEOadfoU8l8JLwA6S6+S
+	 WQpRosl0olaYJduKAMlnyxzN6MzxjMo1pobGVz9K/BR1R5I5W8Smw4I2l/g66I1xcgKYd
+	 EMEFf7+s024Qxv6xil/BDZle+FPXkKP15SJyZSnCGE0IZl6cQmtFd7ddNJ6W2jVREDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eF2i1I6V;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQFMM7V7;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62063606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 19:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62063606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D9A606A68C
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 19:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D9A606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eF2i1I6V
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-72fdbc0d8d6so1954585eaf.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 11:24:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQFMM7V7
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86649c36fa0so5146725a34.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 11:24:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798485893; x=1799090693; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798485897; x=1799090697; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Z6rVbA7P1JHHhWqbtsGPm7nGxnSldOkleNuIXRlDng=;
-        b=eF2i1I6VX/mtktlp4DiwSnerRjAiT+qI7YvtK1skelRtPZ3qI/DP+DFn6MQP2FTgKR
-         KiVihoe8LH1AvFWeJWqsX5f7Gsdd55uP0HUFmSAcXns7cn/CT2u5U8T8FagPOFpwYSjw
-         qcyWEugTS9bYZsPFkzudiPBfVVTpqdwJZGlYk1q+EaJGqaN5DeGkDPQuy/j2ASCFCbAS
-         zxKV9nwjr4w+CKpuiQKBrQwrgvz9C+kAS3f4AVoS15KtxW+DIn+twLDTfDhdzRYe0EIj
-         TBf9w7L08txrllmfG2MN/W2z+1fj306hwRXvxxevdxiKNyI+Qrdt5nTKgXdg86cetNdo
-         AWKA==
+        bh=buhpnIIVi8nwsHM1ePfHcmxLdcr5x78rZRH5oEwKh4A=;
+        b=pQFMM7V7cidqFy6/jQ5OrKceTSpTJ+HHFvHRjejF9X9Eyll8pYBlwro3nfpRYgnCRA
+         hfZEuzV4e6FSbEGGBauQVwFVO5ABvNftvXlJHAXbLji6uXbMxCH0/IkPURv2LEs2+wfa
+         y/f25peaG0SWG0MccB/7+Vir7yvdDYjw4d/86/zutnJtyfad+9lg7IjkPZBRKrsJbuJk
+         2+l634an+eeRnECq+DwTT4+plyVouk8+giVr7owgbJgXvau0UqcsZK+k5jM607aKwHRZ
+         TU91kklsAjSaXO8iZ3fTjQOlz7Yj2gIxZW+lPqky47auIwoQJQi5C08KrgXMu5lRAjI3
+         TrSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798485893; x=1799090693;
+        d=1e100.net; s=20260707; t=1798485897; x=1799090697;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/Z6rVbA7P1JHHhWqbtsGPm7nGxnSldOkleNuIXRlDng=;
-        b=IkSaGNhHLx08mzZqRjLXBI+R/U+eMiKHpwbA7FM98rRN8DWhX0lcJRdNbhQ7YoP7dC
-         VyyAtoS/exRVwRDl22GH9qMw6raBOvwz3I15H2m2HxZapC/8ccDAV9Oj2UXTh2EB0PAp
-         LqI/OQKpN0EFG3RcrgOpXBymAigTnp9yHGOmkUNuhwV0lqpMTlkp9O0nHIql5LBrOu3L
-         adXXjDIQqyY5pyW/76+DJbRCzsH8KJGLHmQ9DiR3vkhl6srKCQ32Nshz5Yz+6JTC7cag
-         quPgu6a4hF9FD79VNQCLBj2a+Am0A8/AGR9VILM4T6mqtxbu4C8112tMFNwAKQdzgV5x
-         pb2A==
-X-Gm-Message-State: AB4q+uFc3bMIVt6fDTnmIwizF4bHFoYKZvGQo8rqPX0P2PXbe10mMSjM
-	25Vfn5c5/zv+EnbLCmmRyttvaXlNXKAGdzTqnj7BpWnWE2qtPphbw06SrNBCrrt6YsjyOA==
-X-Gm-Gg: AZFdTZf3aRNU/kX+HtFtTQuHTm336uZNNUbxbyT3wZiQZ+MGZGiMOfxkKJxOfp2NZ93
-	ZWLJOv6I+FUS3PRbfQuAH9A75fAuTa8/oFZf1IF81Rkt78VrLVdna82xY4UGrxDheABeowuk7j2
-	QHfzTPN/WqH6ea+0rseN+NACjj6urEfGvMXu7Mr+VfoLyuaDk2CBjPs/oTBQd6oxVTjHCtnBcnM
-	dksn6x8W+hDBUPCXwncE4lBRvnAp6Usw7vw+EW8QaLVLAPD/VzLDKPVw2L0qXpdL45yCnz51yVy
-	bQkf5Hh+GVeBKAHGrHIt2XqnonvVIxgRBRvM/R5G7XUqi1pY542+QFa1tAtRTv83b/PKHMryu3h
-	yZm1jqGSAxzEk+lqwpNUzFPE7PKU27sNAJjJ3eSnK9fnznLdD+nqNMYc4xe3DnfeABFBxByvY55
-	laiDYwW8WD8IHcrVXKPYydS7yICM+BnnA9v3gE9zXCGtc5wctYKbKySBmemhdNToWAbOgazyx1k
-	kRu6fwkz99KHncHER+Kj6ULgMqK1XI0gebuDtWvgREbIUNUqt6GtawOIdF91GklxF5Fmpy3UsX9
-	3XNwNO5HiPCvdQnl/9L93ZKK4B9QsETV5gYchNBCNheVKMc9jg6Et4NgOgeg7f2yBcRLuJ+ho58
-	JN+a+JixYZlW/AzlDQWQigZcSgovV8Jj+95E=
-X-Received: by 2002:a05:6820:200e:b0:729:a8a:f38 with SMTP id 006d021491bc7-73ac515391bmr15208867eaf.32.1798485893331;
-        Mon, 28 Dec 2026 11:24:53 -0800 (PST)
+        bh=buhpnIIVi8nwsHM1ePfHcmxLdcr5x78rZRH5oEwKh4A=;
+        b=X/+GHeB6jjUQbjovnqucmo8jEKRYDB/X7SDZ9bcrsrADj2qXWbkVrJKnsmkCVQiJWw
+         eIP0VfeNX6fND8TuEZFKPZvBQ69y9btWC5+4W0iKhW1zfcwlzGBy4eVPqYh9ba1nGMWk
+         DrZCaEfu4g2CN184idZHzC9uw4Tms5L/E0mdUGwDHX1qeyNje3q0igdTIHhtPtGIcYTk
+         CLDbWX7owNTU7jBjiPCtv4PZNg4ql70RIzd58blgQk3e1vfk1svz4HX1GTsyateYUwzF
+         +1DqlAZyGzbCwq1YN8PmJDgwP/+FSc4bAGobf4SEX0L4YmDIzvDEyf8ib0qkM1y+pzvb
+         f+cw==
+X-Gm-Message-State: AB4q+uGl2lwiSLdCHaFEMQrjdTkEWRXL5CA7SIc1f092oBWhoqfM8Ome
+	zgJX3P/tP/GPXFvFoFQhs+PciveDfBj2HSOlfVSYGgmnU5U9G1OLblk0
+X-Gm-Gg: AZFdTZdc6a/Zqs6KIqioDqzqUkxom071XHnTplO7THtGVNlFUGB8x/fsqWiBFy/gG7s
+	nfFtqGla2Eujhe3wQFKCnaFuPyEst2WuES92CHDcgjSL81kkCw/wsvMvCbURfzNeH7WLbbY13Z7
+	/YMVCE/sOq158TTt/sTZeI0obnm+szpdm3tsP6oisa9JV4/oNxYMcIobZENcqHpIPYwa+UZouKc
+	Jro2LLRzpItKsyx2FisSV/lD83kG0Az41mdOFvuBpoc+EW5TdyJShe/o+O+kx3R1woe9XGQTZ21
+	cI5NJ9k3LpV16beAu/7J9ZhT6HbJ9gKUW6PA17swtUT438mLcnW3c0VZ9QySir1Tk1wAcph6HOW
+	fVzyY1vuYMciB2uEGRGfhUe4tveMDW9p9LKBcSgIqYWrFYX6hlOqvMwCuhKurt4dBBZiPJbeoFJ
+	Dv9pPuSd12XR7Flv9yi0tBnupReyMNElJJxbv6oUFxGaZvif9u5YkUGJrrN1GnO+8Qx+nqeBvD8
+	TBDiek9KR2n/T5KIbvnJ+X2Bgpbb4p7LpnYNF4qryQFgzJXh47zezJZGZtw45cGpnwYrVYo8/Xg
+	2g6XNwvdzPTy3ueYGu3XXnxWQSkeHXLyP3nTVju9pbLzGJjrFeR2ft3H+OBG1cxODC/v80tDW2q
+	ymIAzhO5KPit6g1M=
+X-Received: by 2002:a05:6830:270b:b0:866:21ef:66e0 with SMTP id 46e09a7af769-8667b645be2mr14627921a34.37.1798485897543;
+        Mon, 28 Dec 2026 11:24:57 -0800 (PST)
 Received: from linux (static-198-54-128-124.cust.tzulo.com. [198.54.128.124])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm27914152a34.4.2026.12.28.11.24.50
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm27914152a34.4.2026.12.28.11.24.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 11:24:52 -0800 (PST)
+        Mon, 28 Dec 2026 11:24:57 -0800 (PST)
 Sender: George Gaidarov <gdgaidarov@gmail.com>
 From: George Gaidarov <gdgaidarov+lkml@gmail.com>
 To: boris@bur.io
@@ -91,9 +91,9 @@ Cc: linux-btrfs@vger.kernel.org,
 	naohiro.aota@wdc.com,
 	George Gaidarov <gdgaidarov+lkml@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] btrfs: zoned: remove used-up SYSTEM block groups again
-Date: Mon, 28 Dec 2026 19:24:06 +0000
-Message-ID: <20261228192407.618242-2-gdgaidarov+lkml@gmail.com>
+Subject: [PATCH 2/2] btrfs: abort the transaction if the system chunk array is full
+Date: Mon, 28 Dec 2026 19:24:07 +0000
+Message-ID: <20261228192407.618242-3-gdgaidarov+lkml@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228192407.618242-1-gdgaidarov+lkml@gmail.com>
 References: <20261228192407.618242-1-gdgaidarov+lkml@gmail.com>
@@ -108,80 +108,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit cd5e2d2f2ea2 ("btrfs: allocate additional SYSTEM space
-earlier") a zoned filesystem collects SYSTEM block groups until the
-sys_chunk_array of the super block is full (21 chunks with the single
-profile, 15 with DUP or RAID1). The next one is used without being in
-the array, and after a clean unmount the mount fails:
+btrfs_chunk_alloc_add_chunk_item() inserts the chunk item into the
+chunk tree, sets BLOCK_GROUP_FLAG_CHUNK_ITEM_INSERTED, and for a SYSTEM
+chunk it then calls btrfs_add_system_chunk() to copy the item into the
+sys_chunk_array of the super block. If the array is full, that fails
+with -EFBIG, but the chunk item stays in the tree.
 
-  BTRFS critical (device nullb1): unable to find chunk map for logical 21475065856 length 16384
-  BTRFS error (device nullb1): failed to read chunk root
+Since commit 79bd37120b14 ("btrfs: rework chunk allocation to avoid
+exhaustion of the system chunk array") check_system_chunk(), now
+reserve_chunk_space(), calls this for a new SYSTEM block group and
+ignores the result. Because of the flag, phase 2 of the allocation
+skips the block group too. It is used for the chunk tree, the
+transaction commits, and the next mount fails with "failed to read
+chunk root": the tree blocks are in a chunk that the super block does
+not know.
 
-That commit keeps an unused SYSTEM block group in
-btrfs_delete_unused_bgs() if the space info would have less than
-system_space_target() without it. The target includes
-bytes_zone_unusable. A zoned block group that was written to its end
-and has no used bytes left is all zone_unusable, so its length is on
-both sides of the comparison: it is kept unless the other SYSTEM block
-groups have more than its length plus bytes_used free. A kept block
-group leaves the unused list, and in normal operation nothing puts it
-back (a scrub and the next mount do, with the same result). Every block
-group that is allocated or removed writes a bit of the chunk tree, so
-the SYSTEM block groups are used up one after the other and stay.
+Abort the transaction at the place of the failure, so that this state
+never reaches the disk. In the test of the previous patch, without that
+patch, the allocation of the 22nd SYSTEM block group then ends with a
+transaction abort, 21 chunks are in the array, the filesystem mounts
+and btrfs check finds nothing.
 
-Never keep a block group that is all zone_unusable, it gives no head
-room. Commit a8b70c7f8600b ("btrfs: zoned: don't skip block groups with
-100% zone unusable") did the same for the other condition in this
-function. For a block group with space left, take its own
-zone_unusable bytes out of the target, they go away together with it.
-Regular devices have no zone_unusable bytes and see no change.
+Such a filesystem gets rid of the block groups at the next mount with
+the previous patch. If a balance was interrupted, it can need
+"-o skip_balance" for that mount: the resumed balance wants another
+SYSTEM chunk before anything is removed.
 
-Test on a zoned null_blk device (768 MiB, 4 MiB zones, single
-profile): one 100 MiB file, then "btrfs balance start -d" 130 times.
-SYSTEM block groups after 10, 20, 30 ... 130 balances:
-
-  kernel             SYSTEM block groups   in sys_chunk_array   mount
-  before the commit  1 1 1 ... 1 1         1                    ok
-  with it, for-next  3 5 7 ... 26 29       21                   fails
-  with this patch    1 1 1 ... 1 1         1                    ok
-
-A filesystem that has collected SYSTEM block groups, but none beyond the
-array, gets rid of them at the first mount with this patch.
-
-Fixes: cd5e2d2f2ea2 ("btrfs: allocate additional SYSTEM space earlier")
-CC: stable@vger.kernel.org # 7.4+
+Fixes: 79bd37120b14 ("btrfs: rework chunk allocation to avoid exhaustion of the system chunk array")
+CC: stable@vger.kernel.org # 5.15+
 Signed-off-by: George Gaidarov <gdgaidarov+lkml@gmail.com>
 ---
- fs/btrfs/block-group.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index 3c8230e629f08..173bacaa001e4 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -1649,8 +1649,9 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
- 		    (block_group->ro && !(block_group->flags & BTRFS_BLOCK_GROUP_REMAPPED)) ||
- 		    list_is_singular(&block_group->list) ||
- 		    ((block_group->flags & BTRFS_BLOCK_GROUP_SYSTEM) &&
-+		     block_group->zone_unusable < block_group->length &&
- 		     space_info->total_bytes - block_group->length <
--		     system_space_target(space_info)) ||
-+		     system_space_target(space_info) - block_group->zone_unusable) ||
- 		    test_bit(BLOCK_GROUP_FLAG_FULLY_REMAPPED, &block_group->runtime_flags)) {
- 			/*
- 			 * We want to bail if we made new allocations or have
-@@ -1667,7 +1668,10 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
- 			 *
- 			 * Also bail out if this is a system block group that
- 			 * system_space_target() relies on to ensure head room for
--			 * mass deletion.
-+			 * mass deletion. One that is all zone_unusable gives no
-+			 * head room. For the others, their own zone_unusable
-+			 * bytes go away with them, so they are not counted in
-+			 * the target.
- 			 */
- 			trace_btrfs_skip_unused_block_group(block_group);
- 			spin_unlock(&block_group->lock);
+Notes:
+    Refusing the chunk in btrfs_create_chunk() instead was tried in the same
+    test. The filesystem then goes on until no byte of SYSTEM space is left,
+    and every later mount aborts with -ENOSPC at the first block group
+    removal. The abort here stops while the space for one more chunk tree
+    update is still free.
+
+ fs/btrfs/volumes.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 8918143f58002..f50988e43ee25 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -6447,8 +6447,16 @@ int btrfs_chunk_alloc_add_chunk_item(struct btrfs_trans_handle *trans,
+ 
+ 	if (map->type & BTRFS_BLOCK_GROUP_SYSTEM) {
+ 		ret = btrfs_add_system_chunk(fs_info, &key, chunk, item_size);
+-		if (ret)
++		if (unlikely(ret)) {
++			/*
++			 * The chunk item is in the chunk tree already, and the
++			 * caller in reserve_chunk_space() ignores errors. Tree
++			 * blocks in a chunk that is missing in the array of the
++			 * super block can not be found at mount time.
++			 */
++			btrfs_abort_transaction(trans, ret);
+ 			goto out;
++		}
+ 	}
+ 
+ out:
 -- 
 2.56.1
 

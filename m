@@ -1,94 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448937;
-	b=k/j8V0nrEi86NziUJUgdVCyqeaSb48GBYLg/3MJBC04252LQ0e0fEvFY2sEDsKB+YeVe
-	 qKOBTyfjnJ/QpRw1ImHq2oxXTobolvXp1UjD7pziEWBhc390PfKXB/QcwVC1boY9AWG+v
-	 Ak6G4ZpMUOdTDOWxEP5/qNoMM7Q1/Oa8HgQX5RwjDbhH5LsX/0ImsKyPsQK2UoxWW6Q9m
-	 tuHIyZ6k8aUfJIy1KAOmoCT8YHySw0f6/+QYK7SwELKwtQetkJV5hPorjoNEu28kEPCA/
-	 JV+bMX5Z0L0Ow/nKsvBKHYi38xwlqE7ydRlPaturhvRxVbmuFSMiOh5UtsVHtPL83/A==
+	t=1798449741;
+	b=nuRlbhPqTo8432QsDnA8Ykk/qqIPCHfTgugpwyMZSTWkBWG99Guef2PBTjeomWE8lVKD
+	 BjlPL73ZCndPQ8Ag3mzrtpU4kRYR0Whv0EyVgeIVCG9cD+6MG/jdx5mhk/0gPDyR8FC/3
+	 aMj1dPKpBr5Y/jxDfTY1YIH/BJooFW9KmVkeRIlZohlWGljGLVy2giLzO6MTBYawvR89w
+	 4s/PFrfl0Wo2vFCccwuZR70oFw3kPBTXeplm+PEgRw5Av1NbLi/kTk/vq8jJwgcejTtLY
+	 OkpzhVY3B8Vz38Ui1vvXQ2zET6LKIfQQSSWFw7RnCpKOMb/5C9prb14Tt2zYxhChaQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kf1OtIu71xli0RQ8BUU8hqRmh27B9S93N3Q5kve1Df4=;
-	b=qzRVUk43BKVds54nLRTIuDIhYlXWVt8M40OqgfuXfp8ZQxAKh1MaZbXIA72QWlefR1OM
-	 oeC0JGAld5tDK0VqAfA36XUJcT2NOufppqvGA6F0mX6m4fGM34yFf53EQNbacnenBXC70
-	 p70go+98tQD8O6TjDR3eebeeGQ9CGnuMZNSogIXlBH+6yHuSG/fqPHFSLL/9WNcBtS49B
-	 WQAlLgfGs62ylpk6qE6A28foqIOHIkmwagcJqkF7digqWOioI+bfkxRcZEj51U401TEHy
-	 Viy6Nqv/qS/EhwSRVBs09eH71S/LXIPV4VBt1P56XKuKX2me7DeWPz7nBesBawMySnA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VUH3oB8Dk0G4qFISAm3QEAS04T7EGHPUU31bk9dl5zo=;
+	b=QtcOkcTJPA/An1Gx7yOtDnQa8drET7pVsacfmEhDXwqT4udxBTN3krSyvLS7c+xfXkwp
+	 mLkL9v71k5b+XDMHsJRZk/WLexhokmEWRwWETPGXGVRQfSfFRssL81UYrLyixvhHWfR/W
+	 2ygZLhFn0maEe1S1OvHDDpWzNzp52865TnJV4J6dTlepIUDxbGKkipzYg36M4Ccl9M65u
+	 LHJW9Gi24pz/NRzcy1WIcT/yjSgaKkGwSeZjojBPyw3nSNjX3QkW8JPwq9ryfVCX2ktBY
+	 VRLTyfTD9g3Nt1jni0bMfoHcMlerWx8SguRm3/U/othJyMv8tcAKnLRm1C6b6HGXAag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjLEqYSk;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crWYgthT;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09914606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09914606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0E6606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 09:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA0E6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjLEqYSk
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so4081245e9.1
-        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 01:08:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crWYgthT
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so5653454a12.0
+        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 01:22:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798448935; x=1799053735; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798449739; x=1799054539; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kf1OtIu71xli0RQ8BUU8hqRmh27B9S93N3Q5kve1Df4=;
-        b=WjLEqYSkXdcAhgR72tY3/ORvGRpL5kgtAJc04nmgY1ox/R6+GXNnYTwRqjiEwv/8l2
-         65hrXtMtimqDoU5LRmPFTv0Ur0AVmTVUcPF5e51wO84JsP4UL0bB5JdPMPzbteXThn4B
-         p/5GlzV8bj8NHN99s46xsvoswCVmfsvOhqLQqhAnPFtTGg489dSqtzZjJdVvneM093jB
-         DgEsZYnNiVWLXhNWu5zwF7zK01z1wuixjJmaVvR12pGKQVlK6UTWOQeXOLkGOzBB71+d
-         /3yWi1i5hLKzAdiVDrjwuGq9fTjR62TGnJ0xfE+MJ4eAOpsqUzJPXaAlkAJ7hoFzYGjW
-         Mn+Q==
+        bh=VUH3oB8Dk0G4qFISAm3QEAS04T7EGHPUU31bk9dl5zo=;
+        b=crWYgthT4mXonvhi4mAg7k0f5n/+qLXzxZrExPqoFz/4B6JJfMrpiDyUUKVRxb1a+Y
+         IS5cWHAdDqei7auTnXyhQHk4zJvdnGAjYhm77cEs9N7kyVhemmemq7s4iJMLUEYkfoK3
+         T2Pfor/mMC2P/Wto+RBUO/zBy2w1mCsg9WMEuu7pCeqLRjcY8Vm8opwer0dU7bSkI8kO
+         Ijvy4+nlYJmb+OOvrxGKEpJ8Goa87gzbH3KetIHiSoeknm/u7AiYXHcWnYFOm0NT2mQw
+         Snu0pPxMsEwKnoLuq4/Uf2uOBPtEOiI+2icIvm6AE2qxOYVUGzgxwWzzIgk70QpvfwuX
+         lphQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798448935; x=1799053735;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=1e100.net; s=20260707; t=1798449739; x=1799054539;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:sender:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kf1OtIu71xli0RQ8BUU8hqRmh27B9S93N3Q5kve1Df4=;
-        b=YFKe4A7YMxpfPECEB1tRvDElCJT+pWkszuHQoAkRQAFmVjHjNhz5H97ffDMeVAbdKz
-         N4Q99L4X7I5QKQ0WMfyXTZ34Eig4dKKh6Tw8A9gudpPLIoxLDZevX5S6KcSdYCCRnTjW
-         KDluxAf9Uqmaek0ckIaiDPzVqpSpNZnqpt/g2PLX6X3OXIArFE5s7ptbQfTXs8yjrdk+
-         tjT2I7xYMdcIkUAeiFcahIgRTQfouBXN6ko44bTv+MG7svP+ZO9ZvHOolg3ZWb6ODf6d
-         50H5M/oEboPUuy8uAw5O+0tVbS8VNNMWCd3IlxmOJJg5AMtFP3rgnSz4xjsKnuYPlG3H
-         TnXQ==
-X-Forwarded-Encrypted: i=1; AL+hErHnCK+7VSkt9Pic5GN+gE9Wi+iZFQ4xhYekI+BdXFnH7XIUE8qLOj7a5Msnq8ysoJvSgBne7Zed1NEVzg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWoZdQf1jtjO4FR783cHo62QePmm0rqN8HyQZMejRCQELIIrYM
-	dooKR7Lim93DiNCE3Ai16ReE36aiu+sqWw6DgF7gnOEQEeJ0kRRgUt0K
-X-Gm-Gg: AZFdTZeRGLR8lSkIe1bICfI/GmhQnaelfkApsy+DG9Xa+Mo6ue87ORccNeS49coQ9lO
-	vPlHiE9nGOS6SR8Uz+iiRkBQCXQdUqv0BZ7rFsdvxzbpOuSObGvHST2Z17ccY1vGMF8zKdcAiX6
-	JjnY+SVPl7+koNBcnKwKiNWuT54Dr3PXct4qTtDf1dUD8Ip508ASKw8VclcToz1zgFtZfFQ690w
-	nQC9WRq9heJhUNvRND/jPB6UaXqM2+HlBgvyWVOc5OoXr248vGV090QyLOcEwWpZGrsuMHCU6LI
-	fU/UZTi2gAExNLkc7qL8Nf3qSvsn8Nom8lLOgx2bawjA6c3rh5aZ0LyNEVtRQIJVTbW+weu3CXx
-	OwgQuPWZ5BPmgLwX2PlLxmst0CVuUIJYLeoEr0Pz+Wq79s6gnQosSNjtiVMDNgpC7F7Lh7K9017
-	GU4Pn5I4Du/u7xjcxgfotLUSp66ZbRonoYVQCJ9eEyAlI59cYNn16seKUUbYUxZaAcMjc73hKR1
-	m+KuLUeXC0AzGEVCWjssDkNTcMZMqCD7Lly5OhA0C/XWLUnPii++55B2VzVec31sQMUObx0Be4y
-	dxma6BaIoXUy6Bu06cET2Gj24aRFuDbxfry/bmp/nE3IgDvDQPzqxV8cZIAdb2HJYbSIEtEXTDH
-	/Fh4LoDdhHwYKGsNKBGBi0OiX/k1Z4ZVU6nT0++glZOvtAppWtdx+fYF6/AiW0Q==
-X-Received: by 2002:a05:600c:c167:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdcf8d6318mr319506145e9.20.1798448935183;
-        Mon, 28 Dec 2026 01:08:55 -0800 (PST)
-Received: from Arbeitszimmer ([2001:9e8:db11:d00:9815:1039:7b73:d700])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm793541445e9.3.2026.12.28.01.08.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 01:08:54 -0800 (PST)
-From: Christoph Berliner <caberliner@gmail.com>
-To: Qu Wenruo <wqu@suse.com>
-Cc: Torstein Eide <torsteine+linux@gmail.com>,
-	linux-btrfs@vger.kernel.org
-Subject: Re: About future RAID56 + replace/scrub patches
-Date: Mon, 28 Dec 2026 10:08:53 +0100
-Message-ID: <20261228090853.486607-1-caberliner@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <140f5c92-fb47-42bd-a288-05a703d7d9ca@suse.com>
-References: <140f5c92-fb47-42bd-a288-05a703d7d9ca@suse.com>
+        bh=VUH3oB8Dk0G4qFISAm3QEAS04T7EGHPUU31bk9dl5zo=;
+        b=k8Nu0/m5cZYVUwzsCu0KqwvMst08GpbpBLU6tBQURno2WsIx0FVFDe+swCXBGQyLu0
+         5aoWEZw/oqL14dCqfhTxAsm+0/W5cj8byV5wu8knAOuSiMKJPXEFKULxty1lLRkF0k7W
+         5hUdYu7kVDMEy6/bSLnQ6zbe4RVdS5Iv1QINKTSBFsy4ZC81+ptuxdxSKYIInLz2g0hN
+         i2x5b9VPgCfLv9+AtgwRrnF9+fxmv/OSK79b/RxDEyMSy+dc2vkL3K7u0QXv8JAQ6hBa
+         v013+4zpC0D69ibbHZxkfu8Elo0rh3TvRIuufo9Akmzk3p4X3Xbqqeh1ru8kkpD79jmj
+         uP1A==
+X-Gm-Message-State: AB4q+uE0DMai5K2OoP/mtxUugPZ7F2rSArC1f9Zh5VgrvS7mDMV9lqSW
+	z3dRGyV5BFB6l8rW6d2HDdZ6neKroZAuX3Z7azaXQYK/Zeoq3MEXXnua
+X-Gm-Gg: AZFdTZd2KkPw0sYojwJdrKn5D0znfOFAMXQYUMYnC44gOEa/Qedsg1v1dakg1j0DHjG
+	7QoNIZM3AXyxa/pVTycDKbAU4jogsJ4A6KFUhRbmiEgHN9tliKWhiIrJrqHGVtAQSitoY6SWS5q
+	zv5MogESN8VqJlQOCYzjFmlIQ4lPPJKeONC3tLD1IycFuIOQ5cL2Cd7E2YxMk9QdVun6VxKOUUB
+	eFN8Ez4uGYD2Ez9P4XU28spL9iWpJbmxd01KUDoHcrCpX/avzFSTf6B70flQgXEjnwPnjLmtM27
+	pFaksz7/K0kjLtNpzbcqSjZvrBR2p9pHZ9eOJqpbCM/l5JUzTzoNjp2w/8IsnKz7arrdOlzRei7
+	Mwcf4hEp5XTT3vywL3SaiKnBMu/3oLwZxn+isVr+/v/exBxVWuDSy/NLMAGjJEyZ7NrhR+LRPWc
+	RCSyMz12MPdssW02doMnlMXy0L61/8/zTmX5bdWmQCGzH34a5+1/WP6+beauajJ5R58ASqGvh6Z
+	04amsDs3KEEbwIdEb3w8J+yfSKLfA9i4Gtr5J50TmofCi4I5Q8bnQDUUlul8JKj5esjuITqwW+i
+	R+eBfmeQH+PN804EI2XNqzAMI4jE152+NhSJfhIWhgbSMnYM+iaSk6lNi482wy44EzaK1TWT2kD
+	YYH1s005hEk9oE4Sd8rAJj1CmDyA=
+X-Received: by 2002:a05:6402:2809:b0:6d0:2de5:21fb with SMTP id 4fb4d7f45d1cf-6d2fcc615ebmr9733840a12.1.1798449738697;
+        Mon, 28 Dec 2026 01:22:18 -0800 (PST)
+Received: from ?IPV6:2a01:799:3a1:9700:2f9a:daf5:7bc5:afc4? ([2a01:799:3a1:9700:2f9a:daf5:7bc5:afc4])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d38d442503sm5846511a12.17.2026.12.28.01.22.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 01:22:18 -0800 (PST)
+Sender: Torstein Eide <torsteine@gmail.com>
+Message-ID: <45fd627f-194c-4df6-8e57-179d32bf3b5e@gmail.com>
+Date: Mon, 28 Dec 2026 10:22:16 +0100
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -98,19 +93,49 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Reply-To: torsteine+linux@gmail.com
+Subject: Re: About future RAID56 + replace/scrub patches
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, Christoph Berliner <caberliner@gmail.com>
+References: <140f5c92-fb47-42bd-a288-05a703d7d9ca@suse.com>
+ <20261228090853.486607-1-caberliner@gmail.com>
+Content-Language: en-US
+From: Torstein Eide <torsteine+linux@gmail.com>
+In-Reply-To: <20261228090853.486607-1-caberliner@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Den 28.12.2026 10:08, skrev Christoph Berliner:
+> Hi Qu,
+> 
+> sorry, that was too much from me, especially over the holidays. I did not
+> mean to trigger an immediate reply or review.
+> 
+> I will not post the RFC, and I will take a break from sending patches.
+> Nothing of what I sent is urgent, so please just leave it until you want to
+> look at it, or not at all.
+> 
+> Thanks for all your reviews. I have learned more than I expected.
+> 
+> I hope you still get some good days off with no btrfs in them.
+> 
+> Christoph
 
 Hi Qu,
 
-sorry, that was too much from me, especially over the holidays. I did not
-mean to trigger an immediate reply or review.
+I agree with Christoph, and the same goes for my patches.
+Please leave them, v4 too. I will not send more for now.
 
-I will not post the RFC, and I will take a break from sending patches.
-Nothing of what I sent is urgent, so please just leave it until you want to
-look at it, or not at all.
+Thank you and the other maintainers, not only for the reviews, but for 
+all the hard work you have put into btrfs over the years.
+Much of it is work that few people see, and you probably do not get 
+thanked often enough.
+I rely on it, and I am grateful for it.
 
-Thanks for all your reviews. I have learned more than I expected.
+When you are back and rested, I would like to help move btrfs forward in
+any capacity I can.
 
-I hope you still get some good days off with no btrfs in them.
+No need to reply.
 
-Christoph
+Torstein

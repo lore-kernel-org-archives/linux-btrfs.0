@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416659;
-	b=cMdyKOaEznCYPuPOU/JaU6j+tMsx2vwWxog1w3SoYXvQ7ZA/v3AC72/2Fxwg+3DyeeRq
-	 CfwanBuwwFshXqwwq1lFiUWmusGN62FML2v6QvOc2O8C6YK/UsFZvJNZHg2lDQyJ15Rd4
-	 8UEfCzajgjWwvF93ML3xsZmJOtZ+mgmkCQJdW4iN7T/1DeLiroT+Es3lqaCk7dmV+OwYs
-	 3ezPgA7KHFyBhpHG3EZ3y5J44Wg/OHVm3R/FfL3JIgWGBLRzRyeV+ly1IdKvgJeF/QESS
-	 MapTUhbbsvJpovHwY9QAFtwWRM2+wlonWVZbOq33P5JvDx0Cg30YtwMw8KQAeXb7Bmw==
+	t=1798425320;
+	b=VZ4fbBT+g8qVE0DwlQJlUcW79iAh8lFt8Z3Jru86in/ZTZY6Bld75FIDq4H/fMaogMDY
+	 dhTr5oAbAP2mOB9Swpy4RjSRRywOR/CUlIyRDfOUaPd1ptvi88RnKcIGK2OGriHI4U0nU
+	 YR+YuIkfuKMFkWtuXdOiXHsl+zxVws/gm3hCZWR4PNLBYy0WOsfgu+++tygblFFKJYsFg
+	 SEqXJoUrQfT0wNHMXDZtn5srfFtLL9KX8yanPfEo7ORYJb+UH2VD1LISp33ltmwTPg2yW
+	 SFzo5vJFtOpm4A4BwxEkbkITUlWLvIa/RDOQj94jGv2CxMPaywTjt5PTVRjAt8ZTcTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425320;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mG28PSkKww9qdsuHsQ4SnuNm5QXpwzBzKFaudGquzKs=;
-	b=ekWxt9TRPWfYcZcN5tNfhpBaHJInthhkS8A09xG5notY9Nnng4JAxedGlCYxtsUJ1wMM
-	 Tp7QO6j6ZqPJEPFaHpa9zm8yDAC1woWIihMA1wBEhB8EpFShHXff817tm9k8HiawD1uyn
-	 IVwTidkwIg2x6TysaFF3+Lz30YUxCejBcZExogYzJfbVd/XMMN+B5p91vf8lAttFRNUo0
-	 z1T0WykDlpOhCHHFHPWjOstl5bM8ztGcGuPGnus6N4TOhabsTwHX4exwr/AnUNDyAHqc1
-	 4ozn761CuiDXCCpyX9AiaWYkz0QM6+Em6uqefTUXcco6/Nf6hcVRgGcaMAPzOxpaZdw==
+	bh=k6dmEctt2MBWz6VgGuCl1pm1wdC4y1J6lCjgt6r7NS8=;
+	b=guRi0N8+44ycEz6S3LZ1Bxkq0kHyv+D7xMNiV+/L+rJuLB28zRkP/ZpGa3OoO43A8aTJ
+	 9UF8YZ8tQ/PEvtzBznWmCoGKcR0X8BrRhVIIillxJ1LSBwbQy9/v3uEfHAHrwLAyUVHXS
+	 ctYfvalWLhy1cchs0T8E+jvuqF492lZxVAEoOueXpxNettvTQ5Vof3/o1/QozI27WC7EF
+	 o7JF5B9CuP/DCpT8/wRwQIb/bsI+R2j6Bv+gyd6TTo5T7zKS+gq8245NOq51lxAY/YJ3F
+	 EhCCjwPwZFxggpa7ky1yrlFkfqqmT1ldadlHIB/WjwDsR/4jnyxg4cPPI3yQOAsLdLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7PFC00v;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=eo6LiKDc;
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB778606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 00:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB778606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37B1606A31F
+	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 02:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7PFC00v
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso36419365e9.0
-        for <linux-btrfs@vger.kernel.org>; Sun, 27 Dec 2026 16:10:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798416657; x=1799021457; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mG28PSkKww9qdsuHsQ4SnuNm5QXpwzBzKFaudGquzKs=;
-        b=F7PFC00vZdlQcy1+HrnWdlFZ8hN2VU56eWU7q4ZKkDm09UXTmo+Qw/lP/g3Ooeq4Xw
-         N44M7mWR0/MiuVWHKq3lQlVutEL1gfbHmTo2bBW8AUl/8Vk2YsVhiJvZkTUpnoiWjWYq
-         JSL/zr6IHQ/Bnp0Y9FGi4DAKcidU1scTLQ+e2AMy9+tsfxgTzM0QWkDW07bEdzpt4Djt
-         BoyUmdOT/5AHXeZKBCR1iVTrgbZ5GtzitPOzM7KZr7YS7YcgmkRkLtQQ/pNRLeSNIxAB
-         puOqYZz3GDGqaWsvvDrSyqCyG762LqCpybCrzROnwXktjnjUMjBusLRZhubuBB4FbLTV
-         t4uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798416657; x=1799021457;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mG28PSkKww9qdsuHsQ4SnuNm5QXpwzBzKFaudGquzKs=;
-        b=g3D+yvCcxN8pp016baqjHXpGvL1LqZ60iOSc94EdUctYUdvFTecgiLlVyLUbGVZt/N
-         gwa7PjewMqrpkDsYs1JihoMP0CX85yzbcxF05t6ERe/3qpGPauiJhymazye4WVT9ZDZl
-         ox45Sgr861J6TqbjXuoSE0Y+JP7YghXEMEFXNLwuXQ2OfKGZrsH92kfvI/nk8THn5IBD
-         71F6tae/I8S/T1GzKIC1cCHFcnS4EOPabc/bSYRnM53k/MW0FEXqyPzheUGNHjr3ZUou
-         otaq4YvlBr4CKVj6cdBW1A3PLdrSeUl9ybqZJyPHl1rXHLDcdveQuRx5VtBtF/UFi5Wd
-         QljA==
-X-Gm-Message-State: AB4q+uHssiBCqI71Bp2Q3Bdgsirjj2dGDt00KXJND+1ejMvpzYzewQct
-	4FY/aedcaaz4Y8cEwYJst9nAbyNO9Y7TGe2FI52UX/oOhMQKrpvjvJnA
-X-Gm-Gg: AZFdTZc61yJk6YXEuJJgMG65hKG68rKQ87hlmYRyazt5LBMF9l8OnvJxOWdE7PvLl0p
-	dnUsT+Vt1kxCPvystiVfFvpMXU0iYcpQXXUyklaiJ5fLM82eOLHfHA5FbiZw9QbxRMKlhCLjmN9
-	ymGfJoO+hNzPLVRP6NTXpyWQZKQhXhyPWMd6jOyuwupYOca829YklavgP79hxdMKmxDLwHGSDxs
-	my2cyUcAaJLnOJSUyNO2j1RcBiifSBb5XooDa+AIFvMaHstXUTApmKqj9mbvIT9Nfy/mbK8/jCW
-	gkDnIgxumNP3z6gJgMX3Ykd84b0fAVJaV1b9xy2NmnnnF7wYQ6GO5DxZsLzaizVpRZTGHNoFJIA
-	v0aZj5/g1PfHLkcjPktIspIThJVvh9G7oTO0/CfP3OaOMS+8sQDM8aUznftdus5OyEZz7sOBSs8
-	5RJenCer8N1TN9BAnf9aMFIHSH/EOPpiJLNRCnKaUlqYwnNXiOGKZI9gNfWQIll8cmiB0EXvubQ
-	jv5WNYa3XITNZaMxUYGXdAeugMGFHCODLBFplXlbhZD6ZTGabNVPl5gLzwNObcRywurOmzgP9se
-	P6FNff/I6hp6hj0RPYIAW3sdjTvpIZv9MqmNC024AS13iI8XIhOoSiO5CtaKDMIJsXLPrEBXtht
-	UaACWtj4ApvPYp1ZmE4sVzA9OZC0FBNMPNK5GC33+2MU=
-X-Received: by 2002:a05:600c:1987:b0:4bd:ccad:aecb with SMTP id 5b1f17b1804b1-4bdcf8c7071mr309450885e9.12.1798416656962;
-        Sun, 27 Dec 2026 16:10:56 -0800 (PST)
-Received: from Arbeitszimmer ([2001:9e8:db03:7f00:7b7f:4296:1316:98c7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm60194688f8f.20.2026.12.27.16.10.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:10:56 -0800 (PST)
-From: Christoph Berliner <caberliner@gmail.com>
-To: Qu Wenruo <wqu@suse.com>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=eo6LiKDc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798425316; x=1798684516;
+	bh=k6dmEctt2MBWz6VgGuCl1pm1wdC4y1J6lCjgt6r7NS8=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=eo6LiKDcQUjT+sDq9RbPk3g37VOnXHmM+QHiOiWKGoViXJy21ZZH9rrdzOsGaRWr0
+	 da+3fvJec3N+skKe7SDqFZSWSuRA2hrz+vbkQMGF6H8X+J/lyLiyq1mKmMt8u4iBBS
+	 2FwddudhcaNAzTqehjXwwhVsB2/WhoU6NwdOPdECCnRTGbVzsJmL7/Wru9DYVLQxU6
+	 d3+wMuS+mP9jkFX6JkoTY/5B6uN90O6UQ3BtgUQZ4feJsjeTEqPnHShxc/MxQwcYBb
+	 9CDhGZusimoJFx0DU/HidUUggEQI9UOOHfZ1/gN20LeGvHqDGgQAkXwZrcaQFSJwhk
+	 IIyDjBDFsFp3g==
+X-Pm-Submission-Id: 4jyL6C5tVGz2ScNc
+From: Miroslav Cimerman <mc@raidlab.org>
+To: lempert.fismus@web.de
 Cc: linux-btrfs@vger.kernel.org,
-	Torstein Eide <torsteine+linux@gmail.com>
-Subject: Re: [PATCH] btrfs: scrub: do not use a wrong rebuild for readable sectors
-Date: Mon, 28 Dec 2026 01:10:55 +0100
-Message-ID: <20261228001055.1976886-1-caberliner@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <af63478d-2672-4b04-813d-c839eb936a7a@suse.com>
-References: <af63478d-2672-4b04-813d-c839eb936a7a@suse.com>
+	zhangboyang.id@gmail.com
+Subject: Re: [RFC PATCH] btrfs: [draft] fix raid1 fsync durability loss when one mirror temporarily offline followed by an unclean unmount
+Date: Mon, 28 Dec 2026 02:34:03 +0000
+Message-ID: <20261228023403.2699989-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e3c559d4-a490-43f7-a032-a862d0c92e23@web.de>
+References: <e3c559d4-a490-43f7-a032-a862d0c92e23@web.de>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -97,61 +64,30 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-Hi Qu,
-
-> This also means, the root problem is not really choosing which source,
-> but replace of RAID56 doesn't really writeback every block in the
-> vertical stripe, even if it's free or not.
-
-I agree for your case, where data stripe 1 is the replace source. Patch 6 of
-Torstein's v4 copies the free sectors to the target, so 0x99 matches 0x66.
-
-But I think the case where the parity is the replace source is still open.
-Patch 6 only copies free sectors if their data stripe is on the source
-device. Here data stripe 1 is on another device, which is not replaced:
-
-                     On disk            Used for the new parity
-  Data stripe 0      0xff (csum)        0xff
-  Data stripe 1      0xaa (free)        0x99  <<< not what is on disk
-  New parity         0x66               0xff ^ 0x99 = 0x66
-
-It does not matter if 0xaa or 0x99 is the better content, the sector is
-free. But the new parity has to match what is on disk, or data stripe 0,
-which has a csum, cannot be rebuilt.
-
-Writing 0x99 back to data stripe 1 would also make it match. But the sector
-is readable, so I think it is simpler to read it again. Then nothing has to
-be written to a device which is not replaced.
-
-My script from the last mail still fails with patches 1-6 of v4 (7 is only
-the hang fix):
-
-  before: data 0 ff data 1 aa parity 66
-  after:  data 0 ff data 1 aa parity 66
-  cat: /mnt/file: Input/output error
-
-With this patch on top:
-
-  before: data 0 ff data 1 aa parity 66
-  after:  data 0 ff data 1 aa parity 55
-  good
-
-I am running longer tests overnight, with all of v4 and this patch on top,
-and will reply here with the result.
-
-> I really think you two should coordinate as you're both working on the
-> RAID56 + replace field now.
-
-We already do, patches 2-4 and 7 of v4 are from me. Some of that was in
-private mails, I will keep it on the list from now on, so it is easier to
-follow. I would like to base my other replace fixes on Torstein's series.
-
-I would keep this one as a separate patch, as it fixes the read repair, and
-the bug also exists without v4. It applies with and without v4. But if you
-and Torstein prefer it as patch 8 of the series, that is fine for me too.
-I can also add your figures to the commit message.
-
-Thanks,
-Christoph
+Hi,=0D
+=0D
+<lempert.fismus@web.de> wrote:=0D
+=0D
+> Is a fix for this wanted, for example requiring the log superblock on=0D
+> all present devices and falling back to a transaction commit=0D
+> otherwise? I can test patches.=0D
+=0D
+this looks like the same bug that I sent a patch for recently [1]. Could=0D
+you test it?=0D
+=0D
+Also, Sashiko found two cases that the patch does not cover [2]:=0D
+=0D
+- a device disappears while the filesystem is mounted=0D
+- a device is missing at a degraded mount and is back at the next one=0D
+=0D
+I plan on sending a v2 in a few days that addresses these points as=0D
+well.=0D
+=0D
+[1] https://lore.kernel.org/linux-btrfs/20261227024106.2931963-1-mc@raidlab=
+.org/=0D
+[2] https://sashiko.dev/#/patchset/20261227024106.2931963-1-mc@raidlab.org=
+=0D
+=0D
+Miroslav=0D

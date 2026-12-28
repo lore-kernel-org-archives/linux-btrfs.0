@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469695;
-	b=Xq84QQPzmgiEEgFpuCEzwUgRrdVkVU7T7m5hDnOAiEFgY2dVloe4s+OmhlKBG6DHm9m4
-	 ok8eMsx2p1YWr3zZpcfSRFyIXfwEoZRsqfkBuRP30ysYAUkAe//pCkHJ+aFnOKsOnUHTn
-	 NfL9J+N99/mjWQ1vEpe5elryO2fZIkMPW5wjx7EGG0bHi7mmdzH1SE6hMz7/dIecNC9bR
-	 iiPygaMiGzhq8qwEMU4GADfxGC8wMMh/WpFW25yo7xYE6Q80j80wCwd0wPhHlgrgiUKMJ
-	 F1AxDFH08YRjTVWn4YeJud9h6gNtdeBIjfHkizUrKCJjacObUcsTw1osowffwUvop6Q==
+	t=1798469696;
+	b=mTnF7mGB6xIyfi1Q8++m/eHuyozQpnym4GJlV5+HkVtQqF0LRd4D5aARehAHB4iRis5L
+	 r1ArO4o1ooV6ol8W37m2nzMRfER4DsSHezbJ+8XK6l2GxUT33ORVjV5YqBPlYIQCxYpb9
+	 oCKf2RRBvZQqPdpe5dDv+FLwON03zkDnvQZzbNLMNTVLYj3PBm2RA6U0EzBSHYhRDbWdh
+	 IvwGmst3h5INsnx6FfEUYh07r+956fqJdxPqXXQxtetv7myMm7YctKhyOyNEGIKw2OTNg
+	 Q8vVmh1RlBnXQZD7UdZDpEz/BBiXze7uqPVhDaHAWrTE1EptnO8myTbgOKz6eMir5bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469696;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
-	b=KL3nEXf+2e7xBd5ymv94LA0Ha+WnpJnvGSb9NMw5Ur5y0YjPzYuVvj0ORcCUHr8JuVK9
-	 ay50PIp0nuIP1g2MCxbbWnI6Er3p/He77I31bxPGBUGHTsli1aWmY9XlAfDd1qHIuP6sK
-	 8XrTfZuFc6ZgAyQ1pHCcfK9qu0j6RfnSSkJT44qy4oYTcsUIfqwYOXiSD73etnL5swR0V
-	 NW2iIzMYR6niJ2x7kpXcwvCgdP53IgpidZ6SNRmeaSW/v3v8Rroi6ZoryXpCQ1feUwcsg
-	 pMxNSCjI1mPeaGDZ2Q7quwTrf/FNb6BdaxBmyOctEIH20dzeJG4Zf78T0oam1xvi/pA==
+	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
+	b=JfeUUfGoAPlS5hTcaokzzMh+O1XjYVxPkQI8jVL1j0ehgx4/L2JrivWFMfU00fTLui4A
+	 t4c6QjG3uir9dgyQjBE343FccW92+FYN+qYnasxGDIMLpUirdeBpb2JaB0mDKYup3v3DZ
+	 WLxr1XZY+rTa01yQZEzi1xcLTvaqmx99WgwYf4zcqaxcHT2R2dtek9z1smWFXcg+oYY1z
+	 mxF73sGJkgUiZV7CgAaAv+soDLu2GOnXrmC7lvpaEddRpA/6rl09GRighmBihwMvLPe9H
+	 yZYog9hQGlqOTFV0oEKyITc7xbi2Z2d3fhujOFiY0Ni0b/DQu3gbytdGYQctnF2qRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esCgGtUq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17843606A31F;
-	Mon, 28 Dec 2026 14:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8064606A684;
+	Mon, 28 Dec 2026 14:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esCgGtUq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625071F000DC;
-	Mon, 28 Dec 2026 14:54:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD071F000DA;
+	Mon, 28 Dec 2026 14:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469694;
-	bh=mdj1eSEl9+KRlSFe+yr0uu43RC28ri1yAjsgzqxpR1c=;
+	s=k20260515; t=1798469696;
+	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=esCgGtUqxbLTarqA7FHG5eiW+T5153gK+eTOlUMFRTdG1yvFVQzgX58aIF4fMQNZx
-	 VvRsAfoqIwzvBuqkRjJCPqInfOHVyxoxsVTQhZVXenrVudrr8z1SxdfySuB8E+6Xck
-	 NWKla3QTaULKaQRqx3lHeqiH38E5Q/RWOqaAAWFPbCSSnw4R8gj+dp9Q3NOG4dD/8G
-	 +QsvKz1U/Yxh58QCfJ/poaZ9XxsBlQ2VDPPdoOjM/lANcvu//4m1MoZbyI4NgfMivp
-	 tuZf1eq6OEaZNFiwaI9V2yWaPu+H+QXT2cKYSeXvy+eW3Nq2LiaAh8TBT+zL9l/V74
-	 F64XfxCtsXAuw==
+	b=YiqwcAzTP2RfYrELtaLdoQn+KlBfNauA10ydl5RW+rVcHid7f9qS0oIoLu+jNXJJ4
+	 u2rVBSQYVaXOF1SNMhMuPgwLnF9iFtUYSJn4lPlabBdFvgKEYY7FRAT1B8CelvXU2g
+	 CGBkCYsMg8Cm6CP7OdEQPx5DZ1faHW+od6AbwhTgQupBomilc0El0+9P6BvGs+eXlZ
+	 U4BziQdVF4x2AqP1sxQOTF4DuRAu4ntc0B9Zy9ATsxlDC/bKMtEbJHt+kpsOXCkLVN
+	 aCpK/5LhMmuZEUwIVyrBh5SVMNhdibg8CuXAc31di8H377JblriMvhKLHJz7e6JR7M
+	 KgVGgaTr7thAw==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:37 +0800
-Subject: [PATCH v4 01/19] fstests: introduce _require_clone_mount() helper
+Date: Mon, 28 Dec 2026 22:54:38 +0800
+Subject: [PATCH v4 02/19] fstests: introduce _create_cloned_loop_devs()
+ helper
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-1-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-2-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -62,52 +63,102 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1059; i=asj@kernel.org;
- h=from:subject:message-id; bh=lqOoXplgAXW0fsKf9XDSfuRu3vMZmdyEhh4xBlGQzZM=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKow7Z70RE3SeYhLLK9jNJXV+hcvhuWrXLnW/3S//a
- 0cUwxTBjlIWBjEuBlkxRZa5H43j3/XMaLQ6P/EGzBxWJpAhDFycAjARGUNGhhNTc5Xd99zv2KvW
- bTv7MJttdOeHrgXBZdM1ePbpuJXlbmL4X7Zpuvb7/CkvElaqHWudYmIvl976Oennva3vQ+oKN2S
- G8QAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3011; i=asj@kernel.org;
+ h=from:subject:message-id; bh=GLB7IF9D58dELsLoeIL5L3Iq1+qrnCtPOjcFYFAr0uo=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkxu7O3YxBhy4TDPufbVWz+oSx+ds8Z9ruxutlu/W
+ SOvfCwX6yhlYRDjYpAVU2SZ+9E4/l3PjEar8xNvwMxhZQIZwsDFKQATsTnB8N+NrcZe9Ctnwr03
+ 9zyXz7p0jd1/+7ITWVsviYUq5DM9Zsph+Gcb27zP5+GsN1bsnq3zgp+1XCvKmjdn4b0XC6s1Y4U
+ ZSpkB
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Add _require_clone_mount() to common/rc to check whether the filesystem
-supports mounting cloned block devices simultaneously. For Btrfs, it
-verifies kernel support for the temp_fsid feature, while skipping
-unsupported filesystem types with _notrun.
+Introduce _create_cloned_loop_devs() and _destroy_cloned_loop_devs to mkfs an
+image file and clone it to another image file, and attach a loop device to
+them. And its destroy part.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ common/rc | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
 diff --git a/common/rc b/common/rc
-index 750a8d836ccd..e6d2acf84dc6 100644
+index e6d2acf84dc6..02d9a3562c3d 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -6193,6 +6193,21 @@ _force_inplace_writes()
+@@ -1534,6 +1534,72 @@ _scratch_resvblks()
  	esac
  }
  
-+_require_clone_mount()
++# Create a small loop image, run an optional tuning function ($2) on it,
++# clone it, and attach both to loop devices, returned in ($1).
++# Args:
++#   $1: Nameref to return the array of allocated loop devices [base, clone].
++#   $2: Optional callback function to tune the base filesystem before cloning.
++_create_cloned_loop_devs()
 +{
-+	case "$FSTYP" in
-+	xfs|ext4|f2fs)
-+		# No kernel-side restriction; always supported
-+		;;
-+	btrfs)
-+		_require_fs_sysfs_feature_attr temp_fsid
-+		;;
-+	*)
-+		_notrun "$FSTYP does not support mounting cloned devices simultaneously"
-+		;;
-+	esac
++	local -n _ret=$1
++	local pre_clone_tune_func="$2"
++	local img_file="$TEST_DIR/${seq}/orig.img"
++	local img_file_clone="$TEST_DIR/${seq}/clone.img"
++	local size=$(_small_fs_size_mb 128) # Smallest possible
++	local temp_dev
++	local loop_devs=()
++
++	# All current callers mount the original and the clone simultaneously.
++	_require_clone_mount
++
++	# Since we copy the block device image, we keep its size small.
++	_require_fs_space $TEST_DIR $((size * 1024 * 2))
++
++	_create_file_sized $((size * 1024 * 1024)) $img_file ||
++				_fail "Failed: Create $img_file $size"
++
++	temp_dev="$(_create_loop_device_like_bdev $img_file ${TEST_DEV})"
++	_mkfs_dev "${temp_dev}"
++
++	# Only execute if the function argument is not empty
++	if [ -n "$pre_clone_tune_func" ]; then
++		$pre_clone_tune_func "${temp_dev}"
++	fi
++
++	# We are about to copy the loop device's backing file
++	# Flush loop device's buffer cache
++	blockdev --flushbufs "${temp_dev}"
++	# Sync system's dirty pages including backing file's
++	sync
++	_destroy_loop_device "${temp_dev}"
++
++	cp $img_file $img_file_clone || _fail "Failed to copy cloned image"
++
++	loop_devs=("$(_create_loop_device_like_bdev $img_file ${TEST_DEV})")
++	loop_devs+=("$(_create_loop_device_like_bdev $img_file_clone ${TEST_DEV})")
++
++	# Help debug
++	losetup --list "${loop_devs[0]}" >> $seqres.full
++	losetup --list "${loop_devs[1]}" >> $seqres.full
++
++	_ret=("${loop_devs[@]}")
 +}
 +
- # Test that a filesystem can do writes to a file in place (without allocating
- # new extents, without Copy-On-Write semantics).
- _require_inplace_writes()
++# Teardown loop devices and delete their underlying backing image files.
++# Accepts a list of loop device paths (e.g., /dev/loop0 /dev/loop1).
++_destroy_cloned_loop_devs()
++{
++	for d in "$@"; do
++		# Retrieve the path of the backing file
++		local f=$(losetup --noheadings --output BACK-FILE $d)
++
++		# Detach the loop device from the backing file
++		_destroy_loop_device "$d"
++
++		# Clean up the backing disk image file
++		[ -n "$f" ] && rm -f "$f"
++	done
++}
+ 
+ # Repair scratch filesystem.  Returns 0 if the FS is good to go (either no
+ # errors found or errors were fixed) and nonzero otherwise; also spits out
 
 -- 
 2.43.0

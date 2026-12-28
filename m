@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798491994;
-	b=rnxk9oWsQIv2wM9iUOWS1fELXMvJSxlRbbcmq3FCh/rOFvg9WSGb4Z021qEn86y6nCHf
-	 zIgeAtrZWlw/GzY14f+sR/eufdD/89kz6FEncPGxumFd0lCpiKAGmwH5CSF5xDQjvu562
-	 dXKS+Jz0x4I4Nvls+QKYO6C6AesTWLBwceRm4gcfloIeAcJK0+LaV9TPWMlbDKvznfR2s
-	 czPmapLYHH7/I6p0cyFvqcrUUTM331P2+xSkozNdx/MO/ElFXPsDpDilGOPXWcqRMsxa2
-	 TEqhsZvkWMTyp1FnwH3UD8ClD0BFM8b0NvajXfW8peDwvY1gyYh5dp8FXgFMnzpAh0g==
+	t=1798491995;
+	b=jzzTJCbsVsRwSHSaHQxKify3twAgNwPRHZYGR1px8chCbtDrclXQQ5rqyj3KxOARKb2S
+	 q9yTI3t9vMBEIGtPCpzm9/RVPc1QLhdAWLYKnyU1jSuzdZ/RGXCLL4lLWxWnEhJ4cGcOW
+	 aVXsgoCw3WWzR6SOh8tfxXs9W/WIkisZtt25XtjIdbUyKDY01LBvCtsUu223aU/VNvcj4
+	 uoQL2G2mqGQeQwjX2QSEQ549/leUpL+d/pY5SuKZM1ja7w1k85rg5vu1G56eg+Wibok/W
+	 mIBHAduAiPXsFYqmEw8ylDKKfMirHPNuVhryDI1pRlJQzO1FaNqhhIlrSQ8f+4w4BYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491994;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
-	b=0yX10QQdavcGG4auQd+/+D9IM/Wqrr+bw1h0cbvL/V+CWilEedQeWky7SQt/zyxly0rN
-	 0IXI0iiXizzwcGyzRk7WZEkfG85zkPKTXCUViLikPZDk7wZbDqMVW+o35m+2euZKDuEtD
-	 6kdln84PxOi5XwTmeBs1Pu3z4dZM0O0rx6BsK2SzISEFV+jVoc+QW9fQpYOiPOge0tRE6
-	 Xtfe752zu7TfHW+AaaaUxqU5mwHBCKVK5YuRQHX8Nl+EDkvpTiHDFMTbC94bvh4nHSq5r
-	 xmwFxt07BAyLxeQWXkGy/WgO2wXd96W/wZp5EFdUAxoBjMHHqDJPIB/sAzMnZ3pLCWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491995;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TdUkbqRViWBd5+4dunOhkWk/G4brHSmUdiAcRbDyHnc=;
+	b=N+QvvRrtMcYd9pNu7h4YErn3rIFEv4bbQdYvuM8Z28iFi/6Qkx+b1jOo/eIkfX2VAmCP
+	 vM1XKxZWJdnAPLGbGAqi78vilmZvhUDsKqJ1ETqsFUZZAUTXJvwlwDTTYwqyw/Yr7bjKI
+	 mvFe+zRricbvmN8ykvGvy+7STkSDnsh09nRhxBHeGElbgqysO9eItPv6HhK1/zfrzBdH3
+	 yhxGHZTJbR2JCCiLNnPvfFDQgEW3F1ZcR9PUqZg9l8exz/JgZp3hNTkunljEPUd68HzE9
+	 n/NuQoQOckfXHzPqtqbWl5tU4GX0M5vI2fO744kZNiIobEM1tiFn87dpFnM+gZOOESg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj056y1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYahfSXg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF310606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2955606A335
 	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 21:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj056y1W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYahfSXg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798491994;
-	b=c6M1YGu2fgd2SqaDBsa7WTFNCJyNObKAsth0ZB/J7HdzX9fbdjiEaA3Ht7ND3S02GSw0
-	 6ungeskPi52OQ2T/EG2p4/OP5weudw+NtPiLPA2nQZYF/qSayqVa8Rv68wIz46aVCGeix
-	 81FYZ+r1hVjDw+O1GhVQyuZyDdvjsLBYbGNP5hk6cOa4qj1bHtutQuMExdonOCf+fq1Mb
-	 fBTQd1luS9CGOJM2MJ5Gwvf1s0YRGX/wxz9NAe2jAdG0LAYzWI/ADPRKvdWblf9N9Ct2n
-	 ybjosvFkfHzwrQhvw7p7NFuLeN/JpLBgA/CVA34inFG+eGBbOBDf7vUasohPC4iO4NA==
+	b=A8abRZdhk8iXoz34c9ULKRO/dLBpjKQYsfJArNsqUcEJZjj7fX7/2ZNF8rQcLlAnuLBl
+	 nGLBcdZLCsx4hg1N5AyDygzHq4a6WhusEZFr9asU8jh4LPsljvV9xFfQCUh3N2muKkrMY
+	 fPFjugO+UJTNdXX8lFoYPnRqbTYZ8IMxVYIbamGcC4XNnWMVQBXr2wAfs/iA4qLG5q03G
+	 safUD7e0WUv23jwTr0n4dfTiJS6g7Yjw76yidVer2TZaxwT+O6GQ9NjFf7ObAxSW4TQV4
+	 789eFjPb10MBb0bPH4JnFLKqu6YN4TtldAYC2Vpz8NCnzbKnlUcG6DLHZ32JB948l3w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798491994;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
-	b=aL7yQR6ZZgPq8pJZOK4UusclYnETTX3Ce/+rf+ZbArhu9NWBY/lug1+1LMpIMMhEySPI
-	 azYjeqoC90hWXKonczWALvgGMWC65qCp7SFf9pN/Tbz+3+yE82EfE8+p+e7Iz884Agsxz
-	 cKTgbEg6fzYARdSGkI4haa7WenXP+QXrh4X9ajKdfaXE7Wn4oK/Euop9BPMStvO57JUw5
-	 JfGqBZMUG4hQdRD1rhILbMRd0wWyo+vd6kCOkA1jklacvxP5G/0OXOUX5di0aKnbr54f2
-	 vDnCzrGzNhZZqmZuCge190DOgimbYAop5Sw7lmiF2rr3dr/ElINtwFD/2FTWsx/8vBA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TdUkbqRViWBd5+4dunOhkWk/G4brHSmUdiAcRbDyHnc=;
+	b=mCDigg5JaS22PGrCMCkzqVLu5WKk3HLr+Z/8Sn3vH4vuknnsnBMAfNPaJt1Tw1vyvtRZ
+	 kYu6PSiGgwgXH5tStM0o9Il25Q0HMMaZccFmRGvEOED6vpFdvmnMe7Dx0z9d9JoJH4sBa
+	 Yy4n2IAkD9Z0WgB/TKVS36A8rpYqgddx+VPBbeJjAy0WL0Y+gNyd5P9xB1RYKNil/kICJ
+	 I36zx4PtQlCLT/EzXVhRhSslTg4EwVbP6OaVKmNZlxpWyUsp5VEoBtOuVxJOUP3ySMI5I
+	 AFipMoHX872awcYsGNgc8GAbvXJOUjaqaa/ctlpOSgxPyOdp1V+fx8Eth8dL293+XBw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD11C1F000D9;
-	Mon, 28 Dec 2026 21:06:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20F7A1F000DA;
+	Mon, 28 Dec 2026 21:06:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798491994;
-	bh=O1a5TGumGmJ1vrfK9W5InmsKI1ujMFGL2FPpAaDn3Ug=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Qj056y1WlA0g4WnsmPx7ro5REsQ+z3GaLTlYF156/DzuDQGgOglxWIBQZrFlftGPz
-	 Ep4GD49cC7YzsHAWOd7ZKkIh/7lSRB4xKIhNl15Ts8zr3iUuPynMBjpmv0UqBgpf9Y
-	 CIM4CcGt/xCreXq2L7JTlS1ocuRUFVH34JSUzMjK979cTLhWzq1WYXAYCDRLqjXW62
-	 kiT+LmK+rs2IVnwAh8CPlvKczmxEAJ7UiQo+mXEtz8kaE/3kpFh3ywziWzMRXqgI10
-	 f/fPINdh+saunz+/gpAia5yv8XCS/7sc6HXxhpn2wynVqBW2JT4aLaBUGZwS6JBCuq
-	 sJgObz64Rue0A==
+	bh=TdUkbqRViWBd5+4dunOhkWk/G4brHSmUdiAcRbDyHnc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UYahfSXg0FuWp3rDO2Xq5lyYZVCOrPupQEQX4FpQdoBBdNtuY3/Ou2b9QDFBynNUD
+	 NbZfUTMmUxwVz1Pm8KSPoAEq8VLA7LCFBVvVNTj3YTewu6+7NuwsjDnDuohNzY9eyi
+	 1nRz7yb14NwUUywoasDKFRtIn/grW7p7kvfzF4jDVE6vwIJ2UXJevng6OUU/svoZ99
+	 sInJq9lE7Pq+8LUa3klgN6a2l9D8pEdCh9QisV/GpQcpxo+r4E1Xdvwih7/fxFjdf7
+	 Xk4cA4QQpEkRccNod1LZObYgWeslEATDOipAEVpir1RqnbOSZjNfp1R3xGwbKNSh7t
+	 jWqTTi9TNut+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5AFB858485;
+	by lkml.kernel.org (Postfix) with ESMTP id 9EC135848A;
 	Mon, 28 Dec 2026 21:06:33 +0000 (UTC)
 From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Subject: [PATCH v3 0/4] btrfs: speed up defrag of files with many extents
-Date: Mon, 28 Dec 2026 22:06:25 +0100
-Message-Id: <20261228-perf-btrfs-defrag-series-v3-0-3e1332ffd9fa@gmail.com>
+Date: Mon, 28 Dec 2026 22:06:26 +0100
+Subject: [PATCH v3 1/4] btrfs: defrag: skip the next extent lookup when
+ extending a target
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -84,87 +84,136 @@ List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFHPMmsC/33Oyw7CIBAF0F8xrB0tiJK68j+MCx5Di+krUInG9
- N8F66IudHknd07ukwT0DgM5rp7EY3TB9V0Ku/WK6Fp2FYIzKRNWsANltIQBvQU1ehvAoPWyglk
- AywUrGRacG0XS++DRuvubPl/mHG7qinrMXm4oGRCUl52u82nsfZSNCdsvPZdyuXYhFR7voZFm9
- LOJFb83RQoFKKuE2qPQ5R5PVStds9F9S/KmyJYQ/QOxBElbCmq40Pygl9A0TS+H0TEySAEAAA=
- =
-X-Change-ID: 20261219-perf-btrfs-defrag-series-f47292e044db
+Message-Id: <20261228-perf-btrfs-defrag-series-v3-1-3e1332ffd9fa@gmail.com>
+References: <20261228-perf-btrfs-defrag-series-v3-0-3e1332ffd9fa@gmail.com>
+In-Reply-To: <20261228-perf-btrfs-defrag-series-v3-0-3e1332ffd9fa@gmail.com>
 To: David Sterba <dsterba@suse.com>
 Cc: Chris Mason <mason@kernel.org>, Qu Wenruo <wqu@suse.com>, 
  linux-btrfs@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798491992; l=2495;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798491992; l=3758;
  i=peder.bergan@gmail.com; s=kernel-contributions;
  h=from:subject:message-id;
- bh=+Jjheqx1UHt5hzN7V7CLYxJ2s05CGlgulaE60S8y8Q8=;
- b=ZDcrWAFZ6LkOZxIUtOqcS7rVJh5qkgRnkD2x2qTJJHuyhsWSqlKZ0KkHLvRGret1S++/WXHz1
- zi05vEIcBncA7wev7uuop2phINyvtUbC9igg0MRSMenPx5KQfPkXVTU
+ bh=TkdwyEq4BWNhXeG59VZvzT5rt6RvF4Q3+CbZ9UZAJ3o=;
+ b=lQHoNCrbpJc29Bs1yIcemWHOe1ZUcqX2xY9Vk0XcTIfuEJtxjVHwBa2V+NlIkqty5F5JQUrwL
+ UQ1W5A4VTVlDMaCDdVW/yH1TOBcdQz4rO7+NTDlSLVAhbPtWAakVD5F
 X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
  pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
 X-Endpoint-Received: by B4 Relay for
  peder.bergan@gmail.com/kernel-contributions with auth_id=1395
 X-Original-From: Peder Bergan <peder.bergan@gmail.com>
 Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The first two patches avoid repeated extent lookups when selecting
-defrag targets. Patch 3 skips overlapping readahead windows on
-cached data. Patch 4 checks for ordered extents once per target
-when all its folios are ready.
+From: Peder Bergan <peder.bergan@gmail.com>
 
-In v2, readahead from one defrag ioctl could make the next range
-look cached. With a 4 MiB readahead limit on a cold 32 MiB file,
-only 13 of 128 successive 256 KiB requests reached page_cache_sync_ra().
-In v3 all 128 did, as before patch 3. A single whole-file ioctl on
-the cached file still triggered just one readahead call and no
-block requests.
+When collecting defrag targets we look up the next extent to check
+whether it can be merged with the current one. On an extent map
+cache miss this can require a tree search. The result does not
+matter if the current extent can extend the previous target.
 
-I timed whole-file defrag in v2, excluding fsync. The table shows
-the geometric mean of 12 per-boot medians for each extent size.
+Remember whether the previous target ends at the current offset.
+After the size checks, go straight to adding the extent if it
+extends that target.
 
-                        Before patch 3    After patch 3
-  Cached,  4 KiB             2.58 ms          1.69 ms
-  Cached, 64 KiB             1.98 ms          1.06 ms
-  Cold,    4 KiB            21.65 ms         21.30 ms
-  Cold,   64 KiB             9.24 ms          9.40 ms
+On a 4 MiB file with 1024 adjacent 4 KiB file extents, tracing a
+defrag shows 2080 calls to defrag_lookup_extent() instead of 4094
+across both passes. With alternating 4 KiB extents and holes the
+count stays at 1536.
 
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 ---
-Changes in v3:
-- Separate inline extent conversion from target extension in patch 1.
-- Move the extent map comment to the lookup in patch 2.
-- Skip the cache probe for nonzero offsets and disabled readahead
-  in patch 3.
-- Link to v2: https://patch.msgid.link/20261221-perf-btrfs-defrag-series-v2-0-af971d47c46c@gmail.com
+ fs/btrfs/defrag.c | 53 +++++++++++++++--------------------------------------
+ 1 file changed, 15 insertions(+), 38 deletions(-)
 
-Changes in v2:
-- Restore the early jump for compression in patch 1 and adapt the
-  lookahead in patch 2 to the revised control flow.
-- Use filemap_get_folio() in patch 3 and include timings against
-  its parent.
-- Explain the effect of large folios in patch 4 and include lookup
-  counts for folios from 4 KiB to 2 MiB.
-- Repeat the benchmarks on the revised series.
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 32d4975874f2dd..a6a263281b3987 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -959,7 +959,8 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 	while (cur < start + len) {
+ 		struct extent_map *em;
+ 		struct defrag_target_range *new;
+-		bool next_mergeable = true;
++		struct defrag_target_range *last;
++		bool extend;
+ 		u64 range_len;
+ 
+ 		last_is_target = false;
+@@ -1019,6 +1020,10 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 						EXTENT_DELALLOC))
+ 			goto next;
+ 
++		last = list_last_entry_or_null(target_list, struct defrag_target_range, list);
++		ASSERT(!last || last->start + last->len <= cur);
++		extend = last && last->start + last->len == cur;
++
+ 		/*
+ 		 * For do_compress case, we want to compress all valid file
+ 		 * extents, thus no @extent_thresh or mergeable check.
+@@ -1037,51 +1042,23 @@ static int defrag_collect_targets(struct btrfs_inode *inode,
+ 		if (em->len >= get_extent_max_capacity(fs_info, em))
+ 			goto next;
+ 
+-		/*
+-		 * Normally there are no more extents after an inline one, thus
+-		 * @next_mergeable will normally be false and not defragged.
+-		 * So if an inline extent passed all above checks, just add it
+-		 * for defrag, and be converted to regular extents.
+-		 */
++		/* An inline extent can be converted on its own. */
+ 		if (em->disk_bytenr == EXTENT_MAP_INLINE)
+ 			goto add;
+ 
+-		next_mergeable = defrag_check_next_extent(&inode->vfs_inode, em,
+-						extent_thresh, newer_than, locked);
+-		if (!next_mergeable) {
+-			struct defrag_target_range *last;
++		if (extend)
++			goto add;
+ 
+-			/* Empty target list, no way to merge with last entry */
+-			if (list_empty(target_list))
+-				goto next;
+-			last = list_last_entry(target_list,
+-					       struct defrag_target_range, list);
+-			/* Not mergeable with last entry */
+-			if (last->start + last->len != cur)
+-				goto next;
+-
+-			/* Mergeable, fall through to add it to @target_list. */
+-		}
++		if (!defrag_check_next_extent(&inode->vfs_inode, em, extent_thresh,
++					      newer_than, locked))
++			goto next;
+ 
+ add:
+ 		last_is_target = true;
+ 		range_len = min(btrfs_extent_map_end(em), start + len) - cur;
+-		/*
+-		 * This one is a good target, check if it can be merged into
+-		 * last range of the target list.
+-		 */
+-		if (!list_empty(target_list)) {
+-			struct defrag_target_range *last;
+-
+-			last = list_last_entry(target_list,
+-					       struct defrag_target_range, list);
+-			ASSERT(last->start + last->len <= cur);
+-			if (last->start + last->len == cur) {
+-				/* Mergeable, enlarge the last entry */
+-				last->len += range_len;
+-				goto next;
+-			}
+-			/* Fall through to allocate a new entry */
++		if (extend) {
++			last->len += range_len;
++			goto next;
+ 		}
+ 
+ 		/* Allocate new defrag_target_range */
 
-Thanks to Qu Wenruo for the review and the large folio test case.
-
-Link to v1: https://patch.msgid.link/20261220-perf-btrfs-defrag-series-v1-0-bfb7b5e7c95e@gmail.com
-
----
-Peder Bergan (4):
-      btrfs: defrag: skip the next extent lookup when extending a target
-      btrfs: defrag: reuse the extent map from the lookahead
-      btrfs: defrag: skip readahead until the first page cache gap
-      btrfs: defrag: check ordered extents once for ready folios
-
- fs/btrfs/defrag.c | 231 ++++++++++++++++++++++++++++++++++--------------------
- 1 file changed, 147 insertions(+), 84 deletions(-)
----
-base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
-change-id: 20261219-perf-btrfs-defrag-series-f47292e044db
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
+-- 
+2.98.0
 
 

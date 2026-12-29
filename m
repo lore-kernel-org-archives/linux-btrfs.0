@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548935;
-	b=K2A2ML7Ckk1ePC9ASRGgGFuOyVJ40fMR+jFcaSXll5vjBrUZ66pB8rg1azBUxr+9knIr
-	 0cnG3AYh/qHWwHY5Y+Sjn3tQglmJKmEciaG+pmoIRI0YjGwXj1rxeysWU8OAh/e2FyzIh
-	 16veW2C8W4GblU3WNlt9L44S8os2/gO71vqtAwlDfswOZZldGnEWfDJRD0iMF7TtMPj12
-	 cs7fN9YkEkoYhulmlHd0DgUHlik+RpZ0bc2FABMeNHTYHtp/e8tlpwMo97BJv/jiVBERj
-	 5lSqDIQK9UQVpNvoRVo/mkyT5jR6H+05u8X69SS2wGCN1FpDDS6zqCrJUq0OVfSft4w==
+	t=1798548936;
+	b=pOcRemastr34cNCsCERtdj94kLeO2uN2mzKrVzPoPb4QZ6LCmd0hpanBBXQm+nDBQfD9
+	 OxzbDUbrjZaAQY8FlgLm9EYahA3XQMn+Gn02yL1anjsPtI8t+Gm21KCMKlGNqBCIUMpg3
+	 Mu91N2greody07/ZNBKFHx2XuOKHKpcrI+NEi905kem5w2btKG13d1TP3msdRcBk1fYZH
+	 Jcb13cDdMUPK/NhK//kI3ZX8Dz/42o/EIrBN+lJg+XOj2qQIiuztODFTxWfkqSGj9T05D
+	 CF9wkueBvmP8Xj3SHTigTtU8EaOufHXZa5+P5MIVv5/9l+P/4IFloJKEV5CAeP47rvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548936;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YVJA3MmM2XgTKApYsCO3ZP7qRr7dETpAN2raEcWaex8=;
-	b=Mks2VV1ZPj3qX+8hx1BaAnO+qlU0Z4Zw8BJmlNPRV9zkHyoyyo1m/y38KSXYW8veh9Ud
-	 +scxXIC/Ar3OzpFAjhV4CiuTjIbvfL9/p7VXq5m8811c2TJpfFRN5ZyHucc0ZPVHOXjA2
-	 zom6Zz4i0MPEKX1wlxsXfBhoYW15lcwwBmoRyVHp25hs0UNoFKsXXsovqkCLT5+r1GryQ
-	 USyaxUji669tUBoz88xsAG1moeLw8Dqz1hunrmS8imtGYntg33eijZBxOhA0VvsWkHsKC
-	 xPYtamrEbHQgJjTFb3d4bav0GoZIu9euJHiTmUYZS8ZJXh1yOwu/FuBqpQll3J+Jgsw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=saAHJ3CvdAvE4lm4UUu78zgOVUvdGyNtdCuTKMwYM34=;
+	b=itz9UitWLPEE6zahGr2Gff2+Lzsvwszc0GhT7NRhhiOMtUIBiu1v79eYlz49EHUWyHj6
+	 ivNnt1OljGc1rVCBV56Ed9LrWwtZ57NPpXvzrNU2tLHOL3PiFNxKtKrIhyk3pIGzmGpLF
+	 vzDxw4sOam5IF7ev3fvorymUL+qtueqGkGmkaRn/srWmiqG+i5xs0p+F0pSVpoDVMmxwi
+	 C+uXVBBHLJQH4o7ZjefkNk+/SEvGp+ITuksOJoviug9M70zMbRX4FW/KD5A8fIMU3LuKC
+	 nBioRTUoKsILEu1nP5tdW1TFyUY+dAkSWoTTQj1dLj0Fxt2dWXwAzHv1KPXLKGgIdIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=fOvsdKeQ;
-	arc=none smtp.remote-ip=109.224.244.108
-Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=VALz495b;
+	arc=none smtp.remote-ip=79.135.106.113
+Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2C2606A682
-	for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 12:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE2C2606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC8E606A330
+	for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 12:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC8E606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=fOvsdKeQ
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=VALz495b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798548931; x=1798808131;
-	bh=YVJA3MmM2XgTKApYsCO3ZP7qRr7dETpAN2raEcWaex8=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=fOvsdKeQzj/dDXx0LvToiMk5eghCrsay9f1qJAQx+IIDNIG4iVVH7QgcrTffgXF/V
-	 ZMf9nhTxBgbhCd1OSj5AeNdRwfffj424rJkLHMc82/QLcFRWJ4PL6t1r5q7nfJZdzJ
-	 jrZx2NRiiexBmieM3QZ7cryBLhL3DA24mhk3NbPXoYZd2pu8HscsUZIAwUl65bVYpn
-	 TzBtBoL+7XRdXQEOsyHvst5ybxlsZ1x4z93odGwMZTgyuKCdPztXFI3VOp+3IkVq54
-	 hROW4IrlXoswa0UQeEMOvJuinJl0VILBc5Jo1pYNF1qhWbPc8SVBSKzQFZgVEw3m87
-	 G5Aqrmg4VS4mA==
-X-Pm-Submission-Id: 4jzCqP4L7qz2Scd2
+	s=protonmail; t=1798548933; x=1798808133;
+	bh=saAHJ3CvdAvE4lm4UUu78zgOVUvdGyNtdCuTKMwYM34=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=VALz495b8WOXpb6W/X4a3ezA8mgF5u+gO0sS4FyPdmAACmeOfZdE1tgQIYlsjIdbK
+	 9F7BCJIDHZ7iWjw3lKHQb8MUe0QhNOeru52FuqQdHPSIxvMt2XtmiQFGooX1kFH5TL
+	 vL/Q/KPOfirQiPFa6GuuE70Y8PIKGF3vaVqaRgpZAtOYAXBqsXs7H5Ihdq1F4n64aM
+	 E2knVAEx8xEueMcpJ9HXkH/oYiPg6BlgGxMqNkAr8dIP0d9+GOR0VjVzCy9o0CGZhi
+	 WMngOM+QUu6geufrmtdvgcvGkOrt6iU4r4VbL+VXdqLyjOWU0sGVgKOBM7EQjX8/Kz
+	 +sj7SsA07fojA==
+X-Pm-Submission-Id: 4jzCqR27bqz2SccR
 From: Miroslav Cimerman <mc@raidlab.org>
 To: David Sterba <dsterba@suse.com>
 Cc: Chris Mason <mason@kernel.org>,
@@ -52,10 +53,12 @@ Cc: Chris Mason <mason@kernel.org>,
 	Finn-Rasmus Lempert <lempert.fismus@web.de>,
 	Ciro Iriarte <ciro.iriarte+software@gmail.com>,
 	linux-btrfs@vger.kernel.org
-Subject: [PATCH v2 0/2] btrfs: fix lost fsync data after a missed superblock update
-Date: Tue, 29 Dec 2026 12:55:15 +0000
-Message-ID: <20261229125517.90320-1-mc@raidlab.org>
+Subject: [PATCH v2 1/2] btrfs: fix lost fsync data after a failed superblock write
+Date: Tue, 29 Dec 2026 12:55:16 +0000
+Message-ID: <20261229125517.90320-2-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229125517.90320-1-mc@raidlab.org>
+References: <20261229125517.90320-1-mc@raidlab.org>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -67,40 +70,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An fsync updates the superblocks, but their generation stays the same.
-If one device misses the update, its old superblock looks as new as the
-others. The next mount after a power failure can use it, and the fsynced
-data is lost.
+An fsync writes the new log root to the superblocks of all devices. It
+succeeds even if the superblock write fails on one of two devices. The
+generation in the superblocks stays the same.
 
-Patch 1 fixes this for a failed superblock write.
-Patch 2 fixes this for a missing device. Sashiko found this case in v1.
+The device with the failed write then has an old superblock with the
+same generation. If the next mount after a power failure uses it, the
+log is not replayed, and the fsynced data is lost.
 
-Christoph Berliner and Finn-Rasmus Lempert tested v1. The failed writes
-were fixed, and both could reproduce the case of patch 2.
+Write a new generation with a commit if a superblock write fails during
+an fsync. With the newer generation present the old superblock is not
+used.
 
-Both reproducers print "old" without the series and "new" with it. The
-log group of xfstests has no new failures. This was tested in VMs.
+Fixes: e02119d5a7b4 ("Btrfs: Add a write ahead tree log to optimize synchronous operations")
+Reported-by: Zhang Boyang <zhangboyang.id@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/20260605102607.23786-1-zhangboyang.id@gmail.com/
+Link: https://lore.kernel.org/linux-btrfs/20260714161044.7330-1-zhangboyang.id@gmail.com/
+CC: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+Hit with FuzzyRAID, a fault injection tester for RAID.
 
-Changes since v1:
-- Patch 1: no change in the code. The reproducer now uses dd.
-- Patch 2: new.
+Reproducer. It prints "old" without the patch and "new" with it:
 
-v1: https://lore.kernel.org/linux-btrfs/20261227024106.2931963-1-mc@raidlab.org/
+  modprobe null_blk nr_devices=0
+  cd /sys/kernel/config/nullb
+  for d in n0 n1; do
+    mkdir $d; echo 1 > $d/memory_backed; echo 512 > $d/size
+    echo 1 > $d/power
+  done
+  S=$(blockdev --getsz /dev/n0)
+  dmsetup create a --table "0 $S linear /dev/n0 0"
+  mkfs.btrfs -q -d raid1 -m raid1 /dev/mapper/a /dev/n1
+  mount -o device=/dev/n1 /dev/mapper/a /mnt
+  echo old > /mnt/foo; sync
 
-I used an LLM for help with this series.
+  # writes to the superblock of n0 fail
+  printf "0 128 linear /dev/n0 0\n128 8 error\n136 $((S - 136)) linear /dev/n0 136\n" | dmsetup load a
+  dmsetup suspend --nolockfs a; dmsetup resume a
+  echo new | dd of=/mnt/foo conv=fsync && echo "fsync succeeded"
 
-Miroslav Cimerman (2):
-  btrfs: fix lost fsync data after a failed superblock write
-  btrfs: commit the transaction on fsync after a device went missing
+  # power failure
+  echo 0 > n0/power; echo 0 > n1/power
+  umount /mnt; dmsetup remove a
+  echo 1 > n0/power; echo 1 > n1/power
+  mount -o device=/dev/n1 /dev/n0 /mnt
+  cat /mnt/foo
 
- fs/btrfs/disk-io.c  | 12 ++++++++++++
- fs/btrfs/fs.h       |  3 +++
- fs/btrfs/super.c    |  1 +
- fs/btrfs/tree-log.c |  3 ++-
- 4 files changed, 18 insertions(+), 1 deletion(-)
+I used an LLM for help with this patch.
 
+ fs/btrfs/disk-io.c  | 7 +++++++
+ fs/btrfs/tree-log.c | 3 ++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-base-commit: 754436863abe146dd852b2fa22f12df71b07a09a
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 20302219fa4e..88be5bf37f64 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4294,6 +4294,13 @@ int write_all_supers(struct btrfs_trans_handle *trans)
+ 		btrfs_err(fs_info, "%d errors while writing supers", total_errors);
+ 		return -EIO;
+ 	}
++	/*
++	 * A log sync doesn't change the generation, so the next mount could use
++	 * a device that has the old log root.
++	 */
++	if (unlikely(total_errors) &&
++	    trans->transaction->state < TRANS_STATE_UNBLOCKED)
++		return BTRFS_LOG_FORCE_COMMIT;
+ 	return 0;
+ }
+ 
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index 5841ed538022..48e924c479b3 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -3566,7 +3566,8 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
+ 	if (unlikely(ret)) {
+ 		trace_btrfs_sync_log_exit(trans, root, ctx, ret);
+ 		btrfs_set_log_full_commit(trans);
+-		btrfs_abort_transaction(trans, ret);
++		if (ret != BTRFS_LOG_FORCE_COMMIT)
++			btrfs_abort_transaction(trans, ret);
+ 		goto out_wake_log_root;
+ 	}
+ 
 -- 
 2.53.0
 

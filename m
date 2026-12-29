@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502393;
-	b=Q36+uqoLs7VeSctIcw/NKd43jkRvC3NJNbejiwU4KivQWe48665iy7+hhbkcgTeQh4YF
-	 lJL+yi7iMcg7YWJ2nRiWyypbZCXYeMIETy7JjD6JpAIupcu5ANPeX00arOaMo+BuZc7mc
-	 PgFHmhYa5iC1cSoHnETiw6mnJqfHwl6DHZPYOcWQCXnNugW6+ae8/rfpvwOO0c8kYniWS
-	 gF5nvppgZqiqJEa7pAXaFyWtHmuRsLCVU2VMmmARdgffIjnJLpV+whR77lvZcvqXSZX1p
-	 1FWpPFA02iIsgRjKCxh/d7Po+qN+pemsY10C7Z+uffY1y7PkGvo6LsoF2NEa5oNCcXA==
+	t=1798509433;
+	b=Y4ZNFJxLilwT0PIF1U2PX5Ty3FbRDRc65WLfKpAv0ngJxmYIPdlI48hkeY06X3OV55x6
+	 5Z/L1gTAzI4nzeZeXrIlDwPIuUMysTOvXIm5FKBQm8v2Cc9OnwGT1OMSsshQOYC/69mCC
+	 FSVB6kg5dozWtUrJxogN05KPKxUUOIPJ37R544xw5JuzxAkXO880Or2ayDBbig8yFhPXC
+	 97ZLWsdGQmH/u0QXxCJBDmSN8Yrj6NI1pAGuD4fT9sW/6HNMRSlYkhED4KzsQAoCRhzVW
+	 ZXTLJMWRNgvjyWnTk2PVgDIO6gaVOkIevmZuSmzswA546DXEAECLz+iZEJ1I9MHElaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509433;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eESkZrblMkygjYiIQiMI0v4B72AWsXioAosDcyd5eOg=;
-	b=Um17mQr5nRLIDLvfJX+NQXgwMlHvIVLOffrJCh/+V5zrqq7Qw2xJ6m+aX+xMD6O7Et1N
-	 CxdDzRJ3tUHHzmonBTAxsgTxZfTWZMU0IA/Glz4fWL0k+WYuevq9NYetYMmq9oSQeOZIn
-	 D8/av175uOoZNmdlMTLeFUNDO0UHueJ3nDo0wXg30RYu0t3qyAE8j82y9AW3Ki5wtVV1Z
-	 1nFUpZSdV3t24Yd3aJQhwmA3bPff6x0cZuqz0I1+68HEtBsUTZm1Q8qn6+EitaiL55Elk
-	 nOnAHUC5es3E0v7iRgHAfQD425nvil3jHXkBwswR8lvQTpnB6rNRyE5JwYagqiRCcRw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type;
+	bh=JAofS1O6TUiAcNFM1YhO7caJH8SzsogNtky5Bl4wePE=;
+	b=hNrHEflcOKRHooBPNk92yELcngnwggqUuLd1Bx68kyfIg2xKeaMvgFdWb2y9D38FHIsv
+	 l48bu2PsJvKV2KrPLhhZnEdQucBTU8nlmxecTXDtDOrI4QQwKluSA0Xz1xf2SQ/minlXg
+	 I7B2jM2YzC8eV6djwfF/5JEHOsGEtU+G5Ds0+gAYFkKuProJpPhplSITHF0z1TCAq9UtU
+	 0J440RJZJ8D+bOv+CQ7vcLK9NUCihTXD3e6Q3HxDjzsaMaSHEIWauoH01H50KnniMaZpA
+	 M8ZVRIWFJDBHjhj9ezTGqvnKjg/PDLtpp084e099M0qOS4Biz5fBXBYA9icwOq5kttg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gEikL408;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFiceIXW;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B183F606A31F
-	for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 23:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B183F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF2E606A691
+	for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 01:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF2E606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gEikL408
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso37212055e9.3
-        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 15:59:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFiceIXW
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adbe81e8dso7117831eec.1
+        for <linux-btrfs@vger.kernel.org>; Mon, 28 Dec 2026 17:57:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798502391; x=1799107191; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eESkZrblMkygjYiIQiMI0v4B72AWsXioAosDcyd5eOg=;
-        b=gEikL408DcprIA+lesBA5UFl80pns1s2RabRhM6I1figs88fAwcV/Qbdv5T8tYG36Q
-         /mQMy8zVTjHWJAUXO14P50YbXkbGlErNQE68qsGlsraF5HvvCsBRxOaaC1Mt9ma2ixVc
-         jtfd4JuFxmwrsO/OwFHBSLijRVATELhStA6qx6ICUpMBeH1oH9j3PUbnbKTUZmBMQa2d
-         qNGEdTiKM+2fyQjdybkI4l6Hg8sGr9kIV0c+K24WYfvCVMNhkQsq3x7KCgyAbDi4Wb+F
-         ZdD99MPp3Gso8r/gsxVEP7iLe8Yqk6LEYDmaJCokATeI7y0QxLS0ZrZvIKT6pil0DgDQ
-         RTAQ==
+        d=gmail.com; s=20260707; t=1798509432; x=1799114232; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JAofS1O6TUiAcNFM1YhO7caJH8SzsogNtky5Bl4wePE=;
+        b=hFiceIXW2au31H5gxwnpkvUwGVGYRLEWVJ1LMtC8mgVZdqPgqdUqmXOolbbFcBlfjs
+         JcaroNTcnFAndZRRFLMcQqHEAsifsIRWSCceWZ5NGAdZyrZyrnuSyl6PJhSnHWIh8R+s
+         1hC+CpDfoLKsGqYqUSrurlaGjZFurQRy0kjIPo7fKKjRokh3T7AAM2fDjVAGg8VieOFk
+         n8Ds++gxyEZGIrHxk8IzOeQVACbLRsHUQo625hT101ZjtIA8Rjyc25vOIvRFW+w/5+Nb
+         I66AdhenyD/V/GhP6tM9YCOdZVo7ldk3TsVnX2aF0WKZ2mHq2tjRcVLHdNhwmZKfYeBw
+         kNog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798502391; x=1799107191;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eESkZrblMkygjYiIQiMI0v4B72AWsXioAosDcyd5eOg=;
-        b=gz0r7pkh3Axo/i1wCYtuXE+ubiZ/PJU1ff/gSQZ8kw1Ly5J8/sbB8Ybbw50/Qo2gzS
-         gNmdzUCeN7vxUoFq+GeR5bWGrvpH+XkYzZgFN24SJYf9aiN50ZsVuvMWKON+zKnKzVN5
-         KuuSHiaXtTytUK/qSnr6h2L8Io7lQAIQ9DBxFwP4u/smkLtkYRN6UIGNNiclY98zRCek
-         WQ6nb2QFrBQszZvE7PscvgfrNHW+MSKZ2T+TEt96sdGvXYpgomLmMUEj6J9v3o8lK4Fk
-         Q8gLVHPxonXjJ3nSwwi83cnDKVthmMgUkq8ZyQiB/OMA699ji4Yx/CIoXzlSLwVZam4N
-         7IKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGoGGZ/84m0Cm/K12gRb+oWG1/Xg79xQv7SbLQ91ylAu0qdd+3lkBhGUsm2PCc5CErrP8HX8fuQY0sW8Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCVu2A1eLIcfo6MSF/JE98Fay+BNKgZC048OnqAsmmdnw+oyxh
-	QckUwkA4WQqlp5+a1awZPwhEKb05/cOfRPtvCHcg1q4eWbCD7VwdvwrjrQxVFzjwzds=
-X-Gm-Gg: AZFdTZcnFGBwztBpH9vVD1Xa/UJ9rFu1Wrk46LysqDiPM88cMrXzUs3g6y6DE5+7QbT
-	JzD/PclBEbuh8jjzpGavUZxJn+3xw/mSp3N/yEROjydGlGQJ+kSg8AK6hCHaj4xT3LfIdEWx+dA
-	79l/u+LfcVn6KY++gk3OnI7naVHe3crj0e4BMyCZG6oikG10EX4OUmupmknhrrS+b3bo2JDtljq
-	3Jx4QS97sM7k/B9s1IYXTd6XFDIguMwbstcC8VCmtcE6bgpBbCIMbF2bpX+Q/zc7zbZoLGLhkz6
-	B/MB0YjsSV0zqiGopovVhBO+YSrp0G18pm3isvw2dg7PpBdnqlGppWOuPbBVfeW3dEDpGkecQ80
-	iyzSVlOasDwU2YA4InYwL3aMyv84SHJ4Q/8KlOZGlr7EC7MCSEo1mkL/zUEyVK+84DIze6BtTvc
-	SPZRspXQkL65GPRfdF0avx/GthlNd2Cy4lE22i/itS1GkxvTiqUlMgJgC3QOE0ynwcGflZ5h0qt
-	7cUyXZuXT9utZQba/rX1yjMlgiBuQ8hRLKIC6R7H/A/wkkxnVG+DEAdW8eUbjbJ7bc+Y23hKrTH
-	jo17N04uoJac+3C4Gpq2WNaLJohySl3OpsBSYQ9G4Ig=
-X-Received: by 2002:a05:600c:3150:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdcf8cffebmr350598315e9.20.1798502391115;
-        Mon, 28 Dec 2026 15:59:51 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm25627823a91.4.2026.12.28.15.59.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 15:59:50 -0800 (PST)
-Message-ID: <583b0d53-641d-46e0-9a4b-59b1038f69f3@suse.com>
-Date: Tue, 29 Dec 2026 10:29:45 +1030
+        d=1e100.net; s=20260707; t=1798509432; x=1799114232;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JAofS1O6TUiAcNFM1YhO7caJH8SzsogNtky5Bl4wePE=;
+        b=O+eSpigihVwapsmR85UplcM5cKj7724Lv956kZjYPaZHE175fqrNYxgR0r4jmQXi7k
+         9IcPuqAR21ACzLgUh/FtGVxdLO0OZn9HXv5DlZ0kRpFGsd/4ChQos+pdaW7ak485gXGX
+         vj14Aq71NqDcDDto7IB1ddMlg8CmvbCaIhqWjRQu0Rm5dB8r6mTwFEMGONcO4hUd3Aqy
+         35y9f28JfUI4KbZpEsY3ibISpH6GNKYcLYWVJmqp5Ep+Gz+Flqv5060+uzL28yYjSLCQ
+         tBrS8Fas+85PFR4B5sMvPx/lo5QOYMo1g9AGenNWLbXUSz6UXhoucsCmJKbERMHVL8Vt
+         hsRw==
+X-Gm-Message-State: AB4q+uHDRhL/qlwBdz3bEY2xbMccrZmXvy1NkP2onMMaCCr/eMSK0zA8
+	zj4KLuzQGCHllLDTEOswi2rgV9mFil9yG8A0ZSb0vcXTFQOhIvUIGiqhq81RGSEfpr4=
+X-Gm-Gg: AZFdTZd+GAG01FQ4ZrGvHzz4Kw1Fjpt7MWBIAY5Wk96SNBABc9hfQOfYp4Y0V6Rqc2e
+	XmCAGmHsJL7l4vzdG61HqA3QqPSRE9vYMeKlKl0Fl+vmBLJ4r9rt3KkaGagptu+Z7TviraT8aE6
+	UfkdE4dlNF5DAEgK5SKcCeV4HVEoMXkSncJsTsIPS7rIttaPel4DJUfg86p2iCSkD2GZjaLclIm
+	pUuxyaS/GWAHaT9NXRdv+iniw+qNQM+JBmHO+kJg/tSYHveRp/aioGXNjaAGIS/hThAm8BOTVeC
+	4uAjDp0BvGTJI8Zf1mb7buewpWHwIiHL9F0CTzw+MlfvskeWI1F549lzaA0oPKRoic1LvOuJLLe
+	DTLHbgQmazu2asRGex0hvJrcGcBF0IJIxB/ayVd3rdydncECQNi6E4RNf8wYkWZdC1SZZl5ZARi
+	jLS9PHkQPpU49TvWcQ+uZNGjlMxnu7BHwlUZpKqhztJqXqDQ2nbP6b1SNOyYhFD5rVpEfSU9abE
+	svF1lUCeuADRd5TIrNkuhEWEekmCeAQu5mlG9yReL9sS9uoRS6FhTvYJk5jMpIchk4UB8H1Sol3
+	K/0B8iNSstB7eWUunnFhX2d1lltTAyUTpRG2wDR1+UriNjSMlk2z3UYnoTXTlx5ybBars2oeXhP
+	X+MrXVInEcGnD0Ahrx8FsHT8wFcm42soOvqDC0tU=
+X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr35629378eec.3.1798509431598;
+        Mon, 28 Dec 2026 17:57:11 -0800 (PST)
+Received: from nb-x1-03 ([181.91.84.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm65894855eec.16.2026.12.28.17.57.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 17:57:10 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: linux-btrfs@vger.kernel.org
+Subject: Re: [RFC PATCH] btrfs: [draft] fix raid1 fsync durability loss when one mirror temporarily offline followed by an unclean unmount
+Date: Mon, 28 Dec 2026 22:57:07 -0300
+Message-ID: <179850942743.1387755.7545425638265595100@gmail.com>
+In-Reply-To: <20260605102607.23786-1-zhangboyang.id@gmail.com>
+References: <20260605102607.23786-1-zhangboyang.id@gmail.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,194 +96,268 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/4] btrfs: defrag: skip readahead until the first page
- cache gap
-To: peder.bergan@gmail.com, David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org
-References: <20261228-perf-btrfs-defrag-series-v3-0-3e1332ffd9fa@gmail.com>
- <20261228-perf-btrfs-defrag-series-v3-3-3e1332ffd9fa@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261228-perf-btrfs-defrag-series-v3-3-3e1332ffd9fa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="===============3331899694769420024=="
 
+--===============3331899694769420024==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
+Hi,
 
-在 2026/12/29 07:36, Peder Bergan via B4 Relay 写道:
-> From: Peder Bergan <peder.bergan@gmail.com>
-> 
-> Defrag requests readahead for every target. Even when the whole file
-> is cached and no reads are submitted, readahead walks overlapping
-> windows of cached folios. For example, on a 32 MiB file with 64 KiB
-> extents, page_cache_ra_unbounded() scans 320 pages at index 128
-> and then 448 at index 192, just one 256 KiB cluster further on.
+I can hit this without taking any mirror offline: one failed superblock
+write is enough. With your patch the data survives in all cases I
+tested.
 
-Sashiko is still complaining about the current design of the patch, as 
-it looks like the filemap check is not more efficient compared to RA.
+Three devices, data and metadata raid1c3, on 7.4-rc5:
 
-So my question is, have you checked the runtime of all those 
-page_cache_sync_readahead() calls?
+  - write a file, sync
+  - write a second file
+  - make the primary superblock of devid 1 (4K at offset 64K) return
+    errors
+  - fsync the second file: it returns 0, and the kernel logs
+      BTRFS warning (device dm-0): lost super block write due to IO error on /dev/mapper/t1 (-5)
+      BTRFS error (device dm-0): error writing primary super block to device 1
+  - crash, then mount with all three devices working again
 
-IIRC if the RA range is already uptodate, the runtime should be very 
-tiny, just re-checking the folio status in the range, which is not that 
-much different from your filemap checks.
+The superblocks after the crash:
 
-If the existing RA checks are not really taking much percentage of 
-defrag, I think it's better just to drop this one.
+  devid 1: generation 9, log_root 0
+  devid 2: generation 9, log_root 30720000
+  devid 3: generation 9, log_root 30720000
 
-> 
-> Check for a gap in the target and one page beyond it so we can start
-> readahead before reaching the first missing page. Take a reference
-> to each cached folio with filemap_get_folio() and advance to its end
-> even if the target starts partway through it. This is only a hint.
-> We still check each folio when preparing the range.
-> 
-> After the first gap, keep issuing readahead for every target. Earlier
-> readahead may have populated the current target and we want to read
-> the next window while processing it. Only check the cache when
-> readahead is enabled and userspace starts at offset zero. Later
-> ranges may continue a stream started by an earlier ioctl.
-> 
-> On a cached 32 MiB file with 64 KiB extents, tracing shows one
-> page_cache_sync_ra event instead of 128 and no block requests in
-> either case. The lookahead goes past EOF on the last target.
-> 
-> With the same file initially cold and a separate ioctl for each
-> 256 KiB range, tracing shows all 128 calls to page_cache_sync_ra
-> both before and after this change.
-> 
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
-> ---
->   fs/btrfs/defrag.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++---------
->   1 file changed, 52 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-> index 824930ebce29ba..dd9090064ef79a 100644
-> --- a/fs/btrfs/defrag.c
-> +++ b/fs/btrfs/defrag.c
-> @@ -1236,8 +1236,47 @@ static int defrag_one_range(struct btrfs_inode *inode, u64 start, u32 len,
->   	return ret;
->   }
->   
-> +struct defrag_ra {
-> +	struct file_ra_state *ra;
-> +	bool check_cache;
-> +};
-> +
-> +static void defrag_readahead(struct address_space *mapping, struct defrag_ra *state,
-> +			     u64 start, u32 len)
-> +{
-> +	const pgoff_t index = start >> PAGE_SHIFT;
-> +	const unsigned long nr_pages = ((start + len - 1) >> PAGE_SHIFT) - index + 1;
-> +
-> +	if (state->check_cache) {
-> +		pgoff_t cur = index;
-> +
-> +		/*
-> +		 * Check one page past the target so we can start readahead
-> +		 * before reaching a gap. This is only a hint, as we still
-> +		 * check each folio when preparing the range.
-> +		 */
-> +		while (cur - index <= nr_pages) {
-> +			struct folio *folio = filemap_get_folio(mapping, cur);
-> +
-> +			if (IS_ERR(folio))
-> +				break;
-> +			cur = folio_next_index(folio);
-> +			folio_put(folio);
-> +		}
-> +		if (cur - index > nr_pages)
-> +			return;
-> +
-> +		/*
-> +		 * Once we start reading, even a fully cached target can
-> +		 * advance the readahead window for the following targets.
-> +		 */
-> +		state->check_cache = false;
-> +	}
-> +	page_cache_sync_readahead(mapping, state->ra, NULL, index, nr_pages);
-> +}
-> +
->   static int defrag_one_cluster(struct btrfs_inode *inode,
-> -			      struct file_ra_state *ra,
-> +			      struct defrag_ra *state,
->   			      u64 start, u32 len, u32 extent_thresh,
->   			      u64 newer_than, bool do_compress,
->   			      unsigned long *sectors_defragged,
-> @@ -1278,10 +1317,7 @@ static int defrag_one_cluster(struct btrfs_inode *inode,
->   		if (entry->start + range_len <= *last_scanned_ret)
->   			continue;
->   
-> -		page_cache_sync_readahead(inode->vfs_inode.i_mapping,
-> -				ra, NULL, entry->start >> PAGE_SHIFT,
-> -				((entry->start + range_len - 1) >> PAGE_SHIFT) -
-> -				(entry->start >> PAGE_SHIFT) + 1);
-> +		defrag_readahead(inode->vfs_inode.i_mapping, state, entry->start, range_len);
->   		/*
->   		 * Here we may not defrag any range if holes are punched before
->   		 * we locked the pages.
-> @@ -1326,6 +1362,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
->   {
->   	struct btrfs_fs_info *fs_info = inode->root->fs_info;
->   	unsigned long sectors_defragged = 0;
-> +	struct defrag_ra state = {
-> +		.ra = ra,
-> +	};
->   	u64 isize = i_size_read(&inode->vfs_inode);
->   	u64 cur;
->   	u64 last_byte;
-> @@ -1339,6 +1378,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
->   
->   	ASSERT(ra);
->   
-> +	/* A range starting later in the file may continue an earlier read. */
-> +	state.check_cache = !max_to_defrag && !range->start && ra->ra_pages;
-> +
->   	if (isize == 0)
->   		return 0;
->   
-> @@ -1418,11 +1460,11 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
->   			inode->defrag_compress = compress_type;
->   			inode->defrag_compress_level = compress_level;
->   		}
-> -		ret = defrag_one_cluster(inode, ra, cur,
-> -				cluster_end + 1 - cur, extent_thresh,
-> -				newer_than, do_compress || no_compress,
-> -				&sectors_defragged,
-> -				max_to_defrag, &last_scanned);
-> +		ret = defrag_one_cluster(inode, &state, cur,
-> +					 cluster_end + 1 - cur, extent_thresh,
-> +					 newer_than, do_compress || no_compress,
-> +					 &sectors_defragged,
-> +					 max_to_defrag, &last_scanned);
->   
->   		if (sectors_defragged > prev_sectors_defragged)
->   			balance_dirty_pages_ratelimited(inode->vfs_inode.i_mapping);
-> 
+The mount succeeds, but the fsynced file is gone. The generations are
+equal, so mount keeps the superblock of the first device, here devid 1,
+and does not replay the log.
 
+I applied your patch to 7.4-rc5 (it applies with offsets and some fuzz)
+and ran the attached script 5 times per case on both kernels, with KASAN
+and lockdep enabled:
+
+  superblock write  log on that
+  fails on          device       7.4-rc5   7.4-rc5 + patch
+  ----------------  -----------  --------  ---------------
+  devid 1           none         lost 5/5  ok 5/5
+  devid 1           older log    lost 5/5  ok 5/5
+  devid 1 and 2     none         lost 5/5  ok 5/5
+  devid 1 and 2     older log    lost 5/5  ok 5/5
+  devid 3           none         ok 5/5    ok 5/5
+  devid 3           older log    ok 5/5    ok 5/5
+  no device         -            ok 10/10  ok 10/10
+
+"Older log" means that an earlier fsync in the same transaction
+succeeded on all devices, so the device still has the log_root of that
+one.
+
+The script does not reboot. It simulates the crash by switching all
+devices to dm-error after fsync returns. I checked the first row with a
+real VM reset too: lost without the patch (1 run), ok with it (3 runs).
+
+I did not test log tree block reuse within one generation, which you
+mention in your mail, or a device that misses more than one update. I
+also did not run fstests with the patch.
+
+Are you still working on this? I can turn the script into an fstest.
+
+The tests, the script and this mail were prepared with the help of an AI
+assistant (Claude).
+
+--===============3331899694769420024==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="super-fsync-repro.sh"
+MIME-Version: 1.0
+
+#!/bin/bash
+# Fsynced data lost after a crash if one device misses a superblock write.
+#
+# usage: super-fsync-repro.sh <1 | 3 | 1,2 | none> [first|second]
+#
+# The first argument lists the devids whose primary superblock write fails.
+#   first   the write fails in the first fsync after a commit (default), so
+#           the device has no log root
+#   second  one fsync succeeds on all devices and the write fails in the next
+#           one, so the device has the log root of the earlier fsync
+#
+# Exit: 0 fsynced data intact, 1 fsynced data lost, 2 the test did not work.
+#
+# Needs root, bash, coreutils, btrfs-progs, xfs_io, losetup, and dmsetup with
+# the linear and error targets. Uses three sparse 1G files in a new temporary
+# directory and touches no other disk. The crash is imitated: after fsync has
+# returned, the devices are switched to the error target one after another,
+# then the filesystem is unmounted and mounted again on working devices.
+
+set -u -o pipefail
+export LC_ALL=C
+
+die() { echo "setup error: $*"; exit 2; }
+
+bad=${1:-}
+when=${2:-first}
+[[ $bad =~ ^(none|[123](,[123])*)$ ]] || die "first argument: 1, 3, 1,2 or none"
+[[ $when =~ ^(first|second)$ ]] || die "second argument: first or second"
+[ "$(id -u)" = 0 ] || die "must be root"
+for c in mkfs.btrfs btrfs xfs_io dmsetup losetup od sha256sum; do
+	command -v $c >/dev/null || die "$c not found"
+done
+[ $bad = none ] && bad_ids="" || bad_ids=${bad//,/ }
+
+tmp=$(mktemp -d) || die mktemp
+mnt=$tmp/mnt
+name=$(basename "$tmp")		# unique, also used for the dm names
+sectors=$((1024 * 1024 * 2))
+loops=("" "" "" "")		# index = devid
+have_dm=("" "" "" "")
+mounted=
+
+cleanup() {
+	if [ -n "$mounted" ] && ! umount "$mnt"; then
+		echo "cannot unmount $mnt, leaving everything in place"
+		return
+	fi
+	for i in 1 2 3; do
+		if [ -n "${have_dm[$i]}" ] && ! dmsetup remove "$name-$i"; then
+			echo "cannot remove $name-$i, leaving the rest in place"
+			return
+		fi
+		[ -z "${loops[$i]}" ] || losetup -d "${loops[$i]}"
+		rm -f "$tmp/img$i"
+	done
+	[ ! -d "$mnt" ] || rmdir "$mnt"
+	rmdir "$tmp"
+}
+trap cleanup EXIT
+mkdir "$mnt" || die mkdir
+
+dev() { echo "/dev/mapper/$name-$1"; }
+
+table() {
+	local l=${loops[$1]}
+
+	case $2 in
+	ok)	echo "0 $sectors linear $l 0" ;;
+	super)	# only the 4K at 64K fails
+		echo "0 128 linear $l 0"
+		echo "128 8 error"
+		echo "136 $((sectors - 136)) linear $l 136" ;;
+	dead)	echo "0 $sectors error" ;;
+	esac
+}
+
+create_dm() {
+	table $1 ok | dmsetup create "$name-$1" || die "dmsetup create $1"
+	have_dm[$1]=1
+}
+
+remove_dm() {
+	dmsetup remove "$name-$1" || die "dmsetup remove $1"
+	have_dm[$1]=
+}
+
+switch_dm() {
+	dmsetup suspend --nolockfs --noflush "$name-$1" &&
+	table $1 $2 | dmsetup load "$name-$1" &&
+	dmsetup resume "$name-$1" || die "switching devid $1 to $2"
+}
+
+mount_fs() { mount -o commit=300 "$(dev 1)" "$mnt" && mounted=1; }
+new_file() { head -c $2 /dev/urandom > "$mnt/$1" || die "writing $1"; }
+sum() { sha256sum < "$mnt/$1" | cut -c1-16; }
+
+overwrite() {
+	dd if=/dev/urandom of="$mnt/$1" bs=4K count=4 conv=notrunc status=none ||
+		die "overwriting $1"
+}
+
+# sets gen, root and transid (log_root_transid) from the primary superblock
+read_super() {
+	local f
+
+	read -r -a f <<< "$(od -An -v --endian=little -t u8 -j $((65536 + 72)) -N 40 "$(dev $1)" | tr "\n" " ")" ||
+		die "reading the superblock of devid $1"
+	[ ${#f[@]} = 5 ] || die "short superblock read on devid $1"
+	gen=${f[0]} root=${f[3]} transid=${f[4]}
+}
+
+for i in 1 2 3; do
+	truncate -s 1G "$tmp/img$i" || die truncate
+	loops[$i]=$(losetup -f --show "$tmp/img$i") || die losetup
+	create_dm $i
+done
+mkfs.btrfs -q -f -d raid1c3 -m raid1c3 "$(dev 1)" "$(dev 2)" "$(dev 3)" || die mkfs
+mount_fs || die mount
+
+new_file committed 256K
+if [ $when = second ]; then
+	new_file earlier 64K
+	new_file fsynced 64K
+fi
+sync -f "$mnt" || die sync
+read_super 1
+start_gen=$gen
+committed=$(sum committed) || die "reading committed"
+
+earlier=
+old_root=0
+if [ $when = second ]; then
+	overwrite earlier
+	xfs_io -c fsync "$mnt/earlier" || die "first fsync"
+	earlier=$(sum earlier) || die "reading earlier"
+	read_super 1
+	old_root=$root
+	[ $old_root != 0 ] || die "the first fsync did not write a log"
+	overwrite fsynced
+else
+	new_file fsynced 256K
+fi
+fsynced=$(sum fsynced) || die "reading fsynced"
+
+for i in $bad_ids; do switch_dm $i super; done
+xfs_io -c fsync "$mnt/fsynced"
+rc=$?
+for i in 1 2 3; do switch_dm $i dead; done	# the crash
+[ $rc = 0 ] || die "fsync failed, so nothing was promised"
+
+umount "$mnt" || die "umount after the crash"
+mounted=
+for i in 1 2 3; do remove_dm $i; done
+for i in 1 2 3; do create_dm $i; done
+
+# Make sure that the superblocks are in the state this test is about.
+for i in 1 2 3; do
+	read_super $i
+	echo "devid $i: generation $gen log_root $root log_root_transid $transid"
+	[ $gen = $start_gen ] || die "a transaction commit came in between"
+	if [[ " $bad_ids " == *" $i "* ]]; then
+		[ $root = $old_root ] || die "devid $i did not miss the write"
+	else
+		[ $root != 0 ] && [ $root != $old_root ] || die "devid $i has no new log root"
+	fi
+done
+
+btrfs device scan "$(dev 1)" "$(dev 2)" "$(dev 3)" >/dev/null || die "device scan"
+mount_fs || die "mount after the crash"
+
+lost=
+check() {	# <file> <expected checksum>
+	local got
+
+	if [ ! -e "$mnt/$1" ]; then
+		echo "$1: missing"
+		return 1
+	fi
+	got=$(sum $1) || die "reading $1 after the crash"
+	[ "$got" = "$2" ] && echo "$1: intact" && return 0
+	echo "$1: old or wrong contents"
+	return 1
+}
+check committed "$committed" || die "the committed file is damaged, this is something else"
+[ -z "$earlier" ] || check earlier "$earlier" || lost=1
+check fsynced "$fsynced" || lost=1
+
+if [ -n "$lost" ]; then
+	echo "RESULT failed on: $bad, $when fsync: LOST, although fsync returned 0"
+	exit 1
+fi
+echo "RESULT failed on: $bad, $when fsync: OK"
+
+--===============3331899694769420024==--

@@ -1,58 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536455;
-	b=n+vB3tAklJqmqahGdoFqgvPyt2J3hsLEF48JZFZxK9YQkBdBxerUZSLzmBXemxy0nuQC
-	 x70gOC0Qh9Xs9cuktQjupWOzWyGN4TxLru7VhcSMcTV8FFUGmxRYbG2cDdYWeutAg/EVV
-	 1PLn3Aqgk2pYyYZLphY8ICH58qqEh/4tZj/sUGakaAKrtJ+ot4rWmFTP9+MfYnNBcdKXL
-	 CIHCkgHZQODKs5UbcPvLV9gFIAyweLNxWRTN4FSzJ4NwWbKuz8Q7ucHcDnnjlmZ8KDuGQ
-	 SEkEO9WHOxUGa8xvFcOUuv0K0EK4xTu02gdhLvO5N1LA6G1YYtU5L4lu0Y6v71hPgkA==
+	t=1798543932;
+	b=zNAhM1cgkm09+EQhWQD6xjBgkFORk6FtZqpRUadvoWK79V5/n+kdQ6zEsgw5OScuc+1k
+	 4+u6GFyMVUyr5893X5MJAv5Jq1x0CPSGoCY9Vagik6+/tcyLIBRhs7nNWcINxTbpSREsJ
+	 SyiCVV9jgKqtvyuyTWYXbOE69vbhMUR6zitZaJ9gttMNsNSW4gkTeIg2J7FG/p9fNH3Dv
+	 9mgsl53N1yERWj7OomvAtiTiKZ3TNaPZSUcFYtEm3VUA+stSt5nI9Uz/m+5Km+NrUOIjm
+	 n0EDyjES467OALtNJrWiQ0KCX1QOus9XF7Gcd0w571lzZ7k7g6avl5gZUJRdK/mt/Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536455;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
-	b=lO+78Fve3y5QuK+pReAGu/lWTfOAmV6Zazojaby54HZ4TIhHv0G+F+optHv1GFivhlBg
-	 z+U9K8KtQ2a1xqVu73cg21AGEpO+n0cEEpjzsAwON7QMxp7jJOjgoEq9eaWP4lD0Q9Vba
-	 jHLqq4cgvdmEmDFKMzv3ai3Z2/eC7+0Miz3ClAu/dUv35VzeKMot8TpDb6He1nqBz7ZDj
-	 sXTOxJFY1dT7UmiPcrE1lSyV6b5ZvYitEKeIynC5S6OqhmuE8RhyI6RiNiBFVdhYBj59t
-	 Gt5Q5RCUb6lyEFcotev/un0mP8yihhznbieNoU6OmL3a4bLVyPhnn/PU6hD15MyIHBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543932;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:Message-Id:
+	 Content-Type:Content-Transfer-Encoding:X-Lms-Return-Path:
+	 X-Original-From:Cc:Subject:Mime-Version:Received:To:Date:X-Mailer;
+	bh=eAraByEqfjfumU3Zu9nLQjyW7w8AESYlSRb0EvhUL1c=;
+	b=tLvRf2PjbM85RpCkaMdBHcDSHMPu32caxgeS19CHxbMrSC93uDaCPzl2yTKjXHXcVlKV
+	 6LVAvP+WaojJUiJmOO90r20g2t3qf1m74+6uIPVD6B6ITvgrJABrDgXuEpY3ra65vs0Bk
+	 gG2RmcrSma0F6w0L5MPbZ0TEC+RujHmpi1GaGIb9IWfp9IrMCQTHVjthc0c0F4GsRCarb
+	 TdpE3r5japyHwjkxrJH6HYkdtpm+AzWy5+CF8ansG9kaTAPJaWHuXbfjfWN4NFcnlYS6I
+	 YskvlY4C6rTxd698FTr++aEhBu38cdFDrpLiJc5hljnQO3S+Xr9Le6hmapxgl5u75WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.89
+Received: from out28-89.mail.aliyun.com (out28-89.mail.aliyun.com [115.124.28.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76510606A31F;
-	Tue, 29 Dec 2026 09:27:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F000D9;
-	Tue, 29 Dec 2026 09:27:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536455;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WRQVIPSv7zVam06HEnSlS9CznqLH9obz56bZyBnzB+jgUPP0DnKqVDiJFRNSBkLNk
-	 ulGXEhQeVCh0J1pTrywXLdPpnB74YLD3AOc1DNZDbjN1DaMvm/qGKvQj1Q65wY/YXu
-	 NCypFbtHbez3vsJxbbb47W5xRUqAeYG1GUCQz3PXvBvMdeX5W9kVJJlgcKnh9xA1aZ
-	 aRu3RrYjFxZVeCMQEaKq/w3urQ5+PqdAeKmeC4MwsMdCzpNPNPUbzIrz9hCnCpax1M
-	 Gb2DOF7E98GgoFwuz/W6q9zXpHHia3DhDBnCaYOvJBsXKBrHkIqt0wh1tMx8Nj/B9R
-	 ZZX4HI4eJjxBQ==
-Date: Tue, 29 Dec 2026 17:27:29 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Anand Jain <asj@kernel.org>
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-xfs@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] fstests: add _require_fanotify_fid
-Message-ID: <azN84llDlPwapbhz@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org
-References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
- <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2392F606A682
+	for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 11:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2392F606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.197155|-1;BR=01201311R361S91rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00468913-0.000626404-0.994684;FP=1203020804996208378|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=zhangjiaqi@kaihong.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kYnm6wb_1798543918;
+Received: from localhost(mailfrom:zhangjiaqi@kaihong.com fp:SMTPD_---.kYnm6wb_1798543918 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 29 Dec 2026 19:31:58 +0800
+From: "zhangjiaqi" <zhangjiaqi@kaihong.com>
+Message-Id: <20261229113152.3584684-1-zhangjiaqi@kaihong.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b339a2c+ae5258+suse.com+zhangjiaqi@kaihong.com>
+X-Original-From: zhangjiaqi <zhangjiaqi@kaihong.com>
+Cc: <mason@kernel.org>, <linux-btrfs@vger.kernel.org>, 
+	"zhangjiaqi" <zhangjiaqi@kaihong.com>
+Subject: [PATCH] btrfs: zoned: return -EIO when read_zone_info has no valid mirror
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -61,177 +51,45 @@ List-Subscribe: <mailto:linux-btrfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+Mime-Version: 1.0
+Received: from redroid-ThinkCentre-M920t-N000.. ([112.80.34.38]) by smtp.feishu.cn with ESMTPS; Tue, 29 Dec 2026 19:31:55 +0800
+To: <dsterba@suse.com>
+Date: Tue, 29 Dec 2026 19:31:52 +0800
+X-Mailer: git-send-email 2.34.1
 
-On Mon, Dec 28, 2026 at 10:54:41PM +0800, Anand Jain wrote:
-> fanotify fid support may not be compiled into the kernel or older
-> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-> fid is disabled / unsupported.
-> 
-> Signed-off-by: Anand Jain <asj@kernel.org>
-> ---
+Make read_zone_info() return -EIO when every mirror is missing or only
+reports -EIO/-EOPNOTSUPP, instead of returning success with an
+uninitialized zone buffer.  This avoids btrfs_sync_zone_write_pointer()
+using a bogus write pointer during scrub on a degraded zoned volume.
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+Fixes: 7db1c5d14dcd ("btrfs: zoned: support dev-replace in zoned filesystems")
+Signed-off-by: zhangjiaqi <zhangjiaqi@kaihong.com>
+Cc: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>
+---
+ fs/btrfs/zoned.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 60 insertions(+), 3 deletions(-)
-> 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..31c4877fc141 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify FID
-> +_require_fanotify_fid()
-> +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "fanotify FID not supported"
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify FID support"
-> +		;;
-> +	esac
-> +}
-> +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..c3864ea4fbf3 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify FID syscalls are available
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
-> +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,34 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_fid_support(void)
-> +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
-> +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-> +	 * is not supported.
-> +	 */
-> +	if (errno == ENOSYS || errno == EINVAL)
-> +		return 1;
-> +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify FID support was unavailable at build time */
-> +	return 1;
-> +#endif
-> +}
-> +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +312,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +329,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +392,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +420,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_fid_support());
-> +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
-> 
-> -- 
-> 2.43.0
-> 
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 3703450..5430618 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2368,8 +2368,13 @@ static int read_zone_info(struct btrfs_fs_info *fs_info, u64 logical,
+ 		/* Failing device */
+ 		if (ret == -EIO || ret == -EOPNOTSUPP)
+ 			continue;
+-		break;
++		if (ret < 0)
++			break;
++		ret = 0;
++		goto out_restore_nofs;
+ 	}
++	ret = -EIO;
++out_restore_nofs:
+ 	memalloc_nofs_restore(nofs_flag);
+ out_put_bioc:
+ 	btrfs_put_bioc(bioc);
+
+base-commit: 791134590b0174913efc2207f4c44329769c4802
+-- 
+2.34.1

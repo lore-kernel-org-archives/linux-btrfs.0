@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602566;
-	b=RRWq6TJfUmr654CBrOUOwuqdT993RugmWxOnWiSiUfuv/jXv/1fnLUv49jnzJNjECHWO
-	 KFhm9raZ2NeAKtbs1hw798UUZIGq/UtdHQGPKyIOj0sTO9gMBq6VrOAgCwEsjxJHi9gD5
-	 4d5m5LiHzVDARCL1aKMsK54eiG3nLTjCEFVFM1h8dAEQYtAMpIY7xYhguW2QvjWIbwFKT
-	 cHWjGj+f8Wm88B96GsdZO0eyMWm+V0l9XTZqTmC8tI9qTIoE9j3QdmBVwUwP+mVl8nVk3
-	 RXco/5kGwYJV5/lhqrswAnFfh/Qp5QOSKmHbR23CGAtEpUhuvZ+poGsCwMnlvawsHmw==
+	t=1798604190;
+	b=yuc1PlA4LVNFFsg3Q6YnsQwF+2sP6jpyTdTYT4MyJUs4VMWhkTNyTPBXPDrcrBlNY9q3
+	 jnXX5/r5sGn4CjQHTYT7DzsTHvdmaP8+/HdH/mnmRCuoiItab1Mt6VH/XmupnY1vDSaJg
+	 9tBRszF7m5bW0sd5lGdi0l7sWjyF2uX9pCcF3VcFY+eU5H/UhhXQRZNIZ/rs+BLcmeN4p
+	 7EY9CS9peWJC/h/LwQPQnXEDjGyd5QIrV36Ee3toC6f/9rlK5czBDIXf1Exd3XMzn7Lhf
+	 I/BOy7hMrGQDHRESgiKDmuvmVQiSibrMiBP+npM30HF7w9Z/EEsOwf4CPQl8Ed3u6uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-	b=p/ccCet3kl/r/S772Vm4aaQkz7g4+/pQ2WUN6kj1hw79grfLuZEaLWHrOHcWShsW5s76
-	 2EIckXM3Hp5l8CK8MeAn+5UglAz9jZ3ouh3RPoAvRhAUI9s+buFiI8QFtRQTVMoGnMTnh
-	 kPfcEGAeRTEVyOPg8aeVCMCCZsyz2tDyha1r4SmJz/yfy593h6ZkC4ZDfyCJ+Yd93GLhu
-	 TttCAhjAPqBndl8XrzWw1lExPf6Hj27mR+i/qkE6y+h3a6U08FktyT86KyU3dYxs8hiEe
-	 MEidqzUsN9s0YrU9y2Kqe7yMqRh+9XLFogy5QCmmZyCPxWQ53ZMmAQvIZD8TjUn8PXQ==
+	bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+	b=vh+pIWMrxIqUrY5sz9XWZBwzkGKm7Tf2+1l3bU3EQZJZkC3Cqwobs7Txpx4Q1a4l9Inr
+	 jbBd++hI0pIA/+L5k/CuvIS5jRXRMDCITy87looK8BxRChQ33JD6WcgOsA9Xz2i0p8VsE
+	 pLpO18uFbKDp8mYCZqqvBvpyhrJLuy+qd6aqc4H/wfvqvIUPZxzfhypVZwwylrldLF6uy
+	 Wf5+YSsSGLX1VQRPkcJS/7eseWfqvZP8pVeExAE0QTTb9uXki1BtCJoo4RJZNTiankZdu
+	 hevJGYCuUFaSFEZ7svFDSU/spCFFYsC8Ou9mix6teEeYSLvpZkYKGVDQg+uaNcBkIaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UN21trI1;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FF8606A335
-	for <linux-btrfs@vger.kernel.org>; Wed, 30 Dec 2026 03:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FF8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5309606A335
+	for <linux-btrfs@vger.kernel.org>; Wed, 30 Dec 2026 04:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5309606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UN21trI1
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so46128475e9.0
-        for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 19:49:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso900712a91.1
+        for <linux-btrfs@vger.kernel.org>; Tue, 29 Dec 2026 20:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798602564; x=1799207364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-        b=UN21trI1JK/6nYVCR4f2CWF4x7+zo11keq6SG3WXgOIyVpB2OoxIagaczlI/I1GXSm
-         7DqFpybUoJF89+hDPyspM0GcfyFc+zRFqS4gciFkdocWhXYQ692fongH8yaDmRsGPyn8
-         Gdjap6yVufubPy6cJR0fjma04Bn6AVy2muyrRHQTbQFRQTpAbek8gRGwVYfwUztDF+cS
-         NTkGsW1bUha6MKbOSa+9j7LkMSNzwj1gxyfve2L0MRmDIn2fLxAGtJLAj6QLDwBzOqRi
-         m7iC9ei+tjfuAkTyVK29p/9Si4XtStRKcptagz/Cuft0Z3/V/Oh3MhZnIvnKTHrdSx0o
-         nvRQ==
+        d=gmail.com; s=20260707; t=1798604189; x=1799208989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+        b=pQGZvWc3ZmUB4zAzP32llvwHfGQoP1Gi1bCF9mzpGzDKSITuhbuBo4R6dzvSvTUWiC
+         QjpUR2Oms2KhFlQLFrSfLRySWQ2l8M7Wft/pya+C6y/6+GfE4yTrPWHtssdk2c6p9b+z
+         eYNh/S474wEiUX7cwa9U3yEQnGTXqEYGAzEFasBSko5sgelneJ18UAeitKys49j3X5Oq
+         exvAtCvV4yUeQr2vlIr9tGAqUSM0y0H9fcH+GTgMhqwkmIJyoxyiiQzeQac/Qmg5yjgL
+         C/bP2jSjn0kKJ8kPJ0xxR3ScGxc+9LERCqLDB7mXNDeh7RPmsiLb7GL3RDqQMIb+/K16
+         gJSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798602564; x=1799207364;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798604189; x=1799208989;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-        b=Yfi8yxfyOwsMpHBjsUaeb8ZLnYH4d2XX5Se+E9svA72/t0hltZudsykPBJgPDswqYP
-         ZmqJcL5MjW6NI0nYOIAgg4dzLz5xnSv7E/YtlrJicY030SmmoF81KMRYE6TLI3xpC3P/
-         oBts6kkE5LSWiO7PSkzIHn9T8GlJdqNs/ktJFGmhsZ22knVyfgQon+IpII5YaZZhATx7
-         2PnE/+fQ2UXer9BNo4KUDAGqZdCMWSiNfdUfds2I4zATfb5LrO2/Mi3Yorh7oa99GAGd
-         T54f12VuGR7Pfp6+l6SGPXG6LIia+ceheq4BoniOqUQeOJGN4ZjnmZ9Bysf1NQkacrRx
-         6dDQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJ3tSL/oXb8BOXSvm6Gjd4KxkJ6GIRymiy/A9fw26VOs0YoSemmC6PSzJgP/+fD29/h6QvFtjhJS9VLA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5mV8Hvf+s4rGy9z3diJQG9COtWVD4bwqiLSX3YtLYD+4D6VNW
-	+EJ6EnlyyFweWyAGvQn8+6m8jr/wVxIOCCGQseZMknVs9fM45El9p7fDlsShrFpVp+s=
-X-Gm-Gg: AZFdTZfjeEb06SLFWiEZEYDsgFUwGiimPGswjIcw2OCCjQeBqFqPZltzWEEVyOZSCJG
-	N7KLEyzO5OKzLaI9kDABmCgcQN4B9dKEL0rT5nSkQ098S+6WusDVcFHYaybxCoNvpdJrODpf9I+
-	w+KYXghPXRPqUKh/3Gw1U7BD9OdftUjEM29OrnKhJxwyux0Gp20OuCUXGds9dBYCgiWmyEOyWq+
-	T7exKMYTrhQq3DNG1YRs3adtHiKTYrXiB07gdPoO4ZYYZSTdf+3Hc3kMIL+8G5wj2jZJKwy3dnZ
-	Bvf2twsiaF7KRxVJY1NbOB1fcRXz070VUmnM4/0dkRcyECuGmWlzyMKmGOgeMVDZdSEh5oow/Sk
-	3T/MgeyP+4ACq1Doo7eWBiWTNsk/sNe8id2NIQ0rKo5WnplTWrDLNqIWiPxj2aIOrts0miJtwtH
-	PbkZUHJNzwgl1ZwBX5Pi7KM3SqcMpvFuvucmbVJ9Q8PrGrrGYVQKYI+yi1Wt7fn5KJaMfCmdsLD
-	lF3ENSSgcdq50UlneeHhmJNwRhm1JYCGsBUATklMZNoXgTfbahusjIH59jxhYgQHnPD0MXzDy6X
-	SkKUQeeaJQp0YfG1gaaYSMe8+Rg/3H5CgcwZeSMH0WQx
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr386348225e9.22.1798602564519;
-        Tue, 29 Dec 2026 19:49:24 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm106001585c88.8.2026.12.29.19.49.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 19:49:23 -0800 (PST)
-Message-ID: <67fdc142-93c3-4199-9cb7-37cce8aa2199@suse.com>
-Date: Wed, 30 Dec 2026 14:19:14 +1030
+        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+        b=Gj1zVqffBNMH6DcRLVvq0wCtZTMBD1WI+rwWhCcsKcdXkuiIKU/ukalC+gyLyUakGz
+         1QiDs4LBs/J6yN0ZyEAq1FwIr+K4NINdvsIKXh0U4mhuEcOQsj46pfs/o1EtDZFEYg2a
+         EUeIL9nsJ/u9runKq24Wkryv5JNvoK5VjYgdliTFO1ghgNyoy+HtPbRgButv6ruABGGy
+         H41Gt5rVE4zYmgPuQ8M8jI/IYyRCb7RRAG++s0chqkD3A8GwyOoGU9gIN/UoI4N8g6q2
+         roMSkAlnvGezUoWO/5LZDepIoSksqdbm05Ww4jP7KJ9h8T6pru7xe6JU/EsQ+VfjOVxZ
+         Gz1A==
+X-Forwarded-Encrypted: i=1; AL+hErEvC8Fbz90vU0dEASZt9R3rcRozbcx13eI29mYEYbVDRR4zrTxmkFmO46aUllD4TykXlc3qKGS4sAzCBg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeeYEMoPEic3MVzaTuLz7OJCrDsZd1JQz2DCNwcajQezvTefge
+	MKb8qJZLjgfM9AUwvT7DmcEzF1QVo5+wqzvqXV6Qw0G+Byzl3UyB7JHN
+X-Gm-Gg: AZFdTZfsgFuj58UO/orpWRyiNwXL8v+AeEfX9Afw+Qs83+h1PlGoQ9NhUdXyVnt3yEj
+	syvwnZ+JbG1dMhlWjpSnX7iVCsNWu/B4vpSJncOZ2RpEKxyntVIBaDuVsUkN1zamZxlJRLBinpz
+	ZKwVZy6ODiAW0OHOYUsl9UUGgKpet6/2Fy2I9gwguCVbBvPwWrHcRG8tQSp0GqknZFLMf5ITHOM
+	H6+ufbhKlDILYy28AKvrSvUWdeaqB4wnBSwoV/lgD4iiA6Gts0m9PhujwHrDN2jYgRxOiLtCwUb
+	eWKOUBekuDklTSi8Q3PAz3a7h1EcUYa5h20PnTvxuhZNPvgzKFj47Ldu1zqwCuSQe9s0tSUrjA9
+	jkAZBE9NKktqK87UwY5Ubfx2HLD0BSrXkgJLS7LAkdHkHU0fT5IBZXsj822RatBv8A3QPVPkg3B
+	snxLcE3MOzr5/siOq2dHNRwwb1wVqVl0DYnm58wLjjzXpOWueTbtb+WjYt7qgV3+RGRaile8cDy
+	wFVmM+S05mPaPM9k32VBnarrQSKjIXOJ9jyStx6mq32lYCH27n43hH3cuIa8flM/29AWpUvNwOx
+	ft6chEg+nsH7keH6VCtKvO5wlwdsqVKqIpYNuwdN7m+JFaGiE26DKKASmWpYkAANj+dwvNtUZay
+	Ck7GHtQxht00aXr9N23p0SfAyEmr5cFlhyjbe2bkFQScqDsXNxJJfUXV46g==
+X-Received: by 2002:a17:90b:39a4:b0:3bc:8d0a:ff57 with SMTP id 98e67ed59e1d1-3bc8d0b020fmr6822205a91.50.1798604189001;
+        Tue, 29 Dec 2026 20:16:29 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm13754675a91.12.2026.12.29.20.16.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 20:16:27 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH v2] btrfs: accept a list of rescue options again
+Date: Tue, 29 Dec 2026 20:16:23 -0800
+Message-Id: <20261230041623.8100-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -92,97 +101,171 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: accept a list of rescue options again
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Josef Bacik <josef@toxicpanda.com>, Christian Brauner <brauner@kernel.org>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>,
- linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-References: <20261229215216.53298-1-evanfengff@gmail.com>
- <15dbb408-8304-4791-9a5c-5c323bc88b32@suse.com>
- <c3b64e5a-4c46-457d-8451-82ba220e6cc8@suse.com>
- <20261230033855.77291-1-evanfengff@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261230033855.77291-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+From: Yifan Feng <yifan.feng@bytedance.com>
 
+The rescue options were added as a colon separated list, but a value
+with more than one name has been refused since the switch to the new
+mount API:
 
-在 2026/12/30 14:08, Yifan Feng 写道:
-> On Wed, Dec 30, 2026 at 10:21:15AM +1030, Qu Wenruo wrote:
->> That's unnecessary, as changes to ctx is not reflected immediately.
->> Only after a successful parse, btrfs_ctx_to_info() is going to reflect
->> the changes.
->>
->> So that's why we are always directly modifying the ctx members, and no
->> need to bother unknown options.
-> 
-> Thanks for the review.
-> 
-> For mount(8) you are right: it gives up at the first refused option
-> and the context is thrown away. The case I had in mind is a caller of
-> fsconfig() that goes on with the same context after an error:
-> 
->    fsconfig(fd, FSCONFIG_SET_STRING, "rescue",
->             "ignoredatacsums:nosuchthing", 0);    /* EINVAL */
->    fsconfig(fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
->    fsmount(), move_mount()
+  # mount -o ro,rescue=nologreplay:ignorebadroots /dev/vda /mnt
+  mount: /mnt: wrong fs type, bad option, bad superblock on /dev/vda, ...
+  # dmesg | tail -1
+  btrfs: Bad value for 'rescue'
 
-Yep, that's a case where stupid programs can still do stupid things.
+fsparam_enum() matches the whole value against the table of single
+option names.
 
-But if they choose to ignore the bad options, I guess it's their choice.
+btrfs_show_options() still prints the list, so a mount with several
+rescue options cannot be remounted either, because mount(8) passes
+every printed option back:
 
-Completely ignore any valid resucue options but keeps all the other set 
-options, can also be very confusing.
+  # mount -o ro,rescue=nologreplay,rescue=ignorebadroots /dev/vda /mnt
+  # grep -o 'rescue=[^,]*' /proc/mounts
+  rescue=nologreplay:ignorebadroots
+  # mount -o remount,ro /mnt
+  mount: /mnt: mount point not mounted or bad option.
 
-> 
-> An earlier version of the patch set the names directly in ctx, and
-> there this mounts with rescue=ignoredatacsums, half of the refused
-> list. With the two variables it mounts without a rescue option.
-> 
-> That is a caller ignoring an error, so I do not feel strongly about
-> it. If you prefer the direct form, I will send a v2 without the two
-> variables.
+rescue=all prints six names, so the same happens to every mount made
+with it.
 
-I'd prefer keeping the existing direct ctx modification, which can 
-reduce the size of change, as most of the btrfs_set_opt() lines can be 
-reused.
+Take the value as a string and look up each name of the list, as the
+option did before the conversion.
 
-I guess Sashiko may or may not complain, but considering we're already 
-doing the direct modification, it should mostly be fine.
+Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+v2: set the options directly in ctx; the two local variables of v1 are
+    gone (Qu Wenruo). A caller of fsconfig() that ignores the error of a
+    refused list keeps the names in front of the unknown one, as
+    discussed under v1.
+v1: https://lore.kernel.org/r/20261229215216.53298-1-evanfengff@gmail.com
 
-Thanks,
-Qu
+Tested in QEMU on x86-64 and arm64 with util-linux mount(8): the lists
+mount and the remounts work. Found and written with the help of an AI
+coding assistant.
 
-> 
-> Thanks,
-> Yifan
+ fs/btrfs/super.c | 95 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 53 insertions(+), 42 deletions(-)
+
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index b424cc836bd4..3bbb42ee76b3 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -256,7 +256,7 @@ static const struct fs_parameter_spec btrfs_fs_parameters[] = {
+ 	fsparam_flag("user_subvol_rm_allowed", Opt_user_subvol_rm_allowed),
+ 
+ 	/* Rescue options. */
+-	fsparam_enum("rescue", Opt_rescue, btrfs_parameter_rescue),
++	fsparam_string("rescue", Opt_rescue),
+ 	/* For compatibility only, alias for "rescue=nologreplay". */
+ 	fsparam_flag("norecovery", Opt_norecovery),
+ 
+@@ -590,49 +590,60 @@ static int btrfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		if (ctx->commit_interval == 0)
+ 			ctx->commit_interval = BTRFS_DEFAULT_COMMIT_INTERVAL;
+ 		break;
+-	case Opt_rescue:
+-		switch (result.uint_32) {
+-		case Opt_rescue_usebackuproot:
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = 1;
+-			break;
+-		case Opt_rescue_usebackup_slot_0:
+-		case Opt_rescue_usebackup_slot_1:
+-		case Opt_rescue_usebackup_slot_2:
+-		case Opt_rescue_usebackup_slot_3:
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = result.uint_32 - Opt_rescue_usebackup_slot_0;
+-			break;
+-		case Opt_rescue_nologreplay:
+-			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
+-			break;
+-		case Opt_rescue_ignorebadroots:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
+-			break;
+-		case Opt_rescue_ignoredatacsums:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
+-			break;
+-		case Opt_rescue_ignoremetacsums:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
+-			break;
+-		case Opt_rescue_ignoresuperflags:
+-			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
+-			break;
+-		case Opt_rescue_parameter_all:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
+-			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
+-			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
+-			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
+-			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = 1;
+-			break;
+-		default:
+-			btrfs_info(NULL, "unrecognized rescue option '%s'",
+-				   param->key);
+-			return -EINVAL;
++	case Opt_rescue: {
++		char *opts = param->string;
++		char *p;
++
++		while ((p = strsep(&opts, ":")) != NULL) {
++			int token;
++
++			if (!*p)
++				continue;
++			token = lookup_constant(btrfs_parameter_rescue, p, -1);
++			switch (token) {
++			case Opt_rescue_usebackuproot:
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = 1;
++				break;
++			case Opt_rescue_usebackup_slot_0:
++			case Opt_rescue_usebackup_slot_1:
++			case Opt_rescue_usebackup_slot_2:
++			case Opt_rescue_usebackup_slot_3:
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = token - Opt_rescue_usebackup_slot_0;
++				break;
++			case Opt_rescue_nologreplay:
++				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
++				break;
++			case Opt_rescue_ignorebadroots:
++				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
++				break;
++			case Opt_rescue_ignoredatacsums:
++				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
++				break;
++			case Opt_rescue_ignoremetacsums:
++				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
++				break;
++			case Opt_rescue_ignoresuperflags:
++				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
++				break;
++			case Opt_rescue_parameter_all:
++				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
++				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
++				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
++				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
++				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = 1;
++				break;
++			default:
++				btrfs_info(NULL, "unrecognized rescue option '%s'",
++					   p);
++				return -EINVAL;
++			}
+ 		}
+ 		break;
++	}
+ #ifdef CONFIG_BTRFS_DEBUG
+ 	case Opt_fragment:
+ 		switch (result.uint_32) {
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.39.3 (Apple Git-146)
 

@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721542;
-	b=qbP5yLQAoSkfOCxBu4chKLNOkyCkEa/426fOKWpwYs0jEA3q7bzYvSsMQlvfTKLfXvG+
-	 6jLQZbGaHbiBfvPLl4DoD2DDDQR87DZDQQiKURlmjS3g4oV1ZFCIxrJ6CW7jLrPA9osah
-	 tnkfd2WmYvgr+fZ/o4f5x+YWPphZp7u4eIgzC6qF4tANfvzoDoVQdH74hxU+u08EcIQZx
-	 xsXV7AbP14oA5rDsMAAeXzqlCgyCYV84vSNQAroYYocS6wemrdgkVQiCkK44bV79t8vGs
-	 wQdyfvVzVF7/SCA+4GC9NJdRSMNOLktVCiXD/k4wH0e+KAbNTv5pYwHV1f8zXLRlQAw==
+	t=1798742647;
+	b=BiIIu2ZyOfMkADkT+tuS3NIZfEoF7C+OEBE8wj4+WrNNXb2TxMuf3qTlIShDorQ19xqX
+	 m3o4E8iam2kOeWDjilZjhjzdR7eCDGOvqVROC6xhVPEyNOfQUKt6yrGnft4lVo0KN9T1B
+	 X2Iw97iPqmlNOzY8fde+sQp/JvcCngaoPdlIT1v5ncEqhyXWvsdwtYjHR9tFL0AdfaMcV
+	 FxP5Oh4L0QehgLtHReakhPFW6JbAtieUqis3Uw2xjTBWhhAmFLoJLtKLdnEJMixjZ6sNc
+	 H9o804sxHNiYAyvJ0BDj7VO0uXqj24tiXhiRWaIV9OGDmUxzSkbZUX0N0kQOkgSgykg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721542;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rabLux5dLr2fTVIn20CahR8X8BKkOZ1XXEbOlM3O2UE=;
-	b=a1iKyBI9Ks0906+AUYWO4VVo6mvMsQLQeJgvNLBnJLJlruAVdL/el9erhU6ZavEdyF5p
-	 wMRJtXvlXqN7Q/WWgUSzm7ZYOL6O/ktcXRu3UZQuL1UxC8YywxmfXUgWgw+9rCuuRgyt2
-	 r+A7GBtKF4YVUlXQUNWsvBMYzEE6PMXmFTq6fj1i4uaammoEz8I//MNSfAnpv36IVhuJD
-	 sfZYtm5zIHKi1gmk6cjQKMz+Qi5qeGKDG7Mx/lphkWVzp076XUBAELM9nQHKzTPab+xuX
-	 gISoYZfVG1DujjyBPfjfPTXTDoa8CAXayfFo9Fl6fIAXkm2W7ywsWwa6yw4nqC+5vGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742647;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=okWzniKcea269N530vKAlCOyy54wEgXcF55nZZgQNfw=;
+	b=Sn1JEB09h6Bz3nWS/T7imR3RZSYEL3kyB7vMwbuHB8mcRfV+lrP2mWQ5o1TXpTcxkpyJ
+	 hCQE1g62xJhssqdlcR5Hjx6VQ1t+MszPSTWidKGgqkaLuH2XmMoxyU2wCmWDf2GSd0Yhc
+	 dUXQ/YZzIw+ShYYf1+ZuVyNvdVgDLYhz/BVldGu5Q5ZlwikT3hJqd+qAuufGl8wj3jEcH
+	 tTqcc5VrctdfzytVKAljzoNu2Ts7lV2u8McNTVWjlCPpI+kDV0PRlNc8BdtO35Ns9GrqU
+	 vgoYK5I5beeurjbqwjLZSoruZAx4eDARpgpA1D1CqAiRGuXkjIZ/rnLJ+enQ1DVjChA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=FOpERdnl;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	dmarc=pass header.from=flaviutamas.com;
+	spf=pass smtp.mailfrom=flaviutamas.com;
+	dkim=pass header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=rsRzXryO;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b="vZj+aRo/";
+	arc=none smtp.remote-ip=167.104.49.167
+Received: from sendmail-50.purelymail.com (sendmail-50.purelymail.com [167.104.49.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699BE606A31F
-	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 12:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699BE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DEF606A31F
+	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 18:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DEF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flaviutamas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flaviutamas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=FOpERdnl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798721538; x=1798980738;
-	bh=rabLux5dLr2fTVIn20CahR8X8BKkOZ1XXEbOlM3O2UE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FOpERdnl6d7DjMpkdsWOhn+o23oIv14MpFAFk5OFyynYJffYhnKsBM++bRcOdpIuf
-	 fLAn0JJIFkfH+GWffSId8D40qxVdkSyeKEourEm9o5Ie1yotXH3WoBpy874aG2Or0Z
-	 pPV9lwU15YiRAWjqVZVKKC1p9Sr67dSvtR1az9ZGhL6Cj3gXScgbDo35rnBLesicsj
-	 82gYdlpnAf1Pa6GR3AwDg9CAR/Jjq0wq+7z+e52XJ7p6n1n3tMJznx3Xhnl1sSQ1bR
-	 bQPMJIfNgjpHhed1LkXWIpafW7i+6dANKcK23tSHNuV0//QQ31Wc8Yvjo/krWe+DIq
-	 F8a+QfCp12usw==
-Date: Thu, 31 Dec 2026 12:52:14 +0000
-To: Qu Wenruo <quwenruo.btrfs@gmx.com>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs <linux-btrfs@vger.kernel.org>
-Subject: Re: [PATCH v2 0/2] btrfs: fix lost fsync data after a missed superblock update
-Message-ID: <YnhpSl0h0QVtgQojiGu9HEgXO6d1CTdBW7NF06Dl-YE0s6GLSyVTH9u-vkxBwqzjwS5BixdrCUkiutaV-ZuYPO4U_v1RxwTCJG1vc--ikiE=@raidlab.org>
-In-Reply-To: <35198340-6ded-437d-8b19-2c4617ee1500@gmx.com>
-References: <20261229125517.90320-1-mc@raidlab.org> <26440f8f-415f-4842-8b91-8ad548227d85@gmx.com> <r8S6AX8OOI-gzHsydA3x7DlIOyNrwwlGXv61IwGqz0eqcwRxFemXwQK6qHTe6vn1Tn-X9kTm7aIPnokyRnjtIM_HD3bCQywAdRyzNu6Fdig=@raidlab.org> <4da7ac40-1432-4ee9-9cb0-84590ddf8bca@gmx.com> <35198340-6ded-437d-8b19-2c4617ee1500@gmx.com>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 35a91be69c4ff0c7585cb103b1725563c4ad33d9
+	dkim=pass (2048-bit key, unprotected) header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=rsRzXryO;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=vZj+aRo/
+DKIM-Signature: a=rsa-sha256; b=rsRzXryOLSB0rkOR3JRqvPpJM43fYOgveE25ZEZfOhm0IYX0QeNkYBGPYy1qQzfc9Q3y88RVEtGGok3GyXoA/VF04E38u96y1S+2LmypaVuMrXIxuh0ftkAq8X8jDBTT2YlwdBnKTyVlJBfbQJ/S+Ft9xApS2Cb7JE7HQsbHyetmXWGARPwNMGHXbH8jpK1AjIqlkY8rvCOcRkoVHjgmqrQd5JEyIG6Sjhe4LgK0Vw2IrlsndHy/6LuOAixFN2sVFUzBSv6N+I2Pmk+mjWzt/sGoUZGAORg4tfy6eN+5BNfhWxfV7jAIjOooJkiTpWEW4eVBFLzUBF8uGpsaDubUwg==; s=purelymail2; c=relaxed/simple; d=flaviutamas.com; v=1; bh=5RBwgfh8NYBXoXIWGQKPpbqnIzTzgfR1RD5+Ai691FE=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=vZj+aRo/mukmSQEuXqI7o8SWNnBT0uHOp0e2V/xzSjjaCg6luYQ2poTsnswTIu3gDLLAAxIPPGbsRYL05ANQgFtkBXhQVYLh99do3kUHNTO3szvDXVX2ikv9of8VQvBUDMVnZZPekEaaOGg8afEYgIhHSV1HR1nZv+6Mwo+wsp8+52rU7FGjw3RF0dB9+rE8kHixcGK53iotMZYjTh6xDPRT5ntIxgfg0O/HmQ5czvOTKoRrWySdEXQvfPxL+Pk28MBOgAOjIFJ6NHU5tcEgXq32Nk70tKKTQdVmYLAkRKMXQO32Lf9Nqc3XfsPz95vhD/TQ+y5h0bKLd4mWEgUeXw==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=5RBwgfh8NYBXoXIWGQKPpbqnIzTzgfR1RD5+Ai691FE=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 10499:2367:null:purelymail
+X-Pm-Original-To: linux-btrfs@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2022306166;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 31 Dec 2026 18:43:48 +0000 (UTC)
+From: Flaviu Tamas <me@flaviutamas.com>
+To: David Sterba <dsterba@suse.com>
+Cc: Flaviu Tamas <me@flaviutamas.com>,
+	Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org
+Subject: [PATCH 1/4] btrfs: use rb_find() in is_shared_data_backref()
+Date: Thu, 31 Dec 2026 13:42:50 -0500
+Message-ID: <20261231184320.404973-2-me@flaviutamas.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231184320.404973-1-me@flaviutamas.com>
+References: <20261231184320.404973-1-me@flaviutamas.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,49 +64,74 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Hi Qu,
+Replace the open-coded rbtree lookup loop in is_shared_data_backref()
+with rb_find() using a prelim_ref_find_cmp() comparator matching the
+descending order of prelim_ref_rb_add_cmp(). Switch the return type to
+bool and mark the preftrees parameter const.
 
-Qu Wenruo <quwenruo.btrfs@gmx.com> wrote:
+No functional change.
 
-> Sorry, but your previous example inspired me on another situation:
->=20
->                Disk 1                     Disk 2
-> write sb     Gen 42 log tree X       Gen 42 log tree 0 (write failed)
->=20
-> Then we fallback to full transaction with your patches.
-> But the power got lost before the next transaction even submit any super
-> block writes.
+Assisted-by: Gemini Neon, OpenAI GPT-6.3 Astra
+Signed-off-by: Flaviu Tamas <me@flaviutamas.com>
+---
+ fs/btrfs/backref.c | 31 +++++++++++--------------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
 
-Just to prevent any misunderstanding, do you mean this situation?
+diff --git a/fs/btrfs/backref.c b/fs/btrfs/backref.c
+index 4ab79bd7c5ca..feccfb413630 100644
+--- a/fs/btrfs/backref.c
++++ b/fs/btrfs/backref.c
+@@ -439,29 +439,20 @@ static int add_indirect_ref(const struct btrfs_fs_inf=
+o *fs_info,
+ =09=09=09      wanted_disk_byte, count, sc, gfp_mask);
+ }
+=20
+-static int is_shared_data_backref(struct preftrees *preftrees, u64 bytenr)
++static int prelim_ref_find_cmp(const void *key, const struct rb_node *node=
+)
+ {
+-=09struct rb_node **p =3D &preftrees->direct.root.rb_root.rb_node;
+-=09struct rb_node *parent =3D NULL;
+-=09struct prelim_ref *ref =3D NULL;
+-=09struct prelim_ref target =3D {};
+-=09int result;
+-
+-=09target.parent =3D bytenr;
++=09/*
++=09 * Matches prelim_ref_rb_add_cmp(), which passes the existing node
++=09 * first to prelim_ref_compare() (storing the tree in descending order)=
+.
++=09 */
++=09return prelim_ref_compare(rb_entry(node, struct prelim_ref, rbnode), ke=
+y);
++}
+=20
+-=09while (*p) {
+-=09=09parent =3D *p;
+-=09=09ref =3D rb_entry(parent, struct prelim_ref, rbnode);
+-=09=09result =3D prelim_ref_compare(ref, &target);
++static bool is_shared_data_backref(const struct preftrees *preftrees, u64 =
+bytenr)
++{
++=09const struct prelim_ref target =3D { .parent =3D bytenr };
+=20
+-=09=09if (result < 0)
+-=09=09=09p =3D &(*p)->rb_left;
+-=09=09else if (result > 0)
+-=09=09=09p =3D &(*p)->rb_right;
+-=09=09else
+-=09=09=09return 1;
+-=09}
+-=09return 0;
++=09return rb_find(&target, &preftrees->direct.root.rb_root, prelim_ref_fin=
+d_cmp);
+ }
+=20
+ static int add_all_parents(struct btrfs_backref_walk_ctx *ctx,
+--=20
+2.56.1
 
-=09=09disk1=09=09=09disk2
-commit 42=09gen 42, log 0=09=09gen 42, log 0
-fsync A=09=09gen 42, log A=09=09write FAILS
-commit starts
-power cut
-=09=09gen 42, log A=09=09gen 42, log 0
-
-> Then I think we're back to the same old problem.
-> Disk 1 has the log tree but disk 2 doesn't.
-
-This is not a problem, the fsync has not yet returned to the user, so
-he was not promised that data saved in log A are safe. Either disk can
-be picked at the next mount.
-
-If there was an earlier fsync that did return, both superblocks will
-have log trees with its fsynced data.
-
-> I have no clear idea to fix this, as long as we do not have a
-> sub-transaction id just for log tree, there seems to be no way to
-> properly handle it.
->=20
-> Or did I miss something again?
-
-As said above, I think this case does not need to be handled because
-fsync has not promised anything yet. Or maybe I am missing something? :-)
-
-Thanks,
-Miroslav

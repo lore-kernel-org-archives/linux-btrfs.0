@@ -1,76 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692134;
-	b=wLEb7BCIrsvVtH/K3HIeQMhPN1Do2I4x5eBZZXE29gxfrLI1p5E1iiOSumw5VXbS3cMm
-	 7MmcUuk72PRof78WgUhTLYuGHifEfWj+sNF8oGDGgUTzNxUz7vgvZ5NDzJJF6YBx7fRt/
-	 C6YCTfJrveKSSeb37b2SCV/1M9wP2Ht40sxrIzXq9hfnhQql+nJ+4Kq90B7b3uJjx3cVE
-	 D56dAs9ZQFxq0AHzRWJIo6ltv86p6fw6US0+61ASWJcfoNfja+rz0j3yfKmU2Udf71xzO
-	 bSOqw9e+ALudd4j7CBwlWnj4zS6HtTNnZLN6PPsrk9r9sewOs+C72mg7Jx3GOuT2FlA==
+	t=1798697528;
+	b=PaMUsOIG7Fc0YGN9ySJ6oNo58X5WkoZnOwm6A29yj4K1iRecZUKnjnpHyxS2Qpu5YCrG
+	 jfCtQeDK3u9He5PFmVk+mLVLw7tHHaMbf2B4L45+OUqPO7CBWRlsN4IwqZwRUZv33Peis
+	 2Rycy2PgFvqB/I6mm1wIHg0MSW4yXN8Mvq7ErSjqltVzDpTakLFXIYK+YwwUEfwEDLmbp
+	 /J5DMY3XOMZsrQlN+Xl46aNs08GJ6u5SZeZwZW+6V9PFqoDfTJdaJiNcqMXBrJHxX6swa
+	 PVzsoBtPN1orlTTLbQKrFARrGKJgkWB5dnxRtXI/j62uXF61R42barCCfO83/GBevjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692134;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=CIwP7Hm8y+hHJYVFG6qvKs0jmvXHHmT90Geh9NHTVvM=;
-	b=nXi0iAtYNlexbjXyczrZPRX9lR8Wk/aJ6pi8meBlpfWIINnpIDXGIB+MTe/RYH0yIhJ6
-	 P0qmppShCqNYYJXFHvE29DMJFaYQzyL8j6aAxLG4UJooPqX5h7vaTWIX73oKt7aJ/wLO9
-	 Kg3t8TDjZDexPGTAXGSNU1e7PNsVeFnk3TLma36RiuUZor3ek3L+UIv5f6/wFzv3nZTry
-	 s9K17bALXGC3PqGz6lqMDlevHey1k0BOyzSmI+rVJNAv+KB5UUTilIDsgPvIy6aFj6WbE
-	 zC8MhGByA2UasgjXnor+3RPUX46l+ugFWfPIUKamJqeLoKDpdPgvSePQVyM7vj0Jj/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798697528;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=5nwHhoCvvCkmpBQxCihda6NhcanOi1ycJ3XsfXkoWEs=;
+	b=Su/kHR0eWh5otChPg5GHVxDlR4W3ae7MyAE+c6tJswjEvTxE95UaLyqXVBtUtkOQE583
+	 ifVOH/da4SevmEnbhvODS6uA1gNG7vl5F7/N0tvrMQW7j+9bJ5XSnO0MrJ10bEncbQd2f
+	 s9H6Mh1K+6nJ57OAWKVXbV+3EmECRxlfnDvNSknJZDJjDQ76Db/MVZXltiD4A26RLkBmb
+	 7lOAmqiEohi84o6YfuskXPzWATn/Rz3GENIk1s4i43F+KUuHxdmrgCJpYhrIqqz7H64Kw
+	 yTb5IJwITo4DI3+ImfzVvtJagGF3ARxVpbInpmONXxX5mHoOXbVImej4Xnyq2wvgvrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.com;
-	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b="IohJwKA/";
-	arc=none smtp.remote-ip=212.227.17.22
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmIMbCVg;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555A3606A31F
-	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 04:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A4F606A31F
+	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 06:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=IohJwKA/
-DKIM2-Signature:  i=1; m=1; t=1798692131;
- mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
- rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.com;
- s=s31663417:rsa-sha256:gpx2MpI4VoaYwSGIe9/S0sIyeBfh
-   K5EkW1oD7ExYNFaFWIs/azwVZRLe4vpGJNCxYqbybEt7KRoJPe3kfUr3Z7S/4aoJOqvRRvST6TV
-   XYy0b2hSfmollSqENqc7Y4MLbQvvp8JumVsxxvoYb2QgD+WLkvmwsR+iYz8ucqou+3gPA8WZ6oH
-   vCu4MbcJ5enHmV5AqV/7OwsTkgpVCRk8GzB6T0Mqta/JbbnIPraRuP0T4t1eLtdNrQAQ878Ob+q
-   483tJ+2hKUfBSzpCkN4V9dJf+O8t9T2Nevbr7WHfVPRowKqCDAyWbKSIAwZAeDpumQJsYVcPzcv
-   h0kZ2b8cD8fQQA==;
-Message-Instance:  m=1;
- h=sha256:
-   0xeAVr/DEVQs9Ctucvu4WCHSkBjEYW5a7HsDgWMfWbo=:
-   1c34a6+nbHFs6IEP7sKGV8n/PIBT80YeRswzFZFZloQ=,
-  sha512:
-   WL4K6AlQLCYUmSPH7hwr4vx66iNKIV6cCs0N2OlgDubxUBkQyONhq8kDiy7Oxhv55THwphZ30G3bWNJZcmcD0w==:
-   t8I3Hel9D0UpEFTodxP0ml4RJk0ZlH+/fsyJ/o56DpXrmRHZTbYn1d6AIFOYO02wPa+GEk25CA8uYOq/MDHNBg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1798692131; x=1799296931; i=quwenruo.btrfs@gmx.com;
-	bh=CIwP7Hm8y+hHJYVFG6qvKs0jmvXHHmT90Geh9NHTVvM=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:From:To:
-	 Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=IohJwKA/2QtM/otLZB9WtAorgtcdWgqM56jXC+wK6UVI/1z7BK9hleQjFjkuWRfK
-	 Q9nTxd1a+y+m5iFWX2ZKWjCrK4Mz4NqUJ4laRrVk1ECGUqFyuZHsaPzvIFLisSdaD
-	 AAsvm0KZtDzHqQkwMZVnKBh87+xycIGbJ8ULTiutEh8D2UPMG4XqLlAVY85bhsMZ0
-	 7aSEm5vn+M5j8iZMF57YBdSG4FsvNSX/EuFHmv+h8qUZWpe3E+CA7fZPciDDESIp/
-	 BaCDQU9CtoIOYAjafdgZIGMSkOlEGuGepukZWlsvHIRDjUpF01BUaumNeJeguWdY7
-	 aU3DHM8aLd/pIII/NQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MAwXh-1xcHIB2dVR-00AKW0; Thu, 31
- Dec 2026 05:42:11 +0100
-Message-ID: <35198340-6ded-437d-8b19-2c4617ee1500@gmx.com>
-Date: Thu, 31 Dec 2026 15:12:06 +1030
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmIMbCVg
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so12376639eec.0
+        for <linux-btrfs@vger.kernel.org>; Wed, 30 Dec 2026 22:12:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798697527; x=1799302327; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5nwHhoCvvCkmpBQxCihda6NhcanOi1ycJ3XsfXkoWEs=;
+        b=BmIMbCVgLxPttEaxzXmV1p33NNy/9c8AIj7OuiSDNR72c7GIq6EHIECZ6jEWFgHOau
+         4NHFLWnbFqBsWUYddQPPZACOtYON1alABhXK7FKti0JmtqSdvOy5k6xlLO7fpiMrL98F
+         JwQ/dQrhycC4Re7WnG7HtOR1MnC71QxV506o16jrJY8/qvnIj4zsNLbBY49yp/4am65j
+         UoOBZoWUy86RzreSCjR/5akvK/Zns9oQg4V6Jj6vYv+1DuxRO3G0PO7dCrtdQlJ4kx9b
+         lpdK7pyAH5oyCxWSvB/X/xodV4CNrRk5MJ82tny7m6GJPb3u2/T/y69ZvCkHcY5S1Q32
+         KHxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798697527; x=1799302327;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5nwHhoCvvCkmpBQxCihda6NhcanOi1ycJ3XsfXkoWEs=;
+        b=CxZQC+fFN6x5bS8HvltTYdI/xgpDwet4U17dxz9yZ0+LSWXbcj2l1BxHkh384D1Hmw
+         4QNay1QnWJsfTcBO4eY4f20M6sNZqyjiFZ/sgBWRAA4h+RASHg7Fn0Vzw15dsbON/oIm
+         O4N9UPPjhZX2Cv0vtzlJnzK9MfP5RlKLz/gO//rf+L/42KgVLXAiDCrCU8fNhMDKJtcr
+         iokHUZj0Jye/L1dO6Q0ef2D0ZVIHf6r7CDPAiX21TB63wqeeYNkFd9x4Ix6oPmk2+gWg
+         6KUFLRj8VWbo/JGE5fTVyQ2YHSDz5AfBsWlDu7maXuYN3x1XtNjihUU7817/dLO4rE0Y
+         Tk+A==
+X-Gm-Message-State: AB4q+uFzct9ahJIXwWwkNJpp1E+LZzH6lJVApgebhxhxsPZp8UOPR/KW
+	gHn/uiRwMBFnehcueB0RdSrRdKBynB33Pg2EjKPTAxYPKfDugjQYFVuR
+X-Gm-Gg: AZFdTZeWvXwnm4Vc2/9+CTCPIXmKP3GW9iw3gF4WhoXpvntrae4vfdyE61cd0+ISvkd
+	MjX/pxSfAAkj7ZVOHy0kNqFMRtpDoOaXOdjuoW0YcGn3hFwbj/HvdTpVkvtcKTocPC3t3z5iA8I
+	PHlMlO9V6MZj2OVndP+uPhwT5TraUW3Nut5afX2BIgQ2D/oVLW+IVVBTJaDaD8oVX7Keq1UdBlh
+	mMgmlml56QeH9GBNe6xOoo6VvPBo4550CSF+kRJZCf3+f7fXu4zL0v6T/SUZh5oyaoxqeLSbXcb
+	GdDsnFJ0Fj5/G76ZQA0amE8fKDe6kvCKgH0eDBywdJOX10IIv3SrHUcZ85TunqEx+Ok1epTAXjf
+	bgvdZLgADFs78bVSuml+WU+6MzXOhUwiaJRrKb8xqk4dCC5k0uUlrL9gsmNnoxenae6E/eoIUPM
+	ExoEaQc6QPUAASJGIZJfzBEA2BsMx3fu/8brvZmCBPh7MtHd5VQDJPHvWo7cvSN0LOuuZxUHl7r
+	hSgM8QXmHPpjBeVhVPEljkVCgBsS5oEaVUp/qMKE5/RY+y26P/S9+VRVFh70mn3pcQhDArjd/rm
+	h0ae8yLrOZemF+Rzt1xNNo83KvD3Vy/FaELNvAvOpiieXbJGGuS69pn6E/Q87twKKpDqcwOr955
+	0MLtzdD43z4z1tnXHEw==
+X-Received: by 2002:a05:7300:6c20:b0:38d:19f9:e12b with SMTP id 5a478bee46e88-38d19f9e2bbmr32426224eec.21.1798697527092;
+        Wed, 30 Dec 2026 22:12:07 -0800 (PST)
+Received: from nb-x1-03 ([181.91.84.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm81439380eec.12.2026.12.30.22.12.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 22:12:06 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Mark Harmstone <mark@harmstone.com>, Li Chen <me@linux.beauty>, Dhruva Gole <goledhruva@gmail.com>, Umer Saleem <umer.saleem.lke@gmail.com>
+Subject: [PATCH 0/8] btrfs: fix data loss, wrong reads and scrub crashes with the remap tree
+Date: Thu, 31 Dec 2026 03:12:00 -0300
+Message-ID: <20261231031202.0-ciro.iriarte+software@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -80,196 +96,178 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] btrfs: fix lost fsync data after a missed
- superblock update
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs <linux-btrfs@vger.kernel.org>
-References: <20261229125517.90320-1-mc@raidlab.org>
- <26440f8f-415f-4842-8b91-8ad548227d85@gmx.com>
- <r8S6AX8OOI-gzHsydA3x7DlIOyNrwwlGXv61IwGqz0eqcwRxFemXwQK6qHTe6vn1Tn-X9kTm7aIPnokyRnjtIM_HD3bCQywAdRyzNu6Fdig=@raidlab.org>
- <4da7ac40-1432-4ee9-9cb0-84590ddf8bca@gmx.com>
-Content-Language: en-US
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <4da7ac40-1432-4ee9-9cb0-84590ddf8bca@gmx.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:sI3U/0L9OstPmMg+ZOAOFhZYs3N4HgNAamg4nSz8vfFO90Dhz9C
- Hf9pfJB1+D6Fs+KQpZcO4/klIj+Bvcc0RdLfbUfClpkiOsRgYhAF+DoS58EmkPFIDo5BDLs
- hMcX0FjZP9NU/IxGbvFfirXi3ktljtVicPN0nTBAJ6GCmZpycYAhlKzbTlZUiSOJAyK8Jhx
- TsTpEjhLulQTX6O8JlmGQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:FXMzz10RICM=;wj+Jf77i+U40AEN2vdwTDLsFD0C
- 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
 
+These patches fix problems with block groups that were relocated, or are
+being relocated, on a filesystem with the remap tree. Of the bugs I
+reported on December 29, device replace is not repaired but refused
+(patch 7). Scrub still does not check data whose old block group is gone,
+and raid5 and raid6 still crash, see below.
 
+1. After a balance has failed half way, for example with ENOSPC, the free
+   space of the block group it was working on is offered again, although
+   nothing can be allocated there. write() succeeds, and the data is
+   dropped in writeback. The space counters and statfs can also underflow,
+   there and for block groups that were moved completely.
 
-=E5=9C=A8 2026/12/31 10:29, Qu Wenruo =E5=86=99=E9=81=93:
->=20
->=20
-> =E5=9C=A8 2026/12/31 10:24, Miroslav Cimerman =E5=86=99=E9=81=93:
->> Hi,
-[...]
->> Are you okay with this approach? Just want to make sure before I send
->> v3.
->=20
-> OK, that looks good to me. The two different fsync case is what I missed=
-.
+2. The space of moved extents that are deleted cannot be used before the
+   next mount, and is counted wrong until then.
 
-Sorry, but your previous example inspired me on another situation:
+3. If data cannot be copied, the transaction is aborted and the
+   filesystem goes read-only. Without the remap tree only the balance
+   fails.
 
-               Disk 1                     Disk 2
-write sb     Gen 42 log tree X       Gen 42 log tree 0 (write failed)
+4. Checksums are not verified when data is copied, so a balance can
+   replace the good raid1 copy with a damaged one.
 
-Then we fallback to full transaction with your patches.
-But the power got lost before the next transaction even submit any super=
-=20
-block writes.
+5. When moved extents are moved again and that balance fails, the space
+   they came from cannot be used before the next mount.
 
-Then I think we're back to the same old problem.
-Disk 1 has the log tree but disk 2 doesn't.
+6. Scrub reports errors on healthy devices when a range in a remapped
+   block group has free space in it. On raid5 and raid6 it can overwrite
+   good parity, or crash. Patch 6 skips the parity of these block groups
+   and logs that; the scrub summary does not show it.
 
-I have no clear idea to fix this, as long as we do not have a=20
-sub-transaction id just for log tree, there seems to be no way to=20
-properly handle it.
+7. Device replace leaves moved data off the new device, and can write to
+   the wrong place if a balance has moved only a part of a block group.
+   Patch 7 refuses it. This also affects filesystems where only automatic
+   reclaim has moved something, and as removing a device can fail too,
+   there may be no way to exchange a failed device online. I would like to
+   hear if you prefer something else until replace can copy moved data.
 
-Or did I miss something again?
+8. A read that goes past the end of a remap item gets its second part
+   from the wrong place. Files without checksums return wrong data
+   without an error. Scrub hits an assertion when it repairs a range that
+   was moved to a place that is not aligned to a stripe. Without
+   CONFIG_BTRFS_ASSERT it would write over other data.
 
-Thanks,
-Qu
+I found only after writing patch 8 that Dhruva Gole had already sent the
+same fix for btrfs_map_block() on November 3, and that Li Chen's RFC has it
+too (links in the patch). That fix alone makes scrub report more false
+errors and does not stop the assertion in item 8, so I kept it together
+with the scrub changes. If you prefer to take Dhruva's patch, I can rebase
+patch 8 on it.
 
->=20
-> Although I'm not an expert on log tree, you may still want a proper=20
-> review from Filipe.
->=20
-> Thanks,
-> Qu
->=20
->>
->> Thanks,
->> Miroslav
->=20
+Umer Saleem's patch "btrfs: serialize trimming reservations with
+relocation" of December 29 [1] also corrects the metadata reservation
+counter that patch 3 corrects in relocation.c. The two conflict there. I
+can rebase patch 3 on it.
 
+Patch 3 needs patch 1, as the filesystem goes on with a partially
+remapped block group after a failed copy. Patch 8 needs patch 6, or scrub
+would report more false errors.
+
+Tested on for-next (791134590b01) with KASAN and lockdep, most cases once:
+- balance running out of space, with and without a remount before it is
+  resumed, with and without checksums
+- deleting files after a balance that succeeded, or ran out of space, and
+  writing new ones into the space
+- space counters and df after mounting with completely moved block groups,
+  also from a read-only device, with one and two copies
+- failing writes to the new location, on the first and the second move
+- a damaged mirror with raid1, raid5 and raid6; no good copy; nodatasum
+  files
+- moving undamaged metadata
+- balances while files are deleted, or written and fsynced, or while
+  scrub runs, with and without damaged blocks on one device; balance
+  paused, filesystem unmounted, balance resumed
+- raid5 scrub of half-moved block groups, with the parity compared before
+  and after
+- device replace after a balance, and a replace that was interrupted
+  before the balance
+The contents of the test files were read back and compared after the
+balances, in most tests again after a remount. The tests do not check
+whether scrub repaired every damaged block.
+
+fstests with the remap tree, groups balance, volume, replace, scrub,
+remount and fiemap, one run on each kernel, without btrfs/060 to 074 and
+195: the same 24 tests fail with and without the patches. generic/046
+failed with the patches and passed in that run without them, but then
+failed in 5 of 5 repeats without them. btrfs/187 passed with an earlier
+version of patch 4. Without the raid5 and raid6 profiles, btrfs/060 and
+061 passed in one run, and 062 crashed, see below. With the version before,
+061 failed once with bad tree blocks. All three crash without the patches.
+Without the remap tree, groups scrub and replace, also with that earlier
+version: only btrfs/282 fails, as it does without the patches.
+
+Not tested: blocks smaller than a page.
+
+Not fixed here, found while reading the code or testing:
+- The old location of moved extents is discarded before the transaction
+  that moved them is committed. After a crash in between, the remap tree on
+  disk would still point there. I have only read this in the code.
+- With raid5 or raid6 metadata, a balance while files are created crashes
+  within seconds, with and without the patches: writing a moved tree block
+  hits the assertion in rbio_add_bio() (raid56.c:1751), as it gets the old
+  address. Reading a moved block that is damaged or on a missing device
+  does the same.
+- A balance can fail with "error while writing out transaction: -EIO", and
+  the filesystem goes read-only. btrfs/101, 164, 176, 184, 194 and 225 hit
+  it on the unpatched kernel, and all of them but 101 with the patches.
+  One reason may be that add_remap_entry(), move_existing_remap() and
+  remove_range_from_remap_tree() change remap items in several steps, and
+  release the path in between. btrfs_translate_remap() does not take
+  remap_mutex, so a lookup at that moment gets -ENOENT for a block that is
+  in use, and the read or write fails (read in the code).
+- A metadata balance seems to race with writes of tree blocks. A write can
+  be mapped to the old location before the remap item is changed, and
+  copy_remapped_data() does not wait for it. If the copy reads first, the
+  new location gets the old content of the block. When a block group is
+  moved for the first time, this can happen during the whole copy. I have
+  only read this in the code. It may be why btrfs check sometimes finds
+  bad tree blocks after fsstress with balance and scrub on five devices,
+  single profile: in 2 of 274 rounds without the patches and 2 of 482 with
+  them.
+- Scrub can still report read errors in moved block groups. There were no
+  checksum errors. One reason is that an extent can be deleted while scrub
+  is reading it. Another may be the lookup of a remap item that is being
+  changed, see above.
+- Scrub does not check moved data once the old block group has no stripes,
+  so a clean scrub says nothing about it.
+- With discard=async, stripes of moved block groups that are left over at
+  mount time are never removed. If a balance reaches such a block group
+  first and async discard is then switched off, it can be completed twice
+  (read in the code).
+- The worker for async discard does not get past a moved block group that
+  cannot be discarded, for example on raid5 (read in the code).
+- statfs is wrong for moved extents after a conversion to a profile with
+  another number of copies.
+- When scrub reports an error in a range that was moved to several places,
+  it can name the wrong device or physical address.
+- The assertion in free-space-tree.c:742 fails now and then when balance,
+  scrub and fsstress run together: twice in those 274 rounds without the
+  patches and four times in the 482 with them, and in btrfs/062 with both.
+  I do not know the cause.
+- btrfs/068 without the remap tree, with raid5 for data and metadata:
+  once, with an earlier version of the patches, the filesystem check found
+  a tree block that was all zeros. It did not happen again in 641 repeats
+  with that version and 638 without the patches, nearly all with only that
+  raid5 profile. I do not know the cause, or if the patches have a part in
+  it.
+
+An AI assistant (Claude) helped to find these problems, and wrote the
+patches and tests.
+
+[1] https://lore.kernel.org/linux-btrfs/20261229083824.1093254-1-umer.saleem.lke@gmail.com/
+
+Ciro Iriarte (8):
+btrfs: don't offer the free space of partially remapped block groups
+btrfs: free the new location of moved extents at run time
+btrfs: don't abort the transaction if copying remapped data fails
+btrfs: verify checksums when relocating data with the remap tree
+btrfs: free the old location of extents that are moved again
+btrfs: scrub: do not read free space of remapped block groups
+btrfs: refuse device replace if data was moved with the remap tree
+btrfs: do not map past the end of a remap item
+
+ fs/btrfs/bio.c         |  55 ++++++--
+ fs/btrfs/block-group.c | 139 ++++++++++++++++++-
+ fs/btrfs/block-group.h |   3 +-
+ fs/btrfs/dev-replace.c |  17 +++
+ fs/btrfs/extent-tree.c |  54 +++++++-
+ fs/btrfs/extent-tree.h |   3 +
+ fs/btrfs/relocation.c  | 301 +++++++++++++++++++++++++++++++++++++----
+ fs/btrfs/scrub.c       |  49 ++++++-
+ fs/btrfs/space-info.c  |  12 +-
+ fs/btrfs/volumes.c     |  19 +--
+ fs/btrfs/volumes.h     |   2 +-
+ 11 files changed, 586 insertions(+), 68 deletions(-)

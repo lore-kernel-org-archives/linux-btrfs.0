@@ -1,43 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742647;
-	b=BiIIu2ZyOfMkADkT+tuS3NIZfEoF7C+OEBE8wj4+WrNNXb2TxMuf3qTlIShDorQ19xqX
-	 m3o4E8iam2kOeWDjilZjhjzdR7eCDGOvqVROC6xhVPEyNOfQUKt6yrGnft4lVo0KN9T1B
-	 X2Iw97iPqmlNOzY8fde+sQp/JvcCngaoPdlIT1v5ncEqhyXWvsdwtYjHR9tFL0AdfaMcV
-	 FxP5Oh4L0QehgLtHReakhPFW6JbAtieUqis3Uw2xjTBWhhAmFLoJLtKLdnEJMixjZ6sNc
-	 H9o804sxHNiYAyvJ0BDj7VO0uXqj24tiXhiRWaIV9OGDmUxzSkbZUX0N0kQOkgSgykg==
+	t=1798742649;
+	b=ONXw+gpoFK1vdSgualj8r4isn0f1iU+DSxTgBXpt/rcGziCh0VBxkaoSOIgWIWubY/fW
+	 UStGbhQw26+veOHTzUNMWTlQpqczx6RmCHURBGa8L0W/tTF6Y23X2B2xH9nYxB/w3fVjq
+	 YtZGGGeKWzgycI2+brfciJ9+QuWJzP5dFTjNV1Lo/F25znhIYs8C2cDjSZtcSr5DFNFxL
+	 O7Y9cH1KALCKyvjRYPe6E0TM6QKQAjOduQIjRLmks5IR/PU2bLArJkpKcSkFLOcxsW1Ua
+	 2xi5622fzOUgpajMi/Kg2itvfcigr+P8Y0JGpOsNBwubY+ZI+Tch4S0C7UREhO9cSuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742649;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=okWzniKcea269N530vKAlCOyy54wEgXcF55nZZgQNfw=;
-	b=Sn1JEB09h6Bz3nWS/T7imR3RZSYEL3kyB7vMwbuHB8mcRfV+lrP2mWQ5o1TXpTcxkpyJ
-	 hCQE1g62xJhssqdlcR5Hjx6VQ1t+MszPSTWidKGgqkaLuH2XmMoxyU2wCmWDf2GSd0Yhc
-	 dUXQ/YZzIw+ShYYf1+ZuVyNvdVgDLYhz/BVldGu5Q5ZlwikT3hJqd+qAuufGl8wj3jEcH
-	 tTqcc5VrctdfzytVKAljzoNu2Ts7lV2u8McNTVWjlCPpI+kDV0PRlNc8BdtO35Ns9GrqU
-	 vgoYK5I5beeurjbqwjLZSoruZAx4eDARpgpA1D1CqAiRGuXkjIZ/rnLJ+enQ1DVjChA==
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=PiSADiWXHiOAu55dS7n8wZB2ximI9M78IcsgatLrf0Y=;
+	b=bL92c7BvF20nMaY4zz1266IWKHeUwPUWHCOulINAL9GRGWBkp6lrFKbt/4InuFUGyApT
+	 9qQTWEGjQbP1Vg87WGkSicb4X+5U8gUyZJE/PXgkL9jXqZlHSuju7hPlk4/aJpuuVpEyj
+	 0qp5anDcK70EHTcVfW7t3aJmKWZhREKAm9N0XiG5sh8euYQzc+++suQsaNg5mrxFQTHwY
+	 JliF+84xCl0YYe/IBzLeA1Ss+vfRShIcS1QcQVeiRdukM3txlAK6kihcNWqrbo2RhPCPq
+	 y56KNpEYxggrgO1jG2u/P8cgMoDk5WY8BdgijOFTeI+Kb/w8IoW1u8St+cLwuIw3TuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flaviutamas.com;
 	spf=pass smtp.mailfrom=flaviutamas.com;
-	dkim=pass header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=rsRzXryO;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b="vZj+aRo/";
+	dkim=pass header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=w9TMDx5t;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=GmC5LSBs;
 	arc=none smtp.remote-ip=167.104.49.167
 Received: from sendmail-50.purelymail.com (sendmail-50.purelymail.com [167.104.49.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DEF606A31F
-	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 18:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DEF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D78606A689
+	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 18:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D78606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flaviutamas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flaviutamas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=rsRzXryO;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=vZj+aRo/
-DKIM-Signature: a=rsa-sha256; b=rsRzXryOLSB0rkOR3JRqvPpJM43fYOgveE25ZEZfOhm0IYX0QeNkYBGPYy1qQzfc9Q3y88RVEtGGok3GyXoA/VF04E38u96y1S+2LmypaVuMrXIxuh0ftkAq8X8jDBTT2YlwdBnKTyVlJBfbQJ/S+Ft9xApS2Cb7JE7HQsbHyetmXWGARPwNMGHXbH8jpK1AjIqlkY8rvCOcRkoVHjgmqrQd5JEyIG6Sjhe4LgK0Vw2IrlsndHy/6LuOAixFN2sVFUzBSv6N+I2Pmk+mjWzt/sGoUZGAORg4tfy6eN+5BNfhWxfV7jAIjOooJkiTpWEW4eVBFLzUBF8uGpsaDubUwg==; s=purelymail2; c=relaxed/simple; d=flaviutamas.com; v=1; bh=5RBwgfh8NYBXoXIWGQKPpbqnIzTzgfR1RD5+Ai691FE=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=vZj+aRo/mukmSQEuXqI7o8SWNnBT0uHOp0e2V/xzSjjaCg6luYQ2poTsnswTIu3gDLLAAxIPPGbsRYL05ANQgFtkBXhQVYLh99do3kUHNTO3szvDXVX2ikv9of8VQvBUDMVnZZPekEaaOGg8afEYgIhHSV1HR1nZv+6Mwo+wsp8+52rU7FGjw3RF0dB9+rE8kHixcGK53iotMZYjTh6xDPRT5ntIxgfg0O/HmQ5czvOTKoRrWySdEXQvfPxL+Pk28MBOgAOjIFJ6NHU5tcEgXq32Nk70tKKTQdVmYLAkRKMXQO32Lf9Nqc3XfsPz95vhD/TQ+y5h0bKLd4mWEgUeXw==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=5RBwgfh8NYBXoXIWGQKPpbqnIzTzgfR1RD5+Ai691FE=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=w9TMDx5t;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=GmC5LSBs
+DKIM-Signature: a=rsa-sha256; b=w9TMDx5tgxKF7PUMb4HWYD0GtkFSmB9mBrGlsHgKuriz2z0yMCOM9uCFzEpRdawX/E2Zs3eQ+JtBEiZnmdvY1r+dFpy4bYuJZOo14dhAZs85cTVujxG5MwA6H8aFuxMYXIWoIQpB3WYXEjs3wwW68N5IacIJFPHl/s5rCvgspcx7rPcMFwiONW3YdixMsb1iZCxdO0JTpnLAZC4uFotZnbCrBHRMerfoTHW/7TdEs1gMASbhu/rLe73nNHwBMYF7yCPhD1q9lJUAaqkSfm2YpcPgsrlGMV/liM8AD/8sToHn7qc87hFMUITc8UM8SfMngrL2OEpcs/pvCeKa8KhZ+A==; s=purelymail2; c=relaxed/simple; d=flaviutamas.com; v=1; bh=FjsG+YHbCGajVpG2vBtGlHztriUM4+wULurjOFTgKk8=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=GmC5LSBszG67FrLDEFDHPwlEcA1K0wX62C2qK2wLmAMyD2F8aHAszULF/3aBCztLJrJ6SDBGUntNyg1AGP2QpF+fQFoEIkDoUvY2uzdm/NzD6djrwaePjJaGUcAshGKP7hWqdIV3sy+CXBztVMjirHciXGcb2cxDkUQlmZdV5fhtEZ7Fd/gGJsAHrsCSEXTIQRRkpeaAxbVZe68RhsCsqn24mmvsyIRepsWVdyQWazQ/93qKtkMJqXbNDe5sn8AFu9uoPlSli495iHED2nc7V1EUzih/xkm6Jc/Er4VoUFBdLsKi6N1fMs/gk9dMYXr4MxkicqW0wanaPvKftqAhNg==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=FjsG+YHbCGajVpG2vBtGlHztriUM4+wULurjOFTgKk8=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 10499:2367:null:purelymail
 X-Pm-Original-To: linux-btrfs@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
@@ -49,12 +49,10 @@ To: David Sterba <dsterba@suse.com>
 Cc: Flaviu Tamas <me@flaviutamas.com>,
 	Chris Mason <mason@kernel.org>,
 	linux-btrfs@vger.kernel.org
-Subject: [PATCH 1/4] btrfs: use rb_find() in is_shared_data_backref()
-Date: Thu, 31 Dec 2026 13:42:50 -0500
-Message-ID: <20261231184320.404973-2-me@flaviutamas.com>
+Subject: [PATCH 0/4] btrfs: batch indirect data refs per inode
+Date: Thu, 31 Dec 2026 13:42:49 -0500
+Message-ID: <20261231184320.404973-1-me@flaviutamas.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231184320.404973-1-me@flaviutamas.com>
-References: <20261231184320.404973-1-me@flaviutamas.com>
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -68,70 +66,34 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-Replace the open-coded rbtree lookup loop in is_shared_data_backref()
-with rb_find() using a prelim_ref_find_cmp() comparator matching the
-descending order of prelim_ref_rb_add_cmp(). Switch the return type to
-bool and mark the preftrees parameter const.
+I had noticed that my bees de-duplicating process seemed to be stalled
+and constantly running and it turned out that the deduplication process
+was running at a throughput of ~1.2 MiB/s because 90%+ of the CPU time
+was being spent in add_all_parents(), which is O(N), and is called again
+O(N) times for an overall O(N^2). The issues seemed to be centered
+around VM disk images and build artifacts.
 
-No functional change.
+With this patchset, replaying a set of logical addresses captured from
+bees through LOGICAL_INO_V2 improved from 38.5s to 9.1s (4.2x).
+I've also included some microbenchmarks of this part of the code, which
+show performance is either much better or steady:
+https://github.com/flaviut/btrfs-backref-benchmark
 
-Assisted-by: Gemini Neon, OpenAI GPT-6.3 Astra
-Signed-off-by: Flaviu Tamas <me@flaviutamas.com>
----
- fs/btrfs/backref.c | 31 +++++++++++--------------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+Note: this was done with heavy AI assistance. I understand what the code
+is doing and what's going on here, but I am also new to BTRFS and
+filesystems in general, so extra scrutiny is welcome.
 
-diff --git a/fs/btrfs/backref.c b/fs/btrfs/backref.c
-index 4ab79bd7c5ca..feccfb413630 100644
---- a/fs/btrfs/backref.c
-+++ b/fs/btrfs/backref.c
-@@ -439,29 +439,20 @@ static int add_indirect_ref(const struct btrfs_fs_inf=
-o *fs_info,
- =09=09=09      wanted_disk_byte, count, sc, gfp_mask);
- }
-=20
--static int is_shared_data_backref(struct preftrees *preftrees, u64 bytenr)
-+static int prelim_ref_find_cmp(const void *key, const struct rb_node *node=
-)
- {
--=09struct rb_node **p =3D &preftrees->direct.root.rb_root.rb_node;
--=09struct rb_node *parent =3D NULL;
--=09struct prelim_ref *ref =3D NULL;
--=09struct prelim_ref target =3D {};
--=09int result;
--
--=09target.parent =3D bytenr;
-+=09/*
-+=09 * Matches prelim_ref_rb_add_cmp(), which passes the existing node
-+=09 * first to prelim_ref_compare() (storing the tree in descending order)=
-.
-+=09 */
-+=09return prelim_ref_compare(rb_entry(node, struct prelim_ref, rbnode), ke=
-y);
-+}
-=20
--=09while (*p) {
--=09=09parent =3D *p;
--=09=09ref =3D rb_entry(parent, struct prelim_ref, rbnode);
--=09=09result =3D prelim_ref_compare(ref, &target);
-+static bool is_shared_data_backref(const struct preftrees *preftrees, u64 =
-bytenr)
-+{
-+=09const struct prelim_ref target =3D { .parent =3D bytenr };
-=20
--=09=09if (result < 0)
--=09=09=09p =3D &(*p)->rb_left;
--=09=09else if (result > 0)
--=09=09=09p =3D &(*p)->rb_right;
--=09=09else
--=09=09=09return 1;
--=09}
--=09return 0;
-+=09return rb_find(&target, &preftrees->direct.root.rb_root, prelim_ref_fin=
-d_cmp);
- }
-=20
- static int add_all_parents(struct btrfs_backref_walk_ctx *ctx,
+Flaviu Tamas (4):
+      btrfs: use rb_find() in is_shared_data_backref()
+      btrfs: walk leaves directly in add_all_parents()
+      btrfs: record resolved indirect refs without a parent ulist
+      btrfs: batch indirect data refs per inode
+
+ fs/btrfs/backref.c | 528 ++++++++++++++++++++++++---------------------
+ 1 file changed, 287 insertions(+), 241 deletions(-)
+
+
+base-commit: 1dde469a00192a3331d783f5101a427a7add71b2
 --=20
 2.56.1
 

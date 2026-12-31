@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742651;
-	b=O2/8df/TvdvhN5J+xnvHykMsMPgKr/060QszYsUEfm3PjiN3f/Q7HGg31qeY8bvohLQg
-	 OatcCXEAGY4Moh/Mu1Ag6MHqPerSzJBSM9WfY6ql++FYKEerxscg5gvZBXz/dYiiL6O44
-	 6jtezi7Dw4/oYc1Sf+jwcW+2sWUI2dz/KFbHELHcBsc9oX6PEj9MCRN/Bd2BQ7hOffEvg
-	 wfO7Xb33cgzXZG3dSj4u20ScftT+bgy419INlenBc0gLGK5He0ctVkX9D0RX/xtMh6Eps
-	 AOZVGZx4/CKGAD/NX15YlP2UOi1j5+AjRa+TnrYosnYOTUFFrDUfHTc8RZQGCfH5pNQ==
+	t=1798749236;
+	b=wlmoM5I6st9n0/98HH1fqEvsmn9Vo5HvuKPIT8EylcfCixmosv33xXbDimrT0lFlzRuA
+	 ITB+jhp5wBht/p3KLQ1pvNXNH/KEk+vih9t1jV3FQ4p0GOI+QWVqBiLxFI975xFkVwq/d
+	 bRIea1LK+CbhT1hFmKyPqZajIJhS8vf/eRQsanMMGj+dREEasicDimKaLX15dGzNJ+I4f
+	 NhS1kC0lxhhoLAnTIsKXGq/l73eV5VOIe7aOf0519acOoikWZFKFaKyUCOEa18asXztYd
+	 07B6QpLba40+U6/NkK9/9agEgKkB4CPNw6LQfOwnMur+3Cvxi2sqIgGq5DzPJZqwStw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742651;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=lQ5AG13pzXoi8KQ9K/LCz6h//jB5+gAS8KtO8oZb93k=;
-	b=dD0SRu3mT6NWvj9r4cpUsdBSG/imrfryUSZWsLUBArlFZNDjBXY5W/TV05eAAaozJ2Jx
-	 CehauYtI1uBVydlEKELRCmai4jGoZLcIonwQOehD/9XFRtrt6XopnzzfMCwZj4k9LJ9jm
-	 swmZTDtUh/GfbFu4E6f3DPlNnGHWBshvCTGu1H0Fi+YyAVH8OxxKWj2kMNtDt3jZznTih
-	 rSWJ2NIXtpmRkf5ZhD8fhwoSiHpsJpWoup4WnRySXMneRiIzabmGYxP3cdV6HL0+iB9+t
-	 TD1Xf7k/vYHiH2oz2raYgJDl/KGs71YpQel7JDCWXdcPJE8GVs1y6PJKbP80ZZMQVsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749236;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=KoFaQACLltfvMDSX9aREwQX15AT6hE23CqqtFzb1l8A=;
+	b=xC9FdH8jVqcDTu9UArmwnHbnlq3ps2QIxo8EHPq1YPVCyeo12KwdICOdhfqCFemHsays
+	 UqdK+f4tTlLqrRzBv5L/LEsrOVPimpZ3VHX3iJTQTYyJBY0sNEURiqvLl4pluG7v6wvC7
+	 4pWrHdcIQ9j3K6mdyXLAPNNa3iOheXXKT+6nCzdv9fRegmHNl0GS2H4JVmkCB4yrVLHQ7
+	 pb3tGLwovvGHmxXZxyx8lkhJ+EcH/wUAyhhcdIj4h4qOTE0OOxxbSstY+CsJXn2PF02Q+
+	 c8BRELibAWCpc3gI1+Unz1rlFP9ATU+zk24lVO4iFXkru+Qv5z+Irkz4BvLKf9S1wNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flaviutamas.com;
-	spf=pass smtp.mailfrom=flaviutamas.com;
-	dkim=pass header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=IRqjEM6w;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=o6wf3svw;
-	arc=none smtp.remote-ip=167.104.49.38
-Received: from sendmail-10.purelymail.com (sendmail-10.purelymail.com [167.104.49.38])
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=IDoIKdJo;
+	arc=none smtp.remote-ip=212.227.17.20
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22982606A68C
-	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 18:44:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22982606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flaviutamas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flaviutamas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAD3606A31F
+	for <linux-btrfs@vger.kernel.org>; Thu, 31 Dec 2026 20:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AAD3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail2 header.b=IRqjEM6w;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=o6wf3svw
-DKIM-Signature: a=rsa-sha256; b=IRqjEM6whpTh5euDjTGwnE5wFErMKF+1HVIubYI6JqJEbgjfHlSUeUv4sIFnCmyeBb2NzmgqD6HxtEB8RN+IJIaoi8vVBLHfCED3Q6RKnHRdC6zKQwD+iLgdnsZNZrzQU1GwCc2YqJnK8NrK8LAyHkUI+F9/e6j6vPrUqxJ2cCzQJHdM18tqLli3Mt+hLzRhVAjMVLEetK3pQ1ujW4gxehaZgVbGWzh8mGFViCDpaN9zMUshNyiR/nZCdqRUCbYdWlo4WO3XGZjKlwslCnA7I85g0KU9P0RWqq7PA56a4GoxlIs+NbB6TPytxA5Bf2m+3Wq/DSYl6dkDj6fk1OiRDg==; s=purelymail2; c=relaxed/simple; d=flaviutamas.com; v=1; bh=qfDmMFLU0bXTMBw0g7SETtIUQnSWXYt+nyj5OoSOiBg=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=o6wf3svwyTpCFgEX+bmCqNiS7IZRWGzWNIa1mhwRTf1/fohOwAY0iwxLQKY5epZ/MIdqn9WOSWpZQaRjdM8TbO094iB8fTMroxadtxRqwftVhjwuRHeb3DQ+GC6Ddej2NgZQ8c7vonfEdPuf9dL8ncYj2TTdzF06+NfFQgf5ym+8cpgj5d+xE8N2ENrZ1sgrQd8BAHhUwd2dwCs29EKCZ2lGteFewqR6GnPOh6Tq3rcyH2v5/0XONGgQfSaCYhgwJ+Sj2Qa4xzp4iMY2RHXw5/ko5cxWG93mcrAhZb4q+swHXkiPzyzG8g7Ahb2yaqQWHPZjEz/nZfyo3LEGPClHGg==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=qfDmMFLU0bXTMBw0g7SETtIUQnSWXYt+nyj5OoSOiBg=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 10499:2367:null:purelymail
-X-Pm-Original-To: linux-btrfs@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2022306166;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 31 Dec 2026 18:43:49 +0000 (UTC)
-From: Flaviu Tamas <me@flaviutamas.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Flaviu Tamas <me@flaviutamas.com>,
-	Chris Mason <mason@kernel.org>,
-	linux-btrfs@vger.kernel.org
-Subject: [PATCH 4/4] btrfs: batch indirect data refs per inode
-Date: Thu, 31 Dec 2026 13:42:53 -0500
-Message-ID: <20261231184320.404973-5-me@flaviutamas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231184320.404973-1-me@flaviutamas.com>
-References: <20261231184320.404973-1-me@flaviutamas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=IDoIKdJo
+DKIM2-Signature:  i=1; m=1; t=1798749233;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGxpbnV4LWJ0cmZzQHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:icVX+JgAYPgm2+HvnJCID1UOonCJ
+   YjD6fVfc3rxM5moBmiYUmBOaZ5vzrgYzDNWY8/upWlpE/1V8jT45zf87AX475TuZqhXPFuzmwop
+   gZ7TKuC5bGFiJDzjyvReMKNeotP9AyJmCkSrCWr9N4JJq75eKfDHPBRIbtgeSvHRlev7cklJsKW
+   nhIp8JKegxVMN3QaVui3tqrtOOEurqyMN7UvlNVQJZ3DADXaAmStlWVPHOOGYivvqYgSxwWNrMp
+   vsRUli4hnpPZ5wrwPqDm4v05upnExC44u96Cewjb+FzXEZ/gRgxmOl2nq05XsQIXOB6yH7oOueH
+   ka+joahSGtyFvw==;
+Message-Instance:  m=1;
+ h=sha256:
+   70hjMBW7PII/nC7iuqI6UxL5Z9WE/CV2WjeqChDxeQs=:
+   5AdndExHocugNssF8V/v1zlj0rvHvaGPiwS7FZghLjw=,
+  sha512:
+   QMR6phKoZ6qpUvOaUwDB4gev34XVZRazFyUwfbK5tjxLT6OTOUa+BoIXhA/+51LfU+GDSPvhqkXzsP7qzweGKQ==:
+   /scsDI54Ow//sJP+8T8JLy0n3GtcsVk3x3L9s/Oxx5liQGaNPW/fCW4roCDjRPSkLTBjMbk4G/kGiIUhiA4iYw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1798749233; x=1799354033; i=quwenruo.btrfs@gmx.com;
+	bh=KoFaQACLltfvMDSX9aREwQX15AT6hE23CqqtFzb1l8A=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=IDoIKdJoJRjEy7U2nMC1kv41L/oXRQKQL1acrYpmkTqkIL26bGsEcjArK4fUEMAU
+	 ieWskCxx8sHB793CzYY5woTOErvxIdq4HkIueUfC3i6mSFDGFgRid67P7faGSre3d
+	 EO4lpwdf3fCQhHBCkOCTEQOrLOF7eZqhz2HmzKv10kzE6jdXlJBdxKRUUce41gdjp
+	 A7DLxIAcpp/Cns0fnW9K8nhT5CY44bXZdbVxC2qmGMsM2vTZ3X8dGRBOxgpoHFDfd
+	 8unvjJbNPZxWtWjITpUkU7otujBBBXNOx/KFyglobaR/TE0w8TVcsHmCIs+RieAT7
+	 GibzYlgk0syGhGkepA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1M9Fnj-1xdZgN3nh1-00DIAd; Thu, 31
+ Dec 2026 21:33:53 +0100
+Message-ID: <d55bcaa1-a3b4-4d7d-8773-c0021b4b4376@gmx.com>
+Date: Fri, 1 Jan 2027 07:03:50 +1030
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -64,425 +81,207 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] btrfs: fix lost fsync data after a missed
+ superblock update
+To: Miroslav Cimerman <mc@raidlab.org>
+Cc: linux-btrfs <linux-btrfs@vger.kernel.org>
+References: <20261229125517.90320-1-mc@raidlab.org>
+ <26440f8f-415f-4842-8b91-8ad548227d85@gmx.com>
+ <r8S6AX8OOI-gzHsydA3x7DlIOyNrwwlGXv61IwGqz0eqcwRxFemXwQK6qHTe6vn1Tn-X9kTm7aIPnokyRnjtIM_HD3bCQywAdRyzNu6Fdig=@raidlab.org>
+ <4da7ac40-1432-4ee9-9cb0-84590ddf8bca@gmx.com>
+ <35198340-6ded-437d-8b19-2c4617ee1500@gmx.com>
+ <YnhpSl0h0QVtgQojiGu9HEgXO6d1CTdBW7NF06Dl-YE0s6GLSyVTH9u-vkxBwqzjwS5BixdrCUkiutaV-ZuYPO4U_v1RxwTCJG1vc--ikiE=@raidlab.org>
+Content-Language: en-US
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <YnhpSl0h0QVtgQojiGu9HEgXO6d1CTdBW7NF06Dl-YE0s6GLSyVTH9u-vkxBwqzjwS5BixdrCUkiutaV-ZuYPO4U_v1RxwTCJG1vc--ikiE=@raidlab.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+X-Provags-ID: V03:K1:md/pl0tOUlgE4N4A3j4MXW7i/hrm5PZHp2zImxMUr5gJIw3b2Hr
+ 4a2m107xEwXyAJe5TXwxPjgaqciuzy1LIRwXNv6JYIlWtYuI+sj/SZ7b5qmw2/4xgD9GZar
+ U+7Q71xxq0fgidVIclsZ5nrkIknEtNdIAH/ccOIcFlw/327MVEp8895bCpI6r6OcpHi75EN
+ N58PBmV8k92umWNvX5htQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:CkdDHQP7I5E=;gyuucLR52uifEEldWU9A1OIgpfe
+ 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
+ g6R5FWZ7bmXlJDNIRyTGzJNP
 
-Resolving indirect data refs one at a time can repeatedly scan the
-same file extent items. A clone with a file offset below its data
-offset produces a wrapped backref offset, forcing a search from zero.
-Even non-wrapped offsets can lead to overlapping scans when cloning
-slices of a large extent. Both cases can take quadratic time.
 
-Group positive refs for the same root and inode in a temporary rbtree.
-Walk the file extent items once, looking up each matching extent by
-file offset minus data offset. This difference cannot exceed the file
-offset unless it wrapped, so the smallest outstanding offset gives a
-lower bound for the next search whenever no wrapped refs remain. Skip
-gaps within a leaf by binary search and across leaves by tree search.
-Resolve metadata and negative delayed refs separately.
 
-In a KVM guest, warm LOGICAL_INO_V2 queries over 25,000 wrapped clones
-went from 8,400 ms to 9.2 ms, and over 10,000 overlapping non-wrapped
-clones from 1,300 ms to 3.6 ms.
-All 37 benchmark cases returned the expected inode, offset and root
-triples. Also tested Btrfs selftests with 4K to 64K nodes and debug
-builds with split singleton refs and randomized mixed offsets.
+=E5=9C=A8 2026/12/31 23:22, Miroslav Cimerman =E5=86=99=E9=81=93:
+> Hi Qu,
+>=20
+> Qu Wenruo <quwenruo.btrfs@gmx.com> wrote:
+>=20
+>> Sorry, but your previous example inspired me on another situation:
+>>
+>>                 Disk 1                     Disk 2
+>> write sb     Gen 42 log tree X       Gen 42 log tree 0 (write failed)
+>>
+>> Then we fallback to full transaction with your patches.
+>> But the power got lost before the next transaction even submit any supe=
+r
+>> block writes.
+>=20
+> Just to prevent any misunderstanding, do you mean this situation?
+>=20
+> 		disk1			disk2
+> commit 42	gen 42, log 0		gen 42, log 0
+> fsync A		gen 42, log A		write FAILS
+> commit starts
+> power cut
+> 		gen 42, log A		gen 42, log 0
+>=20
+>> Then I think we're back to the same old problem.
+>> Disk 1 has the log tree but disk 2 doesn't.
+>=20
+> This is not a problem, the fsync has not yet returned to the user, so
+> he was not promised that data saved in log A are safe. Either disk can
+> be picked at the next mount.
 
-Assisted-by: Gemini Neon, OpenAI GPT-6.3 Astra
-Link: https://github.com/flaviut/btrfs-backref-benchmark
-Signed-off-by: Flaviu Tamas <me@flaviutamas.com>
----
- fs/btrfs/backref.c | 263 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 186 insertions(+), 77 deletions(-)
+OK, that makes sense.
 
-diff --git a/fs/btrfs/backref.c b/fs/btrfs/backref.c
-index 420e63f9e5be..c05febd05ff2 100644
---- a/fs/btrfs/backref.c
-+++ b/fs/btrfs/backref.c
-@@ -5,6 +5,7 @@
-=20
- #include <linux/mm.h>
- #include <linux/rbtree.h>
-+#include <linux/sort.h>
- #include <trace/events/btrfs.h>
- #include "ctree.h"
- #include "disk-io.h"
-@@ -455,6 +456,113 @@ static bool is_shared_data_backref(const struct preft=
-rees *preftrees, u64 bytenr
- =09return rb_find(&target, &preftrees->direct.root.rb_root, prelim_ref_fin=
-d_cmp);
- }
-=20
-+/*
-+ * A backref stores file offset minus data offset, so it is a lower bound =
-on
-+ * the file offset unless the subtraction wrapped. The tree is ordered by
-+ * descending offset: wrapped refs come first, the smallest offset last.
-+ */
-+static u64 data_ref_search_offset(const struct preftree *refs)
-+{
-+=09const struct prelim_ref *ref;
-+
-+=09ASSERT(refs->count > 0, "refs->count=3D%u", refs->count);
-+=09ref =3D rb_entry(rb_first_cached(&refs->root), struct prelim_ref, rbnod=
-e);
-+
-+=09/*
-+=09 * We can often find data backrefs with an offset that is too large
-+=09 * (>=3D LLONG_MAX, maximum allowed file offset) due to underflows when
-+=09 * subtracting a file's offset with the data offset of its
-+=09 * corresponding extent data item. This can happen for example in the
-+=09 * clone ioctl.
-+=09 *
-+=09 * So if we detect such case we set the search key's offset to zero to
-+=09 * make sure we will find the matching file extent item at
-+=09 * add_all_parents(), otherwise we will miss it because the offset
-+=09 * taken form the backref is much larger then the offset of the file
-+=09 * extent item. This can make us scan a very large number of file
-+=09 * extent items, but at least it will not make us miss any.
-+=09 *
-+=09 * This is an ugly workaround for a behaviour that should have never
-+=09 * existed, but it does and a fix for the clone ioctl would touch a lot
-+=09 * of places, cause backwards incompatibility and would not fix the
-+=09 * problem for extents cloned with older kernels.
-+=09 */
-+=09if (ref->key_for_search.offset >=3D LLONG_MAX)
-+=09=09return 0;
-+
-+=09ref =3D rb_entry(rb_last(&refs->root.rb_root), struct prelim_ref, rbnod=
-e);
-+=09return ref->key_for_search.offset;
-+}
-+
-+/*
-+ * All refs in this tree have the same root and inode and distinct offsets=
-.
-+ * Ignore the parent, which changes as we find matching leaves.
-+ */
-+static int data_ref_cmp(const void *key, const struct rb_node *node)
-+{
-+=09const struct prelim_ref *ref =3D rb_entry(node, struct prelim_ref, rbno=
-de);
-+=09const u64 offset =3D *(const u64 *)key;
-+
-+=09return cmp_int(ref->key_for_search.offset, offset);
-+}
-+
-+static void move_ref(struct preftree *src, struct preftree *dst,
-+=09=09     struct prelim_ref *ref)
-+{
-+=09struct rb_node *exist;
-+
-+=09rb_erase_cached(&ref->rbnode, &src->root);
-+=09src->count--;
-+=09exist =3D rb_find_add_cached(&ref->rbnode, &dst->root, prelim_ref_rb_ad=
-d_cmp);
-+=09ASSERT(!exist, "root_id=3D%llu objectid=3D%llu offset=3D%llu",
-+=09       ref->root_id, ref->key_for_search.objectid,
-+=09       ref->key_for_search.offset);
-+=09dst->count++;
-+}
-+
-+/* Data refs for the same root and inode are contiguous in the indirect tr=
-ee. */
-+static void collect_refs(struct preftree *indirect, struct preftree *refs,
-+=09=09=09 struct prelim_ref *first)
-+{
-+=09struct rb_node *node =3D rb_next(&first->rbnode);
-+
-+=09move_ref(indirect, refs, first);
-+=09/* Resolve metadata and delayed drops individually. */
-+=09if (first->level || first->count < 0 ||
-+=09    first->key_for_search.type !=3D BTRFS_EXTENT_DATA_KEY)
-+=09=09return;
-+
-+=09while (node) {
-+=09=09struct prelim_ref *ref =3D rb_entry(node, struct prelim_ref, rbnode)=
-;
-+
-+=09=09if (ref->level || ref->root_id !=3D first->root_id ||
-+=09=09    ref->key_for_search.type !=3D BTRFS_EXTENT_DATA_KEY ||
-+=09=09    ref->key_for_search.objectid !=3D first->key_for_search.objectid=
+Thanks for the explanation.
+Qu
+
+>=20
+> If there was an earlier fsync that did return, both superblocks will
+> have log trees with its fsynced data.
+>=20
+>> I have no clear idea to fix this, as long as we do not have a
+>> sub-transaction id just for log tree, there seems to be no way to
+>> properly handle it.
+>>
+>> Or did I miss something again?
+>=20
+> As said above, I think this case does not need to be handled because
+> fsync has not promised anything yet. Or maybe I am missing something? :-=
 )
-+=09=09=09break;
-+
-+=09=09cond_resched();
-+=09=09node =3D rb_next(node);
-+=09=09if (ref->count > 0 && !ref->parent)
-+=09=09=09move_ref(indirect, refs, ref);
-+=09}
-+}
-+
-+static void drain_ref_tree(const struct btrfs_fs_info *fs_info,
-+=09=09=09   struct preftree *src, struct preftree *dst)
-+{
-+=09struct rb_node *rnode;
-+
-+=09while ((rnode =3D rb_first_cached(&src->root))) {
-+=09=09struct prelim_ref *ref =3D rb_entry(rnode, struct prelim_ref,
-+=09=09=09=09=09=09  rbnode);
-+
-+=09=09rb_erase_cached(rnode, &src->root);
-+=09=09src->count--;
-+=09=09prelim_ref_insert(fs_info, dst, ref, NULL);
-+=09=09cond_resched();
-+=09}
-+}
-+
- /* Split a ref only when its file extent items span multiple leaves. */
- static int record_data_ref(struct btrfs_backref_walk_ctx *ctx,
- =09=09=09   struct preftree *direct, struct prelim_ref *ref,
-@@ -498,9 +606,11 @@ static int record_data_ref(struct btrfs_backref_walk_c=
-tx *ctx,
- =09return 0;
- }
-=20
-+/* Return 1 if the next possible match requires a new tree search. */
- static int add_all_parents(struct btrfs_backref_walk_ctx *ctx,
- =09=09=09   struct btrfs_root *root, struct btrfs_path *path,
--=09=09=09   struct preftrees *preftrees, struct prelim_ref *ref)
-+=09=09=09   struct preftrees *preftrees, struct preftree *refs,
-+=09=09=09   struct btrfs_key *search_key)
- {
- =09const u64 time_seq =3D ctx->time_seq =3D=3D BTRFS_SEQ_LAST ? 0 : ctx->t=
-ime_seq;
- =09const u64 root_id =3D btrfs_root_id(root);
-@@ -515,10 +625,12 @@ static int add_all_parents(struct btrfs_backref_walk_=
-ctx *ctx,
- =09=09cond_resched();
- =09=09while (slot < nritems) {
- =09=09=09struct btrfs_file_extent_item *fi;
-+=09=09=09struct prelim_ref *ref;
-+=09=09=09struct rb_node *node;
- =09=09=09u64 offset;
-=20
- =09=09=09btrfs_item_key_to_cpu(eb, &key, slot);
--=09=09=09if (key.objectid !=3D ref->key_for_search.objectid ||
-+=09=09=09if (key.objectid !=3D search_key->objectid ||
- =09=09=09    key.type !=3D BTRFS_EXTENT_DATA_KEY)
- =09=09=09=09return 0;
-=20
-@@ -539,16 +651,38 @@ static int add_all_parents(struct btrfs_backref_walk_=
-ctx *ctx,
- =09=09=09=09continue;
-=20
- =09=09=09offset =3D key.offset - btrfs_file_extent_offset(eb, fi);
--=09=09=09if (offset !=3D ref->key_for_search.offset)
-+=09=09=09node =3D rb_find(&offset, &refs->root.rb_root, data_ref_cmp);
-+=09=09=09if (!node)
- =09=09=09=09continue;
--
-+=09=09=09ref =3D rb_entry(node, struct prelim_ref, rbnode);
- =09=09=09ret =3D record_data_ref(ctx, &preftrees->direct, ref, eb, &key, f=
-i);
- =09=09=09if (ret)
- =09=09=09=09return ret;
-=20
- =09=09=09/* Count filtered items too, but never consume a delayed drop. */
--=09=09=09if (ref->count > 0 && !--ref->count)
-+=09=09=09if (ref->count < 0 || --ref->count)
-+=09=09=09=09continue;
-+
-+=09=09=09rb_erase_cached(node, &refs->root);
-+=09=09=09refs->count--;
-+=09=09=09if (ref->parent) {
-+=09=09=09=09ref->count =3D 1;
-+=09=09=09=09prelim_ref_insert(ctx->fs_info, &preftrees->direct, ref, NULL)=
-;
-+=09=09=09} else {
-+=09=09=09=09free_pref(ref);
-+=09=09=09}
-+=09=09=09if (!refs->count)
- =09=09=09=09return 0;
-+
-+=09=09=09search_key->offset =3D data_ref_search_offset(refs);
-+=09=09=09if (search_key->offset <=3D key.offset)
-+=09=09=09=09continue;
-+=09=09=09btrfs_item_key_to_cpu(eb, &key, nritems - 1);
-+=09=09=09if (btrfs_comp_cpu_keys(&key, search_key) < 0)
-+=09=09=09=09return 1;
-+=09=09=09ret =3D btrfs_bin_search(eb, slot, search_key, &slot);
-+=09=09=09if (unlikely(ret < 0))
-+=09=09=09=09return ret;
- =09=09}
-=20
- =09=09ret =3D btrfs_next_old_leaf(root, path, time_seq);
-@@ -564,14 +698,15 @@ static int add_all_parents(struct btrfs_backref_walk_=
-ctx *ctx,
- static int resolve_indirect_ref(struct btrfs_backref_walk_ctx *ctx,
- =09=09=09=09struct btrfs_path *path,
- =09=09=09=09struct preftrees *preftrees,
--=09=09=09=09struct prelim_ref *ref)
-+=09=09=09=09struct preftree *refs)
- {
-+=09struct prelim_ref *ref =3D rb_entry(rb_first_cached(&refs->root),
-+=09=09=09=09=09  struct prelim_ref, rbnode);
- =09struct btrfs_root *root;
- =09struct extent_buffer *eb;
- =09int ret =3D 0;
- =09int root_level;
- =09const int level =3D ref->level;
--=09int parent_level =3D level;
- =09struct btrfs_key search_key =3D ref->key_for_search;
-=20
- =09/*
-@@ -612,58 +747,48 @@ static int resolve_indirect_ref(struct btrfs_backref_=
-walk_ctx *ctx,
- =09if (root_level + 1 =3D=3D level)
- =09=09goto out;
-=20
--=09/*
--=09 * We can often find data backrefs with an offset that is too large
--=09 * (>=3D LLONG_MAX, maximum allowed file offset) due to underflows when
--=09 * subtracting a file's offset with the data offset of its
--=09 * corresponding extent data item. This can happen for example in the
--=09 * clone ioctl.
--=09 *
--=09 * So if we detect such case we set the search key's offset to zero to
--=09 * make sure we will find the matching file extent item at
--=09 * add_all_parents(), otherwise we will miss it because the offset
--=09 * taken form the backref is much larger then the offset of the file
--=09 * extent item. This can make us scan a very large number of file
--=09 * extent items, but at least it will not make us miss any.
--=09 *
--=09 * This is an ugly workaround for a behaviour that should have never
--=09 * existed, but it does and a fix for the clone ioctl would touch a lot
--=09 * of places, cause backwards incompatibility and would not fix the
--=09 * problem for extents cloned with older kernels.
--=09 */
--=09if (search_key.type =3D=3D BTRFS_EXTENT_DATA_KEY &&
--=09    search_key.offset >=3D LLONG_MAX)
--=09=09search_key.offset =3D 0;
--=09path->lowest_level =3D level;
--=09if (ctx->time_seq =3D=3D BTRFS_SEQ_LAST)
--=09=09ret =3D btrfs_search_slot(NULL, root, &search_key, path, 0, 0);
--=09else
--=09=09ret =3D btrfs_search_old_slot(root, &search_key, path, ctx->time_seq=
-);
-+=09if (!level)
-+=09=09search_key.offset =3D data_ref_search_offset(refs);
-=20
--=09btrfs_debug(ctx->fs_info,
--"search slot in root %llu (level %d, ref count %d) returned %d for key " B=
-TRFS_KEY_FMT,
--=09=09    ref->root_id, level, ref->count, ret,
--=09=09    BTRFS_KEY_FMT_VALUE(&ref->key_for_search));
--=09if (ret < 0)
--=09=09goto out;
-+=09while (1) {
-+=09=09int parent_level =3D level;
-=20
--=09eb =3D path->nodes[parent_level];
--=09while (!eb) {
--=09=09if (WARN_ON(!parent_level)) {
--=09=09=09ret =3D 1;
-+=09=09path->lowest_level =3D level;
-+=09=09if (ctx->time_seq =3D=3D BTRFS_SEQ_LAST)
-+=09=09=09ret =3D btrfs_search_slot(NULL, root, &search_key, path, 0, 0);
-+=09=09else
-+=09=09=09ret =3D btrfs_search_old_slot(root, &search_key, path,
-+=09=09=09=09=09=09    ctx->time_seq);
-+
-+=09=09btrfs_debug(ctx->fs_info,
-+=09=09=09    "search slot in root %llu (level %d) returned %d for key "
-+=09=09=09    BTRFS_KEY_FMT,
-+=09=09=09    btrfs_root_id(root), level, ret, BTRFS_KEY_FMT_VALUE(&search_=
-key));
-+=09=09if (ret < 0)
- =09=09=09goto out;
-+
-+=09=09eb =3D path->nodes[parent_level];
-+=09=09while (!eb) {
-+=09=09=09if (WARN_ON(!parent_level)) {
-+=09=09=09=09ret =3D 1;
-+=09=09=09=09goto out;
-+=09=09=09}
-+=09=09=09eb =3D path->nodes[--parent_level];
- =09=09}
--=09=09eb =3D path->nodes[--parent_level];
--=09}
-=20
--=09if (level) {
--=09=09if (parent_level)
--=09=09=09ref->parent =3D eb->start;
--=09=09ret =3D 0;
--=09=09goto out;
--=09}
-+=09=09if (level) {
-+=09=09=09if (parent_level)
-+=09=09=09=09ref->parent =3D eb->start;
-+=09=09=09ret =3D 0;
-+=09=09=09break;
-+=09=09}
-=20
--=09ret =3D add_all_parents(ctx, root, path, preftrees, ref);
-+=09=09ret =3D add_all_parents(ctx, root, path, preftrees, refs, &search_ke=
-y);
-+=09=09if (ret !=3D 1)
-+=09=09=09break;
-+=09=09btrfs_release_path(path);
-+=09=09cond_resched();
-+=09}
- out:
- =09btrfs_put_root(root);
- out_free:
-@@ -723,45 +848,29 @@ static int resolve_indirect_refs(struct btrfs_backref=
-_walk_ctx *ctx,
- =09 */
- =09while ((rnode =3D rb_first_cached(&preftrees->indirect.root))) {
- =09=09struct prelim_ref *ref =3D rb_entry(rnode, struct prelim_ref, rbnode=
-);
-+=09=09struct preftree refs =3D PREFTREE_INIT;
- =09=09int ret;
-=20
- =09=09cond_resched();
- =09=09if (WARN(ref->parent, "BUG: direct ref found in indirect tree"))
- =09=09=09return -EINVAL;
--
--=09=09rb_erase_cached(rnode, &preftrees->indirect.root);
--=09=09preftrees->indirect.count--;
--
- =09=09if (!ref->count) {
-+=09=09=09rb_erase_cached(rnode, &preftrees->indirect.root);
-+=09=09=09preftrees->indirect.count--;
- =09=09=09free_pref(ref);
- =09=09=09continue;
- =09=09}
-=20
--=09=09if (sc && ref->root_id !=3D btrfs_root_id(sc->root)) {
--=09=09=09free_pref(ref);
-+=09=09if (sc && ref->root_id !=3D btrfs_root_id(sc->root))
- =09=09=09return BACKREF_FOUND_SHARED;
--=09=09}
-=20
--=09=09ret =3D resolve_indirect_ref(ctx, path, preftrees, ref);
-+=09=09collect_refs(&preftrees->indirect, &refs, ref);
-+=09=09ret =3D resolve_indirect_ref(ctx, path, preftrees, &refs);
- =09=09if (ret && ret !=3D -ENOENT) {
--=09=09=09free_inode_elem_list(ref->inode_list);
--=09=09=09free_pref(ref);
-+=09=09=09prelim_release(&refs);
- =09=09=09return ret;
- =09=09}
--
--=09=09if (!ref->count) {
--=09=09=09if (!ref->parent) {
--=09=09=09=09free_pref(ref);
--=09=09=09=09continue;
--=09=09=09}
--=09=09=09ref->count =3D 1;
--=09=09}
--
--=09=09/*
--=09=09 * Now it's a direct ref, put it in the direct tree. We must
--=09=09 * do this last because the ref could be merged/freed here.
--=09=09 */
--=09=09prelim_ref_insert(ctx->fs_info, &preftrees->direct, ref, NULL);
-+=09=09drain_ref_tree(ctx->fs_info, &refs, &preftrees->direct);
- =09}
- =09return 0;
- }
---=20
-2.56.1
+>=20
+> Thanks,
+> Miroslav
 

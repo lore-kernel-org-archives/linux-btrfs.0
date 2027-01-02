@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863153;
-	b=tHHkwFf8I7U2vF0NPTLBOy0/zzAh01D1KU54pTtXUdHDkY59wcptnn9jGOyBbuzf9N5X
-	 e0LTNfib48DgsK5q5aRzEp2hwAaSEEtQLjauQ1w46SyLtUsIlWZoinxx/r9Ynkym1EPFw
-	 +2GjgrlNBWuHS21OBN0b9uQx6XjGneDdfr6hNSp+5H54ffftr+6GSIDFmlv0Y6R9En5kW
-	 A40K7aP6YpoC97PwKUN4junj8RqCy8Cd9VbwsFZqhkXKx9Dxx03Eqz+P3WW1oZ6VUUJEY
-	 P1cEs2dDjCW02LN3U/aQ4GkA600hiczCt2NEJ3HDBJP8HuAlpMl1wfbn5P0A4s4dDWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863153;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/Jplh+0ATEShmfRHOmiOBYWNA+vtelWdUud8mGxxgL4=;
-	b=aLZ1HsnpDy7QPb6yEfCF1TuwlZ1FR8GdkSRkqwKuiSaAioJbOUJFnb/QaoJ+V5BZfcwd
-	 u8UV+783HwxdvQ1+l95XFNxp+eEHOGuXokaJLdWspCIUUVWtrNXlSxto7qym2f6ABtGi0
-	 pxsOMSfYKVlpw+1EVF48WyNpzM1JE+xEMF6zLbIIaBZbyvB2JZYC0kiyajHoU0T/+7it3
-	 G9leVOegMbhiOd1ogoNiUdvE0vFDvDTIG3OIX9Oew4mxpoBYUZJJ7/qcOlBK4ie7oEQp9
-	 I283OGQVuSD7zb21pfXbagVOGEZmqebSFMkRMKtz3GHJuCGF6usc+qoE5HXlf+c/1EQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=DNHSGyMS;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864940;
+	b=w90Ck7wltiKVQo8ubaN5ag39s6/4Lj1+5nYBh64c86YtCjFYH52kQzUUTT4nz6aBz0fs
+	 eBYceDosHldT5FbhvG0YcBPfCLK3ZozojJT2iVBn/bQAeVa9g3EVTzTC3Fdr1JYndr6Mb
+	 lHJErL1K5B76pIreoj+LnLelVHKj0GHhExjkSDoV6nGScXlHdJ50T4B2aorYWDJhmeY5q
+	 4vZzLx0zp58hS25PmjoVgdlQQtqczzpY7HE2eKkA/v8dPvTqAL4DbfAKBZQKZsA5JzTyc
+	 vaNjrq8XwccN5zRtSEZNhf83aXQgIcRNqLsuddlRhZ+e4sBd1AKugYDTmIAcy3qcRtg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864940;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
+	b=BzdZPc5qznbBdZYdK5SkjH6+mtHo0xFSAX/knIWwc60Qm022isJ2dfaN+fa8M+/Cz+s1
+	 0oZeznqdnUg8Ro3OrgyIC+9NETCJ7eSOyIC4p6jWNW751OHf60CG9hJP4WOZS12hezXuV
+	 j/b9RgATmg+fkyDRa90P0QIiAqWGDU7xLaZpZzaOqqqYpCioFKQ4A0cagt0Apv51V7dLt
+	 T7CM/xmN+DwfcJ0EXRAkLa/QVl0KQhkXTp6hIH4jop2f3lkEvvv0NEbk+ga4oibLmNUc4
+	 fMhSFgcAn0mz1B7XxhwV95JNuDuadvU1jkMMh6FZ4mnffq1zzsy6LpFkppLThR4S9QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3FZdr+w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89B5606A68D
-	for <linux-btrfs@vger.kernel.org>; Sat,  2 Jan 2027 04:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89B5606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970A1606A31F;
+	Sat,  2 Jan 2027 04:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=DNHSGyMS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798863150; x=1799122350;
-	bh=/Jplh+0ATEShmfRHOmiOBYWNA+vtelWdUud8mGxxgL4=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=DNHSGyMSRtXCr+WbEkm4oqW+SSEbsfKrsu+aAf1zAGj5NYIs80I6AaHWrrzD8ZVfc
-	 AKDWNilYQSbwmsYBa+U6c4devIO7d+Dwyvi5DkZRjxuWiPBpK9Jpmw61wZJWb3GkGA
-	 LpVSW+BzlO+G8ZduSSsjrZg4EHDmdTIW+XgEpMs6RIhkveZslcjkS4J6mmPtJPUFzW
-	 W/PbkOVBBYh5V8T0RHuBZzN/IHd48XLo2kCIKWpQuKyVpXwbt56DmZVk0alN9SmuNw
-	 xOrMfrT7WH8GZsk7bIgEixFsTo3VdDL8B287UTIoJXRK9hpYggzeOC+nTGg0ffDAs4
-	 HoTXalDUPLxyA==
-X-Pm-Submission-Id: 4k1S252dG6z1DDLf
-From: Miroslav Cimerman <mc@raidlab.org>
-To: David Sterba <dsterba@suse.com>
-Cc: Chris Mason <mason@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <quwenruo.btrfs@gmx.com>,
-	Zhang Boyang <zhangboyang.id@gmail.com>,
-	Christoph Berliner <caberliner@gmail.com>,
-	Finn-Rasmus Lempert <lempert.fismus@web.de>,
-	Ciro Iriarte <ciro.iriarte+software@gmail.com>,
-	linux-btrfs@vger.kernel.org
-Subject: [PATCH v3 2/2] btrfs: commit the transaction on fsync after a device went missing
-Date: Sat,  2 Jan 2027 04:10:22 +0000
-Message-ID: <20270102041022.3700441-3-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270102041022.3700441-1-mc@raidlab.org>
-References: <20270102041022.3700441-1-mc@raidlab.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3FZdr+w
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798864940;
+	b=gs8+uPkzeFITo1UXZOUDS5HPtqaR6ber1DyStNGExmDn4RBJMDUPIQhAzvbv2m1AE+qf
+	 ucRs2OfWGK6TXBZy7ISGuipTdmAR9td5QkOqsA3glom/vQa7xARtGNpV/XfvKwADMZTuA
+	 R5DLxNgFn6KU3+gye82BjEcvxTxbl3/WK/gveIcxzEI6ZNOsOakeNXDLoi5orsvVKl2b4
+	 A1ao3UlJOEEGZy2E3c+ectcjTUYnLaA1/YKDCfeCyHYpaBF2M0qo5rkJulG6ct4LELjN7
+	 xN4s7bAIlHICGSVcvCAVZtGMpcDmNHoQWkGmEhcxarYKrUh17L8KhbsBkK4Pe8FC+Ew==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798864940;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
+	b=QJnjBwIcTmq78doLpYvR483SmTfErXl1PHEcTgO/0wpxkqYyMsWyK5zY1yA31RtJjcsg
+	 3jaVu2Sdi0ululHPr2cb5shjwKS69QcYp9Bhqwt927deheP5T0oRKETWuIntAmQ/xI/k6
+	 K3n3kgvcLbjSZYdNS0dX+PZC1USx2Y51mZGN1QWXux4N/Hq+cGAocIFKKyOxs8gW0yFL6
+	 V4dpVJyvTVZZ7UbJ1j1K7x+50Iwb0fHvbtJEEv7IE8yj+kNK8G2tBu7Rn86JVNMS8p0uK
+	 vB7JcXa3AFO8u7ekKKuRlnhnsqTfonSqmlFzuQRIalET6gSAoVYOhdDoDS6NmLk4+pw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF4391F000CA;
+	Sat,  2 Jan 2027 04:42:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798864940;
+	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=C3FZdr+wHOrfk5hzRABDfNwgOi53SXZe6UlZVlmY2mYrNH+PR/5s+JM5OZZo35Jpo
+	 simGK1xVCbrOOXwHXA4hbQwdrVHeJSgNT9RrD5r4hLi7oYR+5ZxpGoFXTRSsjjkfTs
+	 bVbhLJQ4TPHaVhPWVO6VOcl4VU5QGmGpV50E+2YeS1ptX92TN4pjq3Pmi+i5mfniyd
+	 ZySqQXfeIGLpy7T9rjbOclfv8jgzATjAxO31qBqVrDfbrYQ3wzhbJYzojvohClakbS
+	 RSfbTRXxVJX3Hkn7cxdNSF8YRcQcQlMTwE54uikb6lAgtQbUT9bqlejfrWYyxa31Pu
+	 k6XKAF6xWluoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7CC0D59441;
+	Sat,  2 Jan 2027 04:42:19 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 22:42:20 -0600
+Subject: [PATCH v2] btrfs: tree-log: avoid O(n^2) ordered extent scan in
+ log_extent_csums()
 X-Mailing-List: linux-btrfs@vger.kernel.org
 List-Id: <linux-btrfs.vger.kernel.org>
 List-Post: <mailto:linux-btrfs@vger.kernel.org>
@@ -70,116 +83,148 @@ List-Unsubscribe: <mailto:linux-btrfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-btrfs-log-csums-cursor-v2-1-4a43204c7876@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACuAOGsC/x3MMQqAMAxA0atIZgO1DkWvIg61jRpQK4mKIN7d4
+ viG/x9QEiaFtnhA6GLltGXYsoAw+20i5JgN1lhnKlPhcMiouKQJg56rYjhFk2AzeGpcdHX0EXK
+ 8C418/+Ouf98PtClqomgAAAA=
+To: fdmanana@suse.com, dsterba@suse.com
+Cc: linux-kernel@vger.kernel.org, mason@kernel.org, 
+ linux-btrfs@vger.kernel.org, Josef Bacik <josef@bacik.io>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864939; l=4706;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=stRQZyr3MKUeU14Grsw9rfPmq35rtXybKmWwF/xPcFw=;
+ b=C09xMRc9kejlIsvR3hPb/f/D0AXhqwbP2K0wTz+iwsZ1gNfrSOedVCW3RjSXk5P5Tg0yklYkh
+ xlbgOUIWLASB9tXhIZgFKnSUVmJQ//jdvXESM6uufIE6/GQlPgB8q0W
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-An fsync skips the superblock of a missing device. The generation in the
-other superblocks stays the same.
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-If the missing device is back after a power failure, all devices have
-the same generation. The next mount can then use the old superblock. The
-new log is not replayed, and the fsynced data is lost.
+On the fast-fsync path, btrfs_get_ordered_extents_for_logging() builds
+ctx->ordered_extents from inode->ordered_tree in strictly ascending,
+non-overlapping file_offset order, and btrfs_log_changed_extents() sorts
+the collected extent_maps (up to SZ_16K) in ascending em->start order
+via list_sort(..., extent_cmp).
 
-This happens if a device goes missing while the filesystem is mounted,
-and also after a degraded mount.
+Despite both lists being sorted in ascending file-offset order,
+log_extent_csums() restarts list_for_each_entry() from the head of
+ctx->ordered_extents for every extent_map, resulting in O(N * M)
+traversal when many ordered extents are pending during fast fsync.
 
-Commit the transaction on the first fsync after a device went missing.
-The commit writes a new generation, so the old superblock is not used.
-Later fsyncs use the log again.
+Maintain a two-pointer cursor across calls from
+btrfs_log_changed_extents() -> log_one_extent() -> log_extent_csums(),
+advancing the cursor past entries with ordered_end <= em->start so each
+ordered extent is skipped at most once (O(N + M) total). Entries
+spanning past em_end remain at the cursor for subsequent extent_maps,
+and ctx->ordered_extents itself is left intact for post-loop cleanup.
 
-At mount, check for missing devices under the uuid_mutex. A device scan
-can find the device again later in the mount and change the counter, but
-the filesystem still runs without it.
+Compiled with W=1 (0 warnings) and boot-tested on Linux 7.4.0 x86_64 KVM
+with Btrfs fast-fsync stress tests and CONFIG_PROVE_LOCKING=y (0
+warnings).
 
-The counter doesn't include a missing target of an interrupted replace.
-Check for it separately.
-
-Fixes: e02119d5a7b4 ("Btrfs: Add a write ahead tree log to optimize synchronous operations")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261227024106.2931963-1-mc@raidlab.org?part=1
-CC: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
-Reproducer. It prints "old" without the patch and "new" with it:
+Changes since v1:
+- Resend via b4 to prevent Gmail line-wrapping of diff hunk headers.
+- Drop obsolete clm@fb.com Cc (replaced with mason@kernel.org).
+---
+ fs/btrfs/tree-log.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-  modprobe null_blk nr_devices=0
-  cd /sys/kernel/config/nullb
-  for d in n0 n1; do
-    mkdir $d; echo 1 > $d/memory_backed; echo 512 > $d/size
-    echo 1 > $d/power
-  done
-  mkfs.btrfs -q -d raid1 -m raid1 /dev/n0 /dev/n1
-  mount -o device=/dev/n1 /dev/n0 /mnt
-  echo old > /mnt/foo; sync
-
-  # n0 goes missing
-  echo 0 > n0/power
-  echo new | dd of=/mnt/foo conv=fsync && echo "fsync succeeded"
-
-  # power failure, then both devices are back
-  echo 0 > n1/power
-  umount /mnt; btrfs device scan --forget
-  echo 1 > n0/power; echo 1 > n1/power
-  mount -o device=/dev/n1 /dev/n0 /mnt
-  cat /mnt/foo
-
-I used an LLM for help with this patch.
-
- fs/btrfs/dev-replace.c | 3 +++
- fs/btrfs/super.c       | 1 +
- fs/btrfs/volumes.c     | 7 +++++--
- 3 files changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 0a69d279a02a..9256e64297f5 100644
---- a/fs/btrfs/dev-replace.c
-+++ b/fs/btrfs/dev-replace.c
-@@ -211,6 +211,9 @@ int btrfs_init_dev_replace(struct btrfs_fs_info *fs_info)
- 			set_bit(BTRFS_DEV_STATE_IN_FS_METADATA,
- 				&dev_replace->tgtdev->dev_state);
- 		}
-+		/* missing_devices doesn't count the target, it has no device item. */
-+		if (!dev_replace->tgtdev || !dev_replace->tgtdev->bdev)
-+			set_bit(BTRFS_FS_MISSED_SUPER_WRITE, &fs_info->flags);
- 		break;
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index a27fbee6c..0fd77a95a 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -5090,7 +5090,8 @@ static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
+ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 			    struct btrfs_inode *inode,
+ 			    const struct extent_map *em,
+-			    struct btrfs_log_ctx *ctx)
++			    struct btrfs_log_ctx *ctx,
++			    struct list_head **ordered_cur)
+ {
+ 	struct btrfs_ordered_extent *ordered;
+ 	const u64 em_end = btrfs_extent_map_end(em);
+@@ -5105,12 +5106,19 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 	    em->disk_bytenr == EXTENT_MAP_HOLE)
+ 		return 0;
+ 
+-	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
++	if (*ordered_cur == &ctx->ordered_extents)
++		goto out_csum_root;
++
++	ordered = list_entry(*ordered_cur, struct btrfs_ordered_extent,
++			     log_list);
++	list_for_each_entry_from(ordered, &ctx->ordered_extents, log_list) {
+ 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
+ 		int ret;
+ 
+-		if (ordered_end <= mod_start)
++		if (ordered_end <= em->start) {
++			*ordered_cur = ordered->log_list.next;
+ 			continue;
++		}
+ 		if (em_end <= ordered->file_offset)
+ 			break;
+ 
+@@ -5144,6 +5152,7 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
+ 		mod_start = ordered_end;
  	}
  
-diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
-index f5d43ae0d682..ed55d422a8e8 100644
---- a/fs/btrfs/super.c
-+++ b/fs/btrfs/super.c
-@@ -2503,6 +2503,7 @@ static int btrfs_remove_bdev(struct super_block *sb, struct block_device *bdev)
- 	}
++out_csum_root:
+ 	/* If we're compressed we have to save the entire range of csums. */
+ 	if (btrfs_extent_map_is_compressed(em)) {
+ 		ASSERT(mod_start == em->start);
+@@ -5161,7 +5170,8 @@ static int log_one_extent(struct btrfs_trans_handle *trans,
+ 			  struct btrfs_inode *inode,
+ 			  const struct extent_map *em,
+ 			  struct btrfs_path *path,
+-			  struct btrfs_log_ctx *ctx)
++			  struct btrfs_log_ctx *ctx,
++			  struct list_head **ordered_cur)
+ {
+ 	struct btrfs_drop_extents_args drop_args = { 0 };
+ 	struct btrfs_root *log = inode->root->log_root;
+@@ -5198,7 +5208,7 @@ static int log_one_extent(struct btrfs_trans_handle *trans,
+ 	btrfs_set_stack_file_extent_ram_bytes(&fi, em->ram_bytes);
+ 	btrfs_set_stack_file_extent_compression(&fi, compress_type);
  
- 	device->fs_devices->missing_devices++;
-+	set_bit(BTRFS_FS_MISSED_SUPER_WRITE, &fs_info->flags);
- 	if (test_and_clear_bit(BTRFS_DEV_STATE_WRITEABLE, &device->dev_state)) {
- 		list_del_init(&device->dev_alloc_list);
- 		WARN_ON(device->fs_devices->rw_devices < 1);
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 8918143f5800..39407a2bb5e6 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -8346,8 +8346,8 @@ int btrfs_read_chunk_tree(struct btrfs_fs_info *fs_info)
- 		return -ENOMEM;
+-	ret = log_extent_csums(trans, inode, em, ctx);
++	ret = log_extent_csums(trans, inode, em, ctx, ordered_cur);
+ 	if (ret)
+ 		return ret;
  
- 	/*
--	 * uuid_mutex is needed only if we are mounting a sprout FS
--	 * otherwise we don't need it.
-+	 * uuid_mutex is needed if we are mounting a sprout FS, and for the
-+	 * check of missing_devices below.
- 	 */
- 	mutex_lock(&uuid_mutex);
+@@ -5387,6 +5397,7 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
+ {
+ 	struct btrfs_ordered_extent *ordered;
+ 	struct btrfs_ordered_extent *tmp;
++	struct list_head *ordered_cur = ctx->ordered_extents.next;
+ 	struct extent_map *em, *n;
+ 	LIST_HEAD(extents);
+ 	struct extent_map_tree *tree = &inode->extent_tree;
+@@ -5442,7 +5453,7 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
  
-@@ -8445,6 +8445,9 @@ int btrfs_read_chunk_tree(struct btrfs_fs_info *fs_info)
- 		ret = -EINVAL;
- 		goto error;
- 	}
-+	/* Only valid under the uuid_mutex, a device scan changes the counter. */
-+	if (fs_info->fs_devices->missing_devices)
-+		set_bit(BTRFS_FS_MISSED_SUPER_WRITE, &fs_info->flags);
- 	ret = 0;
- error:
- 	mutex_unlock(&uuid_mutex);
+ 		write_unlock(&tree->lock);
+ 
+-		ret = log_one_extent(trans, inode, em, path, ctx);
++		ret = log_one_extent(trans, inode, em, path, ctx, &ordered_cur);
+ 		write_lock(&tree->lock);
+ 		btrfs_clear_em_logging(inode, em);
+ 		btrfs_free_extent_map(em);
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-btrfs-log-csums-cursor-9bae97d73dad
+
+Best regards,
 -- 
-2.53.0
+Fedor Truntsev <ftruncev@gmail.com>
+
 
